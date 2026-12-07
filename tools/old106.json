@@ -1,0 +1,155 @@
+{
+ "groups.json:J1": {
+  "lines": [
+   "¿Qué le pasa? ¿Qué le duele?",
+   "¿Tiene fiebre?",
+   "Tómese esta pastilla cada ocho horas.",
+   "Palabra de Dios.",
+   "Amor, el domingo vamos a la Qurbono con mis papás. ¿Vienes?",
+   "Habibi, mi abuela decía que la mesa une a la familia.",
+   "Este año tu Pascua y la de mis papás caen en fechas distintas.",
+   "Amor, ¿me ayudas a explicarle a mi mamá qué es ser catecúmena?",
+   "Esta catedral se empezó a construir en el siglo dieciséis. ¿Quiere saber algo más?",
+   "A las diez. Y después, el café de la esquina es buenísimo.",
+   "Aquí están los restos de San Pedro Claver, bajo el altar.",
+   "Claro que sí. Pase con calma, que aquí nadie tiene prisa.",
+   "El nueve de septiembre celebramos a San Pedro Claver, el santo de Cartagena.",
+   "Recibía a los esclavizados en el puerto y los cuidaba."
+  ]
+ },
+ "vgroups.json:V_doc1": {
+  "who": "doc",
+  "lines": [
+   "Buenas tardes. Cuénteme, ¿qué le pasa?",
+   "¿Ha tomado algún medicamento?",
+   "Le voy a mandar unos exámenes. Si mañana sigue igual, vuelva."
+  ]
+ },
+ "vgroups.json:V_fixE": {
+  "who": "emily",
+  "lines": [
+   "Amor, el domingo vamos a la Qurbono con mi mamá. ¿Vienes?",
+   "Este año tu Pascua y la de mi familia caen en fechas distintas."
+  ]
+ },
+ "vgroups.json:V_intro": {
+  "who": "emily",
+  "lines": [
+   "¡Hola, mi amor! ¿Cómo estás?",
+   "¡Muy bien! Ya suenas como un costeño.",
+   "¡Qué bueno! Y pregúntame a mí también: ¿y tú?",
+   "Te pregunté cómo estás. Dime: bien, ¿y tú?",
+   "Ya casi volamos a Cartagena. ¿Estás listo?",
+   "¡Así me gusta!",
+   "Tranquilo, mi familia te va a querer. Vamos a practicar juntos.",
+   "Mi familia habla español. ¿Empezamos?"
+  ]
+ },
+ "vgroups.json:V_boss_emily": {
+  "who": "emily",
+  "lines": [
+   "¿Qué hiciste ayer, amor?",
+   "¿Comiste algo rico?",
+   "¿Hablaste con tu mamá?",
+   "¿Y a qué hora te dormiste?",
+   "¿Viste el mensaje que te mandé?",
+   "Quiero que mi familia te conozca bien. ¿Qué esperas tú?",
+   "Mi papá quiere que vayas a pescar con él.",
+   "¿Qué me recomiendas para la cena?",
+   "No creo que Fredo llegue a tiempo.",
+   "Cuando lleguemos a Cartagena, ¿qué quieres hacer primero?",
+   "Cuéntame tu día, pero con detalles.",
+   "¿Y por qué fuiste a correr tan tarde?",
+   "¿Qué piensas de vivir aquí un tiempo?",
+   "¿Entonces qué hacemos?",
+   "Me encanta hablar contigo en español."
+  ]
+ },
+ "vgroups.json:V72_J1": {
+  "who": "npc72",
+  "lines": [
+   "¡Sí, eso!",
+   "¡Ay, qué bien!",
+   "¡Eso es, muy bien!",
+   "¡Qué bien me entendió!",
+   "¡Exactico!",
+   "¡Bien hecho!",
+   "¡Ajá, eso mismo!",
+   "Mmm, no, no es eso.",
+   "¿Cómo? Escucha otra vez.",
+   "Casi, pero no."
+  ]
+ },
+ "vgroups.json:V72_J2": {
+  "who": "npc72",
+  "lines": [
+   "Pida el tinto con pandebono. Después me cuenta.",
+   "Claro. Muchos vienen a rezarle a él.",
+   "¡Jaja, así mismo es aquí!",
+   "Venga, hay procesión y mucha gente.",
+   "Sí, por eso lo queremos tanto.",
+   "Doña Bendición habla rapidísimo. Escúchala con calma y le vas a entender.",
+   "En la playa de Bocagrande te ofrecen de todo: coco, gafas, masajes y ostras.",
+   "Las palenqueras que venden fruta en Cartagena vienen de San Basilio.",
+   "Si vas al Carnaval, lleva ropa vieja, porque te van a echar maicena.",
+   "El camino a Tayrona es largo, pero las playas valen la pena.",
+   "Dicen que la familia de Emily te espera en Manga para la gran sobremesa."
+  ]
+ },
+ "vgroups.json:V72_J3": {
+  "who": "npc72",
+  "lines": [
+   "Veo que sí me escuchó. La misa es a las diez."
+  ]
+ },
+ "vgroups66.json:V66_emily": {
+  "who": "emily",
+  "lines": [
+   "Amor, ¿me traes un jugo de mango de la playa?",
+   "¡Gracias, mi amor! Eres el mejor.",
+   "Jajaja, amor, ¿qué? Te pregunto otra vez.",
+   "Amor, ¿caminamos por Getsemaní?",
+   "¡Llegamos, mi amor! Esta es la casa de mi familia.",
+   "¿Cómo te fue hoy, mi amor?",
+   "¡Qué bueno, mi amor! Me alegra mucho.",
+   "Buenas noches, mi amor. Mañana hay más."
+  ]
+ },
+ "vgroups72.json:V72_J1": {
+  "who": "npc72",
+  "lines": [
+   "¡Sí, eso!",
+   "¡Ay, qué bien!",
+   "¡Eso es, muy bien!",
+   "¡Qué bien me entendió!",
+   "¡Exactico!",
+   "¡Bien hecho!",
+   "¡Ajá, eso mismo!",
+   "Mmm, no, no es eso.",
+   "¿Cómo? Escucha otra vez.",
+   "Casi, pero no."
+  ]
+ },
+ "vgroups72.json:V72_J2": {
+  "who": "npc72",
+  "lines": [
+   "Pida el tinto con pandebono. Después me cuenta.",
+   "Claro. Muchos vienen a rezarle a él.",
+   "¡Jaja, así mismo es aquí!",
+   "Venga, hay procesión y mucha gente.",
+   "Sí, por eso lo queremos tanto.",
+   "Doña Bendición habla rapidísimo. Escúchala con calma y le vas a entender.",
+   "En la playa de Bocagrande te ofrecen de todo: coco, gafas, masajes y ostras.",
+   "Las palenqueras que venden fruta en Cartagena vienen de San Basilio.",
+   "Si vas al Carnaval, lleva ropa vieja, porque te van a echar maicena.",
+   "El camino a Tayrona es largo, pero las playas valen la pena.",
+   "Dicen que la familia de Emily te espera en Manga para la gran sobremesa."
+  ]
+ },
+ "vgroups72.json:V72_J3": {
+  "who": "npc72",
+  "lines": [
+   "Veo que sí me escuchó. La misa es a las diez."
+  ]
+ }
+}
