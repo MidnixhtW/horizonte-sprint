@@ -33,6 +33,7 @@ Set-Location $SP
 git add tools; git commit -q -m "$N ship: own sprite for every character, dialog box background" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" 2>$null; git push -q
 $R = "$SP/out/rel_$N"; New-Item -ItemType Directory -Force $R | Out-Null
 Copy-Item "out/ship_$N.html" "$R/Horizonte.Sprint.html" -Force; Copy-Item "out/ship_$N.AppImage" "$R/Horizonte_Sprint-x86_64.AppImage" -Force; Copy-Item out/pre77.html "$R/pre77.html" -Force
-gh release view $N -R MidnixhtW/horizonte-sprint *> $null
+$ErrorActionPreference = "Continue"; gh release view $N -R MidnixhtW/horizonte-sprint *> $null
 if ($LASTEXITCODE -ne 0) { gh release create $N -R MidnixhtW/horizonte-sprint --target main --title $N --notes $NOTES "$R/Horizonte.Sprint.html" "$R/Horizonte_Sprint-x86_64.AppImage" "$R/pre77.html"; if ($LASTEXITCODE -ne 0) { throw "release failed" } }
 "PUSHED TO GITHUB"
+
