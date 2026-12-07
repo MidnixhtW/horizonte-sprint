@@ -1,4 +1,4 @@
-# rebuild the late steps: pre77 -> deck77 -> polish78 -> copy79 -> checkbuild -> preview copy
+﻿# rebuild the late steps: pre77 -> deck77 -> polish78 -> copy79 -> checkbuild -> preview copy
 $ErrorActionPreference = 'Stop'
 $SP = "C:/Users/Might/AppData/Local/Temp/claude/20e4e27076418e2c/cbb80735-5ba4-4f9b-9388-c3fc7db25123/scratchpad"
 $W = "C:/Users/Might/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/74a31193-d663-46a7-af88-a07daf155b68/79c45633-cc87-4106-8a74-a7b86763b6e4/scratch-2026-11-24-5926ff"
@@ -30,6 +30,7 @@ node tools/fx99.js; if ($LASTEXITCODE) { throw "fx99" }
 node tools/fx100.js; if ($LASTEXITCODE) { throw "fx100" }
 node tools/fx101.js; if ($LASTEXITCODE) { throw "fx101" }
 node tools/fx102.js; if ($LASTEXITCODE) { throw "fx102" }
+node tools/fx103.js; if ($LASTEXITCODE) { throw "fx103" }
 node tools/checkbuild.js; if ($LASTEXITCODE) { throw "checkbuild" }
 Copy-Item cur/emp.html "$W/test.html" -Force
 "BUILT"
