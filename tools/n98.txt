@@ -1,0 +1,6 @@
+function vplay
+function playV
+window.HZv=
+function hasV
+wildEncounter()
+function renderRelics(
