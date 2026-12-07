@@ -1,0 +1,517 @@
+const RANKS=[{a:"A0",n:"Turista",xp:0,s:0},{a:"A1",n:"Principiante",xp:400,s:1},{a:"A1+",n:"Aprendiz",xp:1200,s:2},{a:"A2",n:"Conversador",xp:2500,s:3},{a:"A2+",n:"Parcero",xp:4200,s:4},{a:"B1",n:"Intermedio",xp:6500,s:5},{a:"B1+",n:"Bacano",xp:9500,s:6},{a:"B2",n:"Avanzado",xp:13500,s:7},{a:"B2+",n:"Berraco",xp:18500,s:8},{a:"C1",n:"Casi nativo",xp:24000,s:9},{a:"C1+",n:"Paisa honorario",xp:31000,s:10},{a:"C2",n:"Bilingüe",xp:40000,s:11}];
+const rankIdx=x=>{let r=0;RANKS.forEach((k,i)=>{if(x>=k.xp)r=i});return r};
+const level=x=>1+Math.floor(Math.sqrt(x/25));
+const maxHP=()=>24+level(st.xp)*3;
+if(st.hp==null||st.hp>maxHP())st.hp=maxHP();
+function insignia(s,size=64){const vh=Math.max(76,40+s*8+16);let p=`<svg width="${size}" height="${Math.round(size*vh/64)}" viewBox="0 0 64 ${vh}" aria-hidden="true" style="color:var(--sky)"><circle cx="32" cy="22" r="16" fill="currentColor"/><path d="M32 11l3.2 7.3 7.8.6-6 5.1 1.9 7.7L32 27.6 25.1 31.7 27 24l-6-5.1 7.8-.6Z" fill="var(--panel)"/>`;
+  for(let i=0;i<s;i++){const y=40+i*8;p+=`<path d="M4 ${y} L32 ${y+10} L60 ${y} L60 ${y+5} L32 ${y+15} L4 ${y+5} Z" fill="currentColor"/>`}return p+"</svg>"}
+
+/* ================= AUDIO + FX ================= */
+let actx=null;
+/* Mobile browsers start audio suspended until a tap; create and resume it inside the first gesture. */
+addEventListener("pointerdown",()=>{if(!st.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}},{passive:true});
+function tone(f,d=.12,type="square",vol=.05,when=0){if(!st.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+when;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}catch(e){}}
+const sfx={step(){tone(140,.03,"square",.015)},ok(c){tone(660+Math.min(c,8)*40,.08);tone(990+Math.min(c,8)*40,.1,"square",.04,.06)},no(){tone(160,.25,"sawtooth",.05);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}},hit(){tone(220,.06,"square",.06);tone(110,.12,"square",.05,.05)},crit(){[880,1175,1568].forEach((f,i)=>tone(f,.08,"square",.05,i*.05))},win(){[523,659,784,1046].forEach((f,i)=>tone(f,.16,"square",.05,i*.11))},rank(){[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,"triangle",.07,i*.12))},enc(){[300,200,300,200,400].forEach((f,i)=>tone(f,.07,"square",.05,i*.07))},cash(){t
+function popText(t,color){const d=document.createElement("div");d.className="pop";d.textContent=t;d.style.color=color||"var(--gold)";document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("#fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#FFC93C","#7FB2FF","#4AD991","#FF6B6B"];
+  const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,r:Math.random()*6+3,c:pick(cols),a:Math.random()*6}));let f=0;
+  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ================= PROGRESS ================= */
+function gainXP(n){const r0=rankIdx(st.xp),l0=level(st.xp);const add=n>0?Math.round(n*(1+fx().xp)*hotMult()*(st.boost&&st.boost.xp>0?2:1)*hhMult()):n;st.xp+=add;if(add>0)st.pass.xp=(st.pass.xp||0)+Math.round(add*(typeof modOn==="function"&&modOn("passboost")?1+.25*modLv("passboost"):1));const r1=rankIdx(st.xp),l1=level(st.xp);
+  /* Every level up opens a free care package */
+  if(l1>l0){st.hp=Math.min(maxHP(),st.hp+(l1-l0)*3+5);setTimeout(()=>popText("LEVEL UP! LV"+l1,"var(--sky)"),300);setTimeout(()=>{const r=openCare();save();updHud();toast("Level "+l1+" loot: "+r.t);if(r.rare)confetti()},1100)}save();if(r1>r0)setTimeout(rankUp,700);updHud()}
+function gainCash(n){st.cash+=n>0?Math.round(n*(1+fx().cash)*(st.boost&&st.boost.cash>0?2:1)*hhMult()):n;save();updHud()}
+function rankUp(){const i=rankIdx(st.xp);const old=document.getElementById("rkov");if(old)old.remove();sfx.rank();confetti();const r=RANKS[i];
+  const d=document.createElement("div");d.className="overlay";d.id="rkov";
+  d.innerHTML=`<div class="win stack" style="max-width:340px;text-align:center;align-items:center"><div class="lbl">Level up</div>${insignia(r.s,72)}<h2 class="pix" style="font-size:16px">${esc(r.n)}</h2><p class="muted" style="margin:0">${i>=11?"Bilingüe. Now go use it in Medellín.":i>=4?"Parcero level. Emily's family will notice. Push for 90 on El Examen.":"Keep earning XP. Next level: "+esc(RANKS[i+1].n)+"."}</p><button class="btn gold wide" id="rk">¡De una!</button></div>`;
+  document.body.appendChild(d);d.querySelector("#rk").onclick=()=>{d.remove();refresh()};d.querySelector("#rk").focus()}
+function touchStreak(){const t=today();if(st.streak.last===t)return;const last=st.streak.last;
+  if(last===addDays(t,-1))st.streak.n=(st.streak.n||0)+1;
+  else if(last&&last===addDays(t,-2)&&st.items.pass>0){st.items.pass--;st.streak.n=(st.streak.n||0)+1;setTimeout(()=>toast("Special pass used. Your streak survived the missed day."),500)}
+  else st.streak.n=1;st.streak.last=t}
+function wound(id){const w=st.w[id]||{box:0,n:0,due:today()};w.box=Math.max(0,(w.box||0)-1);w.n++;w.due=today();st.w[id]=w}
+const QUESTS=[
+ {id:"q1",who:"Emily",t:"Primeros pasos",d:"Beat El Eco at La Escuelita.",ok:()=>chDone(0),cash:100,item:["coffee",2]},
+ {id:"q2",who:"Andrés",t:"Día de potrero",d:"Win 5 battles in the tall grass of the potrero.",ok:()=>st.wilds>=5,cash:80,item:["intel",2]},
+ {id:"q3",who:"Don Hernán",t:"Medallas",d:"Earn 4 medals by beating building bosses.",ok:()=>ribbons()>=4,cash:200,item:["mre",1]},
+ {id:"q4",who:"Doña Rosa",t:"Detrás del mostrador",d:"Score 400 or more in one shift at La Cafetería.",ok:()=>st.best.rush>=400,cash:150,item:["hook",2]},
+ {id:"q5",who:"Dra. Valencia",t:"Sano y salvo",d:"Heal 10 wounds at the Clinic (lifetime).",ok:()=>(st.healTotal||0)>=10,cash:100,item:["mre",1]},
+ {id:"q6",who:"Padre Juan",t:"Buen criterio",d:"Get 8 of 10 picks right in one Sobremesa round.",ok:()=>(st.bestSJ||0)>=8,cash:100,item:["wingman",2]},
+ {id:"q7",who:"Profe Lucía",t:"En orden",d:"Get 5 sequences in perfect order.",ok:()=>st.seq.right>=5,cash:100,item:["hook",2]},
+ {id:"q8",who:"Don Hernán",t:"Media colección",d:"Earn 8 medals.",ok:()=>ribbons()>=8,cash:300,item:["wingman",2]},
+ {id:"q9",who:"Abuela Carmen",t:"Lista para el examen",d:"Score 90 or higher on El Examen.",ok:()=>st.boards.some(b=>b.pct>=90),cash:500,item:["mre",3]},
+ {id:"q10",who:"Abuela Carmen",t:"Colección completa",d:"Earn all 16 medals.",ok:()=>ribbons()>=16,cash:1000,item:["mre",3]},
+ {id:"q11",who:"Valentina",t:"Mascota",d:"Adopt a pet from the pet aisle at La Tienda.",ok:()=>st.pets.own.length>0,cash:100,item:["coffee",3]},
+ {id:"q13",who:"Andrés",t:"Cazador de duendes",d:"Capture 5 gremlins in the potrero.",ok:()=>(st.capTotal||0)>=5,cash:150,item:["mnet",1]},
+ {id:"q14",who:"Andrés",t:"Atrápalos a todos",d:"Fill 8 entries in the Gremlin Dex.",ok:()=>Object.keys(st.dex).length>=8,cash:400,item:["mnet",2]},
+ {id:"q12",who:"Doña Rosa",t:"Bien equipado",d:"Equip a weapon, armor, and a charm at the same time.",ok:()=>Object.values(st.gear.eq).every(Boolean),cash:200,item:["intel",3]}
+];
+const ITEMDEF={coffee:{n:"Tinto",d:"Restores 15 HP",price:20},mre:{n:"Arepa",d:"Restores all HP",price:60},intel:{n:"Pista",d:"Removes two wrong answers",price:40},hook:{n:"Truco",d:"Shows the lesson's memory trick",price:25},wingman:{n:"Llamar a Xolo",d:"Xolo takes the question with no damage. It comes back later",price:35},pass:{n:"Special pass",d:"Saves your daily streak if you miss one day. Used automatically",price:60},net:{n:"Capture net",d:"Throw it after you beat a range gremlin to catch it for your Dex",price:30},mnet:{n:"Master net",d:"A capture that never misses. Save it for Epics a
+/* Gear, pets, and looks. fx() sums every bonus from equipped gear plus the active pet. */
+const GEAR={
+ pen:{n:"Red Pen",slot:"weapon",price:120,d:"+15% strike damage. Every student's first weapon.",fx:{atk:.15}},
+ binder:{n:"Tech Order Binder",slot:"weapon",price:300,d:"+30% strike damage. Heavy, and always right.",fx:{atk:.3}},
+ laser:{n:"Briefing Laser Pointer",slot:"weapon",price:600,d:"+40% damage and a wider critical zone.",fx:{atk:.4,crit:.02}},
+ belt:{n:"Reflective Belt",slot:"armor",price:100,d:"Take 1 less damage per hit. Mandatory after dark.",fx:{def:1}},
+ vest:{n:"Flak Vest",slot:"armor",price:320,d:"Take 3 less damage per hit.",fx:{def:3}},
+ mopp:{n:"MOPP 4 Ensemble",slot:"armor",price:650,d:"Take 5 less damage per hit (never below 1).",fx:{def:5}},
+ 
+ quantum:{n:"Quantum Accent Decoder",slot:"charm",price:980,d:"+50% XP gain and double currency drops.",fx:{xp:.5,cash:.5}},
+ exo:{n:"Tactical Exosuit Mk.IV",slot:"armor",price:1200,d:"Take 8 less damage per hit and massive resilience.",fx:{def:8}},
+ stim:{n:"Neural Stimulant Injector",slot:"charm",price:850,d:"+30% critical strike chance and instant recovery.",fx:{crit:.3}},
+coin:{n:"Moneda de la Abuela",slot:"charm",price:220,d:"+25% pesos from everything.",fx:{cash:.25}},
+ star:{n:"Gold Study Star",slot:"charm",price:260,d:"+20% XP from everything.",fx:{xp:.2}},
+ whistle:{n:"Knock It Off Whistle",slot:"charm",price:300,d:"Boss questions get 5 extra seconds.",fx:{time:5}},
+ wrench:{n:"Torque Wrench",slot:"weapon",price:200,d:"+20% damage and a slightly wider critical zone. Torqued to spec.",fx:{atk:.2,crit:.01}},
+ clip:{n:"Tactical Clipboard",slot:"weapon",price:420,d:"+30% damage and take 1 less damage per hit.",fx:{atk:.3,def:1}},
+ goldafh:{n:"Golden Diccionario",slot:"weapon",price:1200,d:"+55% damage and a much wider critical zone. Every word, gold-edged.",fx:{atk:.55,crit:.03}},
+ apecs:{n:"APECS Rain Jacket",slot:"armor",price:220,d:"Take 2 less damage per hit, +5% XP.",fx:{def:2,xp:.05}},
+ plate:{n:"Plate Carrier",slot:"armor",price:900,d:"Take 7 less damage per hit (never below 1).",fx:{def:7}},
+ tags:{n:"Lucky Dog Tags",slot:"charm",price:280,d:"A wider critical zone.",fx:{crit:.025}},
+ patch:{n:"Morale Patch",slot:"charm",price:240,d:"+15% gremlin capture chance.",fx:{cap:.15}},
+ shades:{n:"Aviator Shades",slot:"charm",price:500,d:"+12% XP and +12% pesos.",fx:{xp:.12,cash:.12}}
+};
+const SLOTN={weapon:"Weapon",armor:"Armor",charm:"Charm"};
+const PETQ={rex:["*sits at attention* Woof. (Translation: the first hit is mine, Sarge.)","*sniffs your mochila* Woof! (There's an arepa in there. Just saying.)","*tail wag* Rex is fully mission capable."],
+ whiskers:["Mrrp. *drops a crumpled dollar at your boots*","*knocks your diccionario off the desk* Mrow. (Study break.)","*purrs* Sgt Whiskers runs this barrio."],
+ goose:["HONK.","HONK HONK. (The goose has no notes. It does have opinions.)","*stares at a passing gremlin* HONK. The gremlin leaves."],
+ falcon:["*screech* The falcon circles once and lands on your shoulder.","*fluffs feathers* Keep your crit timing sharp, parce.","*side eye* The falcon is judging your sit up form."]};
+const PETS={
+ rex:{n:"MWD Rex",price:450,d:"Military Working Dog. Takes the first hit in every fight.",fx:{block:1}},
+ whiskers:{n:"Sgt Whiskers",price:300,d:"The dorm cat. Finds $2 every time you answer right.",fx:{find:2}},
+ goose:{n:"Flight Line Goose",price:250,d:"+15% XP. Honks at gremlins. Fears nothing.",fx:{xp:.15}},
+ falcon:{n:"Academy Falcon",price:800,d:"+10% damage and a wider critical zone.",fx:{atk:.1,crit:.03}}
+};
+const MAPTH={
+ day:{n:"Summer day",price:0,d:"The default barrio.",g:"#3F8F4A",g2:"#4FA35A",g3:"#2F7A3A",tall:"#2F7A3A",blade:"#5DBB63",road:"#3B3F4A",line:"#E8C547",path:"#C9C0A8",path2:"#B5AB91",t1:"#1F5E2C",t2:"#2C7A3A",trunk:"#6B4A2B"},
+ autumn:{n:"Autumn",price:150,d:"Orange leaves and gold grass.",g:"#6E8B3D",g2:"#8AA04A",g3:"#5A7332",tall:"#6E6A2F",blade:"#C9A227",road:"#3B3F4A",line:"#E8C547",path:"#C9B08A",path2:"#B09670",t1:"#B5521E",t2:"#E07B24",trunk:"#5A3A22"},
+ winter:{n:"Winter",price:200,d:"Snow on the ground and falling.",g:"#E6EEF5",g2:"#FFFFFF",g3:"#CBD7E3",tall:"#B8C9D9",blade:"#FFFFFF",road:"#4A505C",line:"#E8C547",path:"#D7DDE5",path2:"#BFC8D2",t1:"#2E5E4A",t2:"#F2F6FA",trunk:"#5A4632",snow:true},
+ desert:{n:"Desert deployment",price:250,d:"Sand, scrub, and heat.",g:"#D8B878",g2:"#E6C98E",g3:"#C4A060",tall:"#B89A55",blade:"#8C7A3A",road:"#5A4A3A",line:"#F2E86D",path:"#E9D5A6",path2:"#D2BC88",t1:"#6E7B3A",t2:"#8C9A4A",trunk:"#7A5A3A"},
+ night:{n:"Night shift",price:300,d:"The base after dark.",g:"#1E3A2A",g2:"#28503A",g3:"#163024",tall:"#163024",blade:"#2E6A48",road:"#1C1F2A",line:"#C9A227",path:"#4A4A55",path2:"#3A3A45",t1:"#0E2A1A",t2:"#164A2C",trunk:"#3A2A1C",dark:.3},
+ aurora:{n:"Aurora night",price:0,pass:true,d:"Horizonte Pass tier 17 reward. Northern lights over the barrio.",g:"#1A3340",g2:"#224455",g3:"#132833",tall:"#132833",blade:"#2E6A68",road:"#1C1F2A",line:"#8FFFD0",path:"#3E4A55",path2:"#323C45",t1:"#0E2A2A",t2:"#164A44",trunk:"#3A2A1C",dark:.25,aurora:true}};
+const UITH={
+ night:{n:"Night blue",price:0,v:{bg:"#0B1020",panel:"#151D36",panel2:"#1C2747",line:"#2C3963",gold:"#FFC93C"}},
+ ocp:{n:"OCP tan",price:120,v:{bg:"#15140C",panel:"#24221A",panel2:"#302D20",line:"#4F4A33",gold:"#E0B54A"}},
+ blues:{n:"Service blues",price:120,v:{bg:"#07122A",panel:"#102248",panel2:"#16305F",line:"#2E4A80",gold:"#FFD25E"}},
+ burner:{n:"Afterburner",price:180,v:{bg:"#1A0D08",panel:"#2A150D",panel2:"#3A1E12",line:"#5A3020",gold:"#FF8C42"}},
+ stealth:{n:"Stealth gray",price:180,v:{bg:"#0E0F12",panel:"#1A1C21",panel2:"#23262D",line:"#3A3F4A",gold:"#C9D3E6"}},
+ neon:{n:"Neon arcade cabinet",price:0,v:{bg:"#05060D",panel:"#0E1224",panel2:"#161C36",line:"#2A3B6C",gold:"#FFE600"}}};
+/* Themes write translucent glass panels and a matching backdrop gradient so the glass style works in every color scheme. */
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+/* ================= HD LIGHTING: modern light over pixel art =================
+   Real-clock time of day: warm dawn, clean daylight with a soft sun, golden dusk, blue night with glowing windows,
+   a lantern around you, and fireflies. Soft shadows ground people, trees, and buildings. Retro look turns it all off. */
+const HD=()=>!st.retro;
+const PASS=[{t:"$50",f:()=>gainCash(50)},{t:"3 Capture nets",f:()=>{st.items.net+=3}},{t:"3 Tinto",f:()=>{st.items.coffee+=3}},{t:"$100",f:()=>gainCash(100)},{t:"Care package",f:()=>careN(1)},
+ {t:"5 Capture nets",f:()=>{st.items.net+=5}},{t:"2 Pistas",f:()=>{st.items.intel+=2}},{t:"$150",f:()=>gainCash(150)},{t:"Horizonte Pass jacket",f:()=>{if(!st.look.own.includes("passjk"))st.look.own.push("passjk")}},{t:"Master net",f:()=>{st.items.mnet++}},
+ {t:"$200",f:()=>gainCash(200)},{t:"2 Care packages",f:()=>careN(2)},{t:"2 Arepa + 2 Xolo",f:()=>{st.items.mre+=2;st.items.wingman+=2}},{t:"3 pet treats",f:()=>{if(st.pets.on)st.pets.xp[st.pets.on]=(st.pets.xp[st.pets.on]||0)+3;else gainCash(100)}},{t:"$300",f:()=>gainCash(300)},
+ {t:"10 Capture nets",f:()=>{st.items.net+=10}},{t:"Aurora night theme",f:()=>{if(!st.theme.own.includes("th:aurora"))st.theme.own.push("th:aurora")}},{t:"3 Care packages",f:()=>careN(3)},{t:"2 Master nets",f:()=>{st.items.mnet+=2}},{t:"Gold beret + $500",f:()=>{if(!st.look.own.includes("goldberet"))st.look.own.push("goldberet");gainCash(500)}}];
+const passTier=()=>Math.min(PASS.length,Math.floor((st.pass.xp||0)/PASS_STEP));
+const passReady=()=>Math.max(0,passTier()-st.pass.claimed);
+/* Tienda extras: a daily deal (30% off one item you don't own), care packages, gear upgrades, pet treats. */
+const CARE={price:80};
+const owns=code=>{const[t,k]=code.split(":");return t==="g"?st.gear.own.includes(k):t==="p"?st.pets.own.includes(k):t==="l"?st.look.own.includes(k):t==="th"||t==="ui"||t==="ar"||t==="or"?st.theme.own.includes(code)||(t==="ar"&&k==="classic")||(t==="or"&&k==="elemental"):t==="md"?!!(st.mods&&st.mods.own.includes(k)):false};
+function dealCode(){if(st.dealDone===today())return"";const c=[...Object.keys(GEAR).map(k=>"g:"+k),...Object.keys(PETS).map(k=>"p:"+k),...Object.keys(LOOKS).filter(k=>LOOKS[k].price>0).map(k=>"l:"+k),...Object.keys(MAPTH).filter(k=>MAPTH[k].price>0).map(k=>"th:"+k),...Object.keys(UITH).filter(k=>UITH[k].price>0).map(k=>"ui:"+k),...Object.keys(ARENAS).filter(k=>ARENAS[k].price>0).map(k=>"ar:"+k),...Object.keys(ORBSK).filter(k=>ORBSK[k].price>0).map(k=>"or:"+k),...Object.keys(MODS).map(k=>"md:"+k)].filter(x=>!owns(x));if(!c.length)return"";let h=7;for(const ch of today())h=(h*31+ch.charCodeAt(0)
+const codeName=code=>{const[t,k]=code.split(":");return t==="g"?GEAR[k].n:t==="p"?PETS[k].n:t==="th"?"Theme: "+MAPTH[k].n:t==="ui"?"Colors: "+UITH[k].n:t==="ar"?"Arena: "+ARENAS[k].n:t==="or"?"Orbs: "+ORBSK[k].n:t==="b"?BOOSTS[k].n:t==="md"?"Mod: "+MODS[k].n:LOOKS[k].n};
+/* Pity timer: after 7 care packages without a rare, the 8th is guaranteed rare (while rares remain). */
+function openCare(){const r=Math.random(),ex=Object.keys(LOOKS).filter(k=>LOOKS[k].crate&&!st.look.own.includes(k));
+  if((r<.15||st.carePity>=7)&&ex.length){st.carePity=0;const k=pick(ex);st.look.own.push(k);return{rare:true,t:"RARE DROP: "+LOOKS[k].n+"! It's in your Locker."}}
+  st.carePity++;
+  if(r<.2){st.items.mnet++;return{rare:true,t:"A Master net!"}}
+  if(r<.45){const n=40+Math.floor(Math.random()*121);st.cash+=n;return{t:"$"+n+" in pesos."}}
+  if(r<.6){st.items.mre++;st.items.wingman++;return{t:"An arepa and a Xolo call."}}
+  if(r<.75){st.items.net+=4;return{t:"4 Capture nets."}}
+  const ks=["coffee","intel","hook","wingman"],a=pick(ks),c2=pick(ks);st.items[a]+=2;st.items[c2]++;return{t:"2 "+ITEMDEF[a].n+" and 1 "+ITEMDEF[c2].n+"."}}
+function crateReveal(res,again){const d=document.createElement("div");d.className="overlay";if(res.rare){confetti();sfx.rank()}else sfx.cash();
+  d.innerHTML=`<div class="win stack" style="max-width:340px;text-align:center;align-items:center"><div class="lbl">Care package</div><svg width="72" height="60" viewBox="0 0 18 15" aria-hidden="true" style="image-rendering:pixelated"><rect x="1" y="4" width="16" height="10" fill="#6B5A3A"/><rect x="1" y="4" width="16" height="2" fill="#8C7650"/><rect x="8" y="4" width="2" height="10" fill="#C9A227"/><rect x="0" y="2" width="18" height="2" fill="#5E4E32"/></svg><h2 class="pix" style="font-size:13px;color:${res.rare?"var(--gold)":"var(--ink)"}">${esc(res.t)}</h2><button class="btn gold wide" id
+  document.body.appendChild(d);d.querySelector("#crok").onclick=()=>{d.remove();again()};d.querySelector("#crok").focus()}
+const BOOSTS={xp10:{n:"Double XP orders (10)",d:"Your next 10 right answers earn 2x XP.",price:70,f:()=>{st.boost.xp+=10}},
+ cash10:{n:"Pesos voucher (10)",d:"Your next 10 right answers earn 2x pesos.",price:70,f:()=>{st.boost.cash+=10}},
+ angel:{n:"Guardian angel patch",d:"The next time you'd be knocked out, you stay up at half HP.",price:180,f:()=>{st.boost.revive++}}};
+/* Battle arena backdrops and answer orb skins. */
+const ARENAS={classic:{n:"Stone ring",price:0,d:"The original arena."},
+ flightline:{n:"Flight line at dusk",price:200,d:"Runway lights and a burnt-orange sky."},
+ fob:{n:"Desert FOB",price:250,d:"Sand, heat shimmer, and HESCO walls."},
+ thule:{n:"Arctic Thule",price:250,d:"Ice field under the northern lights."},
+ hangar:{n:"Bodega 13 at night",price:300,d:"Sodium lights and polished concrete."},
+ orbit:{n:"Orbital ops",price:400,d:"Fight above the curve of the Earth."},
+ boardroom:{n:"The exam room",price:600,d:"Mahogany, flags, and Abuela Carmen watching."}};
+const ORBSK={elemental:{n:"Elemental",price:0,c:["#38bdf8","#4ade80","#f87171","#fbbf24"]},
+ gilded:{n:"Gilded",price:150,c:["#fde68a","#fcd34d","#fbbf24","#f59e0b"]},
+ cryo:{n:"Cryo",price:150,c:["#a5f3fc","#67e8f9","#bae6fd","#e0f2fe"]},
+ plasma:{n:"Plasma",price:220,c:["#e879f9","#a78bfa","#22d3ee","#f472b6"]},
+ stealth:{n:"Stealth",price:120,c:["#e2e8f0","#94a3b8","#cbd5e1","#64748b"]},
+ inferno:{n:"Inferno",price:220,c:["#fb923c","#f87171","#facc15","#ef4444"]}};
+const NEWPET=[["maverick","MWD Maverick","dog",500,{block:1,atk:.05},["#3A2E24","#111111","#B22234"],"Belgian Malinois. Blocks the first hit and bites back."],
+ ["sarge","Sarge the Bulldog","dog",350,{def:2},["#C9A27A","#8B5A2B","#1D3E8C"],"Unit mascot. 2 less damage per hit."],
+ ["husky","Thule Husky","dog",420,{xp:.1,def:1},["#C0C4CC","#4A5060","#38BDF8"],"Born for the cold. +10% XP."],
+ ["choclab","Chocolate Lab","dog",300,{find:2},["#5A3A22","#3A2214","#4ADE80"],"Retrieves $2 per right answer."],
+ ["corgi","Admiral Corgi","dog",380,{cash:.1,xp:.05},["#E8913A","#FFFFFF","#B22234"],"Short legs, big pesos."],
+ ["shadow","Hangar Cat Shadow","cat",280,{crit:.02},["#1A1A1A","#333333","#FFC93C"],"Lives in Bodega 13. Wider crits."],
+ ["tabby","Ops Desk Tabby","cat",260,{find:1,xp:.05},["#C9A27A","#8B5A2B","#4ADE80"],"Sleeps on the keyboard."],
+ ["snowball","Snowball","cat",300,{xp:.12},["#F2F2F2","#C0C4CC","#38BDF8"],"+12% XP. Judges you silently."],
+ ["calico","Calico Chief","cat",420,{cash:.15},["#E8913A","#1A1A1A","#FFFFFF"],"+15% pesos. Runs the dorm."],
+ ["hawk","Red-tailed Hawk","bird",520,{atk:.1,crit:.01},["#8B5A2B","#5A3A22","#B22234"],"+10% damage, wider crits."],
+ ["osprey","Osprey","bird",600,{atk:.08,time:2},["#5A3A22","#3A2214","#FFFFFF"],"+8% damage, +2s boss timers."],
+ ["parrot","Ops Parrot","bird",350,{xp:.1},["#2E8B57","#1D3E8C","#B22234"],"Repeats every briefing. +10% XP."],
+ ["kestrel","Kestrel","bird",450,{crit:.02},["#C2410C","#7C2D12","#1D3E8C"],"Fast and precise. Wider crits."],
+ ["hoot","Night Shift Owl","owl",400,{xp:.1,time:2},["#8B5A2B","#5A3A22","#FFC93C"],"Up all night studying with you."],
+ ["snowyowl","Snowy Owl","owl",550,{xp:.15},["#F2F2F2","#C0C4CC","#FFC93C"],"+15% XP."],
+ ["thumper","Thumper","bunny",220,{find:1},["#C0C4CC","#8A919C","#F9A8D4"],"Finds $1 per right answer."],
+ ["jackrabbit","Jackrabbit","bunny",300,{time:3},["#C9A27A","#8B5A2B","#F9A8D4"],"+3 seconds on boss timers."],
+ ["shelly","Shelly the Turtle","turtle",300,{def:2},["#86EFAC","#166534","#15803D"],"Slow and steady. 2 less damage."],
+ ["tankturtle","Tank the Tortoise","turtle",500,{def:4},["#D6B98C","#713F12","#A16207"],"4 less damage per hit."],
+ ["swift","Swift Fox","fox",380,{crit:.02,atk:.05},["#EA580C","#7C2D12","#FFFFFF"],"Quick strikes."],
+ ["arcticfox","Arctic Fox","fox",450,{xp:.08,cap:.1},["#F2F2F2","#C0C4CC","#38BDF8"],"+10% capture chance."],
+ ["mxbot","Maintenance Bot","bot",400,{def:1,find:1},["#C0C4CC","#6B7280","#38BDF8"],"Torques everything to spec."],
+ ["sentry","Sentry Bot","bot",650,{block:1,def:2},["#3F4A28","#2B2B2B","#FF3B3B"],"Blocks a hit and armors you."],
+ ["quad","Recon Quadcopter","drone",450,{cap:.15},["#2B2B2B","#6B7280","#38BDF8"],"+15% capture chance."],
+ ["minireaper","Mini Reaper","drone",750,{atk:.15},["#9AA3B5","#6B7280","#FFC93C"],"+15% damage."],
+ ["scout","Scout Drone","drone",350,{xp:.08},["#E8EEF7","#9AA3B5","#4ADE80"],"+8% XP."],
+ ["ember","Ember the Dragon","dragon",1200,{atk:.2,crit:.02},["#B22234","#7E1414","#FFC93C"],"+20% damage, wider crits."],
+ ["frost","Frost Drake","dragon",1200,{def:3,xp:.1},["#38BDF8","#1D4ED8","#E0F2FE"],"3 less damage, +10% XP."],
+ ["wyrm","Storm Wyrm","dragon",1500,{atk:.15,cash:.15},["#6D28D9","#4C1D95","#FACC15"],"+15% damage and pesos."],
+ ["goo","Goo Gremlin","slime",200,{cap:.1},["#4ADE80","#166534","#FFFFFF"],"A friendly gremlin. +10% capture."],
+ ["hydro","Hydraulic Slime","slime",260,{find:1},["#F87171","#991B1B","#FFFFFF"],"Leaks $1 per right answer."],
+ ["boo","Ghost of Inspections Past","ghost",500,{crit:.03},["#E8EEF7","#9AA3B5","#111111"],"Haunts the IG. Wider crits."],
+ ["spectre","Spectre","ghost",700,{atk:.1,time:2},["#A5F3FC","#38BDF8","#0C4A6E"],"+10% damage, +2s boss timers."],
+ ["nugget","Nugget the Hamster","hamster",180,{xp:.05,find:1},["#E8B04A","#A16207","#FFF3D6"],"Tiny, mighty."],
+ ["biscuit","Biscuit","hamster",200,{cash:.08},["#F2F2F2","#C0C4CC","#FDE68A"],"+8% pesos."],
+ ["waddles","Waddles","penguin",350,{def:1,xp:.05},["#1A1A1A","#FFFFFF","#FFA500"],"Antarctic detachment volunteer."],
+ ["emperor","Emperor Penguin","penguin",600,{def:2,cash:.1},["#1E293B","#FFFFFF","#FACC15"],"Formal at all times."],
+ ["croaker","Croaker","frog",200,{time:2},["#4ADE80","#166534","#FACC15"],"+2s boss timers."],
+ ["dartfrog","Dart Frog","frog",450,{atk:.08,crit:.01},["#38BDF8","#1D4ED8","#111111"],"Small, dangerous."],
+ ["noodle","Noodle the Snake","snake",300,{crit:.02},["#4ADE80","#166534","#FF3B3B"],"Wider crits."],
+ ["viper","Pit Viper","snake",550,{atk:.12},["#A16207","#713F12","#FF3B3B"],"+12% damage."],
+ ["smokey","Smokey","bear",500,{def:3},["#5A3A22","#3A2214","#C9A27A"],"Only you can prevent mishaps."],
+ ["polar","Polar Bear","bear",700,{def:3,xp:.08},["#F2F2F2","#C0C4CC","#2B2B2B"],"Thule's finest. 3 less damage, +8% XP."]];
+NEWPET.forEach(([k,n,tpl,price,fxo,c,d])=>{PETS[k]={n,price,d,fx:fxo,tpl,c}});
+const petLine=k=>PETQ[k]?pick(PETQ[k]):pick(["*"+PETS[k].n+" looks ready for the next fight.*","*"+PETS[k].n+" nudges your diccionario. Study time.*","*"+PETS[k].n+" is fully mission capable.*"]);
+/* Gear: [key, name, slot, price, bonuses, description] */
+[["stapler","Heavy Duty Stapler","weapon",150,{atk:.18},"+18% damage. Staples bullets to the page."],["multitool","Multitool","weapon",260,{atk:.22,crit:.01},"+22% damage, wider crits."],
+ ["lmr","Land Mobile Radio","weapon",340,{atk:.25,time:2},"+25% damage, +2s boss timers. Calls in fire."],["wands","Marshalling Wands","weapon",380,{atk:.28,crit:.015},"+28% damage, wider crits."],
+ ["crashbar","Crash Recovery Bar","weapon",480,{atk:.35},"+35% damage."],["baton","Expandable Baton","weapon",550,{atk:.35,def:1},"+35% damage, 1 less damage taken."],
+ ["stylus","Smart Board Stylus","weapon",650,{atk:.38,xp:.05},"+38% damage, +5% XP."],["plasma","Plasma Cutter","weapon",700,{atk:.42,crit:.01},"+42% damage, wider crits."],
+ ["excalibur","Excalibur Pen","weapon",1500,{atk:.6,crit:.03},"+60% damage, much wider crits."],["railgun","Prototype Railgun","weapon",2000,{atk:.75,crit:.02},"+75% damage. Classified."],
+ ["kneepads","Knee Pads","armor",90,{def:1},"1 less damage per hit."],["eyepro","Ballistic Eyewear","armor",120,{def:1,crit:.005},"1 less damage, slightly wider crits."],
+ ["pcu","PCU Fleece","armor",150,{def:1,xp:.03},"1 less damage, +3% XP."],["goretex","Gore-Tex Parka","armor",280,{def:2,cash:.03},"2 less damage, +3% pesos."],
+ ["lpu","LPU Life Vest","armor",340,{def:2,time:2},"2 less damage, +2s boss timers."],["ghillwrap","Ghillie Wrap","armor",420,{def:2,cap:.1},"2 less damage, +10% capture."],
+ ["iotv","IOTV","armor",750,{def:5,xp:.03},"5 less damage, +3% XP."],["bombarmor","EOD Suit Armor","armor",1100,{def:8},"8 less damage per hit."],
+ ["exo","Exoskeleton Frame","armor",1300,{def:7,atk:.1},"7 less damage, +10% damage."],["aegis","Aegis Plate","armor",1800,{def:9,block:1},"9 less damage and blocks a hit every fight."],
+ ["rabbitfoot","Lucky Rabbit's Foot","charm",200,{crit:.015,find:1},"Wider crits, $1 per right answer."],["compass","Lensatic Compass","charm",240,{time:3},"+3s boss timers."],
+ ["creedcard","Airman's Creed Card","charm",260,{xp:.1,def:1},"+10% XP, 1 less damage."],["guidonpin","Guidon Pin","charm",300,{atk:.08,xp:.05},"+8% damage, +5% XP."],
+ ["oldtags","Grandpa's Dog Tags","charm",320,{xp:.12},"+12% XP."],["gremwhistle","Gremlin Whistle","charm",350,{cap:.2},"+20% capture chance."],
+ ["bronzestar","Bronze Star Replica","charm",380,{cash:.18},"+18% pesos."],["hourglass","Pocket Hourglass","charm",500,{time:5},"+5s boss timers."],
+ ["coinset","Coin Collection","charm",600,{cash:.2,xp:.1},"+20% pesos, +10% XP."],["chiefstar","Chief's Star","charm",1600,{xp:.25,cash:.25,crit:.02},"+25% XP and pesos, wider crits."]]
+ .forEach(([k,n,slot,price,fxo,d])=>{GEAR[k]={n,slot,price,d,fx:fxo}});
+/* Supplies: instant purchases (bundles, boosters, crates). Each runs once when bought. */
+const addI=(k,n)=>()=>{st.items[k]=(st.items[k]||0)+n};
+Object.assign(BOOSTS,{
+ coffee5:{n:"Tinto 5-pack",d:"5 Tintos (+15 HP each).",price:85,f:addI("coffee",5)},coffee12:{n:"Tinto case",d:"12 Tintos. Bulk rate.",price:190,f:addI("coffee",12)},
+ mre3:{n:"Arepa 3-pack",d:"3 Arepas (full heal).",price:160,f:addI("mre",3)},mre6:{n:"Arepa case",d:"6 Arepas.",price:300,f:addI("mre",6)},
+ intel3:{n:"Intel 3-pack",d:"3 Pistas.",price:105,f:addI("intel",3)},intel8:{n:"Intel stack",d:"8 Pistas.",price:260,f:addI("intel",8)},
+ hook5:{n:"Truco 5-pack",d:"5 Trucos.",price:105,f:addI("hook",5)},wing3:{n:"Xolo 3-pack",d:"3 Xolo calls.",price:90,f:addI("wingman",3)},
+ wing8:{n:"Xolo squad",d:"8 Xolo calls.",price:230,f:addI("wingman",8)},pass2:{n:"Special pass 2-pack",d:"2 streak savers.",price:110,f:addI("pass",2)},
+ pass5:{n:"Special pass 5-pack",d:"5 streak savers.",price:260,f:addI("pass",5)},net10:{n:"Capture net 10-pack",d:"10 nets.",price:250,f:addI("net",10)},
+ net25:{n:"Capture net crate",d:"25 nets.",price:560,f:addI("net",25)},mnet2:{n:"Master net pair",d:"2 Master nets.",price:560,f:addI("mnet",2)},
+ mnet5:{n:"Master net case",d:"5 Master nets.",price:1300,f:addI("mnet",5)},
+ xp25:{n:"Double XP orders (25)",d:"Next 25 right answers earn 2x XP.",price:160,f:()=>{st.boost.xp+=25}},xp50:{n:"Double XP orders (50)",d:"Next 50 right answers earn 2x XP.",price:290,f:()=>{st.boost.xp+=50}},
+ xp100:{n:"Double XP orders (100)",d:"Next 100 right answers earn 2x XP.",price:520,f:()=>{st.boost.xp+=100}},cash25:{n:"Pesos voucher (25)",d:"Next 25 right answers earn 2x pesos.",price:160,f:()=>{st.boost.cash+=25}},
+ cash50:{n:"Pesos voucher (50)",d:"Next 50 right answers earn 2x pesos.",price:290,f:()=>{st.boost.cash+=50}},cash100:{n:"Pesos voucher (100)",d:"Next 100 right answers earn 2x pesos.",price:520,f:()=>{st.boost.cash+=100}},
+ angel2:{n:"Guardian angel pair",d:"Two knockout saves.",price:340,f:()=>{st.boost.revive+=2}},angel5:{n:"Guardian angel squadron",d:"Five knockout saves.",price:800,f:()=>{st.boost.revive+=5}},
+ bait5:{n:"Gremlin bait (5)",d:"+25% catch chance on your next 5 throws.",price:110,f:()=>{st.boost.bait+=5}},bait15:{n:"Gremlin bait (15)",d:"+25% catch chance on your next 15 throws.",price:300,f:()=>{st.boost.bait+=15}},
+ care3:{n:"Care package 3-pack",d:"Open 3 care packages now.",price:220,f:()=>careN(3)},care10:{n:"Care package pallet",d:"Open 10 care packages now.",price:680,f:()=>careN(10)},
+ treat5b:{n:"Pet treat bag",d:"5 treats for your active pet ($90 back if none).",price:90,f:()=>{if(st.pets.on)st.pets.xp[st.pets.on]=(st.pets.xp[st.pets.on]||0)+5;else st.cash+=90}},
+ treat15:{n:"Pet treat barrel",d:"15 treats for your active pet ($250 back if none).",price:250,f:()=>{if(st.pets.on)st.pets.xp[st.pets.on]=(st.pets.xp[st.pets.on]||0)+15;else st.cash+=250}},
+ fieldhosp:{n:"Field hospital",d:"Full HP right now.",price:40,f:()=>{st.hp=maxHP()}},
+ starter:{n:"Starter kit",d:"2 Tinto, 1 Intel, 1 Hook, 1 Xolo, 2 nets.",price:120,f:()=>{addI("coffee",2)();addI("intel",1)();addI("hook",1)();addI("wingman",1)();addI("net",2)()}},
+ bosskit:{n:"Boss kit",d:"2 Arepas, 2 Intel, 2 Xolo calls.",price:260,f:()=>{addI("mre",2)();addI("intel",2)();addI("wingman",2)()}},
+ coupon:{n:"Mod coupon",d:"40% off your next Mod.",price:250,f:()=>{st.coupon=true}},
+ scratch:{n:"Pesos scratch card",d:"Scratch for $0 to $150.",price:30,f:()=>{const w=pick([0,0,5,10,20,25,40,60,150]);st.cash+=w;setTimeout(()=>toast(w?"Scratch card: you won $"+w+"!":"Scratch card: no luck this time."),300)}},
+ passxp:{n:"Horizonte Pass voucher",d:"+150 Horizonte Pass XP.",price:150,f:()=>{st.pass.xp=(st.pass.xp||0)+150}},
+ crateb:{n:"Bronze mystery crate",d:"2 random care package drops.",price:150,f:()=>careN(2)},
+ crates:{n:"Silver mystery crate",d:"A guaranteed rare drop (if any exclusives are left).",price:420,f:()=>{st.carePity=7;careN(1)}},
+ crateg:{n:"Gold mystery crate",d:"Two guaranteed rare drops plus a Master net.",price:900,f:()=>{st.carePity=7;careN(1);st.carePity=7;careN(1);st.items.mnet++}}});
+/* Style: more battle arenas, orb skins, and menu color schemes */
+Object.assign(ARENAS,{volcano:{n:"Volcanic range",price:350,d:"Lava glow and black rock."},jungle:{n:"Jungle airstrip",price:300,d:"Humid green canopy."},
+ storm:{n:"Thunderstorm",price:320,d:"Lightning over the flight line."},beach:{n:"Beach PT",price:260,d:"Sunrise surf and sand."},
+ synth:{n:"Synthwave grid",price:450,d:"Neon sunset, retro grid."},bunker:{n:"Underground bunker",price:380,d:"Concrete, red alert lights."},
+ moon:{n:"Lunar base",price:550,d:"Low gravity, high stakes."},canyon:{n:"Red canyon",price:330,d:"Desert mesas at noon."}});
+Object.assign(ORBSK,{emerald:{n:"Emerald",price:160,c:["#34d399","#10b981","#6ee7b7","#059669"]},ruby:{n:"Ruby",price:160,c:["#fb7185","#e11d48","#fda4af","#be123c"]},
+ sapphire:{n:"Sapphire",price:160,c:["#60a5fa","#2563eb","#93c5fd","#1d4ed8"]},amethyst:{n:"Amethyst",price:180,c:["#c084fc","#9333ea","#d8b4fe","#7e22ce"]},
+ citrus:{n:"Citrus",price:140,c:["#facc15","#fb923c","#a3e635","#fde047"]},ocean:{n:"Ocean",price:170,c:["#22d3ee","#0ea5e9","#2dd4bf","#38bdf8"]},
+ sunset:{n:"Sunset",price:190,c:["#f97316","#ec4899","#f59e0b","#a855f7"]},camo:{n:"Camo",price:150,c:["#a3b18a","#588157","#dad7cd","#8d9b6a"]},
+ rainbow:{n:"Rainbow",price:260,c:["#ef4444","#22c55e","#3b82f6","#eab308"]},mono:{n:"Monochrome",price:120,c:["#ffffff","#d4d4d4","#a3a3a3","#e5e5e5"]}});
+Object.assign(UITH,{forest:{n:"Forest ops",price:150,v:{bg:"#08130C",panel:"#102418",panel2:"#173122",line:"#2C5A3D",gold:"#9BE15D"}},
+ crimson:{n:"Crimson",price:150,v:{bg:"#14070A",panel:"#26101A",panel2:"#331622",line:"#5C2236",gold:"#FF5C7A"}},
+ royal:{n:"Royal purple",price:160,v:{bg:"#0D0718",panel:"#1A1030",panel2:"#24163F",line:"#3F2A6B",gold:"#C9A2FF"}},
+ ocean:{n:"Deep ocean",price:160,v:{bg:"#03121A",panel:"#08222F",panel2:"#0D2F40",line:"#16506B",gold:"#4FE3E3"}},
+ desert:{n:"Desert storm",price:150,v:{bg:"#1A1206",panel:"#2C1F0E",panel2:"#3A2A14",line:"#6B4E22",gold:"#FFB347"}},
+ arctic:{n:"Arctic",price:170,v:{bg:"#0A1220",panel:"#14223A",panel2:"#1C2E4C",line:"#36507A",gold:"#BFE6FF"}},
+ gold:{n:"Chief's gold",price:300,v:{bg:"#0F0C04",panel:"#1E180A",panel2:"#2A2210",line:"#5A4818",gold:"#FFD700"}}});
+/* Black Market: the exclusive looks above, plus discounted bulk deals on every supply */
+const BMX=[["tux","Tuxedo",500],["hawaii","Hawaiian shirt",350],["pcrown","Platinum crown",700],["nvg","Night vision goggles",420],["piratehat","Pirate hat",320],["ushanka","Fur ushanka",300]];
+/* Gear upgrades to Mk II and Mk III; pets level up from treats. Both scale their bonuses by +50% per level. */
+const gLv=k=>st.gear.lv[k]||1,pLv=k=>1+Math.min(2,Math.floor((st.pets.xp[k]||0)/3));
+const MK=["","","Mk II","Mk III"];const gname=k=>GEAR[k].n+(gLv(k)>1?" "+MK[gLv(k)]:"");
+const upCost=k=>Math.round(GEAR[k].price*.8*gLv(k)),TREAT=20;
+function fx(){const o={atk:0,def:0,crit:0,cash:0,xp:0,time:0,block:0,find:0,cap:0};if(st.fr)Object.values(st.fr).forEach(f=>{if((f.h||0)>=10){o.xp+=.02;o.cash+=.02}});const dc=Object.keys(st.dex).length;if(dc>=4)o.xp+=.05;if(dc>=8)o.cash+=.1;if(dc>=13)o.crit+=.02;
+  const add=(d,lv)=>{if(!d||!d.fx)return;const s=1+.5*(lv-1);Object.entries(d.fx).forEach(([a,v])=>o[a]+=a==="block"?lv:a==="def"||a==="find"||a==="time"?Math.round(v*s):v*s)};
+  Object.values(st.gear.eq).forEach(k=>GEAR[k]&&add(GEAR[k],gLv(k)));if(PETS[st.pets.on])add(PETS[st.pets.on],pLv(st.pets.on));return o}
+/* Decorations: one time milestone awards shown in the Menu. */
+const DECOS=[
+ {id:"afam",n:"Air and Space Achievement Medal",d:"Answer 250 questions right",ok:()=>Object.values(st.seen).reduce((a,s)=>a+(s.r||0),0)>=250,cash:100,c:["#2E5E9E","#FFFFFF"]},
+ {id:"gcm",n:"Good Conduct Medal",d:"Study 7 days in a row",ok:()=>(st.streak.n||0)>=7,cash:150,c:["#B22234","#FFFFFF"]},
+ {id:"afcm",n:"Air and Space Commendation Medal",d:"Earn 8 medals",ok:()=>ribbons()>=8,cash:200,c:["#1E7B3A","#FFC93C"]},
+ {id:"dfc",n:"Distinguished Flying Cross",d:"Land 50 critical hits",ok:()=>(st.crits||0)>=50,cash:200,c:["#1D3E8C","#B22234"]},
+ {id:"bsm",n:"Bronze Star Medal",d:"Redeem 25 missed questions in Bodega 13",ok:()=>st.gaunt.redeemed>=25,cash:250,c:["#B22234","#1D3E8C"]},
+ {id:"am",n:"Airman's Medal",d:"Cash out a Bodega 13 run at 4.0x or higher",ok:()=>!!st.gaunt.big,cash:250,c:["#1D3E8C","#FFC93C"]},
+ {id:"msm",n:"Meritorious Service Medal",d:"Score 90 or higher at the El Examen",ok:()=>st.boards.some(b=>b.pct>=90),cash:300,c:["#8B1A2B","#FFFFFF"]},
+ {id:"ss",n:"Silver Star",d:"Beat 5 bosses with 3 stars",ok:()=>Object.values(st.boss).filter(v=>v>=3).length>=5,cash:400,c:["#1D3E8C","#FFFFFF"]}
+];
+const medalSVG=(d,on)=>`<svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true" style="opacity:${on?1:.2};flex:none"><rect width="34" height="20" fill="${d.c[0]}"/><rect x="14" width="6" height="20" fill="${d.c[1]}"/><rect x="4" width="2" height="20" fill="${d.c[1]}"/><rect x="28" width="2" height="20" fill="${d.c[1]}"/></svg>`;
+function checkDecos(){DECOS.forEach(d=>{if(!st.decos.includes(d.id)&&d.ok()){st.decos.push(d.id);setTimeout(()=>{toast("Decorated: "+d.n+"! +$"+d.cash);sfx.rank();gainCash(d.cash)},1500)}})}
+function fxText(f){const t=[];if(f.atk)t.push("+"+Math.round(f.atk*100)+"% damage");if(f.crit)t.push("wider crits");if(f.def)t.push("-"+f.def+" damage taken");if(f.block)t.push("pet blocks "+f.block+" hit"+(f.block>1?"s":"")+" per fight");if(f.cash)t.push("+"+Math.round(f.cash*100)+"% pesos");if(f.xp)t.push("+"+Math.round(f.xp*100)+"% XP");if(f.find)t.push("+$"+f.find+" per right answer");if(f.time)t.push("+"+f.time+"s on boss timers");if(f.cap)t.push("+"+Math.round(f.cap*100)+"% capture chance");return t.length?t.join(" · "):"No bonuses yet. La Tienda sells gear and pets."}
+function toggleEquip(code){const[t,k]=code.split(":");
+  if(t==="g"){const sl=GEAR[k].slot;st.gear.eq[sl]=st.gear.eq[sl]===k?"":k}
+  if(t==="p"){st.pets.on=st.pets.on===k?"":k;if(st.pets.on)placePet()}
+  if(t==="l"){if(LOOKS[k].t==="uni")st.look.uni=k;else st.look.hat=k}
+  if(t==="s")st.look.skin=+k;
+  if(t==="th")st.theme.map=k;
+  if(t==="ui"){st.theme.ui=k;applyUI()}
+  if(t==="ar")st.arena=k;
+  if(t==="or")st.orbs=k;
+  save();tone(600,.05)}
+/* ================= ENGAGEMENT: readiness, hot streak, duty calendar, rival, coins, wheel ================= */
+const itemScore=id=>{const h=st.hist[id];if(!h)return .25;let c=0;for(const x of h)c+=+x;return c/h.length};
+/* Strict readiness: only hand-written multiple choice counts (flashcards don't), scored on your last 3 tries; unseen questions count as a 25% guess.
+   Judgment uses your FIRST try on each scenario only (repeats can't inflate it); unseen scenarios count as 25%. Only honest boards (v2) from the last 3 days blend in. */
+const mcqOf=ch=>ITEMS.filter(i=>i.ch===ch&&i.kind==="m"&&!i.off);
+function chReady(ch){const its=mcqOf(ch);return its.length?its.reduce((a,i)=>a+itemScore(i.id),0)/its.length:0}
+const sjtReady=()=>SJT.reduce((a,s)=>a+(st.sjtFirst[s.id]!=null?st.sjtFirst[s.id]:.25),0)/SJT.length;
+function coverage(){const its=ITEMS.filter(i=>i.kind==="m"&&!i.off&&ROUTE.includes(i.ch)&&i.ch);return its.filter(i=>st.hist[i.id]).length/its.length}
+/* Knowledge covers all 24 chapters, each weighted by its ADTC sections (A 0.6, B 1, C 1.2): battles for the 15 core chapters, raids for the rest. */
+function readiness(){const tw=ALLCH.reduce((a,c)=>a+(CHW[c]||1),0);const k=ALLCH.reduce((a,c)=>a+knowReady(c)*(CHW[c]||1),0)/tw;let p=(k*60+sjtReady()*20)/80*100;
+  const rb=st.boards.filter(b=>b.v>=2&&dayDiff(b.d,today())<=3).slice(-2);if(rb.length)p=p*.5+rb.reduce((a,b)=>a+b.pct,0)/rb.length*.5;return Math.round(p)}
+const hotMult=()=>{const lk=st.mods?(st.mods.own.includes("luckystreak2")&&!st.mods.off.includes("luckystreak2")?2:st.mods.own.includes("luckystreak")&&!st.mods.off.includes("luckystreak")?1:0):0;return st.hot>=(lk>=2?15:25)?2:st.hot>=(lk>=2?7:10)?1.5:st.hot>=(lk?3:5)?1.2:1};
+function hotTick(ok){if(ok){st.hot=(st.hot||0)+1;st.hotBest=Math.max(st.hotBest||0,st.hot);if([5,10,25,50,100].includes(st.hot)){setTimeout(()=>popText("HOT STREAK "+st.hot+"! XP x"+hotMult(),"var(--bad)"),250);sfx.crit()}}
+  else{if(modOn("freeze")&&(st.hot||0)>0&&(st.freezeD===today()?st.freezeN||0:0)<modLv("freeze")){st.freezeN=st.freezeD===today()?(st.freezeN||0)+1:1;st.freezeD=today();const h=st.hot;setTimeout(()=>{toast("Streak Freeze saved your "+h+" hot streak. It recharges tomorrow.");popText("STREAK FROZEN","var(--sky)")},300);return}
+    const hb=st.hot||0;if(hb>=5)setTimeout(()=>toast("Hot streak broken at "+hb+". Start a new one."),300);st.hot=0}}
+const DUTY_N=10;
+const DUTY=[{t:"$30",f:()=>gainCash(30)},{t:"$40 + 2 Tinto",f:()=>{gainCash(40);st.items.coffee+=2}},{t:"$50 + Pista",f:()=>{gainCash(50);st.items.intel++}},{t:"$60 + Special pass",f:()=>{gainCash(60);st.items.pass++}},
+ {t:"Care package",f:()=>{const r=openCare();setTimeout(()=>toast("Care package: "+r.t),2800)}},{t:"$100 + Arepa",f:()=>{gainCash(100);st.items.mre++}},{t:"$200 + 2 Arepa + Xolo",f:()=>{gainCash(200);st.items.mre+=2;st.items.wingman++}}];
+const dutyIdx=()=>((st.streak.n||1)-1)%7;
+function dutyCheck(){if(st.day.ans>=DUTY_N&&st.dutyDay!==today()){st.dutyDay=today();const d=DUTY[dutyIdx()];d.f();save();setTimeout(()=>{toast("Reported for duty, streak day "+(st.streak.n||1)+": "+d.t+"!");sfx.cash()},700)}}
+function rivalScore(){if(!st.rival)st.rival={start:today(),beat:0};return Math.min(93,70+Math.max(0,dayDiff(st.rival.start,today()))*4)}
+function coinCheck(ch){if(!ch||st.coins.includes(ch))return;if(chReady(ch)>=.9){st.coins.push(ch);setTimeout(()=>{toast("Challenge coin earned: Ch "+ch+" "+CHN[ch]+"! +$100");sfx.rank();confetti();gainCash(100)},900)}}
+const coinSVG=(ch,on)=>{const[a,b]=RIBCOL[ch];return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="opacity:${on?1:.18}"><circle cx="22" cy="22" r="20" fill="${b}"/><circle cx="22" cy="22" r="16" fill="${a}"/><text x="22" y="27" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="10" fill="${b}">${ch}</text></svg>`};
+const WHEEL=[{t:"$25",w:22,f:()=>gainCash(25)},{t:"$50",w:20,f:()=>gainCash(50)},{t:"$100",w:12,f:()=>gainCash(100)},{t:"2 Pistas",w:12,f:()=>{st.items.intel+=2}},{t:"Arepa",w:10,f:()=>{st.items.mre++}},{t:"Special pass",w:8,f:()=>{st.items.pass++}},
+ {t:"Care package",w:10,f:()=>{const r=openCare();setTimeout(()=>toast("Care package: "+r.t),400)}},{t:"Pet treat",w:3,f:()=>{if(st.pets.on)st.pets.xp[st.pets.on]=(st.pets.xp[st.pets.on]||0)+1;else gainCash(40)}},{t:"JACKPOT $500",w:3,f:()=>{gainCash(500);confetti()}}];
+function spinWheel(){if(st.day.spun||st.day.claimed.length<3)return;st.day.spun=true;save();const tot=WHEEL.reduce((a,x)=>a+x.w,0);let r=Math.random()*tot,win=WHEEL[0];for(const x of WHEEL){if((r-=x.w)<0){win=x;break}}
+  const d=document.createElement("div");d.className="overlay";d.innerHTML=`<div class="win stack" style="max-width:340px;width:100%;text-align:center;align-items:center"><div class="lbl">La Ruleta</div><div class="pix" id="wh" style="font-size:15px;min-height:56px;display:grid;place-items:center;color:var(--gold)">...</div><button class="btn gold wide" id="whok" disabled>Spinning...</button></div>`;document.body.appendChild(d);
+  let i=0,delay=50;const el=d.querySelector("#wh");(function step(){el.textContent=WHEEL[i++%WHEEL.length].t;tone(500+(i%5)*80,.03);delay*=1.13;if(delay<480)return setTimeout(step,delay);
+const TITLES=[{id:"rookie",n:"Rookie",how:"Everyone starts here",ok:()=>true},{id:"medic",n:"Clinic Regular",how:"Heal 10 wounds",ok:()=>(st.healTotal||0)>=10},{id:"fire",n:"On Fire",how:"Hit a 25 answer hot streak",ok:()=>(st.hotBest||0)>=25},
+ {id:"shark",n:"Tiburón de la Bodega",how:"Cash out $300 or more in Bodega 13",ok:()=>st.gaunt.best>=300},{id:"wrangler",n:"Gremlin Wrangler",how:"Catch 5 gremlins",ok:()=>(st.capTotal||0)>=5},{id:"rod",n:"Lightning Rod",how:"Score 300 in a Lightning round",ok:()=>(st.best.bolt||0)>=300},
+ {id:"hunter",n:"Bounty Hunter",how:"Finish all 3 bounties in one day",ok:()=>!!(st.bnt&&st.bnt.done.length>=3)||!!st.hunter},{id:"elite",n:"Elite Slayer",how:"Beat 3 Elite bosses",ok:()=>Object.keys(st.elite).length>=3},
+ {id:"dex",n:"Dex Master",how:"Fill all 13 Dex entries",ok:()=>Object.keys(st.dex).length>=13},{id:"ninety",n:"Listo para Medellín",how:"Score 90+ on an honest Examen",ok:()=>st.boards.some(b=>b.v===2&&b.pct>=90)}];
+const titleName=()=>(TITLES.find(t=>t.id===st.title)||TITLES[0]).n;
+function checkQuests(){checkDecos();bountyTick();if(st.bnt&&st.bnt.done.length>=3)st.hunter=1;QUESTS.forEach(q=>{if(!st.quests.includes(q.id)&&q.ok()){st.quests.push(q.id);setTimeout(()=>{toast("Quest complete: "+q.t+". +$"+q.cash+" and "+q.item[1]+" "+ITEMDEF[q.item[0]].n);sfx.cash();gainCash(q.cash);st.items[q.item[0]]+=q.item[1];save()},900)}});save()}
+
+/* ================= QUESTION BUILDER ================= */
+const shapeOf=a=>({num:/\d/.test(a),money:/\$/.test(a),words:a.split(/\s+/).length,len:a.length});
+/* Recall mode: number answers get typed instead of picked. Units don't matter, only the numbers. */
+const nums=s=>(String(s).replace(/,(?=\d{3})/g,"").match(/\d+(\.\d+)?/g)||[]).map(Number);
+const recallable=it=>it.kind==="c"&&/^\$?\d[\d,.]*\b/.test(it.a)&&it.a.length<30;
+/* Hand-written wrong answers for every flashcard: same kind of answer as the right one (sibling terms, near-miss numbers, swapped orders), each wrong per AFH 1. */
+const MODS={
+ secondwind:{n:"Second Wind",price:400,d:"Your first miss in each battle doesn't break your combo or overdrive."},
+ medkit:{n:"Field Medic Kit",price:350,d:"Every right answer in battle heals 2 HP."},
+ overcharge:{n:"Overcharge Core",price:500,d:"Overdrive fires after 4 right in a row instead of 5."},
+ quickdraw:{n:"Quick Draw",price:450,d:"Answer right within 6 seconds of the question appearing: +50% damage and +4 XP."},
+ comeback:{n:"Comeback Kid",price:300,d:"Below 30% HP, your strikes hit 60% harder."},
+ combo:{n:"Combo Amplifier",price:550,d:"Combo XP keeps climbing to a 10 streak instead of capping at 5."},
+ scholar:{n:"Scholar's Lens",price:350,d:"Typed recall answers earn 3x bonus XP, and every Mirror question you beat pays $5."},
+ clover:{n:"Four-Leaf Clover",price:600,d:"Each right answer has a 10% chance to drop a free supply."},
+ freeze:{n:"Streak Freeze",price:500,d:"Once a day, a miss doesn't break your hot streak."},
+ raider:{n:"Reading Multiplier",price:400,d:"Lectura blanks pay double, and perfect passages pay $15."},
+ hunter:{n:"Bounty Hunter",price:450,d:"Range gremlins pay 3x pesos, and you get +10% capture chance."},
+ dice:{n:"Double or Nothing",price:300,d:"After a battle, 80%+ first-try accuracy doubles its pesos. Under 60% costs a quarter of it."}};
+const MODC={secondwind:"#38bdf8",medkit:"#4ade80",overcharge:"#facc15",quickdraw:"#f472b6",comeback:"#f87171",combo:"#fb923c",scholar:"#a78bfa",clover:"#4ade80",freeze:"#a5f3fc",raider:"#fbbf24",hunter:"#f87171",dice:"#e879f9"};
+Object.assign(MODS,{
+ siphon:{n:"Siphon Strike",price:450,d:"Critical hits heal 5 HP."},
+ steady:{n:"Steady Hands",price:350,d:"The strike timing bar moves 40% slower, so crits are easier to land."},
+ autoaim:{n:"Auto Aim",price:400,d:"With Quick strikes on, every hit lands as a Great hit instead of a plain one."},
+ recon:{n:"Recon Drone",price:500,d:"The first question of every battle starts with one wrong answer crossed out."},
+ hype:{n:"Hype Man",price:350,d:"Every 10 answer combo pays a $15 bonus."},
+ bossbreaker:{n:"Boss Breaker",price:600,d:"+25% damage against bosses and Elites."},
+ treasure:{n:"Treasure Sense",price:450,d:"Golden Gremlins (triple pesos) show up twice as often."},
+ netsaver:{n:"Net Saver",price:300,d:"A failed capture has a 50% chance to give your net back."},
+ clinicpass:{n:"Clinic Pass",price:400,d:"Healing a wound for good pays double XP and pesos."},
+ passboost:{n:"Pass Booster",price:500,d:"+25% Horizonte Pass progress from every XP you earn."},
+ coffeemaker:{n:"Greca",price:300,d:"A free Tinto every day on your first visit."},
+ rested:{n:"Rested XP",price:450,d:"Your first 20 answers each day earn +50% XP on strikes."},
+ bigbounty:{n:"Big Game Hunter",price:550,d:"Elite boss wins pay double rewards."},
+ luckystreak:{n:"Lucky Streak",price:400,d:"Hot streak XP bonuses start at 3 in a row instead of 5."}});
+/* Mk II and Mk III tiers: each needs the tier below it and makes the same mechanic stronger */
+const MODTIER={secondwind:["2 misses forgiven per battle","3 misses forgiven per battle"],medkit:["heals 4 HP per right answer","heals 6 HP per right answer"],
+ overcharge:["Overdrive after 3 in a row","Overdrive after 3, and it hits 4x instead of 3x"],quickdraw:["8 second window","10 second window"],
+ comeback:["kicks in below 40% HP","kicks in below 50% HP"],combo:["combo XP climbs to 15","combo XP climbs to 20"],
+ scholar:["4x recall XP, $8 per Mirror win","5x recall XP, $12 per Mirror win"],clover:["15% drop chance","20% drop chance"],
+ freeze:["2 saves a day","3 saves a day"],raider:["3x reading pay, $25 perfect passages","4x reading pay, $35 perfect passages"],
+ hunter:["4x range pesos, +15% capture","5x range pesos, +20% capture"],dice:["doubles at 75%+","doubles at 70%+"]};
+/* Mk IV and V for the originals, Mk II and III for the newer mechanics */
+[["secondwind","4 misses forgiven per battle","5 misses forgiven per battle"],["medkit","heals 8 HP per right answer","heals 10 HP per right answer"],["overcharge","Overdrive after 3, and it hits 5x","Overdrive after just 2, and it hits 5x"],
+ ["quickdraw","12 second window","14 second window"],["comeback","kicks in below 60% HP","kicks in below 70% HP"],["combo","combo XP climbs to 25","combo XP climbs to 30"],["scholar","6x recall XP, $16 per Mirror win","7x recall XP, $20 per Mirror win"],
+ ["clover","25% drop chance","30% drop chance"],["freeze","4 saves a day","5 saves a day"],["raider","5x reading pay, $45 perfect passages","6x reading pay, $55 perfect passages"],["hunter","6x range pesos, +25% capture","7x range pesos, +30% capture"],["dice","doubles at 65%+","doubles at 60%+"]]
+ .forEach(([b,d4,d5])=>MODTIER[b].push(d4,d5));
+Object.assign(MODTIER,{siphon:["crits heal 10 HP","crits heal 15 HP"],steady:["timing bar 80% slower","timing bar 120% slower"],autoaim:["quick strikes have a 30% crit chance","quick strikes always crit"],
+ recon:["the first 2 questions get a wrong answer crossed out","the first 3 questions get one crossed out"],hype:["$30 per 10 answer combo","$45 per 10 answer combo"],bossbreaker:["+50% damage against bosses","+75% damage against bosses"],
+ treasure:["Golden Gremlins 3x as often","Golden Gremlins 4x as often"],netsaver:["75% chance to recover the net","failed throws always give the net back"],clinicpass:["triple wound-heal rewards","quadruple wound-heal rewards"],
+ passboost:["+50% Horizonte Pass progress","+75% Horizonte Pass progress"],coffeemaker:["2 free Tintos a day"],rested:["bonus on your first 40 answers a day","bonus on your first 60 answers a day"],
+ bigbounty:["triple Elite rewards","quadruple Elite rewards"],luckystreak:["hot streak bonuses at 3, 7, and 15"]});
+/* Learning mods: 20 new lines with Mk II to V, built around Power Drills, Quiz Night, and the East District modes */
+[["drillpay","Drill Pay",300,lv=>"$"+3*lv+" per right answer in Power Drills"],["lockbonus","Lock Smith",350,lv=>"$"+10*lv+" every time a question locks in"],
+ ["comboking","Combo King",400,lv=>"+"+lv+" XP per combo step in Power Drills"],["quizhost","Prime Time",350,lv=>"+"+25*lv+"% Quiz Night payout"],
+ ["quizdd","Double Down",300,lv=>"Daily Double bets go $"+200*lv+" higher"],["nightowl","Night Owl",250,lv=>"$"+20*lv+" for every Lights Out"],
+ ["earlybird","Early Bird",250,lv=>"+"+50*lv+"% Reveille XP"],["assessor","Assessor",300,lv=>"+"+3*lv+" XP per right answer in assessments and weak-spot drills"],
+ ["briefer","Briefer",300,lv=>"+"+30*lv+"% Briefing Room XP"],["survivor","Second Breath",400,lv=>"Survival hearts come back every "+(8-Math.min(3,lv))+" right in a row"],
+ ["extraheart","Kevlar Heart",600,lv=>"+"+Math.floor((lv+1)/2)+" Survival heart"+(lv>=3?"s":"")],["timebank","Timekeeper",300,lv=>"+"+2*lv+" seconds per Survival question"],
+ ["survpay","Hazard Pay",350,lv=>"+"+30*lv+"% Survival payout"],["shockpay","Hard Lessons",300,lv=>"$"+25*lv+" when you fix a sure-and-wrong miss"],
+ ["tutor","Good Student",200,lv=>"$"+10*lv+" every time someone in the barrio teaches you"],["scoutluck","Scout Sense",300,lv=>"Scout misses keep your combo, and scouts pay +"+2*lv+" XP"],
+ ["chestluck","Quartermaster",400,lv=>"+"+3*lv+"% jackpot chest chance after drills"],["reportin","Report In",250,lv=>"$"+10*lv+" on your first Power Drill each day"],
+ ["momentum","Momentum",350,lv=>"$"+15*lv+" per drill-streak day after each drill (up to 5 days)"],["mxbonus","Mission Focus",400,lv=>"+$"+40*lv+" when you finish the daily lock-in mission"]]
+ .forEach(([k,n,price,f])=>{const d1=f(1);MODS[k]={n,price,d:d1[0].toUpperCase()+d1.slice(1)+"."};MODTIER[k]=[2,3,4,5].map(lv=>f(lv))});
+const ROMAN=["","","II","III","IV","V"],TIERX=[0,1,2,3.5,5.5,8];
+const DOCS={
+ chain:{n:"Chain of Command",d:"+3 damage for every right answer in a row this fight."},interleave:{n:"Interleaver",d:"+60% damage when a question comes from a different chapter than the last one."},
+ weakpoint:{n:"Weak Point Doctrine",d:"Questions from your 3 weakest chapters deal double damage."},glass:{n:"Glass Cannon",d:"Deal double damage. Take 50% more."},
+ first:{n:"First Strike",d:"Your first right answer each fight deals triple damage."},medic:{n:"Combat Medic",d:"Every right answer heals 3 HP."},
+ ironclad:{n:"Ironclad",d:"Take 40% less damage."},qm:{n:"Quartermaster",d:"+2 gold per right answer."},
+ speed:{n:"Speed Run",d:"A right answer within 5 seconds deals +80% damage."},overtime:{n:"Overtime",d:"Every 4th right answer in a fight is a critical (x3)."},
+ ward:{n:"Mirror Ward",d:"Your first wrong answer each fight does no damage to you."},numbers:{n:"Numbers Game",d:"Questions with a number in the answer deal double damage."},
+ veteran:{n:"Veteran",d:"+3 damage for every fight won this run."},hoarder:{n:"Hoarder",d:"+1 damage for every 15 gold you hold."},
+ laststand:{n:"Last Stand",d:"Below 30% HP, deal double damage."},recon:{n:"Recon",d:"The first question of each fight has one wrong answer crossed out."},
+ vamp:{n:"Vampiric",d:"Critical hits heal 8 HP."},discipline:{n:"Discipline",d:"Win a fight with zero misses: heal 15 HP and +10 gold."},
+ tempo:{n:"Tempo",d:"+4% damage for every question answered this run, up to +100%."},blessing:{n:"Chaplain's Blessing",d:"+25 max HP right away, and heal to full."}};
+const PERKS={hp:{n:"Field conditioning",d:"+10 max HP at the start of every run.",cost:[3,6,9]},gold:{n:"Advance pay",d:"+30 starting gold.",cost:[4,8]},
+ startdoc:{n:"Doctrine in your pocket",d:"Start every run with a random Doctrine.",cost:[10]},choice:{n:"Wider options",d:"Choose from 4 Doctrines instead of 3.",cost:[12]},
+ reroll:{n:"Second opinion",d:"One free Doctrine reroll per run.",cost:[8]},rest:{n:"Better racks",d:"Rest sites heal 60% instead of 40%.",cost:[6]}};
+const SPF=9;let sp=null;
+const spHas=k=>sp&&sp.docs.includes(k);
+const weak3=()=>ROUTE.filter(c=>c).sort((a,b)=>knowReady(a)-knowReady(b)).slice(0,3);
+const spPool=()=>ITEMS.filter(i=>!i.off&&i.ch&&(i.kind==="m"||(i.wrong&&i.wrong.length))&&!/^(yes|no)$/i.test(i.a));
+function spPick(n,mode){const w3=weak3(),pool=spPool();let src=pool;
+  if(mode==="elite")src=pool.filter(i=>w3.includes(i.ch)||st.w[i.id]);if(mode==="boss")src=pool.filter(i=>w3.includes(i.ch)||st.w[i.id]||(st.hist[i.id]||"").endsWith("0"));if(src.length<n)src=pool;
+  return src.map(i=>({i,w:(1.2-itemScore(i.id))+Math.random()})).sort((a,b)=>b.w-a.w).slice(0,n*3).map(x=>x.i).sort(()=>Math.random()-.5).slice(0,n)}
+function spChoices(f){if(f===SPF)return["boss"];if(f===SPF-1)return["rest"];if(f===5)return["treasure"];if(f===1)return["fight","event"];return shuffle(["fight","elite","event","shop","fight","rest"]).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3)}
+const NODE={fight:["Fight","Mixed questions from every chapter. Gold."],elite:["Elite","Your weakest chapters and wounds. Gold plus a Doctrine."],event:["? Unknown","Could be anything."],
+ shop:["Supply tent","Spend gold on Doctrines and healing."],rest:["Rest site","Heal, or train for more max HP."],treasure:["Treasure","A free Doctrine."],boss:["The Gremlin General","The final exam of the Spire."]};
+function startSpire(){const P=st.spire.perks;const mh=60+10*(P.hp||0);sp={f:1,hp:mh,maxhp:mh,gold:20+30*(P.gold||0),docs:[],qn:0,wins:0,elites:0,lastCh:null,rerolls:P.reroll?1:0,phase:"map",choices:spChoices(1),log:[]};
+  if(P.startdoc){sp.docs.push(pick(Object.keys(DOCS).filter(k=>k!=="blessing")))}st.spire.runs++;save();sfx.enc();openScreen(renderSpire)}
+function spOffer(n){return shuffle(Object.keys(DOCS).filter(k=>!sp.docs.includes(k))).slice(0,n||(3+(st.spire.perks.choice?1:0)))}
+function spTaunt(){const s=st.spire,w=weak3()[0],dl=dayDiff(today(),TEST);
+  if(s.wins>0)return `You've beaten me ${s.wins} time${s.wins>1?"s":""}. Doesn't matter. Medellín is in ${dl>0?dl+" days":"hours"}, and ${chNm(w)} is still your weakest chapter.`;
+  if(s.runs>1)return `Run number ${s.runs}. Back again? Last time you fell on floor ${s.lastFloor||1}. ${chNm(w)} is your weak spot, and I know it.`;
+const VEH={walk:{n:"On foot",price:0,dur:150,d:"Standard issue boots."},
+ skate:{n:"Skateboard",price:180,dur:115,d:"Kickflip to the Clinic. About 25% faster than walking."},
+ bike:{n:"Base bike",price:250,dur:100,d:"Beach cruiser with a basket. A third faster."},
+ scooter:{n:"Electric scooter",price:400,dur:92,d:"Zippy and quiet."},
+ segway:{n:"SF Segway",price:550,dur:88,d:"The Security Forces patrol special."},
+ golf:{n:"Golf cart",price:650,dur:80,d:"Don Hernán's ride. Almost twice as fast."},
+ tug:{n:"Flight line tug",price:800,dur:76,d:"Tows aircraft, tows you. Rolls through tall grass without stirring up gremlins.",glide:true},
+ hover:{n:"Hoverboard",price:1200,dur:66,d:"Floats over tall grass: no gremlin ambushes while you ride.",glide:true},
+const FRIENDS={lee:{role:"Emily's aunt",ch:5,fav:"coffee",look:"coveralls"},torres:{role:"Emily's brother",ch:12,fav:"intel",look:"cyber"},brooks:{role:"Officer at the base",ch:11,fav:"mre",look:"sfberet"},
+ shah:{role:"Neighbor",ch:1,fav:"hook",look:"wheelg"},rollins:{role:"Taxista",ch:15,fav:"coffee",look:"turnout"},walsh:{role:"Pilot",ch:11,fav:"wingman",look:"pilotlid"},
+ mensah:{role:"Salsa teacher",ch:9,fav:"mre",look:"tracksuit"},cole:{role:"Deacon",ch:22,fav:"pass",look:"honor"},zhao:{role:"Radio host",ch:15,fav:"hook",look:"slicker"},
+ ortiz:{role:"Chef",ch:19,fav:"coffee",look:"chefhat"},grant:{role:"Nurse",ch:17,fav:"intel",look:"scrubs"},hale:{role:"Historian",ch:14,fav:"coffee",look:"a2"},
+ boone:{role:"Your girlfriend",ch:0,fav:"coffee",look:"boonie"},rivera:{role:"Parcero",ch:12,fav:"intel",look:"sqcap"},okafor:{role:"Emily's dad",ch:19,fav:"mre",look:"wheel"},
+ marsh:{role:"La Cafetería",ch:12,fav:"hook",look:"bibs"},hayes:{role:"Doctor",ch:17,fav:"mre",look:"hazmat"},ruiz:{role:"Priest",ch:22,fav:"pass",look:"doolittle"},
+ tate:{role:"Spanish teacher",ch:9,fav:"hook",look:"goggles"},bell:{role:"Emily's grandmother",ch:8,fav:"coffee",look:"chiefmess"},vega:{role:"Rival cousin",ch:14,fav:"wingman",look:"redfs"},
+ vet:{role:"Emily's uncle",ch:24,fav:"coffee",look:"woodland"},kennel:{role:"Pet aisle",ch:5,fav:"net",look:"kevlar"},cook:{role:"Your sergeant",ch:11,fav:"mre",look:"pthoodie"}};
+const MILES=[[2,"$40"],[4,"3 Pistas"],[6,"Their exclusive look"],[8,"A Master net and 2 care packages"],[10,"Best friend: +2% XP and pesos forever"]];
+const frOf=id=>{if(!st.fr[id])st.fr[id]={h:0,m:[]};return st.fr[id]};
+function frGain(id,n){const f=frOf(id),h0=f.h;f.h=Math.min(10,f.h+n);const N=NPCS.find(x=>x.id===id),F=FRIENDS[id]||{};
+  MILES.forEach(([lv,txt])=>{if(f.h>=lv&&h0<lv&&!f.m.includes(lv)){f.m.push(lv);
+    if(lv===2)st.cash+=40;if(lv===4)st.items.intel+=3;if(lv===6){if(F.look&&LOOKS[F.look]&&!st.look.own.includes(F.look))st.look.own.push(F.look);else st.cash+=200}
+    if(lv===8){st.items.mnet++;careN(2)}setTimeout(()=>{toast((N?N.n:"Friend")+" "+lv+" hearts: "+(lv===6&&F.look&&LOOKS[F.look]?LOOKS[F.look].n+" added to your Locker":txt)+"!");sfx.rank();if(lv>=6)confetti()},400)}});
+  save();return f.h-h0}
+let frNow=null,frQuiz=null;
+function renderFriend(){const n=frNow,F=FRIENDS[n.id]||{role:"Vecino",ch:pick(ROUTE.filter(c=>c)),fav:"coffee"},f=frOf(n.id),t=today();
+  if(f.chat!==t){f.chat=t;frGain(n.id,1);f.chatNew=true}
+  const hearts=Array.from({length:10},(_,i)=>`<span style="color:${i<f.h?"#F87171":"var(--line)"};font-size:18px">♥</span>`).join("");
+  const gifts=["coffee","mre","intel","hook","wingman","pass","net","mnet"].filter(k=>st.items[k]>0);
+  const Q=frQuiz;
+  view.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:14px">${esc(n.n)}</h1><button class="btn sm" id="frx">Back to the barrio</button></div>
+   <div class="win" style="display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center"><canvas id="frcv" width="20" height="20" style="width:80px;height:80px;image-rendering:pixelated;background:var(--panel2);border-radius:4px"></canvas>
+    <div class="stack" style="gap:4px;min-width:0"><div class="lbl">${esc(F.role)} &middot; Ch ${F.ch} ${esc(chNm(F.ch))}</div><div>${hearts}</div><div class="small muted">${f.h>=10?"Best friends.":f.h+"/10 hearts"}${f.chatNew?" &middot; +1 for stopping by today":""}</div></div></div>
+   ${Q?`<div class="win stack"><div class="lbl">${esc(n.n.split(" ").pop())} quizzes you</div><div class="slab">${esc(Q.q.q)}</div><div class="opts">${Q.q.opts.map((o,k)=>{let c="";if(Q.ans!=null){if(o.ok)c="ok";else if(k===Q.ans)c="no"}return `<button class="opt ${c}" data-fq="${k}" ${Q.ans!=null?"disabled":""}><span class="k">${"ABCD"[k]}</span><span>${esc(o.t)}</span></button>`}).join("")}</div>${Q.ans!=null?`<div class="why ${Q.q.opts[Q.ans].ok?"ok":"no"}">${Q.q.opts[Q.ans].ok?"“Nailed it.” +2 hearts and $10.":"“Close, but no.”"}${explainHTML(Q.q,Q.ans)}</div><button class="btn gol
+   :`<div class="win stack"><div class="small">“${esc(pick(n.lines))}”</div>
+    <button class="btn gold wide" id="frq" ${f.quiz===t?"disabled":""}>${f.quiz===t?"Quizzed today. Come back tomorrow":"Ask them to quiz you (+2 hearts if right)"}</button>
+    <button class="btn wide" id="frc" ${f.treat===t||st.cash<15?"disabled":""}>${f.treat===t?"Tinto run done today":"Buy them a tinto ($15, +1 heart)"}</button></div>
+   ${frExtra(n)}
+   <div class="win stack" style="gap:0"><div class="lbl">Give a gift ${f.gift===t?"(given today)":"(once a day; favorite: "+esc(ITEMDEF[F.fav].n)+", +3 hearts)"}</div>${f.gift===t?"":gifts.length?`<div class="row" style="gap:6px;padding-top:6px">${gifts.map(k=>`<button class="btn sm ${k===F.fav?"gold":""}" data-gift="${k}">${esc(ITEMDEF[k].n)} x${st.items[k]}</button>`).join("")}</div>`:`<div class="small muted" style="padding-top:6px">Your mochila is empty. La Tienda sells supplies.</div>`}</div>
+   <div class="win stack" style="gap:0"><div class="lbl">Friendship rewards</div>${MILES.map(([lv,txt])=>lrow(lv+" hearts",lv===6&&F.look&&LOOKS[F.look]?"Exclusive: "+LOOKS[F.look].n:txt,f.m.includes(lv)?`<span class="chip good">Earned</span>`:`<span class="chip">${lv-f.h} to go</span>`)).join("")}</div>`}</div>`;
+  f.chatNew=false;
+  const c=$("#frcv").getContext("2d");c.imageSmoothingEnabled=false;const o=cx;cx=c;try{drawPerson(2,2,1,n.c,"down",0,n.hat,"#A0703A")}finally{cx=o}
+  $("#frx").onclick=()=>{frQuiz=null;toWorld()};
+  const on=(s,fn)=>{const e=$(s);if(e)e.onclick=fn};
+  on("#frq",()=>{const pool=mcqOf(F.ch).concat(ITEMS.filter(i=>i.ch===F.ch&&i.kind==="c"&&i.wrong&&i.wrong.length));frQuiz={q:makeQ(pick(pool),true,true),ans:null};f.quiz=t;save();renderFriend()});
+  view.querySelectorAll("[data-fq]:not([disabled])").forEach(b=>b.onclick=()=>{const k=+b.dataset.fq,ok=frQuiz.q.opts[k].ok;frQuiz.ans=k;record(frQuiz.q.it.id,ok);if(ok){frAct(n.id,2,"quiz");gainCash(10);sfx.ok(2)}else sfx.no();renderFriend()});
+  on("#fqd",()=>{frQuiz=null;renderFriend()});
+  on("#frc",()=>{if(st.cash<15)return;st.cash-=15;f.treat=t;frAct(n.id,evNow().id==="storm"?2:1,"coffee");updHud();sfx.cash();renderFriend()});
+  view.querySelectorAll("[data-gift]").forEach(b=>b.onclick=()=>{const k=b.dataset.gift;if(!st.items[k])return;st.items[k]--;f.gift=t;const g=frAct(n.id,k===F.fav||k==="mnet"?3:1,"gift");toast(n.n+(k===F.fav?" loves it!":" appreciates it.")+" +"+g+" heart"+(g===1?"":"s")+".");sfx.cash();renderFriend()});frWire(n)}
+function renderFriends(){const list=NPCS.map(n=>({n,f:frOf(n.id),F:FRIENDS[n.id]||{role:"Vecino"}})).sort((a,b)=>b.f.h-a.f.h);const best=list.filter(x=>x.f.h>=10).length;
+  view.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Friends</h1><button class="btn sm" id="fsb">Back</button></div>
+   <div class="win small">Talk to people around the barrio every day. Bring gifts, buy coffee, and let them quiz you. Hearts unlock rewards and exclusive looks, and every best friend adds +2% XP and pesos for good. Best friends: <b style="color:var(--gold)">${best}/${NPCS.length}</b>.</div>${repHTML()}
+   <div class="win stack" style="gap:0">${list.map(({n,f,F})=>`<div class="item"><div style="min-width:0"><b>${esc(n.n)}</b> <span class="small muted">${esc(F.role)}</span><div style="color:#F87171;letter-spacing:1px">${"♥".repeat(f.h)}<span style="color:var(--line)">${"♥".repeat(10-f.h)}</span></div><div class="small muted">${!npcHere(n)?"Deployed today":f.chat===today()?"Talked today":"Hasn't seen you today"}${favFor(n.id)&&!favFor(n.id).done?` &middot; <span style="color:var(--sky)">has a favor for you</span>`:""}</div></div><button class="btn sm" data-find="${n.id}">Find</button></div>
+  $("#fsb").onclick=()=>openScreen(renderMenu);view.querySelectorAll("[data-find]").forEach(b=>b.onclick=()=>{const n=NPCS.find(x=>x.id===b.dataset.find);setNav({npc:n.id},"Visit "+n.n);toWorld();toast("Follow the gold trail to "+n.n+".")})}
+
+/* ================= LIVING BASE: social web, daily situations, favors, dilemmas, reputation ================= */
+if(!st.rep)st.rep={int:50,lead:50,wing:50};if(!st.dil)st.dil={};
+/* Who gets along with whom. Ties run both ways. */
+const TIES={bell:{a:["okafor","boone","hale"],r:["vega"]},okafor:{a:["bell","brooks","ruiz"],r:["marsh"]},boone:{a:["bell","mensah"],r:["tate"]},rivera:{a:["torres","zhao"],r:["vega"]},
+ vega:{a:["walsh"],r:["rivera","bell","cole"]},marsh:{a:["shah"],r:["okafor"]},hayes:{a:["grant","mensah"],r:["cook"]},ruiz:{a:["okafor","grant"],r:[]},tate:{a:["hale","zhao"],r:["boone"]},
+ vet:{a:["hale","rollins"],r:["torres"]},kennel:{a:["brooks"],r:["ortiz"]},cook:{a:["mensah"],r:["hayes"]},lee:{a:["walsh","rollins"],r:["brooks"]},torres:{a:["rivera","zhao"],r:["vet"]},
+ brooks:{a:["okafor","kennel"],r:["lee"]},shah:{a:["marsh"],r:["walsh"]},rollins:{a:["lee","vet"],r:[]},walsh:{a:["lee","vega"],r:["shah"]},mensah:{a:["boone","hayes","cook"],r:["ortiz"]},
+ cole:{a:["hale"],r:["vega"]},zhao:{a:["tate","torres"],r:[]},ortiz:{a:["hale"],r:["mensah","kennel"]},grant:{a:["hayes","ruiz"],r:[]},hale:{a:["bell","vet","tate","cole","ortiz"],r:[]}};
+const tieOf=id=>{const a=new Set((TIES[id]||{}).a||[]),r=new Set((TIES[id]||{}).r||[]);Object.keys(TIES).forEach(k=>{if((TIES[k].a||[]).includes(id))a.add(k);if((TIES[k].r||[]).includes(id))r.add(k)});return{a:[...a],r:[...r]}};
+const npcName=id=>{const n=NPCS.find(x=>x.id===id);return n?n.n:id};
+/* Daily situations: one per day, known a day ahead */
+const EVENTS=[{id:"payday",n:"Quincena",d:"Payday. La Tienda and Motor Pool prices are 20% off all day."},
+ {id:"exercise",n:"Semana del subjuntivo",d:"Chapter 17 and 18 questions earn double XP. Surprise subjunctive drills can pop up anywhere in the barrio."},
+ {id:"uei",n:"Visita de la suegra",d:"Doña Marta's pop quizzes are 3x more common and pay double. Boss rewards +50%."},
+ {id:"storm",n:"Aguacero",d:"Heavy rain in the barrio. Walking is slower (rides aren't). Tinto runs for friends count double."},
+ {id:"family",n:"Día de la familia",d:"Every friendship action earns +1 extra heart."},
+ {id:"deploy",n:"Puente festivo",d:"Long weekend: three people are out of town today. Close friends mail you care packages."},
+ {id:"release",n:"Día de resultados",d:"El Examen runs pay double pesos. Everyone is talking about their Spanish."}];
+function evFor(d){let h=41;for(const c of d)h=(h*59+c.charCodeAt(0))>>>0;return EVENTS[h%EVENTS.length]}
+function evNow(){return evFor(today())}
+const evPrice=p=>evNow().id==="payday"?Math.round(p*.8):p;
+function deployedToday(){if(evNow().id!=="deploy")return[];let h=7;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;const ids=NPCS.map(n=>n.id).filter(id=>!["boone","bell","hayes"].includes(id));const out=[];while(out.length<3){const id=ids[h%ids.length];if(!out.includes(id))out.push(id);h=(h*1103515245+12345)>>>0}return out}
+function npcHere(n){try{return !deployedToday().includes(n.id)}catch(e){return true}}
+/* Friendship actions: Family Day and Wingman reputation bonuses, then ripples through the social web */
+function frAct(id,n,kind){if(n<=0)return 0;let g=n+(evNow().id==="family"?1:0)+(kind==="gift"&&st.rep.wing>=70?1:0);const got=frGain(id,g);
+  const T=tieOf(id),t=today(),notes=[];
+  T.a.forEach(a=>{const f=frOf(a);f.r=(f.r||0)+.5;if(f.r>=1){f.r-=1;frGain(a,1);notes.push(npcName(a).split(" ").pop()+" +1")}});
+  T.r.forEach(r=>{const f=frOf(r);if(f.jeal===t)return;f.jeal=t;f.r=(f.r||0)-.5;if(f.r<=-1){f.r+=1;if(f.h>0){f.h--;notes.push(npcName(r).split(" ").pop()+" -1 (jealous)")}}else notes.push(npcName(r).split(" ").pop()+" noticed")});
+  if(notes.length)setTimeout(()=>toast("Word gets around: "+notes.join(", ")+"."),900);save();return got}
+function frHurt(id,n){const f=frOf(id);const h0=f.h;f.h=Math.max(0,f.h-n);save();return h0-f.h}
+const repAdd=o=>{Object.keys(o||{}).forEach(k=>{st.rep[k]=Math.max(0,Math.min(100,(st.rep[k]||50)+o[k]))});save()};
+/* Daily rhythm: neglect, letters from deployed friends */
+function lifeTick(){const t=today();if(st.lifeDay===t)return;st.lifeDay=t;const missed=[];setTimeout(()=>toast("Today in Horizonte: "+evNow().n+". "+evNow().d),1200);
+  NPCS.forEach(n=>{const f=st.fr[n.id];if(!f||f.h<6||!f.chat)return;if(dayDiff(f.chat,t)>=3&&f.miss!==t){f.miss=t;f.h--;missed.push(n.n)}});
+  if(missed.length)setTimeout(()=>toast("Haven't seen you in a while: "+missed.join(", ")+" (-1 heart). Stop by!"),2500);
+  deployedToday().forEach(id=>{const f=st.fr[id];if(f&&f.h>=4){st.items.coffee+=2;st.items.intel++;setTimeout(()=>toast("¡Correo! A letter and care package from "+npcName(id)+" (out of town): 2 Tintos and a Pista."),3500)}});save()}
+/* Favors: three people ask for something each day */
+const FAVT=[{k:"coffee",t:n=>"Bring me 2 Tintos. Long day.",ok:()=>st.items.coffee>=2,take:()=>{st.items.coffee-=2}},
+ {k:"quiz",t:(n,F)=>"Get 8 "+CHN[F.ch]+" questions right today. Prove you know my world.",ok:(n,F)=>((st.day.chOK||{})[F.ch]||0)>=8,prog:(n,F)=>Math.min(8,(st.day.chOK||{})[F.ch]||0)+"/8"},
+ {k:"catch",t:()=>"Catch a gremlin in the potrero today. I want to see it.",ok:()=>(st.day.caught||0)>=1,prog:()=>Math.min(1,st.day.caught||0)+"/1"},
+ {k:"heal",t:()=>"Heal 3 wounds at the Clinic today. Take care of yourself.",ok:()=>(st.day.heal||0)>=3,prog:()=>Math.min(3,st.day.heal||0)+"/3"},
+ {k:"ride",t:()=>"Roll up on a ride. I want to see the new wheels.",ok:()=>st.garage.on!=="walk"},
+ {k:"mre",t:()=>"Bring me an arepa. I skipped lunch.",ok:()=>st.items.mre>=1,take:()=>{st.items.mre-=1}}];
+function favorsToday(){const t=today();if(!st.fav||st.fav.d!==t){let h=23;for(const c of t)h=(h*43+c.charCodeAt(0))>>>0;const ids=NPCS.map(n=>n.id).filter(id=>!deployedToday().includes(id));const list=[];
+  while(list.length<3){const id=ids[h%ids.length];if(!list.some(x=>x.id===id))list.push({id,k:FAVT[(h>>>3)%FAVT.length].k,done:false});h=(h*1103515245+12345)>>>0}st.fav={d:t,list};save()}return st.fav.list}
+const favFor=id=>favorsToday().find(x=>x.id===id);
+/* Dilemmas: judgment calls a friend brings you at 4 hearts. Choice 0 in each is the most effective move. */

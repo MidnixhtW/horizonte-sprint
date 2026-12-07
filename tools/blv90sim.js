@@ -1,0 +1,8 @@
+﻿const fs=require('fs');const s=fs.readFileSync(process.argv[2],'utf8');
+function lit(name){let i=s.indexOf(name);i=s.indexOf('=',i)+1;while(/\s/.test(s[i]))i++;const o=s[i],c=o==='['?']':'}';let d=0,j=i,q=null;for(;j<s.length;j++){const ch=s[j];if(q){if(ch==='\\'){j++;continue}if(ch===q)q=null;continue}if(ch==='"'||ch==="'"||ch==='`'){q=ch;continue}if(ch===o)d++;else if(ch===c){d--;if(!d)break}}return eval('('+s.slice(i,j+1)+')')}
+const town=lit('const BUILD='),BLV=lit('const BLV='),CHLV=lit('const CHLV='),ZONES=lit('const ZONES=');const SIDE=["spire","desk","motor","orderly","hangar","bunker"];
+const bLevel=b=>BLV[b.id]||((b.chs||[]).length?Math.min(...b.chs.map(c=>CHLV[c]||1)):1);
+for(const mode of ['old','new']){const lotOf={};town.forEach(b=>lotOf[b.x+","+b.y]=1);const zoneKey=b=>SIDE.includes(b.id)?"x":String(Math.min(4,bLevel(b)));const pools={};Object.keys(ZONES).forEach(k=>pools[k]=ZONES[k].map(p=>p.join(",")).filter(k2=>lotOf[k2]));
+const order=["x","1","2","3","4"],spill={x:["4","3"],1:["2","3"],2:["1","3"],3:["2","4"],4:["3","x"]};const plan=new Map();
+order.forEach(z=>{town.filter(b=>zoneKey(b)===z).sort((a,b)=>{const own=b2=>pools[z].includes(b2.x+","+b2.y)?0:1;return (mode==='new'&&z==="x"?bLevel(a)-bLevel(b):0)||own(a)-own(b)}).forEach(b=>{let k=pools[z].includes(b.x+","+b.y)?b.x+","+b.y:pools[z][0];if(!k){for(const s of spill[z]){if(pools[s]&&pools[s].length){k=pools[s][0];break}}}if(!k)return;Object.keys(pools).forEach(p=>pools[p]=pools[p].filter(v=>v!==k));plan.set(b,k)})});
+const zoneOf=k=>Object.keys(ZONES).find(z=>ZONES[z].some(p=>p.join(",")===k));const out={};plan.forEach((k,b)=>{const z=zoneOf(k);(out[z]=out[z]||[]).push(b.id+':L'+bLevel(b))});console.log(mode,plan.size,JSON.stringify(out))}

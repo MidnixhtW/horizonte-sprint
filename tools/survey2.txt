@@ -1,0 +1,89 @@
+Air Force || Air Force
+Air Force || Pilot, Colombian Air Force. We trained with your guys once.
+Airman || Airman of the Year Plaque
+Base || La Base
+Base || The present tense, the imperfect, and La Base. Everyday verb bosses live here.
+Captain || Captain Mejía
+Captain || Captain of a Cartagena lancha.
+Captain || Captain of a Magdalena riverboat.
+Captain || Captain's cap
+Chief || Chief's Mug
+Commander || Commander's Pen
+Cover || Cover for him. He's a kid.
+Deployment || Deployment kit
+Duty || Heavy Duty Stapler
+Elite || Beat 3 Elite bosses
+Elite || Dra. Valencia patched you up for the Elite fight.
+Elite || Elite 
+Elite || Elite Slayer
+Elite || Elite boss wins pay double rewards.
+Elite || Elite clear. Double rewards, and your Elite badge for Chapter 
+Elite || Elite defeated: +
+Elite || Elite kit
+Elite || Elite mode. Multiple choice only, 12 seconds, and I hit harder.
+Elite || Elite rematch won.
+Elite || The Elite boss is still standing.
+Elite || or:var(--bad)">!</span><div><div class="lbl" style="color:var(--bad)">Elite rematch</div><div class="pix" style="font-size:11px">ELITE 
+Elite || quadruple Elite rewards
+Elite || triple Elite rewards
+Guard || Guard's baton
+Guard || Royal Guard
+HTML Combat || 24px rgba(244, 63, 94, 0.6) !important; } /* Battle Arena & Combat Choice Orbs */ body.hd .arena { border: 1px solid r
+HTML Inspection || hidden;clip:rect(0 0 0 0);white-space:nowrap} /* Spire map, Inspection Desk memo and stamps */ .spmap{display:grid;gap:4
+HTML Tactical || 22px + env(safe-area-inset-bottom, 0px)); } /* Glassmorphic Tactical HUD Windows */ body.hd .win, body.hd .slab, body.hd
+HTML Tactical || mportant;backdrop-filter:blur(6px)!important} /* Modern Tactical Sci-Fi RPG Video Game UI (active in HD mode, defaul
+HTML Tactical || tant; box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); } /* Tactical Game Buttons */ body.hd .btn { position: relative
+HTML base ||  /* Visual layer: tactical glass HUD over the retro arcade base. Colors come from the active menu theme (applyUI writes
+HTML base || ex:7} @keyframes coinBlink{50%{opacity:.1}} /* Arcade stick base, Neo-Geo D-pad, Sanwa-style A button */ body.th-neon .p
+HTML bunker || th .arena-floor{border-color:rgba(34,211,238,.8)} .arena.ar-bunker{background:radial-gradient(ellipse at 15% 10%,rgba(23
+HTML hangar || at center,rgba(255,255,255,.45),transparent 72%)} .arena.ar-hangar{background:radial-gradient(ellipse at 30% -6%,rgba(25
+HTML tactical || !important;transition:none!important}} /* Visual layer: tactical glass HUD over the retro arcade base. Colors come f
+HTML tactical || gba(0,240,255,.22)} /* Final word on the look: a 16-bit tactical handheld. Double-rimmed SNES/GBA windows, a physica
+Hangar || Hangar kit
+Helmet || Helmet Liner
+Kevlar || Kevlar Weave
+Lieutenant || Lieutenant Ortega
+Mission || Mission Patch
+Ops || Crimson Ops
+Ops || Mint Ops
+Ops || Night Ops
+Orders || Check Orders for today's targets. Let's go! The little school is down and to your 
+Orders || Check Orders for today's targets. ¡De una! La Escuelita is down and to your left.
+PT || PT kit
+Recon || Recon kit
+Red Flag || Red Flag range
+Rifle || Pulse Rifle
+Rifle || Training Rifle
+Sergeant || Sergeant Ríos
+Stealth || Stealth Drone
+Tactical || Gator-AID Tactical Drone
+Tactical || Tactical Care Package (10-pack)
+base || At the base we say: Déjeme revisar. Usted with officers, always.
+base || At the base we say: Let me check. Formal \"you\" with officers, always.
+base || Officer at the base
+base || The base
+beret || Black beret
+beret || Blue beret
+beret || Gold beret
+beret || Gray beret
+beret || Maroon beret
+beret || Red beret
+briefing || Communications officer. I need my email working before the 0800 briefing.
+bunker || The bunker
+bunker || tint-boss ar-bunker
+camo || camo fatigues
+cover || San Andresito exclusive cover.
+hangar || Sunken hangar
+helmet || Black moto helmet
+helmet || Cycling helmet
+helmet || Firefighter helmet
+helmet || Gold cycling helmet
+helmet || Moto helmet
+helmet || flight helmet
+mission || (mission brief)
+promotion || Field promotion XP
+tactical || tactical kit
+uniform || San Andresito exclusive uniform.
+uniform || Security guard uniform
+uniform || dress uniform
+wingman || </button><button class="btn" data-it="wingman" 

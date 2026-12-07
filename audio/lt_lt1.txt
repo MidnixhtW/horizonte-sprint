@@ -1,0 +1,27 @@
+normal
+[long pause]
+Es normal
+[long pause]
+No es normal
+[long pause]
+posible
+[long pause]
+Es posible
+[long pause]
+No es posible
+[long pause]
+para mí
+[long pause]
+No es posible para mí
+[long pause]
+importante
+[long pause]
+Es muy importante
+[long pause]
+Es muy importante para mí
+[long pause]
+¿Es posible?
+[long pause]
+¿Es posible para Emily?
+[long pause]
+Es normal; no es importante

@@ -1,0 +1,9 @@
+Cover || Cover for him. He's a kid.
+HTML Tactical || 22px + env(safe-area-inset-bottom, 0px)); } /* Glassmorphic Tactical HUD Windows */ body.hd .win, body.hd .slab, body.hd
+HTML Tactical || mportant;backdrop-filter:blur(6px)!important} /* Modern Tactical Sci-Fi RPG Video Game UI (active in HD mode, defaul
+HTML Tactical || tant; box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); } /* Tactical Game Buttons */ body.hd .btn { position: relative
+HTML hangar || at center,rgba(255,255,255,.45),transparent 72%)} .arena.ar-hangar{background:radial-gradient(ellipse at 30% -6%,rgba(25
+HTML tactical || !important;transition:none!important}} /* Visual layer: tactical glass HUD over the retro arcade base. Colors come f
+HTML tactical || gba(0,240,255,.22)} /* Final word on the look: a 16-bit tactical handheld. Double-rimmed SNES/GBA windows, a physica
+uniform || Security guard uniform
+wingman || </button><button class="btn" data-it="wingman" 

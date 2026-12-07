@@ -1,0 +1,18 @@
+const fs=require('fs');const life=fs.readFileSync(__dirname+'/../cur/life_rt.js','utf8'),b2=fs.readFileSync(__dirname+'/../cur/b2c1_rt.js','utf8');
+const grab=(src,name)=>{const i=src.indexOf('const '+name+'=');if(i<0)throw name;let j=src.indexOf('=',i)+1,d=0,k=j;for(;k<src.length;k++){const c=src[k];if('[{('.includes(c))d++;else if(']})'.includes(c)){d--;if(!d){k++;break}}}return eval('('+src.slice(j,k)+')')};
+const TALK=grab(require('./talk2.js'),'TALK');const T2=grab(b2,'TALK2');Object.keys(T2).forEach(k=>TALK[k].push(...T2[k]));
+const MOMENT=grab(life,'MOMENT'),EVS=grab(life,'EVS'),TOAST=grab(life,'TOAST');const SIT=grab(life,'SIT');
+const s2=b2.slice(b2.indexOf('Object.assign(SIT,')+18);let d=0,k=0;for(;k<s2.length;k++){if(s2[k]==='{')d++;else if(s2[k]==='}'){d--;if(!d){k++;break}}}Object.assign(SIT,eval('('+s2.slice(0,k)+')'));
+const V={rina:'lwdhRScZZDhJwqDafsVP',baye:'XcXHoiygRdQvgfZ3z16a',fredo:'MFczlrjgpEos5t8Rwlto',tari:'jU52n2bq8LoPvq1kal2C',tachi:'aYQAm4rWuigkeuRA5i92',me:'Mj3DqkaO7pGoLz6e6049',claudia:'heUagVbSyc7SphaYWFT3',mechi:'dryRqjCZ4tHBu41j2zXc',taxi:'SsO7anq9lnFq4QW8bfch',doc:'Y11rBAl8on4Ba9ZpY3DY',santi:'LBlBnlBeVRIAjOTOgMk7'};
+const by={};const add=(v,t)=>{t=t.trim();(by[v]=by[v]||[]);if(!by[v].includes(t))by[v].push(t)};
+Object.entries(TALK).forEach(([id,arr])=>arr.forEach(x=>{add(id,x[1]);add('me',x[2][0])}));
+Object.entries(MOMENT).forEach(([id,arr])=>arr.forEach(m=>add(id,m[0])));
+EVS.forEach(e=>{add(e[0],e[2]);add('me',e[3][0])});
+TOAST.forEach(p=>add('me',p[1][0]));
+[['baye','¡Erda, qué discurso! ¡Salud!'],['rina','Ay, mijo, me hiciste llorar.'],['fredo','¿Y qué, ya no estás «embarazado»?'],['tachi','¡Ese es de los nuestros!'],['tari','¡Salud! ¿Puedo tomar gaseosa?'],['claudia','Estoy muy orgullosa de ti.']].forEach(([v,t])=>add(v,t));
+const sitV={s1:'mechi',s3:'rina',s2:'taxi',s4:'doc',s5:'claudia',s6:'baye',s7:'santi'};
+Object.entries(SIT).forEach(([id,s])=>s.turns.forEach(tn=>{add(sitV[id],tn[0]);tn[1].filter(o=>o[1]===2).forEach(o=>add('me',o[0]))}));
+const groups={};let chars=0;Object.entries(by).forEach(([v,lines])=>{const n=Math.ceil(lines.length/14);for(let g=0;g<n;g++){const sl=lines.slice(g*Math.ceil(lines.length/n),(g+1)*Math.ceil(lines.length/n));if(!sl.length)continue;const id='V_'+v+(g+1);groups[id]={v:V[v],who:v,lines:sl};chars+=sl.join('\n[long pause]\n').length}});
+fs.writeFileSync(__dirname+'/../audio/vgroups.json',JSON.stringify(groups,null,1));
+console.log('groups',Object.keys(groups).length,'lines',Object.values(groups).reduce((a,g)=>a+g.lines.length,0),'chars',chars);
+console.log(Object.entries(groups).map(([k,g])=>k+':'+g.lines.length).join(' '));

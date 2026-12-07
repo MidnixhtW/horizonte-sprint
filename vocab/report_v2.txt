@@ -1,0 +1,39 @@
+ci1 lv1 62w 100% new:0 
+ci2 lv1 95w 100% new:0 
+ci9 lv1 51w 100% new:0 
+ci10 lv1 57w 98.2% new:1 rosadas#2131
+ci11 lv1 59w 98.3% new:1 ocho#928
+ci12 lv1 53w 96.2% new:2 llovía#7849 met#1939
+ci13 lv1 63w 98.4% new:1 buen#50
+ci14 lv1 49w 98% new:1 sin#115
+ci3 lv2 100w 97% new:3 rápido#311 minutos#342 entonces#87
+ci4 lv2 90w 100% new:0 
+ci15 lv2 93w 100% new:0 
+ci16 lv2 54w 100% new:0 
+ci17 lv2 77w 97.4% new:2 teléfono#443 nunca#98
+ci18 lv2 75w 98.7% new:1 fotos#767
+ci19 lv2 74w 100% new:0 
+ci20 lv2 95w 97.9% new:2 desde#163 cargo#1040
+ci5 lv3 108w 100% new:0 
+ci6 lv3 110w 99.1% new:1 nadie#151
+ci21 lv3 121w 97.5% new:2 mango#7742 favorito#2214
+ci22 lv3 107w 100% new:0 
+ci23 lv3 112w 95.5% new:5 barrios#12073 áfrica#3361 radios#15262 defiendo#20952 aunque#405
+ci24 lv3 108w 98.1% new:2 expliqué#1982 misma#149
+ci25 lv3 103w 98.1% new:2 duró#618 lado#285
+ci7 lv4 135w 97.8% new:2 clase#410 erda
+ci26 lv4 122w 99.2% new:1 difícil#404
+ci27 lv4 115w 98.3% new:2 pelearon#1116 ropa#652
+ci28 lv4 129w 99.2% new:1 hombres#121
+ci29 lv4 119w 96.6% new:4 patio#2963 salido#875 bienvenido#1260 costa#1911
+ci33 lv4 166w 99.4% new:1 según#991
+ci34 lv4 127w 100% new:0 
+ci8 lv5 131w 97.7% new:3 volumen#5764 algunas#234 responden#2246
+ci30 lv5 145w 97.2% new:4 joven#506 antiguas#2013 leer#1171 diferente#694
+ci31 lv5 136w 97.8% new:3 sentados#519 tanta#235 perder#591
+ci32 lv5 139w 97.1% new:2 adulto#3345 entiendo#318
+ci35 lv5 142w 97.2% new:4 sillas#1579 principio#940 propios#2171 exagero#8789
+ci36 lv5 166w 95.2% new:8 taxista#9615 inglés#1432 normal#837 distinto#3006 expresivo chistoso#11690 quizás#303 descubrir#2044
+avg coverage by level { '1': 98.6, '2': 98.9, '3': 98.3, '4': 98.6, '5': 97 }
+families taught in lessons per level { '1': 324, '2': 339, '3': 246, '4': 178, '5': 52 } total 1139
+top-1000 families never taught nor in stories: 0 | top-1000 in game: 357

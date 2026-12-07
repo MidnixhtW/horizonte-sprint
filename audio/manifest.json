@@ -1,0 +1,39 @@
+{
+ "singles": {
+  "¡Bienvenido! Tú eres el novio de Emily, ¿verdad? La familia habla mucho de ti.": "s00.mp3",
+  "¡Buenas! ¿Qué le provoca?": "s01.mp3",
+  "¿Con azúcar o sin azúcar?": "s02.mp3",
+  "¿Para tomar aquí o para llevar?": "s03.mp3",
+  "Listo, aquí tiene.": "s04.mp3",
+  "¡Bienvenido, mijo! Siga, siga.": "s05.mp3",
+  "Mucho gusto. Emily nos ha hablado mucho de usted.": "s06.mp3",
+  "Le hice sancocho. ¿Le gusta?": "s07.mp3",
+  "Bueno, mijo, que le vaya bien. Vuelva pronto.": "s08.mp3",
+  "¡Hola! Soy la profe Lucía. ¿Y usted quién es?": "s09.mp3",
+  "¿Y de dónde es usted?": "s10.mp3",
+  "¿Cómo está hoy?": "s11.mp3",
+  "Este cuadro es de Botero. ¿Qué le parece?": "s12.mp3",
+  "¿Y dónde está su novia?": "s13.mp3",
+  "¿Y cómo es Emily?": "s14.mp3",
+  "¿Te gusta el fútbol?": "s15.mp3",
+  "¿Cuántos hermanos tienes?": "s16.mp3",
+  "A mi papá le encantan los tamales.": "s17.mp3",
+  "Buenos días. ¿En qué le puedo ayudar?": "s18.mp3",
+  "¿Dónde vive usted?": "s19.mp3",
+  "Vuelva el jueves por el documento.": "s20.mp3",
+  "¿Qué hizo el fin de semana?": "s21.mp3"
+ },
+ "groups": {
+  "K1": "K1.mp3",
+  "O1": "O1.mp3",
+  "C1": "C1.mp3",
+  "J1": "J1.mp3",
+  "A1": "A1.mp3",
+  "A2": "A2.mp3",
+  "N1": "N1.mp3",
+  "N2": "N2.mp3",
+  "R1": "R1.mp3",
+  "M1": "M1.mp3",
+  "B1": "B1.mp3"
+ }
+}

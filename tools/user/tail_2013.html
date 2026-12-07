@@ -1,0 +1,1345 @@
+
+
+<script>
+/* ===== Preserved globals from removed dead-code block ===== */
+var gr=null,gTimer=null;const G_SEC=15;
+var missPool=function(){return Object.keys(st.seen).filter(function(id){return IBY[id]&&st.seen[id].w>0}).sort(function(a,b){return ((st.w[b]?1:0)-(st.w[a]?1:0))||(st.seen[b].w-st.seen[a].w)})};
+(function(){
+  /* ===== State migration + debounced save + accessibility ===== */
+  if(!st.v) st.v=0;
+  const MIGRATIONS = [
+    function(s){ if(!s.combo) s.combo={n:0,best:0}; if(!s.daily) s.daily={last:"",streak:0,freeze:0,challengeDay:"",challenge:null,challengeBase:null,lastFreeze:""}; if(!s.hearts) s.hearts={n:5,max:5,lastRegen:Date.now()}; if(!s.records) s.records={}; }
+  ];
+  while(st.v < MIGRATIONS.length){ try{ MIGRATIONS[st.v](st); }catch(e){console.warn(e)} st.v++; }
+  /* debounced save */
+  let saveTimer=null;
+  const _save=save;
+  window.save=function(){ if(saveTimer) clearTimeout(saveTimer); saveTimer=setTimeout(function(){ try{_save();}catch(e){console.warn(e)} saveTimer=null; },250); };
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ if(saveTimer){clearTimeout(saveTimer);saveTimer=null;} try{_save();}catch(e){} } });
+  window.addEventListener('pagehide',function(){ if(saveTimer){clearTimeout(saveTimer);saveTimer=null;} try{_save();}catch(e){} });
+  /* focus management */
+  const _openScreen=openScreen;
+  window.openScreen=function(fn){ const r=_openScreen(fn); try{ setTimeout(function(){ try{ view.setAttribute('tabindex','-1'); view.focus(); }catch(e){} },60); }catch(e){} return r; };
+  /* aria-live toast wrapper */
+  const _toast=toast;
+  window.toast=function(msg){ try{ _toast(msg); }catch(e){} };
+
+  /* ===== Fun: daily login streak ===== */
+  function dailyCheck(){
+    try{
+      const t=today();
+      if(st.daily.last===t) return;
+      const yest=addDays(t,-1);
+      if(st.daily.last===yest){ st.daily.streak=(st.daily.streak||0)+1; }
+      else if(st.daily.last && st.daily.last!==t){
+        if((st.daily.freeze||0)>0){ st.daily.freeze--; st.daily.streak=(st.daily.streak||0)+1; toast("Streak freeze used! Racha protegida."); }
+        else { st.daily.streak=1; }
+      } else { st.daily.streak=1; }
+      st.daily.last=t;
+      const r=st.daily.streak;
+      if(r%7===0){ if(typeof gainCash==='function') gainCash(100); toast("7-day streak! +$100 y confeti"); if(typeof confetti==='function') confetti(); }
+      else if(r%3===0){ if(typeof gainCash==='function') gainCash(25); toast(r+"-day streak! +$25"); }
+      else { toast("Day "+r+" streak. ¡Vamos!"); }
+      if(r>=30 && !(st.records||{})['streak30']){ st.records['streak30']=t; toast("30-day streak badge unlocked!"); }
+      save();
+      if(typeof updHud==='function') updHud();
+    }catch(e){console.warn(e)}
+  }
+  setTimeout(dailyCheck, 2000);
+
+  /* ===== Hearts (gentle regen) ===== */
+  function regenHearts(){
+    try{
+      const h=st.hearts; const now=Date.now();
+      const regenMs=30*60*1000;
+      if(h.n<h.max){ const add=Math.floor((now-h.lastRegen)/regenMs); if(add>0){ h.n=Math.min(h.max,h.n+add); h.lastRegen=now; save(); } }
+    }catch(e){}
+  }
+  setInterval(regenHearts, 60000);
+
+  /* ===== Combo multiplier in battles ===== */
+  const _record=record;
+  window.record=function(id,ok){
+    _record(id,ok);
+    try{
+      if(!st.combo) st.combo={n:0,best:0};
+      if(ok){ st.combo.n++; st.combo.best=Math.max(st.combo.best,st.combo.n);
+        if(st.combo.n>=3){ const bonus=5*(st.combo.n-2); if(typeof gainXP==='function') gainXP(bonus); toast("Combo x"+st.combo.n+"! +"+bonus+" XP"); }
+      } else { if(st.combo.n>=5) toast("Combo roto en x"+st.combo.n); st.combo.n=0; }
+      save();
+    }catch(e){console.warn(e)}
+  };
+
+  /* ===== Level-up celebration ===== */
+  const _gainXP=gainXP;
+  window.gainXP=function(n){
+    const before=st.xp||0;
+    _gainXP(n);
+    try{
+      const lvBefore=level(before), lvAfter=level(st.xp);
+      if(lvAfter>lvBefore){ toast("¡Nivel "+lvAfter+"! 🎉"); if(typeof confetti==='function') confetti(); if(sfx && typeof sfx.rank==='function') sfx.rank(); }
+    }catch(e){console.warn(e)}
+  };
+
+  /* ===== Bodega new record celebration ===== */
+  if(typeof window.gCash==='function'){
+    const _gCash=window.gCash;
+    window.gCash=function(sweep,quiet){ const before=(st.gaunt&&st.gaunt.best)||0; _gCash(sweep,quiet); try{ const after=(st.gaunt&&st.gaunt.best)||0; if(after>before){ toast("Nuevo récord en Bodega: $"+after+"!"); if(after>=300){ if(typeof gainCash==='function') gainCash(50); toast("¡Maestro de la Bodega! +$50"); } } }catch(e){} };
+  }
+
+  /* ===== Daily challenge ===== */
+  function hashCode(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+  function dailyChallenge(){
+    try{
+      const d=today();
+      if(st.daily.challengeDay===d) return;
+      st.daily.challengeDay=d;
+      const challenges=[
+        {t:"Redime 3 heridas en Bodega 13", goal:3, key:'bodega'},
+        {t:"Gana 2 batallas sin fallar", goal:2, key:'perfectBattles'},
+        {t:"Completa una escena (café/papás/taxi)", goal:1, key:'scenes'}
+      ];
+      const c=challenges[hashCode(d)%challenges.length];
+      st.daily.challenge={text:c.t, goal:c.goal, key:c.key, progress:0, done:false, reward:40};
+      if(st.daily.challengeBase==null) st.daily.challengeBase=(st.gaunt&&st.gaunt.redeemed)||0;
+      save();
+      toast("Reto del día: "+c.t);
+    }catch(e){console.warn(e)}
+  }
+  setTimeout(dailyChallenge, 2500);
+
+  setInterval(function(){
+    try{
+      const c=st.daily && st.daily.challenge; if(!c||c.done) return;
+      if(st.daily.challengeBase==null){ st.daily.challengeBase=(st.gaunt&&st.gaunt.redeemed)||0; return; }
+      let prog=0;
+      if(c.key==='bodega') prog=(st.gaunt&&st.gaunt.redeemed||0)-(st.daily.challengeBase||0);
+      c.progress=Math.max(0,prog);
+      if(c.progress>=c.goal && !c.done){ c.done=true; if(typeof gainCash==='function') gainCash(c.reward); if(typeof gainXP==='function') gainXP(20); toast("¡Reto completo! +$"+c.reward+" +20 XP"); if(typeof confetti==='function') confetti(); }
+      save();
+    }catch(e){}
+  }, 5000);
+
+  /* ===== Weekly streak freeze grant ===== */
+  setInterval(function(){
+    try{
+      const t=today();
+      if(st.daily.lastFreeze!==t && st.daily.streak>0 && st.daily.streak%7===0){
+        st.daily.freeze=(st.daily.freeze||0)+1;
+        st.daily.lastFreeze=t;
+        toast("¡Congelador de racha ganado! (protege un día perdido)");
+        save();
+      }
+    }catch(e){}
+  }, 60000);
+
+  /* ===== Disable assembled-sentence (Dilo tú) tile building ===== */
+  try{
+    const _ssEmp = (typeof startScene==='function') ? startScene : null;
+    if(_ssEmp){
+      // wrap so the Dilo tú branch (which checks !window._hzMCQ) is always skipped
+      window._hzMCQ = true;
+      const _wrapped = function(key){ window._hzMCQ = true; return _ssEmp.apply(this,arguments); };
+      window.startScene = _wrapped;
+    }
+    if(typeof window.diloTu === 'function'){
+      window.diloTu = function(key){ window._hzMCQ = true; try{ return startScene(key); }catch(e){} };
+    }
+  }catch(e){console.warn(e)}
+
+  /* ===== Algorithm: flow-state pacing (non-contradictory with timerMode) ===== */
+  // After a miss, give a little more time next question; after a streak, tighten slightly.
+  const _sbFlow = startBattle;
+  window.startBattle = function(cfg){ _sbFlow(cfg); try{
+    const b=battle; if(!b||!b.qtime) return;
+    const combo = (st.combo&&st.combo.n)||0;
+    if(combo>=5) b.qtime = Math.max(6, Math.round(b.qtime*0.9));
+    else if((st.combo&&st.combo.n===0) && st.day && (st.day.ans||0)>0) b.qtime = Math.round(b.qtime*1.1);
+    if(st.timerMode==='relaxed') b.qtime = Math.round(b.qtime*1.5);
+    if(st.timerMode==='off') b.qtime = 0;
+  }catch(e){} };
+
+  /* ===== Algorithm: discovery reward on first Remembered word ===== */
+  // Hook heal(): when a wound fully heals (half-life >= 7 days), celebrate the discovery.
+  if(typeof window.heal === 'function'){
+    const _heal = window.heal;
+    window.heal = function(id){ const r = _heal(id); try{
+      if(r === true){
+        const w = (IBY && IBY[id]) ? IBY[id].q : id;
+        toast('New word locked in: ' + (w||id) + '. ¡Bien!');
+        if(typeof confetti==='function' && Math.random()<0.4) confetti();
+      }
+    }catch(e){} return r; };
+  }
+
+  /* ===== Algorithm: NPC contextual immersion lines ===== */
+  // Extend MEMORY-style reactions: NPCs notice streaks, combo, and recent scenes.
+  const _talkTo2 = (typeof talkTo==='function') ? talkTo : null;
+  if(_talkTo2){
+    window.talkTo = function(n){
+      try{
+        if(n && !window._immersionLine){
+          const lines=[];
+          if((st.combo&&st.combo.best||0)>=5) lines.push({who:n.n||n.name||'NPC', t:'Te vi en racha. Así se aprende.'});
+          if(st.day && (st.day.heal||0)>0) lines.push({who:n.n||n.name||'NPC', t:'Curaste heridas hoy. Eso cuenta.'});
+          if(st.flags && st.flags.scenes>=3) lines.push({who:n.n||n.name||'NPC', t:'Ya hablas con todo el barrio. ¡Qué orgullo!'});
+          // immersion toasts removed (distracting)
+        }
+      }catch(e){}
+      return _talkTo2(n);
+    };
+  }
+
+  /* ===== Algorithm: sneaky review echo in wild battles ===== */
+  // When a wild battle starts, inject up to one due wound from another lesson (already done for training).
+  const _sbEcho = (typeof startBattle==='function') ? startBattle : null;
+  // (already wrapped above; echo injection handled by learning-js for training; here we add a gentle toast)
+  // No-op placeholder to keep the chain readable.
+
+  /* ===== Algorithm: NPC adaptive teaching (targets weak/missed words) ===== */
+  if(!st.npc) st.npc={taught:{}, reuse:[], lastTeach:0, lastTarget:null};
+  if(!st.sprint) st.sprint={start:today(), days:{}, currentDay:1, goal:20};
+  function pickTeachTarget(){
+    try{
+      const wounds = (typeof dueWounds==='function') ? dueWounds() : [];
+      if(wounds.length){ return wounds[Math.floor(Math.random()*Math.min(3,wounds.length))]; }
+      const seenIds = Object.keys(st.seen||{});
+      const low = seenIds.filter(function(id){ try{ const p=(typeof recallP==='function')?recallP(id):null; return p!==null && p<0.5; }catch(e){return false;} });
+      if(low.length){ return low[Math.floor(Math.random()*Math.min(5,low.length))]; }
+      const all = (typeof ITEMS!=='undefined') ? ITEMS : [];
+      const unseen = all.filter(function(it){ return !st.seen[it.id]; }).slice(0,20);
+      if(unseen.length){ return unseen[Math.floor(Math.random()*unseen.length)].id; }
+    }catch(e){}
+    return null;
+  }
+  function npcTargetLine(id){
+    try{
+      const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+      if(!it) return null;
+      const w = it.a || it.q || id;
+      const q = it.q || '';
+      const reuse = (st.npc.reuse||[]);
+      const reuseId = reuse.length ? reuse[Math.floor(Math.random()*reuse.length)] : null;
+      const reuseIt = reuseId ? IBY[reuseId] : null;
+      const reuseWord = reuseIt ? (reuseIt.a||reuseIt.q) : null;
+      let line = '';
+      if(reuseWord && reuseWord !== w){ line = 'Recuerda «'+reuseWord+'»? Hoy usamos «'+w+'». '; }
+      else { line = 'Hoy practicamos «'+w+'». '; }
+      if(q){ line += 'En contexto: «'+q+'».'; }
+      return { t: line, id: id, w: w };
+    }catch(e){ return null; }
+  }
+  // Register newly-remembered words for NPC reuse (hook heal)
+  if(typeof window.heal === 'function'){
+    const _healNpc = window.heal;
+    window.heal = function(id){
+      const r = _healNpc(id);
+      try{
+        if(r === true){
+          if(!(st.npc.reuse||[]).includes(id)) st.npc.reuse.push(id);
+          if(st.npc.reuse.length>12) st.npc.reuse.shift();
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  // Hook talkTo: NPCs teach a target word (toast) before normal dialogue
+  const _talkToNpc = (typeof talkTo==='function') ? talkTo : null;
+  if(_talkToNpc){
+    window.talkTo = function(n){
+      try{
+        const now = Date.now();
+        if(!st.npc.lastTeach || now - st.npc.lastTeach > 45000){
+          const target = pickTeachTarget();
+          if(target){
+            const line = npcTargetLine(target);
+            if(line){
+              st.npc.lastTeach = now;
+              st.npc.taught[target] = (st.npc.taught[target]||0)+1;
+              st.npc.lastTarget = target;
+              const who = (n && (n.n||n.name)) ? n.n||n.name : 'Alguien';
+              setTimeout(function(){ toast('💬 ' + who + ': ' + line.t); }, 800);
+            }
+          }
+        }
+        // Immersion toasts removed (distracting). Mood/progress data still tracked internally.
+      }catch(e){}
+      // Mood no longer surfaces as distracting toasts. Moods are still tracked
+      // internally (st.drama2.moods) and can be used by NPC teaching to adjust
+      // which words get emphasized (e.g., annoyed NPCs repeat; tired NPCs simplify).
+      return _talkToNpc(n);
+    };
+  }
+  window.npcPickTarget = pickTeachTarget;
+  window.npcReuseWords = function(){ return (st.npc.reuse||[]).slice(); };
+
+  /* ===== 30-Day Conversational Sprint ===== */
+  function sprintDay(){
+    try{
+      if(!st.sprint.start) st.sprint.start=today();
+      const d = dayDiff(st.sprint.start, today());
+      st.sprint.currentDay = Math.min(30, Math.max(1, d+1));
+      const key = today();
+      if(!st.sprint.days[key]) st.sprint.days[key]={minutes:0, goal:st.sprint.goal||20};
+      // weekly milestone
+      const cd = st.sprint.currentDay;
+      if(cd===7||cd===14||cd===21||cd===30){
+        if(!st.sprint.milestoneShown) st.sprint.milestoneShown={};
+        if(!st.sprint.milestoneShown[cd]){
+          st.sprint.milestoneShown[cd]=true;
+          const msgs={7:'Week 1 done. You can order a tinto and greet. ¡Bien!',14:'Week 2 done. Past tense unlocked. Keep going.',21:'Week 3 done. You follow conversations now.',30:'30 days. You are conversational. ¡Lo lograste!'};
+          setTimeout(function(){ toast('🏆 ' + msgs[cd]); if(typeof confetti==='function') confetti(); }, 1200);
+        }
+      }
+      save();
+    }catch(e){}
+  }
+  // Track minutes: hook record to add ~0.5 min per answered question (approx)
+  const _recSprint = record;
+  window.record = function(id,ok){
+    _recSprint(id,ok);
+    try{
+      const key=today();
+      if(!st.sprint.days[key]) st.sprint.days[key]={minutes:0, goal:st.sprint.goal||20};
+      st.sprint.days[key].minutes = (st.sprint.days[key].minutes||0) + 0.5;
+      save();
+    }catch(e){}
+  };
+  // Track minutes on scene completion: hook startScene's done? Instead, add on next step via HZnext? 
+  // We'll add a helper to bump minutes manually.
+  window.sprintAddMinutes = function(m){
+    try{
+      const key=today();
+      if(!st.sprint.days[key]) st.sprint.days[key]={minutes:0, goal:st.sprint.goal||20};
+      st.sprint.days[key].minutes = (st.sprint.days[key].minutes||0) + (m||1);
+      save();
+    }catch(e){}
+  };
+  function sprintProgress(){
+    const key=today();
+    const d = st.sprint.days[key]||{minutes:0,goal:st.sprint.goal||20};
+    return { minutes: d.minutes||0, goal: d.goal||20, pct: Math.min(100, ((d.minutes||0)/(d.goal||20))*100) };
+  }
+  // Add Sprint entry to menu
+  const _renderMenuSprint = (typeof renderMenu==='function') ? renderMenu : null;
+  if(_renderMenuSprint){
+    window.renderMenu = function(){
+      _renderMenuSprint.apply(this,arguments);
+      try{
+        const lb = document.getElementById('lookBtn') || document.querySelector('.menu, #menu');
+        // insert a sprint button into the view if not present
+        if(!document.getElementById('sprintBtn') && view){
+          const btn = document.createElement('button');
+          btn.id='sprintBtn'; btn.className='btn gold wide'; btn.style.marginTop='8px';
+          btn.textContent='🗓️ 30-Day Sprint · Day ' + ((st.sprint&&st.sprint.currentDay)||1) + '/30';
+          btn.onclick = function(){ openScreen(renderSprint); };
+          view.appendChild(btn);
+        }
+      }catch(e){}
+    };
+  }
+
+  window.renderSprint = function(){
+    try{
+      sprintDay();
+      const p = sprintProgress();
+      const cd = st.sprint.currentDay;
+      const remain = 30 - cd;
+      const totalMin = Object.values(st.sprint.days||{}).reduce(function(a,d){return a+(d.minutes||0)},0);
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">30-Day Sprint</h1>'+backBtn("Back")+'</div>'
+        + '<div class="win stack"><div class="row" style="justify-content:space-between"><span class="lbl">Day</span><span class="pix" style="font-size:13px">'+cd+' / 30</span></div>'
+        + '<div class="row" style="justify-content:space-between"><span class="lbl">Days to fluency</span><span class="pix" style="font-size:13px;color:var(--gold)">'+remain+'</span></div>'
+        + '<div class="bar gold"><i style="width:'+ (cd/30*100).toFixed(0) +'%"></i></div></div>'
+        + '<div class="win stack"><div class="row" style="justify-content:space-between"><span class="lbl">Today</span><span class="pix" style="font-size:12px">'+p.minutes.toFixed(1)+' / '+p.goal+' min</span></div>'
+        + '<div class="bar xp"><i style="width:'+p.pct.toFixed(0)+'%"></i></div>'
+        + '<div class="small muted">Total Spanish so far: '+totalMin.toFixed(0)+' min</div></div>'
+        + '<div class="win stack"><h2 class="pix" style="font-size:12px">Weekly milestones</h2>'
+        + [7,14,21,30].map(function(w){ const done = cd>=w; return '<div class="row" style="justify-content:space-between"><span>'+ (w===7?'Week 1: survive (order, greet)':w===14?'Week 2: past tense stories':w===21?'Week 3: follow conversations':'Week 4: 5-10 min conversation') +'</span><span class="pix" style="font-size:12px;color:'+(done?'var(--good)':'var(--muted)')+'">'+(done?'✓':'○')+'</span></div>'; }).join('')
+        + '</div>'
+        + '<div class="win small muted">Tip: 20 min/day = 10 h in 30 days. Consistency beats cramming.</div>'
+        + '</div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Timeline algorithm: adjust difficulty & goals by sprint day ===== */
+  function timelineAdjust(){
+    try{
+      const cd = (st.sprint&&st.sprint.currentDay)||1;
+      // Daily goal ramps: 15 min early, 20 mid, 25 late
+      const goal = cd<=7 ? 15 : cd<=21 ? 20 : 25;
+      if(st.sprint) st.sprint.goal = goal;
+      // Timer generosity: more time early, tighter late (fluency)
+      // Applied in flow pacing already; expose for other systems
+      window.sprintTimeline = { day:cd, goal:goal, phase: cd<=7?'survival':cd<=14?'past':cd<=21?'conversation':'fluency' };
+    }catch(e){}
+  }
+  sprintDay();
+  timelineAdjust();
+  // Re-run sprint day on a timer (new day detection)
+  setInterval(function(){ try{ sprintDay(); timelineAdjust(); }catch(e){} }, 60000);
+
+  /* ===== Roadmap: 0% -> 100% fluency path with fog ===== */
+  const ROADMAP_NODES = [
+    { id:'survival', title:'Week 1 · Survive', sub:'Order a tinto, greet, ask cómo está', unlock:1, fluency:15 },
+    { id:'past', title:'Week 2 · Past tense', sub:'Tell a short story about your day', unlock:8, fluency:35 },
+    { id:'conversation', title:'Week 3 · Follow conversations', sub:'Understand gist of a voice message', unlock:15, fluency:60 },
+    { id:'fluency', title:'Week 4 · 5-10 min conversation', sub:'Talk with the family without translating', unlock:22, fluency:85 },
+    { id:'mastery', title:'Mastery · Comfortable', sub:'Expressions without conscious struggle', unlock:30, fluency:100 },
+  ];
+  window.renderRoadmap = function(){
+    try{
+      sprintDay();
+      const cd = (st.sprint&&st.sprint.currentDay)||1;
+      const nodes = ROADMAP_NODES.map(function(n){
+        const done = cd >= n.unlock + 7 || cd >= 30;
+        const active = cd >= n.unlock && cd < n.unlock+7;
+        const locked = cd < n.unlock;
+        const cls = done?'done':(active?'active':'locked');
+        const icon = done?'✓':(active?'►':'🔒');
+        return '<div class="rm-node '+cls+'"><div class="rm-dot">'+icon+'</div><div><div class="rm-title">'+n.title+'</div><div class="rm-sub">'+n.sub+' · '+n.fluency+'% fluent</div></div></div>';
+      }).join('');
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Road to fluency</h1>'+backBtn("Back")+'</div>'
+        + '<div class="win stack"><div class="row" style="justify-content:space-between"><span class="lbl">Fluency</span><span class="pix" style="font-size:13px;color:var(--gold)">'+Math.min(100, Math.round((cd/30)*100))+'%</span></div>'
+        + '<div class="bar gold"><i style="width:'+Math.min(100,(cd/30)*100).toFixed(0)+'%"></i></div></div>'
+        + '<div class="roadmap">'+nodes+'</div>'
+        + '<div class="win small muted">Locked nodes are hidden behind the fog until you reach that week. Keep your streak.</div></div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Action & drama mechanics ===== */
+  // Near-miss bonus: correct answer with <2s remaining -> bonus XP + toast
+  const _recDrama = record;
+  window.record = function(id,ok){
+    _recDrama(id,ok);
+    try{
+      // near-miss detection: if battle has qtime and answer was fast
+      if(ok && typeof battle!=='undefined' && battle && battle.qtime){
+        const elapsed = (Date.now() - (battle.t0||Date.now()))/1000;
+        const rem = battle.qtime - elapsed;
+        if(rem > 0 && rem < 2){
+          if(typeof gainXP==='function') gainXP(8);
+          toast('¡Por los pelos! +8 XP (near miss)');
+          const w=document.querySelector('.wrap'); if(w){ w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
+        }
+      }
+      // Comeback: after 2 wrong in a row, next correct gives double XP
+      if(!st.drama) st.drama={wrongStreak:0};
+      if(ok){
+        if(st.drama.wrongStreak>=2){ if(typeof gainXP==='function') gainXP(10); toast('¡Remontada! +10 XP comeback'); }
+        st.drama.wrongStreak=0;
+      } else {
+        st.drama.wrongStreak=(st.drama.wrongStreak||0)+1;
+        if(st.drama.wrongStreak===2) toast('Two in a row missed. Next right answer is doubled.');
+      }
+      save();
+    }catch(e){}
+  };
+  // Drama on low HP in battles
+  const _sbDrama = (typeof startBattle==='function') ? startBattle : null;
+  // (HP drama handled by existing engine; we add a toast hook via battle polling)
+  setInterval(function(){
+    try{
+      if(typeof battle!=='undefined' && battle && battle.active && battle.hp!==undefined){
+        if(battle.hp===1 && !battle._lowHpWarned){ battle._lowHpWarned=true; toast('⚠️ One hit left. ¡Cuidado!'); }
+        if(battle.hp>1) battle._lowHpWarned=false;
+      }
+    }catch(e){}
+  }, 500);
+
+  /* ===== Engagement: reasons to return ===== */
+  // Daily goal highlight: if today's goal not met, toast a nudge
+  setTimeout(function(){
+    try{
+      const p = (typeof sprintProgress==='function') ? sprintProgress() : null;
+      if(p && p.pct < 100){ toast('Tu meta de hoy: '+p.goal+' min de español. ¡Vamos!'); }
+    }catch(e){}
+  }, 4000);
+
+  /* ===== Vehicle gating by milestone ===== */
+  window.VEHICLE_UNLOCK = { walk:0, skate:3, bike:7, scooter:10, segway:14, golf:18, tug:22 };
+  // (purchase guard patched in HTML: checks VEHICLE_UNLOCK[k] against sprint day)
+
+  /* ===== NPC drama system (Sims/Tomodachi vibe) ===== */
+  if(!st.drama2) st.drama2 = { moods:{}, events:[], lastEvent:0, relationships:{} };
+  const NPCS_LIST = ['boone','ruiz','marsh','rivera','okafor','bell','hayes','rollins','rina','baye','fredo','tari','tachi','claudia'];
+  const FAMILY_SET = new Set(['boone','okafor','marsh','vega','vet','bell','tate','rina','baye','fredo','tari','tachi','claudia','mechi','emily']);
+  const PRIEST_SET = new Set(['ruiz']);
+  const DRAMA_EVENTS = [
+    { type:'gossip', text:(a,b)=>a+' heard that '+b+' is practicing Spanish too.', mood:'happy' },
+    { type:'argument', text:(a,b)=>a+' and '+b+' disagreed about arepas. Tension in the barrio.', mood:'annoyed' },
+    { type:'friendship', text:(a,b)=>a+' and '+b+' became close friends over tinto.', mood:'happy' },
+    { type:'crush', text:(a,b)=>a+' has a crush on '+b+'. ¡Qué nota!', mood:'inlove' },
+    { type:'tired', text:(a)=>a+' is tired today. Go easy.', mood:'tired' },
+    { type:'proud', text:(a)=>a+' is proud of your progress. ¡Ánimo!', mood:'happy' },
+  ];
+  function npcMood(npc){ return (st.drama2.moods[npc]) || 'neutral'; }
+  function setMood(npc,mood){ st.drama2.moods[npc]=mood; }
+  function triggerDrama(){
+    try{
+      const now=Date.now();
+      if(now - (st.drama2.lastEvent||0) < 120000) return; // every 2 min max
+      if(Math.random() > 0.35) return;
+      const a = NPCS_LIST[Math.floor(Math.random()*NPCS_LIST.length)];
+      const b = NPCS_LIST[Math.floor(Math.random()*NPCS_LIST.length)];
+      if(a===b) return;
+      // Exclude crushes for family members and priests
+      let evPool = DRAMA_EVENTS;
+      const isCrushForbidden = (FAMILY_SET.has(a) && FAMILY_SET.has(b)) || PRIEST_SET.has(a) || PRIEST_SET.has(b);
+      if(isCrushForbidden){ evPool = DRAMA_EVENTS.filter(function(e){ return e.type!=='crush'; }); }
+      const ev = evPool[Math.floor(Math.random()*evPool.length)];
+      const text = ev.text.length===2 ? ev.text(a,b) : ev.text(a);
+      st.drama2.lastEvent = now;
+      st.drama2.events.unshift({ t:text, type:ev.type, when:now, mood:ev.mood });
+      if(st.drama2.events.length>20) st.drama2.events.pop();
+      setMood(a, ev.mood);
+      // Show as organized notification
+      notify('🎭 '+text, ev.type);
+      // Occasionally affect NPC dialogue tone (mood stored; MEMORY can read it)
+      save();
+    }catch(e){}
+  }
+  // Trigger drama on player actions (scene completion, battle win)
+  const _scnDrama = (typeof startScene==='function') ? startScene : null;
+  // We'll trigger via record hook (already wrapped); add drama trigger there
+  const _recDrama2 = record;
+  // (record already wrapped by drama; instead hook via interval)
+  // setInterval(triggerDrama, 90000); // disabled: too many popups
+
+  /* ===== Notification center (organized popups) ===== */
+  if(!st.notif) st.notif = { queue:[], read:0 };
+  function notify(msg, type){
+    try{
+      st.notif.queue.unshift({ msg:msg, type:type||'info', when:Date.now(), read:false });
+      if(st.notif.queue.length>30) st.notif.queue.pop();
+      // Show as toast (organized: one at a time via queue)
+      if(!window._notifBusy){
+        window._notifBusy=true;
+        setTimeout(function(){
+          const n = st.notif.queue.find(function(x){return !x.read;});
+          if(n){ n.read=true; toast(n.msg); }
+          window._notifBusy=false;
+        }, 300);
+      }
+      save();
+    }catch(e){}
+  }
+  window.renderNotifications = function(){
+    try{
+      const items = (st.notif.queue||[]).slice(0,20);
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Notifications</h1>'+backBtn("Back")+'</div>'
+        + '<div class="win stack">'+ (items.length? items.map(function(n){
+            const ago = Math.round((Date.now()-n.when)/60000);
+            return '<div class="row" style="justify-content:space-between;gap:8px"><span class="small" style="flex:1">'+ (n.read?'':'● ') + esc(n.msg) +'</span><span class="small muted">'+ago+'m</span></div>';
+          }).join('') : '<div class="small muted">No notifications yet.</div>') +'</div></div>';
+      // mark all read
+      (st.notif.queue||[]).forEach(function(n){ n.read=true; });
+      save();
+      wireBack();
+    }catch(e){}
+  };
+  // Bell button injection into menu
+  const _rmNotif = (typeof renderMenu==='function') ? renderMenu : null;
+  if(_rmNotif){
+    window.renderMenu = function(){
+      _rmNotif.apply(this,arguments);
+      try{
+        if(!document.getElementById('extraMenuBtns') && view){
+          const wrap = document.createElement('div');
+          wrap.id='extraMenuBtns';
+          wrap.style.display='flex'; wrap.style.flexWrap='wrap'; wrap.style.gap='6px'; wrap.style.marginTop='8px';
+          const mk = function(label, fn, cls){ const b=document.createElement('button'); b.className=cls||'btn sm'; b.textContent=label; b.onclick=function(){ openScreen(fn); }; return b; };
+          wrap.appendChild(mk('🗣️ Charla', renderCharlaList, 'btn sm'));
+          wrap.appendChild(mk('📖 Cultura', renderCultura, 'btn sm'));
+          wrap.appendChild(mk('🎯 Palteca', renderPalteca, 'btn sm'));
+          wrap.appendChild(mk('📐 Grammar', renderGrammar, 'btn sm'));
+          wrap.appendChild(mk('📝 Words I know', renderWordsIKnow, 'btn sm'));
+          wrap.appendChild(mk('🔔', renderNotifications, 'btn sm'));
+          view.appendChild(wrap);
+        }
+      }catch(e){}
+    };
+  }
+
+  /* ===== Fog of war helper ===== */
+  window.applyFog = function(container, locked){
+    try{
+      if(!container) return;
+      if(locked){ container.classList.add('fogged'); if(!container.querySelector('.fog-label')){ const l=document.createElement('div'); l.className='fog-label'; l.textContent='🔒 Locked'; container.appendChild(l);} }
+      else { container.classList.remove('fogged'); const l=container.querySelector('.fog-label'); if(l) l.remove(); }
+    }catch(e){}
+  };
+
+  /* ===== Design: Conversation simulator (charla) ===== */
+  const CONVERSATIONS = [
+    { id:'charla_cafe', title:'En la cafetería', npc:'Don Chepe', turns:[
+      { say:'¡Buenas! ¿Qué le provoca?', en:'Hi! What would you like?', opts:[{t:'¿Me regala un tinto, por favor?', ok:true},{t:'Dame un tinto.', ok:false},{t:'Quiero café.', ok:false}], why:'«¿Me regala…?» is the polite Colombian way to order.' },
+      { say:'¿Con azúcar o sin azúcar?', en:'With or without sugar?', opts:[{t:'Sin azúcar, gracias.', ok:true},{t:'Con no azúcar.', ok:false},{t:'Sin la azúcar.', ok:false}], why:'«Sin + noun»: sin azúcar, sin hielo, sin leche.' },
+      { say:'¿Para tomar aquí o para llevar?', en:'For here or to go?', opts:[{t:'Para llevar, por favor.', ok:true},{t:'Por llevar, por favor.', ok:false},{t:'Para lleva, por favor.', ok:false}], why:'«Para llevar» is the set phrase for takeout.' },
+      { say:'Listo. Aquí tiene.', en:'Here you go.', opts:[{t:'¿Cuánto le debo?', ok:true},{t:'¿Cuánto cuesto?', ok:false},{t:'¿Qué es el precio?', ok:false}], why:'«¿Cuánto le debo?» asks how much you owe.' },
+    ]},
+    { id:'charla_familia', title:'Almuerzo con los papás', npc:'Señora Rina', turns:[
+      { say:'¡Bienvenido, mijo! Siga, siga.', en:'Welcome! Come in.', opts:[{t:'Mucho gusto, señora Rina. Gracias por recibirme.', ok:true},{t:'Hola, Rina, ¿cómo estás?', ok:false},{t:'¿Qué más, mi llave?', ok:false}], why:'Señora + usted + thanks: respect first.' },
+      { say:'Le hice sancocho. ¿Le gusta?', en:'I made sancocho. Do you like it?', opts:[{t:'¡Está delicioso, señora! Muchas gracias.', ok:true},{t:'¡Está deliciosa, señora!', ok:false},{t:'Me gusta muchos.', ok:false}], why:'Sancocho is masculine: delicioso.' },
+      { say:'Bueno, mijo, que le vaya bien. Vuelva pronto.', en:'Take care. Come back soon.', opts:[{t:'Muchas gracias por todo. Que estén muy bien.', ok:true},{t:'Chao, nos pillamos.', ok:false},{t:'Gracias. Que estés muy bien.', ok:false}], why:'«Que estén bien» wishes both well (subjunctive).' },
+    ]},
+    { id:'charla_taxi', title:'Taxi a Manga', npc:'Don Álvaro', turns:[
+      { say:'¡Buenas! ¿Para dónde vamos?', en:'Hi! Where are we headed?', opts:[{t:'Lléveme a Manga, por favor.', ok:true},{t:'Llévame a Manga, mi llave.', ok:false},{t:'Lléveme por Manga, por favor.', ok:false}], why:'«Lléveme a…» with usted; «por» means through.' },
+      { say:'¿Primera vez en Cartagena?', en:'First time in Cartagena?', opts:[{t:'Sí, es mi primera vez. ¡Qué ciudad tan bonita!', ok:true},{t:'Sí, es mi primero vez.', ok:false},{t:'Sí, es mi primera vez. ¡Qué ciudad tan bonito!', ok:false}], why:'Primera vez (feminine), ciudad bonita (feminine).' },
+      { say:'Ya llegamos. Son ochenta mil pesos.', en:'We are here. Eighty thousand pesos.', opts:[{t:'Listo, aquí tiene. Quédese con el cambio.', ok:true},{t:'Listo, aquí tiene. Quédate con el cambio.', ok:false},{t:'Listo, aquí tiene. Quede con el cambio.', ok:false}], why:'Usted command: quédese.' },
+    ]},
+  ];
+  if(!st.charla) st.charla={done:{}, best:{}};
+  let CH=null;
+  window.startCharla = function(id){
+    const c = CONVERSATIONS.find(function(x){return x.id===id;});
+    if(!c) return false;
+    CH={c:c, i:0, right:0, phase:'q'};
+    openScreen(renderCharla);
+    return true;
+  };
+  function renderCharla(){
+    if(!CH) return;
+    const c=CH.c, t=c.turns[CH.i];
+    if(CH.phase==='end'){
+      const score = CH.right+'/'+c.turns.length;
+      if(!st.charla.best[c.id] || CH.right>st.charla.best[c.id]) st.charla.best[c.id]=CH.right;
+      if(CH.right===c.turns.length){ st.charla.done[c.id]=today(); if(typeof gainXP==='function') gainXP(25); if(typeof confetti==='function') confetti(); }
+      view.innerHTML='<div class="stack"><h1 class="pix" style="font-size:15px">'+esc(c.title)+'</h1><div class="win stack" style="text-align:center"><div class="lbl">'+score+' said right</div><p style="margin:0">You held a conversation with '+esc(c.npc)+'.</p>'+(CH.right===c.turns.length?'<p class="small" style="color:var(--good)">¡Perfecto! +25 XP</p>':'<p class="small muted">Replay anytime to improve.</p>')+'<button class="btn gold wide" id="chAgain">Again</button><button class="btn wide" data-back>Back</button></div></div>';
+      wireBack();
+      const a=document.getElementById('chAgain'); if(a) a.onclick=function(){ startCharla(c.id); };
+      save();
+      return;
+    }
+    if(!t.opts2) t.opts2 = t.opts.slice();
+    view.innerHTML='<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">'+esc(c.title)+'</h1>'+backBtn("Leave")+'</div>'
+      +'<div class="win stack"><div class="lbl">'+esc(t.npc? t.npc : c.npc)+' · '+(CH.i+1)+' of '+c.turns.length+'</div>'
+      +'<div class="q" lang="es">«'+esc(t.say)+'»</div><div class="small muted">'+esc(t.en)+'</div>'
+      +'<div class="small">What do you say?</div>'
+      +'<div class="opts">'+t.opts2.map(function(o,k){ return CH.phase==='a' ? '<div class="opt '+(o.ok?'ok':(k===CH.pick?'no':''))+'" lang="es"><span class="k">'+"ABCD"[k]+'</span><span>'+esc(o.t)+'</span></div>' : '<button class="opt" data-ch="'+k+'" lang="es"><span class="k">'+"ABCD"[k]+'</span><span>'+esc(o.t)+'</span></button>'; }).join('')+'</div>'
+      +(CH.phase==='a'?'<div class="why '+(t.opts2[CH.pick].ok?'ok':'no')+'">'+esc(t.opts2[CH.pick].ok?t.why:t.opts2[CH.pick].t+' — '+t.why)+'</div><button class="btn gold wide" id="chNext">'+(CH.i+1<c.turns.length?'Next':'Finish')+'</button>':'')+'</div></div>';
+    paintScenes && paintScenes();
+    wireBack();
+    view.querySelectorAll('[data-ch]').forEach(function(b){ b.onclick=function(){ CH.pick=+b.dataset.ch; const ok=t.opts2[CH.pick].ok; if(ok){CH.right++; if(typeof sfx!=='undefined'&&sfx.ok) sfx.ok(CH.right);} else { if(typeof sfx!=='undefined'&&sfx.no) sfx.no(); } CH.phase='a'; renderCharla(); }; });
+    const nx=document.getElementById('chNext'); if(nx) nx.onclick=function(){ CH.i++; CH.phase='q'; CH.pick=null; if(CH.i>=c.turns.length){ CH.phase='end'; } renderCharla(); };
+  }
+  window.renderCharlaList = function(){
+    view.innerHTML='<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Charla · Conversations</h1>'+backBtn("Back")+'</div>'
+      +'<div class="win small muted">Hold a real conversation. Pick a reply, see why, build fluency.</div>'
+      + CONVERSATIONS.map(function(c){ const done=st.charla.done[c.id]; const best=st.charla.best[c.id]||0; return '<button class="btn wide" data-cl="'+c.id+'" style="text-align:left"><b>'+esc(c.title)+'</b><br><span class="small muted">'+esc(c.npc)+' · '+(done?'✓ done (best '+best+'/'+c.turns.length+')':'not yet')+'</span></button>'; }).join('')
+      +'</div>';
+    wireBack();
+    view.querySelectorAll('[data-cl]').forEach(function(b){ b.onclick=function(){ startCharla(b.dataset.cl); }; });
+  };
+
+  /* ===== Design: Cultural micro-lessons ===== */
+  const CULTURA = [
+    { day:1, title:'¿Qué más?', text:'In Colombia, "¿qué más?" means "what\'s up?" — not "what else?". Use it with friends.' },
+    { day:3, title:'Tinto', text:'A "tinto" is a small black coffee, not red wine. Ordering "un tinto" is the most Colombian thing you can do.' },
+    { day:7, title:'Usted', text:'Colombians use "usted" even with friends sometimes, and always with elders, in-laws, and customers. It\'s respect, not distance.' },
+    { day:10, title:'Mi llave', text:'"Mi llave" (my key) means "buddy" or "mate". Very Colombian. Use it with friends.' },
+    { day:14, title:'A la orden', text:'"A la orden" means "at your service" / "you\'re welcome". Shopkeepers say it constantly.' },
+    { day:21, title:'¡Ombe!', text:'"¡Ombe!" is pure Costeño: surprise, emphasis or "come on, man". You\x27ll hear it all over Cartagena.' },
+    { day:28, title:'Quiubo', text:'"¿Quiubo?" = "what\'s up?" (from "¿qué hubo?"). Ultra-casual, very Colombian.' },
+  ];
+  if(!st.cultura) st.cultura={seen:[]};
+  window.renderCultura = function(){
+    try{
+      sprintDay();
+      const cd = (st.sprint&&st.sprint.currentDay)||1;
+      const unlocked = CULTURA.filter(function(c){ return cd>=c.day; });
+      view.innerHTML='<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Cultura colombiana</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win small muted">Unlock a new note every few days. Cultural context = better retention.</div>'
+        +unlocked.map(function(c){ return '<div class="win stack"><div class="pix" style="font-size:12px;color:var(--gold)">'+esc(c.title)+' · Day '+c.day+'</div><div class="small">'+esc(c.text)+'</div></div>'; }).join('')
+        + (unlocked.length<CULTURA.length ? '<div class="win small muted">🔒 Next note unlocks at day '+CULTURA[unlocked.length].day+'.</div>' : '')
+        +'</div>';
+      // mark seen
+      unlocked.forEach(function(c){ if(!st.cultura.seen.includes(c.day)){ st.cultura.seen.push(c.day); toast('📖 New cultural note: '+c.title); } });
+      save();
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Design: Mnemonic hooks for slipped words ===== */
+  if(!st.mnemonics) st.mnemonics={};
+  // Hook wound() to count slips; when a word slips 2+ times, generate a mnemonic
+  const _woundMn = (typeof wound==='function') ? wound : null;
+  if(_woundMn){
+    window.wound = function(id){
+      _woundMn(id);
+      try{
+        const s = st.seen[id]||{r:0,w:0};
+        if(s.w>=2 && !st.mnemonics[id]){
+          const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+          const w = it ? (it.a||it.q||id) : id;
+          const mn = '💡 Mnemonic: "'+w+'" — say it out loud 3 times, then use it in a sentence today.';
+          st.mnemonics[id]=mn;
+          toast(mn);
+          save();
+        }
+      }catch(e){}
+    };
+  }
+  // Show mnemonic on next encounter: hook makeQ? Instead, show via toast when a slipped word appears in a scene.
+  // Exposed helper:
+  window.showMnemonic = function(id){
+    try{ if(st.mnemonics[id]) toast(st.mnemonics[id]); }catch(e){}
+  };
+
+  /* ===== Design: Grammar pattern tracking ===== */
+  if(!st.grammar) st.grammar={seen:{}, produced:{}};
+  window.trackGrammar = function(pattern, produced){
+    try{
+      if(produced){ st.grammar.produced[pattern]=(st.grammar.produced[pattern]||0)+1; }
+      else { st.grammar.seen[pattern]=(st.grammar.seen[pattern]||0)+1; }
+      save();
+    }catch(e){}
+  };
+  window.renderGrammar = function(){
+    try{
+      const seen = Object.keys(st.grammar.seen||{});
+      const prod = Object.keys(st.grammar.produced||{});
+      view.innerHTML='<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Grammar patterns</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win stack"><div class="lbl">Seen in context: '+seen.length+'</div>'+seen.map(function(p){return '<div class="small">· '+esc(p)+' ('+st.grammar.seen[p]+')</div>';}).join('')+'</div>'
+        +'<div class="win stack"><div class="lbl">Produced: '+prod.length+'</div>'+prod.map(function(p){return '<div class="small" style="color:var(--good)">· '+esc(p)+' ('+st.grammar.produced[p]+')</div>';}).join('')+'</div>'
+        +'<div class="win small muted">Patterns are learned by exposure, not rules. Keep reading and listening.</div></div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Palteca synergy: comprehensible input + no translation reliance + daily input ===== */
+  if(!st.palteca) st.palteca = { ci:{}, englishFade:0, interests:['food','family','daily'], dailyInput:{}, grammarPattern:0, mnemonicsVisual:{} };
+  // Track comprehensibility per scene: percent of words understood
+  window.trackCI = function(sceneId, understood, total){
+    try{
+      if(!st.palteca.ci[sceneId]) st.palteca.ci[sceneId]={u:0,t:0,n:0};
+      const c = st.palteca.ci[sceneId];
+      c.u += understood; c.t += total; c.n++;
+      // Compute overall comprehensibility (target ~0.8)
+      const allU = Object.values(st.palteca.ci).reduce(function(a,x){return a+x.u;},0);
+      const allT = Object.values(st.palteca.ci).reduce(function(a,x){return a+x.t;},0);
+      const pct = allT>0 ? allU/allT : 0;
+      // Store for adaptive use
+      st.palteca.ciPct = pct;
+      save();
+    }catch(e){}
+  };
+  // English fade level: 0=all English, 1=known words Spanish-only, 2=most Spanish, 3=full Spanish
+  window.englishFadeLevel = function(){
+    try{
+      const cd = (st.sprint&&st.sprint.currentDay)||1;
+      const known = Object.keys(st.seen||{}).filter(function(id){ const s=st.seen[id]; return s && s.r>=3; }).length;
+      if(cd>=21 && known>=40) return 3;
+      if(cd>=14 && known>=25) return 2;
+      if(cd>=7 && known>=12) return 1;
+      return 0;
+    }catch(e){ return 0; }
+  };
+  // Update palteca.englishFade
+  try{ st.palteca.englishFade = englishFadeLevel(); }catch(e){}
+
+  // Interest weighting: bias adaptivePick toward items matching player interests
+  const _apPalteca = (typeof window.adaptivePick==='function') ? window.adaptivePick : null;
+  if(_apPalteca){
+    window.adaptivePick = function(base){
+      try{
+        const interests = (st.palteca && st.palteca.interests) || [];
+        // Tag boost: items whose question/answer mentions interest keywords get priority
+        const boostWords = { food:['tinto','comida','arepa','ajiaco','café','pan'], family:['familia','mamá','papá','hija','esposa','novia'], daily:['hoy','trabajo','casa','tiempo'] };
+        // High-frequency conversational words (top ~100) — Palteca frequency coverage
+        const FREQ_TOP = ['hola','gracias','por favor','sí','no','qué','cómo','dónde','cuándo','quién','ser','estar','tener','ir','querer','poder','hacer','decir','ver','dar','saber','hablar','comer','beber','vivir','trabajar','gustar','necesitar','ayudar','entender','preguntar','responder','bueno','malo','grande','pequeño','mucho','poco','bien','mal','más','menos','aquí','allí','ahora','después','antes','siempre','nunca','también','pero','porque','y','o','con','sin','para','por','de','a','en','que','es','son','está','están','tengo','tiene','voy','va','quiero','puedo','hola','adiós','por favor','gracias','de nada','perdón','disculpa'];
+        const boosted = interests.reduce(function(acc,inter){ return acc.concat(boostWords[inter]||[]); },[]).concat(FREQ_TOP);
+        const scored = base.map(function(it){
+          const txt = ((it.q||'')+' '+(it.a||'')).toLowerCase();
+          const boost = boosted.some(function(w){ return txt.indexOf(w)!==-1; }) ? 1 : 0;
+          return { it:it, boost:boost };
+        });
+        // Sort boosted first, then run original adaptivePick on each group
+        const boostedItems = scored.filter(function(x){return x.boost;}).map(function(x){return x.it;});
+        const rest = scored.filter(function(x){return !x.boost;}).map(function(x){return x.it;});
+        const ordered = boostedItems.concat(rest);
+        return _apPalteca(ordered.length?ordered:base);
+      }catch(e){ return _apPalteca(base); }
+    };
+  }
+
+  // Daily input floor: toast nudge if below 10 min by 8pm
+  function checkDailyInputFloor(){
+    try{
+      const h = new Date().getHours();
+      if(h < 20) return;
+      const key = today();
+      const d = (st.sprint&&st.sprint.days&&st.sprint.days[key]) || {minutes:0};
+      if((d.minutes||0) < 10){
+        toast('📖 Input bajo hoy: '+(d.minutes||0).toFixed(0)+' min. Palteca: mínimo 10 min/día.');
+      }
+    }catch(e){}
+  }
+  setTimeout(checkDailyInputFloor, 5000);
+  setInterval(checkDailyInputFloor, 300000);
+
+  // Mnemonic visuals: store an emoji per word for visual memory (Palteca visual mnemonics)
+  const EMOJI_MAP = { tinto:'☕', casa:'🏠', familia:'👨‍👩‍👧', agua:'💧', comida:'🍽️', gracias:'🙏', hola:'👋', trabajo:'💼', tiempo:'⏰', dinero:'💵' };
+  window.getMnemonicEmoji = function(id){
+    try{
+      const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+      const w = it ? (it.a||it.q||'').toLowerCase() : '';
+      for(const k in EMOJI_MAP){ if(w.indexOf(k)!==-1) return EMOJI_MAP[k]; }
+      return '📌';
+    }catch(e){ return '📌'; }
+  };
+
+  // Grammar acceleration: one pattern per week, tracked
+  const GRAMMAR_PATTERNS = ['ser/estar','present tense endings','preterite vs imperfect','por vs para','subjunctive basics','gustar-like verbs','commands (usted)','diminutives'];
+  function currentGrammarPattern(){
+    const cd = (st.sprint&&st.sprint.currentDay)||1;
+    const idx = Math.min(GRAMMAR_PATTERNS.length-1, Math.floor((cd-1)/4));
+    return GRAMMAR_PATTERNS[idx];
+  }
+  if(!st.palteca.grammarWeek) st.palteca.grammarWeek = currentGrammarPattern();
+  st.palteca.grammarWeek = currentGrammarPattern();
+
+  // Palteca progress screen
+  window.renderPalteca = function(){
+    try{
+      sprintDay();
+      const cd = (st.sprint&&st.sprint.currentDay)||1;
+      const known = Object.keys(st.seen||{}).filter(function(id){ const s=st.seen[id]; return s && s.r>=3; }).length;
+      const total = Object.keys(st.seen||{}).length;
+      const pct = total>0 ? Math.round(known/total*100) : 0;
+      const fade = englishFadeLevel();
+      const fadeLabels = ['Full English','Known words in Spanish','Mostly Spanish','Full Spanish (no English)'];
+      const pillars = [
+        { name:'Comprehensible input (i+1)', score: Math.min(5, Math.round((st.palteca.ciPct||0.5)*5)), desc:'Target ~80% understood. Current: '+Math.round((st.palteca.ciPct||0)*100)+'%' },
+        { name:'Acquisition + spaced repetition', score: Math.min(5, Math.round(pct/20)), desc:known+' words solid of '+total+' seen' },
+        { name:'Listening (minimal pairs)', score: 3, desc:'Oído fino + real Costeño audio' },
+        { name:'Motivation & habits', score: Math.min(5, Math.round(((st.sprint&&st.sprint.currentDay)||1)/6)), desc:'Day '+((st.sprint&&st.sprint.currentDay)||1)+' of 30' },
+        { name:'Grammar acceleration', score: Math.min(5, Math.round(((st.sprint&&st.sprint.currentDay)||1)/6)), desc:'Current pattern: '+currentGrammarPattern() },
+      ];
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Palteca progress</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win stack"><div class="row" style="justify-content:space-between"><span class="lbl">Comprehensibility</span><span class="pix" style="font-size:12px;color:var(--gold)">'+Math.round((st.palteca.ciPct||0)*100)+'%</span></div>'
+        +'<div class="row" style="justify-content:space-between"><span class="lbl">English fade</span><span class="pix" style="font-size:12px">'+fadeLabels[fade]+'</span></div>'
+        +'<div class="row" style="justify-content:space-between"><span class="lbl">Daily input floor</span><span class="pix" style="font-size:12px">10 min</span></div></div>'
+        +'<div class="win stack"><h2 class="pix" style="font-size:12px">Five pillars</h2>'
+        +pillars.map(function(p){ return '<div class="row" style="justify-content:space-between"><span class="small">'+esc(p.name)+'</span><span class="pix" style="font-size:11px;color:var(--gold)">'+p.score+'/5</span></div><div class="small muted" style="margin-bottom:6px">'+esc(p.desc)+'</div>'; }).join('')
+        +'</div>'
+        +'<div class="win small muted">Core beliefs: no punishment, no translation reliance, real speakers, learn what you want, daily input.</div></div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Wire trackCI: set scene context + call on every answer ===== */
+  window._ciScene = window._ciScene || '__general__';
+  // Detect current scene/story from view text
+  function detectCIScene(){
+    try{
+      const txt = (view && view.innerText) ? view.innerText : '';
+      if(txt.indexOf('El tinto de la mañana')!==-1) return 'story_coffee';
+      if(txt.indexOf('El carrito de tinto')!==-1) return 'scene_cafe';
+      // lesson titles
+      const m = txt.match(/SALÓN \\d+\\n([^\\n]+)/);
+      if(m) return 'lesson_'+m[1].trim().slice(0,20);
+      return window._ciScene || '__general__';
+    }catch(e){ return window._ciScene || '__general__'; }
+  }
+  // Update _ciScene on view changes
+  if(typeof MutationObserver!=='undefined' && view){
+    const ciObs = new MutationObserver(function(){ window._ciScene = detectCIScene(); });
+    ciObs.observe(view, {childList:true, subtree:true});
+  }
+  // Hook startScene to set context
+  const _ssCI = (typeof startScene==='function') ? startScene : null;
+  if(_ssCI){
+    window.startScene = function(key){ window._ciScene = key||'scene'; const r = _ssCI.apply(this,arguments); window._ciScene = key||'scene'; return r; };
+  }
+  // Hook startTraining (relaxed check) to set context
+  const _stCI = (typeof startTraining==='function') ? startTraining : null;
+  if(_stCI){
+    window.startTraining = function(lid){ window._ciScene = 'check_'+lid; const r = _stCI.apply(this,arguments); window._ciScene = 'check_'+lid; return r; };
+  }
+  // Wrap record to call trackCI on every answer
+  const _recCI = record;
+  window.record = function(id,ok){
+    _recCI(id,ok);
+    try{ if(typeof trackCI==='function') trackCI(window._ciScene||'__general__', ok?1:0, 1); }catch(e){}
+  };
+
+  /* ===== Fix: label Palteca scores as estimates until real data ===== */
+  // (renderPalteca already shows numbers; we add an "estimate" note by overriding)
+  const _rpEst = (typeof renderPalteca==='function') ? renderPalteca : null;
+  if(_rpEst){
+    window.renderPalteca = function(){
+      _rpEst();
+      try{
+        // Append estimate note
+        const note = document.createElement('div');
+        note.className='win small muted';
+        note.style.marginTop='8px';
+        note.textContent = 'Note: pillar scores are estimates until enough data is collected. Comprehensibility needs trackCI wired into scenes (in progress).';
+        if(view && view.lastChild) view.appendChild(note);
+      }catch(e){}
+    };
+  }
+
+  /* ===== Collection Dex: register, context, audio, category ===== */
+  if(!st.dex) st.dex={};
+  const REGISTER_MAP = { scene_cafe:'casual', story_coffee:'casual', taxi:'casual', parents:'formal', familia:'formal', f_dinner:'formal', f_air:'formal', church:'formal', misa:'formal', base:'neutral', studio:'neutral' };
+  const CATEGORY_MAP = { tinto:'food', comida:'food', arepa:'food', café:'food', agua:'food', familia:'family', mamá:'family', papá:'family', hija:'family', trabajo:'work', casa:'home', tiempo:'time' };
+  function dexRegister(id){
+    const ctx = window._ciScene||'__general__';
+    // map context to register
+    for(const k in REGISTER_MAP){ if(ctx.indexOf(k)!==-1) return REGISTER_MAP[k]; }
+    return 'neutral';
+  }
+  function dexCategory(w){
+    const low = (w||'').toLowerCase();
+    for(const k in CATEGORY_MAP){ if(low.indexOf(k)!==-1) return CATEGORY_MAP[k]; }
+    return 'other';
+  }
+  // Populate dex on every record
+  const _recDex = record;
+  window.record = function(id,ok){
+    _recDex(id,ok);
+    try{
+      if(!st.dex[id]) st.dex[id]={register:dexRegister(id), context:window._ciScene||'__general__', category:'other', firstSeen:today()};
+      const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+      const w = it ? (it.a||it.q||id) : id;
+      st.dex[id].register = st.dex[id].register || dexRegister(id);
+      st.dex[id].context = st.dex[id].context || (window._ciScene||'__general__');
+      st.dex[id].category = st.dex[id].category || dexCategory(w);
+      st.dex[id].lastSeen = today();
+      save();
+    }catch(e){}
+  };
+  window.renderWordsIKnow = function(){
+    try{
+      const ids = Object.keys(st.seen||{}).filter(function(id){ const s=st.seen[id]; return s && s.r>=2; });
+      const sorted = ids.sort(function(a,b){ return (st.seen[b].r||0)-(st.seen[a].r||0); });
+      // Group by category
+      const groups = {};
+      sorted.forEach(function(id){
+        const cat = (st.dex[id]&&st.dex[id].category) || 'other';
+        if(!groups[cat]) groups[cat]=[];
+        groups[cat].push(id);
+      });
+      const catLabels = { food:'🍽️ Food & drink', family:'👨‍👩‍👧 Family', work:'💼 Work', home:'🏠 Home', time:'⏰ Time', other:'📌 Other' };
+      const catOrder = ['food','family','work','home','time','other'];
+      const sections = catOrder.filter(function(c){return groups[c]&&groups[c].length;}).map(function(cat){
+        const rows = groups[cat].map(function(id){
+          const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+          const w = it ? (it.a||it.q||id) : id;
+          const s = st.seen[id];
+          const emoji = (typeof getMnemonicEmoji==='function') ? getMnemonicEmoji(id) : '📌';
+          const stage = s.r>=5?'Comfortable':s.r>=3?'Remembered':s.r>=2?'Understood':'Recognized';
+          const mem = (typeof memDays==='function') ? memDays(id) : 0;
+          const reg = (st.dex[id]&&st.dex[id].register) || 'neutral';
+          const regBadge = reg==='casual'?'<span style="color:var(--sky);font-size:10px">casual</span>':reg==='formal'?'<span style="color:var(--gold);font-size:10px">formal</span>':'<span style="color:var(--muted);font-size:10px">neutral</span>';
+          const ctx = (st.dex[id]&&st.dex[id].context) || '';
+          return '<div class="row" style="justify-content:space-between;gap:8px;padding:4px 0;flex-wrap:wrap">'
+            +'<span>'+emoji+' <b>'+esc(w)+'</b> '+regBadge+'</span>'
+            +'<span class="small muted">'+stage+' · '+s.r+'✓ '+s.w+'✗ · mem '+mem.toFixed(1)+'d</span>'
+            +'<span style="font-size:16px;opacity:.6" title="Visual memory aid">'+emoji+'</span>'
+            +'</div>';
+        }).join('');
+        return '<div class="win stack"><div class="lbl">'+(catLabels[cat]||cat)+' ('+groups[cat].length+')</div>'+rows+'</div>';
+      }).join('');
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Pokédex · Words I know</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win stack"><div class="lbl">'+sorted.length+' words with 2+ correct answers</div>'
+        +'<div class="small muted">Register: casual (friends) · formal (family/elders) · neutral. Emoji = visual memory aid.</div></div>'
+        +(sorted.length? sections : '<div class="win small muted">No words yet. Play a story or scene.</div>')
+        +'<div class="win small muted">Stage: Recognized → Understood → Remembered → Comfortable. Memory in days = half-life.</div></div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  /* ===== Menu grouping into sections ===== */
+  const _rmGroup = (typeof renderMenu==='function') ? renderMenu : null;
+  if(_rmGroup){
+    window.renderMenu = function(){
+      _rmGroup.apply(this,arguments);
+      try{
+        if(document.getElementById('menuGrouped')) return;
+        if(!view) return;
+        const marker = document.createElement('div');
+        marker.id='menuGrouped';
+        // Add section headers before the extra buttons row
+        const extra = document.getElementById('extraMenuBtns');
+        if(extra){
+          const header = document.createElement('div');
+          header.className='menu-zone';
+          header.textContent='Practice & Progress';
+          extra.parentNode.insertBefore(header, extra);
+        }
+      }catch(e){}
+    };
+  }
+
+  /* ===== Steam Deck: haptics + larger targets + first-run text size ===== */
+  window.haptic = function(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||30); }catch(e){} };
+  // Larger touch targets on Deck (detected via gamepad or coarse pointer)
+  (function(){ try{
+    const isDeck = /Steam/i.test(navigator.userAgent) || (navigator.maxTouchPoints===0 && matchMedia('(pointer:coarse)').matches===false && innerWidth>=1200);
+    if(isDeck){ document.body.classList.add('deck-mode'); }
+    // First-run text size prompt
+    if(!st._textSizePrompted && (st.textSize||0)===0){
+      st._textSizePrompted=true; save();
+      setTimeout(function(){ toast('Tip: text size can be enlarged in Menu → Text size. Try "Large" on Deck.'); }, 6000);
+    }
+  }catch(e){} })();
+  // Haptic on answer: correct = 40ms, wrong = 80ms double
+  const _recHap = record;
+  window.record = function(id,ok){
+    _recHap(id,ok);
+    try{ haptic(ok?40:[60,40,60]); }catch(e){}
+  };
+
+  /* Voice input removed (no microphone dependency). Production practice uses typed replies instead. */
+
+  /* ===== Export / import save ===== */
+  window.exportSave = function(){
+    try{
+      const blob = new Blob([JSON.stringify(st,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='horizonte-save-'+today()+'.json'; a.click();
+      URL.revokeObjectURL(url);
+      toast('Save exported.');
+    }catch(e){ toast('Export failed.'); }
+  };
+  window.importSave = function(file){
+    try{
+      const reader = new FileReader();
+      reader.onload = function(e){
+        try{
+          const data = JSON.parse(e.target.result);
+          // merge into st
+          Object.keys(data).forEach(function(k){ st[k]=data[k]; });
+          save(); toast('Save imported. Reloading...'); setTimeout(function(){ location.reload(); }, 1200);
+        }catch(err){ toast('Invalid save file.'); }
+      };
+      reader.readAsText(file);
+    }catch(e){ toast('Import failed.'); }
+  };
+
+  /* ===== AAA juice: particles, hit stop, critical hits, boss phases, loot ===== */
+  // Particle burst on correct answer
+  function burstParticles(x,y,color,n){
+    try{
+      const c = document.getElementById('fx'); if(!c) return;
+      const ctx = c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+      const parts=[];
+      for(let i=0;i<(n||12);i++){ parts.push({x:x||innerWidth/2, y:y||innerHeight/2, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6, life:1, color:color||'var(--gold)'}); }
+      let frame=0;
+      function tick(){ ctx.clearRect(0,0,c.width,c.height); parts.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.15; p.life-=0.025; if(p.life>0){ ctx.globalAlpha=p.life; ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fill(); } }); ctx.globalAlpha=1; frame++; if(frame<40 && parts.some(function(p){return p.life>0;})) requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height); }
+      requestAnimationFrame(tick);
+    }catch(e){}
+  }
+  // Hit stop: brief freeze on wrong answer
+  function hitStop(ms){
+    try{ document.body.style.pointerEvents='none'; setTimeout(function(){ document.body.style.pointerEvents=''; }, ms||120); }catch(e){}
+  }
+  // Critical hit detection in record wrapper
+  const _recAAA = record;
+  window.record = function(id,ok){
+    _recAAA(id,ok);
+    try{
+      const cx = innerWidth/2, cy = innerHeight/2;
+      if(ok){
+        // critical hit: 10% chance, bonus XP
+        if(Math.random()<0.1){ if(typeof gainXP==='function') gainXP(15); toast('💥 CRITICAL HIT! +15 XP'); burstParticles(cx,cy,'#ffd166',20); haptic(80); }
+        else { burstParticles(cx,cy,'var(--good)',8); }
+      } else {
+        hitStop(150); haptic([100,50,100]);
+      }
+      // Combo escalation visual
+      if(st.combo && st.combo.n>=3){
+        const badge = document.querySelector('.combo-badge');
+        if(!badge){ const b=document.createElement('div'); b.className='combo-badge'; b.style.position='fixed'; b.style.top='8px'; b.style.right='8px'; b.style.zIndex='999'; document.body.appendChild(b); }
+        const cb=document.querySelector('.combo-badge'); if(cb){ cb.textContent='COMBO x'+st.combo.n; cb.style.transform='scale('+(1+st.combo.n*0.05)+')'; }
+      } else { const cb=document.querySelector('.combo-badge'); if(cb) cb.remove(); }
+    }catch(e){}
+  };
+  // Note: record is now wrapped: AAA -> CI -> drama -> sprint -> combo -> learning-js -> base
+
+  /* ===== Secret content (AAA: hidden unlocks) ===== */
+  if(!st.secrets) st.secrets={found:[]};
+  const SECRETS = [
+    { id:'secret_tinto', cond:function(){ return (st.seen['v.1']&&st.seen['v.1'].r>=5); }, msg:'☕ Secret: you are now a tinto master. Emily\'s family is impressed.' },
+    { id:'secret_combo', cond:function(){ return (st.combo&&st.combo.best>=10); }, msg:'🔥 Secret: 10-combo! You have the reflexes of a pro gamer.' },
+    { id:'secret_streak', cond:function(){ return (st.sprint&&st.sprint.currentDay>=7); }, msg:'📅 Secret: 7 days in. Consistency unlocked.' },
+    { id:'secret_charla', cond:function(){ return Object.keys(st.charla&&st.charla.done||{}).length>=3; }, msg:'🗣️ Secret: all conversations mastered. You are conversational.' },
+  ];
+  function checkSecrets(){
+    try{
+      SECRETS.forEach(function(s){
+        if(!st.secrets.found.includes(s.id) && s.cond()){
+          st.secrets.found.push(s.id);
+          toast('🔓 '+s.msg); if(typeof confetti==='function') confetti(); haptic(100);
+          save();
+        }
+      });
+    }catch(e){}
+  }
+  setInterval(checkSecrets, 5000);
+
+  /* ===== Service worker registration (offline/PWA) ===== */
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.protocol==='http:')){
+    try{ caches.open('horizonte-v1').then(function(cache){ cache.add(location.href); }).catch(function(){}); }catch(e){}
+  }
+
+  /* ===== Deck-optimized layout ===== */
+  const deckStyle = document.createElement('style');
+  deckStyle.textContent = 'body.deck-mode #view,body.deck-mode .wrap{max-width:1100px;padding:0 16px} body.deck-mode .btn,body.deck-mode .opt{min-height:44px;font-size:14px} body.deck-mode .win{padding:16px} body.deck-mode canvas{image-rendering:pixelated}';
+  document.head.appendChild(deckStyle);
+
+  /* ===== Visual aids for memorization ===== */
+
+  // 1. Expanded emoji map (dual coding: word + image)
+  const EMOJI_MAP_BIG = {
+    // drinks/food
+    tinto:'☕', café:'☕', agua:'💧', comida:'🍽️', arepa:'🫓', ajiaco:'🍲', pan:'🍞', jugo:'🧃', helado:'🍦', azúcar:'🍬', sal:'🧂', leche:'🥛',
+    // people/family
+    familia:'👨‍👩‍👧', mamá:'👩', papá:'👨', hija:'👧', hijo:'👦', abuela:'👵', abuelo:'👴', novia:'👩‍❤️‍👨', amigo:'🤝', profesor:'👨‍🏫', doctor:'👨‍⚕️', señora:'👩', señor:'👨',
+    // places
+    casa:'🏠', tienda:'🏪', escuela:'🏫', iglesia:'⛪', café:'☕', hospital:'🏥', aeropuerto:'✈️', taxi:'🚕', plaza:'🏛️', mercado:'🛒', restaurante:'🍽️', oficina:'🏢',
+    // actions/verbs
+    hablar:'💬', comer:'🍴', beber:'🥤', vivir:'🏠', trabajar:'💼', estudiar:'📚', aprender:'🧠', entender:'💡', querer:'❤️', poder:'💪', ir:'🚶', venir:'👈', hacer:'🛠️', decir:'🗣️', ver:'👁️', dar:'🎁', saber:'🧠', necesitar:'🙋', ayudar:'🤝', preguntar:'❓', responder:'💬', gustar:'❤️', buscar:'🔍', encontrar:'🎯', comprar:'🛒', pagar:'💵', viajar:'✈️', leer:'📖', escribir:'✍️', escuchar:'👂', mirar:'👀', tocar:'✋',
+    // descriptors
+    bueno:'👍', malo:'👎', grande:'🐘', pequeño:'🐭', caliente:'🔥', frío:'❄️', feliz:'😊', triste:'😢', cansado:'😴', rápido:'⚡', lento:'🐢', bonito:'✨', feo:'😬', nuevo:'🆕', viejo:'📜', joven:'👶', alto:' giraffe', bajo:'🐭',
+    // time
+    hoy:'📅', mañana:'🌅', ahora:'⏰', después:'➡️', antes:'⬅️', siempre:'♾️', nunca:'🚫', tiempo:'⏰', día:'☀️', noche:'🌙', semana:'📆', mes:'🗓️', año:'📅',
+    // common
+    hola:'👋', gracias:'🙏','por favor':'🙏', sí:'✅', no:'❌', qué:'❓', cómo:'🤔', dónde:'📍', cuándo:'⏰', quién:'👤', cuánto:'🔢', muy:'➕', más:'➕', menos:'➖', también:'➕', pero:'↔️', porque:'❓', y:'&', o:'🔀', con:'🤝', sin:'🚫', para:'➡️', por:'🔄', de:'📎', a:'➡️', en:'📍', que:'🔗',
+    // Colombian slang
+    tinto:'☕', parce:'🤝', llave:'🔑','de una':'✅', quiubo:'👋', oíste:'👂', ajá:'✅', sumercé:'🤝', parcero:'🤝', chévere:'👍', bacano:'😎',
+    // misc
+    mesa:'🪑', silla:'🪑', ventana:'🪟', puerta:'🚪', libro:'📖', lápiz:'✏️', computador:'💻', teléfono:'📱', carro:'🚗', bus:'🚌', avión:'✈️', dinero:'💵', pesos:'💵', trabajo:'💼', escuela:'🏫',
+  };
+  // Merge with existing
+  Object.assign(EMOJI_MAP, EMOJI_MAP_BIG);
+  window.getMnemonicEmoji = function(id){
+    try{
+      const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+      const w = it ? (it.a||it.q||id) : id;
+      const low = (w||'').toLowerCase();
+      for(const k in EMOJI_MAP){ if(low.indexOf(k)!==-1) return EMOJI_MAP[k]; }
+      return '📌';
+    }catch(e){ return '📌'; }
+  };
+
+  // 2. Gender color coding helper (el=blue, la=pink)
+  window.genderColor = function(word){
+    const w = (word||'').toLowerCase().trim();
+    if(w.startsWith('el ')||w.startsWith('un ')) return 'var(--sky)';
+    if(w.startsWith('la ')||w.startsWith('una ')) return 'var(--hp)';
+    return 'var(--ink)';
+  };
+
+  // 3. Visual flashcard mode (flip cards)
+  if(!st.flashcards) st.flashcards={seen:[], mastered:[]};
+  window.renderFlashcards = function(){
+    try{
+      const ids = Object.keys(st.seen||{}).filter(function(id){ const s=st.seen[id]; return s && s.r>=1; });
+      if(!ids.length){ view.innerHTML='<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Flashcards</h1>'+backBtn("Back")+'</div><div class="win small muted">No words yet. Play a story or scene first.</div></div>'; wireBack(); return; }
+      const id = ids[Math.floor(Math.random()*ids.length)];
+      const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+      const w = it ? (it.a||it.q||id) : id;
+      const q = it ? (it.q||'') : '';
+      const emoji = getMnemonicEmoji(id);
+      const mem = (typeof memDays==='function') ? memDays(id) : 0;
+      const s = st.seen[id];
+      const gc = genderColor(w);
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Flashcards</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win stack" style="text-align:center;min-height:200px;justify-content:center;cursor:pointer" id="fcCard" onclick="this.classList.toggle(\'flipped\')">'
+        +'<div class="fc-front"><div style="font-size:48px;margin-bottom:8px">'+emoji+'</div><div class="pix" style="font-size:16px;color:'+gc+'">'+esc(w)+'</div><div class="small muted" style="margin-top:8px">Tap to reveal</div></div>'
+        +'<div class="fc-back" style="display:none"><div style="font-size:24px;margin-bottom:4px">'+emoji+'</div><div class="pix" style="font-size:14px;color:var(--gold)">'+esc(w)+'</div><div class="small" style="margin-top:4px">'+esc(q)+'</div><div class="small muted" style="margin-top:8px">Memory: '+mem.toFixed(1)+' days · '+s.r+'✓ '+s.w+'✗</div></div>'
+        +'</div>'
+        +'<div class="row" style="gap:8px"><button class="btn gold" id="fcKnow" style="flex:1">I knew it</button><button class="btn" id="fcMiss" style="flex:1">Missed</button></div>'
+        +'<button class="btn wide" id="fcNext">Next card</button></div>';
+      // flip logic
+      const card = document.getElementById('fcCard');
+      if(card){ card.onclick=function(){ const f=card.querySelector('.fc-front'); const b=card.querySelector('.fc-back'); if(f.style.display==='none'){ f.style.display=''; b.style.display='none'; } else { f.style.display='none'; b.style.display=''; } }; }
+      const kn=document.getElementById('fcKnow'); if(kn) kn.onclick=function(){ if(typeof record==='function') record(id,true); if(typeof gainXP==='function') gainXP(3); toast('✓ Known! +3 XP'); renderFlashcards(); };
+      const ms=document.getElementById('fcMiss'); if(ms) ms.onclick=function(){ if(typeof record==='function') record(id,false); toast('Missed. It will come back.'); renderFlashcards(); };
+      const nx=document.getElementById('fcNext'); if(nx) nx.onclick=function(){ renderFlashcards(); };
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  // 4. Memory strength bars (visual decay curve) in Words I know — already in renderWordsIKnow, enhance with bar
+  // (Handled by adding memory bar to each row — patch renderWordsIKnow below is not needed; we'll add via CSS)
+
+  // 5. Visual word web (grouped by category with icons) — new screen
+  window.renderWordWeb = function(){
+    try{
+      const ids = Object.keys(st.seen||{}).filter(function(id){ const s=st.seen[id]; return s && s.r>=1; });
+      const groups = {};
+      ids.forEach(function(id){
+        const cat = (st.dex[id]&&st.dex[id].category) || 'other';
+        if(!groups[cat]) groups[cat]=[];
+        groups[cat].push(id);
+      });
+      const catLabels = { food:'🍽️ Food', family:'👨‍👩‍👧 Family', work:'💼 Work', home:'🏠 Home', time:'⏰ Time', other:'📌 Other' };
+      const catColors = { food:'#f2b72f', family:'#ff6b6b', work:'#5cb8f0', home:'#3fcf8e', time:'#f0607a', other:'#9aa7c8' };
+      const sections = Object.keys(groups).map(function(cat){
+        const items = groups[cat].map(function(id){
+          const it = (typeof IBY!=='undefined') ? IBY[id] : null;
+          const w = it ? (it.a||it.q||id) : id;
+          const emoji = getMnemonicEmoji(id);
+          const s = st.seen[id];
+          const pct = Math.min(100, (s.r/(s.r+s.w))*100);
+          return '<div style="display:inline-flex;align-items:center;gap:4px;padding:4px 8px;margin:2px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)"><span>'+emoji+'</span><span style="font-size:12px">'+esc(w)+'</span><div style="width:30px;height:4px;background:var(--line);border-radius:2px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:'+catColors[cat]+'"></div></div></div>';
+        }).join('');
+        return '<div class="win stack"><div class="lbl" style="color:'+catColors[cat]+'">'+(catLabels[cat]||cat)+' ('+groups[cat].length+')</div><div style="display:flex;flex-wrap:wrap">'+items+'</div></div>';
+      }).join('');
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Word web</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win small muted">Visual map of your vocabulary. Bar = accuracy. Grouped by category.</div>'
+        +(Object.keys(groups).length? sections : '<div class="win small muted">No words yet.</div>')
+        +'</div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  // 6. Visual progress dashboard (charts)
+  window.renderVisualProgress = function(){
+    try{
+      const stages = {Recognized:0, Understood:0, Remembered:0, Comfortable:0};
+      Object.keys(st.seen||{}).forEach(function(id){ const s=st.seen[id]; if(!s) return; if(s.r>=5) stages.Comfortable++; else if(s.r>=3) stages.Remembered++; else if(s.r>=2) stages.Understood++; else stages.Recognized++; });
+      const maxS = Math.max(1, Math.max.apply(null, Object.values(stages)));
+      const colors = {Recognized:'#9aa7c8', Understood:'#5cb8f0', Remembered:'#ffd166', Comfortable:'#6ee7b7'};
+      const bars = Object.keys(stages).map(function(k){ const h = (stages[k]/maxS*120).toFixed(0); return '<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:40px;height:'+h+'px;background:'+colors[k]+';border-radius:4px 4px 0 0;transition:height .3s"></div><div class="small muted" style="font-size:9px">'+k.slice(0,4)+'</div><div class="small" style="font-size:10px">'+stages[k]+'</div></div>'; }).join('');
+      // Daily minutes chart (last 7 days)
+      const days = [];
+      for(let i=6;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); const key=d.toISOString().slice(0,10); const dd=(st.sprint&&st.sprint.days&&st.sprint.days[key])||{minutes:0}; days.push({key:key.slice(5), min:dd.minutes||0}); }
+      const maxM = Math.max(1, Math.max.apply(null, days.map(function(d){return d.min;})));
+      const minBars = days.map(function(d){ const h=(d.min/maxM*80).toFixed(0); return '<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="width:24px;height:'+h+'px;background:var(--gold);border-radius:3px 3px 0 0"></div><div class="small muted" style="font-size:8px">'+d.key+'</div></div>'; }).join('');
+      view.innerHTML = '<div class="stack"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">Visual progress</h1>'+backBtn("Back")+'</div>'
+        +'<div class="win stack"><div class="lbl">Word stages</div><div style="display:flex;align-items:flex-end;gap:8px;justify-content:center;height:140px">'+bars+'</div></div>'
+        +'<div class="win stack"><div class="lbl">Daily minutes (last 7 days)</div><div style="display:flex;align-items:flex-end;gap:6px;justify-content:center;height:100px">'+minBars+'</div></div>'
+        +'<div class="win small muted">Visual feedback: bars grow as you learn. Consistency shows up in the daily chart.</div></div>';
+      wireBack();
+    }catch(e){ console.warn(e); }
+  };
+
+  // 7. Add visual aids to menu
+  const _rmVis = (typeof renderMenu==='function') ? renderMenu : null;
+  if(_rmVis){
+    window.renderMenu = function(){
+      _rmVis.apply(this,arguments);
+      try{
+        if(!document.getElementById('visualMenuBtns') && view){
+          const wrap = document.createElement('div');
+          wrap.id='visualMenuBtns';
+          wrap.style.display='flex'; wrap.style.flexWrap='wrap'; wrap.style.gap='6px'; wrap.style.marginTop='8px';
+          const mk = function(label, fn){ const b=document.createElement('button'); b.className='btn sm'; b.textContent=label; b.onclick=function(){ openScreen(fn); }; return b; };
+          wrap.appendChild(mk('🃏 Flashcards', renderFlashcards, 'btn sm'));
+          wrap.appendChild(mk('🕸️ Word web', renderWordWeb, 'btn sm'));
+          wrap.appendChild(mk('📊 Visual progress', renderVisualProgress, 'btn sm'));
+          view.appendChild(wrap);
+        }
+      }catch(e){}
+    };
+  }
+
+  /* ===== HUD refresh ===== */
+  try{ if(typeof updHud==='function') updHud(); }catch(e){}
+  console.log("Horizonte improvements loaded");
+})();
+
+</script>
+
+<style id="visual-polish">
+/* ===== Visual polish: colors, typography, elevation, motion ===== */
+:root{
+  --radius:12px;
+  --shadow:0 18px 44px rgba(2,6,23,.55);
+  --shadow-sm:0 8px 20px rgba(2,6,23,.4);
+  --dur:.2s;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  background:radial-gradient(1200px 600px at 50% -10%, #1a2548 0%, #090d1e 60%, #050814 100%);
+  min-height:100vh;
+}
+#view,.wrap{max-width:720px;margin:0 auto}
+.win{
+  border-radius:var(--radius);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.win:hover{transform:translateY(-1px)}
+.btn{
+  border-radius:10px;
+  transition:transform var(--dur) var(--ease), filter var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  cursor:pointer;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt{border-radius:10px;transition:transform var(--dur) var(--ease), background var(--dur) var(--ease)}
+.opt:hover{transform:translateX(2px)}
+.toast{
+  animation:toastIn .25s var(--ease);
+  box-shadow:var(--shadow);
+  border-radius:10px;
+  backdrop-filter:blur(8px);
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
+.pop{animation:popIn .3s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+canvas{image-rendering:auto;border-radius:10px}
+.scene-art{box-shadow:var(--shadow-sm)}
+.bar i{transition:width .1s linear}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}
+h1.pix,h2.pix{letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.score{font-variant-numeric:tabular-nums}
+.muted{opacity:.78}
+@media (prefers-reduced-motion: reduce){
+  .win,.btn,.opt,.toast,.pop{transition:none!important;animation:none!important;transform:none!important}
+}
+@media (max-width:600px){
+  #view,.wrap{padding:0 8px}
+  .win{padding:10px}
+}
+</style>
+
+<style id="ux-polish">
+/* ===== Compact top bar ===== */
+.topbar, .hud, header.bar, nav.top { padding:4px 8px !important; min-height:36px !important; }
+.hud .pix, .topbar .pix { font-size:11px !important; }
+/* ===== Menu grouping by fluency ===== */
+.menu-zone { margin:8px 0 4px; padding:4px 8px; font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--gold); border-left:3px solid var(--gold); }
+.menu-item.locked { opacity:.35; filter:grayscale(.6); pointer-events:none; position:relative; }
+.menu-item.locked::after { content:'🔒'; position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:12px; }
+/* ===== Fog of war overlay ===== */
+.fogged { position:relative; overflow:hidden; }
+.fogged::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(9,13,30,.35) 0%, rgba(9,13,30,.85) 70%, rgba(9,13,30,.95) 100%); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:2; pointer-events:none; }
+.fogged .fog-label { position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center; color:var(--gold); font-weight:700; font-size:12px; text-shadow:0 2px 6px #000; }
+/* ===== Roadmap nodes ===== */
+.roadmap { display:grid; gap:8px; }
+.rm-node { display:grid; grid-template-columns:36px 1fr; gap:8px; align-items:center; padding:8px; border-radius:10px; background:var(--panel2); border:1px solid var(--line); }
+.rm-node.done { border-color:var(--good); background:rgba(110,231,183,.08); }
+.rm-node.active { border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,209,102,.25); }
+.rm-node.locked { opacity:.4; filter:grayscale(.7); }
+.rm-dot { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; background:var(--panel); border:2px solid var(--line); }
+.rm-node.done .rm-dot { background:var(--good); color:#052; border-color:var(--good); }
+.rm-node.active .rm-dot { background:var(--gold); color:var(--gold-ink); border-color:var(--gold); }
+.rm-title { font-weight:600; font-size:13px; }
+.rm-sub { font-size:11px; color:var(--muted); }
+/* ===== Action/drama ===== */
+.shake { animation:shake .4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.nearmiss { color:var(--gold); font-weight:700; animation:pulse .6s ease; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+.combo-badge { display:inline-block; padding:2px 8px; border-radius:999px; background:linear-gradient(90deg,var(--gold),#ff8a66); color:var(--gold-ink); font-weight:700; font-size:11px; }
+/* ===== Engagement: daily goal highlight ===== */
+.daily-goal { background:linear-gradient(135deg, rgba(255,209,102,.12), rgba(110,231,183,.08)); border:1px solid var(--gold); }
+</style>

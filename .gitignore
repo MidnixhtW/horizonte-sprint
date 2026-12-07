@@ -1,0 +1,8 @@
+# build outputs and old snapshots (each over 100 MB; the current game ships as release downloads)
+out/
+cur/*.html
+cur/*.html.*
+*.AppImage
+# local editor and preview config
+.claude/# published books (syllabus reference only, not used by the build)
+books/

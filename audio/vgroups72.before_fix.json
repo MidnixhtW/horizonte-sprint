@@ -1,0 +1,346 @@
+{
+ "V72_A1": {
+  "v": "SsO7anq9lnFq4QW8bfch",
+  "who": "npc72",
+  "lines": [
+   "¡Eso es, mi llave!",
+   "¡Ajá, así mismo!",
+   "¡Uy, pero qué bien habla!",
+   "¡Exacto, exacto!",
+   "¡Ombe, sí señor!",
+   "¡Ahí está la vaina!",
+   "¡Bien dicho, mi amigo!",
+   "¿Ah? ¿Cómo así?",
+   "Mmm, no le entendí, mi amigo."
+  ]
+ },
+ "V72_A2": {
+  "v": "SsO7anq9lnFq4QW8bfch",
+  "who": "npc72",
+  "lines": [
+   "Eso no tiene nada que ver.",
+   "¡Ajá, la pinté yo mismo! Gracias por fijarte.",
+   "¡Eso, así se habla! Mira, primero la cadera.",
+   "¡Caliente como el sol de Cartagena!",
+   "¡Original, original! Le queda pintado.",
+   "¡Ombe, ya hablas como costeño! Cinco mil.",
+   "¡Qué bien! Siga, la mejor mesa es para ustedes.",
+   "¡Bien frías, como debe ser!",
+   "Pa' Manga son veinte mil, mi amigo."
+  ]
+ },
+ "V72_A3": {
+  "v": "SsO7anq9lnFq4QW8bfch",
+  "who": "npc72",
+  "lines": [
+   "¡Ah, viene a conocer a la suegra! Suerte, mi amigo.",
+   "A la orden. Que le vaya bonito.",
+   "Si vas a Bazurto, pide una mojarra frita con patacón. No te vas a arrepentir.",
+   "En Bocagrande, Don Wilson tiene la lancha más rápida de la bahía.",
+   "En Palenque, cuando suena el tambor, todo el pueblo sale a la plaza.",
+   "Dicen que el Rey Momo te habla en chiste. Si no le entiendes el chiste, pierdes.",
+   "En Taganga venden el pescado recién sacado del mar, ahí mismo en la playa."
+  ]
+ },
+ "V72_B1": {
+  "v": "XcXHoiygRdQvgfZ3z16a",
+  "who": "npc72",
+  "lines": [
+   "Muy bien, mijo.",
+   "Así es, exactamente.",
+   "Perfecto, me entendió.",
+   "Eso, eso, muy bien.",
+   "Claro que sí, señor.",
+   "Usted aprende rápido.",
+   "Correcto, sigamos.",
+   "No, no, escúcheme otra vez.",
+   "Mmm, eso no fue lo que dije.",
+   "¿Perdón? No entendí."
+  ]
+ },
+ "V72_B2": {
+  "v": "XcXHoiygRdQvgfZ3z16a",
+  "who": "npc72",
+  "lines": [
+   "¡Ah, usted sí sabe! Los piratas son lo mejor.",
+   "Buena pregunta. Este castillo nunca cayó.",
+   "Valiente. Cuidado con la cabeza allá abajo.",
+   "Y de noche se ve todavía más bonita.",
+   "En Bazurto, si preguntas el precio, primero te dicen: ¿cuánto vas a llevar?",
+   "Desde el muelle de la Bodeguita salen las lanchas para las islas.",
+   "Benkos Biohó escapó y fundó un pueblo libre. Ese pueblo es Palenque.",
+   "El Rey Momo manda en Barranquilla durante los cuatro días de Carnaval.",
+   "Don Ramiro sale a pescar en Taganga antes del amanecer.",
+   "Fredo y Tari te están preparando una prueba de costeño. ¡Cuidado!"
+  ]
+ },
+ "V72_C1": {
+  "v": "heUagVbSyc7SphaYWFT3",
+  "who": "npc72",
+  "lines": [
+   "Correcto.",
+   "Muy bien, gracias.",
+   "Exacto, así es.",
+   "Perfecto, continuemos.",
+   "Eso es lo que necesito.",
+   "Excelente.",
+   "Bien, muy claro."
+  ]
+ },
+ "V72_C2": {
+  "v": "heUagVbSyc7SphaYWFT3",
+  "who": "npc72",
+  "lines": [
+   "No, señor, escuche bien.",
+   "Eso no responde mi pregunta.",
+   "Disculpe, ¿cómo dice?",
+   "Los puestos de fruta de Bazurto tienen corozo, níspero y mamoncillo.",
+   "Los kioscos de la playa cierran tarde. Ahí se oye el mejor chisme.",
+   "En la Batalla de Flores pasan carrozas, comparsas y mucha música.",
+   "Frente a la casa de Manga hay un árbol grande. Ahí se sienta la familia por la tarde."
+  ]
+ },
+ "V72_J1": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "npc72",
+  "lines": [
+   "¡Sí, eso!",
+   "¡Ay, qué bien!",
+   "¡Eso es, muy bien!",
+   "¡Qué bien me entendió!",
+   "¡Exactico!",
+   "¡Bien hecho!",
+   "¡Ajá, eso mismo!",
+   "Mmm, no, no es eso.",
+   "¿Cómo? Escucha otra vez.",
+   "Casi, pero no.",
+   "Veo que sí me escuchó. La misa es a las diez."
+  ]
+ },
+ "V72_J2": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "npc72",
+  "lines": [
+   "Pida el tinto con pandebono. Después me cuenta.",
+   "Claro. Muchos vienen a rezarle a él.",
+   "¡Jaja, así mismo es aquí!",
+   "Venga, hay procesión y mucha gente.",
+   "Sí, por eso lo queremos tanto.",
+   "Doña Bendición habla rapidísimo. Escúchala con calma y le vas a entender.",
+   "En la playa de Bocagrande te ofrecen de todo: coco, gafas, masajes y ostras.",
+   "Las palenqueras que venden fruta en Cartagena vienen de San Basilio.",
+   "Si vas al Carnaval, lleva ropa vieja, porque te van a echar maicena.",
+   "El camino a Tayrona es largo, pero las playas valen la pena.",
+   "Dicen que la familia de Emily te espera en Manga para la gran sobremesa."
+  ]
+ },
+ "V72_K1": {
+  "v": "Y4HwpMNrBWN5dFKi5Lw8",
+  "who": "npc72",
+  "lines": [
+   "Bien, hijo, muy bien.",
+   "Así es.",
+   "Exactamente, hijo.",
+   "Muy bien respondido.",
+   "Eso es, con calma.",
+   "Ve, sí entiende.",
+   "Bendito sea, bien dicho."
+  ]
+ },
+ "V72_K2": {
+  "v": "Y4HwpMNrBWN5dFKi5Lw8",
+  "who": "npc72",
+  "lines": [
+   "No, hijo, escuche de nuevo.",
+   "Mmm, no exactamente.",
+   "Con calma, otra vez.",
+   "Dicen que quien entiende a la gente de Bazurto, entiende a toda Cartagena.",
+   "Dicen que en Palenque todavía hablan una lengua propia, el palenquero.",
+   "Desde Santa Marta se ve la Sierra Nevada cuando el cielo está limpio.",
+   "Para llegar a la sobremesa, tienes que haber oído toda la costa."
+  ]
+ },
+ "V72_M1": {
+  "v": "BkyWsgIYNaGfKkrc5JgH",
+  "who": "npc72",
+  "lines": [
+   "¡Gloria a Dios, muy bien!",
+   "Muy bien, hermano.",
+   "Así es, hermano.",
+   "Exacto, hermano.",
+   "Bien dicho.",
+   "Eso, hermano, eso.",
+   "Perfecto, hermano.",
+   "No, hermano, otra vez.",
+   "Escuche con atención, hermano.",
+   "Mmm, eso no.",
+   "En Palenque las abuelas cuentan historias en la puerta de la casa por la tarde.",
+   "En la bahía de Santa Marta el atardecer es naranja, rojo y morado."
+  ]
+ },
+ "V72_N1": {
+  "v": "lwdhRScZZDhJwqDafsVP",
+  "who": "npc72",
+  "lines": [
+   "¡Ay, mijo, qué bien!",
+   "¡Eso es, mijo!",
+   "¡Qué bien habla mi yerno!",
+   "¡Muy bien, mi amor!",
+   "¡Ajá, así mismo, mijo!",
+   "¡Ve, sí me entiende!",
+   "¡Bendito, qué bien!",
+   "Ay, mijo, no, no.",
+   "¿Cómo así, mijo?"
+  ]
+ },
+ "V72_N2": {
+  "v": "lwdhRScZZDhJwqDafsVP",
+  "who": "npc72",
+  "lines": [
+   "Escúcheme otra vez, mijo.",
+   "Sí, mijo, ahí guardaban de todo. Venga, le muestro.",
+   "Así es. Cada mochila tarda semanas.",
+   "En Bazurto, Doña Bendición conoce el precio de cada mango del mercado.",
+   "Si alguien te ofrece un coco frío en Bocagrande, pregúntale el precio primero.",
+   "En San Basilio de Palenque, Seño Dominga guarda el tambor más viejo del pueblo.",
+   "En Barranquilla todo el mundo te dice mi vida o mi amor. Es normal.",
+   "Baye quiere saber si ya entiendes cuando él habla rápido."
+  ]
+ },
+ "V72_O1": {
+  "v": "MFczlrjgpEos5t8Rwlto",
+  "who": "npc72",
+  "lines": [
+   "¡Eso, mi llave!",
+   "¡Erda, qué bien!",
+   "¡Ajá, de una!",
+   "¡Bacano, mi hermano!",
+   "¡Así es la vaina!",
+   "¡Uy, sí entendiste!",
+   "¡Ombe, perfecto!",
+   "¿Qué? No, mi llave.",
+   "¡Erda, no! Otra vez."
+  ]
+ },
+ "V72_O2": {
+  "v": "MFczlrjgpEos5t8Rwlto",
+  "who": "npc72",
+  "lines": [
+   "Nah, eso no es.",
+   "¡En vivo, mi llave! Champeta hasta tarde.",
+   "¡Jaja, ya entendiste cómo es la vaina!",
+   "Allá en Bazurto la champeta suena desde temprano, mi llave.",
+   "Dicen que Don Wilson solo lleva a quien le entiende el precio a la primera.",
+   "En Barranquilla dicen: quien lo vive es quien lo goza.",
+   "Dicen que Don Ramiro solo respeta a quien le pregunta por el mar.",
+   "La señora Rina está preparando sancocho para el domingo. Ve con hambre."
+  ]
+ },
+ "V72_R1": {
+  "v": "qqab7XtemzUr6wYwGSrQ",
+  "who": "npc72",
+  "lines": [
+   "Muy bien, amigo.",
+   "Así es, amigo mío.",
+   "Bien dicho, amigo.",
+   "Exacto, amigo.",
+   "Muy bien entendido.",
+   "Perfecto, gracias.",
+   "Sí, así es.",
+   "No, amigo, escuche.",
+   "Mmm, no es eso, amigo.",
+   "Otra vez, despacio.",
+   "Dicen que a Palenque solo llega quien ya pasó por Bazurto y por Bocagrande.",
+   "Los samarios dicen que Santa Marta es la ciudad más antigua de Colombia."
+  ]
+ },
+ "V72_T1": {
+  "v": "aYQAm4rWuigkeuRA5i92",
+  "who": "npc72",
+  "lines": [
+   "¡Ay, sí, sobrino!",
+   "¡Eso, mijito!",
+   "¡Qué belleza!",
+   "¡Así se habla, mijito!",
+   "¡Muy bien, muy bien!",
+   "¡Ajá, eso mismo, mijito!",
+   "¡Pero qué bien!",
+   "¡Ay, no, mijito!"
+  ]
+ },
+ "V72_T2": {
+  "v": "aYQAm4rWuigkeuRA5i92",
+  "who": "npc72",
+  "lines": [
+   "¿Cómo dijo, mijito?",
+   "No, no, escuche bien.",
+   "Dicen que en Bazurto el pescado más fresco se vende antes de que salga el sol.",
+   "En diciembre llega la brisa a Bocagrande, y es una bendición.",
+   "Seño Dominga no te habla de afán. Escúchala despacio.",
+   "La Vía 40 en Carnaval es pura fiesta, desde la mañana hasta la noche.",
+   "En la casa de Manga la sobremesa dura más que el almuerzo."
+  ]
+ },
+ "V72_L1": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "npc72",
+  "lines": [
+   "¡Eso, cuñado!",
+   "¡Ajá, bien!",
+   "¡Uy, bacano!",
+   "¡Sí, eso mismo!",
+   "¡Bien, cuñado!",
+   "¡Qué nota!",
+   "¡De una, cuñado!"
+  ]
+ },
+ "V72_L2": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "npc72",
+  "lines": [
+   "¿Qué? No, cuñado.",
+   "Nooo, eso no.",
+   "Jaja, no, otra vez.",
+   "Don Wilson dice que el mar habla. Yo creo que el que habla es él.",
+   "En Barranquilla hablan rapidito y se comen las eses, ¿oíste?",
+   "En Santa Marta, cuando alguien dice ajá, puede significar cualquier cosa.",
+   "Tachi dice que te va a contar todos los secretos de la familia."
+  ]
+ },
+ "V72_P1": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¡Me encanta! ¿Usted pintó a la palenquera?",
+   "¿Toda la historia? Entonces cuénteme de los piratas.",
+   "¡Eche! Bailo poquito, pero enséñame un paso.",
+   "Sírvame uno bien caliente, por favor.",
+   "¿De Tuchín? Entonces sí es original. Me lo mido.",
+   "Pa' Bazurto, mi llave. ¿Cuánto?",
+   "¡De una! ¿Música en vivo en la plaza?",
+   "Si todo empieza tarde, llego a las diez, ajá.",
+   "¿Del siglo dieciséis? ¿Y a qué hora es la misa?",
+   "¿El café de la esquina? Ahí vamos después de misa.",
+   "Para dos, por favor. Somos mi novia y yo.",
+   "Nos provocan dos limonadas de coco bien frías."
+  ]
+ },
+ "V72_P2": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¿Eran depósitos? Qué interesante. Busco un regalo.",
+   "¿Tejida a mano? Entonces vale los ciento veinte mil.",
+   "¿De los piratas? ¿Y los piratas nunca entraron?",
+   "¿Quinientos años? Sí, entremos a los túneles.",
+   "Sí, primera vez en La Popa. ¡Se ve toda la ciudad!",
+   "¿Bajo el altar? ¿Puedo rezar ahí un momento?",
+   "Gracias. Sin prisa, como en toda Cartagena.",
+   "¿El nueve de septiembre? Ese día quiero venir.",
+   "¿En el puerto? Qué hombre tan valiente.",
+   "Pa' Manga, por favor. ¿Cuánto me sale?",
+   "Primera vez, sí. Vengo a conocer a la familia de mi novia.",
+   "Aquí tiene veinte mil. Gracias por traerme."
+  ]
+ }
+}

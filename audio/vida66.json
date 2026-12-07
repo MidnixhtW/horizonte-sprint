@@ -1,0 +1,81 @@
+{
+ "voices": {"rina":"lwdhRScZZDhJwqDafsVP","tachi":"aYQAm4rWuigkeuRA5i92","baye":"XcXHoiygRdQvgfZ3z16a","fredo":"MFczlrjgpEos5t8Rwlto","tari":"LAVrBh3I6l6Gchfdid84","emily":"Y11rBAl8on4Ba9ZpY3DY","mechi":"dryRqjCZ4tHBu41j2zXc","santi":"LBlBnlBeVRIAjOTOgMk7","padre":"SsO7anq9lnFq4QW8bfch","vecina":"heUagVbSyc7SphaYWFT3","me":"Mj3DqkaO7pGoLz6e6049"},
+ "lines": {
+  "rina": [
+   "Mijo, ¿me hace un favor? Vaya al mercado y tráigame pan y leche.",
+   "Hoy hacemos arroz con coco. Tráigame arroz, coco y azúcar, por favor.",
+   "Mijo, se acabaron los huevos. ¿Me trae huevos y queso?",
+   "Mijo, tráigame plátanos y tomates. Voy a hacer patacones.",
+   "¡Gracias, mijo! Usted es un amor.",
+   "¡Jajaja! ¿Cómo así, mijo? Le pregunto otra vez.",
+   "Mijo, ¿me ayuda en la cocina?",
+   "Buenas noches, mijo. Que descanse.",
+   "¡Buenos días, mijo! ¿Cómo amaneció?"
+  ],
+  "tachi": [
+   "Mijo, lléveles estas cocadas a la vecina. Hoy está de cumpleaños.",
+   "Mijo, tráigame una vela de la iglesia, por favor.",
+   "¡Ay, gracias, mijo! Que Dios me lo bendiga.",
+   "¡Ay, mijo! Eso no fue lo que le pregunté.",
+   "Mijo, acompáñeme a la iglesia un ratico."
+  ],
+  "baye": [
+   "Mijo, cómprame un agua de coco bien fría en la playa.",
+   "Mijo, tráeme pescado fresco del mercado para el almuerzo.",
+   "¡Eso, mijo! Gracias.",
+   "Jajaja, no, mijo. Escucha bien.",
+   "Mijo, ¿jugamos dominó en el patio?"
+  ],
+  "fredo": [
+   "Cuñao, se me quedaron las llaves en la iglesia. ¿Me las traes?",
+   "Cuñao, compra hielo y gaseosa en la playa, que viene gente.",
+   "¡Gracias, cuñao! Eres un duro.",
+   "¡Jajaja! ¿Qué dijiste, cuñao? Otra vez.",
+   "¿Vamos a la playa, cuñao? Hace un calor tremendo."
+  ],
+  "tari": [
+   "Cuñado, tráeme dos arepas de huevo de la playa. ¡Tengo un hambre!",
+   "¡Gracias, cuñado! Te debo una.",
+   "Jajaja, no te entendí, cuñado. Otra vez.",
+   "Cuñado, ¿vamos a ver el atardecer en la Torre del Reloj?"
+  ],
+  "emily": [
+   "Amor, ¿me traes un jugo de mango de la playa?",
+   "¡Gracias, mi amor! Eres el mejor.",
+   "Jajaja, amor, ¿qué? Te pregunto otra vez.",
+   "Amor, ¿caminamos por Getsemaní?",
+   "¡Llegamos, mi amor! Esta es la casa de mi familia.",
+   "¿Cómo te fue hoy, mi amor?",
+   "¡Qué bueno, mi amor! Me alegra mucho.",
+   "Buenas noches, mi amor. Mañana hay más."
+  ],
+  "mechi": [
+   "¡A la orden, mi amor! ¿Qué le provoca?",
+   "Ay no, mi vida, eso no fue lo que le pidieron.",
+   "Listo, aquí tiene. ¡Que le vaya bien!"
+  ],
+  "santi": [
+   "¡Qué más, hermano! ¿Qué te doy?",
+   "No, hermano, eso no. Piénsalo bien.",
+   "¡Listo! Aquí tienes. ¡Disfruta la playa!"
+  ],
+  "padre": [
+   "Buenas, hijo. ¿En qué le puedo ayudar?",
+   "Mmm, no, eso no es. Mire otra vez.",
+   "Aquí tiene. Saludos a la familia."
+  ],
+  "vecina": [
+   "¡Ay, qué cocadas tan ricas! Dígale a Tachi que muchas gracias."
+  ],
+  "me": [
+   "Gracias, muy amable.",
+   "¡Muy bien, gracias a Dios!",
+   "Sí, claro. ¡Ya voy!",
+   "¡De una! Vamos.",
+   "¡Muy bien! Tu familia es muy linda.",
+   "Bien, pero estoy cansado. Caminé mucho.",
+   "¡Súper! Hoy entendí mucho más.",
+   "Me encantó el día. ¡Qué calor!"
+  ]
+ }
+}

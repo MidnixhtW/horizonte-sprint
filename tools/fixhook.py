@@ -1,0 +1,6 @@
+p = __file__.replace('fixhook.py', 'build.js')
+s = open(p, encoding='utf-8').read()
+s = s.replace("rep('applyUI();\\nlet P={x:st.pos.x', ", "rep('let P={x:st.pos.x', ")
+s = s.replace("  'applyUI();\\nlet P={x:st.pos.x');", "  'let P={x:st.pos.x');")
+open(p, 'w', encoding='utf-8').write(s)
+print(s.count("applyUI();"))

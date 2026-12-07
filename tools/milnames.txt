@@ -1,0 +1,242 @@
+54: Paisa honorario
+85: Special pass used. Your streak survived the missed day.
+119: Special pass
+124: Briefing Laser Pointer
+126: Flak Vest
+130: Tactical Exosuit Mk.IV
+131: +30% critical strike chance and instant recovery.
+132: Moneda de la Abuela
+136: Tactical Clipboard
+139: Plate Carrier
+140: Lucky Dog Tags
+141: Morale Patch
+144: Armor
+145: *sits at attention* Woof. (Translation: the first hit is mine, Sarge.)
+145: *tail wag* Rex is fully mission capable.
+146: Mrrp. *drops a crumpled dollar at your boots*
+146: *purrs* Sgt Whiskers runs this barrio.
+147: *stares at a passing gremlin* HONK. The gremlin leaves.
+150: MWD Rex
+150: Military Working Dog. Takes the first hit in every fight.
+151: Sgt Whiskers
+151: The dorm cat. Finds $2 every time you answer right.
+152: Flight Line Goose
+153: Academy Falcon
+156: OCPs
+156: The everyday uniform.
+156: PT gear
+157: Service dress blues
+157: Flight suit
+158: Mess dress
+159: Patrol cap
+159: Standard cover.
+159: No cover
+160: Squadron pride.
+160: Beret
+162: Gold flight suit
+162: Care package exclusive. Chief's Group energy.
+163: Horizonte Pass jacket
+163: Horizonte Pass tier 9 reward.
+163: Gold beret
+163: Horizonte Pass tier 20 reward. The final flex.
+164: Night ops suit
+164: Tactical helmet
+169: Orange leaves and gold grass.
+171: Desert deployment
+172: The base after dark.
+173: Horizonte Pass tier 17 reward. Northern lights over the barrio.
+176: OCP tan
+179: Stealth gray
+228: Gold beret + $500
+235: Colors: 
+251: ABUs
+251: The old tiger-stripe digitals. Retro and proud.
+252: Desert DCUs
+252: Three-color desert. Deployment chic.
+253: Maintainer coveralls
+254: Medic scrubs
+256: Security Forces kit
+256: Defenders of the base. Vest included.
+257: Firefighter turnouts
+257: Reflective stripes. First in, last out.
+258: Heritage bomber jacket, Tuskegee Airmen style.
+259: Honor Guard ceremonial
+260: Space Force service dress
+260: Diagonal closure. Built for orbit.
+261: Dragon scale armor
+262: Care package exclusive. One small step for an Airman.
+263: Ghost camo
+265: Flight cap
+268: Aircrew headset
+269: Fire helmet
+277: Liberty the Eagle
+278: Takes the first hit and armors you: 1 less damage per hit.
+279: Phoenix Raven
+280: *SCREECH* (Liberty approves of your study streak.)
+280: *spreads wings* Liberty is mission ready.
+280: *side eye* Liberty saw you skip the Clinic.
+282: *caw* The Raven keeps watch on the flight line.
+284: Double XP orders (10)
+286: Guardian angel patch
+289: Flight line at dusk
+289: Runway lights and a burnt-orange sky.
+290: Desert FOB
+293: Orbital ops
+294: Mahogany, flags, and Abuela Carmen watching.
+299: Stealth
+305: Tiger stripe
+305: Vietnam-era jungle stripes.
+307: Desert flight suit
+308: Aggressor flight suit
+308: Play the bad guy at Red Flag.
+309: Red, white, and blue air show flair.
+310: Pilot G-suit
+312: Combat Controller kit
+316: The DFAC's finest.
+317: PT hoodie
+318: Two stripes, all swagger.
+319: Red Tail flight suit
+319: Honoring the Tuskegee Airmen.
+321: Cyber ops hoodie
+323: Flight line at 0400 in February.
+324: Chief's mess dress
+326: Black Market exclusive. Off duty mode.
+327: Knight's plate armor
+327: Care package exclusive. Straight out of the heritage museum.
+334: Squadron patch cap
+334: Rep the squadron.
+334: Maroon beret
+335: Black beret
+335: Blue beret
+335: Defender blue.
+336: Scarlet beret
+336: Combat Control scarlet.
+336: Pewter beret
+336: Special Reconnaissance gray.
+337: Honor Guard white top.
+338: Kevlar helmet
+338: Desert helmet
+339: Pilot helmet
+339: Gold pilot helmet
+341: Desert brim.
+342: Yeehaw, Airman.
+344: Flight goggles
+346: Care package exclusive. Promotion party mode.
+349: Black Market exclusive. Above Chief.
+354: Sarge the Bulldog
+358: Hangar Cat Shadow
+359: Ops Desk Tabby
+361: Calico Chief
+361: +15% pesos. Runs the dorm.
+364: Ops Parrot
+364: Repeats every briefing. +10% XP.
+371: Tank the Tortoise
+375: Blocks a hit and armors you.
+376: Recon Quadcopter
+384: Ghost of Inspections Past
+397:  is fully mission capable.*
+399: Heavy Duty Stapler
+401: Crash Recovery Bar
+406: LPU Life Vest
+407: EOD Suit Armor
+408: Aegis Plate
+409: Lensatic Compass
+410: Airman's Creed Card
+410: Guidon Pin
+411: Grandpa's Dog Tags
+413: Chief's Star
+420: Intel 3-pack
+420: Intel stack
+422: Xolo squad
+422: Special pass 2-pack
+423: Special pass 5-pack
+424: Master net pair
+426: Double XP orders (25)
+426: Double XP orders (50)
+427: Double XP orders (100)
+429: Guardian angel pair
+429: Guardian angel squadron
+432: 5 treats for your active pet ($90 back if none).
+433: 15 treats for your active pet ($250 back if none).
+435: 2 Tinto, 1 Intel, 1 Hook, 1 Xolo, 2 nets.
+436: 2 Arepas, 2 Intel, 2 Xolo calls.
+439: Horizonte Pass voucher
+439: +150 Horizonte Pass XP.
+444: Jungle airstrip
+445: Lightning over the flight line.
+445: Beach PT
+446: Underground bunker
+447: Lunar base
+447: Desert mesas at noon.
+451: Camo
+453: Forest ops
+457: Desert storm
+459: Chief's gold
+471: Air and Space Achievement Medal
+472: Good Conduct Medal
+473: Air and Space Commendation Medal
+473: Earn 8 medals
+475: Bronze Star Medal
+476: Airman's Medal
+477: Meritorious Service Medal
+509: $60 + Special pass
+512: Reported for duty, streak day 
+572: Elite Slayer
+572: Beat 3 Elite bosses
+1172: Uncommon
+1823: Your first miss in each battle doesn't break your combo or overdrive.
+1824: Field Medic Kit
+1825: Overdrive fires after 4 right in a row instead of 5.
+1840: Recon Drone
+1842: +25% damage against bosses and Elites.
+1845: Clinic Pass
+1846: Pass Booster
+1846: +25% Horizonte Pass progress from every XP you earn.
+1849: Elite boss wins pay double rewards.
+1853: Overdrive after 3 in a row
+1853: Overdrive after 3, and it hits 4x instead of 3x
+1859: Overdrive after 3, and it hits 5x
+1859: Overdrive after just 2, and it hits 5x
+1865: 75% chance to recover the net
+1866: +50% Horizonte Pass progress
+1866: +75% Horizonte Pass progress
+1867: triple Elite rewards
+1867: quadruple Elite rewards
+1869: Drill Pay
+1869:  per right answer in Power Drills
+1870:  XP per combo step in Power Drills
+1872: % Reveille XP
+1872:  XP per right answer in assessments and weak-spot drills
+1873: Briefer
+1873: % Briefing Room XP
+1874: Kevlar Heart
+1877: Quartermaster
+1877: % jackpot chest chance after drills
+1877:  on your first Power Drill each day
+1878:  per drill-streak day after each drill (up to 5 days)
+1878: Mission Focus
+1878:  when you finish the daily lock-in mission
+1912:  more answers to report for duty (streak day 
+1914:  XP to Horizonte Pass tier 
+1922: Chain of Command
+1922: Interleaver
+1923: Weak Point Doctrine
+1924: Combat Medic
+1928: Veteran
+1929: Recon
+1931: Chaplain's Blessing
+1933: Doctrine in your pocket
+1933: Start every run with a random Doctrine.
+1933: Choose from 4 Doctrines instead of 3.
+1934: One free Doctrine reroll per run.
+1943: Elite
+1943: Your weakest chapters and wounds. Gold plus a Doctrine.
+1944: Spend gold on Doctrines and healing.
+1944: A free Doctrine.
+1944: The Gremlin General
+2093: Standard issue boots.
+2161: Officer at the base
+2162: Pilot
+2168: Your sergeant
+2204: Deployed today
+2219: Chapter 17 and 18 questions earn double XP. Surprise subjunctive drills can pop up anywhere in the barrio.

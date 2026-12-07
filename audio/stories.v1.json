@@ -1,0 +1,3312 @@
+[
+ {
+  "id": "ci1",
+  "lv": 1,
+  "t": "El tinto de la mañana",
+  "art": "cafe",
+  "pics": [
+   "🌅",
+   "☀️",
+   "🥤",
+   "🏪",
+   "🧃",
+   "☕",
+   "🗣️",
+   "🙂",
+   "☕",
+   "💵",
+   "🙏",
+   "🙂",
+   "😊"
+  ],
+  "s": [
+   "Es de mañana en Cartagena.",
+   "Hace calor. Mucho calor.",
+   "Emily tiene sed.",
+   "Emily va a la tienda.",
+   "En la tienda hay agua, hay jugo y hay tinto.",
+   "Emily quiere un tinto.",
+   "—¿Me regala un tinto, por favor?",
+   "—Claro que sí. A la orden.",
+   "El tinto es pequeño. Es negro. Está caliente.",
+   "Emily paga mil pesos.",
+   "—Gracias.",
+   "—Con mucho gusto.",
+   "Emily está feliz."
+  ],
+  "q": [
+   [
+    "¿Qué quiere Emily?",
+    [
+     "Un tinto",
+     "Un jugo",
+     "Agua",
+     "Un helado"
+    ]
+   ],
+   [
+    "¿Cómo está el tinto?",
+    [
+     "Caliente",
+     "Frío",
+     "Grande",
+     "Dulce"
+    ]
+   ],
+   [
+    "¿Cuánto paga Emily?",
+    [
+     "Mil pesos",
+     "Diez pesos",
+     "Cien pesos",
+     "Cinco mil pesos"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "ci2",
+  "lv": 1,
+  "t": "El domingo en familia",
+  "art": "family",
+  "pics": [
+   "🏠",
+   "👩",
+   "👨",
+   "👦👦",
+   "👩",
+   "📅",
+   "👨‍👩‍👦‍👦",
+   "🍽️",
+   "🎶",
+   "🪑",
+   "🍚",
+   "😋"
+  ],
+  "s": [
+   "Esta es la casa de la familia de Emily.",
+   "La mamá de Emily se llama Rina.",
+   "El papá de Emily se llama Baye.",
+   "Emily tiene dos hermanos. Se llaman Fredo y Tari.",
+   "La tía de Emily se llama Tachi.",
+   "Hoy es domingo. Es el día de la familia.",
+   "Todos están en la casa.",
+   "En la mesa hay arroz con coco, pescado y patacones.",
+   "Hay música. Hay risas.",
+   "Tú también estás en la mesa.",
+   "Rina pregunta: —¿Quieres más arroz?",
+   "Tú dices: —Sí, por favor. ¡Está muy rico!"
+  ],
+  "q": [
+   [
+    "¿Qué día es?",
+    [
+     "Domingo",
+     "Lunes",
+     "Sábado",
+     "Viernes"
+    ]
+   ],
+   [
+    "¿Cómo se llama la mamá de Emily?",
+    [
+     "Rina",
+     "Tachi",
+     "Baye",
+     "Tari"
+    ]
+   ],
+   [
+    "¿Qué hay en la mesa?",
+    [
+     "Arroz con coco, pescado y patacones",
+     "Pizza y hamburguesas",
+     "Solo agua",
+     "Pan y queso"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    3.23
+   ],
+   [
+    3.79,
+    5.84
+   ],
+   [
+    6.33,
+    8.39
+   ],
+   [
+    8.96,
+    12.73
+   ],
+   [
+    13.29,
+    15.38
+   ],
+   [
+    15.93,
+    18.87
+   ],
+   [
+    19.24,
+    20.63
+   ],
+   [
+    21.03,
+    24.57
+   ],
+   [
+    24.91,
+    26.78
+   ],
+   [
+    27.15,
+    28.74
+   ],
+   [
+    29.19,
+    31.37
+   ],
+   [
+    31.71,
+    34.99
+   ]
+  ]
+ },
+ {
+  "id": "ci3",
+  "lv": 2,
+  "t": "Un día en la playa",
+  "art": "beach",
+  "pics": [
+   "🏖️",
+   "⏰",
+   "🚕",
+   "👥",
+   "🥥",
+   "🗣️",
+   "💵",
+   "🥥",
+   "🌊",
+   "🌧️",
+   "💛"
+  ],
+  "s": [
+   "El sábado, Emily y yo fuimos a la playa de Bocagrande.",
+   "Salimos temprano porque al mediodía hace mucho calor.",
+   "Tomamos un taxi. El viaje fue corto, solo diez minutos.",
+   "En la playa había mucha gente y muchos vendedores: de agua de coco, de gafas y de sombreros.",
+   "Un señor nos preguntó: —¿Quieren agua de coco?",
+   "Yo le dije: —Sí, dos, por favor. ¿Cuánto vale?",
+   "—Cinco mil cada una.",
+   "El agua de coco estaba fría y muy rica.",
+   "Después nadamos un rato. El mar estaba tranquilo.",
+   "A las tres empezó a llover, entonces volvimos a la casa.",
+   "Fue un día muy bonito."
+  ],
+  "q": [
+   [
+    "¿Por qué salieron temprano?",
+    [
+     "Porque al mediodía hace mucho calor",
+     "Porque llovía",
+     "Porque el taxi era barato",
+     "Porque cerraban la playa"
+    ]
+   ],
+   [
+    "¿Cuánto costó cada agua de coco?",
+    [
+     "Cinco mil pesos",
+     "Diez mil pesos",
+     "Mil pesos",
+     "Dos mil pesos"
+    ]
+   ],
+   [
+    "¿Por qué volvieron a la casa?",
+    [
+     "Porque empezó a llover",
+     "Porque tenían hambre",
+     "Porque el mar estaba bravo",
+     "Porque era de noche"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    4.11
+   ],
+   [
+    4.64,
+    8.1
+   ],
+   [
+    8.61,
+    12.51
+   ],
+   [
+    12.96,
+    19.38
+   ],
+   [
+    19.78,
+    22.42
+   ],
+   [
+    22.77,
+    25.83
+   ],
+   [
+    26.17,
+    27.46
+   ],
+   [
+    27.87,
+    30.7
+   ],
+   [
+    31.03,
+    34.2
+   ],
+   [
+    34.65,
+    37.96
+   ],
+   [
+    38.36,
+    39.91
+   ]
+  ]
+ },
+ {
+  "id": "ci4",
+  "lv": 2,
+  "t": "El mercado de Bazurto",
+  "art": "market",
+  "pics": [
+   "🐟",
+   "🎨",
+   "🍌",
+   "📣",
+   "🚶",
+   "🗣️",
+   "🐟",
+   "🛍️",
+   "🛍️",
+   "🍳"
+  ],
+  "s": [
+   "Rina necesitaba pescado para el almuerzo, entonces fuimos al mercado de Bazurto.",
+   "Bazurto es grande, ruidoso y lleno de colores.",
+   "Hay frutas, verduras, carne, pescado y mucha gente.",
+   "Los vendedores gritan: —¡A la orden, a la orden! ¡Lleve, lleve!",
+   "Rina caminó directo a un puesto de pescado.",
+   "—Buenos días, don Julio. ¿Qué tiene hoy? —Hoy tengo mojarra fresquecita.",
+   "Rina compró tres mojarras. También compramos plátanos y limones.",
+   "Yo cargué las bolsas. Pesaban bastante.",
+   "En la casa, Rina frió el pescado y yo hice los patacones. ¡Quedaron buenísimos!"
+  ],
+  "q": [
+   [
+    "¿Para qué fueron a Bazurto?",
+    [
+     "Para comprar pescado para el almuerzo",
+     "Para vender frutas",
+     "Para comer helado",
+     "Para ver una película"
+    ]
+   ],
+   [
+    "¿Qué pescado compró Rina?",
+    [
+     "Mojarra",
+     "Salmón",
+     "Atún",
+     "Bagre"
+    ]
+   ],
+   [
+    "¿Qué hizo el narrador en la casa?",
+    [
+     "Hizo los patacones",
+     "Frió el pescado",
+     "Lavó la ropa",
+     "Durmió"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.08,
+    5.59
+   ],
+   [
+    6.28,
+    9.7
+   ],
+   [
+    10.31,
+    13.49
+   ],
+   [
+    13.51,
+    18.09
+   ],
+   [
+    18.22,
+    21.18
+   ],
+   [
+    21.22,
+    27.44
+   ],
+   [
+    28.05,
+    32.14
+   ],
+   [
+    32.6,
+    35.22
+   ],
+   [
+    35.78,
+    40.9
+   ]
+  ]
+ },
+ {
+  "id": "ci5",
+  "lv": 3,
+  "t": "La muralla al atardecer",
+  "art": "wall",
+  "pics": [
+   "🧱",
+   "🏴‍☠️",
+   "⏳",
+   "🚶",
+   "🌇",
+   "🥭",
+   "💬",
+   "❤️"
+  ],
+  "s": [
+   "Cuando uno camina por el Centro Histórico de Cartagena, siempre ve la muralla.",
+   "La construyeron los españoles hace siglos, porque la ciudad era un puerto muy importante y los piratas la atacaban con frecuencia.",
+   "Tardaron casi doscientos años en terminarla.",
+   "Hoy la muralla ya no protege la ciudad de los piratas; ahora es un lugar para pasear.",
+   "Por la tarde, mucha gente sube a la muralla para ver el atardecer.",
+   "Las parejas se sientan a conversar, los vendedores ofrecen mango biche, y el cielo se pone naranja.",
+   "La primera vez que fui con Emily, me dijo: —Si quieres conocer Cartagena, tienes que ver el atardecer desde aquí.",
+   "Tenía razón. Desde ese día, es mi lugar favorito de la ciudad."
+  ],
+  "q": [
+   [
+    "¿Por qué construyeron la muralla?",
+    [
+     "Para proteger el puerto de los piratas",
+     "Para separar los barrios",
+     "Para tener sombra",
+     "Para cobrar entrada"
+    ]
+   ],
+   [
+    "¿Qué hace la gente en la muralla por la tarde?",
+    [
+     "Ve el atardecer",
+     "Pesca",
+     "Juega fútbol",
+     "Trabaja"
+    ]
+   ],
+   [
+    "¿Qué le recomendó Emily?",
+    [
+     "Ver el atardecer desde la muralla",
+     "Ir a la playa de noche",
+     "No subir a la muralla",
+     "Comer en Bazurto"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.02,
+    4.68
+   ],
+   [
+    5.18,
+    12.64
+   ],
+   [
+    13.24,
+    16.1
+   ],
+   [
+    16.68,
+    21.74
+   ],
+   [
+    22.37,
+    26.05
+   ],
+   [
+    26.57,
+    32.62
+   ],
+   [
+    33.34,
+    39.52
+   ],
+   [
+    40.04,
+    44.35
+   ]
+  ]
+ },
+ {
+  "id": "ci6",
+  "lv": 3,
+  "t": "Un malentendido",
+  "art": "family",
+  "pics": [
+   "😅",
+   "🍽️",
+   "🗣️",
+   "🤫",
+   "😂",
+   "🤰",
+   "🍅",
+   "🤗",
+   "😄",
+   "✅"
+  ],
+  "s": [
+   "La primera semana en Cartagena, yo quería impresionar a la familia de Emily con mi español.",
+   "Un día, en el almuerzo, Baye me preguntó si me gustaba la comida.",
+   "Yo quería decir que estaba un poco avergonzado de mi español, pero dije: —¡Estoy muy embarazado!",
+   "Todos se quedaron callados un segundo.",
+   "Después, Fredo empezó a reírse tan fuerte que casi se cae de la silla.",
+   "Emily me explicó, muerta de la risa, que «embarazado» significa que vas a tener un bebé.",
+   "Yo me puse rojo como un tomate.",
+   "Rina me dio una palmadita en la espalda y me dijo: —Tranquilo, mijo, así se aprende.",
+   "Desde ese día, cuando me ven nervioso, me preguntan: —¿Y qué, todavía embarazado?",
+   "La verdad es que nunca más confundí esas palabras."
+  ],
+  "q": [
+   [
+    "¿Qué quería decir el narrador?",
+    [
+     "Que estaba avergonzado",
+     "Que tenía hambre",
+     "Que estaba cansado",
+     "Que iba a tener un bebé"
+    ]
+   ],
+   [
+    "¿Cómo reaccionó Fredo?",
+    [
+     "Se rió muy fuerte",
+     "Se enojó",
+     "Se fue de la casa",
+     "No dijo nada"
+    ]
+   ],
+   [
+    "¿Qué le dijo Rina?",
+    [
+     "Tranquilo, así se aprende",
+     "Habla en inglés",
+     "No vuelvas más",
+     "Estudia más gramática"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    6.26
+   ],
+   [
+    6.3,
+    11.82
+   ],
+   [
+    11.86,
+    16.75
+   ],
+   [
+    17.4,
+    20.62
+   ],
+   [
+    20.94,
+    24.76
+   ],
+   [
+    25.32,
+    31.38
+   ],
+   [
+    31.78,
+    34.11
+   ],
+   [
+    34.63,
+    39.84
+   ],
+   [
+    40.34,
+    45.48
+   ],
+   [
+    45.88,
+    48.86
+   ]
+  ]
+ },
+ {
+  "id": "ci7",
+  "lv": 4,
+  "t": "Cómo hablan los costeños",
+  "art": "street",
+  "pics": [
+   "📚",
+   "🔇",
+   "✂️",
+   "😵",
+   "🎯",
+   "🗣️",
+   "🆘",
+   "😎"
+  ],
+  "s": [
+   "Si llegas a Cartagena después de estudiar español en un salón de clase, lo primero que vas a notar es que la gente no habla como en los libros.",
+   "Aquí las eses finales casi desaparecen: «¿cómo estás?» suena más bien a «¿cómo 'tá?».",
+   "La de de «cansado» se pierde y queda «cansao», y «para» se vuelve «pa'».",
+   "Al principio uno siente que le hablan en otro idioma, pero el oído se acostumbra más rápido de lo que uno cree.",
+   "El truco es no intentar entender cada palabra, sino seguir la idea general y fijarse en el tono.",
+   "Los costeños hablan rápido, alto y con mucho humor; si te ven perdido, casi siempre te repiten con paciencia.",
+   "Y si de verdad no entiendes, un «¿cómo así?» bien puesto te salva cualquier conversación.",
+   "Con el tiempo, sin darte cuenta, vas a terminar diciendo «ajá» y «erda» como uno más."
+  ],
+  "q": [
+   [
+    "Según el texto, ¿qué pasa con las eses finales?",
+    [
+     "Casi desaparecen",
+     "Se pronuncian más fuerte",
+     "Se convierten en jotas",
+     "Nunca cambian"
+    ]
+   ],
+   [
+    "¿Cuál es el truco para entender?",
+    [
+     "Seguir la idea general y el tono",
+     "Traducir cada palabra",
+     "Pedir que hablen en inglés",
+     "Leer los labios"
+    ]
+   ],
+   [
+    "¿Qué frase te salva una conversación?",
+    [
+     "¿Cómo así?",
+     "¿Qué hora es?",
+     "No entiendo nada",
+     "Hasta luego"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.02,
+    9.97
+   ],
+   [
+    10,
+    14.33
+   ],
+   [
+    14.74,
+    19.55
+   ],
+   [
+    19.63,
+    27.02
+   ],
+   [
+    27.41,
+    33.45
+   ],
+   [
+    33.85,
+    40.93
+   ],
+   [
+    41.37,
+    47.06
+   ],
+   [
+    47.52,
+    53.21
+   ]
+  ]
+ },
+ {
+  "id": "ci8",
+  "lv": 5,
+  "t": "Las fiestas de noviembre",
+  "art": "street",
+  "pics": [
+   "🎉",
+   "📜",
+   "🥁",
+   "🏆",
+   "🌙",
+   "🤔",
+   "🔄",
+   "💃"
+  ],
+  "s": [
+   "Cada noviembre, Cartagena se vuelca a la calle para celebrar su independencia.",
+   "El once de noviembre de mil ochocientos once, la ciudad se declaró independiente de España, y fue una de las primeras de la Nueva Granada en hacerlo.",
+   "Hoy las fiestas mezclan desfiles, comparsas y música a todo volumen.",
+   "Los barrios compiten por tener la mejor comparsa, y por las noches el ambiente se pone tan animado que es difícil dormir.",
+   "Hay quien dice que las fiestas han perdido parte de su espíritu original y que se han vuelto demasiado comerciales.",
+   "Otros responden que la tradición siempre ha cambiado con los tiempos, y que lo importante es que la gente siga saliendo a celebrar junta.",
+   "Sea como sea, si estás en Cartagena en noviembre, prepárate para bailar, mojarte con espuma y terminar la noche cantando con desconocidos."
+  ],
+  "q": [
+   [
+    "¿Qué se celebra en noviembre?",
+    [
+     "La independencia de Cartagena",
+     "La Navidad",
+     "El carnaval de Barranquilla",
+     "El Día de la Madre"
+    ]
+   ],
+   [
+    "¿Qué critican algunas personas?",
+    [
+     "Que las fiestas se han vuelto demasiado comerciales",
+     "Que no hay música",
+     "Que son muy cortas",
+     "Que no hay desfiles"
+    ]
+   ],
+   [
+    "¿Qué te recomienda el texto si estás allí en noviembre?",
+    [
+     "Prepararte para bailar y celebrar",
+     "Quedarte en el hotel",
+     "Salir de la ciudad",
+     "Dormir temprano"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    4.58
+   ],
+   [
+    5.17,
+    13.66
+   ],
+   [
+    14.23,
+    18.21
+   ],
+   [
+    18.27,
+    25.21
+   ],
+   [
+    25.23,
+    32.97
+   ],
+   [
+    33.43,
+    40.82
+   ],
+   [
+    41.31,
+    50.03
+   ]
+  ]
+ },
+ {
+  "id": "ci9",
+  "lv": 1,
+  "t": "Mi cuarto",
+  "pics": [
+   "🛏️",
+   "🏠",
+   "🪑",
+   "📘",
+   "🪟",
+   "🌊",
+   "🌀",
+   "🌙",
+   "😊"
+  ],
+  "s": [
+   "Este es mi cuarto.",
+   "El cuarto es pequeño, pero es bonito.",
+   "Hay una cama, una mesa y una silla.",
+   "En la mesa hay un libro y un vaso de agua.",
+   "La ventana es grande.",
+   "Por la ventana veo el mar.",
+   "Hace calor, entonces tengo un ventilador.",
+   "En la noche, el ventilador hace ruido.",
+   "Pero me gusta mi cuarto."
+  ],
+  "q": [
+   [
+    "¿Cómo es el cuarto?",
+    [
+     "Pequeño y bonito",
+     "Grande y feo",
+     "Oscuro y frío",
+     "Muy grande"
+    ]
+   ],
+   [
+    "¿Qué ve por la ventana?",
+    [
+     "El mar",
+     "Una montaña",
+     "Un carro",
+     "La luna"
+    ]
+   ],
+   [
+    "¿Por qué tiene un ventilador?",
+    [
+     "Porque hace calor",
+     "Porque hace frío",
+     "Porque llueve",
+     "Porque es bonito"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.16,
+    1.95
+   ],
+   [
+    2.78,
+    5.34
+   ],
+   [
+    5.96,
+    8.77
+   ],
+   [
+    9.34,
+    12.1
+   ],
+   [
+    12.55,
+    14.04
+   ],
+   [
+    14.44,
+    16.11
+   ],
+   [
+    16.61,
+    19.31
+   ],
+   [
+    19.75,
+    21.96
+   ],
+   [
+    22.42,
+    23.78
+   ]
+  ]
+ },
+ {
+  "id": "ci10",
+  "lv": 1,
+  "t": "Los colores del Centro",
+  "pics": [
+   "🚶",
+   "🎨",
+   "💛",
+   "💙",
+   "🌺",
+   "🌸",
+   "🚪",
+   "🍉",
+   "🍌",
+   "✨"
+  ],
+  "s": [
+   "Hoy camino por el Centro Histórico.",
+   "Las casas tienen muchos colores.",
+   "Hay una casa amarilla.",
+   "Hay una casa azul.",
+   "Hay una casa roja con flores.",
+   "Las flores son rosadas.",
+   "Las puertas son grandes y de madera.",
+   "En la calle hay una señora con frutas.",
+   "Sus frutas también tienen colores: verde, rojo y amarillo.",
+   "¡El Centro es muy bonito!"
+  ],
+  "q": [
+   [
+    "¿Dónde camina el narrador?",
+    [
+     "En el Centro Histórico",
+     "En la playa",
+     "En el mercado",
+     "En la casa"
+    ]
+   ],
+   [
+    "¿De qué color son las flores?",
+    [
+     "Rosadas",
+     "Azules",
+     "Negras",
+     "Blancas"
+    ]
+   ],
+   [
+    "¿Qué tiene la señora?",
+    [
+     "Frutas",
+     "Sombreros",
+     "Agua de coco",
+     "Pan"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    2.62
+   ],
+   [
+    3.35,
+    5.47
+   ],
+   [
+    6.12,
+    7.5
+   ],
+   [
+    8.2,
+    9.59
+   ],
+   [
+    10.31,
+    12.39
+   ],
+   [
+    12.88,
+    14.64
+   ],
+   [
+    15.17,
+    17.62
+   ],
+   [
+    18.13,
+    20.41
+   ],
+   [
+    20.83,
+    25.22
+   ],
+   [
+    25.67,
+    27.48
+   ]
+  ]
+ },
+ {
+  "id": "ci11",
+  "lv": 1,
+  "t": "El día de Valentina",
+  "pics": [
+   "⏰",
+   "🛏️",
+   "🍳",
+   "🚌",
+   "👥",
+   "🏢",
+   "🍽️",
+   "🏠",
+   "😴"
+  ],
+  "s": [
+   "Son las siete de la mañana.",
+   "Valentina se levanta.",
+   "A las siete y media, desayuna arepa con huevo.",
+   "A las ocho, toma el bus.",
+   "El bus está lleno de gente.",
+   "A las nueve, Valentina llega al trabajo.",
+   "A las doce, almuerza con una amiga.",
+   "A las cinco, vuelve a la casa.",
+   "A las diez de la noche, Valentina duerme."
+  ],
+  "q": [
+   [
+    "¿Qué desayuna Valentina?",
+    [
+     "Arepa con huevo",
+     "Pan con queso",
+     "Arroz con pollo",
+     "Fruta"
+    ]
+   ],
+   [
+    "¿A qué hora llega al trabajo?",
+    [
+     "A las nueve",
+     "A las siete",
+     "A las doce",
+     "A las cinco"
+    ]
+   ],
+   [
+    "¿Cómo va al trabajo?",
+    [
+     "En bus",
+     "En taxi",
+     "A pie",
+     "En moto"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.01,
+    2.08
+   ],
+   [
+    2.68,
+    4.14
+   ],
+   [
+    4.87,
+    7.79
+   ],
+   [
+    8.38,
+    10.18
+   ],
+   [
+    10.7,
+    12.7
+   ],
+   [
+    13.29,
+    15.98
+   ],
+   [
+    16.49,
+    18.92
+   ],
+   [
+    19.37,
+    21.43
+   ],
+   [
+    21.83,
+    24.48
+   ]
+  ]
+ },
+ {
+  "id": "ci12",
+  "lv": 1,
+  "t": "El perro de la vecina",
+  "pics": [
+   "🐶",
+   "🏷️",
+   "🟤",
+   "⚡",
+   "🏃",
+   "⚽",
+   "🚿",
+   "🌧️",
+   "❤️"
+  ],
+  "s": [
+   "Mi vecina tiene un perro.",
+   "El perro se llama Coco.",
+   "Coco es pequeño y café.",
+   "Coco tiene mucha energía.",
+   "Todas las mañanas, Coco corre en la calle.",
+   "A Coco le gusta jugar con una pelota.",
+   "No le gusta el agua.",
+   "Cuando llueve, Coco se esconde debajo de la cama.",
+   "Coco es mi amigo."
+  ],
+  "q": [
+   [
+    "¿Cómo se llama el perro?",
+    [
+     "Coco",
+     "Toby",
+     "Max",
+     "Luna"
+    ]
+   ],
+   [
+    "¿Qué le gusta a Coco?",
+    [
+     "Jugar con una pelota",
+     "El agua",
+     "Dormir todo el día",
+     "Comer pescado"
+    ]
+   ],
+   [
+    "¿Qué hace Coco cuando llueve?",
+    [
+     "Se esconde debajo de la cama",
+     "Corre en la calle",
+     "Nada en el mar",
+     "Come mucho"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.13,
+    2.42
+   ],
+   [
+    3.35,
+    5.01
+   ],
+   [
+    5.86,
+    7.67
+   ],
+   [
+    8.57,
+    10.43
+   ],
+   [
+    11.19,
+    14
+   ],
+   [
+    14.6,
+    16.97
+   ],
+   [
+    17.39,
+    18.71
+   ],
+   [
+    19.17,
+    22.22
+   ],
+   [
+    22.81,
+    24.26
+   ]
+  ]
+ },
+ {
+  "id": "ci13",
+  "lv": 1,
+  "t": "En la tienda de la esquina",
+  "pics": [
+   "🏪",
+   "🥚",
+   "🗣️",
+   "💵",
+   "🥛",
+   "🧊",
+   "🥚",
+   "💵",
+   "🧾",
+   "💵",
+   "🪙"
+  ],
+  "s": [
+   "Voy a la tienda de la esquina.",
+   "Necesito pan, leche y huevos.",
+   "—Buenas. ¿Me regala un pan, por favor?",
+   "—Claro. Son dos mil pesos.",
+   "—¿Tiene leche?",
+   "—Sí, la leche está en la nevera. Son cuatro mil.",
+   "—¿Y huevos?",
+   "—Sí. Seis huevos son tres mil.",
+   "—Perfecto. ¿Cuánto es todo?",
+   "—Nueve mil pesos.",
+   "Pago con un billete de diez mil, y el señor me da mil de vuelta."
+  ],
+  "q": [
+   [
+    "¿Cuánto cuesta el pan?",
+    [
+     "Dos mil pesos",
+     "Cuatro mil pesos",
+     "Tres mil pesos",
+     "Nueve mil pesos"
+    ]
+   ],
+   [
+    "¿Dónde está la leche?",
+    [
+     "En la nevera",
+     "En la mesa",
+     "En la calle",
+     "En la caja"
+    ]
+   ],
+   [
+    "¿Cuánto le dan de vuelta?",
+    [
+     "Mil pesos",
+     "Dos mil pesos",
+     "Nada",
+     "Diez mil pesos"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.15,
+    2.42
+   ],
+   [
+    3.22,
+    5.91
+   ],
+   [
+    6.7,
+    9.09
+   ],
+   [
+    9.71,
+    11.57
+   ],
+   [
+    12.06,
+    12.75
+   ],
+   [
+    13.21,
+    16.11
+   ],
+   [
+    16.57,
+    17.31
+   ],
+   [
+    17.81,
+    19.98
+   ],
+   [
+    20.44,
+    22.07
+   ],
+   [
+    22.42,
+    23.56
+   ],
+   [
+    23.96,
+    27.58
+   ]
+  ]
+ },
+ {
+  "id": "ci14",
+  "lv": 1,
+  "t": "El clima de Cartagena",
+  "pics": [
+   "☀️",
+   "❄️",
+   "🌦️",
+   "🌬️",
+   "😌",
+   "🌧️",
+   "⏱️",
+   "🌤️",
+   "🥵"
+  ],
+  "s": [
+   "En Cartagena siempre hace calor.",
+   "No hay invierno con nieve.",
+   "Hay meses secos y meses de lluvia.",
+   "En diciembre hace brisa.",
+   "La brisa es fresca y agradable.",
+   "En octubre llueve mucho.",
+   "A veces llueve muy fuerte, pero solo una hora.",
+   "Después de la lluvia, sale el sol otra vez.",
+   "Y la gente dice: —¡Qué calor!"
+  ],
+  "q": [
+   [
+    "¿Cómo es el clima en Cartagena?",
+    [
+     "Siempre hace calor",
+     "Siempre hace frío",
+     "Hay nieve en invierno",
+     "Nunca llueve"
+    ]
+   ],
+   [
+    "¿Qué pasa en diciembre?",
+    [
+     "Hace brisa",
+     "Hay nieve",
+     "Llueve todo el día",
+     "Hace frío"
+    ]
+   ],
+   [
+    "¿Qué pasa después de la lluvia?",
+    [
+     "Sale el sol otra vez",
+     "Hace frío",
+     "Llueve más",
+     "Cae nieve"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.07,
+    2.78
+   ],
+   [
+    3.41,
+    5.04
+   ],
+   [
+    5.65,
+    8.03
+   ],
+   [
+    8.53,
+    10.29
+   ],
+   [
+    10.78,
+    12.91
+   ],
+   [
+    13.48,
+    15.22
+   ],
+   [
+    15.73,
+    18.93
+   ],
+   [
+    19.3,
+    21.92
+   ],
+   [
+    22.2,
+    24.4
+   ]
+  ]
+ },
+ {
+  "id": "ci15",
+  "lv": 2,
+  "t": "Mi primera buseta",
+  "pics": [
+   "🚌",
+   "🚐",
+   "✋",
+   "🏃",
+   "🎶",
+   "💵",
+   "🧍",
+   "❓",
+   "⛪",
+   "✅",
+   "😄"
+  ],
+  "s": [
+   "La semana pasada tomé una buseta por primera vez.",
+   "Una buseta es un bus pequeño, y en Cartagena hay muchas.",
+   "Esperé en la esquina y levanté la mano.",
+   "La buseta paró y subí rápido.",
+   "El conductor tenía la música a todo volumen: era champeta.",
+   "Pagué el pasaje y busqué una silla.",
+   "No había sillas libres, entonces fui de pie.",
+   "No sabía dónde bajarme, entonces le pregunté a una señora.",
+   "Ella me dijo: —Cuando vea la iglesia, diga «me deja en la esquina».",
+   "Lo hice, y el conductor paró justo ahí.",
+   "Fue fácil, y muy divertido."
+  ],
+  "q": [
+   [
+    "¿Qué es una buseta?",
+    [
+     "Un bus pequeño",
+     "Un taxi",
+     "Una moto",
+     "Un barco"
+    ]
+   ],
+   [
+    "¿Qué música tenía el conductor?",
+    [
+     "Champeta",
+     "Rock",
+     "Música clásica",
+     "Ninguna"
+    ]
+   ],
+   [
+    "¿Qué dijo para bajarse?",
+    [
+     "Me deja en la esquina",
+     "Pare el bus ya",
+     "Hasta luego",
+     "Gracias, señor"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.12,
+    4.23
+   ],
+   [
+    5.05,
+    8.92
+   ],
+   [
+    9.48,
+    11.7
+   ],
+   [
+    12.3,
+    14.32
+   ],
+   [
+    14.95,
+    18.89
+   ],
+   [
+    19.35,
+    21.4
+   ],
+   [
+    21.92,
+    24.61
+   ],
+   [
+    25.12,
+    28.74
+   ],
+   [
+    29.11,
+    33.1
+   ],
+   [
+    33.51,
+    35.94
+   ],
+   [
+    36.33,
+    38.25
+   ]
+  ]
+ },
+ {
+  "id": "ci16",
+  "lv": 2,
+  "t": "Los patacones de Rina",
+  "pics": [
+   "🍌",
+   "🔪",
+   "✂️",
+   "🍳",
+   "🪵",
+   "🌎",
+   "✨",
+   "🧂",
+   "🧀",
+   "😊"
+  ],
+  "s": [
+   "Hoy Rina me enseñó a hacer patacones.",
+   "Primero, pelamos dos plátanos verdes.",
+   "Después, los cortamos en pedazos grandes.",
+   "Freímos los pedazos en aceite caliente por unos minutos.",
+   "Luego los sacamos y los aplastamos con una tabla.",
+   "En otros países los llaman tostones.",
+   "Después, los freímos otra vez hasta que quedaron dorados y crocantes.",
+   "Al final les pusimos sal.",
+   "Los comimos con queso costeño y suero.",
+   "Rina dijo que me quedaron muy bien. ¡Estoy orgulloso!"
+  ],
+  "q": [
+   [
+    "¿Qué plátano se usa?",
+    [
+     "Plátano verde",
+     "Plátano maduro",
+     "Banano",
+     "Manzana"
+    ]
+   ],
+   [
+    "¿Cuántas veces se fríen?",
+    [
+     "Dos veces",
+     "Una vez",
+     "Tres veces",
+     "No se fríen"
+    ]
+   ],
+   [
+    "¿Con qué los comieron?",
+    [
+     "Con queso costeño y suero",
+     "Con chocolate",
+     "Con helado",
+     "Con pan"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    3.01
+   ],
+   [
+    3.54,
+    6.34
+   ],
+   [
+    6.84,
+    9.65
+   ],
+   [
+    10.21,
+    13.66
+   ],
+   [
+    14.15,
+    16.94
+   ],
+   [
+    17.41,
+    19.57
+   ],
+   [
+    19.96,
+    24.44
+   ],
+   [
+    24.88,
+    26.46
+   ],
+   [
+    26.96,
+    29.18
+   ],
+   [
+    29.69,
+    33.29
+   ]
+  ]
+ },
+ {
+  "id": "ci17",
+  "lv": 2,
+  "t": "Una llamada de Tachi",
+  "pics": [
+   "📱",
+   "🗣️",
+   "🙂",
+   "🍲",
+   "⏰",
+   "👨‍👩‍👦‍👦",
+   "🎁",
+   "🧊",
+   "✅",
+   "🙏"
+  ],
+  "s": [
+   "Ayer sonó mi teléfono. Era Tachi, la tía de Emily.",
+   "—¡Aló! ¿Cómo estás, mijo?",
+   "—Muy bien, Tachi. ¿Y usted?",
+   "—Bien, gracias a Dios. Te llamo porque el sábado voy a hacer un almuerzo en mi casa.",
+   "—¡Qué bueno! ¿A qué hora?",
+   "—A la una. Vienen todos: Rina, Baye y los muchachos.",
+   "—¿Quiere que lleve algo?",
+   "—Trae hielo, porque nunca alcanza.",
+   "—Listo, yo llevo el hielo. Nos vemos el sábado.",
+   "—Chao, mijo. Que Dios te bendiga."
+  ],
+  "q": [
+   [
+    "¿Quién llamó?",
+    [
+     "Tachi",
+     "Rina",
+     "Emily",
+     "Baye"
+    ]
+   ],
+   [
+    "¿Cuándo es el almuerzo?",
+    [
+     "El sábado a la una",
+     "El domingo a las tres",
+     "Hoy a las doce",
+     "El viernes en la noche"
+    ]
+   ],
+   [
+    "¿Qué va a llevar el narrador?",
+    [
+     "Hielo",
+     "Pescado",
+     "Un pastel",
+     "Gaseosa"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    3.27
+   ],
+   [
+    3.49,
+    5.45
+   ],
+   [
+    5.8,
+    6.7
+   ],
+   [
+    7.22,
+    14.02
+   ],
+   [
+    14.37,
+    15.14
+   ],
+   [
+    15.2,
+    17.82
+   ],
+   [
+    18.04,
+    19.93
+   ],
+   [
+    20.4,
+    23.72
+   ],
+   [
+    24.02,
+    26.67
+   ],
+   [
+    26.95,
+    28.89
+   ]
+  ]
+ },
+ {
+  "id": "ci18",
+  "lv": 2,
+  "t": "El Castillo de San Felipe",
+  "pics": [
+   "🏰",
+   "⛰️",
+   "🛡️",
+   "⏰",
+   "🕳️",
+   "😌",
+   "👂",
+   "👀",
+   "🍧",
+   "✅"
+  ],
+  "s": [
+   "El domingo pasado fuimos al Castillo de San Felipe.",
+   "Es una fortaleza muy grande que está en un cerro.",
+   "Los españoles la construyeron para defender la ciudad.",
+   "Llegamos a las nueve de la mañana, antes del calor fuerte.",
+   "Caminamos por túneles oscuros y estrechos.",
+   "Dentro de los túneles hacía más fresco.",
+   "El guía nos explicó que en los túneles se podían escuchar los pasos de los enemigos.",
+   "Desde arriba se veía toda Cartagena.",
+   "Tomamos muchas fotos y compramos un raspao de limón.",
+   "Fue cansado, pero valió la pena."
+  ],
+  "q": [
+   [
+    "¿Dónde está el castillo?",
+    [
+     "En un cerro",
+     "En la playa",
+     "En el mercado",
+     "En una isla"
+    ]
+   ],
+   [
+    "¿Por qué llegaron temprano?",
+    [
+     "Para evitar el calor fuerte",
+     "Porque cerraba a las diez",
+     "Porque llovía",
+     "Para desayunar"
+    ]
+   ],
+   [
+    "¿Qué compraron al final?",
+    [
+     "Un raspao de limón",
+     "Un sombrero",
+     "Agua de coco",
+     "Un libro"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    3.61
+   ],
+   [
+    4.45,
+    7.63
+   ],
+   [
+    8.47,
+    11.48
+   ],
+   [
+    12.13,
+    15.58
+   ],
+   [
+    16.22,
+    19.06
+   ],
+   [
+    19.54,
+    21.81
+   ],
+   [
+    22.52,
+    27.35
+   ],
+   [
+    27.8,
+    30.34
+   ],
+   [
+    30.86,
+    34.01
+   ],
+   [
+    34.52,
+    36.64
+   ]
+  ]
+ },
+ {
+  "id": "ci19",
+  "lv": 2,
+  "t": "Un cumpleaños en el barrio",
+  "pics": [
+   "🎂",
+   "🔟",
+   "🏠",
+   "🎈",
+   "⚽",
+   "🎶",
+   "🕯️",
+   "🍰",
+   "💃",
+   "🎊"
+  ],
+  "s": [
+   "El viernes fue el cumpleaños de Samuel, el hijo de la vecina.",
+   "Cumplió diez años.",
+   "Hicieron una fiesta en la terraza de la casa.",
+   "Había globos, música y mucha comida.",
+   "Los niños jugaron fútbol en la calle.",
+   "A las ocho, todos cantaron «Feliz cumpleaños».",
+   "Samuel sopló las velas y pidió un deseo.",
+   "Después repartieron torta y gaseosa.",
+   "La fiesta terminó tarde, porque los adultos se pusieron a bailar.",
+   "Al otro día, la terraza estaba llena de confeti."
+  ],
+  "q": [
+   [
+    "¿Cuántos años cumplió Samuel?",
+    [
+     "Diez",
+     "Cinco",
+     "Quince",
+     "Ocho"
+    ]
+   ],
+   [
+    "¿Dónde fue la fiesta?",
+    [
+     "En la terraza de la casa",
+     "En un restaurante",
+     "En la playa",
+     "En el colegio"
+    ]
+   ],
+   [
+    "¿Por qué terminó tarde?",
+    [
+     "Porque los adultos se pusieron a bailar",
+     "Porque llovió",
+     "Porque se fue la luz",
+     "Porque no había torta"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.04,
+    4.15
+   ],
+   [
+    4.75,
+    6.2
+   ],
+   [
+    6.78,
+    9.19
+   ],
+   [
+    9.66,
+    12.8
+   ],
+   [
+    13.26,
+    15.3
+   ],
+   [
+    15.84,
+    19.04
+   ],
+   [
+    19.47,
+    22.03
+   ],
+   [
+    22.47,
+    25.03
+   ],
+   [
+    25.51,
+    29.04
+   ],
+   [
+    29.5,
+    32.56
+   ]
+  ]
+ },
+ {
+  "id": "ci20",
+  "lv": 2,
+  "t": "Perdido en Getsemaní",
+  "pics": [
+   "🚶",
+   "🎨",
+   "❓",
+   "🔋",
+   "☕",
+   "🕰️",
+   "⬅️",
+   "🙏",
+   "✅",
+   "🔌"
+  ],
+  "s": [
+   "Un día salí solo a caminar por Getsemaní.",
+   "Getsemaní es un barrio lleno de murales y de música.",
+   "Caminé mucho, mirando los murales, y de pronto no sabía dónde estaba.",
+   "Mi celular no tenía batería.",
+   "Entonces le pregunté a un señor que vendía tinto.",
+   "—Disculpe, ¿cómo llego a la Torre del Reloj?",
+   "—Fácil. Siga derecho dos cuadras y después voltee a la izquierda.",
+   "Le di las gracias y le compré un tinto.",
+   "Seguí sus instrucciones y en diez minutos llegué a la Torre.",
+   "Desde ese día, siempre cargo el celular antes de salir."
+  ],
+  "q": [
+   [
+    "¿Qué hay en Getsemaní?",
+    [
+     "Murales y música",
+     "Montañas",
+     "Playas privadas",
+     "Fábricas"
+    ]
+   ],
+   [
+    "¿Por qué no usó el celular?",
+    [
+     "Porque no tenía batería",
+     "Porque lo perdió",
+     "Porque no tenía internet",
+     "Porque estaba roto"
+    ]
+   ],
+   [
+    "¿Qué le dijo el señor?",
+    [
+     "Siga derecho dos cuadras y voltee a la izquierda",
+     "Tome un taxi",
+     "No sé, pregúntele a otro",
+     "Vaya a la playa"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.02,
+    3.33
+   ],
+   [
+    4.31,
+    7.43
+   ],
+   [
+    8.36,
+    13.12
+   ],
+   [
+    13.67,
+    15.6
+   ],
+   [
+    16.08,
+    18.88
+   ],
+   [
+    19.39,
+    21.92
+   ],
+   [
+    22.45,
+    26.51
+   ],
+   [
+    26.95,
+    28.92
+   ],
+   [
+    29.32,
+    32.62
+   ],
+   [
+    33.02,
+    36.23
+   ]
+  ]
+ },
+ {
+  "id": "ci21",
+  "lv": 3,
+  "t": "El señor de los raspaos",
+  "pics": [
+   "🛒",
+   "🎨",
+   "🧊",
+   "🍧",
+   "🥛",
+   "🗣️",
+   "🎓",
+   "❤️",
+   "😋"
+  ],
+  "s": [
+   "En el parque Centenario hay un señor que vende raspao desde hace más de veinte años.",
+   "Su carrito es viejo, pero está muy limpio y pintado de colores.",
+   "Raspa el hielo con una herramienta de metal y lo pone en un vaso.",
+   "Luego le echa el jarabe que uno escoja: de mora, de limón, de tamarindo o de kola.",
+   "Si uno quiere, le pone leche condensada encima, que es lo que más pide la gente.",
+   "Mientras trabaja, el señor conversa con todo el mundo y conoce a medio barrio.",
+   "Me contó que con ese carrito les pagó la universidad a sus dos hijas.",
+   "Me pareció una historia muy bonita, así que desde ese día le compro un raspao cada vez que paso.",
+   "Mi favorito es el de tamarindo con leche condensada."
+  ],
+  "q": [
+   [
+    "¿Desde cuándo vende raspao el señor?",
+    [
+     "Desde hace más de veinte años",
+     "Desde ayer",
+     "Desde hace dos años",
+     "Desde este mes"
+    ]
+   ],
+   [
+    "¿Qué pide más la gente?",
+    [
+     "Leche condensada encima",
+     "Sin jarabe",
+     "Con sal",
+     "Con chocolate"
+    ]
+   ],
+   [
+    "¿Qué logró el señor con su carrito?",
+    [
+     "Pagarles la universidad a sus hijas",
+     "Comprar una casa en la playa",
+     "Viajar a Europa",
+     "Abrir un restaurante"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.02,
+    5.34
+   ],
+   [
+    6.22,
+    10.11
+   ],
+   [
+    10.7,
+    14.09
+   ],
+   [
+    14.73,
+    20.38
+   ],
+   [
+    20.89,
+    25.32
+   ],
+   [
+    25.81,
+    30.25
+   ],
+   [
+    30.7,
+    34.5
+   ],
+   [
+    34.89,
+    40.54
+   ],
+   [
+    40.95,
+    43.92
+   ]
+  ]
+ },
+ {
+  "id": "ci22",
+  "lv": 3,
+  "t": "Cuando llueve en Cartagena",
+  "pics": [
+   "🌧️",
+   "⛈️",
+   "🌊",
+   "🏛️",
+   "🛵",
+   "🧒",
+   "⏱️",
+   "☀️",
+   "🥵"
+  ],
+  "s": [
+   "En Cartagena no llueve todos los días, pero cuando llueve, la ciudad cambia por completo.",
+   "En pocos minutos, el cielo se pone gris y empieza un aguacero tremendo.",
+   "Las calles del Centro se convierten en pequeños ríos, porque el agua no tiene por dónde salir.",
+   "La gente se refugia debajo de los balcones y espera, conversando, a que pase.",
+   "Los mototaxistas se ponen bolsas plásticas como impermeables.",
+   "Algunos niños, en cambio, aprovechan para jugar en el agua.",
+   "Por lo general, el aguacero dura menos de una hora.",
+   "Cuando sale el sol, el calor vuelve más fuerte que antes y todo empieza a secarse.",
+   "Los cartageneros dicen que después de la lluvia viene el bochorno."
+  ],
+  "q": [
+   [
+    "¿Qué pasa con las calles del Centro?",
+    [
+     "Se convierten en pequeños ríos",
+     "Se cierran",
+     "Se secan rápido",
+     "Se llenan de arena"
+    ]
+   ],
+   [
+    "¿Dónde se refugia la gente?",
+    [
+     "Debajo de los balcones",
+     "En la playa",
+     "En el castillo",
+     "En los carros"
+    ]
+   ],
+   [
+    "¿Qué es el bochorno?",
+    [
+     "El calor fuerte después de la lluvia",
+     "El viento frío",
+     "La lluvia fuerte",
+     "El ruido de la calle"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    5.98
+   ],
+   [
+    6.99,
+    11.73
+   ],
+   [
+    12.48,
+    17.45
+   ],
+   [
+    18.06,
+    22.75
+   ],
+   [
+    23.32,
+    26.76
+   ],
+   [
+    27.28,
+    30.71
+   ],
+   [
+    31.2,
+    33.99
+   ],
+   [
+    34.48,
+    39.45
+   ],
+   [
+    40,
+    43.7
+   ]
+  ]
+ },
+ {
+  "id": "ci23",
+  "lv": 3,
+  "t": "La champeta",
+  "pics": [
+   "🎶",
+   "🌍",
+   "🙄",
+   "🔊",
+   "🌟",
+   "💃",
+   "😂",
+   "💪"
+  ],
+  "s": [
+   "Si caminas por cualquier barrio de Cartagena un fin de semana, vas a escuchar champeta.",
+   "La champeta es un género musical que nació en los barrios populares de la costa, con mucha influencia de la música africana.",
+   "Durante años, mucha gente la miraba con desprecio y decía que era música de mal gusto.",
+   "Pero la champeta siguió creciendo gracias a los picós, unos equipos de sonido gigantes y pintados de colores.",
+   "Hoy se escucha en todo el país, y Shakira hasta la bailó en el medio tiempo del Super Bowl.",
+   "Para bailarla, hay que mover la cadera y tener mucho ritmo.",
+   "La primera vez que lo intenté, todos se rieron, pero con cariño.",
+   "Ahora ya me defiendo, aunque todavía me falta mucho para bailar como un costeño."
+  ],
+  "q": [
+   [
+    "¿Dónde nació la champeta?",
+    [
+     "En los barrios populares de la costa",
+     "En Bogotá",
+     "En España",
+     "En Estados Unidos"
+    ]
+   ],
+   [
+    "¿Qué son los picós?",
+    [
+     "Equipos de sonido gigantes y pintados",
+     "Bailes típicos",
+     "Instrumentos de cuerda",
+     "Restaurantes"
+    ]
+   ],
+   [
+    "¿Qué pasó la primera vez que el narrador bailó?",
+    [
+     "Todos se rieron, pero con cariño",
+     "Ganó un concurso",
+     "Se cayó",
+     "Nadie lo vio"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    4.8
+   ],
+   [
+    5.91,
+    12.74
+   ],
+   [
+    13.68,
+    18.86
+   ],
+   [
+    19.76,
+    26.44
+   ],
+   [
+    27.09,
+    32.05
+   ],
+   [
+    32.73,
+    36.25
+   ],
+   [
+    36.86,
+    40.41
+   ],
+   [
+    41.01,
+    45.71
+   ]
+  ]
+ },
+ {
+  "id": "ci24",
+  "lv": 3,
+  "t": "El aire acondicionado",
+  "pics": [
+   "🥵",
+   "🚨",
+   "📞",
+   "🔧",
+   "⏳",
+   "🗣️",
+   "🛠️",
+   "❄️",
+   "💡"
+  ],
+  "s": [
+   "El mes pasado, el aire acondicionado de nuestro apartamento dejó de funcionar.",
+   "En Cartagena, eso es casi una emergencia.",
+   "Llamé al dueño del apartamento y le expliqué el problema.",
+   "Él me dijo que iba a mandar a un técnico al día siguiente.",
+   "Pero pasó un día, pasaron dos, y el técnico no llegaba.",
+   "Volví a llamar, y esta vez fui más directo: —Señor, con todo respeto, necesitamos que alguien venga hoy.",
+   "Esa misma tarde llegó el técnico, revisó el aparato y dijo que le faltaba gas.",
+   "En media hora, el aire volvió a funcionar.",
+   "Aprendí que aquí la amabilidad es importante, pero a veces también hay que insistir."
+  ],
+  "q": [
+   [
+    "¿Qué dejó de funcionar?",
+    [
+     "El aire acondicionado",
+     "La nevera",
+     "El televisor",
+     "La ducha"
+    ]
+   ],
+   [
+    "¿Cuántos días esperó antes de volver a llamar?",
+    [
+     "Dos días",
+     "Una semana",
+     "Una hora",
+     "Un mes"
+    ]
+   ],
+   [
+    "¿Qué aprendió el narrador?",
+    [
+     "Que a veces hay que insistir",
+     "Que es mejor no llamar",
+     "Que el dueño nunca responde",
+     "Que el calor no importa"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.02,
+    4.71
+   ],
+   [
+    5.51,
+    8.28
+   ],
+   [
+    9.03,
+    12.18
+   ],
+   [
+    12.68,
+    15.44
+   ],
+   [
+    15.96,
+    20.15
+   ],
+   [
+    20.58,
+    27.52
+   ],
+   [
+    28.12,
+    32.77
+   ],
+   [
+    33.16,
+    35.84
+   ],
+   [
+    36.36,
+    41.28
+   ]
+  ]
+ },
+ {
+  "id": "ci25",
+  "lv": 3,
+  "t": "Las Islas del Rosario",
+  "pics": [
+   "🏝️",
+   "🚤",
+   "🌊",
+   "🐠",
+   "🤿",
+   "🐟",
+   "☁️",
+   "😅"
+  ],
+  "s": [
+   "Un sábado, Emily y yo decidimos ir a las Islas del Rosario.",
+   "Salimos en lancha desde el muelle de La Bodeguita a las ocho y media.",
+   "El viaje duró casi una hora, y el mar estaba un poco movido.",
+   "Al llegar, el agua era tan clara que se podían ver los peces desde la lancha.",
+   "Alquilamos unas caretas y nadamos cerca de los corales.",
+   "Almorzamos pescado frito con arroz con coco, frente al mar.",
+   "Por la tarde, el cielo se nubló y el capitán nos dijo que teníamos que regresar antes de lo planeado.",
+   "El regreso fue más movido todavía, y llegamos mojados, pero felices."
+  ],
+  "q": [
+   [
+    "¿Desde dónde salió la lancha?",
+    [
+     "Desde el muelle de La Bodeguita",
+     "Desde Bocagrande",
+     "Desde el aeropuerto",
+     "Desde Barú"
+    ]
+   ],
+   [
+    "¿Qué hicieron cerca de los corales?",
+    [
+     "Nadaron con caretas",
+     "Pescaron",
+     "Durmieron",
+     "Bailaron"
+    ]
+   ],
+   [
+    "¿Por qué regresaron antes?",
+    [
+     "Porque el cielo se nubló",
+     "Porque se acabó la comida",
+     "Porque perdieron la careta",
+     "Porque cerraban la isla"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.03,
+    3.71
+   ],
+   [
+    4.68,
+    8.35
+   ],
+   [
+    9.3,
+    13.28
+   ],
+   [
+    13.94,
+    18.42
+   ],
+   [
+    19.06,
+    22.12
+   ],
+   [
+    22.66,
+    26.07
+   ],
+   [
+    26.64,
+    32.25
+   ],
+   [
+    32.77,
+    37.38
+   ]
+  ]
+ },
+ {
+  "id": "ci26",
+  "lv": 4,
+  "t": "Mamar gallo",
+  "pics": [
+   "😏",
+   "🤝",
+   "❤️",
+   "🤔",
+   "😉",
+   "🔁",
+   "🎉"
+  ],
+  "s": [
+   "Si hay algo que define el humor costeño, es mamar gallo.",
+   "Mamar gallo es tomarle el pelo a alguien, burlarse de manera amistosa, sin intención de ofender.",
+   "En la costa, la gente te mama gallo para mostrarte cariño: si nadie te molesta, es porque todavía no te tienen confianza.",
+   "Al principio, a muchos extranjeros les cuesta entenderlo, porque no saben si les hablan en serio o en broma.",
+   "La clave está en el tono y en la sonrisa que viene después.",
+   "Lo mejor que puedes hacer es seguir el juego y responder con otra broma, porque tomárselo a pecho se ve mal.",
+   "Cuando por fin te atrevas a mamarle gallo a alguien de la familia, y todos se rían, vas a saber que ya eres parte del grupo."
+  ],
+  "q": [
+   [
+    "¿Qué significa mamar gallo?",
+    [
+     "Burlarse de manera amistosa",
+     "Cocinar pollo",
+     "Pelear",
+     "Hablar en serio"
+    ]
+   ],
+   [
+    "Según el texto, ¿por qué te mama gallo la gente?",
+    [
+     "Para mostrarte cariño",
+     "Para ofenderte",
+     "Porque no te conoce",
+     "Porque está enojada"
+    ]
+   ],
+   [
+    "¿Qué debes hacer?",
+    [
+     "Seguir el juego y responder con otra broma",
+     "Enojarte",
+     "Irte de la mesa",
+     "Quejarte"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    3.89
+   ],
+   [
+    5.1,
+    10.87
+   ],
+   [
+    11.82,
+    19.1
+   ],
+   [
+    20.07,
+    26.07
+   ],
+   [
+    26.87,
+    30.31
+   ],
+   [
+    31.01,
+    36.81
+   ],
+   [
+    37.68,
+    44.55
+   ]
+  ]
+ },
+ {
+  "id": "ci27",
+  "lv": 4,
+  "t": "San Basilio de Palenque",
+  "pics": [
+   "🏘️",
+   "⛓️",
+   "✊",
+   "🗣️",
+   "🥁",
+   "🏛️",
+   "🍉",
+   "👀"
+  ],
+  "s": [
+   "A una hora de Cartagena queda San Basilio de Palenque, un pueblo con una historia extraordinaria.",
+   "Lo fundaron africanos esclavizados que escaparon y se refugiaron en los montes hace más de cuatrocientos años.",
+   "Liderados por Benkos Biohó, resistieron durante décadas, y hoy se le considera el primer pueblo libre de América.",
+   "Sus habitantes conservan una lengua propia, el palenquero, que mezcla el español con lenguas africanas.",
+   "También mantienen tradiciones musicales y rituales funerarios únicos, como el lumbalú.",
+   "La UNESCO lo reconoció como Patrimonio Cultural Inmaterial de la Humanidad.",
+   "Las palenqueras que venden frutas en el Centro de Cartagena, con sus vestidos de colores, vienen de esta tradición.",
+   "Conocer su historia cambia la forma en que uno ve las calles de la ciudad."
+  ],
+  "q": [
+   [
+    "¿Quiénes fundaron San Basilio de Palenque?",
+    [
+     "Africanos esclavizados que escaparon",
+     "Piratas ingleses",
+     "Comerciantes españoles",
+     "Turistas"
+    ]
+   ],
+   [
+    "¿Qué es el palenquero?",
+    [
+     "Una lengua propia",
+     "Un plato típico",
+     "Un baile",
+     "Una fruta"
+    ]
+   ],
+   [
+    "¿Qué hizo la UNESCO?",
+    [
+     "Lo reconoció como patrimonio de la humanidad",
+     "Lo cerró",
+     "Construyó un aeropuerto",
+     "Fundó una universidad"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    6.09
+   ],
+   [
+    7.01,
+    13.72
+   ],
+   [
+    14.51,
+    21.71
+   ],
+   [
+    22.51,
+    28.38
+   ],
+   [
+    29.05,
+    34.04
+   ],
+   [
+    34.72,
+    39.03
+   ],
+   [
+    39.76,
+    45.78
+   ],
+   [
+    46.48,
+    50.22
+   ]
+  ]
+ },
+ {
+  "id": "ci28",
+  "lv": 4,
+  "t": "Vivir con el calor",
+  "pics": [
+   "✈️",
+   "☀️",
+   "⏰",
+   "🌀",
+   "👔",
+   "🥥",
+   "🌙"
+  ],
+  "s": [
+   "La primera vez que uno llega a Cartagena, el calor lo golpea apenas sale del aeropuerto.",
+   "Con el tiempo, uno aprende a organizar el día alrededor del sol, igual que los cartageneros.",
+   "Las vueltas importantes se hacen temprano, antes de las diez, o al final de la tarde, cuando entra la brisa.",
+   "Al mediodía, quien puede se queda en la sombra o adentro, con el ventilador o el aire prendido.",
+   "La ropa también cambia: telas livianas, colores claros y, para los hombres, la guayabera en lugar del saco.",
+   "Se toma agua sin parar, y los jugos naturales y el agua de coco se vuelven parte de la rutina.",
+   "Hay quienes nunca se acostumbran, pero la mayoría descubre que el calor tiene su encanto: las noches cálidas en la plaza, conversando hasta tarde, no se viven igual en ningún otro lugar."
+  ],
+  "q": [
+   [
+    "¿Cuándo se hacen las vueltas importantes?",
+    [
+     "Temprano o al final de la tarde",
+     "Al mediodía",
+     "A medianoche",
+     "Nunca"
+    ]
+   ],
+   [
+    "¿Qué usan los hombres en lugar del saco?",
+    [
+     "La guayabera",
+     "Un abrigo",
+     "Una camiseta negra",
+     "Un chaleco"
+    ]
+   ],
+   [
+    "Según el texto, ¿qué encanto tiene el calor?",
+    [
+     "Las noches cálidas en la plaza",
+     "Que se puede esquiar",
+     "Que no hay brisa",
+     "Que no se suda"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    5.56
+   ],
+   [
+    6.73,
+    11.88
+   ],
+   [
+    12.72,
+    18.9
+   ],
+   [
+    19.61,
+    25.23
+   ],
+   [
+    25.92,
+    33.14
+   ],
+   [
+    33.88,
+    39.45
+   ],
+   [
+    40.08,
+    51.91
+   ]
+  ]
+ },
+ {
+  "id": "ci29",
+  "lv": 4,
+  "t": "Una boda costeña",
+  "pics": [
+   "💒",
+   "💐",
+   "🏛️",
+   "🎉",
+   "🎺",
+   "🍲",
+   "🌅",
+   "😄"
+  ],
+  "s": [
+   "El mes pasado fuimos a la boda de un amigo de la familia, y fue una experiencia inolvidable.",
+   "La ceremonia fue en una iglesia del Centro, con flores blancas por todas partes y un calor que ni los abanicos lograban quitar.",
+   "Después nos fuimos a la recepción, en una casa colonial con un patio enorme.",
+   "Allí entendí que en la costa una boda no es una cena tranquila: es una fiesta que dura hasta el amanecer.",
+   "Había una orquesta que tocaba cumbia, vallenato y champeta, y nadie se quedaba sentado más de cinco minutos.",
+   "A medianoche sirvieron sancocho, porque, según me explicaron, el sancocho levanta el ánimo para seguir bailando.",
+   "Cuando por fin salimos, ya estaba saliendo el sol, y yo tenía los pies destrozados.",
+   "Emily me miró, se rió y me dijo: —Bienvenido a la costa."
+  ],
+  "q": [
+   [
+    "¿Dónde fue la recepción?",
+    [
+     "En una casa colonial con un patio enorme",
+     "En la playa",
+     "En un hotel moderno",
+     "En la iglesia"
+    ]
+   ],
+   [
+    "¿Por qué sirvieron sancocho a medianoche?",
+    [
+     "Para levantar el ánimo y seguir bailando",
+     "Porque era el plato principal",
+     "Porque se acabó la torta",
+     "Porque llegó tarde"
+    ]
+   ],
+   [
+    "¿Cuándo salieron de la fiesta?",
+    [
+     "Al amanecer",
+     "A las diez",
+     "A medianoche",
+     "Antes de la cena"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    5.85
+   ],
+   [
+    6.55,
+    14.11
+   ],
+   [
+    14.7,
+    19.4
+   ],
+   [
+    19.99,
+    26.58
+   ],
+   [
+    27.1,
+    33.73
+   ],
+   [
+    34.23,
+    40.76
+   ],
+   [
+    41.31,
+    46.7
+   ],
+   [
+    47.25,
+    51.51
+   ]
+  ]
+ },
+ {
+  "id": "ci30",
+  "lv": 5,
+  "t": "Gabo y Cartagena",
+  "pics": [
+   "✍️",
+   "📰",
+   "🏛️",
+   "📖",
+   "🏠",
+   "🕊️",
+   "✨"
+  ],
+  "s": [
+   "Gabriel García Márquez, el escritor colombiano más famoso, tuvo una relación muy especial con Cartagena.",
+   "Llegó a la ciudad muy joven, en mil novecientos cuarenta y ocho, y allí empezó a trabajar como periodista en el diario El Universal.",
+   "Él mismo contó que en esa redacción aprendió buena parte del oficio, y la ciudad le dio material para muchas de sus historias.",
+   "Su novela El amor en los tiempos del cólera transcurre en una ciudad caribeña que se parece muchísimo a Cartagena, con sus murallas, su bahía y sus calles coloniales.",
+   "Ya famoso, mandó construir una casa frente a la muralla, en el barrio de San Diego, donde pasaba temporadas.",
+   "Hoy muchos visitantes recorren la ciudad buscando los lugares que inspiraron sus libros, y sus cenizas reposan en el claustro de La Merced, en el Centro Histórico.",
+   "Leer a Gabo después de haber vivido en Cartagena es una experiencia distinta: de repente, el realismo mágico ya no parece tan mágico."
+  ],
+  "q": [
+   [
+    "¿En qué trabajó Gabo al llegar a Cartagena?",
+    [
+     "Como periodista",
+     "Como profesor",
+     "Como pescador",
+     "Como médico"
+    ]
+   ],
+   [
+    "¿Dónde transcurre El amor en los tiempos del cólera?",
+    [
+     "En una ciudad caribeña parecida a Cartagena",
+     "En Bogotá",
+     "En Madrid",
+     "En una isla desierta"
+    ]
+   ],
+   [
+    "¿Dónde reposan sus cenizas?",
+    [
+     "En el claustro de La Merced",
+     "En su casa de San Diego",
+     "En el Castillo de San Felipe",
+     "En el muelle"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    7
+   ],
+   [
+    7.95,
+    15.76
+   ],
+   [
+    16.44,
+    23.92
+   ],
+   [
+    24.6,
+    34.47
+   ],
+   [
+    35.14,
+    41.36
+   ],
+   [
+    41.96,
+    50.99
+   ],
+   [
+    51.72,
+    60.22
+   ]
+  ]
+ },
+ {
+  "id": "ci31",
+  "lv": 5,
+  "t": "Turismo y barrio",
+  "pics": [
+   "✈️",
+   "💼",
+   "🤔",
+   "🏨",
+   "🪑",
+   "🤝",
+   "❓"
+  ],
+  "s": [
+   "En las últimas décadas, Cartagena se ha convertido en uno de los destinos turísticos más importantes de Colombia.",
+   "El turismo ha traído empleo, inversión y una enorme visibilidad internacional, algo que muchos cartageneros celebran.",
+   "Sin embargo, también ha tenido consecuencias que no ven quienes llegan de paseo por unos días.",
+   "En barrios como Getsemaní, muchas familias que vivían allí desde hacía generaciones han vendido o arrendado sus casas, que ahora son hoteles o apartamentos para turistas.",
+   "Con ellas se va también una forma de vida: las sillas en la puerta, los vecinos conversando en la calle, los niños jugando hasta tarde.",
+   "Algunos líderes comunitarios han impulsado iniciativas para que los residentes no desaparezcan del barrio y para que el turismo deje beneficios a la gente local.",
+   "El debate sigue abierto: ¿cómo puede una ciudad recibir a millones de visitantes sin perder el alma que los atrae en primer lugar?"
+  ],
+  "q": [
+   [
+    "¿Qué ha traído el turismo, según el texto?",
+    [
+     "Empleo, inversión y visibilidad",
+     "Solo problemas",
+     "Menos visitantes",
+     "Nada nuevo"
+    ]
+   ],
+   [
+    "¿Qué ha pasado en Getsemaní?",
+    [
+     "Muchas familias vendieron o arrendaron sus casas",
+     "Se construyó un aeropuerto",
+     "Se prohibió el turismo",
+     "Se cerraron los hoteles"
+    ]
+   ],
+   [
+    "¿Cuál es la pregunta final del texto?",
+    [
+     "Cómo recibir visitantes sin perder el alma de la ciudad",
+     "Cuándo llegan más turistas",
+     "Dónde construir hoteles",
+     "Quién fundó la ciudad"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.08,
+    6.6
+   ],
+   [
+    7.53,
+    14.95
+   ],
+   [
+    15.58,
+    20.86
+   ],
+   [
+    21.35,
+    31.62
+   ],
+   [
+    32.08,
+    40.33
+   ],
+   [
+    40.88,
+    49.68
+   ],
+   [
+    50.2,
+    57.92
+   ]
+  ]
+ },
+ {
+  "id": "ci32",
+  "lv": 5,
+  "t": "Aprender de adulto",
+  "pics": [
+   "🧠",
+   "😳",
+   "🚪",
+   "🔬",
+   "❤️",
+   "📈",
+   "🏆"
+  ],
+  "s": [
+   "Aprender un idioma de adulto tiene algo de humillante y algo de maravilloso.",
+   "Humillante, porque uno, que en su propio idioma puede explicar ideas complejas, de repente no sabe pedir un café sin trabarse.",
+   "Maravilloso, porque cada palabra nueva abre una puerta a un mundo que antes estaba cerrado.",
+   "Los investigadores coinciden en que los adultos pueden llegar muy lejos, sobre todo si escuchan mucho, hablan sin miedo a equivocarse y tienen razones de verdad para comunicarse.",
+   "En mi caso, la razón tiene nombre propio: quiero entender los chistes en la mesa de la familia de Emily, y que ellos entiendan los míos.",
+   "Todavía me equivoco, y todavía hay conversaciones que se me escapan, pero cada mes entiendo un poco más.",
+   "Y cuando alguien me responde en español sin darse cuenta de que no soy de aquí, siento que todo el esfuerzo valió la pena."
+  ],
+  "q": [
+   [
+    "¿Por qué es humillante aprender un idioma de adulto?",
+    [
+     "Porque uno no sabe pedir cosas simples",
+     "Porque es muy caro",
+     "Porque no hay libros",
+     "Porque los niños se burlan"
+    ]
+   ],
+   [
+    "Según los investigadores, ¿qué ayuda a los adultos?",
+    [
+     "Escuchar mucho y hablar sin miedo",
+     "Estudiar solo gramática",
+     "Nunca equivocarse",
+     "Traducir todo"
+    ]
+   ],
+   [
+    "¿Cuál es la razón del narrador?",
+    [
+     "Entender los chistes de la familia de Emily",
+     "Conseguir un trabajo",
+     "Aprobar un examen",
+     "Viajar por el mundo"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0.01,
+    4.81
+   ],
+   [
+    5.81,
+    13.49
+   ],
+   [
+    14.26,
+    18.44
+   ],
+   [
+    18.45,
+    31.21
+   ],
+   [
+    31.98,
+    39.77
+   ],
+   [
+    40.5,
+    46.34
+   ],
+   [
+    46.36,
+    54.1
+   ]
+  ]
+ },
+ {
+  "id": "ci33",
+  "lv": 4,
+  "t": "El médico de turno",
+  "pics": [
+   "🤒",
+   "🛏️",
+   "🏥",
+   "🩺",
+   "🤕",
+   "💊",
+   "📅",
+   "🍲"
+  ],
+  "s": [
+   "Hace unas semanas me dio una fiebre tan alta que Emily insistió en que fuera al médico.",
+   "Yo no quería ir, porque pensaba que con dormir un poco se me iba a pasar, pero ella no me dejó en paz hasta que acepté.",
+   "En la sala de espera había por lo menos veinte personas, y cada una le contaba su problema al que tuviera al lado.",
+   "Cuando por fin me llamaron, el médico me preguntó desde cuándo me sentía así y si me dolía algo más.",
+   "Le expliqué que me dolía la cabeza, que tenía escalofríos y que casi no había comido en dos días.",
+   "Me revisó con calma, me dijo que probablemente era un virus y que tenía que tomar mucho líquido y descansar.",
+   "Antes de irme, me recomendó que volviera si la fiebre no bajaba en tres días.",
+   "Por suerte, al tercer día ya estaba mejor, y Rina celebró con un caldo que, según ella, cura cualquier cosa."
+  ],
+  "q": [
+   [
+    "¿Por qué fue el narrador al médico?",
+    [
+     "Porque Emily insistió",
+     "Porque quería un certificado",
+     "Porque se cayó",
+     "Porque Rina estaba enferma"
+    ]
+   ],
+   [
+    "¿Qué le dijo el médico?",
+    [
+     "Que tomara mucho líquido y descansara",
+     "Que se fuera de viaje",
+     "Que no comiera nada",
+     "Que trabajara más"
+    ]
+   ],
+   [
+    "¿Qué hizo Rina cuando él se mejoró?",
+    [
+     "Le preparó un caldo",
+     "Le compró medicinas",
+     "Llamó al médico",
+     "Hizo una fiesta"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    5.03
+   ],
+   [
+    5.84,
+    12.76
+   ],
+   [
+    13.64,
+    19.95
+   ],
+   [
+    20.66,
+    26.69
+   ],
+   [
+    27.27,
+    33.08
+   ],
+   [
+    33.66,
+    39.87
+   ],
+   [
+    40.46,
+    44.84
+   ],
+   [
+    45.43,
+    52.71
+   ]
+  ]
+ },
+ {
+  "id": "ci34",
+  "lv": 4,
+  "t": "La reunión de vecinos",
+  "pics": [
+   "🏢",
+   "🔊",
+   "🙅",
+   "🕙",
+   "🎶",
+   "🗳️",
+   "🤝"
+  ],
+  "s": [
+   "En el edificio de Tachi, los vecinos se reúnen una vez al mes para resolver problemas.",
+   "Esta vez el tema era el picó del apartamento del tercer piso, que sonaba a todo volumen hasta la madrugada.",
+   "Algunos querían prohibir la música por completo, pero otros decían que en Cartagena eso sería casi imposible.",
+   "Después de mucha discusión, una señora propuso que se pusiera un horario: música hasta las diez entre semana y hasta la medianoche los fines de semana.",
+   "El dueño del picó dijo que estaba de acuerdo, siempre y cuando lo invitaran a poner música en la próxima fiesta del edificio.",
+   "Todos se rieron, y la propuesta se aprobó por mayoría.",
+   "Tachi me dijo después: —Aquí las cosas se arreglan hablando, aunque a veces se tarde un poquito."
+  ],
+  "q": [
+   [
+    "¿Cuál era el problema?",
+    [
+     "Un picó a todo volumen hasta la madrugada",
+     "Una fuga de agua",
+     "Un perro que ladraba",
+     "Una pelea entre vecinos"
+    ]
+   ],
+   [
+    "¿Qué propuso la señora?",
+    [
+     "Un horario para la música",
+     "Prohibir la música",
+     "Mudarse del edificio",
+     "Llamar a la policía"
+    ]
+   ],
+   [
+    "¿Qué pidió el dueño del picó?",
+    [
+     "Que lo invitaran a poner música en la fiesta",
+     "Dinero",
+     "Un apartamento nuevo",
+     "Nada"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    5.4
+   ],
+   [
+    6.28,
+    12.73
+   ],
+   [
+    13.56,
+    20.06
+   ],
+   [
+    20.89,
+    29.86
+   ],
+   [
+    30.63,
+    37.38
+   ],
+   [
+    38.03,
+    41.31
+   ],
+   [
+    42.06,
+    47.75
+   ]
+  ]
+ },
+ {
+  "id": "ci35",
+  "lv": 5,
+  "t": "El arte de echar cuentos",
+  "pics": [
+   "🪑",
+   "☕",
+   "🎭",
+   "🛑",
+   "🎯",
+   "😵‍💫",
+   "😄"
+  ],
+  "s": [
+   "En la costa, echar cuentos es casi un deporte, y las terrazas al caer la tarde son su estadio.",
+   "Basta con que alguien saque unas sillas a la puerta para que, al rato, se reúnan los vecinos con un tinto en la mano.",
+   "Un buen cuentero no se limita a narrar lo que pasó: exagera, hace pausas dramáticas y cambia la voz según el personaje.",
+   "Si alguien lo interrumpe para corregir un detalle, él se defiende con una frase que nunca falla: «No me dañes el cuento».",
+   "Lo que importa no es tanto la verdad de la historia como la manera de contarla, y el público lo sabe perfectamente.",
+   "Al principio, yo me perdía en la mitad de los cuentos, porque los costeños hablan rápido y llenan todo de dobles sentidos.",
+   "Hoy, aunque todavía se me escapan algunos chistes, ya me atrevo a echar mis propios cuentos, y de vez en cuando hasta se ríen de mis exageraciones."
+  ],
+  "q": [
+   [
+    "¿Dónde se echan cuentos por la tarde?",
+    [
+     "En las terrazas",
+     "En la oficina",
+     "En la iglesia",
+     "En el aeropuerto"
+    ]
+   ],
+   [
+    "¿Qué hace un buen cuentero?",
+    [
+     "Exagera, hace pausas y cambia la voz",
+     "Lee un libro en voz alta",
+     "Habla despacio y sin emoción",
+     "Solo cuenta hechos verificados"
+    ]
+   ],
+   [
+    "Según el texto, ¿qué importa más?",
+    [
+     "La manera de contar la historia",
+     "Que la historia sea verdad",
+     "Que sea corta",
+     "Que tenga final feliz"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    6.23
+   ],
+   [
+    7.36,
+    13.59
+   ],
+   [
+    14.62,
+    22.56
+   ],
+   [
+    23.52,
+    30.3
+   ],
+   [
+    31.23,
+    37.77
+   ],
+   [
+    38.82,
+    45.53
+   ],
+   [
+    46.37,
+    54.64
+   ]
+  ]
+ },
+ {
+  "id": "ci36",
+  "lv": 5,
+  "t": "Entre dos idiomas",
+  "pics": [
+   "💤",
+   "🚕",
+   "🔀",
+   "🌎",
+   "🎭",
+   "🗝️",
+   "💬"
+  ],
+  "s": [
+   "Hay un momento extraño en el aprendizaje de un idioma, cuando uno empieza a soñar en él sin haberlo decidido.",
+   "A mí me pasó una noche en Cartagena: soñé que discutía con un taxista, y al despertar me di cuenta de que la discusión había sido completamente en español.",
+   "Desde entonces noto que mi cabeza cambia de idioma según con quién esté: con Emily mezclo los dos, con Baye solo hablo español y con mis amigos de siempre vuelvo al inglés sin pensarlo.",
+   "Los lingüistas llaman a eso cambio de código, y lejos de ser un error, es algo que hacen con naturalidad las personas bilingües de todo el mundo.",
+   "Lo que más me sorprende es que, en cada idioma, siento que soy una versión un poco distinta de mí mismo: en español soy más expresivo, más cariñoso y, según Emily, más chistoso.",
+   "Quizás por eso aprender un idioma también es descubrir otra manera de estar en el mundo.",
+   "Y si algún día alguien me preguntara cuál es mi idioma, creo que le respondería que ya no tengo uno solo."
+  ],
+  "q": [
+   [
+    "¿Qué le pasó al narrador una noche?",
+    [
+     "Soñó en español",
+     "Se perdió en la ciudad",
+     "Olvidó su inglés",
+     "Discutió con Emily"
+    ]
+   ],
+   [
+    "¿Cómo llaman los lingüistas a mezclar idiomas?",
+    [
+     "Cambio de código",
+     "Falso amigo",
+     "Traducción simultánea",
+     "Acento extranjero"
+    ]
+   ],
+   [
+    "¿Cómo se siente el narrador en español?",
+    [
+     "Más expresivo y cariñoso",
+     "Más tímido",
+     "Más serio",
+     "Igual que en inglés"
+    ]
+   ]
+  ],
+  "seg": [
+   [
+    0,
+    6.63
+   ],
+   [
+    7.51,
+    16.71
+   ],
+   [
+    17.47,
+    28.21
+   ],
+   [
+    28.79,
+    37.01
+   ],
+   [
+    37.54,
+    48.73
+   ],
+   [
+    48.79,
+    55.1
+   ],
+   [
+    55.6,
+    61.77
+   ]
+  ]
+ }
+]

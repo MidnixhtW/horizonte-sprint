@@ -1,0 +1,503 @@
+{
+ "V_rina1": {
+  "v": "lwdhRScZZDhJwqDafsVP",
+  "who": "rina",
+  "lines": [
+   "¿Ya comiste, mijo?",
+   "¿Quieres un jugo de mango?",
+   "¿Te gustó el sancocho?",
+   "Mijo, ¿me acompañas al mercado mañana?",
+   "¿Dormiste bien, mijo?",
+   "¿Me pasas la sal, por favor?",
+   "Si quieres, te enseño a hacer arepas de huevo.",
+   "¿Qué es lo que más te gusta de Cartagena?",
+   "Ojalá que te quedes más tiempo esta vez.",
+   "Si no hubieras venido a Cartagena, ¿qué estarías haciendo ahora?"
+  ]
+ },
+ "V_rina2": {
+  "v": "lwdhRScZZDhJwqDafsVP",
+  "who": "rina",
+  "lines": [
+   "Dicen que el que aprende a cocinar con la suegra ya es de la familia. ¿Te animas?",
+   "Mijo, aquí siempre hay un plato para ti.",
+   "Ven, te enseño la receta de mi arroz con coco. Pero es secreta, ¿oíste?",
+   "¡Ay, mírenlo! Ya habla más que Baye.",
+   "Tú ya eres de la casa.",
+   "Mijo, hice arroz con coco. ¿Quieres?",
+   "Ay, mijo, me hiciste llorar.",
+   "¡Se fue la luz! Mijo, ¿me ayudas a buscar las velas?",
+   "Creo que están en el cajón de la cocina, al lado de la nevera.",
+   "Sin luz y sin aire... ¡vamos a la terraza a echar cuentos!"
+  ]
+ },
+ "V_me1": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "Todavía no. ¿Qué preparó?",
+   "Sí, por favor. ¡Gracias!",
+   "¡Me encantó! Estaba delicioso.",
+   "¡Claro! ¿A qué hora salimos?",
+   "Sí, dormí muy bien, gracias.",
+   "Claro, aquí tiene.",
+   "¡Me encantaría! ¿Cuándo empezamos?",
+   "La gente, la comida y el mar. Me siento en casa.",
+   "Ojalá que sí. Me encantaría quedarme más.",
+   "Seguramente estaría trabajando, pero no sería tan feliz.",
+   "¡Me animo! Con tal de que usted me tenga paciencia.",
+   "¡Cada día mejor, gracias a ustedes!",
+   "Sí, gracias. ¡Con este calor!"
+  ]
+ },
+ "V_me2": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¡De una! ¿A qué hora empieza?",
+   "Un poquito. ¿Me enseña?",
+   "Me fue muy bien. Caminé por el Centro.",
+   "Ganó Colombia, dos a uno.",
+   "¿De verdad? ¿Cómo era antes?",
+   "Me gusta mucho, aunque todavía no entiendo todas las letras.",
+   "Listo, muchas gracias. Usted siempre me ayuda.",
+   "El subjuntivo, aunque ya lo uso sin pensarlo tanto.",
+   "¡Claro que me provoca! Avíseme cuando vaya y me apunto.",
+   "¡Todo bien! ¿Y tú?",
+   "¡De una! Pero seguro me ganas.",
+   "Estoy practicando, pero todavía me falta.",
+   "Fui a la playa con Emily."
+  ]
+ },
+ "V_me3": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¡De una! ¿A qué hora nos vemos?",
+   "Me encantan los patacones con queso.",
+   "¡Gracias! Estoy practicando todos los días.",
+   "Un poco de todo, pero ahora escucho mucha champeta.",
+   "Jajaja, sé hacer patacones. ¡Algo es algo!",
+   "Escogería Getsemaní, por la música y la gente.",
+   "Ajá, ¿y quién más? ¡Tú y tu familia, mi llave!",
+   "Se dice «dog».",
+   "¡Sí! ¿Cuál jugamos?",
+   "¡Claro! ¿Qué necesitas?",
+   "Se dice «cool».",
+   "¡Claro! Vamos después del almuerzo.",
+   "Me gustan mucho los perros. ¿Y a ti?"
+  ]
+ },
+ "V_me4": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "En algunas partes sí, y en invierno puede nevar.",
+   "Claro. Te enseño uno que jugaba cuando era niño.",
+   "¡Qué bueno! Cuando vayas, te ayudo con el inglés.",
+   "Con mucho gusto. ¿De qué te gustaría que se tratara?",
+   "Porque aquí encontré una segunda familia, y eso no tiene precio.",
+   "Muy bien, gracias a Dios. ¿Y usted?",
+   "Sí, por favor. ¡Gracias, Tachi!",
+   "¡Claro que sí! ¿Qué llevo?",
+   "¡Me encantan! Muchas gracias, Tachi.",
+   "Sí, fui la semana pasada. ¡Es muy bonita!",
+   "Están bien, gracias. Le mandan saludos.",
+   "¡Seguro que bailaba muy bien!",
+   "Con mucho gusto. ¿Quiere que lleve algo?"
+  ]
+ },
+ "V_me5": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "Amén, Tachi. Igualmente, cuídese mucho.",
+   "Ojalá que sí. No me las perdería por nada.",
+   "Aprender a bailar como usted, Tachi. ¡Eso sí está difícil!",
+   "¡Claro que sí, Tachi! ¿Qué llevo?",
+   "¡De una! ¿A qué hora?",
+   "¡Sí, qué partidazo! ¿Usted lo vio completo?",
+   "¡Sí, por favor! Huele delicioso.",
+   "¡Vamos! Pero no me juzguen.",
+   "Buenas noches a todos. Quiero decir unas palabras.",
+   "Gracias por recibirme en su casa como a uno más de la familia.",
+   "Rina, Baye: gracias por su cariño y por tanta comida rica.",
+   "Cuando llegué, no entendía nada. Hoy entiendo casi todo, y es gracias a ustedes.",
+   "Y Emily, gracias por tu paciencia y por enseñarme tu mundo."
+  ]
+ },
+ "V_me6": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¡Salud por la familia!",
+   "Buenas. ¿A cómo tiene el mango?",
+   "¿Me lo deja en dos mil quinientos si llevo dos kilos?",
+   "No, así está bien. ¡Muchas gracias, que le vaya bien!",
+   "¡Claro! ¿Dónde están?",
+   "Ya las encontré. ¿Tiene fósforos?",
+   "¡Buena idea! Yo llevo las sillas.",
+   "Qué pena con usted, señor, me equivoqué. ¿Me lleva a Manga? Le pago la diferencia.",
+   "Tranquilo, no tengo afán. ¿Y a usted cómo le va el día?",
+   "Usted es muy amable. Que tenga buena tarde.",
+   "Desde anoche tengo fiebre y me duele mucho la cabeza.",
+   "Solo tomé acetaminofén anoche, pero no me ha bajado la fiebre.",
+   "Perfecto, doctor. ¿Debo hacer algo mientras tanto?"
+  ]
+ },
+ "V_me7": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "Propongo que pongamos un horario para la música, así todos quedamos contentos.",
+   "Podríamos invitarlo a poner música en la fiesta del edificio, para que no se sienta excluido.",
+   "Sí, votemos. Gracias a todos por escuchar.",
+   "Entiendo su punto: ha traído empleo. Sin embargo, me preocupa que los barrios pierdan a sus vecinos.",
+   "Tiene razón en eso. Quizás la clave sea que el turismo deje más beneficios a la gente local.",
+   "Exacto. Y me encanta poder discutir esto con usted en español.",
+   "Buenas tardes. Le llamo porque desde hace una semana no hay agua caliente en el apartamento.",
+   "Entiendo, pero le agradecería que lo enviara antes del viernes, ya que pagamos puntualmente.",
+   "Muchas gracias por su ayuda. Quedo pendiente el jueves."
+  ]
+ },
+ "V_baye1": {
+  "v": "XcXHoiygRdQvgfZ3z16a",
+  "who": "baye",
+  "lines": [
+   "¿Qué más, mijo? ¿Cómo va el español?",
+   "¿Quieres una cerveza bien fría?",
+   "¿Vemos el partido de la Selección esta noche?",
+   "¿Sabes jugar dominó?",
+   "¿Cómo te fue hoy?",
+   "¿Quién ganó el partido?",
+   "Cuando yo era joven, Cartagena era muy diferente.",
+   "¿Te gusta el vallenato?",
+   "Si necesitas algo, me dices, ¿listo?",
+   "¿Qué es lo que más te ha costado del español?"
+  ]
+ },
+ "V_baye2": {
+  "v": "XcXHoiygRdQvgfZ3z16a",
+  "who": "baye",
+  "lines": [
+   "Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?",
+   "Bienvenido. Siéntate, que el dominó no se juega solo.",
+   "Oye, tu español va mejorando. Se nota el esfuerzo.",
+   "Con ese acento, te van a confundir con un costeño... ¡o con un gringo perdido!",
+   "Para mí, ya eres como un hijo.",
+   "¿Viste el partido anoche? ¡Qué golazo!",
+   "¡Erda, qué discurso! ¡Salud!",
+   "Yo digo que el turismo ha sido lo mejor que le ha pasado a Cartagena. ¿Tú qué piensas?",
+   "Pero sin turistas, ¿de qué vivirían muchas familias?",
+   "Mira, al fin y al cabo, los dos queremos lo mejor para la ciudad."
+  ]
+ },
+ "V_fredo1": {
+  "v": "MFczlrjgpEos5t8Rwlto",
+  "who": "fredo",
+  "lines": [
+   "¿Qué más, cuñao? ¿Todo bien?",
+   "¡Oye, cuñao! ¿Jugamos fútbol?",
+   "¿Ya aprendiste a bailar champeta?",
+   "¿Qué hiciste el fin de semana?",
+   "¿Vamos a la playa el sábado?",
+   "¿Cuál es tu comida colombiana favorita?",
+   "Ayer te vi bailando. ¡No lo haces tan mal!",
+   "¿Qué música escuchas en tu país?",
+   "Oye, ¿y tú sí sabes cocinar o solo comes?"
+  ]
+ },
+ "V_fredo2": {
+  "v": "MFczlrjgpEos5t8Rwlto",
+  "who": "fredo",
+  "lines": [
+   "Si pudieras vivir en cualquier barrio de Cartagena, ¿cuál escogerías?",
+   "Erda, cuñao, ya hablas más costeño que yo. ¿Quién te enseñó?",
+   "¡Quiubo, cuñao! Bienvenido al combo.",
+   "Te reservé un puesto en el equipo del barrio.",
+   "¿Y qué, todavía estás «embarazado»?",
+   "Tú eres mi hermano, mi llave.",
+   "Oye, cuñao, ¿jugamos fútbol mañana en la tarde?",
+   "¿Y qué, ya no estás «embarazado»?"
+  ]
+ },
+ "V_tari1": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "tari",
+  "lines": [
+   "¿Qué más, cuñado? ¿Vamos por una cerveza?",
+   "¿Trabajas o estudias?",
+   "¿Qué hiciste anoche?",
+   "¿Me ayudas con mi inglés para una entrevista?",
+   "¿Viste el partido del Junior?",
+   "¿Cuál es tu comida favorita de aquí?",
+   "¿Es verdad que en tu país hace frío?",
+   "¿Me acompañas al gimnasio mañana?"
+  ]
+ },
+ "V_tari2": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "tari",
+  "lines": [
+   "Si me sale la beca, quiero hacer una maestría afuera.",
+   "¿Me ayudarías a revisar mi hoja de vida en inglés?",
+   "¿Por qué te gusta tanto Cartagena?",
+   "Oye, cuñado, tu español ya suena costeño. ¡Bacano!",
+   "¿Me enseñas unas frases en inglés para el trabajo y yo te enseño a hablar como un costeño de verdad?",
+   "Tu acento todavía es chistoso, pero ya te entiendo todo.",
+   "Cuida mucho a mi hermana, ¿oíste? Eres un buen tipo.",
+   "¡Salud, cuñado! Eso merece otra ronda."
+  ]
+ },
+ "V_tachi1": {
+  "v": "aYQAm4rWuigkeuRA5i92",
+  "who": "tachi",
+  "lines": [
+   "¿Cómo amaneciste, mijo?",
+   "¿Quieres café, mijo?",
+   "¿Vienes el domingo al almuerzo?",
+   "Te traje unas cocadas. ¿Te gustan?",
+   "¿Ya conociste la iglesia de San Pedro Claver?",
+   "¿Cómo está tu familia?",
+   "Cuando era joven, bailaba toda la noche.",
+   "Ven el domingo y te preparo un sancocho.",
+   "Que Dios te bendiga y te cuide, mijo."
+  ]
+ },
+ "V_tachi2": {
+  "v": "aYQAm4rWuigkeuRA5i92",
+  "who": "tachi",
+  "lines": [
+   "Ojalá que vengas para las fiestas de noviembre.",
+   "Mijo, ya hablas como uno de los nuestros. ¿Qué te falta?",
+   "Mucho gusto, mijo. Que Dios te bendiga.",
+   "Tienes que venir a mi casa. Hago un mote de queso que te mueres.",
+   "Ajá, ¿y ya aprendiste a bailar? Porque en esta familia el que no baila, no come.",
+   "Tú ya eres de la familia, mijo. Aquí te queremos.",
+   "¡Aló, mijo! ¿Vienes el domingo al almuerzo?",
+   "¡Mijo, vente que hay fiesta en la cuadra! ¿Bailas?",
+   "¡Ese es de los nuestros!"
+  ]
+ },
+ "V_claudia1": {
+  "v": "heUagVbSyc7SphaYWFT3",
+  "who": "claudia",
+  "lines": [
+   "Estoy muy orgullosa de ti.",
+   "Bueno, ¿alguien tiene una propuesta sobre el ruido?",
+   "Pero al del tercer piso no le va a gustar.",
+   "Me parece bien. ¿Votamos?"
+  ]
+ },
+ "V_mechi1": {
+  "v": "dryRqjCZ4tHBu41j2zXc",
+  "who": "mechi",
+  "lines": [
+   "¡A la orden, mi amor! ¿Qué va a llevar?",
+   "A tres mil el kilo, fresquecito.",
+   "Ay, usted sí sabe. Listo, se lo dejo así. ¿Algo más?"
+  ]
+ },
+ "V_taxi1": {
+  "v": "SsO7anq9lnFq4QW8bfch",
+  "who": "taxi",
+  "lines": [
+   "¡Erda, mi llave! Usted me dijo Manga, y esto es Crespo. ¿Ahora qué?",
+   "Hmm. Con este trancón nos demoramos media hora.",
+   "Ah, pues bien, gracias por preguntar. Ya casi llegamos."
+  ]
+ },
+ "V_doc1": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "doc",
+  "lines": [
+   "Buenas tardes. Cuénteme, ¿qué le pasa?",
+   "¿Ha tomado algún medicamento?",
+   "Le voy a mandar unos exámenes. Si mañana sigue igual, vuelva."
+  ]
+ },
+ "V_santi1": {
+  "v": "LBlBnlBeVRIAjOTOgMk7",
+  "who": "santi",
+  "lines": [
+   "Aló, buenas. ¿En qué le puedo servir?",
+   "Ah, sí, es que el técnico está muy ocupado.",
+   "Listo, le confirmo el jueves en la mañana."
+  ]
+ },
+ "V_me8": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "Trabajo. ¿Y tú?",
+   "Salí a comer con Emily.",
+   "¡Claro! ¿Cuándo es la entrevista?",
+   "Sí, lo vi con Baye. ¡Qué partidazo!",
+   "Me encanta el arroz con coco de Rina.",
+   "Claro, pero ten paciencia conmigo.",
+   "¡Qué bueno! Si te la dan, te ayudo con el inglés.",
+   "Con mucho gusto. Mándamela y la revisamos juntos."
+  ]
+ },
+ "V_fixE": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "emily",
+  "lines": [
+   "Amor, el domingo vamos a la Qurbono con mi mamá. ¿Vienes?",
+   "Este año tu Pascua y la de mi familia caen en fechas distintas."
+  ]
+ },
+ "V_fixP": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "En la casa de mi suegra, en Manga."
+  ]
+ },
+ "V_tari3": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "tari",
+  "lines": [
+   "Oye, ¿tú también estás en la Fuerza Aérea?",
+   "Si me sale la certificación, me mandan a un curso de ciberseguridad.",
+   "Trabajo en ciberseguridad, cuñado. Si algún día te hackean, me llamas."
+  ]
+ },
+ "V_me9": {
+  "v": "Mj3DqkaO7pGoLz6e6049",
+  "who": "me",
+  "lines": [
+   "¡Sí, igual que tú!"
+  ]
+ },
+ "V_intro": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "emily",
+  "lines": [
+   "¡Hola, mi amor! ¿Cómo estás?",
+   "¡Muy bien! Ya suenas como un costeño.",
+   "¡Qué bueno! Y pregúntame a mí también: ¿y tú?",
+   "Te pregunté cómo estás. Dime: bien, ¿y tú?",
+   "Ya casi volamos a Cartagena. ¿Estás listo?",
+   "¡Así me gusta!",
+   "Tranquilo, mi familia te va a querer. Vamos a practicar juntos.",
+   "Mi familia habla español. ¿Empezamos?"
+  ]
+ },
+ "V_boss_rina": {
+  "v": "lwdhRScZZDhJwqDafsVP",
+  "who": "rina",
+  "lines": [
+   "¡Bienvenido! Tú debes ser el novio de Emily.",
+   "¿Cómo estás? ¿Cansado del viaje?",
+   "¿Y de dónde eres?",
+   "¿Quieres un tinto o un jugo?",
+   "Bueno, mijo, siéntate. Esta es tu casa.",
+   "¿Qué van a hacer ustedes mañana?",
+   "¿Y cuándo volverán a Cartagena?",
+   "Si pudieras, ¿vivirías en Cartagena?",
+   "¿Me ayudarías a cocinar el domingo?",
+   "¿Qué harás cuando llegues a tu casa?",
+   "¿Ya conoces a todos los hermanos de Emily?",
+   "Tari es el mayor. ¿Cuántos años crees que tiene?",
+   "¿Y quién en la familia cocina más rico?",
+   "La fiesta es el sábado a las siete. ¿Vienes?",
+   "Bienvenido a la familia, mijo."
+  ]
+ },
+ "V_boss_tachi": {
+  "v": "aYQAm4rWuigkeuRA5i92",
+  "who": "tachi",
+  "lines": [
+   "¡Hola, mijo! ¿Cómo estás hoy?",
+   "Emily dice que eres muy simpático. ¿Cómo eres tú?",
+   "¿Y dónde está Emily?",
+   "¿Hay una tienda cerca de aquí?",
+   "¿Tú eres de aquí o estás de visita?",
+   "¿Para quién es ese regalo?",
+   "¿Ya se lo diste?",
+   "¿Cuánto pagaste por él?",
+   "¿Y las flores? ¿Las compraste tú?",
+   "Gracias por todo, mijo. Eres un amor.",
+   "El domingo vamos a misa. ¿Quieres venir con nosotros?",
+   "¿Tú también vas a la iglesia en tu país?",
+   "Antes de comer damos gracias. ¿Quieres hacer la oración?",
+   "Que Dios te bendiga, mijo.",
+   "¿Qué significa la fe para ti?"
+  ]
+ },
+ "V_boss_tari": {
+  "v": "LAVrBh3I6l6Gchfdid84",
+  "who": "tari",
+  "lines": [
+   "¿Te gusta la comida de aquí?",
+   "¿Y te gustan las arepas de huevo?",
+   "A mí me gusta la champeta. ¿Qué música te gusta a ti?",
+   "Mi hermana Emily es muy linda, ¿no?",
+   "¿Y qué no te gusta de Cartagena?",
+   "Cuñado, ¿qué haces exactamente en la Fuerza Aérea?",
+   "¿Y a qué hora empiezas tu turno?",
+   "Si se cae la red, ¿qué haces primero?",
+   "¿Te gusta tu trabajo?",
+   "Si algún día necesito ayuda con una entrevista, ¿me ayudas?",
+   "Cuéntame, ¿cómo conociste a mi hermana?",
+   "¿Y cómo era la fiesta?",
+   "¿Qué hacía Emily cuando la viste?",
+   "¿Y qué le dijiste?",
+   "¿Y ella qué hizo?"
+  ]
+ },
+ "V_boss_emily": {
+  "v": "Y11rBAl8on4Ba9ZpY3DY",
+  "who": "emily",
+  "lines": [
+   "¿Qué hiciste ayer, amor?",
+   "¿Comiste algo rico?",
+   "¿Hablaste con tu mamá?",
+   "¿Y a qué hora te dormiste?",
+   "¿Viste el mensaje que te mandé?",
+   "Quiero que mi familia te conozca bien. ¿Qué esperas tú?",
+   "Mi papá quiere que vayas a pescar con él.",
+   "¿Qué me recomiendas para la cena?",
+   "No creo que Fredo llegue a tiempo.",
+   "Cuando lleguemos a Cartagena, ¿qué quieres hacer primero?",
+   "Cuéntame tu día, pero con detalles.",
+   "¿Y por qué fuiste a correr tan tarde?",
+   "¿Qué piensas de vivir aquí un tiempo?",
+   "¿Entonces qué hacemos?",
+   "Me encanta hablar contigo en español."
+  ]
+ },
+ "V_boss_baye": {
+  "v": "XcXHoiygRdQvgfZ3z16a",
+  "who": "baye",
+  "lines": [
+   "Cuando eras niño, ¿dónde vivías?",
+   "¿Qué hacías los fines de semana?",
+   "¿Y tu papá trabajaba mucho?",
+   "Yo de joven era muy tímido. ¿Tú también?",
+   "¿Qué comida te gustaba de niño?"
+  ]
+ },
+ "V_boss_fredo": {
+  "v": "MFczlrjgpEos5t8Rwlto",
+  "who": "fredo",
+  "lines": [
+   "Oye, ¿a qué hora te levantas?",
+   "¿Y qué haces en el trabajo?",
+   "Yo juego fútbol los sábados. ¿Tú juegas?",
+   "¿Qué comes en el desayuno?",
+   "¿Vienes al partido conmigo el domingo?",
+   "¿Qué más, mi llave?",
+   "La fiesta de anoche estuvo bacana, ¿cierto?",
+   "¿Me prestas tu cargador? Porfa.",
+   "Uy, se fue la luz. ¡Qué vaina!",
+   "Ya hablas como un costeño, ¿oíste?",
+   "Emily dice que haces música. ¿Qué tipo de música haces?",
+   "¿Cuánto tiempo llevas haciendo música?",
+   "¿Me enseñas a grabar una canción?",
+   "¿Qué sientes cuando cantas?",
+   "¿Tocamos algo juntos esta noche?"
+  ]
+ }
+}

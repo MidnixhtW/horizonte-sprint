@@ -1,0 +1,1094 @@
+54: Turista
+54: Principiante
+54: Aprendiz
+54: Conversador
+54: Parcero
+54: Intermedio
+54: Bacano
+54: Avanzado
+54: Berraco
+54: Casi nativo
+54: Paisa honorario
+54: Bilingüe
+59: " height="
+59: " viewBox="0 0 64 
+68: var(--gold)
+70: (prefers-reduced-motion: reduce)
+77: LEVEL UP! LV
+77: var(--sky)
+77: Level 
+77:  loot: 
+81: Bilingüe. Now go use it in Medellín.
+81: Parcero level. Emily's family will notice. Push for 90 on El Examen.
+81: Keep earning XP. Next level: 
+85: Special pass used. Your streak survived the missed day.
+119: Tinto
+119: Restores 15 HP
+119: Arepa
+119: Restores all HP
+119: Pista
+119: Removes two wrong answers
+119: Truco
+119: Shows the lesson's memory trick
+119: Llamar a Xolo
+119: Xolo takes the question with no damage. It comes back later
+119: Special pass
+119: Saves your daily streak if you miss one day. Used automatically
+119: Capture net
+119: Throw it after you beat a range gremlin to catch it for your Dex
+119: Master net
+119: A capture that never misses. Save it for Epics and Legendaries
+122: Red Pen
+122: +15% strike damage. Every student's first weapon.
+123: Tech Order Binder
+123: +30% strike damage. Heavy, and always right.
+124: Briefing Laser Pointer
+124: +40% damage and a wider critical zone.
+125: Reflective Belt
+125: Take 1 less damage per hit. Mandatory after dark.
+126: Flak Vest
+126: Take 3 less damage per hit.
+127: MOPP 4 Ensemble
+127: Take 5 less damage per hit (never below 1).
+129: Quantum Accent Decoder
+129: +50% XP gain and double currency drops.
+130: Tactical Exosuit Mk.IV
+130: Take 8 less damage per hit and massive resilience.
+131: Neural Stimulant Injector
+131: +30% critical strike chance and instant recovery.
+132: Moneda de la Abuela
+132: +25% pesos from everything.
+133: Gold Study Star
+133: +20% XP from everything.
+134: Knock It Off Whistle
+134: Boss questions get 5 extra seconds.
+135: Torque Wrench
+135: +20% damage and a slightly wider critical zone. Torqued to spec.
+136: Tactical Clipboard
+136: +30% damage and take 1 less damage per hit.
+137: Golden Diccionario
+137: +55% damage and a much wider critical zone. Every word, gold-edged.
+138: APECS Rain Jacket
+138: Take 2 less damage per hit, +5% XP.
+139: Plate Carrier
+139: Take 7 less damage per hit (never below 1).
+140: Lucky Dog Tags
+140: A wider critical zone.
+141: Morale Patch
+141: +15% gremlin capture chance.
+142: Aviator Shades
+142: +12% XP and +12% pesos.
+144: Weapon
+144: Armor
+144: Charm
+145: *sits at attention* Woof. (Translation: the first hit is mine, Sarge.)
+145: *sniffs your mochila* Woof! (There's an arepa in there. Just saying.)
+145: *tail wag* Rex is fully mission capable.
+146: Mrrp. *drops a crumpled dollar at your boots*
+146: *knocks your diccionario off the desk* Mrow. (Study break.)
+146: *purrs* Sgt Whiskers runs this barrio.
+147: HONK.
+147: HONK HONK. (The goose has no notes. It does have opinions.)
+147: *stares at a passing gremlin* HONK. The gremlin leaves.
+148: *screech* The falcon circles once and lands on your shoulder.
+148: *fluffs feathers* Keep your crit timing sharp, parce.
+148: *side eye* The falcon is judging your sit up form.
+150: MWD Rex
+150: Military Working Dog. Takes the first hit in every fight.
+151: Sgt Whiskers
+151: The dorm cat. Finds $2 every time you answer right.
+152: Flight Line Goose
+152: +15% XP. Honks at gremlins. Fears nothing.
+153: Academy Falcon
+153: +10% damage and a wider critical zone.
+156: OCPs
+156: The everyday uniform.
+156: PT gear
+156: Comes with the reflective belt look.
+157: Service dress blues
+157: Ready for El Examen.
+157: Flight suit
+157: Zoomie chic.
+158: Mess dress
+158: For the dining out you'll actually enjoy.
+159: Patrol cap
+159: Standard cover.
+159: No cover
+159: Indoors look.
+160: Unit ball cap
+160: Squadron pride.
+160: Beret
+160: Earned, not issued. In the game, bought.
+161: Ghillie suit
+161: Care package exclusive. You can't see me.
+161: Ugly holiday sweater
+161: Care package exclusive. Mandatory fun, approved.
+162: Gold flight suit
+162: Care package exclusive. Blinding.
+162: Gold crown
+162: Care package exclusive. Chief's Group energy.
+163: Horizonte Pass jacket
+163: Horizonte Pass tier 9 reward.
+163: Gold beret
+163: Horizonte Pass tier 20 reward. The final flex.
+164: Night ops suit
+164: Black Market exclusive.
+164: Tactical helmet
+168: Summer day
+168: The default barrio.
+169: Autumn
+169: Orange leaves and gold grass.
+170: Winter
+170: Snow on the ground and falling.
+171: Desert deployment
+171: Sand, scrub, and heat.
+172: Night shift
+172: The base after dark.
+173: Aurora night
+173: Horizonte Pass tier 17 reward. Northern lights over the barrio.
+175: Night blue
+176: OCP tan
+177: Service blues
+178: Afterburner
+179: Stealth gray
+180: Neon arcade cabinet
+182: rgba(
+225: 3 Capture nets
+225: 3 Tinto
+225: Care package
+226: 5 Capture nets
+226: 2 Pistas
+227: 2 Care packages
+227: 2 Arepa + 2 Xolo
+227: 3 pet treats
+228: 10 Capture nets
+228: Aurora night theme
+228: th:aurora
+228: 3 Care packages
+228: 2 Master nets
+228: Gold beret + $500
+235: Theme: 
+235: Colors: 
+235: Arena: 
+235: Orbs: 
+235: Mod: 
+238: RARE DROP: 
+238: ! It's in your Locker.
+240: A Master net!
+241:  in pesos.
+242: An arepa and a Xolo call.
+243: 4 Capture nets.
+244:  and 1 
+246: var(--ink)
+251: ABUs
+251: The old tiger-stripe digitals. Retro and proud.
+252: Desert DCUs
+252: Three-color desert. Deployment chic.
+253: Maintainer coveralls
+253: Hydraulic fluid not included.
+254: Medic scrubs
+254: For your Clinic shifts.
+255: Cold weather parka
+255: Thule-approved, fur-lined hood.
+256: Security Forces kit
+256: Defenders of the base. Vest included.
+257: Firefighter turnouts
+257: Reflective stripes. First in, last out.
+258: A-2 leather jacket
+258: Heritage bomber jacket, Tuskegee Airmen style.
+259: Honor Guard ceremonial
+259: Silver aiguillette, white gloves, zero wrinkles.
+260: Space Force service dress
+260: Diagonal closure. Built for orbit.
+261: Dragon scale armor
+261: Care package exclusive. The boss gremlins fear this.
+262: Astronaut suit
+262: Care package exclusive. One small step for an Airman.
+263: Ghost camo
+263: Black Market exclusive. Urban gray, very quiet.
+264: Service cap
+264: The wheel cap. Board-ready.
+265: Flight cap
+265: The classic wedge. Fold it, don't crush it.
+266: Boonie hat
+266: Sun's out on the range.
+267: Watch cap
+267: Black fleece for cold mornings.
+268: Aircrew headset
+268: Comms check, one two.
+269: Fire helmet
+269: Goes with the turnouts.
+270: Santa hat
+270: Care package exclusive. Holiday party mandatory fun.
+271: Viking helm
+271: Care package exclusive. For conquering the Lecturas.
+273: Ceremonial Saber
+273: +45% damage and a wider critical zone. Present... arms.
+274: Ballistic Shield
+274: Take 6 less damage per hit, and it blocks one hit every fight.
+275: CMSAF Coin
+275: +20% XP and +20% pesos. Handed to you in a handshake.
+277: Liberty the Eagle
+277: Bald eagle mascot. +10% XP and +10% pesos.
+278: EOD Robot
+278: Takes the first hit and armors you: 1 less damage per hit.
+279: Phoenix Raven
+279: Security escort bird. +20% capture chance and wider crits.
+280: *SCREECH* (Liberty approves of your study streak.)
+280: *spreads wings* Liberty is mission ready.
+280: *side eye* Liberty saw you skip the Clinic.
+281: *beep boop* Threat assessed. Gremlin: neutralized.
+281: *whirr* EOD bot extends a claw. It's a fist bump.
+281: *beep* Battery 100%. Studying: recommended.
+282: *caw* The Raven keeps watch on the flight line.
+282: *tilts head* Your net throw form needs work.
+282: *caw caw* (Translation: catch them all.)
+284: Double XP orders (10)
+284: Your next 10 right answers earn 2x XP.
+285: Pesos voucher (10)
+285: Your next 10 right answers earn 2x pesos.
+286: Guardian angel patch
+286: The next time you'd be knocked out, you stay up at half HP.
+288: Stone ring
+288: The original arena.
+289: Flight line at dusk
+289: Runway lights and a burnt-orange sky.
+290: Desert FOB
+290: Sand, heat shimmer, and HESCO walls.
+291: Arctic Thule
+291: Ice field under the northern lights.
+292: Bodega 13 at night
+292: Sodium lights and polished concrete.
+293: Orbital ops
+293: Fight above the curve of the Earth.
+294: The exam room
+294: Mahogany, flags, and Abuela Carmen watching.
+295: Elemental
+296: Gilded
+297: Cryo
+298: Plasma
+299: Stealth
+300: Inferno
+304: Woodland BDUs
+304: Old school four-color woodland.
+305: Tiger stripe
+305: Vietnam-era jungle stripes.
+306: Multicam
+306: Blends in almost anywhere.
+307: Desert flight suit
+307: Tan zoomie for the AOR.
+308: Aggressor flight suit
+308: Play the bad guy at Red Flag.
+309: Demo team show suit
+309: Red, white, and blue air show flair.
+310: Pilot G-suit
+310: Squeeze through the turns.
+311: Pararescue kit
+311: That Others May Live.
+312: Combat Controller kit
+312: First There.
+313: TACP kit
+313: Calls for fire.
+314: EOD bomb suit
+314: Initial success or total failure.
+315: Hazmat suit
+315: Yellow, sealed, and sweaty.
+316: Chef whites
+316: The DFAC's finest.
+317: PT hoodie
+317: Gray hoodie for early runs.
+318: Retro tracksuit
+318: Two stripes, all swagger.
+319: Red Tail flight suit
+319: Honoring the Tuskegee Airmen.
+320: Doolittle Raider jacket
+320: Thirty seconds over Tokyo.
+321: Cyber ops hoodie
+321: Defend the network.
+322: Weather slicker
+322: For when the forecast was wrong.
+323: Winter maintainer bibs
+323: Flight line at 0400 in February.
+324: Chief's mess dress
+324: All the chevrons and all the bling.
+325: Tuxedo
+325: Black Market exclusive. Dining out, upgraded.
+326: Hawaiian shirt
+326: Black Market exclusive. Off duty mode.
+327: Knight's plate armor
+327: Care package exclusive. Straight out of the heritage museum.
+328: Ninja garb
+328: Care package exclusive. Silent. Studying.
+329: Superhero suit
+329: Care package exclusive. Cape included.
+330: Pirate coat
+330: Care package exclusive. Arr, Article 92.
+333: Red ball cap
+333: Bright and loud.
+333: Black ball cap
+333: Low key.
+334: Squadron patch cap
+334: Rep the squadron.
+334: Maroon beret
+334: Pararescue maroon.
+335: Black beret
+335: TACP black.
+335: Blue beret
+335: Defender blue.
+336: Scarlet beret
+336: Combat Control scarlet.
+336: Pewter beret
+336: Special Reconnaissance gray.
+337: White service cap
+337: Honor Guard white top.
+337: Braided service cap
+337: Scrambled eggs on the brim.
+338: Kevlar helmet
+338: Old reliable.
+338: Desert helmet
+338: Sand colored.
+339: Pilot helmet
+339: Visor down.
+339: Gold pilot helmet
+339: Top gun energy.
+340: Red watch cap
+340: Pom pom included.
+340: Blue watch cap
+340: Cold mornings.
+341: Tan boonie
+341: Desert brim.
+341: Woodland boonie
+341: Jungle brim.
+342: Cowboy hat
+342: Yeehaw, Airman.
+342: Top hat
+342: Very formal.
+343: Chef hat
+343: Toque blanche.
+343: Red bandana
+343: Sweat management.
+344: Flight goggles
+344: Barnstormer era.
+344: Gamer headset
+344: RGB enabled.
+345: Red mohawk
+345: Out of regs. In the game, allowed.
+346: Party hat
+346: Care package exclusive. Promotion party mode.
+346: Halo
+346: Care package exclusive. Perfect Clinic record.
+347: Devil horns
+347: Care package exclusive. For the boss fights.
+347: Wizard hat
+347: Care package exclusive. Subjunctive sorcery.
+348: Reindeer antlers
+348: Care package exclusive. Holiday spirit.
+348: Pumpkin head
+348: Care package exclusive. Spooky.
+349: Platinum crown
+349: Black Market exclusive. Above Chief.
+349: Night vision goggles
+349: Black Market exclusive. Own the dark.
+350: Pirate hat
+350: Black Market exclusive. Yo ho.
+350: Fur ushanka
+350: Black Market exclusive. Thule winters.
+353: MWD Maverick
+353: Belgian Malinois. Blocks the first hit and bites back.
+354: Sarge the Bulldog
+354: Unit mascot. 2 less damage per hit.
+355: Thule Husky
+355: Born for the cold. +10% XP.
+356: Chocolate Lab
+356: Retrieves $2 per right answer.
+357: Admiral Corgi
+357: Short legs, big pesos.
+358: Hangar Cat Shadow
+358: Lives in Bodega 13. Wider crits.
+359: Ops Desk Tabby
+359: Sleeps on the keyboard.
+360: Snowball
+360: +12% XP. Judges you silently.
+361: Calico Chief
+361: +15% pesos. Runs the dorm.
+362: Red-tailed Hawk
+362: +10% damage, wider crits.
+363: Osprey
+363: +8% damage, +2s boss timers.
+364: Ops Parrot
+364: Repeats every briefing. +10% XP.
+365: Kestrel
+365: Fast and precise. Wider crits.
+366: Night Shift Owl
+366: Up all night studying with you.
+367: Snowy Owl
+368: Thumper
+368: Finds $1 per right answer.
+369: Jackrabbit
+369: +3 seconds on boss timers.
+370: Shelly the Turtle
+370: Slow and steady. 2 less damage.
+371: Tank the Tortoise
+371: 4 less damage per hit.
+372: Swift Fox
+372: Quick strikes.
+373: Arctic Fox
+373: +10% capture chance.
+374: Maintenance Bot
+374: Torques everything to spec.
+375: Sentry Bot
+375: Blocks a hit and armors you.
+376: Recon Quadcopter
+376: +15% capture chance.
+377: Mini Reaper
+377: +15% damage.
+378: Scout Drone
+379: Ember the Dragon
+379: +20% damage, wider crits.
+380: Frost Drake
+380: 3 less damage, +10% XP.
+381: Storm Wyrm
+381: +15% damage and pesos.
+382: Goo Gremlin
+382: A friendly gremlin. +10% capture.
+383: Hydraulic Slime
+383: Leaks $1 per right answer.
+384: Ghost of Inspections Past
+384: Haunts the IG. Wider crits.
+385: Spectre
+385: +10% damage, +2s boss timers.
+386: Nugget the Hamster
+386: Tiny, mighty.
+387: Biscuit
+387: +8% pesos.
+388: Waddles
+388: Antarctic detachment volunteer.
+389: Emperor Penguin
+389: Formal at all times.
+390: Croaker
+390: +2s boss timers.
+391: Dart Frog
+391: Small, dangerous.
+392: Noodle the Snake
+392: Wider crits.
+393: Pit Viper
+393: +12% damage.
+394: Smokey
+394: Only you can prevent mishaps.
+395: Polar Bear
+395: Thule's finest. 3 less damage, +8% XP.
+397:  looks ready for the next fight.*
+397:  nudges your diccionario. Study time.*
+397:  is fully mission capable.*
+399: Heavy Duty Stapler
+399: +18% damage. Staples bullets to the page.
+399: Multitool
+399: +22% damage, wider crits.
+400: Land Mobile Radio
+400: +25% damage, +2s boss timers. Calls in fire.
+400: Marshalling Wands
+400: +28% damage, wider crits.
+401: Crash Recovery Bar
+401: +35% damage.
+401: Expandable Baton
+401: +35% damage, 1 less damage taken.
+402: Smart Board Stylus
+402: +38% damage, +5% XP.
+402: Plasma Cutter
+402: +42% damage, wider crits.
+403: Excalibur Pen
+403: +60% damage, much wider crits.
+403: Prototype Railgun
+403: +75% damage. Classified.
+404: Knee Pads
+404: 1 less damage per hit.
+404: Ballistic Eyewear
+404: 1 less damage, slightly wider crits.
+405: PCU Fleece
+405: 1 less damage, +3% XP.
+405: Gore-Tex Parka
+405: 2 less damage, +3% pesos.
+406: LPU Life Vest
+406: 2 less damage, +2s boss timers.
+406: Ghillie Wrap
+406: 2 less damage, +10% capture.
+407: IOTV
+407: 5 less damage, +3% XP.
+407: EOD Suit Armor
+407: 8 less damage per hit.
+408: Exoskeleton Frame
+408: 7 less damage, +10% damage.
+408: Aegis Plate
+408: 9 less damage and blocks a hit every fight.
+409: Lucky Rabbit's Foot
+409: Wider crits, $1 per right answer.
+409: Lensatic Compass
+409: +3s boss timers.
+410: Airman's Creed Card
+410: +10% XP, 1 less damage.
+410: Guidon Pin
+410: +8% damage, +5% XP.
+411: Grandpa's Dog Tags
+411: Gremlin Whistle
+411: +20% capture chance.
+412: Bronze Star Replica
+412: +18% pesos.
+412: Pocket Hourglass
+412: +5s boss timers.
+413: Coin Collection
+413: +20% pesos, +10% XP.
+413: Chief's Star
+413: +25% XP and pesos, wider crits.
+418: Tinto 5-pack
+418: 5 Tintos (+15 HP each).
+418: Tinto case
+418: 12 Tintos. Bulk rate.
+419: Arepa 3-pack
+419: 3 Arepas (full heal).
+419: Arepa case
+419: 6 Arepas.
+420: Intel 3-pack
+420: 3 Pistas.
+420: Intel stack
+420: 8 Pistas.
+421: Truco 5-pack
+421: 5 Trucos.
+421: Xolo 3-pack
+421: 3 Xolo calls.
+422: Xolo squad
+422: 8 Xolo calls.
+422: Special pass 2-pack
+422: 2 streak savers.
+423: Special pass 5-pack
+423: 5 streak savers.
+423: Capture net 10-pack
+423: 10 nets.
+424: Capture net crate
+424: 25 nets.
+424: Master net pair
+424: 2 Master nets.
+425: Master net case
+425: 5 Master nets.
+426: Double XP orders (25)
+426: Next 25 right answers earn 2x XP.
+426: Double XP orders (50)
+426: Next 50 right answers earn 2x XP.
+427: Double XP orders (100)
+427: Next 100 right answers earn 2x XP.
+427: Pesos voucher (25)
+427: Next 25 right answers earn 2x pesos.
+428: Pesos voucher (50)
+428: Next 50 right answers earn 2x pesos.
+428: Pesos voucher (100)
+428: Next 100 right answers earn 2x pesos.
+429: Guardian angel pair
+429: Two knockout saves.
+429: Guardian angel squadron
+429: Five knockout saves.
+430: Gremlin bait (5)
+430: +25% catch chance on your next 5 throws.
+430: Gremlin bait (15)
+430: +25% catch chance on your next 15 throws.
+431: Care package 3-pack
+431: Open 3 care packages now.
+431: Care package pallet
+431: Open 10 care packages now.
+432: Pet treat bag
+432: 5 treats for your active pet ($90 back if none).
+433: Pet treat barrel
+433: 15 treats for your active pet ($250 back if none).
+434: Field hospital
+434: Full HP right now.
+435: Starter kit
+435: 2 Tinto, 1 Intel, 1 Hook, 1 Xolo, 2 nets.
+436: Boss kit
+436: 2 Arepas, 2 Intel, 2 Xolo calls.
+437: Mod coupon
+437: 40% off your next Mod.
+438: Pesos scratch card
+438: Scratch for $0 to $150.
+438: Scratch card: you won $
+438: Scratch card: no luck this time.
+439: Horizonte Pass voucher
+439: +150 Horizonte Pass XP.
+440: Bronze mystery crate
+440: 2 random care package drops.
+441: Silver mystery crate
+441: A guaranteed rare drop (if any exclusives are left).
+442: Gold mystery crate
+442: Two guaranteed rare drops plus a Master net.
+444: Volcanic range
+444: Lava glow and black rock.
+444: Jungle airstrip
+444: Humid green canopy.
+445: Thunderstorm
+445: Lightning over the flight line.
+445: Beach PT
+445: Sunrise surf and sand.
+446: Synthwave grid
+446: Neon sunset, retro grid.
+446: Underground bunker
+446: Concrete, red alert lights.
+447: Lunar base
+447: Low gravity, high stakes.
+447: Red canyon
+447: Desert mesas at noon.
+448: Emerald
+448: Ruby
+449: Sapphire
+449: Amethyst
+450: Citrus
+450: Ocean
+451: Sunset
+451: Camo
+452: Rainbow
+452: Monochrome
+453: Forest ops
+454: Crimson
+455: Royal purple
+456: Deep ocean
+457: Desert storm
+458: Arctic
+459: Chief's gold
+464: Mk III
+471: Air and Space Achievement Medal
+471: Answer 250 questions right
+472: Good Conduct Medal
+472: Study 7 days in a row
+473: Air and Space Commendation Medal
+473: Earn 8 medals
+474: Distinguished Flying Cross
+474: Land 50 critical hits
+475: Bronze Star Medal
+475: Redeem 25 missed questions in Bodega 13
+476: Airman's Medal
+476: Cash out a Bodega 13 run at 4.0x or higher
+477: Meritorious Service Medal
+477: Score 90 or higher at the El Examen
+478: Silver Star
+478: Beat 5 bosses with 3 stars
+481: Decorated: 
+482: % damage
+482: wider crits
+482:  damage taken
+482: pet blocks 
+482:  hit
+482:  per fight
+482: % pesos
+482:  per right answer
+482: s on boss timers
+482: % capture chance
+482: No bonuses yet. La Tienda sells gear and pets.
+505: HOT STREAK 
+505: var(--bad)
+506: Streak Freeze saved your 
+506:  hot streak. It recharges tomorrow.
+506: STREAK FROZEN
+507: Hot streak broken at 
+507: . Start a new one.
+509: $40 + 2 Tinto
+509: $50 + Pista
+509: $60 + Special pass
+510: Care package: 
+510: $100 + Arepa
+510: $200 + 2 Arepa + Xolo
+512: Reported for duty, streak day 
+514: Challenge coin earned: Ch 
+517: Pet treat
+517: JACKPOT $500
+570: Rookie
+570: Everyone starts here
+570: Clinic Regular
+570: Heal 10 wounds
+570: On Fire
+570: Hit a 25 answer hot streak
+571: Tiburón de la Bodega
+571: Cash out $300 or more in Bodega 13
+571: Gremlin Wrangler
+571: Catch 5 gremlins
+571: Lightning Rod
+571: Score 300 in a Lightning round
+572: Bounty Hunter
+572: Finish all 3 bounties in one day
+572: Elite Slayer
+572: Beat 3 Elite bosses
+573: Dex Master
+573: Fill all 13 Dex entries
+573: Listo para Medellín
+573: Score 90+ on an honest Examen
+575: Quest complete: 
+575:  and 
+1167: Chisme
+1167: Bug de Red
+1167: Insomnio
+1167: Trancón
+1168: Murciélago Mañana
+1168: Falso Amigo
+1168: Excusa
+1168: La Duda
+1169: Neblina
+1169: Duende Spanglish
+1169: Tilde Perdida
+1170: Hidra del Subjuntivo
+1170: Duende Dorado
+1172: Common
+1172: Uncommon
+1172: Rare
+1172: Epic
+1172: Legendary
+1181: Chismecito
+1181: Cross out one wrong answer (two at Lv 5+).
+1181: Error 404
+1181: Your next wrong answer does no damage.
+1823: Second Wind
+1823: Your first miss in each battle doesn't break your combo or overdrive.
+1824: Field Medic Kit
+1824: Every right answer in battle heals 2 HP.
+1825: Overcharge Core
+1825: Overdrive fires after 4 right in a row instead of 5.
+1826: Quick Draw
+1826: Answer right within 6 seconds of the question appearing: +50% damage and +4 XP.
+1827: Comeback Kid
+1827: Below 30% HP, your strikes hit 60% harder.
+1828: Combo Amplifier
+1828: Combo XP keeps climbing to a 10 streak instead of capping at 5.
+1829: Scholar's Lens
+1829: Typed recall answers earn 3x bonus XP, and every Mirror question you beat pays $5.
+1830: Four-Leaf Clover
+1830: Each right answer has a 10% chance to drop a free supply.
+1831: Streak Freeze
+1831: Once a day, a miss doesn't break your hot streak.
+1832: Reading Multiplier
+1832: Lectura blanks pay double, and perfect passages pay $15.
+1833: Range gremlins pay 3x pesos, and you get +10% capture chance.
+1834: Double or Nothing
+1834: After a battle, 80%+ first-try accuracy doubles its pesos. Under 60% costs a quarter of it.
+1837: Siphon Strike
+1837: Critical hits heal 5 HP.
+1838: Steady Hands
+1838: The strike timing bar moves 40% slower, so crits are easier to land.
+1839: Auto Aim
+1839: With Quick strikes on, every hit lands as a Great hit instead of a plain one.
+1840: Recon Drone
+1840: The first question of every battle starts with one wrong answer crossed out.
+1841: Hype Man
+1841: Every 10 answer combo pays a $15 bonus.
+1842: Boss Breaker
+1842: +25% damage against bosses and Elites.
+1843: Treasure Sense
+1843: Golden Gremlins (triple pesos) show up twice as often.
+1844: Net Saver
+1844: A failed capture has a 50% chance to give your net back.
+1845: Clinic Pass
+1845: Healing a wound for good pays double XP and pesos.
+1846: Pass Booster
+1846: +25% Horizonte Pass progress from every XP you earn.
+1847: Greca
+1847: A free Tinto every day on your first visit.
+1848: Rested XP
+1848: Your first 20 answers each day earn +50% XP on strikes.
+1849: Big Game Hunter
+1849: Elite boss wins pay double rewards.
+1850: Lucky Streak
+1850: Hot streak XP bonuses start at 3 in a row instead of 5.
+1852: 2 misses forgiven per battle
+1852: 3 misses forgiven per battle
+1852: heals 4 HP per right answer
+1852: heals 6 HP per right answer
+1853: Overdrive after 3 in a row
+1853: Overdrive after 3, and it hits 4x instead of 3x
+1853: 8 second window
+1853: 10 second window
+1854: kicks in below 40% HP
+1854: kicks in below 50% HP
+1854: combo XP climbs to 15
+1854: combo XP climbs to 20
+1855: 4x recall XP, $8 per Mirror win
+1855: 5x recall XP, $12 per Mirror win
+1855: 15% drop chance
+1855: 20% drop chance
+1856: 2 saves a day
+1856: 3 saves a day
+1856: 3x reading pay, $25 perfect passages
+1856: 4x reading pay, $35 perfect passages
+1857: 4x range pesos, +15% capture
+1857: 5x range pesos, +20% capture
+1857: doubles at 75%+
+1857: doubles at 70%+
+1859: 4 misses forgiven per battle
+1859: 5 misses forgiven per battle
+1859: heals 8 HP per right answer
+1859: heals 10 HP per right answer
+1859: Overdrive after 3, and it hits 5x
+1859: Overdrive after just 2, and it hits 5x
+1860: 12 second window
+1860: 14 second window
+1860: kicks in below 60% HP
+1860: kicks in below 70% HP
+1860: combo XP climbs to 25
+1860: combo XP climbs to 30
+1860: 6x recall XP, $16 per Mirror win
+1860: 7x recall XP, $20 per Mirror win
+1861: 25% drop chance
+1861: 30% drop chance
+1861: 4 saves a day
+1861: 5 saves a day
+1861: 5x reading pay, $45 perfect passages
+1861: 6x reading pay, $55 perfect passages
+1861: 6x range pesos, +25% capture
+1861: 7x range pesos, +30% capture
+1861: doubles at 65%+
+1861: doubles at 60%+
+1863: crits heal 10 HP
+1863: crits heal 15 HP
+1863: timing bar 80% slower
+1863: timing bar 120% slower
+1863: quick strikes have a 30% crit chance
+1863: quick strikes always crit
+1864: the first 2 questions get a wrong answer crossed out
+1864: the first 3 questions get one crossed out
+1864: $30 per 10 answer combo
+1864: $45 per 10 answer combo
+1864: +50% damage against bosses
+1864: +75% damage against bosses
+1865: Golden Gremlins 3x as often
+1865: Golden Gremlins 4x as often
+1865: 75% chance to recover the net
+1865: failed throws always give the net back
+1865: triple wound-heal rewards
+1865: quadruple wound-heal rewards
+1866: +50% Horizonte Pass progress
+1866: +75% Horizonte Pass progress
+1866: 2 free Tintos a day
+1866: bonus on your first 40 answers a day
+1866: bonus on your first 60 answers a day
+1867: triple Elite rewards
+1867: quadruple Elite rewards
+1867: hot streak bonuses at 3, 7, and 15
+1869: Drill Pay
+1869:  per right answer in Power Drills
+1869: Lock Smith
+1869:  every time a question locks in
+1870: Combo King
+1870:  XP per combo step in Power Drills
+1870: Prime Time
+1870: % Quiz Night payout
+1871: Double Down
+1871: Daily Double bets go $
+1871:  higher
+1871: Night Owl
+1871:  for every Lights Out
+1872: Early Bird
+1872: % Reveille XP
+1872: Assessor
+1872:  XP per right answer in assessments and weak-spot drills
+1873: Briefer
+1873: % Briefing Room XP
+1873: Second Breath
+1873: Survival hearts come back every 
+1873:  right in a row
+1874: Kevlar Heart
+1874:  Survival heart
+1874: Timekeeper
+1874:  seconds per Survival question
+1875: Hazard Pay
+1875: % Survival payout
+1875: Hard Lessons
+1875:  when you fix a sure-and-wrong miss
+1876: Good Student
+1876:  every time someone in the barrio teaches you
+1876: Scout Sense
+1876: Scout misses keep your combo, and scouts pay +
+1877: Quartermaster
+1877: % jackpot chest chance after drills
+1877: Report In
+1877:  on your first Power Drill each day
+1878: Momentum
+1878:  per drill-streak day after each drill (up to 5 days)
+1878: Mission Focus
+1878:  when you finish the daily lock-in mission
+1880: III
+1881: Upgrade: 
+1895: HAPPY HOUR! 2x XP and pesos for the next 20 minutes.
+1898: Greca: a fresh Tinto is in your mochila.
+1899: Check-in 
+1899:  of 3 today. One more visit after 
+1899:  pays $100 and a Master net.
+1900: Third check-in today: +$100 and a Master net!
+1905:  in pesos
+1906: 2 Pistas and a Xolo call
+1907: a Master net
+1908: a care package: 
+1909: a Mod coupon: 40% off your next Mod at La Tienda
+1911:  more for the daily order “
+1912:  more answers to report for duty (streak day 
+1913:  more for the bounty “
+1914:  XP to Horizonte Pass tier 
+1915: Happy Hour: 2x XP and pesos for 
+1915:  more minutes
+1922: Chain of Command
+1922: +3 damage for every right answer in a row this fight.
+1922: Interleaver
+1922: +60% damage when a question comes from a different chapter than the last one.
+1923: Weak Point Doctrine
+1923: Questions from your 3 weakest chapters deal double damage.
+1923: Glass Cannon
+1923: Deal double damage. Take 50% more.
+1924: First Strike
+1924: Your first right answer each fight deals triple damage.
+1924: Combat Medic
+1924: Every right answer heals 3 HP.
+1925: Ironclad
+1925: Take 40% less damage.
+1925: +2 gold per right answer.
+1926: Speed Run
+1926: A right answer within 5 seconds deals +80% damage.
+1926: Overtime
+1926: Every 4th right answer in a fight is a critical (x3).
+1927: Mirror Ward
+1927: Your first wrong answer each fight does no damage to you.
+1927: Numbers Game
+1927: Questions with a number in the answer deal double damage.
+1928: Veteran
+1928: +3 damage for every fight won this run.
+1928: Hoarder
+1928: +1 damage for every 15 gold you hold.
+1929: Last Stand
+1929: Below 30% HP, deal double damage.
+1929: Recon
+1929: The first question of each fight has one wrong answer crossed out.
+1930: Vampiric
+1930: Critical hits heal 8 HP.
+1930: Discipline
+1930: Win a fight with zero misses: heal 15 HP and +10 gold.
+1931: Tempo
+1931: +4% damage for every question answered this run, up to +100%.
+1931: Chaplain's Blessing
+1931: +25 max HP right away, and heal to full.
+1932: Field conditioning
+1932: +10 max HP at the start of every run.
+1932: Advance pay
+1932: +30 starting gold.
+1933: Doctrine in your pocket
+1933: Start every run with a random Doctrine.
+1933: Wider options
+1933: Choose from 4 Doctrines instead of 3.
+1934: Second opinion
+1934: One free Doctrine reroll per run.
+1934: Better racks
+1934: Rest sites heal 60% instead of 40%.
+1943: Fight
+1943: Mixed questions from every chapter. Gold.
+1943: Elite
+1943: Your weakest chapters and wounds. Gold plus a Doctrine.
+1943: ? Unknown
+1943: Could be anything.
+1944: Supply tent
+1944: Spend gold on Doctrines and healing.
+1944: Rest site
+1944: Heal, or train for more max HP.
+1944: Treasure
+1944: A free Doctrine.
+1944: The Gremlin General
+1944: The final exam of the Spire.
+1949: You've beaten me 
+1949:  time
+1949: . Doesn't matter. Medellín is in 
+1949:  days
+1949: , and 
+1949:  is still your weakest chapter.
+1950: Run number 
+1950: . Back again? Last time you fell on floor 
+1950:  is your weak spot, and I know it.
+2093: On foot
+2093: Standard issue boots.
+2161: Emily's aunt
+2161: Emily's brother
+2161: Officer at the base
+2162: Neighbor
+2162: Taxista
+2162: Pilot
+2163: Salsa teacher
+2163: Deacon
+2163: Radio host
+2164: Chef
+2164: Nurse
+2164: Historian
+2165: Your girlfriend
+2165: Emily's dad
+2166: La Cafetería
+2166: Doctor
+2166: Priest
+2167: Spanish teacher
+2167: Emily's grandmother
+2167: Rival cousin
+2168: Emily's uncle
+2168: Pet aisle
+2168: Your sergeant
+2169: 3 Pistas
+2169: Their exclusive look
+2169: A Master net and 2 care packages
+2169: Best friend: +2% XP and pesos forever
+2174: Friend
+2174:  hearts: 
+2174:  added to your Locker
+2177: Vecino
+2179: var(--line)
+2184:  &middot; Ch 
+2184: Best friends.
+2184: /10 hearts
+2184:  &middot; +1 for stopping by today
+2185: " data-fq="
+2185: ABCD
+2185: “Nailed it.” +2 hearts and $10.
+2185: “Close, but no.”
+2187: Quizzed today. Come back tomorrow
+2187: Ask them to quiz you (+2 hearts if right)
+2188: Tinto run done today
+2188: Buy them a tinto ($15, +1 heart)
+2190: (given today)
+2190: (once a day; favorite: 
+2190: , +3 hearts)
+2190: " data-gift="
+2191:  hearts
+2191: Exclusive: 
+2197: [data-fq]:not([disabled])
+2200: [data-gift]
+2200:  loves it!
+2200:  appreciates it.
+2200:  heart
+2204: Deployed today
+2204: Talked today
+2204: Hasn't seen you today
+2205: [data-find]
+2205: Visit 
+2205: Follow the gold trail to 
+2218: Quincena
+2218: Payday. La Tienda and Motor Pool prices are 20% off all day.
+2219: Semana del subjuntivo
+2219: Chapter 17 and 18 questions earn double XP. Surprise subjunctive drills can pop up anywhere in the barrio.
+2220: Visita de la suegra
+2220: Doña Marta's pop quizzes are 3x more common and pay double. Boss rewards +50%.
+2221: Aguacero
+2221: Heavy rain in the barrio. Walking is slower (rides aren't). Tinto runs for friends count double.
+2222: Día de la familia
+2222: Every friendship action earns +1 extra heart.
+2223: Puente festivo
+2223: Long weekend: three people are out of town today. Close friends mail you care packages.
+2224: Día de resultados
+2224: El Examen runs pay double pesos. Everyone is talking about their Spanish.
+2234:  -1 (jealous)
+2234:  noticed
+2235: Word gets around: 
+2239: Today in Horizonte: 
+2241: Haven't seen you in a while: 
+2241:  (-1 heart). Stop by!
+2242: ¡Correo! A letter and care package from 
+2242:  (out of town): 2 Tintos and a Pista.
+2244: Bring me 2 Tintos. Long day.
+2245: Get 8 
+2245:  questions right today. Prove you know my world.
+2246: Catch a gremlin in the potrero today. I want to see it.
+2247: Heal 3 wounds at the Clinic today. Take care of yourself.
+2248: Roll up on a ride. I want to see the new wheels.
+2249: Bring me an arepa. I skipped lunch.

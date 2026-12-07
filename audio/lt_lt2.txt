@@ -1,0 +1,25 @@
+Quiero
+[long pause]
+visitar
+[long pause]
+Quiero visitar
+[long pause]
+Quiero visitar Cartagena
+[long pause]
+practicar
+[long pause]
+Quiero practicar español
+[long pause]
+Puedo
+[long pause]
+No puedo
+[long pause]
+No puedo practicar hoy
+[long pause]
+Tengo que
+[long pause]
+Tengo que preparar la comida
+[long pause]
+¿Quiere practicar?
+[long pause]
+¿Puede repetirlo?

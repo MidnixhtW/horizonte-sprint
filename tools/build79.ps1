@@ -1,0 +1,30 @@
+# rebuild the late steps: pre77 -> deck77 -> polish78 -> copy79 -> checkbuild -> preview copy
+$ErrorActionPreference = 'Stop'
+$SP = "C:/Users/Might/AppData/Local/Temp/claude/20e4e27076418e2c/cbb80735-5ba4-4f9b-9388-c3fc7db25123/scratchpad"
+$W = "C:/Users/Might/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/74a31193-d663-46a7-af88-a07daf155b68/79c45633-cc87-4106-8a74-a7b86763b6e4/scratch-2026-11-24-5926ff"
+Set-Location $SP
+Copy-Item out/pre77.html cur/emp.html -Force
+node tools/deck77.js; if ($LASTEXITCODE) { throw "deck77" }
+node tools/polish78.js; if ($LASTEXITCODE) { throw "polish78" }
+node tools/copy79.js "$SP/tools/copy79_table.md"; if ($LASTEXITCODE) { throw "copy79" }
+node tools/design80.js; if ($LASTEXITCODE) { throw "design80" }
+node tools/content81.js; if ($LASTEXITCODE) { throw "content81" }
+node tools/ui82.js; if ($LASTEXITCODE) { throw "ui82" }
+node tools/fix83.js; if ($LASTEXITCODE) { throw "fix83" }
+node tools/hit84.js; if ($LASTEXITCODE) { throw "hit84" }
+node tools/bd85.js; if ($LASTEXITCODE) { throw "bd85" }
+node tools/voice86.js; if ($LASTEXITCODE) { throw "voice86" }
+node tools/fix87.js; if ($LASTEXITCODE) { throw "fix87" }
+node tools/rc88.js; if ($LASTEXITCODE) { throw "rc88" }
+node tools/tok89.js; if ($LASTEXITCODE) { throw "tok89" }
+node tools/br90.js; if ($LASTEXITCODE) { throw "br90" }
+node tools/esc91.js; if ($LASTEXITCODE) { throw "esc91" }
+node tools/nt92.js; if ($LASTEXITCODE) { throw "nt92" }
+node tools/fx93.js; if ($LASTEXITCODE) { throw "fx93" }
+node tools/fx94.js; if ($LASTEXITCODE) { throw "fx94" }
+node tools/dc95.js; if ($LASTEXITCODE) { throw "dc95" }
+node tools/ui96.js; if ($LASTEXITCODE) { throw "ui96" }
+node tools/checkbuild.js; if ($LASTEXITCODE) { throw "checkbuild" }
+Copy-Item cur/emp.html "$W/test.html" -Force
+"BUILT"
+
