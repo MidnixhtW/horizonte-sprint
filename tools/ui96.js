@@ -28,7 +28,7 @@ const EN = {
   'Play 5 scenarios': 'Jugar 5 situaciones', 'Start 5 sequences': 'Empezar 5 secuencias', 'Start a redemption run': 'Intentar de nuevo',
   'Show your papers': 'Mostrar tus papeles', 'Face the Mirror': 'Mirar al espejo', 'Open the Knowledge Map': 'Abrir el mapa de lo que sabes',
   'Copy save code': 'Copiar código de partida', 'Download save file': 'Descargar partida', 'Load save file': 'Cargar partida',
-  'Download HTML with my save': 'Descargar el juego con mi partida', '30-Day Sprint': 'Reto de 30 días', 'Save hook': 'Guardar gancho'
+  'Download HTML with my save': 'Descargar el juego con mi partida', '30-Day Sprint': 'Reto de 30 días', 'Save hook': 'Guardar gancho', 'Later': 'Más tarde', 'Finish': 'Terminar'
 };
 for (const k in EN) EN[k] = [EN[k], k];
 // Spanish-only label -> English gloss
@@ -38,7 +38,7 @@ const ES = {
   'Mandados': 'Errands', 'Tierras': 'The Lands', 'Las Tierras de la Costa': 'Lands of the Coast', 'Palabras nuevas': 'New words',
   'Escuchar el cuento': 'Listen to the story', 'La escalera': 'The ladder', 'Operaciones': 'Operations', 'Tu equipo': 'Your gear',
   'Patrones': 'Patterns', 'Oído costeño': 'Coastal ear', 'Preguntas': 'Questions', 'Texto: sí': 'Text: on', 'Texto: no': 'Text: off',
-  'Pausa / Play': 'Pause / Play', 'Siguiente': 'Next', 'Volver': 'Back', 'Salir': 'Leave', 'Seguir': 'Continue', 'Listo': 'Done'
+  'Pausa / Play': 'Pause / Play', 'Siguiente': 'Next', 'Volver': 'Back', 'Salir': 'Leave', 'Seguir': 'Continue', 'Listo': 'Done', 'Terminar': 'Finish', 'Ahora tú': 'Your turn', 'Saltar': 'Skip', 'Ya lo sé': 'I know this', '✓ Ya lo sé': 'I know this', 'Más tarde': 'Later'
 };
 
 const CORE = `
@@ -66,7 +66,7 @@ function stage(){
   return n>=3&&a>=15?3:(n>=2||a>=12)?2:n>=1?1:0;
 }
 const TOAST={
- 1:'🧭 Nuevo arriba: tu nivel ILR y tu XP. Suben cuando entiendes español. · New up top: your level and XP. They grow as you understand Spanish.',
+ 1:'🧭 Nuevo arriba: tu rango, que sube con XP, y tu nivel ILR, que mide cuánto español entiendes. · New up top: your rank, which grows with XP, and your ILR level, which tracks how much Spanish you understand.',
  2:'❤️ Nuevo: corazones para las peleas, tu racha de días y tus pesos. Mandados son encargos de la familia. · New: hearts for battles, your day streak and pesos. Mandados are errands for the family.',
  3:'🎯 Nuevo: el anillo del día (repasos que fijan palabras), tus contadores y Las Tierras de la Costa. · New: the daily ring (reviews that lock words in), your counters and the Lands of the Coast.'
 };
@@ -75,7 +75,8 @@ function hud(){
   const first=!st.ob96;
   if(first){const old=(st.xp||0)>300||((st.br90&&st.br90.log)||[]).length>=15||Object.keys((st.ci&&st.ci.done)||{}).length>=3;st.ob96={s:old?3:0}}
   const c=stage();
-  if(c>st.ob96.s){for(let k=st.ob96.s+1;k<=c;k++)try{toast(TOAST[k])}catch(e){} st.ob96.s=c}
+  if(c>st.ob96.s){st.ob96.q=st.ob96.q||[];for(let k=st.ob96.s+1;k<=c;k++)st.ob96.q.push(k);st.ob96.s=c}
+  if(st.ob96.q&&st.ob96.q.length){const m=window.HZmode97?HZmode97():'world';if(m==='world'&&!document.getElementById('cheer55')&&!document.querySelector('.toast')){const k=st.ob96.q.shift();try{toast(TOAST[k])}catch(e){}}}
   const s=st.ob96.s,B=document.body.classList;
   for(let k=0;k<3;k++)B.toggle('ob96-'+k,s===k);
   B.toggle('ob96-new',s<3);
