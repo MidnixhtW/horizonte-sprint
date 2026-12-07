@@ -1,0 +1,29 @@
+/* fx101 cozy pixel UI: wood panels with stepped pixel corners, chunky buttons with a pressed state.
+   Only in the pixel art style (body.pixmode). Box shadows only, so no layout sizes change. */
+body.pixmode{--wood0:#120b07;--wood1:#2b1f17;--wood2:#3a2a1f;--wood3:#5a3d28;--rim:#7a5434;--rimd:#24180f;--gold101:#e9b23c}
+html body.pixmode.hd:not(#z101):not(.z101) .win{border-radius:0!important;border-color:transparent!important;background:linear-gradient(180deg,var(--wood2),var(--wood1))!important;
+  box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px var(--rim),inset 0 0 0 4px var(--rimd)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .win .win{background:rgba(18,11,7,.38)!important;box-shadow:inset 0 0 0 2px rgba(122,84,52,.55),inset 0 2px 0 2px rgba(0,0,0,.25)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .btn,html body.pixmode.hd:not(#z101):not(.z101) .opt{border-radius:2px!important;border-color:var(--wood0)!important;background:var(--wood3)!important;
+  box-shadow:0 0 0 2px var(--wood0),0 4px 0 1px var(--wood0),inset 0 2px 0 rgba(255,225,170,.22),inset 0 -3px 0 rgba(0,0,0,.28)!important;transition:transform .06s,box-shadow .06s!important}
+html body.pixmode.hd:not(#z101):not(.z101) .btn.gold,html body.pixmode.hd:not(#z101):not(.z101) .btn.primary{background:var(--gold101)!important;color:#2a1606!important;
+  box-shadow:0 0 0 2px var(--wood0),0 4px 0 1px var(--wood0),inset 0 2px 0 #ffe08a,inset 0 -3px 0 #b07a1c!important}
+html body.pixmode.hd:not(#z101):not(.z101) .btn.gold .hz-gl,html body.pixmode.hd:not(#z101):not(.z101) .btn.gold .small,html body.pixmode.hd:not(#z101):not(.z101) .btn.gold .muted{color:#4a2a08!important;opacity:.95}
+html body.pixmode.hd:not(#z101):not(.z101) .btn:active:not(:disabled),html body.pixmode.hd:not(#z101):not(.z101) .opt:active{transform:translateY(3px)!important;box-shadow:0 0 0 2px var(--wood0),0 1px 0 1px var(--wood0),inset 0 2px 0 rgba(255,225,170,.18)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .btn:focus-visible,html body.pixmode.hd:not(#z101):not(.z101) .opt:focus-visible{outline:3px solid #ffe08a!important;outline-offset:3px!important}
+html body.pixmode.hd:not(#z101):not(.z101) .btn:disabled{filter:saturate(.4) brightness(.8)}
+html body.pixmode.hd:not(#z101):not(.z101) .chip{border-radius:2px!important;border-color:var(--wood0)!important;box-shadow:0 0 0 1px var(--rim),0 2px 0 1px var(--wood0)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .bar{border-radius:0!important;box-shadow:0 0 0 2px var(--wood0)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .bar>*{border-radius:0!important}
+html body.pixmode.hd:not(#z101):not(.z101) #view .btn.sm.gold:not(.wide){background:var(--wood3)!important;color:#ffe3a0!important;box-shadow:0 0 0 2px var(--wood0),0 4px 0 1px var(--wood0),inset 0 0 0 2px #c8922e,inset 0 -3px 0 rgba(0,0,0,.28)!important}
+html body.pixmode.hd:not(#z101):not(.z101) #view .btn.sm.gold:not(.wide) .hz-gl,html body.pixmode.hd:not(#z101):not(.z101) #view .btn.sm.gold:not(.wide) .small,html body.pixmode.hd:not(#z101):not(.z101) #view .btn.sm.gold:not(.wide) .muted{color:#e9c98a!important}
+html body.pixmode.hd:not(#z101):not(.z101) #view{border-radius:0!important;box-shadow:0 -4px 0 var(--wood0),0 4px 0 var(--wood0),-4px 0 0 var(--wood0),4px 0 0 var(--wood0),inset 0 0 0 3px #4a3220!important}
+html body.pixmode.hd:not(#z101):not(.z101) .dlg,html body.pixmode.hd:not(#z101):not(.z101) .slab,html body.pixmode.hd:not(#z101):not(.z101) .deal,html body.pixmode.hd:not(#z101):not(.z101) .prod{border-radius:0!important;box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px var(--rim)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .arena{border-radius:0!important;border-color:transparent!important;box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px var(--rim),0 10px 24px rgba(0,0,0,.5)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .slab{background:linear-gradient(180deg,#43301f,#2e2016)!important;border-color:transparent!important}
+html body.pixmode.hd:not(#z101):not(.z101) .hcard{border-radius:0!important;border-color:var(--wood0)!important;background:linear-gradient(180deg,#43301f,#2e2016)!important;box-shadow:0 0 0 2px var(--wood0),inset 0 0 0 2px var(--rim)!important}
+html body.pixmode.hd:not(#z101):not(.z101) .hcard.active{box-shadow:0 0 0 2px var(--wood0),inset 0 0 0 2px #e9b23c,0 0 0 4px rgba(233,178,60,.35)!important}
+html body.pixmode.hd:not(#z101):not(.z101) #stage{border-radius:0!important;box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px var(--rim)!important}
+html body.pixmode.hd:not(#z101):not(.z101) #cv{border-radius:0!important}
+html body.pixmode.hd:not(#z101):not(.z101) #obj72{border-radius:0!important;background:linear-gradient(180deg,#43301f,#2e2016)!important;box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px #c8922e!important}
+html body.pixmode.hd:not(#z101):not(.z101) .tz-card{border-radius:0!important;border-color:transparent!important;background:linear-gradient(180deg,rgba(58,42,31,.96),rgba(40,29,21,.96))!important;box-shadow:0 -3px 0 var(--wood0),0 3px 0 var(--wood0),-3px 0 0 var(--wood0),3px 0 0 var(--wood0),inset 0 0 0 2px var(--rim)!important}
