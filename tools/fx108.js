@@ -1,4 +1,4 @@
-﻿/* fx108 (2026-12-08): the rule-safe kiosco slice. Three action encounters (beach kiosco, lunch at Señora Rina's, the table blessing) replace the kiosco quiz.
+﻿/* fx108 (2026-12-08, s109 adds Bazurto, Las Bóvedas, Santo Domingo and the lancha; lines in lines108.json): the rule-safe kiosco slice. Three action encounters (beach kiosco, lunch at Señora Rina's, the table blessing) replace the kiosco quiz.
    Choices are actions or Spanish lines; a fumble gets a spoken recast and the same outcome; rewards never depend on picking well.
    Narration is woven per word by comprehension (cz stage, prior, uses, half-life), at most one new word per beat. */
 const fs=require('fs'),path=require('path');
@@ -8,9 +8,7 @@ if(s.includes('fx108-applied'))throw new Error('fx108 already applied');
 const cnt=a=>s.split(a).length-1;
 const D=JSON.parse(fs.readFileSync(path.join(T,'e108.json'),'utf8'));
 const segs=JSON.parse(fs.readFileSync(path.join(T,'segs108.json'),'utf8'));
-const LINES={A108:["¿Una o dos? Dos, ¿cierto? Listo, dos arepas.","Ají, picantico, mire. ¿Le pongo poquito?","Ahí tiene dos mil de vuelta. ¡Buen provecho!","Ocho mil, ocho. Ahí tiene dos mil de vuelta.","No, mi llave, ocho mil. Ocho."],
- N108:["Siéntate, mijo, aquí en la silla. Siéntate.","¡Ay, no, mijo! Tienes calor. Toma, un vaso de agua fría.","¿Y qué trajiste ahí, mijo?","¡Arepas de huevo! Ay, qué detalle, mijo."],
- P108:["Sí, estoy caliente.","Traje arepas de huevo para todos."]};
+const LINES=JSON.parse(fs.readFileSync(path.join(T,'lines108.json'),'utf8'));
 /* 1. audio tags, loader keys, VMAP entries */
 const NEW=Object.keys(LINES);const b64=n=>fs.readFileSync(path.join(A,n+'.mp3')).toString('base64');
 const first=s.indexOf('<script type="text/x-hz-audio"');if(first<0)throw new Error('fx108: no audio tags');

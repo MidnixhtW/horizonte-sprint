@@ -17,19 +17,17 @@ function F108(k,bud){const p=P108(k),o=WO108(k),en=(D108.words[k]||[k])[0];let f
   if(f===1)return `<span class="w108l" lang="es">${esc(k)}</span> <span class="w108g">(${esc(en)})</span>`;
   if(f===2)return `<button class="w108t" data-w108="${esc(k)}" lang="es">${esc(k)}</button>`;
   return `<span lang="es">${esc(k)}</span>`}
-function W108(text){const bud={n:0};return esc(text||"").replace(/\{([^}]+)\}/g,(m,k)=>F108(k,bud))}
+function W108(text){const bud={n:0};return esc(text||"").replace(/\{([^}]+)\}/g,(m,k)=>F108(k,bud)).replace(/(^|[.!?]\s+)((?:<[^>]+>)*)([a-zà-öø-ÿ])/g,(m,p,t,c)=>p+t+c.toUpperCase())}
 function sig108(ws,kind){ws.forEach(k=>{const o=WO108(k);if(kind==="good"){o.u++;o.h=Math.min(60,o.h*2)}else if(kind==="fumble")o.h=Math.max(.25,o.h*.5);else o.h=Math.max(.25,o.h*.8)})}
 function open108(key){const E=D108.enc[key];if(!E)return false;S108();
   R108={key,E,i:0,phase:"q",t0:Date.now(),nh:null,pick:null};openScreen(render108);return true}
 function say108(lines){try{(window.HZplaySeq||(()=>false))(lines.filter(Boolean))}catch(_){}}
 function next108(){const r=R108;r.i++;r.phase="q";r.pick=null;r.nh=null;r.rh=null;r.t0=Date.now();if(r.i>=r.E.beats.length)finish108();render108()}
-function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.done[r.key];e.done[r.key]=today();
+function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.done[r.key];r.first=first;e.done[r.key]=today();
   const x0=st.xp,c0=st.cash;
-  if(r.key==="kiosco"){gainXP(30);gainCash(30)}
-  else if(r.key==="casa"){gainXP(30);if(first)gainTrust(E.trust||10)}
-  else gainXP(20);
+  gainXP(E.xp||20);if(E.cash)gainCash(E.cash);if(first&&E.trust)gainTrust(E.trust);
   if(E.bag&&!e.bag.includes(E.bag))e.bag.push(E.bag);
-  if(r.key==="casa"){const i=e.bag.indexOf("Arepas de huevo ×2");if(i>=0)e.bag.splice(i,1)}
+  if(E.use){const i=e.bag.indexOf(E.use);if(i>=0)e.bag.splice(i,1)}
   r.got=[st.xp>x0?"+"+(st.xp-x0)+" XP":"",st.cash>c0?"+$"+(st.cash-c0):""].filter(Boolean).join(" · ");
   r.eh=W108(E.end);save()}
 function choice108(c){return c.say?`<span class="i108">🗣️</span><span lang="es">«${esc(c.say)}»</span>`:`<span class="i108">${c.ic||"👉"}</span><span lang="es" title="${esc(c.en||"")}">${esc(c.act)}</span>`}
@@ -37,7 +35,7 @@ function render108(){const r=R108;if(!r)return toWorld();const E=r.E;
   if(r.phase==="end"){const nx=E.next&&D108.enc[E.next];
     view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${esc(E.title)}</h1></div>
     <div class="win stack" style="text-align:center"><p class="nar108 hz-nogl">${r.eh}</p>${r.got?`<div class="lbl">${esc(r.got)}</div>`:""}${E.bag?`<div class="small">🎒 ${esc(E.bag)}</div>`:""}
-    ${r.key==="casa"&&E.trust?`<div class="small">❤️ Confianza +${E.trust}</div>`:""}
+    ${E.trust&&r.first?`<div class="small">❤️ Confianza +${E.trust}</div>`:""}
     ${nx?`<button class="btn gold wide" id="nx108">${esc(nx.title)} ▶</button>`:""}<button class="btn wide" id="lb108">📓 Libreta</button><button class="btn wide" data-back>Volver al barrio</button></div></div>`;
     wireBack();const g=document.getElementById("nx108");if(g)g.onclick=()=>open108(E.next);document.getElementById("lb108").onclick=()=>lib108();
     setTimeout(()=>{try{(g||view.querySelector("[data-back]")).focus()}catch(_){}},80);return}
@@ -81,6 +79,7 @@ function lib108(){const e=S108(),ks=Object.keys(D108.words).filter(k=>e.used[k]|
    ${R108&&R108.phase==="end"?`<button class="btn wide" id="bk108">◀ ${esc(R108.E.title)}</button>`:""}</div>`;
   wireBack();const bk=document.getElementById("bk108");if(bk)bk.onclick=()=>openScreen(render108)}
 window.HZenc108=open108;window.HZlibreta=()=>openScreen(lib108);window.HZw108=k=>({p:P108(k),o:WO108(k)});
-{const prev108=startScene;startScene=function(key){if(key==="lt_kiosco"&&!window.HZold108)return open108("kiosco");return prev108.apply(this,arguments)};
- if(window.startScene!==startScene){const pw108=window.startScene;window.startScene=function(key){if(key==="lt_kiosco"&&!window.HZold108)return open108("kiosco");return pw108.apply(this,arguments)}}}
+const SC108={};Object.keys(D108.enc).forEach(k=>{if(D108.enc[k].scene)SC108[D108.enc[k].scene]=k});
+{const prev108=startScene;startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return prev108.apply(this,arguments)};
+ if(window.startScene!==startScene){const pw108=window.startScene;window.startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return pw108.apply(this,arguments)}}}
 document.head.insertAdjacentHTML("beforeend",`<style id="e108css">.e108 .nar108{margin:0;line-height:1.55}.e108 .w108n{color:var(--gold);font-weight:700}.e108 .w108l{font-weight:700}.e108 .w108g{opacity:.75;font-size:.9em}.e108 .w108t{font:inherit;font-weight:700;background:none;border:0;border-bottom:2px dotted currentColor;color:inherit;padding:0;cursor:pointer}.e108 .q108{font-size:1.15em;font-weight:700}.e108 .i108{margin-right:.5em}.e108 .you108{opacity:.8}</style>`);

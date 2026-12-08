@@ -1,117 +1,860 @@
 {
-"words": {
- "vendedor": ["vendor", 0.45],
- "arepa": ["corn cake", 0.5],
- "fuego": ["fire", 0.15],
- "cuántas": ["how many", 0.15],
- "dos": ["two", 0.3],
- "ocho mil": ["eight thousand", 0.15],
- "ají": ["hot sauce", 0.25],
- "botella": ["bottle", 0.3],
- "billete": ["bill", 0.3],
- "diez mil": ["ten thousand", 0.15],
- "silla": ["chair", 0.2],
- "casa": ["home", 0.35],
- "camisa": ["shirt", 0.2],
- "calor": ["heat", 0.2],
- "bolsa": ["bag", 0.25],
- "agua": ["water", 0.35],
- "mesa": ["table", 0.35],
- "plato": ["plate", 0.3],
- "familia": ["family", 0.7]
-},
-"enc": {
- "kiosco": {
-  "title": "El kiosco de arepas",
-  "theme": "cafe",
-  "goal": ["Almuerzo para dos", "Get lunch for you and Emily"],
-  "beats": [
-   {"who": "Vendedor de la playa", "say": "¡Arepa de huevo calientica! ¿Cuántas le doy?",
-    "nar": "The {vendedor} lifts a hot {arepa} off the {fuego}. Emily is hungry too. He wants to know {cuántas}.",
-    "w": ["cuántas", "dos", "arepa"],
-    "ch": [
-     {"ic": "✌️", "act": "Levantas dos dedos", "en": "Hold up two fingers", "ok": 1},
-     {"say": "Dos, por favor. ¿Cuánto es?", "ok": 1},
-     {"ic": "🤷", "act": "Señalas y encoges los hombros", "en": "Point and shrug", "ok": 0,
-      "re": {"who": "Vendedor de la playa", "say": "¿Una o dos? Dos, ¿cierto? Listo, dos arepas.", "nar": "He counts on his fingers, one, {dos}, and nods at you and Emily."}}
-    ]},
-   {"who": "Vendedor de la playa", "say": "Ocho mil las dos. ¿Le pongo ají?",
-    "nar": "{ocho mil} pesos for both. He points at a {botella} of {ají}.",
-    "w": ["ocho mil", "ají"],
-    "ch": [
-     {"say": "Sí, pero poquito, por favor.", "ok": 1, "out": "A little {ají} on top."},
-     {"ic": "👋", "act": "Mueves la mano: sin ají", "en": "Wave it off: no hot sauce", "ok": 1, "out": "No {ají} today."},
-     {"ic": "🤔", "act": "Miras la botella, confundido", "en": "Look at the bottle, puzzled", "ok": 0,
-      "re": {"who": "Vendedor de la playa", "say": "Ají, picantico, mire. ¿Le pongo poquito?", "nar": "He fans his mouth like it burns and laughs. He adds a little {ají}."}, "out": "A little {ají} on top."}
-    ]},
-   {"who": "Vendedor de la playa", "say": "",
-    "nar": "Time to pay. You have one {billete} of {diez mil}. The arepas cost {ocho mil}.",
-    "w": ["diez mil", "ocho mil", "billete"],
-    "ch": [
-     {"ic": "💵", "act": "Le das diez mil", "en": "Hand him ten thousand", "ok": 1,
-      "re": {"who": "Vendedor de la playa", "say": "Ahí tiene dos mil de vuelta. ¡Buen provecho!", "nar": "He gives you two thousand back."}},
-     {"say": "¿Cuánto le debo?", "ok": 1,
-      "re": {"who": "Vendedor de la playa", "say": "Ocho mil, ocho. Ahí tiene dos mil de vuelta.", "nar": "You hand him the {billete} and get two thousand back."}},
-     {"ic": "🪙", "act": "Le das dos mil", "en": "Hand him two thousand", "ok": 0,
-      "re": {"who": "Vendedor de la playa", "say": "No, mi llave, ocho mil. Ocho.", "nar": "He holds up eight fingers, smiling. You swap it for the {billete} of {diez mil} and get two thousand back."}}
-    ]}
+ "words": {
+  "vendedor": [
+   "vendor",
+   0.45
   ],
-  "bag": "Arepas de huevo ×2",
-  "end": "You leave with two hot arepas wrapped in paper. Emily steals a bite before you reach the corner.",
-  "next": "casa"
+  "arepa": [
+   "corn cake",
+   0.5
+  ],
+  "fuego": [
+   "fire",
+   0.15
+  ],
+  "cuántas": [
+   "how many",
+   0.15
+  ],
+  "dos": [
+   "two",
+   0.3
+  ],
+  "ocho mil": [
+   "eight thousand",
+   0.15
+  ],
+  "ají": [
+   "hot sauce",
+   0.25
+  ],
+  "botella": [
+   "bottle",
+   0.3
+  ],
+  "billete": [
+   "bill",
+   0.3
+  ],
+  "diez mil": [
+   "ten thousand",
+   0.15
+  ],
+  "silla": [
+   "chair",
+   0.2
+  ],
+  "casa": [
+   "home",
+   0.35
+  ],
+  "camisa": [
+   "shirt",
+   0.2
+  ],
+  "calor": [
+   "heat",
+   0.2
+  ],
+  "bolsa": [
+   "bag",
+   0.25
+  ],
+  "agua": [
+   "water",
+   0.35
+  ],
+  "mesa": [
+   "table",
+   0.35
+  ],
+  "plato": [
+   "plate",
+   0.3
+  ],
+  "familia": [
+   "family",
+   0.7
+  ],
+  "vendedora": [
+   "vendor",
+   0.35
+  ],
+  "mangos": [
+   "mangos",
+   0.6
+  ],
+  "mango": [
+   "mango",
+   0.6
+  ],
+  "tres mil": [
+   "three thousand",
+   0.15
+  ],
+  "cinco": [
+   "five",
+   0.3
+  ],
+  "doce mil": [
+   "twelve thousand",
+   0.15
+  ],
+  "tienda": [
+   "shop",
+   0.3
+  ],
+  "artesana": [
+   "craftswoman",
+   0.4
+  ],
+  "regalo": [
+   "gift",
+   0.25
+  ],
+  "mochila": [
+   "bag",
+   0.2
+  ],
+  "ciento veinte mil": [
+   "a hundred and twenty thousand",
+   0.1
+  ],
+  "policía": [
+   "police officer",
+   0.7
+  ],
+  "plaza": [
+   "square",
+   0.6
+  ],
+  "izquierda": [
+   "left",
+   0.15
+  ],
+  "mesero": [
+   "waiter",
+   0.25
+  ],
+  "limonada de coco": [
+   "coconut lemonade",
+   0.4
+  ],
+  "islas": [
+   "islands",
+   0.45
+  ],
+  "muelle": [
+   "pier",
+   0.15
+  ],
+  "lancha": [
+   "boat",
+   0.2
+  ],
+  "nueve": [
+   "nine",
+   0.2
+  ],
+  "ochenta mil": [
+   "eighty thousand",
+   0.1
+  ],
+  "reloj": [
+   "clock",
+   0.2
+  ],
+  "pescado": [
+   "fish",
+   0.2
+  ]
  },
- "casa": {
-  "title": "El almuerzo llega a casa",
-  "theme": "family",
-  "goal": ["Llevar el almuerzo a casa", "Bring lunch home to Señora Rina's"],
-  "need": "kiosco",
-  "beats": [
-   {"who": "Señora Rina", "say": "¡Ay, mijo, bienvenido! Siéntate, estás en tu casa.",
-    "nar": "Señora Rina opens the door and pulls out a {silla} for you. You're in her {casa} in Manga.",
-    "w": ["silla", "casa"],
-    "ch": [
-     {"ic": "🪑", "act": "Te sientas", "en": "Sit down", "ok": 1},
-     {"say": "Muchas gracias, señora Rina. ¡Qué casa tan bonita!", "ok": 1},
-     {"ic": "🧍", "act": "Te quedas de pie y sonríes", "en": "Stay standing and smile", "ok": 0,
-      "re": {"who": "Señora Rina", "say": "Siéntate, mijo, aquí en la silla. Siéntate.", "nar": "She pats the {silla} twice. You sit."}}
-    ]},
-   {"who": "Señora Rina", "say": "¡Ajá! ¿Y tú no tienes calor con esa camisa?",
-    "nar": "It's thirty three degrees. Your {camisa} is soaked. She wants to know about the {calor}.",
-    "w": ["calor", "camisa"],
-    "ch": [
-     {"say": "Sí, tengo mucho calor, pero estoy feliz.", "ok": 1, "out": "She laughs and brings you a cold glass of {agua}."},
-     {"ic": "🥵", "act": "Te abanicas con la mano", "en": "Fan yourself with your hand", "ok": 1},
-     {"say": "Sí, estoy caliente.", "ok": 0,
-      "re": {"who": "Señora Rina", "say": "¡Ay, no, mijo! Tienes calor. Toma, un vaso de agua fría.", "nar": "Emily covers her face, laughing. Rina smiles and hands you a cold glass of {agua}."}}
-    ]},
-   {"who": "Señora Rina", "say": "¿Y qué trajiste ahí, mijo?",
-    "nar": "She looks at the {bolsa} in your hand. It smells like hot {arepa}.",
-    "w": ["bolsa", "arepa"],
-    "ch": [
-     {"ic": "🫓", "act": "Le das la bolsa", "en": "Hand her the bag", "ok": 1},
-     {"say": "Traje arepas de huevo para todos.", "ok": 1}
-    ],
-    "after": {"who": "Señora Rina", "say": "¡Arepas de huevo! Ay, qué detalle, mijo."}}
-  ],
-  "trust": 10,
-  "end": "Rina puts the arepas on a {plato} in the middle of the {mesa}. The whole {familia} sits down.",
-  "next": "bendicion"
- },
- "bendicion": {
-  "title": "La bendición de la mesa",
-  "theme": "family",
-  "goal": ["Un regalo de la casa", "A reward: your first blessing at the family table"],
-  "need": "casa",
-  "cine": 1,
-  "beats": [
-   {"who": "Señora Rina", "say": "Mijo, ¿nos bendices la mesa?",
-    "nar": "Everyone is at the {mesa}. Rina asks you to bless the food. Emily squeezes your hand.",
-    "w": ["mesa"],
-    "ch": [
-     {"say": "Con gusto. Oh Cristo Dios, bendice la comida y la bebida de tus siervos, porque Tú eres santo. Amén.", "ok": 1}
-    ]}
-  ],
-  "end": "Everyone answers Amén. Baye passes you the first {plato}. You're one of the {familia} at this table now."
+ "enc": {
+  "kiosco": {
+   "title": "El kiosco de arepas",
+   "theme": "cafe",
+   "goal": [
+    "Almuerzo para dos",
+    "Get lunch for you and Emily"
+   ],
+   "beats": [
+    {
+     "who": "Vendedor de la playa",
+     "say": "¡Arepa de huevo calientica! ¿Cuántas le doy?",
+     "nar": "The {vendedor} lifts a hot {arepa} off the {fuego}. Emily is hungry too. He wants to know {cuántas}.",
+     "w": [
+      "cuántas",
+      "dos",
+      "arepa"
+     ],
+     "ch": [
+      {
+       "ic": "✌️",
+       "act": "Levantas dos dedos",
+       "en": "Hold up two fingers",
+       "ok": 1
+      },
+      {
+       "say": "Dos, por favor. ¿Cuánto es?",
+       "ok": 1
+      },
+      {
+       "ic": "🤷",
+       "act": "Señalas y encoges los hombros",
+       "en": "Point and shrug",
+       "ok": 0,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "¿Una o dos? Dos, ¿cierto? Listo, dos arepas.",
+        "nar": "He counts on his fingers, one, {dos}, and nods at you and Emily."
+       }
+      }
+     ]
+    },
+    {
+     "who": "Vendedor de la playa",
+     "say": "Ocho mil las dos. ¿Le pongo ají?",
+     "nar": "{ocho mil} pesos for both. He points at a {botella} of {ají}.",
+     "w": [
+      "ocho mil",
+      "ají"
+     ],
+     "ch": [
+      {
+       "say": "Sí, pero poquito, por favor.",
+       "ok": 1,
+       "out": "A little {ají} on top."
+      },
+      {
+       "ic": "👋",
+       "act": "Mueves la mano: sin ají",
+       "en": "Wave it off: no hot sauce",
+       "ok": 1,
+       "out": "No {ají} today."
+      },
+      {
+       "ic": "🤔",
+       "act": "Miras la botella, confundido",
+       "en": "Look at the bottle, puzzled",
+       "ok": 0,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "Ají, picantico, mire. ¿Le pongo poquito?",
+        "nar": "He fans his mouth like it burns and laughs. He adds a little {ají}."
+       },
+       "out": "A little {ají} on top."
+      }
+     ]
+    },
+    {
+     "who": "Vendedor de la playa",
+     "say": "",
+     "nar": "Time to pay. You have one {billete} of {diez mil}. The arepas cost {ocho mil}.",
+     "w": [
+      "diez mil",
+      "ocho mil",
+      "billete"
+     ],
+     "ch": [
+      {
+       "ic": "💵",
+       "act": "Le das diez mil",
+       "en": "Hand him ten thousand",
+       "ok": 1,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "Ahí tiene dos mil de vuelta. ¡Buen provecho!",
+        "nar": "He gives you two thousand back."
+       }
+      },
+      {
+       "say": "¿Cuánto le debo?",
+       "ok": 1,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "Ocho mil, ocho. Ahí tiene dos mil de vuelta.",
+        "nar": "You hand him the {billete} and get two thousand back."
+       }
+      },
+      {
+       "ic": "🪙",
+       "act": "Le das dos mil",
+       "en": "Hand him two thousand",
+       "ok": 0,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "No, mi llave, ocho mil. Ocho.",
+        "nar": "He holds up eight fingers, smiling. You swap it for the {billete} of {diez mil} and get two thousand back."
+       }
+      }
+     ]
+    }
+   ],
+   "bag": "Arepas de huevo ×2",
+   "end": "You leave with two hot arepas wrapped in paper. Emily steals a bite before you reach the corner.",
+   "next": "casa",
+   "scene": "lt_kiosco",
+   "xp": 30,
+   "cash": 30
+  },
+  "casa": {
+   "title": "El almuerzo llega a casa",
+   "theme": "family",
+   "goal": [
+    "Llevar el almuerzo a casa",
+    "Bring lunch home to Señora Rina's"
+   ],
+   "need": "kiosco",
+   "beats": [
+    {
+     "who": "Señora Rina",
+     "say": "¡Ay, mijo, bienvenido! Siéntate, estás en tu casa.",
+     "nar": "Señora Rina opens the door and pulls out a {silla} for you. You're in her {casa} in Manga.",
+     "w": [
+      "silla",
+      "casa"
+     ],
+     "ch": [
+      {
+       "ic": "🪑",
+       "act": "Te sientas",
+       "en": "Sit down",
+       "ok": 1
+      },
+      {
+       "say": "Muchas gracias, señora Rina. ¡Qué casa tan bonita!",
+       "ok": 1
+      },
+      {
+       "ic": "🧍",
+       "act": "Te quedas de pie y sonríes",
+       "en": "Stay standing and smile",
+       "ok": 0,
+       "re": {
+        "who": "Señora Rina",
+        "say": "Siéntate, mijo, aquí en la silla. Siéntate.",
+        "nar": "She pats the {silla} twice. You sit."
+       }
+      }
+     ]
+    },
+    {
+     "who": "Señora Rina",
+     "say": "¡Ajá! ¿Y tú no tienes calor con esa camisa?",
+     "nar": "It's thirty three degrees. Your {camisa} is soaked. She wants to know about the {calor}.",
+     "w": [
+      "calor",
+      "camisa"
+     ],
+     "ch": [
+      {
+       "say": "Sí, tengo mucho calor, pero estoy feliz.",
+       "ok": 1,
+       "out": "She laughs and brings you a cold glass of {agua}."
+      },
+      {
+       "ic": "🥵",
+       "act": "Te abanicas con la mano",
+       "en": "Fan yourself with your hand",
+       "ok": 1
+      },
+      {
+       "say": "Sí, estoy caliente.",
+       "ok": 0,
+       "re": {
+        "who": "Señora Rina",
+        "say": "¡Ay, no, mijo! Tienes calor. Toma, un vaso de agua fría.",
+        "nar": "Emily covers her face, laughing. Rina smiles and hands you a cold glass of {agua}."
+       }
+      }
+     ]
+    },
+    {
+     "who": "Señora Rina",
+     "say": "¿Y qué trajiste ahí, mijo?",
+     "nar": "She looks at the {bolsa} in your hand. It smells like hot {arepa}.",
+     "w": [
+      "bolsa",
+      "arepa"
+     ],
+     "ch": [
+      {
+       "ic": "🫓",
+       "act": "Le das la bolsa",
+       "en": "Hand her the bag",
+       "ok": 1
+      },
+      {
+       "say": "Traje arepas de huevo para todos.",
+       "ok": 1
+      }
+     ],
+     "after": {
+      "who": "Señora Rina",
+      "say": "¡Arepas de huevo! Ay, qué detalle, mijo."
+     }
+    }
+   ],
+   "trust": 10,
+   "end": "Rina puts the arepas on a {plato} in the middle of the {mesa}. The whole {familia} sits down.",
+   "next": "bendicion",
+   "xp": 30,
+   "use": "Arepas de huevo ×2"
+  },
+  "bendicion": {
+   "title": "La bendición de la mesa",
+   "theme": "family",
+   "goal": [
+    "Un regalo de la casa",
+    "A reward: your first blessing at the family table"
+   ],
+   "need": "casa",
+   "cine": 1,
+   "beats": [
+    {
+     "who": "Señora Rina",
+     "say": "Mijo, ¿nos bendices la mesa?",
+     "nar": "Everyone is at the {mesa}. Rina asks you to bless the food. Emily squeezes your hand.",
+     "w": [
+      "mesa"
+     ],
+     "ch": [
+      {
+       "say": "Con gusto. Oh Cristo Dios, bendice la comida y la bebida de tus siervos, porque Tú eres santo. Amén.",
+       "ok": 1
+      }
+     ]
+    }
+   ],
+   "end": "Everyone answers Amén. Baye passes you the first {plato}. You're one of the {familia} at this table now.",
+   "xp": 20
+  },
+  "bazurto": {
+   "title": "Mangos en Bazurto",
+   "theme": "market",
+   "scene": "c_bazurto",
+   "xp": 30,
+   "goal": [
+    "Mangos para la casa",
+    "Buy five mangos for Rina's kitchen"
+   ],
+   "beats": [
+    {
+     "who": "La vendedora",
+     "say": "¡A la orden, mi amor! ¿Qué va a llevar?",
+     "nar": "Bazurto is loud and hot. The {vendedora} has a pile of yellow {mangos}. She calls everyone mi amor.",
+     "w": [
+      "mangos",
+      "vendedora"
+     ],
+     "ch": [
+      {
+       "ic": "🥭",
+       "act": "Señalas los mangos",
+       "en": "Point at the mangos",
+       "ok": 1
+      },
+      {
+       "say": "¿A cómo están los mangos, seño?",
+       "ok": 1
+      },
+      {
+       "ic": "🙅",
+       "act": "Dices que no con la cabeza",
+       "en": "Shake your head",
+       "ok": 0,
+       "re": {
+        "who": "La vendedora",
+        "say": "¿No? Mire estos mangos, mi amor, bien dulcecitos. ¿Le doy?",
+        "nar": "She holds up a {mango} and sniffs it, smiling. You nod."
+       }
+      }
+     ]
+    },
+    {
+     "who": "La vendedora",
+     "say": "Tres mil cada uno, mi vida.",
+     "nar": "{tres mil} pesos each. Rina asked for {cinco}.",
+     "w": [
+      "tres mil",
+      "cinco"
+     ],
+     "ch": [
+      {
+       "say": "¿Cuánto es lo menos si le llevo cinco?",
+       "ok": 1
+      },
+      {
+       "ic": "🖐️",
+       "act": "Muestras cinco dedos",
+       "en": "Hold up five fingers",
+       "ok": 1
+      },
+      {
+       "ic": "💸",
+       "act": "Le das cien mil",
+       "en": "Hand her a hundred thousand",
+       "ok": 0,
+       "re": {
+        "who": "La vendedora",
+        "say": "¡Ay, no, mi amor, eso es mucho! Tres mil cada uno. Guarde eso.",
+        "nar": "She pushes the big {billete} back into your hand, laughing, and holds up {cinco} fingers with you."
+       }
+      }
+     ]
+    },
+    {
+     "who": "La vendedora",
+     "say": "Bueno, a usted se los dejo en doce mil los cinco.",
+     "nar": "A deal: {doce mil} for all {cinco}. She is already filling a {bolsa}.",
+     "w": [
+      "doce mil",
+      "bolsa"
+     ],
+     "ch": [
+      {
+       "say": "¡Listo, trato hecho! Aquí tiene.",
+       "ok": 1
+      },
+      {
+       "ic": "🤝",
+       "act": "Le das la mano y pagas",
+       "en": "Shake her hand and pay",
+       "ok": 1
+      },
+      {
+       "ic": "😕",
+       "act": "Le das quince mil",
+       "en": "Hand her fifteen thousand",
+       "ok": 0,
+       "re": {
+        "who": "La vendedora",
+        "say": "Doce, mi amor, doce mil. Tenga, tres mil de vuelta.",
+        "nar": "She counts the change back into your hand: {tres mil}."
+       }
+      }
+     ]
+    }
+   ],
+   "bag": "Mangos ×5",
+   "end": "You walk out of Bazurto with a heavy {bolsa} of mangos. Rina is going to make juice."
+  },
+  "bovedas": {
+   "title": "Un regalo en Las Bóvedas",
+   "theme": "street",
+   "scene": "lt_bovedas",
+   "xp": 30,
+   "goal": [
+    "Un regalo para la señora Rina",
+    "Find a gift for Emily's mom, then ask the way"
+   ],
+   "beats": [
+    {
+     "who": "La artesana",
+     "say": "Estas bóvedas eran depósitos y hoy son tiendas de artesanías. ¿Busca algo?",
+     "nar": "Las Bóvedas are old vaults in the city wall. Now each one is a little {tienda}. The {artesana} smiles at you.",
+     "w": [
+      "tienda",
+      "artesana"
+     ],
+     "ch": [
+      {
+       "say": "Sí, busco un regalo para la mamá de mi novia.",
+       "ok": 1
+      },
+      {
+       "ic": "🎒",
+       "act": "Señalas una mochila de colores",
+       "en": "Point at a colorful bag",
+       "ok": 1
+      },
+      {
+       "ic": "🤐",
+       "act": "Solo dices: no, gracias",
+       "en": "Just say no thanks",
+       "ok": 0,
+       "re": {
+        "who": "La artesana",
+        "say": "¿Seguro? Tengo regalos bonitos. ¿Es para la mamá de su novia?",
+        "nar": "She sees Emily next to you and winks. A {regalo} for Rina. You nod."
+       }
+      }
+     ]
+    },
+    {
+     "who": "La artesana",
+     "say": "Esta mochila wayuu está tejida a mano. Cuesta ciento veinte mil.",
+     "nar": "Wayuu women from La Guajira wove this {mochila} by hand. It costs {ciento veinte mil}.",
+     "w": [
+      "mochila",
+      "ciento veinte mil"
+     ],
+     "ch": [
+      {
+       "say": "Es preciosa. Me la llevo.",
+       "ok": 1
+      },
+      {
+       "ic": "💳",
+       "act": "Pagas y sonríes",
+       "en": "Pay and smile",
+       "ok": 1
+      },
+      {
+       "ic": "😳",
+       "act": "Abres los ojos: ¡qué cara!",
+       "en": "Your eyes go wide at the price",
+       "ok": 0,
+       "re": {
+        "who": "La artesana",
+        "say": "Es tejida a mano, mi amor. Un mes de trabajo. Pero vale la pena.",
+        "nar": "She shows you the tiny stitches. A month of work. You buy the {mochila}."
+       }
+      }
+     ]
+    },
+    {
+     "who": "Policía de turismo",
+     "say": "Bienvenido a la Ciudad Amurallada. ¿Le puedo ayudar en algo?",
+     "nar": "Outside, a {policía} sees you staring at your phone. Emily wants a cold drink in the {plaza}.",
+     "w": [
+      "policía",
+      "plaza"
+     ],
+     "ch": [
+      {
+       "say": "Sí, ¿dónde queda la Plaza de Santo Domingo?",
+       "ok": 1
+      },
+      {
+       "ic": "🗺️",
+       "act": "Le muestras el mapa",
+       "en": "Show him the map",
+       "ok": 1
+      },
+      {
+       "ic": "👍",
+       "act": "Dices: no, gracias",
+       "en": "Say no thanks",
+       "ok": 0,
+       "re": {
+        "who": "Policía de turismo",
+        "say": "¿Seguro? Si busca la plaza, Santo Domingo queda cerquita.",
+        "nar": "He points down the street toward the {plaza}. You smile and nod."
+       }
+      }
+     ]
+    },
+    {
+     "who": "Policía de turismo",
+     "say": "Siga derecho tres cuadras y luego a la izquierda.",
+     "nar": "He points straight ahead, holds up three fingers, then turns his hand to the {izquierda}.",
+     "w": [
+      "izquierda"
+     ],
+     "ch": [
+      {
+       "say": "Derecho tres cuadras y a la izquierda. ¡Muchas gracias!",
+       "ok": 1
+      },
+      {
+       "ic": "🚶",
+       "act": "Caminas derecho",
+       "en": "Walk straight ahead",
+       "ok": 1
+      },
+      {
+       "ic": "➡️",
+       "act": "Caminas a la derecha",
+       "en": "Walk off to the right",
+       "ok": 0,
+       "re": {
+        "who": "Policía de turismo",
+        "say": "¡No, no! Por allá no. A la izquierda, a la izquierda.",
+        "nar": "He laughs and points the other way, to the {izquierda}."
+       }
+      }
+     ]
+    }
+   ],
+   "bag": "Mochila wayuu",
+   "end": "The {mochila} is in your bag for Rina. Three blocks to the {plaza}.",
+   "next": "plaza"
+  },
+  "plaza": {
+   "title": "Limonada en Santo Domingo",
+   "theme": "cafe",
+   "scene": "lt_santodomingo",
+   "xp": 30,
+   "goal": [
+    "Una limonada con Emily",
+    "Sit down for a cold drink with Emily"
+   ],
+   "beats": [
+    {
+     "who": "El mesero",
+     "say": "Buenas, ¿mesa para cuántos?",
+     "nar": "A {mesero} in a white shirt waves you to the tables. Botero's bronze lady lies in the middle of the {plaza}.",
+     "w": [
+      "mesero",
+      "mesa"
+     ],
+     "ch": [
+      {
+       "ic": "✌️",
+       "act": "Levantas dos dedos",
+       "en": "Hold up two fingers",
+       "ok": 1
+      },
+      {
+       "say": "Para dos, por favor.",
+       "ok": 1
+      },
+      {
+       "ic": "🤔",
+       "act": "Le dices: sí",
+       "en": "Just say yes",
+       "ok": 0,
+       "re": {
+        "who": "El mesero",
+        "say": "¿Sí? ¿Para cuántos? ¿Dos? Listo, por aquí, mesa para dos.",
+        "nar": "He counts you and Emily, one, {dos}, and pulls out two chairs."
+       }
+      }
+     ]
+    },
+    {
+     "who": "El mesero",
+     "say": "¿Y qué les provoca?",
+     "nar": "It's hot. Emily whispers {limonada de coco} and smiles. The {mesero} waits.",
+     "w": [
+      "limonada de coco"
+     ],
+     "ch": [
+      {
+       "say": "Dos limonadas de coco, por favor.",
+       "ok": 1
+      },
+      {
+       "ic": "👉",
+       "act": "Señalas la limonada en la carta",
+       "en": "Point at the lemonade on the menu",
+       "ok": 1
+      },
+      {
+       "ic": "🧊",
+       "act": "Pides dos vasos de hielo",
+       "en": "Ask for two glasses of ice",
+       "ok": 0,
+       "re": {
+        "who": "El mesero",
+        "say": "¿Solo hielo? ¿Mejor dos limonadas de coco? Bien frías.",
+        "nar": "Emily laughs. He writes down two {limonada de coco}."
+       }
+      }
+     ]
+    }
+   ],
+   "end": "Two cold {limonada de coco} arrive. Emily clinks her glass on yours. Best afternoon in the {plaza}."
+  },
+  "lancha": {
+   "title": "La lancha a las islas",
+   "theme": "street",
+   "scene": "c_lancha",
+   "xp": 30,
+   "goal": [
+    "Dos puestos en la lancha",
+    "Book a boat to the Rosario Islands for two"
+   ],
+   "beats": [
+    {
+     "who": "El lanchero",
+     "say": "¡Islas, islas! ¿Pa' las Islas del Rosario, mi llave?",
+     "nar": "At the {muelle}, a man shouts at everyone who walks by. Emily wants a beach day on the {islas}.",
+     "w": [
+      "islas",
+      "muelle"
+     ],
+     "ch": [
+      {
+       "say": "Sí, ¿a qué hora sale la lancha?",
+       "ok": 1
+      },
+      {
+       "ic": "👍",
+       "act": "Dices que sí con la cabeza",
+       "en": "Nod yes",
+       "ok": 1
+      },
+      {
+       "ic": "🏃",
+       "act": "Sigues caminando",
+       "en": "Keep walking",
+       "ok": 0,
+       "re": {
+        "who": "El lanchero",
+        "say": "¡Ey, mi llave! Islas del Rosario, playa bonita. ¿Sí o no?",
+        "nar": "He jogs after you, smiling. Emily nods yes for you."
+       }
+      }
+     ]
+    },
+    {
+     "who": "El lanchero",
+     "say": "Sale a las nueve del Muelle de la Bodeguita. Son ochenta mil, ida y vuelta.",
+     "nar": "The {lancha} leaves at {nueve} in the morning. {ochenta mil} pesos, there and back.",
+     "w": [
+      "nueve",
+      "ochenta mil",
+      "lancha"
+     ],
+     "ch": [
+      {
+       "say": "¿El almuerzo está incluido?",
+       "ok": 1
+      },
+      {
+       "ic": "🍽️",
+       "act": "Haces como que comes",
+       "en": "Mime eating",
+       "ok": 1
+      },
+      {
+       "ic": "🕗",
+       "act": "Señalas las ocho en el reloj",
+       "en": "Point at eight on the clock",
+       "ok": 0,
+       "re": {
+        "who": "El lanchero",
+        "say": "No, a las ocho no, a las nueve. Nueve en punto, mi llave.",
+        "nar": "He taps the {reloj}: {nueve}."
+       }
+      }
+     ]
+    },
+    {
+     "who": "El lanchero",
+     "say": "Sí, almuerzo típico: pescado frito, arroz con coco y patacón.",
+     "nar": "Lunch on the island is fried {pescado}, coconut rice and patacón. Emily squeezes your arm.",
+     "w": [
+      "pescado"
+     ],
+     "ch": [
+      {
+       "say": "¡Qué rico! Entonces quiero dos puestos, por favor.",
+       "ok": 1
+      },
+      {
+       "ic": "✌️",
+       "act": "Levantas dos dedos y pagas",
+       "en": "Hold up two fingers and pay",
+       "ok": 1
+      }
+     ]
+    }
+   ],
+   "bag": "Tiquetes de lancha ×2",
+   "end": "Two seats for tomorrow at {nueve}. Emily is already planning the beach."
+  }
  }
-}
 }
