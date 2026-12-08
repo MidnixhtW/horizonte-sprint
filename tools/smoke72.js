@@ -2,7 +2,7 @@
    1. Static: every <script> parses; no name is declared twice at the top level of one script (shared-scope rule).
    2. Live, in headless Edge on a fresh profile at 1280x800 (never touches a real save):
       every HZ..ok flag is true, no uncaught exceptions, the menu fits 800 px with at most one gold button,
-      Chakra Petch is the body font, a focus-visible ring exists, every screen open has a cause,
+      Trebuchet MS is the body font (the user's s107 style), a focus-visible ring exists, every screen open has a cause,
       a voice line counts toward Spanish heard, and a Las Tierras miss gives the replay beat.
       Final audit: a miss is due for review, fleeing in the kill beat keeps the win, listen first hides the replies,
       decks hold each line once, no typing boxes.
@@ -73,7 +73,7 @@ setTimeout(() => { fails.push('timed out'); done(1) }, 115000);
   const R = r.result && r.result.result && r.result.result.value;
   if (!R) { check('live checks ran', false, JSON.stringify(r.result).slice(0, 300)); return done(1) }
   check('all ' + flags.length + ' section flags true', !R.flags.length, R.flags.length ? R.flags.join(' ') : undefined);
-  check('Chakra Petch body font', /Chakra/i.test(R.font), R.font.slice(0, 40));
+  check('Trebuchet MS body font', /Trebuchet/i.test(R.font), R.font.slice(0, 40));
   check('focus-visible ring defined', R.focus);
   check('menu opens', !R.menuErr, R.menuErr);
   check("menu fits 800 px", R.menuH <= 802, R.menuH + " px at " + R.iw + "; view " + JSON.stringify(R.menuV) + " " + R.tall.join(" "));
