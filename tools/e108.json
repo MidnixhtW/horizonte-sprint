@@ -167,6 +167,18 @@
   "pescado": [
    "fish",
    0.2
+  ],
+  "mi llave": [
+   "buddy",
+   0.15
+  ],
+  "derecho": [
+   "straight ahead",
+   0.15
+  ],
+  "jugo": [
+   "juice",
+   0.3
   ]
  },
  "enc": {
@@ -284,7 +296,8 @@
        "re": {
         "who": "Vendedor de la playa",
         "say": "No, mi llave, ocho mil. Ocho.",
-        "nar": "He holds up eight fingers, smiling. You swap it for the {billete} of {diez mil} and get two thousand back."
+        "nar": "He holds up eight fingers, smiling. You swap it for the {billete} of {diez mil} and get two thousand back.",
+        "why": "«Mi llave» is coastal slang for buddy. Word for word it means my key."
        }
       }
      ]
@@ -295,7 +308,8 @@
    "next": "casa",
    "scene": "lt_kiosco",
    "xp": 30,
-   "cash": 30
+   "cash": 30,
+   "cost": 8000
   },
   "casa": {
    "title": "El almuerzo llega a casa",
@@ -364,7 +378,8 @@
        "re": {
         "who": "Señora Rina",
         "say": "¡Ay, no, mijo! Tienes calor. Toma, un vaso de agua fría.",
-        "nar": "Emily covers her face, laughing. Rina smiles and hands you a cold glass of {agua}."
+        "nar": "Emily covers her face, laughing. Rina smiles and hands you a cold glass of {agua}.",
+        "why": "«Caliente» is for things, like hot food. For a person who feels hot, say «tengo calor»."
        }
       }
      ]
@@ -537,7 +552,9 @@
     }
    ],
    "bag": "Mangos ×5",
-   "end": "You walk out of Bazurto with a heavy {bolsa} of mangos. Rina is going to make juice."
+   "end": "You walk out of Bazurto with a heavy {bolsa} of mangos. Rina is going to make juice.",
+   "cost": 12000,
+   "next": "regalo"
   },
   "bovedas": {
    "title": "Un regalo en Las Bóvedas",
@@ -648,8 +665,9 @@
     {
      "who": "Policía de turismo",
      "say": "Siga derecho tres cuadras y luego a la izquierda.",
-     "nar": "He points straight ahead, holds up three fingers, then turns his hand to the {izquierda}.",
+     "nar": "He points {derecho}, holds up three fingers, then turns his hand to the {izquierda}.",
      "w": [
+      "derecho",
       "izquierda"
      ],
      "ch": [
@@ -671,15 +689,17 @@
        "re": {
         "who": "Policía de turismo",
         "say": "¡No, no! Por allá no. A la izquierda, a la izquierda.",
-        "nar": "He laughs and points the other way, to the {izquierda}."
+        "nar": "He laughs and points the other way, to the {izquierda}.",
+        "why": "«Derecho» means straight ahead. «Derecha» means right. One letter apart."
        }
       }
      ]
     }
    ],
    "bag": "Mochila wayuu",
-   "end": "The {mochila} is in your bag for Rina. Three blocks to the {plaza}.",
-   "next": "plaza"
+   "end": "You carry Rina's gift, a {mochila} wrapped in paper. Three blocks to the {plaza}.",
+   "next": "plaza",
+   "cost": 120000
   },
   "plaza": {
    "title": "Limonada en Santo Domingo",
@@ -755,7 +775,8 @@
      ]
     }
    ],
-   "end": "Two cold {limonada de coco} arrive. Emily clinks her glass on yours. Best afternoon in the {plaza}."
+   "end": "Two cold {limonada de coco} arrive. Emily clinks her glass on yours. Best afternoon in the {plaza}.",
+   "next": "regalo"
   },
   "lancha": {
    "title": "La lancha a las islas",
@@ -770,8 +791,9 @@
     {
      "who": "El lanchero",
      "say": "¡Islas, islas! ¿Pa' las Islas del Rosario, mi llave?",
-     "nar": "At the {muelle}, a man shouts at everyone who walks by. Emily wants a beach day on the {islas}.",
+     "nar": "At the {muelle}, a man shouts at everyone who walks by and calls you {mi llave}. Emily wants a beach day on the {islas}.",
      "w": [
+      "mi llave",
       "islas",
       "muelle"
      ],
@@ -794,7 +816,8 @@
        "re": {
         "who": "El lanchero",
         "say": "¡Ey, mi llave! Islas del Rosario, playa bonita. ¿Sí o no?",
-        "nar": "He jogs after you, smiling. Emily nods yes for you."
+        "nar": "He jogs after you, smiling. Emily nods yes for you.",
+        "why": "«Mi llave» is coastal slang for buddy. He calls everyone that."
        }
       }
      ]
@@ -854,7 +877,73 @@
     }
    ],
    "bag": "Tiquetes de lancha ×2",
-   "end": "Two seats for tomorrow at {nueve}. Emily is already planning the beach."
+   "end": "Two seats for tomorrow at {nueve}. Emily is already planning the beach.",
+   "cost": 160000
+  },
+  "regalo": {
+   "title": "Regalos para la señora Rina",
+   "theme": "family",
+   "goal": [
+    "Regalos para Rina",
+    "Give Rina what you brought her"
+   ],
+   "beats": [
+    {
+     "who": "Señora Rina",
+     "say": "",
+     "has": "Mangos ×5",
+     "nar": "Back in Manga, Rina sees the {bolsa} of {mangos} in your hand. Her eyes light up.",
+     "w": [
+      "mangos",
+      "bolsa"
+     ],
+     "ch": [
+      {
+       "ic": "🥭",
+       "act": "Le das los mangos",
+       "en": "Hand her the mangos",
+       "ok": 1,
+       "out": "She squeezes one and smiles. Mango {jugo} tonight."
+      },
+      {
+       "ic": "🍽️",
+       "act": "Pones los mangos en la mesa",
+       "en": "Set the mangos on the table",
+       "ok": 1,
+       "out": "She lines them up on the {mesa}. Mango {jugo} tonight."
+      }
+     ]
+    },
+    {
+     "who": "Señora Rina",
+     "say": "",
+     "has": "Mochila wayuu",
+     "nar": "You still have the {mochila} from Las Bóvedas. Emily nudges you. Now is the moment for the {regalo}.",
+     "w": [
+      "regalo",
+      "mochila"
+     ],
+     "ch": [
+      {
+       "ic": "🎁",
+       "act": "Se la das con las dos manos",
+       "en": "Give it to her with both hands",
+       "ok": 1,
+       "out": "Rina holds the {mochila} up to the light and hugs you."
+      },
+      {
+       "ic": "🙈",
+       "act": "La escondes y le pides que cierre los ojos",
+       "en": "Hide it and ask her to close her eyes",
+       "ok": 1,
+       "out": "She closes her eyes, opens them, and gasps. She hugs you and Emily at once."
+      }
+     ]
+    }
+   ],
+   "end": "Rina smiles at you across the {mesa}. You're starting to feel like {familia} here.",
+   "xp": 20,
+   "trust": 5
   }
  }
 }
