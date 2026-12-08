@@ -1,0 +1,134 @@
+<script>﻿﻿/* ui96 labels + staged HUD */
+(function(){
+const EN={"Back":["Volver","Back"],"Back to the barrio":["Volver al barrio","Back to the barrio"],"Back to the Library":["Volver a la biblioteca","Back to the Library"],"Next":["Siguiente","Next"],"Next move":["Siguiente paso","Next step"],"Go again":["Otra vez","Try again"],"Go":["Ir","Go"],"Quit":["Salir","Quit"],"Leave":["Salir","Leave"],"Continue":["Seguir","Continue"],"Back to mandados":["Volver a los mandados","Back to errands"],"Warp":["Viajar","Warp"],"Warp now":["Viajar ya","Warp now"],"Menu":["Menú","Menu"],"Open":["Abrir","Open"],"Play":["Jugar","Play"],"Close":["Cerrar","Close"],"Done":["Listo","Done"],"Cancel":["Cancelar","Cancel"],"Skip":["Saltar","Skip"],"Start":["Empezar","Start"],"Again":["Otra vez","Again"],"Play again":["Jugar otra vez","Play again"],"Read again":["Leer otra vez","Read again"],"Start Over":["Empezar de nuevo","Start over"],"Go to El Café":["Ir a El Café","Go to El Café"],"Go to El Café (free full heal)":["Ir a El Café","Go to El Café (free full heal)"],"Back to El Café":["Volver a El Café","Back to El Café"],"Back to the family":["Volver con la familia","Back to the family"],"Go to the family":["Ir con la familia","Go to the family"],"Back to the range":["Volver al campo","Back to the range"],"Back to the Spire":["Volver a la torre","Back to the Spire"],"Back to Lecturas":["Volver a Lecturas","Back to Lecturas"],"Back to Bodega 13":["Volver a la Bodega 13","Back to Bodega 13"],"Start the clock":["Arrancar el reloj","Start the clock"],"Start the 60-second clock":["Arrancar el reloj de 60 segundos","Start the 60-second clock"],"Start shift":["Empezar el turno","Start shift"],"Start your shift":["Empezar el turno","Start your shift"],"Begin the climb":["Empezar a subir","Begin the climb"],"Continue the climb":["Seguir subiendo","Continue the climb"],"Climb again":["Subir otra vez","Climb again"],"Start El Examen":["Empezar El Examen","Start El Examen"],"Leave the tent":["Salir de la carpa","Leave the tent"],"Let it go":["Dejarlo así","Let it go"],"Show the question":["Ver la pregunta","Show the question"],"Reveal the key points":["Ver los puntos clave","Reveal the key points"],"Open the reading map":["Abrir el mapa de lectura","Open the reading map"],"Take the challenge":["Aceptar el reto","Take the challenge"],"Clear the fog":["Despejar la niebla","Clear the fog"],"Run it again for more stars":["Otra vez por más estrellas","Run it again for more stars"],"Play 5 scenarios":["Jugar 5 situaciones","Play 5 scenarios"],"Start 5 sequences":["Empezar 5 secuencias","Start 5 sequences"],"Start a redemption run":["Intentar de nuevo","Start a redemption run"],"Show your papers":["Mostrar tus papeles","Show your papers"],"Face the Mirror":["Mirar al espejo","Face the Mirror"],"Open the Knowledge Map":["Abrir el mapa de lo que sabes","Open the Knowledge Map"],"Copy save code":["Copiar código de partida","Copy save code"],"Download save file":["Descargar partida","Download save file"],"Load save file":["Cargar partida","Load save file"],"Download HTML with my save":["Descargar el juego con mi partida","Download HTML with my save"],"30-Day Sprint":["Reto de 30 días","30-Day Sprint"],"Save hook":["Guardar gancho","Save hook"],"Later":["Más tarde","Later"],"Finish":["Terminar","Finish"],"Orders":["Mandados","Errands"]},ES={"Escuchar":"Listen","Repasar":"Review","Oír":"Hear","Ir":"Go","Ver":"See","Charla":"Chat","Cultura":"Culture","Progreso":"Progress","Tu ruta":"Your route","Barrios por nivel":"Barrios by level","Siguiente paso":"Next step","Mandados":"Errands","Tierras":"The Lands","Las Tierras de la Costa":"Lands of the Coast","Palabras nuevas":"New words","Escuchar el cuento":"Listen to the story","La escalera":"The ladder","Operaciones":"Operations","Tu equipo":"Your gear","Patrones":"Patterns","Oído costeño":"Coastal ear","Preguntas":"Questions","Texto: sí":"Text: on","Texto: no":"Text: off","Pausa / Play":"Pause / Play","Siguiente":"Next","Volver":"Back","Salir":"Leave","Seguir":"Continue","Listo":"Done","Terminar":"Finish","Ahora tú":"Your turn","Saltar":"Skip","Ya lo sé":"I know this","✓ Ya lo sé":"I know this","Más tarde":"Later"};
+const SKIP='.opts,.opt,.q,#dlg,.gl48,[data-o47],[data-pk],[data-tile]';
+const clean=t=>t.replace(/\s+/g,' ').trim();
+function relabel(b){
+  if(b.closest(SKIP)||b.querySelector(':scope>.hz-gl'))return;
+  const tn=[...b.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim());
+  if(tn.length!==1)return;
+  const n=tn[0],raw=n.nodeValue,core=clean(raw);
+  let es=null,en=null;
+  if(EN[core]){[es,en]=EN[core];n.nodeValue=raw.replace(core,es)}
+  else if(ES[core]){en=ES[core]}
+  else return;
+  const g=document.createElement('span');g.className='hz-gl';g.textContent=en;g.dataset.src=n.nodeValue;g.dataset.l96='1';
+  b.appendChild(g);
+}
+function scanL(){document.querySelectorAll('button').forEach(relabel)}
+/* staged HUD */
+function stage(){
+  const n=Object.keys((st.ci&&st.ci.done)||{}).length,a=((st.br90&&st.br90.log)||[]).length;
+  return n>=3&&a>=15?3:(n>=2||a>=12)?2:n>=1?1:0;
+}
+const TOAST={
+ 1:'🧭 Ruta lista. Haz solo el siguiente paso. · Route ready. Do just the next step.',
+ 2:'❤️ Corazones, racha y pesos desbloqueados. Sigue la ruta para avanzar rápido. · Hearts, streak and pesos unlocked. Stay on the route to progress fast.',
+ 3:'🎯 Ya tienes todo el HUD. Explora libre, pero "Siguiente paso" te lleva por la ruta en orden. · Full HUD unlocked. Explore freely, but "Next step" keeps you on the path.'
+};
+function hud(){
+  if(typeof st!=='object'||!st)return;
+  const first=!st.ob96;
+  if(first){const old=(st.xp||0)>300||((st.br90&&st.br90.log)||[]).length>=15||Object.keys((st.ci&&st.ci.done)||{}).length>=3;st.ob96={s:old?3:0}}
+  const c=stage();
+  if(c>st.ob96.s){st.ob96.q=st.ob96.q||[];for(let k=st.ob96.s+1;k<=c;k++)st.ob96.q.push(k);st.ob96.s=c}
+  if(st.ob96.q&&st.ob96.q.length){const m=window.HZmode97?HZmode97():'world';if(m==='world'&&!document.getElementById('cheer55')&&!document.querySelector('.toast')){const k=st.ob96.q.shift();try{toast(TOAST[k])}catch(e){}}}
+  const s=st.ob96.s,B=document.body.classList;
+  for(let k=0;k<3;k++)B.toggle('ob96-'+k,s===k);
+  B.toggle('ob96-new',s<3);
+  const o=document.getElementById('obj72');
+  if(o&&s===0&&!o.querySelector('.h96')){const h=document.createElement('span');h.className='h96';h.textContent='Un paso a la vez. Toca aquí o pulsa X. · One step at a time. Tap here or press X.';o.querySelector('.t72')?.appendChild(h)}
+  if(o&&s>0)o.querySelector('.h96')?.remove();
+  const next=document.getElementById('hudNext');
+  if(next){next.classList.toggle('primary',s<3);next.title='Siguiente paso / Next step (X, or N)'; next.onclick=(e)=>{e.preventDefault(); e.stopPropagation(); if(typeof HZruta==='function') return HZruta(); if(typeof nextMove==='function') return nextMove();}; }
+  const ord=document.getElementById('hudOrd');
+  if(ord) ord.title='Mandados / Errands (Y, or M)';
+}
+const css=document.createElement('style');
+css.textContent=`
+body:not(.hz-noen):not(.hz-hideen) #world .hud #hudNext.btn>.hz-gl,body.hz-noen.hz-showen #world .hud #hudNext.btn>.hz-gl,body:not(.hz-noen):not(.hz-hideen) #world .hud #hudOrd.btn>.hz-gl,body.hz-noen.hz-showen #world .hud #hudOrd.btn>.hz-gl,body:not(.hz-noen):not(.hz-hideen) #world .hud #tzBtn.btn>.hz-gl,body.hz-noen.hz-showen #world .hud #tzBtn.btn>.hz-gl,body:not(.hz-noen):not(.hz-hideen) #world .hud #menuBtn.btn>.hz-gl,body.hz-noen.hz-showen #world .hud #menuBtn.btn>.hz-gl,body:not(.hz-noen):not(.hz-hideen) #world .hud #tpBtn.btn>.hz-gl,body.hz-noen.hz-showen #world .hud #tpBtn.btn>.hz-gl{display:block!important;font-size:10px!important;line-height:1.1;opacity:.8;margin-top:1px}
+body.ob96-0 #world .hud .hudl,body.ob96-0 #hRing,body.ob96-0 #hzWH,body.ob96-0 #hIn50,body.ob96-0 #hCash,body.ob96-0 #hudOrd,body.ob96-0 #tzBtn,body.ob96-0 #tpBtn,body.ob96-0 #hzTop,body.ob96-0 #menuBtn{display:none!important}
+body.ob96-1 #hRank,body.ob96-1 #world .hud .bar.hp,body.ob96-1 #hRing,body.ob96-1 #hzWH,body.ob96-1 #hIn50,body.ob96-1 #hCash,body.ob96-1 #hudOrd,body.ob96-1 #tzBtn,body.ob96-1 #tpBtn,
+body.ob96-1 #hzTop>.tchip:first-child,body.ob96-1 #hzTop .tbar.hp,body.ob96-1 #hzTop #hzTopHp,body.ob96-1 #hzTop #hzTopHot,body.ob96-1 #hzTop #hzTopCash{display:none!important}
+body.ob96-2 #hRing,body.ob96-2 #hIn50,body.ob96-2 #tzBtn{display:none!important}
+body.ob96-0 #obj72{transform:scale(1.25);transform-origin:top center;box-shadow:0 0 0 2px #f4c542,0 0 18px rgba(244,197,66,.55)}
+#obj72 .h96{display:block;font-size:11px;font-weight:600;color:#f4c542;margin-top:2px;white-space:nowrap}
+body.ob96-new #hudNext{box-shadow:0 0 0 2px #f4c542,0 0 14px rgba(244,197,66,.45);animation:hzPulse 1.8s ease-in-out infinite}
+@keyframes hzPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+body.ob96-0 #hudNext,body.ob96-1 #hudNext{font-weight:800}
+body.ob96-0 #world .hud .hudr,body.ob96-1 #world .hud .hudr{justify-content:flex-end}
+body.hz-route .hz-next-primary{box-shadow:0 0 0 2px #f4c542,0 0 14px rgba(244,197,66,.45);font-size:18px!important;padding:14px 16px!important}
+body.hz-route .hz-route-note{display:block;font-size:13px;opacity:.85;margin:6px 0}
+/* UI polish */
+#obj72{border-radius:14px!important;backdrop-filter:blur(6px);background:rgba(20,24,28,.82)!important;border:1px solid rgba(244,197,66,.35)!important;padding:10px 14px!important}
+#obj72 .t72{font-weight:700;letter-spacing:.2px}
+#hudNext.btn{border-radius:12px!important;padding:10px 14px!important;font-weight:800!important}
+#dlg .dlgbox, .dlgbox{border-radius:16px!important}
+#dlg button, .q button, button.opt, .opts button{border-radius:12px!important;min-height:48px;transition:transform .08s ease,box-shadow .12s ease}
+#dlg button:active, .q button:active, button.opt:active, .opts button:active{transform:scale(.98)}
+.toast{border-radius:12px!important;backdrop-filter:blur(6px)}
+body{--hz-accent:#f4c542;--hz-warm:#ff8a3d}
+.hz-gl{opacity:.78;font-size:.92em}
+`;
+document.head.appendChild(css);
+﻿  // simplify route view: hide overwhelming chapter backlog, keep next step + current steps
+  function simplifyRoute(){
+    const hs=[...document.querySelectorAll('h1,h2,h3,.title,.view-title,[role="heading"]')];
+    const route=hs.find(h=>/tu ruta/i.test(h.textContent||''));
+    if(!route) {document.body.classList.remove('hz-route'); return;}
+    document.body.classList.add('hz-route');
+    const root=route.closest('main')||route.parentElement||document;
+    root.querySelectorAll('button,[role="button"],[role="DisclosureTriangle"],details').forEach(el=>{
+      const t=(el.textContent||'').trim();
+      if(/^(Capítulo|Capitulo|Orientación|Orientacion|Kit de supervivencia|Cierre de nivel|Etapa)/i.test(t) || /📁/.test(t)){
+        el.style.display='none';
+        if(el.nextElementSibling && el.nextElementSibling.matches && el.nextElementSibling.matches('div,ul,section')) el.nextElementSibling.style.display='none';
+      }
+    });
+    // make "Siguiente paso" button stand out
+    root.querySelectorAll('button').forEach(b=>{ if(/Siguiente paso/i.test(b.textContent||'')) b.classList.add('hz-next-primary'); });
+  }
+  function fixDeadEnds(){
+    // After lesson/result screens, add a clear Next Step button if missing
+    const btns=[...document.querySelectorAll('button')];
+    const hasNext = btns.some(b=>/siguiente paso|next step/i.test(b.textContent||'') && b.id!=='hudNext');
+    const hasVolver = btns.some(b=>/^volver\b/i.test((b.textContent||'').trim()));
+    const hasRetry = btns.some(b=>/otra vez|again|reintentar|retry/i.test(b.textContent||''));
+    const title = (document.querySelector('h1,h2,h3,[role="heading"]')?.textContent||'');
+    const isResult = /\d+\s*\/\s*\d+/.test(title) || (hasVolver && hasRetry && !hasNext);
+    if(!isResult) return;
+    if(btns.some(b=>b.dataset&&b.dataset.hzNextFixed)) return;
+    const volver = btns.find(b=>/^volver\b/i.test((b.textContent||'').trim()));
+    if(!volver) return;
+    const nb = document.createElement('button');
+    nb.className = volver.className || 'btn gold';
+    nb.dataset.hzNextFixed = '1';
+    nb.innerHTML = 'Siguiente paso <span class="hz-gl">Next step</span>';
+    nb.onclick = (e)=>{ e.preventDefault(); if(typeof HZruta==='function') return HZruta(); const b=document.getElementById('nextBtn'); b&&b.click(); };
+    volver.parentElement && volver.parentElement.insertBefore(nb, volver);
+  }
+
+
+const pro=document.createElement('style');
+pro.textContent=`
+:root{--hz-bg:#0f1a1f;--hz-panel:#16262d;--hz-panel2:#1b2f38;--hz-line:rgba(255,255,255,.10);--hz-accent:#f4c542;--hz-warm:#ff8a3d;--hz-sea:#2ec4b6;--hz-text:#f4efe6;--hz-muted:rgba(244,239,230,.72);--hz-good:#48d38a;--hz-bad:#ff6b6b;--hz-shadow:0 10px 30px rgba(0,0,0,.28)}
+html body{background:radial-gradient(1200px 700px at 50% -10%, #244a57 0%, #102028 55%, #0a1418 100%)!important;color:#f4efe6!important;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif!important;letter-spacing:.1px}
+html body button, html body .btn{border-radius:14px!important;font-family:inherit!important}
+html body #view button, html body #dlg button, html body button.opt, html body .opts button, html body .choice, html body .ans{border-radius:14px!important;min-height:52px!important;background:linear-gradient(180deg,#213842,#172a32)!important;color:#f4efe6!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 6px 16px rgba(0,0,0,.22)!important;text-align:left!important}
+html body #view button:hover, html body #dlg button:hover{filter:brightness(1.1)!important;transform:translateY(-1px)}
+html body #hudNext.btn, html body .btn.gold, html body button.primary{background:linear-gradient(180deg,#f4c542,#d89b1f)!important;color:#2a1f08!important;border-color:rgba(255,220,120,.65)!important}
+html body #obj72{border-radius:18px!important;background:linear-gradient(180deg,rgba(28,46,54,.96),rgba(14,25,30,.96))!important;border:1px solid rgba(244,197,66,.38)!important;box-shadow:0 12px 30px rgba(0,0,0,.32)!important}
+html body .toast{background:rgba(18,31,37,.96)!important;color:#f4efe6!important;border:1px solid rgba(244,197,66,.28)!important}
+html body #world .hud .btn{background:linear-gradient(180deg,#223740,#182a31)!important;color:#f4efe6!important;border-radius:12px!important}
+html body #dlg .dlgbox, html body .dlgbox{border-radius:18px!important;background:linear-gradient(180deg,rgba(24,39,46,.96),rgba(14,24,29,.96))!important;border:1px solid rgba(255,255,255,.10)!important}
+html body #dlg .who, html body .who, html body .speaker{color:var(--hz-accent)!important;font-weight:800;letter-spacing:.4px;text-transform:uppercase;font-size:12px}
+html body .hz-gl{opacity:.74;font-size:.9em}
+`;
+document.head.appendChild(pro);
+let q=false;
+const mo=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;scanL();hud();simplifyRoute();fixDeadEnds()})});
+function go(){scanL();hud();simplifyRoute();fixDeadEnds();mo.observe(document.body,{childList:true,subtree:true});setInterval(()=>{hud();fixDeadEnds();},2000)}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
+window.HZob96=()=>({stage:st.ob96&&st.ob96.s,calc:stage()});
+})();
+</script>

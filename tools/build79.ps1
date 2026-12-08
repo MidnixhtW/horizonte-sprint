@@ -34,6 +34,7 @@ node tools/fx103.js; if ($LASTEXITCODE) { throw "fx103" }
 node tools/fx104.js; if ($LASTEXITCODE) { throw "fx104" }
 node tools/fx105.js; if ($LASTEXITCODE) { throw "fx105" }
 node tools/fx106.js; if ($LASTEXITCODE) { throw "fx106" }
+node tools/fx107.js; if ($LASTEXITCODE) { throw "fx107" }
 node tools/checkbuild.js; if ($LASTEXITCODE) { throw "checkbuild" }
 Copy-Item cur/emp.html "$W/test.html" -Force
 "BUILT"
