@@ -69,7 +69,7 @@ function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.n
   view.querySelectorAll("[data-c108]").forEach(x=>x.onclick=()=>pick108(+x.dataset.c108));
   const go=document.getElementById("go108");if(go)go.onclick=()=>{if(ready108())next108()};
   setTimeout(()=>{try{const f=go||view.querySelector("[data-c108]");if(f&&!view.contains(document.activeElement))f.focus()}catch(_){}},80)}
-function pick108(k){const r=R108;if(!r||r.phase!=="q"||!ready108())return;const b=r.E.beats[r.i],c=b.ch[k];if(!c)return;r.pick=k;r.ack=null;
+function pick108(k){const r=R108;if(!r||r.phase!=="q"||!ready108())return;const b=r.E.beats[r.i],c=b.ch[k];if(!c)return;r.pick=k;r.ack=null;try{if(r.key==="kiosco"&&r.i===1)S108().aji113=k===1?"sin":"poco"}catch(_){}
   const dt=Date.now()-r.t0,ok=!!c.ok,ws=b.w||[];
   sig108(ws,ok?"good":"fumble");if(dt>15000)sig108(ws,"slow");
   if(ok){try{catch52(words52(ws.join(" ")),"e108")}catch(_){}}
@@ -100,7 +100,7 @@ const SC108={};Object.keys(D108.enc).forEach(k=>{if(D108.enc[k].scene)SC108[D108
  if(window.startScene!==startScene){const pw108=window.startScene;window.startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return pw108.apply(this,arguments)}}}
 ﻿/* s112: people remember, the goal shows on the map, hidden finds */
 const MEM112={
- kiosco:()=>({who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, con bastante ají?",en:"You're back, buddy! Two arepas again, with lots of hot sauce?"}),
+ kiosco:e=>e.aji113==="sin"?{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, sin ají?",en:"You're back, buddy! Two arepas again, no hot sauce?"}:e.aji113==="poco"?{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, con poquito ají?",en:"You're back, buddy! Two arepas again, with a little hot sauce?"}:{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas?",en:"You're back, buddy! Two arepas again?"},
  casa:e=>{const g=e.gift||{},old=k=>g[k]&&g[k]!==today();
    if(old("Mochila wayuu"))return{who:"Señora Rina",say:"Mijo, todo el barrio me pregunta por la mochila. ¡Qué regalo tan lindo!",en:"Honey, the whole neighborhood asks me about the mochila. What a lovely gift!"};
    if(old("Mangos ×5"))return{who:"Señora Rina",say:"Mijo, el jugo de mango de anoche quedó buenísimo.",en:"Honey, last night's mango juice came out great."};
