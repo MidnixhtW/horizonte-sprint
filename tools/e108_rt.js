@@ -26,13 +26,14 @@ function avail108(key){return beats108(key).length>0}
 function pesos108(n){return "$"+String(Math.max(0,Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function open108(key){const D=D108.enc[key];if(!D)return false;const e=S108();const bs=beats108(key);if(!bs.length)return false;
   if(e.pesos==null)e.pesos=400000;
-  R108={key,E:Object.assign({},D,{beats:bs}),i:0,phase:"q",t0:Date.now(),nh:null,pick:null,ack:null,rt:Date.now()};openScreen(render108);return true}
+  const mem=e.done[key]&&MEM112[key]?MEM112[key](e):null;if(mem)try{meet52(mem.say,D.title)}catch(_){}
+  R108={key,mem,E:Object.assign({},D,{beats:bs}),i:0,phase:"q",t0:Date.now(),nh:null,pick:null,ack:null,rt:Date.now()};openScreen(render108);return true}
 function say108(lines){try{(window.HZplaySeq||(()=>false))(lines.filter(Boolean))}catch(_){}}
 function next108(){const r=R108;r.i++;r.phase="q";r.pick=null;r.nh=null;r.rh=null;r.ack=r.ackNext||null;r.ackNext=null;r.t0=Date.now();if(r.i>=r.E.beats.length)finish108();render108()}
 function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.done[r.key];r.first=first;e.done[r.key]=today();
   const x0=st.xp,c0=st.cash;
   gainXP(E.xp||20);if(E.cash)gainCash(E.cash);if(first&&E.trust)gainTrust(E.trust);
-  r.gt=0;e.gift=e.gift||{};E.beats.forEach(b=>{if(b.has&&b.trust&&!e.gift[b.has]){e.gift[b.has]=1;try{gainTrust(b.trust)}catch(_){}r.gt+=b.trust}});
+  r.gt=0;e.gift=e.gift||{};E.beats.forEach(b=>{if(b.has&&b.trust&&!e.gift[b.has]){e.gift[b.has]=today();try{gainTrust(b.trust)}catch(_){}r.gt+=b.trust}});
   if(E.bag&&!e.bag.includes(E.bag))e.bag.push(E.bag);
   const rm=x=>{const i=e.bag.indexOf(x);if(i>=0)e.bag.splice(i,1)};if(E.use)rm(E.use);E.beats.forEach(b=>{if(b.has)rm(b.has)});
   r.paid="";if(first&&E.cost){if(e.pesos>=E.cost){e.pesos-=E.cost;r.paid="👛 −"+pesos108(E.cost)+" · quedan "+pesos108(e.pesos)}else r.paid="👛 Emily paga esta vez · Emily pays this one"}
@@ -49,13 +50,13 @@ function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.n
     ${nx?`<button class="btn gold wide" id="nx108">${esc(nx.title)} ▶</button>`:""}<button class="btn wide" id="lb108">📓 Libreta</button><button class="btn wide" data-back>Volver al barrio</button></div></div>`;
     wireBack();wireW108();const g=document.getElementById("nx108"),lb=document.getElementById("lb108");if(g)g.onclick=()=>{if(ready108())open108(E.next)};lb.onclick=()=>{if(ready108())lib108()};
     setTimeout(()=>{try{(g||lb).focus()}catch(_){}},80);return}
-  const b=E.beats[r.i];if(r.phase==="q"&&r.pl!==r.i){r.pl=r.i;if(b.say)setTimeout(()=>say108([b.say]),250)}if(r.nh==null)r.nh=W108(b.nar,b.w);
+  const b=E.beats[r.i];if(r.phase==="q"&&r.pl!==r.i){r.pl=r.i;setTimeout(()=>say108([r.i===0&&r.mem?r.mem.say:null,b.say]),250)}if(r.nh==null)r.nh=W108(b.nar,b.w);
   const c=r.pick!=null?b.ch[r.pick]:null,re=c&&(c.re||(c.ok&&b.after?b.after:null));
   if(r.phase!=="q"&&r.rh==null)r.rh=W108([re&&re.nar,c&&c.out].filter(Boolean).join(" "),b.w);
   const e=S108();
   view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${esc(E.title)}</h1>${backBtn("Salir")}</div>
    <div class="small muted">🎯 <span lang="es">${esc(E.goal[0])}</span> · ${esc(E.goal[1])} · ${r.i+1}/${E.beats.length}${E.cost&&!e.done[r.key]?` · 👛 ${pesos108(e.pesos)}`:""}</div>
-   <div class="win stack">${r.phase==="q"&&r.ack?`<div class="you108 small hz-nogl">✓ ${choice108(r.ack)}</div>`:""}<p class="nar108 hz-nogl">${r.nh}</p>
+   <div class="win stack">${r.phase==="q"&&r.ack?`<div class="you108 small hz-nogl">✓ ${choice108(r.ack)}</div>`:""}${r.i===0&&r.phase==="q"&&r.mem?`<div class="mem112"><div class="lbl">${esc(r.mem.who)} 💬</div><div class="q108" lang="es">«${esc(r.mem.say)}»</div><div class="small muted hz-nogl">${esc(r.mem.en)}</div></div>`:""}<p class="nar108 hz-nogl">${r.nh}</p>
    ${b.say?`<div class="lbl">${esc(b.who)}</div><div class="q108" lang="es">«${esc(b.say)}» <button class="btn sm" id="rp108" aria-label="Replay">🔊</button></div>`:""}
    ${r.phase==="q"?`<div class="opts">${b.ch.map((x,k)=>`<button class="opt" data-myv="1" data-c108="${k}"><span class="k">${"ABCD"[k]}</span><span class="c108">${choice108(x)}</span></button>`).join("")}</div>`
    :`<div class="you108 small hz-nogl">${choice108(c)}</div>
@@ -89,6 +90,7 @@ function lib108(){const e=S108(),ks=Object.keys(D108.words).filter(k=>e.used[k]|
    <div class="small muted">🌱 seen once · 🔎 seen again · ✋ you picked it right · ⭐ right 3 times, on 2 different days. ×N counts the right picks that used the word.</div></div>
    <div class="win stack"><div class="lbl">👛 Billetera · Wallet</div><div>${pesos108(e.pesos==null?400000:e.pesos)} pesos</div></div>
    <div class="win stack"><div class="lbl">🎒 Bolsa · Bag</div>${e.bag.length?e.bag.map(x=>`<div>${esc(x)}</div>`).join(""):`<p class="small muted">Empty.</p>`}</div>
+   ${hall112()}
    ${R108&&R108.phase==="end"?`<button class="btn wide" id="bk108">◀ ${esc(R108.E.title)}</button>`:""}</div>`;
   wireBack();const bk=document.getElementById("bk108");if(bk)bk.onclick=()=>openScreen(render108)}
 window.HZlib108r=lib108;
@@ -96,4 +98,52 @@ window.HZenc108=open108;window.HZlibreta=()=>openScreen(lib108);window.HZw108=k=
 const SC108={};Object.keys(D108.enc).forEach(k=>{if(D108.enc[k].scene)SC108[D108.enc[k].scene]=k});
 {const prev108=startScene;startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return prev108.apply(this,arguments)};
  if(window.startScene!==startScene){const pw108=window.startScene;window.startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return pw108.apply(this,arguments)}}}
-document.head.insertAdjacentHTML("beforeend",`<style id="e108css">.e108 .nar108{margin:0;line-height:1.55}.e108 .w108n{color:var(--gold);font-weight:700}.e108 .w108l{font-weight:700}.e108 .w108g{opacity:.75;font-size:.9em}.e108 .w108t{font:inherit;font-weight:700;background:none;border:0;border-bottom:2px dotted currentColor;color:inherit;padding:0;cursor:pointer}.e108 .q108{font-size:1.15em;font-weight:700}.e108 .i108{margin-right:.5em}.e108 .you108{opacity:.8}.e108 .opt .c108{display:flex;gap:.5em;align-items:baseline;text-align:left;min-width:0}.e108 .c108>span:last-child{flex:1;min-width:0}.e108 .why108{margin:0;opacity:.9;border-left:3px solid var(--gold);padding-left:8px;text-align:left}</style>`);
+﻿/* s112: people remember, the goal shows on the map, hidden finds */
+const MEM112={
+ kiosco:()=>({who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, con bastante ají?",en:"You're back, buddy! Two arepas again, with lots of hot sauce?"}),
+ casa:e=>{const g=e.gift||{},old=k=>g[k]&&g[k]!==today();
+   if(old("Mochila wayuu"))return{who:"Señora Rina",say:"Mijo, todo el barrio me pregunta por la mochila. ¡Qué regalo tan lindo!",en:"Honey, the whole neighborhood asks me about the mochila. What a lovely gift!"};
+   if(old("Mangos ×5"))return{who:"Señora Rina",say:"Mijo, el jugo de mango de anoche quedó buenísimo.",en:"Honey, last night's mango juice came out great."};
+   return{who:"Señora Rina",say:"¡Volviste! Aquí siempre hay un plato para ti.",en:"You're back! There's always a plate for you here."}},
+ bazurto:e=>e.gift&&e.gift["Mangos ×5"]?{who:"La vendedora",say:"¡Ay, volvió mi amor! ¿Le gustaron los mangos a la señora?",en:"Oh, my love is back! Did the lady like the mangos?"}:null,
+ bovedas:e=>e.gift&&e.gift["Mochila wayuu"]?{who:"La artesana",say:"¡Usted otra vez! ¿A la señora le gustó la mochila?",en:"You again! Did the lady like the mochila?"}:null,
+ plaza:()=>({who:"El mesero",say:"¡Mis clientes! ¿Dos limonadas de coco, como la otra vez?",en:"My customers! Two coconut lemonades, like last time?"}),
+ lancha:()=>({who:"El lanchero",say:"¡Mi llave! ¿Otra vez pa' las islas?",en:"Buddy! To the islands again?"})};
+const ORD112=[["kiosco","ct_kiosco"],["bazurto","ct_bazurto"],["bovedas","ct_bovedas"],["plaza","ct_sdomingo"],["lancha","ct_muelle"]];
+const FIND112=[
+ {id:"concha",b:"ct_kiosco",ic:"🐚",es:"una concha",en:"a seashell",say:"¡Mira, una concha! Qué linda.",sen:"Look, a seashell! So pretty."},
+ {id:"moneda",b:"ct_bazurto",ic:"🪙",es:"una moneda de mil",en:"a 1.000 peso coin",say:"¡Una moneda de mil! Guárdala, mi amor.",sen:"A thousand peso coin! Keep it, love.",pesos:1000},
+ {id:"postal",b:"ct_bovedas",ic:"🖼️",es:"una postal vieja",en:"an old postcard",say:"Una postal vieja de Cartagena. ¡Para el álbum!",sen:"An old Cartagena postcard. For the album!"},
+ {id:"flor",b:"ct_sdomingo",ic:"🌺",es:"una flor de cayena",en:"a hibiscus flower",say:"¡Una flor de cayena! A mi mamá le encantan.",sen:"A hibiscus flower! My mom loves them."},
+ {id:"pluma",b:"ct_muelle",ic:"🪶",es:"una pluma de pelícano",en:"a pelican feather",say:"Una pluma de pelícano. ¡Qué grande!",sen:"A pelican feather. It's huge!"}];
+function bopen112(b){try{return typeof window.bOpen!=="function"||!!window.bOpen(b)}catch(_){return true}}
+function goal112(){const e=S108();for(const[k,id]of ORD112){if(e.done[k])continue;const b=BUILD.find(x=>x.id===id);if(b&&avail108(k))return{b,k}}return null}
+const ENC112={};ORD112.forEach(([k,id])=>ENC112[id]=k);
+function mapOK112(k){const g=goal112();return !!(S108().done[k]||g&&g.k===k)&&avail108(k)}
+{const bo112=window.bOpen;if(typeof bo112==="function"){window.bOpen=b=>{if(b&&ENC112[b.id]&&mapOK112(ENC112[b.id]))return true;return bo112(b)};try{bOpen=window.bOpen}catch(_){}}}
+setTimeout(()=>{const eb112=enterBuilding;enterBuilding=function(b){const k=b&&ENC112[b.id];if(k&&mapOK112(k)&&!window.HZold108)return open108(k);return eb112.apply(this,arguments)}},0);
+let FP112=null;
+function fpos112(){if(FP112)return FP112;FP112={};FIND112.forEach(f=>{const b=BUILD.find(x=>x.id===f.b);if(!b)return;
+  for(let r=3;r<=7&&!FP112[f.id];r++)for(let dy=-r;dy<=r&&!FP112[f.id];dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=b.dx+dx,y=b.dy+dy;
+    if(!MAP[y]||MAP[y][x]==null||MAP[y][x]==="D"||blocked(x,y))continue;FP112[f.id]=[x,y];break}});return FP112}
+function hall112(){const e=S108(),f=e.found112||{},n=FIND112.filter(x=>f[x.id]).length;
+  return `<div class="win stack hz-nogl"><div class="lbl">🔍 Hallazgos · Finds ${n}/${FIND112.length}</div>${n?FIND112.filter(x=>f[x.id]).map(x=>`<div>${x.ic} <b lang="es">${esc(x.es)}</b> <span class="muted">${esc(x.en)}</span></div>`).join(""):`<p class="small muted">Nothing yet. Little sparkles hide near the places you visit.</p>`}</div>`}
+window.HZarr112=function(){const e=S108();e.found112=e.found112||{};const fp=fpos112();for(const f of FIND112){const p=fp[f.id];if(!p||e.found112[f.id]||p[0]!==P.x||p[1]!==P.y)continue;
+  e.found112[f.id]=today();if(f.pesos)e.pesos=(e.pesos==null?400000:e.pesos)+f.pesos;save();
+  say108([f.say]);try{meet52(f.say,"Hallazgo")}catch(_){}try{sfx.ok(1)}catch(_){}
+  try{toast(`${f.ic} Emily: «${f.say}» · ${f.sen}${f.pesos?" · 👛 +"+pesos108(f.pesos):""}`)}catch(_){}}};
+window.HZmap112=function(cx,camX,camY,s,t,T){const e=S108(),W=cx.canvas.width,H=cx.canvas.height,px=(x,y)=>[(x*T-camX+8)*s,(y*T-camY+8)*s];
+  // people who remember you
+  cx.textAlign="center";cx.font=`${Math.round(9*s)}px sans-serif`;
+  ORD112.forEach(([k,id])=>{if(!e.done[k])return;const b=BUILD.find(x=>x.id===id);if(!b)return;const[x,y]=px(b.dx,b.dy);if(x<0||x>W||y<0||y>H)return;cx.fillText("💬",x,y-14*s)});
+  // hidden finds sparkle only when you are close
+  const fp=fpos112(),f=e.found112||{};FIND112.forEach(d=>{const p=fp[d.id];if(!p||f[d.id])return;if(Math.max(Math.abs(p[0]-P.x),Math.abs(p[1]-P.y))>4)return;
+    const[x,y]=px(p[0],p[1]),k=(Math.sin(t/220+p[0])+1)/2,r=(2+3*k)*s;cx.fillStyle=`rgba(255,240,170,${.5+.5*k})`;cx.beginPath();cx.moveTo(x,y-r);cx.lineTo(x+r*.3,y-r*.3);cx.lineTo(x+r,y);cx.lineTo(x+r*.3,y+r*.3);cx.lineTo(x,y+r);cx.lineTo(x-r*.3,y+r*.3);cx.lineTo(x-r,y);cx.lineTo(x-r*.3,y-r*.3);cx.closePath();cx.fill()});
+  // the next goal
+  const g=goal112();if(!g)return;const[mx,my0]=px(g.b.dx,g.b.dy),my=my0-22*s+Math.sin(t/180)*2*s;cx.lineWidth=Math.max(1,s/2);
+  if(mx>0&&mx<W&&my>0&&my<H){cx.fillStyle="#FF8A5B";cx.strokeStyle="#2A0E00";cx.beginPath();cx.arc(mx,my,7*s,0,Math.PI*2);cx.fill();cx.stroke();cx.fillStyle="#FFF";cx.font=`${Math.round(8*s)}px "Press Start 2P", monospace`;cx.textBaseline="middle";cx.fillText("!",mx+.5*s,my+.5*s);cx.textBaseline="alphabetic";
+    cx.font=`${Math.max(9,Math.round(3.4*s))}px "Press Start 2P", monospace`;const lb=D108.enc[g.k].title,tw=cx.measureText(lb).width,lh=Math.max(9,Math.round(3.4*s));cx.fillStyle="rgba(20,10,0,.78)";cx.fillRect(mx-tw/2-4,my-9*s-lh-6,tw+8,lh+8);cx.fillStyle="#FFE2B0";cx.textBaseline="middle";cx.fillText(lb,mx,my-9*s-lh/2-2);cx.textBaseline="alphabetic"}
+  else if(!st.nav){const ang=Math.atan2(my-H/2,mx-W/2),ex=Math.max(14*s,Math.min(W-14*s,W/2+Math.cos(ang)*W)),ey=Math.max(28*s,Math.min(H-14*s,H/2+Math.sin(ang)*H));cx.save();cx.translate(ex,ey);cx.rotate(ang);cx.fillStyle="#FF8A5B";cx.strokeStyle="#2A0E00";cx.beginPath();cx.moveTo(10*s,0);cx.lineTo(-5*s,-7*s);cx.lineTo(-5*s,7*s);cx.closePath();cx.fill();cx.stroke();cx.restore()}};
+window.HZgoal112=()=>{const g=goal112();return g&&{k:g.k,b:g.b.id}};window.HZfind112=()=>fpos112();
+
+document.head.insertAdjacentHTML("beforeend",`<style id="e108css">.e108 .mem112{border-left:3px solid var(--gold);padding-left:8px}.e108 .nar108{margin:0;line-height:1.55}.e108 .w108n{color:var(--gold);font-weight:700}.e108 .w108l{font-weight:700}.e108 .w108g{opacity:.75;font-size:.9em}.e108 .w108t{font:inherit;font-weight:700;background:none;border:0;border-bottom:2px dotted currentColor;color:inherit;padding:0;cursor:pointer}.e108 .q108{font-size:1.15em;font-weight:700}.e108 .i108{margin-right:.5em}.e108 .you108{opacity:.8}.e108 .opt .c108{display:flex;gap:.5em;align-items:baseline;text-align:left;min-width:0}.e108 .c108>span:last-child{flex:1;min-width:0}.e108 .why108{margin:0;opacity:.9;border-left:3px solid var(--gold);padding-left:8px;text-align:left}</style>`);

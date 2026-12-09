@@ -1,0 +1,11 @@
+﻿const fs=require('fs');const f='cur/emp.html';let s=fs.readFileSync(f,'utf8');
+const rep=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw new Error('count '+n+' for '+a.slice(0,50));s=s.replace(a,b)};
+rep('if((MT.snow||evNow().id==="storm")&&!window.HZlite)','try{window.HZmap112&&HZmap112(cx,camX,camY,s,t,T)}catch(e112){}\n  if((MT.snow||evNow().id==="storm")&&!window.HZlite)');
+rep('function arrive(){st.pos={x:P.x,y:P.y,dir:P.dir};','function arrive(){st.pos={x:P.x,y:P.y,dir:P.dir};try{window.HZarr112&&HZarr112()}catch(e112){}');
+rep('window.Q110=d;return}','{const q=window.Q110=Array.isArray(window.Q110)?window.Q110:[];if(q.length<3)q.push(d)}return}');
+rep('const q110=window.Q110;window.Q110=null;','const q110=Array.isArray(window.Q110)?window.Q110.shift():null;if(Array.isArray(window.Q110)&&!window.Q110.length)window.Q110=null;');
+rep('walk:{n:"On foot",price:0,dur:150,','walk:{n:"On foot",price:0,dur:130,');
+rep('if(stepping&&mode==="world"&&!dlgOpen){buf67={d,t:performance.now()};return}','if(stepping&&mode==="world"&&!dlgOpen){buf67=Array.isArray(buf67)?buf67:[];if(buf67.length<3)buf67.push({d,t:performance.now()});return}');
+rep('const b=buf67;buf67=null;if(b&&!held&&performance.now()-b.t<=FEEL67.buf.ms)','const b=Array.isArray(buf67)?buf67.shift():null;if(Array.isArray(buf67)&&!buf67.length)buf67=null;if(b&&!held&&performance.now()-b.t<=Math.max(FEEL67.buf.ms,700))');
+s=s.replace('</head>','<meta name="fx112" content="applied">\n</head>');
+fs.writeFileSync(f,s);console.log('fx112 ok');

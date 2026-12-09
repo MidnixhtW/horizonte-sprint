@@ -1,0 +1,4 @@
+﻿const fs=require('fs');let s=fs.readFileSync('tools/e108_rt.js','utf8');
+const a='cx.font=`${Math.round(6*s)}px "Press Start 2P", monospace`;const lb=D108.enc[g.k].title,tw=cx.measureText(lb).width;cx.fillStyle="rgba(20,10,0,.75)";cx.fillRect(mx-tw/2-3*s,my-19*s,tw+6*s,9*s);cx.fillStyle="#FFE2B0";cx.fillText(lb,mx,my-12*s)';
+const b='cx.font=`${Math.max(9,Math.round(3.4*s))}px "Press Start 2P", monospace`;const lb=D108.enc[g.k].title,tw=cx.measureText(lb).width,lh=Math.max(9,Math.round(3.4*s));cx.fillStyle="rgba(20,10,0,.78)";cx.fillRect(mx-tw/2-4,my-9*s-lh-6,tw+8,lh+8);cx.fillStyle="#FFE2B0";cx.textBaseline="middle";cx.fillText(lb,mx,my-9*s-lh/2-2);cx.textBaseline="alphabetic"';
+if(s.split(a).length!==2)throw 'nf';s=s.replace(a,b);fs.writeFileSync('tools/e108_rt.js',s);console.log('ok');

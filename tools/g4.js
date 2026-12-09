@@ -1,0 +1,2 @@
+﻿const fs=require('fs');const s=fs.readFileSync('cur/emp.html','utf8');
+for(const p of ['function drawWorld','function draw\\(','function tryMove','function stepTo','requestAnimationFrame\\(','const TS\\s*=','function npcAt','function enterBuilding','function openBuilding','function doorAt','cam\\.x','function worldLoop','function frame\\(']){const re=new RegExp(p,'g');let m,n=0;while((m=re.exec(s))&&n<3){n++;console.log('=== '+p+' @'+m.index+'\n'+s.slice(m.index,m.index+500).replace(/data:[^"')]{200,}/g,'DATA'))}}
