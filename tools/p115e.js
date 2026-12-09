@@ -1,0 +1,12 @@
+const sl = 'const sl=ms=>new Promise(r=>setTimeout(r,ms));';
+module.exports = [
+  { name: 'a_world_first', shot: true, js: sl + `toWorld();await sl(2200);const o=document.getElementById("obj72"),n=document.getElementById("navloc");const a=o.getBoundingClientRect(),b=n.getBoundingClientRect();return {hint:!!o.querySelector(".h96"),obj:[a.top,a.bottom,a.left,a.right].map(Math.round),nav:[b.top,b.bottom,b.left,b.right].map(Math.round),overlap:a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom}` },
+  { name: 'b_encounter', shot: true, js: sl + `HZenc108(HZgoal112().k);await sl(1500);const r=document.querySelector(".e108 .row");return {rowTop:Math.round(r.getBoundingClientRect().top),sticky:r.style.top}` },
+  { name: 'c_play_kiosco', js: sl + `let n=0;for(let s=0;s<30;s++){await sl(700);const e=document.querySelector(".e108");if(!e)break;const b=[...e.querySelectorAll("button")].filter(x=>!/Salir|Leave|🔊|Replay/.test(x.textContent)&&x.offsetHeight);if(!b.length)continue;(b.length>1&&n%2===0?b[b.length-1]:b[0]).click();n++}return {n,done:JSON.stringify(st.e108.done)}` },
+  { name: 'd_back_to_world', shot: true, wait: 300, js: sl + `try{toWorld()}catch(e){}let log=[];for(let i=0;i<14;i++){await sl(900);const c=document.getElementById("stop114");if(c){log.push("card@"+i);break}
+      const sig=[...document.querySelectorAll("#view button")].find(b=>/Sigo con lo mío/.test(b.textContent)&&b.offsetHeight);if(sig){sig.click();log.push("sigo");continue}
+      const d=document.getElementById("dlg");if(d&&d.offsetHeight){log.push("dlg:"+d.innerText.replace(/\\s+/g," ").slice(0,40));d.click();continue}
+      log.push("mode:"+(typeof mode!=="undefined"?mode:"?"))}
+    const c=document.getElementById("stop114");return {log,card:c?c.innerText.replace(/\\s+/g," "):null,gloss:c?[...c.querySelectorAll(".row114 .hz-gl")].map(x=>getComputedStyle(x).display+":"+x.textContent):[]}` },
+  { name: 'e_tierras_hdr', shot: true, js: sl + `const c=document.getElementById("stop114");if(c)c.remove();const Z=TZdebug.Z;Z.intro=true;Z.calm=true;tzOpen();await sl(800);document.querySelector('[data-rg="getse"]').dispatchEvent(new MouseEvent("click",{bubbles:true}));await sl(500);document.querySelector('[data-n="0"]').click();await sl(500);document.getElementById("tzOn").click();await sl(500);document.querySelector('[data-n="1"]').click();await sl(1500);const h=document.querySelector("#tz-root h1, #tz-root .tz-h, #view h1");return h?Math.round(h.getBoundingClientRect().top):"no h1"` },
+];

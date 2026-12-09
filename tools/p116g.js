@@ -1,0 +1,3 @@
+const sl='const sl=ms=>new Promise(r=>setTimeout(r,ms));const H=window.HZ116;';
+const S=`(mode+" dlg"+dlgOpen+" st"+stepping+" an"+!!window.STEPANIM+" P"+P.x+","+P.y+" fx"+P.fx+" fy"+P.fy+" B"+H.B.x.toFixed(1)+","+H.B.y.toFixed(1)+" fr"+H.frames()+" err "+(window.HZ116err||"").slice(0,120))`;
+module.exports=[{name:'goal',js:sl+`toWorld();await sl(1200);for(let i=0;i<40&&dlgOpen;i++){advanceDlg();await sl(60)}const F=H.FIELD;P.x=F.bx;P.y=F.by+1;P.dir="up";await sl(300);const log=[${S}];tryMove("up");for(let k=0;k<8;k++){await sl(400);log.push(${S})}tryMove("left");await sl(400);log.push(${S});return log`}];

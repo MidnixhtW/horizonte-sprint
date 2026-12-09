@@ -1,0 +1,1 @@
+﻿module.exports=[{name:'map',js:`const c={};MAP.forEach(r=>[...r].forEach(ch=>c[ch]=(c[ch]||0)+1));const y0=Math.max(0,P.y-6);return {MW,MH,hist:c,around:MAP.slice(y0,y0+13).map(r=>r.slice(Math.max(0,P.x-14),P.x+15)),npc0:JSON.stringify(NPCS[0]).slice(0,200),pets:JSON.stringify(st.pets).slice(0,100)}`}];

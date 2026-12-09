@@ -25,19 +25,28 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const W=()=>{try{return (st.e108&&st.e108.w)||{}}catch(e){return {}}};
 const plain=()=>{const out=new Set();try{for(const k of Object.keys(W()))if(window.HZform108&&HZform108(k)===3)out.add(k)}catch(e){}return out};
 let base=null,lastK,shown=0;
+/* s115: wait for Emily's dialogue box too */
+const vis=el=>!!(el&&el.offsetHeight>0&&getComputedStyle(el).display!=="none"&&getComputedStyle(el).visibility!=="hidden");
 const busy=()=>{try{if(typeof mode!=="undefined"&&mode!=="world")return true}catch(e){}
-  return !!document.querySelector(".overlay,#stop114,.e108")};
+  return !!document.querySelector(".overlay,#stop114,.e108")||vis(document.getElementById("dlg"))};
+/* s115 debrief: encounter picks since the last card (fed by pick108 through HZlast115) */
+let rec=[];window.HZlast115=(key,i,b,c)=>{try{if(!b||!c||b.ch.every(x=>x.ok))return;rec.push({npc:b.say||"",ok:!!c.ok,re:(c.re&&c.re.say)||""});if(rec.length>40)rec.shift()}catch(e){}};
 function card(doneName){shown=Date.now();const now=plain(),fresh=[...now].filter(k=>!base.has(k)).slice(0,6);base=now;
   const g=window.HZgoal113&&HZgoal113();
+  const good=rec.filter(x=>x.ok&&x.npc).slice(-1)[0],miss=rec.filter(x=>!x.ok&&(x.re||x.npc)).slice(-1)[0];rec=[];
+  const hear=miss?(miss.re||miss.npc):"";
+  const aar=(good?"<p>👂 Entendiste<span class=\\"hz-gl\\">You understood</span><b lang=\\"es\\">«"+esc(good.npc)+"»</b></p>":"")+
+    (hear?"<p>🔁 Para oír otra vez<span class=\\"hz-gl\\">Hear this one again</span><b lang=\\"es\\">«"+esc(hear)+"»</b> <button class=\\"btn sm\\" data-k=\\"hear\\" data-t=\\""+esc(hear)+"\\" aria-label=\\"Oír · listen\\">🔊</button></p>":"");
   const words=fresh.length?"<p>Ya lees sin ayuda · You now read these without help:<br><b lang=\\"es\\">"+fresh.map(esc).join(" · ")+"</b></p>"
     :now.size>=3?"<p>Ya lees <b>"+now.size+"</b> palabras sin ayuda · words you read without help</p>":"";
   const next=g?"<p>🧭 Próxima meta · next goal: <b>"+esc(g.n)+"</b></p>":"<p>🧭 Terminaste todas las metas del mapa · every map goal is done</p>";
   const d=document.createElement("div");d.id="stop114";d.setAttribute("role","dialog");d.setAttribute("aria-label","Buen lugar para parar");
-  d.innerHTML="<div class=\\"in114\\"><h3>✨ Buen lugar para parar</h3><div class=\\"hz-gl\\">A good place to stop</div>"+(doneName?"<p>Terminaste: <b>"+esc(doneName)+"</b></p>":"")+words+next+
-    "<div class=\\"row114\\"><button class=\\"btn\\" data-k=\\"go\\">Seguir jugando<span class=\\"hz-gl\\">Keep playing</span></button><button class=\\"btn ghost\\" data-k=\\"stop\\">Guardar y parar<span class=\\"hz-gl\\">Save and stop</span></button></div></div>";
+  d.innerHTML="<div class=\\"in114\\"><h3>✨ Buen lugar para parar</h3><div class=\\"hz-gl\\">A good place to stop</div>"+(doneName?"<p>Terminaste: <b>"+esc(doneName)+"</b></p>":"")+aar+words+next+
+    "<div class=\\"row114\\"><button class=\\"btn\\" data-k=\\"go\\">Seguir jugando<span class=\\"hz-gl\\" data-l96=\\"1\\" data-src=\\"Seguir jugando\\">Keep playing</span></button><button class=\\"btn ghost\\" data-k=\\"stop\\">Guardar y parar<span class=\\"hz-gl\\" data-l96=\\"1\\" data-src=\\"Guardar y parar\\">Save and stop</span></button></div></div>";
   document.body.appendChild(d);
   d.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.k==="stop"){try{save()}catch(_){}d.querySelector(".in114").innerHTML="<h3>Guardado ✓</h3><div class=\\"hz-gl\\">Saved. Everything is kept.</div><p>¡Hasta pronto! Tu próxima meta te espera en el mapa.</p><div class=\\"row114\\"><button class=\\"btn\\" data-k=\\"go\\">Cerrar<span class=\\"hz-gl\\">Close</span></button></div>";d.querySelector("button").focus();return}
+    if(b.dataset.k==="hear"){try{window.HZplayLine&&HZplayLine(b.dataset.t)}catch(_){}return}
+    if(b.dataset.k==="stop"){try{save()}catch(_){}d.querySelector(".in114").innerHTML="<h3>Guardado ✓</h3><div class=\\"hz-gl\\">Saved. Everything is kept.</div><p>¡Hasta pronto! Tu próxima meta te espera en el mapa.</p><div class=\\"row114\\"><button class=\\"btn\\" data-k=\\"go\\">Cerrar<span class=\\"hz-gl\\" data-l96=\\"1\\" data-src=\\"Cerrar\\">Close</span></button></div>";d.querySelector("button").focus();return}
     d.remove()});
   d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();d.remove()}});
   setTimeout(()=>{try{d.querySelector("button").focus()}catch(_){}},50)}
@@ -48,7 +57,7 @@ setInterval(()=>{try{const g=window.HZgoal112&&HZgoal112(),k=g?g.k:null;
     const prev=lastK;lastK=k;if(Date.now()-shown>60000)card(NAME114[prev]||"")}
   else if(k!==lastK)lastK=k}catch(e){}},1500);
 const NAME114={kiosco:"El kiosco de la playa",bazurto:"El mercado de Bazurto",bovedas:"Las Bóvedas",plaza:"La plaza de Santo Domingo",lancha:"La lancha"};
-document.head.insertAdjacentHTML("beforeend","<style id=\\"fx114css\\">#stop114{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(10,6,2,.55)}#stop114 .in114{max-width:460px;width:calc(100% - 32px);background:var(--panel,#2b1d12);color:var(--ink,#f6ead2);border:2px solid var(--gold,#e8b04a);border-radius:12px;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.5)}#stop114 h3{margin:0}#stop114 p{margin:.7em 0;line-height:1.5}#stop114 .row114{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}#stop114 .btn{display:flex;flex-direction:column;align-items:flex-start}#stop114 .hz-gl{opacity:.75;font-size:.85em}</style>");
+document.head.insertAdjacentHTML("beforeend","<style id=\\"fx114css\\">#stop114{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(10,6,2,.55)}#stop114 .in114{max-width:480px;width:calc(100% - 32px);background:#2a1d14;color:#f3e6cc;border:3px solid #5a3d28;outline:1px solid rgba(233,178,60,.55);outline-offset:-6px;border-radius:var(--r-sm,4px);padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-family:inherit}#stop114 h3{margin:0;font-size:20px}#stop114 p{margin:.75em 0;line-height:1.5}#stop114 p b{display:block}#stop114 .row114{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}#stop114 .row114 .btn{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-transform:none}#stop114 .hz-gl{display:block!important;opacity:.75;font-size:.82em;font-weight:400;text-transform:none}#stop114 p .btn.sm{display:inline-flex;margin-top:4px}</style>");
 window.HZ114ok=true;
 })();
 </script>`;

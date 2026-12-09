@@ -34,7 +34,7 @@ node tools/fx103.js; if ($LASTEXITCODE) { throw "fx103" }
 node tools/fx104.js; if ($LASTEXITCODE) { throw "fx104" }
 node tools/fx105.js; if ($LASTEXITCODE) { throw "fx105" }
 node tools/fx106.js; if ($LASTEXITCODE) { throw "fx106" }
-node tools/fx107.js; if ($LASTEXITCODE) { throw "fx107" }; node tools/fx108.js; if ($LASTEXITCODE) { throw "fx108" }; node tools/fx110.js; if ($LASTEXITCODE) { throw "fx110" }; node tools/fx112.js; if ($LASTEXITCODE) { throw "fx112" }; node tools/fx113.js; if ($LASTEXITCODE) { throw "fx113" }; node tools/fx114.js; if ($LASTEXITCODE) { throw "fx114" }
+node tools/fx107.js; if ($LASTEXITCODE) { throw "fx107" }; node tools/fx108.js; if ($LASTEXITCODE) { throw "fx108" }; node tools/fx110.js; if ($LASTEXITCODE) { throw "fx110" }; node tools/fx112.js; if ($LASTEXITCODE) { throw "fx112" }; node tools/fx113.js; if ($LASTEXITCODE) { throw "fx113" }; node tools/fx114.js; if ($LASTEXITCODE) { throw "fx114" }; node tools/fx115.js; if ($LASTEXITCODE) { throw "fx115" }; node tools/fx116.js; if ($LASTEXITCODE) { throw "fx116" }
 node tools/checkbuild.js; if ($LASTEXITCODE) { throw "checkbuild" }
 Copy-Item cur/emp.html "$W/test.html" -Force
 "BUILT"
