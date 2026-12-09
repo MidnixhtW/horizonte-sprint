@@ -201,10 +201,14 @@
      ],
      "ch": [
       {
-       "ic": "✌️",
-       "act": "Levantas dos dedos",
-       "en": "Hold up two fingers",
-       "ok": 1
+       "say": "Tres, por favor.",
+       "ok": 0,
+       "re": {
+        "who": "Vendedor de la playa",
+        "say": "¿Tres? Ustedes son dos, ¿cierto? Listo, dos arepas.",
+        "nar": "He points at you, then at Emily: one, {dos}.",
+        "why": "«Tres» is three. You and Emily are «dos», two."
+       }
       },
       {
        "say": "Dos, por favor. ¿Cuánto es?",
@@ -532,10 +536,14 @@
        "ok": 1
       },
       {
-       "ic": "🤝",
-       "act": "Le das la mano y pagas",
-       "en": "Shake her hand and pay",
-       "ok": 1
+       "say": "Listo, doce mil los tres.",
+       "ok": 0,
+       "re": {
+        "who": "La vendedora",
+        "say": "No, mi amor, los cinco. Doce mil los cinco, ¿listo?",
+        "nar": "She holds up {cinco} fingers and drops the last mango in the {bolsa}.",
+        "why": "«Tres» is three. You're buying «cinco», five."
+       }
       },
       {
        "ic": "😕",
@@ -644,10 +652,14 @@
        "ok": 1
       },
       {
-       "ic": "🗺️",
-       "act": "Le muestras el mapa",
-       "en": "Show him the map",
-       "ok": 1
+       "say": "Sí, ¿dónde queda la playa?",
+       "ok": 0,
+       "re": {
+        "who": "Policía de turismo",
+        "say": "¿La playa? No, usted busca la plaza, ¿cierto? Santo Domingo queda cerquita.",
+        "nar": "Emily laughs and points at the map: the {plaza}. He nods and points down the street.",
+        "why": "«Playa» is the beach. «Plaza» is a town square. One letter apart."
+       }
       },
       {
        "ic": "👍",
@@ -756,10 +768,14 @@
        "ok": 1
       },
       {
-       "ic": "👉",
-       "act": "Señalas la limonada en la carta",
-       "en": "Point at the lemonade on the menu",
-       "ok": 1
+       "say": "Dos limones, por favor.",
+       "ok": 0,
+       "re": {
+        "who": "El mesero",
+        "say": "¿Limones? Ah, dos limonadas de coco, ¿cierto? Listo.",
+        "nar": "He smiles and writes down two {limonada de coco}.",
+        "why": "«Limones» are lemons. The drink is «limonada», lemonade."
+       }
       },
       {
        "ic": "🧊",
@@ -912,7 +928,9 @@
        "ok": 1,
        "out": "She lines them up on the {mesa}. Mango {jugo} tonight."
       }
-     ]
+     ],
+     "end": "Rina sets the {mangos} by the blender for juice after dinner.",
+     "trust": 5
     },
     {
      "who": "Señora Rina",
@@ -938,12 +956,13 @@
        "ok": 1,
        "out": "She closes her eyes, opens them, and gasps. She hugs you and Emily at once."
       }
-     ]
+     ],
+     "end": "Rina hangs the {mochila} by the door where everyone can see it.",
+     "trust": 5
     }
    ],
-   "end": "Rina smiles at you across the {mesa}. You're starting to feel like {familia} here.",
-   "xp": 20,
-   "trust": 5
+   "end": "You're starting to feel like {familia} here.",
+   "xp": 20
   }
  }
 }

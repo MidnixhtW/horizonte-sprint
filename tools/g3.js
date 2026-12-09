@@ -1,0 +1,1 @@
+﻿const fs=require('fs');const s=fs.readFileSync('cur/emp.html','utf8');const i=s.indexOf("wrap.appendChild(mk('📝 Words I know'");console.log(s.slice(i-1500,i+120));console.log('COUNT',s.split("mk('📝 Words I know'").length-1)
