@@ -172,7 +172,7 @@ function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),
     return `<span title="Día ${i+1}" style="display:inline-block;width:14px;height:14px;margin:2px;border-radius:3px;border:1px solid #5a3d28;background:${on?"#e9b23c":"transparent"};${i+1===Math.min(30,d)?"outline:2px solid #f3e6cc;":""}"></span>`}).join("");
   const veh=Object.keys(REQ).map(k=>{const own=st.garage&&st.garage.own&&st.garage.own.includes(k),wait=a.vw.includes(k);
     return `<div class="row" style="justify-content:space-between"><span>${own?"✅":"🔒"} ${E(VEH[k].n)}</span><span class="small muted">${label(REQ[k])}${wait&&!own?" · te espera":""}</span></div>`}).join("");
-  view.innerHTML=`<div class="stack ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🧭 El Director · Día ${Math.min(30,d)} de 30</h1><button class="btn sm" id="dx118">◀ Volver</button></div>
+  view.innerHTML=`<div class="stack ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🧭 El Director${window.HZcampana124?"":" · Día "+Math.min(30,d)+" de 30"}</h1><button class="btn sm" id="dx118">◀ Volver</button></div>
   <div class="win stack hz-nogl"><div><b>${label(sc)}</b> <span class="muted">· meta de hoy ${label(tg)} · today's pace target</span></div><div>${pace[0]} <span class="small muted">${pace[1]}</span></div><div class="small">Ritmo del Director: <b>${phl[0]}</b> <span class="muted">· ${phl[1]}</span></div>${d>30?`<div class="small">Pasaste los 30 días: el barrio sigue, sin reloj. · Past day 30: the barrio keeps going, no clock.</div>`:""}</div>
   <div class="win stack hz-nogl"><div class="lbl">Hoy · Today</div>${ms.map(m=>`<div class="row" style="justify-content:space-between;gap:8px"><span>${m.n>=m.of?"✅":"⬜"} <span lang="es">${E(m.es)}</span><br><span class="small muted">${E(m.en)}</span></span><b>${m.n}/${m.of}</b></div>`).join("")}</div>
   <div class="win stack hz-nogl"><div class="lbl">30 días · 30 days</div><div>${dots}</div><div class="small muted">Un día cuenta con cualquier misión. Si faltas, no pierdes nada. · Any mission counts the day. Missing a day costs nothing.</div>
@@ -195,11 +195,14 @@ function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),
 window.HZdir118=()=>openScreen(renderDir);
 function chip(){try{let c=document.getElementById("ai118chip");const h=document.getElementById("hCash");if(!h)return;
   if(!c){c=document.createElement("button");c.id="ai118chip";c.className="chip";c.type="button";c.title="El Director · tu plan de 30 días";c.onclick=()=>HZdir118();h.insertAdjacentElement("beforebegin",c)}
-  const ms=missions(),n=ms.filter(m=>m.n>=m.of).length;c.textContent="🧭 Día "+Math.min(30,dayN())+"/30 · "+n+"/"+ms.length}catch(e){}}
+  const ms=missions(),n=ms.filter(m=>m.n>=m.of).length;c.textContent=window.HZcampana124?"🧭 "+n+"/"+ms.length:"🧭 Día "+Math.min(30,dayN())+"/30 · "+n+"/"+ms.length}catch(e){}}
 
 /* ---------- the loop ---------- */
 const calm=()=>typeof mode!=="undefined"&&mode==="world"&&!(typeof dlgOpen!=="undefined"&&dlgOpen)&&!document.getElementById("stop114")&&!document.querySelector(".overlay")&&view.hidden;
 function brief(){const a=A(),t=td();if(a.brief===t)return false;a.brief=t;save();const d=Math.min(30,dayN()),ms=missions().filter(m=>m.id!=="open");
+  /* one 30-day spine: with La Campaña present, Emily names today's campaign day and its first step */
+  try{if(window.HZcampana124&&HZcampana124.today){const T=HZcampana124.today();if(T){const sp=T.step;
+    dialog([{who:"Emily",t:"¡Día "+T.day+" de 30, mi amor! "+(sp?"Hoy en La Campaña empiezas con "+sp.ic+" "+sp.es.toLowerCase()+".":"Hoy ya hiciste tu día de La Campaña.")+" (Day "+T.day+" of 30. "+(sp?"In the campaign you start with "+sp.en.toLowerCase()+".":"You already did today's campaign day.")+" Tap 🗺 for the plan.)"}]);return true}}}catch(e){}
   dialog([{who:"Emily",t:"¡Día "+d+" de 30, mi amor! Hoy: "+ms.map(m=>m.es.replace(/^\S+\s/,"").toLowerCase()).join(" · ")+". (Day "+d+" of 30. Today: "+ms.map(m=>m.en.split(" (")[0].toLowerCase()).join(" · ")+". Tap 🧭 for the plan.)"}]);return true}
 function milestones(){const a=A(),d=dayN();for(const m of [7,14,21,30]){if(d>=m&&!a.mile.includes(m)){a.mile.push(m);save();
   const sc=score();dialog([{who:"Emily",t:m===30?"¡Treinta días, mi amor! Empezaste en "+label(a.n0)+" y hoy estás en "+label(sc)+". "+a.cold+" recuerdos de memoria y "+a.prod+" frases dichas en voz alta. ¡Mi familia lo va a notar! (Thirty days! You started at "+label(a.n0)+" and you're at "+label(sc)+" today. "+a.cold+" cold recalls and "+a.prod+" lines said aloud.)":"¡Día "+m+"! Ya van "+a.stamps+" sellos de recuerdo y estás en "+label(sc)+". (Day "+m+"! "+a.stamps+" memory stamps so far, and you're at "+label(sc)+".)"}]);try{confetti()}catch(_){}return true}}return false}

@@ -35,7 +35,7 @@ function cardOf(k){return FS()[k]||null}
 (function seed121(){try{const C=FS(),mem=st.mem||{};for(const k in mem){const m=mem[k];if(C[k]||!m||!m.h||!m.t)continue;C[k]={D:5,S:Math.max(.05,.152*m.h),t:m.t,n:1,l:0,seed:1}}}catch(_){}})();
 /* recognizing a line and saying it are different memories: 🎙 answers get their own production card */
 const keyOf=id=>{id=String(id);if(id.startsWith("m:"))return id.slice(2);if(id.startsWith("p:"))return "p|"+id.slice(2);if(id.startsWith("l:"))return "l|"+id.slice(2,120);
-  let m=id.match(/^e117:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];m=id.match(/^(?:e108|ai118):([a-z]+):(\d+)/);if(m)return "b:"+m[1]+":"+m[2];m=id.match(/^dj:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];return /^(hk|dt|bc|sr):/.test(id)?id.slice(0,120):null};
+  let m=id.match(/^e117:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];m=id.match(/^(?:e108|ai118):([a-z]+):(\d+)/);if(m)return "b:"+m[1]+":"+m[2];m=id.match(/^dj:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];return /^(hk|dt|bc|sr|cp):/.test(id)?id.slice(0,120):null};
 window.HZfsrs120={R:Rof,review,ivl,card:k=>cardOf(k),Rnow:k=>{const c=cardOf(k);return c?Rof((Date.now()-c.t)/DAY,c.S):null},W,
   grade:(k,g)=>{FS()[k]=review(cardOf(k),g,Date.now());try{save()}catch(_){}return FS()[k]}};
 const hl=window.recallP;

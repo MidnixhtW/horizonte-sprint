@@ -1,0 +1,510 @@
+# fn|who|R(T tú, U usted, N neutral)|stage|freq|en|es|lit|note
+@1
+rescue|any|U|3|high|Can you say that again?|¿Me repite, por favor?|To-me you-repeat, please?|With elders. Your number one line.
+rescue|any|T|3|high|Say that again?|¿Me repites?|To-me you-repeat?|With Emily, Tari, Fredo, cousins.
+rescue|any|N|3|high|Slower, please.|Más despacio, por favor.|More slowly, please|Say it with a smile; costeños speed up when excited.
+rescue|any|U|3|high|Sorry, I didn't catch that.|Perdón, no le entendí.|Sorry, not to-you I-understood|
+rescue|any|T|3|high|Wait, I didn't get that.|Espérate, no te entendí.|Wait-yourself, not to-you I-understood|
+rescue|any|N|2|high|What do you mean?|¿Cómo así?|How so?|Very Colombian. Buys time and makes them rephrase.
+rescue|any|N|3|high|I'm still learning.|Todavía estoy aprendiendo.|Still I-am learning|
+rescue|any|N|4|high|I understand more than I speak.|Entiendo más de lo que hablo.|I-understand more than what I-speak|Tells the table: keep talking, I'm following.
+greet|any|N|2|high|Hi!|¡Hola!|Hello!|
+greet|any|N|2|high|Hey, what's up?|¿Qué más?|What more?|Everyday coastal hello. Answer: «Bien, ¿y tú?».
+greet|cousins|N|2|high|Yo! What's good?|¡Ajá! ¿Y entonces?|Aha! And so?|Classic costeño hello. «Ajá» carries the mood.
+greet|any|N|2|high|Good morning!|¡Buenos días!|Good days!|
+greet|any|N|2|high|Good evening.|Buenas noches.|Good nights|Also a hello after dark, not only goodbye.
+greet|any|N|2|high|Hey, everybody!|¡Buenas!|Goods!|Short for buenos días/tardes. Perfect walking into a room.
+react|any|N|2|high|Okay, got it.|Listo.|Ready|Colombia's all-purpose "okay".
+react|any|N|2|high|Yes!|¡Sí!|Yes!|
+react|any|N|2|high|Thank you.|Gracias.|Thanks|
+@2
+react|any|N|2|high|Bet.|¡De una!|Of one!|Your "Bet". Instant yes.
+react|any|N|2|high|Bet, let's go.|¡Dale, de una!|Give-it, of one!|
+react|any|N|2|high|That's wild.|¡Qué locura!|What craziness!|Safe with everyone, even Rina.
+react|cousins|N|3|high|Bro, that's insane.|¡Eche, eso está loco!|Eche, that is crazy|«¡Eche!» is pure Cartagena surprise. Great with cousins.
+react|any|N|2|high|Facts.|¡Exacto!|Exact!|
+react|any|N|2|high|Facts, that's how it is.|¡Así es!|Thus it-is!|
+react|cousins|N|3|med|Facts, for real.|¡Eso es así!|That is thus!|Coastal way to back someone up.
+react|any|N|2|high|I mean...|O sea...|Or be...|Your "I mean". Colombians say it all day.
+react|any|N|2|high|To be honest...|La verdad...|The truth...|
+react|any|N|3|high|Honestly, yeah.|La verdad, sí.|The truth, yes|
+react|any|N|3|high|Realistically...|Siendo realista...|Being realistic...|Replaces "realisticalmente" (not a word). «La verdad» works too.
+react|any|N|2|high|Uh-huh, yeah.|Ajá, ajá.|Aha, aha|Costeño listening noise. Keeps them talking while you catch up.
+react|any|N|2|high|Seriously?|¿En serio?|In serious?|
+react|any|N|2|high|No way!|¡No puede ser!|Not it-can be!|
+react|any|N|2|high|It is what it is.|Es lo que es.|It-is what it-is|You already say this. Also natural: «Así es la vida».
+react|any|N|2|med|I don't care.|No me importa.|Not to-me it-matters|Can sound cold. For "doesn't matter, all good" say «No importa» or «Tranquilo».
+react|any|N|2|high|No worries, it's fine.|Tranquilo, no pasa nada.|Calm, nothing happens|
+react|cousins|N|2|high|Bro.|¡Mi llave!|My key!|Coastal "bro". «Hermano» works everywhere too.
+react|cousins|N|1|med|(you'll hear) Damn! / No way!|¡No joda!|Not annoy!|Listen-only. The most costeño phrase there is, but it's a mild swear. Don't say it to Rina or Baye.
+@3
+about-me|any|N|3|high|I'm [name]. Nice to meet you.|Soy [nombre]. Mucho gusto.|I-am [name]. Much pleasure|
+about-me|any|N|3|high|I'm Emily's boyfriend.|Soy el novio de Emily.|I-am the boyfriend of Emily|
+about-me|any|N|3|high|I'm from the United States.|Soy de Estados Unidos.|I-am from United States|
+about-me|any|N|3|high|I'm 24.|Tengo veinticuatro años.|I-have twenty-four years|
+about-me|any|N|3|high|I'm in the Air Force.|Estoy en la Fuerza Aérea.|I-am in the Force Air|
+about-me|any|N|4|med|I work a lot, so I get home tired.|Trabajo mucho, entonces llego cansado.|I-work much, so I-arrive tired|You'll hear it as «cansao».
+about-me|any|N|3|high|I'm learning Spanish.|Estoy aprendiendo español.|I-am learning Spanish|
+about-me|any|N|4|high|I'm learning Spanish for the family.|Estoy aprendiendo español por la familia.|I-am learning Spanish for the family|«Por» = for their sake.
+about-me|any|N|4|high|I understand a little, not much.|Entiendo un poquito, no mucho.|I-understand a little-bit, not much|
+about-me|any|N|3|high|I'm Orthodox Christian.|Soy cristiano ortodoxo.|I-am Christian Orthodox|
+about-me|any|N|3|high|I make music.|Hago música.|I-make music|
+about-me|any|N|3|high|I love video games.|Me encantan los videojuegos.|To-me they-enchant the videogames|
+about-me|any|N|4|med|I'm a little shy in Spanish.|En español soy un poco tímido.|In Spanish I-am a little shy|
+about-me|any|N|4|med|I'm basically a baby in Spanish.|En español soy como un bebé, la verdad.|In Spanish I-am like a baby, the truth|Self-joking opener; costeños love it.
+about-me|any|N|3|med|I live in [city].|Vivo en [ciudad].|I-live in [city]|
+about-me|any|N|4|low|I like to know how things work.|Me gusta saber cómo funcionan las cosas.|To-me pleases to-know how work the things|
+@4
+respect|rina|U|3|high|Hi, Ms. Rina, how are you?|Hola, señora Rina, ¿cómo está?|Hello, lady Rina, how are-you?|Usted + her name = respect. Warmth comes from your tone and the next line.
+respect|rina|U|3|high|So good to see you!|¡Qué gusto verla!|What pleasure to-see-you!|«-la» = usted for a woman. Warm, not stiff.
+respect|baye|U|3|high|So good to see you, Baye!|¡Qué gusto verlo, Baye!|What pleasure to-see-you, Baye!|«-lo» for a man.
+respect|rina|U|4|high|Thank you for having me.|Gracias por recibirme.|Thanks for receiving-me|
+respect|rina|N|4|high|Your house is beautiful.|Qué casa tan bonita.|What house so pretty|No pronoun needed.
+respect|any|N|3|high|You're welcome.|Con gusto.|With pleasure|Colombian "you're welcome". «A la orden» also works.
+respect|any|N|3|high|Excuse me / my bad.|Qué pena.|What shame|Means sorry or excuse me, not "what a pity".
+respect|rina|U|4|high|Sorry to bother you.|Qué pena con usted.|What shame with you|Very Colombian polite apology.
+respect|rina|U|4|high|Can I help you with something?|¿Le ayudo con algo?|To-you I-help with something?|Offer it in the kitchen. It earns more than any grammar.
+respect|rina|U|4|med|Here, let me help you.|Déjeme y le ayudo.|Let-me and to-you I-help|Everyday Colombian construction.
+respect|any|N|4|high|Thank you for everything.|Gracias por todo.|Thanks for all|
+respect|rina|N|4|med|Where should I put this?|¿Dónde pongo esto?|Where I-put this?|
+respect|rina|U|5|med|Should I call you Rina or Ms. Rina?|¿Le digo Rina o señora Rina?|To-you I-say Rina or lady Rina?|Asks her preference. If she says «Rina, mijo», drop «señora» and keep usted until she says «tutéame».
+respect|any|U|4|high|With all due respect...|Con todo respeto...|With all respect...|
+respect|rina|T|1|high|(you'll hear) Sit down, honey, make yourself at home.|Siéntate, mijo, estás en tu casa.|Sit, my-son, you-are in your house|Listen-only. Rina will likely tú you and call you «mijo». That's affection, not a cue to tú her back.
+respect|rina|U|4|med|How have you been, Ms. Rina?|¿Y cómo ha estado, señora Rina?|And how have-you been, lady Rina?|
+@5
+emily|emily|T|2|high|I love you.|Te amo.|You I-love|
+emily|emily|T|2|high|Love you. (everyday)|Te quiero.|You I-want|Everyday warm. «Te amo» is the deep one. Both are right with her.
+emily|emily|T|3|high|You're mine.|Eres mía.|You-are mine|
+emily|emily|N|3|high|All good?|¿Todo bien?|All good?|
+emily|emily|N|3|high|All good, babe?|¿Todo bien, mi amor?|All good, my love?|
+emily|emily|N|2|high|My love.|Mi amor.|My love|
+emily|emily|N|2|high|Babe. (my life)|Mi vida.|My life|Common coastal endearment.
+emily|emily|T|3|high|I miss you.|Te extraño.|You I-miss|
+emily|emily|T|3|high|I'm proud of you.|Estoy orgulloso de ti.|I-am proud of you|
+emily|emily|T|4|med|You look beautiful.|Estás bellísima.|You-are very-beautiful|«Estás» = how you look today.
+emily|emily|T|4|med|Help me with your mom, please.|Ayúdame con tu mamá, porfa.|Help-me with your mom, pls|
+emily|emily|N|3|high|What did she say?|¿Qué dijo?|What she-said?|Your quiet lifeline at the table.
+emily|emily|T|4|med|Talk to me only in Spanish for ten minutes.|Háblame solo en español diez minutos.|Speak-to-me only in Spanish ten minutes|Starts every Emily card.
+emily|emily|T|4|med|Correct me, but gently.|Corrígeme, pero suavecito.|Correct-me, but softly|
+emily|emily|N|4|low|You're the best, you know that?|Eres la mejor, ¿sabías?|You-are the best, you-knew?|
+@6
+greet|any|N|3|high|How's everyone?|¿Cómo están?|How are(you-all)?|«Ustedes» is the only plural you. No vosotros.
+greet|cousins|T|3|high|How have you been?|¿Cómo has estado?|How have-you been?|
+greet|cousins|N|3|high|Long time no see!|¡Tanto tiempo!|So-much time!|
+greet|any|U|3|high|Good, thank God. And you?|Bien, gracias a Dios. ¿Y usted?|Good, thanks to God. And you?|«Gracias a Dios» is the family answer.
+greet|any|T|3|high|Good, good. And you?|Bien, bien. ¿Y tú?|Good, good. And you?|
+greet|any|N|3|med|Hanging in there.|Aquí, en la lucha.|Here, in the fight|Normal, slightly funny answer.
+greet|any|N|3|med|All good over here.|Todo bien por acá.|All good around here|
+greet|any|T|4|med|So glad you came!|¡Qué bueno que viniste!|How good that you-came!|
+feelings|any|N|3|high|I'm tired.|Estoy cansado.|I-am tired|You'll hear «cansao».
+feelings|any|N|3|high|I'm so happy!|¡Estoy feliz!|I-am happy!|
+feelings|any|N|3|high|I'm a little nervous.|Estoy un poco nervioso.|I-am a little nervous|
+feelings|any|N|3|high|I'm hungry.|Tengo hambre.|I-have hunger|
+feelings|any|N|3|med|I'm hot. (the weather)|Tengo calor.|I-have heat|Never «estoy caliente» about yourself: it means turned on (or angry).
+feelings|any|N|3|med|I'm excited.|Estoy emocionado.|I-am excited|
+@7
+greet|tachi|U|3|high|Hi, Aunt Tachi! How are you?|¡Hola, tía Tachi! ¿Cómo está?|Hello, aunt Tachi! How are-you?|«Tía» is warm. Check with Emily that it's welcome.
+greet|cousins|N|3|high|Hey, cousin!|¡Ajá, primo!|Aha, cousin!|«Primo/prima» for Emily's cousins.
+about-me|any|N|4|high|Emily and I have been together for [time].|Emily y yo llevamos [tiempo] juntos.|Emily and I carry [time] together|
+about-me|any|N|4|high|I met Emily [where].|Conocí a Emily en [lugar].|I-met to Emily in [place]|
+about-me|any|N|4|med|My family is in the States.|Mi familia está en Estados Unidos.|My family is in United States|
+about-me|any|N|4|med|I have [number] brothers and sisters.|Tengo [número] hermanos.|I-have [number] siblings|
+about-me|any|N|4|med|I'm quiet, but I listen a lot.|Soy callado, pero escucho mucho.|I-am quiet, but I-listen much|
+about-me|any|N|4|med|I want to understand everyone at the table.|Quiero entender a todos en la mesa.|I-want to-understand to all at the table|
+about-me|any|N|4|med|I'm going to practice every day.|Voy a practicar todos los días.|I-go to practice all the days|
+about-me|any|N|5|med|That's why I'm learning: for you guys.|Por eso estoy aprendiendo: por ustedes.|For that I-am learning: for you-all|
+rescue|any|U|3|high|One second, let me think.|Un momentico, déjeme pensar.|A little-moment, let-me think|«-ico» after t is very Colombian.
+rescue|any|T|3|high|One sec, let me think.|Un momentico, déjame pensar.|A little-moment, let-me think|
+rescue|any|N|3|high|How do you say [word]?|¿Cómo se dice [palabra]?|How one says [word]?|
+rescue|any|N|3|high|What does [word] mean?|¿Qué significa [palabra]?|What signifies [word]?|
+@8
+ask-back|any|T|2|high|What about you?|¿Y tú?|And you?|
+ask-back|any|U|2|high|And you? (respectful)|¿Y usted?|And you?|
+ask-back|rina|U|3|high|And how are you, Ms. Rina?|¿Y usted, señora Rina, cómo está?|And you, lady Rina, how are-you?|
+ask-back|any|T|3|high|What do you think?|¿Qué piensas?|What you-think?|
+ask-back|any|U|3|high|What do you think? (respectful)|¿Usted qué opina?|You what opine?|Elders love being asked.
+ask-back|any|T|3|high|How was your day?|¿Cómo te fue hoy?|How to-you it-went today?|Colombians say «¿cómo te fue?», not «¿cómo fue tu día?».
+ask-back|rina|U|3|high|How was your day? (respectful)|¿Cómo le fue hoy?|How to-you it-went today?|
+ask-back|cousins|T|3|high|What have you been up to?|¿En qué andas?|In what you-walk?|
+ask-back|rina|U|4|med|And the family, how's everyone?|¿Y la familia, cómo está?|And the family, how is?|
+ask-back|cousins|N|3|high|How's work going?|¿Cómo va el trabajo?|How goes the work?|
+ask-back|any|T|3|high|Wait, really? Tell me.|¿En serio? Cuéntame.|In serious? Tell-me|
+ask-back|rina|U|3|high|Really? Tell me more.|¿De verdad? Cuénteme.|Of truth? Tell-me|«Cuénteme» is the warmest usted word. Use it a lot.
+ask-back|any|N|2|high|And then?|¿Y entonces?|And then?|Keeps a story going without catching every word.
+ask-back|any|N|2|high|So what happened?|¿Y qué pasó?|And what happened?|
+ask-back|any|T|3|med|Where do you live now?|¿Dónde vives ahora?|Where you-live now?|
+ask-back|any|T|3|med|You know what I mean?|¿Me entiendes?|To-me you-understand?|
+ask-back|cousins|N|3|med|Right? / You know?|¿Sí o qué?|Yes or what?|Casual. With elders use «¿cierto?».
+ask-back|any|N|3|high|Right?|¿Cierto?|Certain?|Colombian tag question; safe with everyone.
+@9
+food|any|N|3|high|It's delicious!|¡Está delicioso!|It-is delicious!|
+food|rina|U|4|high|This came out delicious, Ms. Rina.|Esto le quedó delicioso, señora Rina.|This to-you it-turned-out delicious|The best compliment to a cook: «le quedó».
+food|any|N|3|high|Yes, please.|Sí, por favor.|Yes, for favor|
+food|any|N|3|high|No, thank you, I'm full.|No, gracias, estoy lleno.|No, thanks, I-am full|
+food|any|N|4|high|I'm stuffed, but it's so good.|Estoy lleno, pero está buenísimo.|I-am full, but it-is very-good|
+food|any|N|3|high|A little more, please.|Un poquito más, por favor.|A little-bit more, please|
+food|any|N|3|high|What's this called?|¿Cómo se llama esto?|How itself calls this?|
+food|any|N|3|med|It's spicy!|¡Pica!|It-stings!|
+food|any|N|3|high|I'm starving.|Tengo un hambre...|I-have a hunger...|Trailing off = "so hungry".
+food|any|N|4|high|Food is basically my whole personality.|La comida es mi personalidad, la verdad.|The food is my personality, the truth|
+food|any|T|3|med|Want some?|¿Quieres?|You-want?|
+food|rina|U|4|med|Do you need anything?|¿Necesita algo?|You-need something?|
+food|any|T|1|high|(you'll hear) Did you eat yet?|¿Ya comiste?|Already you-ate?|Listen-only. You'll hear it all the time. Answer «Sí, ya comí» or «Todavía no».
+food|any|N|3|high|Not yet.|Todavía no.|Still no|
+food|rina|T|1|high|(you'll hear) Eat more, honey!|¡Come más, mijo!|Eat more, my-son!|Listen-only. The family way to love you.
+food|any|N|4|med|I've never tried it. What is it?|Nunca lo he probado. ¿Qué es?|Never it I-have tried. What is-it?|
+food|any|N|3|med|Enjoy your meal.|Buen provecho.|Good benefit|Say it when someone starts eating.
+food|any|N|3|med|Cheers!|¡Salud!|Health!|
+@10
+opinion|any|N|3|high|I think it's great.|Me parece genial.|To-me it-seems great|«Me parece» is the Colombian go-to for opinions.
+opinion|any|N|3|high|I think so.|Creo que sí.|I-believe that yes|
+opinion|any|N|3|high|I don't think so.|Creo que no.|I-believe that no|
+opinion|any|N|3|high|I like it a lot.|Me gusta mucho.|To-me it-pleases much|
+opinion|any|N|3|high|That's so cool.|¡Qué bacano!|What cool!|Coastal "cool". Opposite: «¡Qué barro!» (lame), playful.
+opinion|any|N|3|med|It's pretty good.|Está muy bueno.|It-is very good|
+opinion|any|N|3|med|It's not bad.|No está mal.|Not it-is bad|
+opinion|any|N|3|med|It's kind of boring.|Es medio aburrido.|It-is half boring|
+opinion|any|N|4|med|I love that idea.|Me encanta esa idea.|To-me enchants that idea|
+opinion|any|N|3|high|That makes sense.|Tiene sentido.|It-has sense|
+opinion|any|T|3|high|You're right.|Tienes razón.|You-have reason|
+opinion|any|U|3|high|You're right. (respectful)|Usted tiene razón.|You have reason|
+opinion|any|N|3|med|Hmm, I'm not sure.|Mmm, no sé.|Hmm, not I-know|
+opinion|any|N|4|med|To me it's the best one.|Para mí es el mejor.|For me it-is the best|
+opinion|any|N|4|med|I agree, but...|Estoy de acuerdo, pero...|I-am of agreement, but...|
+opinion|any|N|4|med|It depends.|Depende.|It-depends|
+opinion|any|N|4|low|I don't fully agree.|No estoy tan de acuerdo.|Not I-am so in agreement|Soft disagreement, the coastal way.
+opinion|any|N|2|high|Perfect!|¡Perfecto!|Perfect!|
+@11
+music|any|N|3|high|I make music. Beats, mostly.|Hago música. Más que todo beats.|I-make music. More than all beats|«Más que todo» = mostly, very Colombian.
+music|any|N|4|high|My artist name is Empathik.|Mi nombre artístico es Empathik.|My name artistic is Empathik|
+music|any|N|4|med|It's on Spotify and YouTube.|Está en Spotify y en YouTube.|It-is on Spotify and on YouTube|
+music|any|N|4|med|I make lofi, chill music.|Hago lofi, música tranquila.|I-make lofi, music calm|
+music|any|T|3|high|What music do you like?|¿Qué música te gusta?|What music to-you pleases?|
+music|any|U|3|high|What music do you like? (respectful)|¿Qué música le gusta?|What music to-you pleases?|
+music|any|N|4|med|I want to learn champeta.|Quiero aprender champeta.|I-want to-learn champeta|Champeta: Cartagena's own music, born in the barrios with the picós.
+music|any|T|4|med|Teach me to dance, but slowly.|Enséñame a bailar, pero despacio.|Teach-me to dance, but slowly|With elders: «Enséñeme».
+music|any|N|3|med|I can't dance, lol.|Yo no sé bailar, jaja.|I not know to-dance, haha|
+music|any|T|4|low|Who's your favorite singer?|¿Quién es tu cantante favorito?|Who is your singer favorite?|
+music|any|N|4|med|I like salsa too.|También me gusta la salsa.|Also to-me pleases the salsa|Cartagena loves salsa.
+music|any|N|4|low|Joe Arroyo, right? From Cartagena.|Joe Arroyo, ¿cierto? De Cartagena.|Joe Arroyo, right? From Cartagena|Cartagena's salsa legend. Saying his name opens hearts.
+music|any|U|4|low|Let me show you a song of mine.|Le muestro una canción mía.|To-you I-show a song mine|«Te muestro» with tú.
+music|any|N|4|low|What's that song called?|¿Cómo se llama esa canción?|How itself calls that song?|
+music|cousins|T|4|low|Turn it up!|¡Súbele!|Raise-it!|Party word for cousins.
+music|any|N|4|low|I listen to music all day.|Escucho música todo el día.|I-listen music all the day|
+music|any|N|1|med|(you'll hear) vallenato|el vallenato|the vallenato|Listen-only. Accordion music from the coast.
+music|any|N|4|low|Music relaxes me.|La música me relaja.|The music me relaxes|
+@12
+about-me|any|N|4|high|I work long hours.|Trabajo muchas horas.|I-work many hours|
+about-me|any|N|4|med|Work's good. A lot, but good.|El trabajo bien. Mucho, pero bien.|The work well. Much, but well|
+about-me|any|N|4|med|I can't say much about work.|No puedo contar mucho del trabajo.|Not I-can tell much of-the work|Polite way to close a sensitive topic.
+about-me|any|N|4|med|I'm off on Friday.|El viernes estoy libre.|The Friday I-am free|
+about-me|any|N|4|med|I study for promotions.|Estudio para los ascensos.|I-study for the promotions|
+about-me|any|N|4|med|I also make apps.|También hago aplicaciones.|Also I-make applications|
+about-me|any|N|4|low|I like helping people.|Me gusta ayudar a la gente.|To-me pleases to-help to the people|
+about-me|any|N|4|med|Tari and I are both in the Air Force.|Tari y yo estamos en la Fuerza Aérea.|Tari and I are in the Force Air|
+plans|any|N|3|high|Let's do it.|¡Hagámoslo!|Let's-do-it!|«¡Dale!» also works.
+plans|any|N|2|high|Let's go!|¡Vamos!|We-go!|You'll hear «¡Vamo'!» with no s.
+plans|any|N|3|high|Okay, count me in.|Listo, cuenten conmigo.|Ready, count with-me|
+plans|any|N|3|med|Not now.|Ahora no.|Now no|
+plans|any|N|3|med|In a bit.|Ahorita.|Little-now|Can mean "in a bit" or "much later". Ask «¿ahorita ya o ahorita más tarde?».
+feelings|any|N|3|med|I'm stressed.|Estoy estresado.|I-am stressed|
+feelings|any|N|3|med|I'm wrecked.|Estoy molido.|I-am ground-up|Colloquial "worn out".
+@13
+about-me|any|N|4|high|My mom's name is [name].|Mi mamá se llama [nombre].|My mom herself calls [name]|
+ask-back|rina|N|4|high|How are Fredo and Tari?|¿Cómo están Fredo y Tari?|How are Fredo and Tari?|
+ask-back|cousins|T|4|med|How's school going, Fredo?|¿Cómo vas en el colegio, Fredo?|How go-you in the school, Fredo?|«Colegio» = high school in Colombia.
+ask-back|tari|N|4|med|How's work, Tari?|¿Cómo va el trabajo, Tari?|How goes the work, Tari?|
+ask-back|rina|U|4|med|How many brothers and sisters do you have?|¿Cuántos hermanos tiene usted?|How-many siblings have you?|
+ask-back|rina|U|4|med|What neighborhood did you grow up in?|¿En qué barrio de Cartagena creció?|In what neighborhood of Cartagena you-grew-up?|Barrio questions open long, happy stories.
+ask-back|rina|U|4|med|Do you miss Cartagena?|¿Usted extraña Cartagena?|You miss Cartagena?|
+about-me|rina|U|4|med|Your family is really welcoming.|Su familia es muy acogedora.|Your family is very welcoming|«Tu familia» to Emily.
+about-me|any|N|4|med|I feel at home with you all.|Me siento en casa con ustedes.|Myself I-feel at home with you-all|
+feelings|any|N|4|med|I'm really grateful to you all.|Les agradezco mucho.|To-you-all I-thank much|
+ask-back|any|N|4|med|Who's that in the photo?|¿Quién es ese de la foto?|Who is that of the photo?|
+ask-back|any|N|4|med|Is that Emily as a kid?|¿Esa es Emily de chiquita?|That is Emily of little?|«De chiquita» = as a little girl.
+react|any|N|3|med|How cute!|¡Qué lindo!|What pretty!|
+react|any|N|3|med|They look alike!|¡Se parecen!|Themselves they-resemble!|
+feelings|any|N|4|med|I miss you guys.|Los extraño.|You-all I-miss|
+@14
+greet|any|N|4|med|What's the weather like there?|¿Cómo está el clima por allá?|How is the weather over there?|
+greet|any|N|3|high|It's so hot!|¡Qué calor!|What heat!|Costeños complain about heat as small talk. Join in.
+greet|any|N|4|med|It's cold where I live.|Donde vivo hace frío.|Where I-live it-makes cold|
+greet|any|N|4|med|Is it raining over there?|¿Está lloviendo por allá?|Is raining over there?|
+react|any|N|3|high|Of course.|¡Claro!|Clear!|
+react|any|N|3|high|For sure.|Claro que sí.|Clear that yes|
+react|any|N|3|med|Me too.|Yo también.|I also|
+react|any|N|3|med|Me neither.|Yo tampoco.|I neither|
+react|any|N|3|med|That's great!|¡Qué bueno!|What good!|
+react|any|N|3|med|That's too bad.|Qué lástima.|What pity|«Qué pena» = sorry; «qué lástima» = what a pity.
+react|any|N|3|med|Whoa.|¡Uy!|Whoa!|Colombian quick wow, also "oops".
+react|any|N|3|med|Oh my God!|¡Ay, Dios mío!|Oh, God mine!|Normal exclamation in a Catholic home.
+react|cousins|N|3|med|Come on, man!|¡Ombe, no!|Man, no!|«Ombe» (from hombre) is very costeño.
+react|any|N|3|med|That's what I'm saying.|Eso es lo que yo digo.|That is what I say|
+react|any|N|3|med|Good call.|Buena idea.|Good idea|
+react|any|N|3|med|Okay, cool.|Listo, bacano.|Ready, cool|
+@15
+past|any|N|3|high|I went.|Fui.|I-went|
+past|any|N|4|high|I went to church on Sunday.|El domingo fui a la iglesia.|The Sunday I-went to the church|
+past|any|N|4|high|I worked all day.|Trabajé todo el día.|I-worked all the day|
+past|any|N|4|high|I already ate.|Ya comí.|Already I-ate|
+past|any|N|4|high|I slept badly.|Dormí mal.|I-slept bad|
+past|any|N|4|high|I slept well, thank God.|Dormí bien, gracias a Dios.|I-slept well, thanks to God|
+past|any|N|4|med|I played video games last night.|Anoche jugué videojuegos.|Last-night I-played videogames|
+past|any|N|4|med|I talked to Emily yesterday.|Ayer hablé con Emily.|Yesterday I-talked with Emily|
+past|any|N|4|med|I made a new song.|Hice una canción nueva.|I-made a song new|
+past|any|N|4|med|It was great.|Estuvo buenísimo.|It-was very-good|«Estuvo» for an event: Colombian default.
+past|any|N|4|med|It was a long day.|Fue un día largo.|It-was a day long|
+past|any|N|4|med|I didn't understand a thing, lol.|No entendí nada, jaja.|Not I-understood nothing, haha|
+past|any|N|4|med|I forgot.|Se me olvidó.|Itself to-me it-forgot|Spanish blames the thing, not you.
+past|any|N|4|med|I broke it again.|Lo dañé otra vez.|It I-damaged another time|«Dañar» = break (devices) in Colombia.
+past|any|N|4|med|The flight was good.|El vuelo estuvo bien.|The flight was well|
+past|any|T|1|high|(you'll hear) How did it go?|¿Cómo te fue?|How to-you it-went?|Listen-only. Answer «Me fue bien» or «Me fue mal».
+past|any|N|3|high|It went well.|Me fue bien.|To-me it-went well|
+@16
+past|any|N|4|high|We met [where/how].|Nos conocimos [dónde/cómo].|Each-other we-met [where/how]|
+past|any|N|4|med|I saw her and went, "whoa".|La vi y dije: «uy».|Her I-saw and I-said: whoa|
+past|any|N|4|med|We talked for hours.|Hablamos por horas.|We-talked for hours|
+past|any|N|4|med|At first I was nervous.|Al principio estaba nervioso.|At-the beginning I-was nervous|Imperfect for the background feeling.
+past|any|N|4|med|She laughed at my Spanish.|Se rió de mi español.|Herself she-laughed of my Spanish|
+past|any|N|4|med|It was love, what can I say.|Fue amor, ¿qué te digo?|It-was love, what to-you I-say?|
+past|any|N|4|med|She told me about Cartagena.|Ella me habló de Cartagena.|She to-me spoke of Cartagena|
+past|any|N|4|med|Since then, always together.|Desde ahí, siempre juntos.|Since there, always together|
+emily|emily|T|4|med|Do you remember the first day?|¿Te acuerdas del primer día?|Yourself you-remember of-the first day?|
+emily|emily|T|4|med|You looked so pretty that day.|Ese día estabas lindísima.|That day you-were very-pretty|
+past|any|N|4|med|The first time I met Ms. Rina, I was nervous.|La primera vez que vi a la señora Rina, estaba nervioso.|The first time that I-saw to the lady Rina, I-was nervous|
+past|any|N|4|low|I didn't know what to say.|No sabía qué decir.|Not I-knew what to-say|
+past|any|N|4|low|She cooked for me.|Me cocinó.|For-me she-cooked|
+past|any|N|4|low|I've never been to Cartagena.|Nunca he ido a Cartagena.|Never I-have gone to Cartagena|Only if true. Then add: «¡Pero quiero ir!».
+@17
+faith|any|N|4|high|I was received into the Orthodox Church.|Me recibieron en la Iglesia ortodoxa.|Me they-received in the Church Orthodox|
+faith|any|N|4|med|I was chrismated.|Me crismaron.|Me they-chrismated|Orthodox entry by «la crismación».
+faith|any|N|4|high|On Sundays I go to the Divine Liturgy.|Los domingos voy a la Divina Liturgia.|The Sundays I-go to the Divine Liturgy|The Orthodox Sunday service.
+faith|any|N|4|high|It's like the Mass.|Es como la misa.|It-is like the Mass|Easiest bridge at a Catholic table.
+faith|rina|U|4|high|Do you go to Mass?|¿Usted va a misa?|You go to Mass?|
+faith|any|N|3|high|Let's pray.|Recemos.|Let's-pray|
+faith|rina|N|4|high|May I bless the food?|¿Puedo bendecir la comida?|Can-I bless the food?|Offer only if invited, or ask Rina first.
+faith|any|N|3|high|Amen.|Amén.|Amen|
+faith|any|N|4|med|We pray before eating too.|Nosotros también rezamos antes de comer.|We also pray before of eating|
+faith|any|N|4|med|We have icons at home.|En la casa tenemos íconos.|In the house we-have icons|
+faith|any|N|4|med|I have an icon of [saint].|Tengo un ícono de [santo].|I-have an icon of [saint]|
+faith|any|N|4|med|Faith is really important to me.|La fe es muy importante para mí.|The faith is very important for me|
+faith|any|N|4|med|I made a prayer app.|Hice una aplicación de oración.|I-made an application of prayer|
+faith|any|T|1|high|(you'll hear) God bless you.|Que Dios te bendiga.|That God you bless|Listen-only. Answer «Amén» or «Igualmente».
+faith|any|N|3|high|Likewise.|Igualmente.|Equally|
+faith|rina|U|4|high|Your blessing, Ms. Rina?|¿Me da la bendición?|To-me you-give the blessing?|Colombian custom: the young ask elders for a blessing. Ask Emily first if her family does it.
+@18
+faith|any|N|4|high|We're very similar.|Somos muy parecidos.|We-are very similar|
+faith|any|N|5|med|We have the same sacraments.|Tenemos los mismos sacramentos.|We-have the same sacraments|
+faith|any|N|5|med|The biggest difference is the Pope thing.|La diferencia más grande es lo del papa.|The difference most big is that of-the pope|Simple and calm. No debate needed.
+faith|any|N|5|med|We often celebrate Easter on a different date.|Muchas veces celebramos la Pascua en otra fecha.|Many times we-celebrate the Easter on another date|
+faith|any|N|4|high|We love the Virgin Mary a lot too.|Nosotros también queremos mucho a la Virgen.|We also love much to the Virgin|
+faith|any|N|4|med|We call her the Mother of God.|La llamamos la Madre de Dios.|Her we-call the Mother of God|Theotokos. Catholics say it too: common ground.
+faith|rina|U|4|high|Who's your favorite saint?|¿Cuál es su santo favorito?|Which is your saint favorite?|
+faith|any|N|4|med|My patron saint is [saint].|Mi santo patrón es [santo].|My saint patron is [saint]|
+faith|any|N|4|med|Saint Peter Claver lived in Cartagena, right?|San Pedro Claver vivió en Cartagena, ¿cierto?|Saint Peter Claver lived in Cartagena, right?|He served enslaved Africans in Cartagena. Locals are proud of him.
+faith|any|N|4|med|And the Virgen de la Candelaria, up on La Popa.|Y la Virgen de la Candelaria, allá en La Popa.|And the Virgin of the Candlemas, there on La Popa|Cartagena's patroness; her convent sits on the hill of La Popa.
+faith|any|N|4|med|Many Orthodox priests are married.|Muchos sacerdotes ortodoxos son casados.|Many priests Orthodox are married|
+faith|rina|U|4|med|I really respect your Church.|Respeto mucho su Iglesia.|I-respect much your Church|
+faith|any|N|4|med|We have more in common than it seems.|Tenemos más en común de lo que parece.|We-have more in common than what it-seems|
+faith|any|N|4|med|Not to argue, I just like talking about it.|No es para discutir; me gusta hablar de eso.|Not is for arguing; to-me pleases to-talk of that|
+faith|any|N|4|med|I light candles too.|Yo también prendo velas.|I also light candles|
+faith|any|N|4|med|We cross ourselves right to left.|Nos persignamos de derecha a izquierda.|Ourselves we-cross from right to left|
+faith|any|N|1|med|(you'll hear) the priest|el padre / el cura|the father / the priest|Listen-only. «Padre» = priest at church, dad at home.
+faith|rina|U|4|low|Pray for me.|Rece por mí.|Pray for me|«Reza por mí» with Emily.
+@19
+plans|any|N|4|high|I'm going to Italy in January.|En enero voy para Italia.|In January I-go for Italy|«Voy para» is how Colombians say it.
+plans|any|N|4|high|We're going to see Baye in Italy.|Vamos a ver a Baye en Italia.|We-go to see to Baye in Italy|
+plans|any|T|4|high|I'll call you later.|Te llamo más tarde.|You I-call more late|«La llamo» with Rina.
+plans|any|N|4|med|See you soon.|Nos vemos pronto.|Each-other we-see soon|
+plans|any|N|4|med|Should we do it this weekend?|¿Lo hacemos este fin de semana?|It we-do this end of week?|
+plans|any|N|4|med|I want to visit you all.|Quiero visitarlos.|I-want to-visit-you-all|
+plans|any|N|4|med|I'll be there at six.|Llego a las seis.|I-arrive at the six|
+plans|any|N|4|med|What time are we leaving?|¿A qué hora nos vamos?|At what hour ourselves we-go?|
+plans|any|N|4|med|Let's set it up first.|Cuadremos bien primero.|Let's-square well first|«Cuadrar» = arrange plans, very Colombian.
+plans|any|N|4|med|I'm going to try again.|Voy a intentarlo otra vez.|I-go to try-it another time|
+plans|any|N|4|med|Next time.|La próxima vez.|The next time|
+plans|any|N|4|med|Maybe tomorrow.|De pronto mañana.|Of sudden tomorrow|«De pronto» = maybe in Colombia.
+plans|any|N|4|med|I leave Saturday.|Me voy el sábado.|Myself I-go the Saturday|
+plans|any|N|4|low|I'll bring the games.|Yo llevo los juegos.|I carry the games|
+plans|any|N|4|med|I'm coming back, for sure.|Voy a volver, seguro.|I-go to return, sure|
+@20
+jokes|any|N|3|high|Just kidding!|¡Es en broma!|It-is in joke!|
+jokes|any|N|4|med|I'm just teasing.|Estoy mamando gallo.|I-am sucking rooster|Coastal for teasing. Proudly costeño, fine at a family table.
+jokes|any|N|3|high|No way, you're joking!|¡Mentira! ¿En serio?|Lie! In serious?|«¡Mentira!» = "no way!" here, not an accusation.
+jokes|any|N|3|med|Don't laugh at me!|¡No se rían de mí!|Not yourselves laugh of me!|
+jokes|any|N|3|med|My Spanish is terrible, I know.|Mi español está terrible, ya sé.|My Spanish is terrible, already I-know|
+jokes|any|N|4|med|I only know how to say "hola".|Solo sé decir «hola».|Only I-know to-say hola|
+jokes|any|N|4|med|I have the memory of a goldfish.|Tengo memoria de pez.|I-have memory of fish|
+jokes|any|T|3|med|You got me.|¡Me pillaste!|Me you-caught!|
+jokes|any|N|3|med|I'm dying!|¡Me muero!|Myself I-die!|For laughing.
+jokes|any|N|3|med|I can't stop laughing.|No puedo parar de reírme.|Not I-can stop of laughing-myself|
+jokes|any|N|3|med|That's me every time.|Ese soy yo siempre.|That am I always|
+jokes|any|N|3|med|Don't judge me.|No me juzguen.|Not me you-all-judge|
+jokes|any|N|3|med|I walked into that one.|Me la busqué.|Myself it I-searched|
+jokes|any|N|3|med|I deserved that, lol.|Me lo merezco, jaja.|Myself it I-deserve, haha|
+jokes|any|N|4|med|Okay, that was a good one.|Bueno, esa estuvo buena.|Good, that-one was good|
+jokes|cousins|T|4|med|You're messing with me, right?|Me estás mamando gallo, ¿cierto?|Me you-are teasing, right?|
+jokes|any|N|4|med|Realistically, I'm going to get lost.|Siendo realista, me voy a perder.|Being realistic, myself I-go to lose|
+jokes|any|N|4|med|Don't tell anyone I said that.|No le digan a nadie que dije eso.|Not to-them you-all-tell to nobody that I-said that|
+jokes|any|N|4|low|I'm a gringo, but one of the good ones.|Soy gringo, pero de los buenos.|I-am gringo, but of the good-ones|
+@21
+greet|any|N|3|high|Hello? (answering the phone)|¿Aló?|Hello?|How Colombians answer.
+greet|any|U|3|high|Can you hear me?|¿Me escucha?|Me you-hear?|
+greet|any|T|3|high|Can you hear me? (tú)|¿Me escuchas?|Me you-hear?|
+rescue|any|N|3|high|You're breaking up.|Se está cortando.|Itself is cutting|
+rescue|any|N|3|high|I can't hear well.|No se escucha bien.|Not itself hears well|Impersonal: no tú/usted to pick.
+rescue|any|T|3|high|I'll call you right back.|Ya te llamo.|Already you I-call|«Ya la llamo» with Rina.
+rescue|any|T|4|high|Can you text it to me?|¿Me lo escribes por WhatsApp?|To-me it you-write by WhatsApp?|
+rescue|any|U|4|high|Could you text it to me? (respectful)|¿Me lo escribe por WhatsApp?|To-me it you-write by WhatsApp?|
+greet|any|N|3|med|Hi, it's me.|Hola, soy yo.|Hello, am I|
+greet|rina|U|4|med|Can you talk right now?|¿Puede hablar ahorita?|You-can talk little-now?|
+greet|any|T|4|med|Hey, are you busy?|¿Estás ocupado?|You-are busy?|«Ocupada» to a woman.
+goodbye|any|T|3|med|Okay, I'll let you go.|Bueno, te dejo.|Good, you I-leave|Standard way to end a call.
+goodbye|rina|U|3|med|Okay, I'll let you go, Ms. Rina.|Bueno, la dejo, señora Rina.|Good, you I-leave, lady Rina|
+goodbye|any|N|3|med|Talk soon.|Hablamos.|We-talk|Colombian call closer.
+rescue|any|N|4|med|Let's switch to video, I understand better.|Pasemos a videollamada, que entiendo mejor.|Let's-pass to videocall, that I-understand better|
+greet|any|T|4|med|Say hi to everyone for me.|Me saludas a todos.|For-me you-greet to all|
+greet|rina|U|4|med|Say hi to everyone for me. (respectful)|Me saluda a todos, por favor.|For-me you-greet to all, please|
+@22
+plans|any|N|4|high|How was the flight?|¿Qué tal el vuelo?|What such the flight?|
+past|any|N|4|high|The flight was long, but good.|El vuelo fue largo, pero bien.|The flight was long, but well|
+plans|any|N|4|high|We're staying in Florence.|Nos quedamos en Florencia.|Ourselves we-stay in Florence|
+plans|baye|U|4|med|Had you been to Italy before?|¿Usted ya conocía Italia?|You already knew Italy?|«Conocer» a place = to have been there.
+plans|any|N|4|med|It's my first time in Italy.|Es mi primera vez en Italia.|It-is my first time in Italy|
+plans|any|N|4|med|I've got my passport.|Tengo el pasaporte.|I-have the passport|
+react|any|N|3|med|So beautiful!|¡Qué belleza!|What beauty!|
+react|any|N|3|med|This is gorgeous!|¡Qué lindo esto!|What pretty this!|
+plans|any|N|4|med|Where are we going today?|¿Para dónde vamos hoy?|For where we-go today?|
+plans|any|N|4|med|What time do we leave?|¿A qué hora salimos?|At what hour we-leave?|
+plans|any|T|4|med|I'll text you when I land.|Te escribo cuando aterrice.|You I-write when I-land|Subjunctive inside a chunk; learn it whole.
+plans|any|N|4|low|I've still got jet lag.|Todavía tengo jet lag.|Still I-have jet lag|
+plans|any|N|4|med|I'm so ready.|Estoy listo.|I-am ready|
+plans|any|N|4|low|Let's take a picture.|Tomémonos una foto.|Let's-take-ourselves a photo|
+plans|any|N|3|low|It's freezing!|¡Qué frío!|What cold!|Florence in January. Costeños suffer; joke about it.
+jokes|any|N|4|med|A costeño can't handle this cold!|¡Eche, un costeño no aguanta este frío!|Eche, a costeño not endures this cold!|
+@23
+respect|baye|U|3|high|Hi, Baye. Great to finally meet you.|Hola, Baye. Mucho gusto, por fin lo conozco.|Hello, Baye. Much pleasure, finally you I-know|
+respect|baye|N|3|high|It's an honor.|Es un honor.|It-is an honor|
+respect|baye|U|4|high|Emily talks about you a lot.|Emily habla mucho de usted.|Emily speaks much of you|
+respect|baye|N|4|high|How was the trip?|¿Cómo estuvo el viaje?|How was the trip?|
+respect|baye|U|4|high|How are you, Baye?|¿Cómo está, Baye?|How are-you, Baye?|
+respect|baye|N|4|high|Thank you for the invitation.|Gracias por la invitación.|Thanks for the invitation|
+respect|baye|U|4|high|Whatever you say, Baye.|Lo que usted diga, Baye.|What you say, Baye|Respect with a smile. Your Italy motto.
+respect|baye|U|4|high|I'll follow you.|Yo lo sigo.|I you follow|
+respect|baye|U|4|med|You're the boss here, lol.|Aquí manda usted, jaja.|Here commands you, haha|
+respect|baye|U|4|med|What do you recommend?|¿Qué me recomienda?|What to-me you-recommend?|
+respect|baye|N|4|med|My Spanish is basic, but I'm putting in the work.|Mi español es básico, pero le estoy poniendo ganas.|My Spanish is basic, but to-it I-am putting desire|«Ponerle ganas» = give it real effort. Fathers respect effort.
+respect|baye|U|5|high|Can I call you "tú"?|¿Puedo tutearlo?|Can-I tú-you?|Only if he seems to want closeness.
+respect|baye|T|1|med|(you'll hear) Don't call me "usted", you make me feel old!|¡No me trates de usted, que me haces sentir viejo!|Not me treat of usted, that me you-make feel old!|Listen-only. That's an invitation to tú. Laugh and switch.
+respect|baye|T|4|med|Okay, Baye, how are you? (after he invites tú)|Bueno, Baye, ¿cómo estás?|Good, Baye, how are-you?|
+respect|baye|N|4|high|I love Emily very much.|Yo quiero mucho a Emily.|I love much to Emily|«Querer» is right in front of her dad.
+respect|baye|N|5|med|I'm serious about her.|Voy en serio con ella.|I-go in serious with her|
+respect|baye|U|4|med|You have a beautiful family.|Tiene una familia muy bonita.|You-have a family very pretty|
+@24
+food|baye|U|4|high|What are you getting?|¿Usted qué va a pedir?|You what go to order?|
+food|any|N|4|high|I'll have the same.|Yo quiero lo mismo.|I want the same|
+food|baye|U|4|med|I'll order what you're having, Baye.|Pido lo mismo que usted, Baye.|I-order the same as you, Baye|
+food|any|N|4|med|The pasta here is amazing.|La pasta aquí está buenísima.|The pasta here is very-good|
+food|any|N|4|med|Better than Olive Garden, lol.|Mejor que Olive Garden, jaja.|Better than Olive Garden, haha|
+food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|
+food|rina|U|4|med|What's your favorite food from Cartagena?|¿Cuál es su comida favorita de Cartagena?|Which is your food favorite of Cartagena?|
+food|any|N|4|med|I want to try arepa de huevo.|Quiero probar la arepa de huevo.|I-want to-try the arepa of egg|
+food|any|N|4|low|I love patacones.|Me encantan los patacones.|To-me enchant the patacones|Fried green plantain.
+food|any|N|4|low|Coconut rice, fried fish... a dream.|Arroz con coco, pescado frito... un sueño.|Rice with coconut, fish fried... a dream|You'll hear «pescao».
+food|any|N|4|med|The check, please.|La cuenta, por favor.|The bill, please|
+food|baye|U|4|med|Let me pay.|Déjeme pagar a mí.|Let-me pay to me|Offer once. If Baye insists, thank him: «Gracias, muy amable».
+food|any|N|4|med|Thanks for the meal.|Gracias por la comida.|Thanks for the food|
+food|any|N|4|med|Coffee?|¿Un tintico?|A little-tinto?|«Tinto» = black coffee in Colombia, not wine.
+food|any|N|4|low|Real coffee, not the American kind.|Café de verdad, no el gringo.|Coffee of truth, not the gringo|
+@25
+opinion|any|N|5|med|Honestly, I think it's the same faith with different customs.|La verdad, creo que es la misma fe con costumbres distintas.|The truth, I-believe that it-is the same faith with customs different|
+opinion|any|N|5|med|I mean, we both love Christ.|O sea, los dos amamos a Cristo.|Or be, the two we-love to Christ|
+faith|any|N|5|med|The Catholic and Orthodox Churches were one for a thousand years.|La Iglesia católica y la ortodoxa fueron una sola por mil años.|The Church Catholic and the Orthodox were one only for thousand years|
+faith|any|N|5|low|I pray the Jesus Prayer.|Rezo la oración de Jesús.|I-pray the prayer of Jesus|
+faith|any|N|5|low|"Lord Jesus Christ, Son of God, have mercy on me."|«Señor Jesucristo, Hijo de Dios, ten piedad de mí.»|Lord Jesus-Christ, Son of God, have mercy of me|
+faith|rina|U|4|med|Do you pray the rosary?|¿Usted reza el rosario?|You pray the rosary?|
+faith|any|N|4|low|Emily and I pray together.|Emily y yo rezamos juntos.|Emily and I we-pray together|Only if true for you two.
+music|any|N|5|low|My music is calm, for studying or resting.|Mi música es tranquila, para estudiar o descansar.|My music is calm, for studying or resting|
+music|any|N|5|low|I make it all on my computer.|La hago toda en el computador.|It I-make all on the computer|«Computador» in Colombia, never «ordenador».
+opinion|any|N|5|med|Realistically, I need a year to speak well.|Siendo realista, me falta un año pa' hablar bien.|Being realistic, to-me lacks a year for to-speak well|
+opinion|any|N|5|med|I mean, it's hard, but I'm enjoying it.|O sea, es difícil, pero lo estoy disfrutando.|Or be, it-is hard, but it I-am enjoying|
+opinion|any|N|4|med|I think the same.|Pienso igual.|I-think equal|
+opinion|any|N|4|med|That's true.|Eso es verdad.|That is truth|
+opinion|any|N|5|low|I see it a little differently.|Yo lo veo un poquito distinto.|I it see a little-bit different|
+opinion|any|U|5|low|Good question. Let me think.|Buena pregunta. Déjeme pensar.|Good question. Let-me think|
+@26
+respect|baye|N|4|high|To the family!|¡Por la familia!|For the family!|
+respect|any|N|4|high|Cheers! To Emily!|¡Salud! ¡Por Emily!|Health! For Emily!|
+respect|baye|N|5|high|Thank you for having me. It means a lot to me.|Gracias por recibirme. Significa mucho para mí.|Thanks for receiving-me. It-means much for me|
+respect|baye|N|5|med|I'd like to make a toast.|Quiero hacer un brindis.|I-want to-make a toast|
+respect|baye|N|5|med|To many more trips together.|Por muchos viajes más juntos.|For many trips more together|
+respect|any|N|4|med|God bless this family.|Que Dios bendiga a esta familia.|That God bless to this family|
+respect|any|N|4|high|Thank you, really.|Gracias, de verdad.|Thanks, of truth|
+respect|baye|U|4|med|I really appreciate it.|Se lo agradezco mucho.|To-you it I-thank much|
+respect|tari|T|4|med|I appreciate it, bro.|Te lo agradezco, mi llave.|To-you it I-thank, my key|«Mi llave» = coastal "bro". For Tari.
+feelings|tari|N|4|med|Thanks for looking out for me, Tari.|Gracias por cuidarme, Tari.|Thanks for caring-me, Tari|
+respect|any|N|4|med|It was an honor.|Fue un honor.|It-was an honor|
+feelings|any|N|4|med|This trip made me happy.|Este viaje me hizo feliz.|This trip me made happy|
+feelings|any|N|4|med|I'm so glad I came.|Qué bueno que vine.|How good that I-came|
+feelings|any|N|4|med|I feel part of the family.|Me siento parte de la familia.|Myself I-feel part of the family|
+@27
+rescue|any|N|4|high|Good question... I don't know how to say it yet.|Buena pregunta... todavía no sé cómo decirlo.|Good question... still not I-know how to-say-it|
+rescue|any|N|4|high|I don't know how to say it, but...|No sé cómo decirlo, pero...|Not I-know how to-say-it, but...|Then use simple words, gestures, or English nouns.
+rescue|any|N|4|high|Is it like...?|¿Es como...?|Is-it like...?|
+rescue|any|N|4|high|I more or less got it.|Más o menos entendí.|More or less I-understood|
+rescue|any|N|4|high|So you mean...?|¿O sea que...?|Or be that...?|Repeat back what you caught. Shows you're following.
+rescue|any|U|4|high|Can you explain it another way?|¿Me lo explica de otra forma?|To-me it you-explain of another form?|
+rescue|emily|T|4|high|Emily, help me out?|Emily, ¿me ayudas?|Emily, me you-help?|
+rescue|emily|N|4|high|Babe, what did he say?|Amor, ¿qué dijo?|Love, what he-said?|
+rescue|any|N|4|med|Sorry, I got lost.|Perdón, me perdí.|Sorry, myself I-lost|
+rescue|any|N|4|med|Wait, wait, one at a time, lol.|Espérense, uno por uno, jaja.|Wait-yourselves, one by one, haha|Plural command to the whole table.
+rescue|any|N|4|med|In English it's [word]. In Spanish?|En inglés es [palabra]. ¿Y en español?|In English is [word]. And in Spanish?|
+rescue|any|T|4|med|Let me try again.|Déjame intentar otra vez.|Let-me try another time|
+rescue|any|N|4|med|Did I say it right?|¿Lo dije bien?|It I-said well?|
+rescue|any|N|3|high|Sorry? / Huh?|¿Cómo?|How?|Polite "huh?". A bare «¿Qué?» can sound rude.
+rescue|any|N|4|med|It's on the tip of my tongue.|La tengo en la punta de la lengua.|It I-have on the tip of the tongue|
+rescue|any|T|4|med|I'm listening, keep going.|Te escucho, sigue.|You I-listen, continue|
+@28
+greet|rina|U|4|high|Hello, Ms. Rina, it's [name]. How are you?|Aló, señora Rina, habla [nombre]. ¿Cómo está?|Hello, lady Rina, speaks [name]. How are-you?|«Habla X» = "X speaking".
+greet|baye|U|4|med|Hi, Baye, how are you? How's everything there?|Hola, Baye, ¿cómo está? ¿Cómo va todo por allá?|Hello, Baye, how are-you? How goes all over there?|
+plans|any|N|4|med|Emily's here with me.|Emily está aquí conmigo.|Emily is here with-me|
+plans|rina|U|4|med|We'll call you tomorrow.|Mañana la llamamos.|Tomorrow you we-call|«La» = usted (Rina).
+greet|any|U|4|med|Did you get my message?|¿Le llegó mi mensaje?|To-you arrived my message?|
+greet|any|U|4|med|I'll send you the photos.|Le mando las fotos.|To-you I-send the photos|
+rescue|any|N|4|med|The signal's bad.|La señal está mala.|The signal is bad|
+greet|any|N|4|med|We're all good here.|Aquí estamos todos bien.|Here we-are all well|
+greet|any|U|4|med|I'll pass you to Emily.|Le paso a Emily.|To-you I-pass to Emily|
+feelings|rina|U|4|med|We miss you.|La extrañamos.|You we-miss|
+goodbye|any|U|3|med|Take care.|Cuídese.|Care-yourself|
+goodbye|any|T|3|med|Take care. (tú)|Cuídate.|Care-yourself|
+goodbye|any|U|3|med|Have a good night.|Que pase buena noche.|That you-pass good night|«Que pases buena noche» with tú.
+goodbye|any|U|3|med|Rest well.|Que descanse.|That you-rest|The most Colombian goodnight. «Que descanses» with tú.
+@29
+goodbye|any|N|2|high|Bye!|¡Chao!|Ciao!|
+goodbye|any|N|3|high|See you.|Nos vemos.|Each-other we-see|
+goodbye|any|N|3|high|See you tomorrow.|Hasta mañana.|Until tomorrow|
+goodbye|any|N|3|high|Talk to you soon.|Hablamos pronto.|We-talk soon|
+goodbye|any|N|3|med|I've got to go.|Me tengo que ir.|Myself I-have that go|
+goodbye|any|N|4|med|So lovely seeing you all.|Qué rico verlos.|How rich to-see-you-all|«Qué rico» = how lovely, very Colombian.
+goodbye|emily|T|3|high|Love you, bye!|Te amo, chao.|You I-love, bye|
+goodbye|any|N|4|med|Have a good trip.|Buen viaje.|Good trip|
+goodbye|any|T|4|med|Take good care, okay?|Cuídate mucho, ¿oíste?|Care-yourself much, you-heard?|«¿Oíste?» is the costeño "okay?".
+goodbye|any|N|4|med|See you in Florida!|¡Nos vemos en la Florida!|Each-other we-see in the Florida!|Colombians often say «la Florida».
+goodbye|any|N|4|med|God bless you all.|Que Dios los bendiga.|That God you-all bless|
+goodbye|any|N|4|med|Thanks for today, it was great.|Gracias por hoy, estuvo muy bueno.|Thanks for today, it-was very good|
+goodbye|baye|U|5|high|Baye, thank you for everything. I hope to see you soon.|Baye, gracias por todo. Espero verlo pronto.|Baye, thanks for all. I-hope to-see-you soon|
+goodbye|baye|N|5|med|Don't worry, Baye, I'll take care of her.|Tranquilo, Baye, yo se la cuido.|Calm, Baye, I to-you her care|«Se la cuido» = I'll look after her for you. Very Colombian, very warm.
+goodbye|any|T|3|med|Say bye to everyone for me.|Despídeme de todos.|Farewell-me of all|
+@30
+about-me|any|N|5|med|I'm in the Air Force, I make music, and I'm learning Spanish for you all.|Estoy en la Fuerza Aérea, hago música y estoy aprendiendo español por ustedes.|I-am in the Air Force, I-make music and I-am learning Spanish for you-all|
+ask-back|any|U|5|med|And you, what do you do?|¿Y usted a qué se dedica?|And you to what yourself dedicate?|For new people at the table.
+past|any|N|5|med|Yesterday we walked all over Florence.|Ayer caminamos por toda Florencia.|Yesterday we-walked through all Florence|
+plans|any|N|5|med|Next time, Cartagena.|La próxima, Cartagena.|The next, Cartagena|
+react|any|N|5|med|I mean, realistically, it was the best trip of my life.|O sea, siendo realista, fue el mejor viaje de mi vida.|Or be, being realistic, it-was the best trip of my life|
+opinion|any|N|5|med|Facts: the food was better than back home.|¡Así es! La comida estuvo mejor que en mi tierra.|Thus it-is! The food was better than in my land|
+feelings|any|N|5|med|I was nervous at first, but now I feel at home.|Al principio estaba nervioso, pero ahora me siento en casa.|At-the start I-was nervous, but now myself I-feel at home|
+emily|emily|N|5|med|Babe, did I do okay?|Amor, ¿lo hice bien?|Love, it I-did well?|
+emily|emily|N|5|med|Thanks for being so patient with me.|Gracias por la paciencia conmigo.|Thanks for the patience with-me|
+feelings|any|N|5|med|Thank you for being patient with my Spanish.|Gracias por la paciencia con mi español.|Thanks for the patience with my Spanish|
+plans|any|U|5|med|Next time I'll speak better, I promise you.|La próxima vez hablo mejor, se lo prometo.|The next time I-speak better, to-you it I-promise|
+jokes|any|N|5|med|Next year: full costeño. Eche!|El otro año, costeño completo. ¡Eche!|The other year, costeño complete. Eche!|«El otro año» = next year in Colombia.

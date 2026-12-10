@@ -1,0 +1,615 @@
+{
+ "model": "eleven_v4",
+ "batch": "v124",
+ "generated": "2026-12-10",
+ "entries": {
+  "¡Ay, mijo, llegaste! ¿Cómo estás?": {
+   "file": "F001.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 1,
+   "week": 1
+  },
+  "¿Cómo te fue en el viaje?": {
+   "file": "F002.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 1,
+   "week": 1
+  },
+  "¿Y cómo va todo? ¿El trabajo?": {
+   "file": "F003.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 1,
+   "week": 1
+  },
+  "¡Ajá! ¿Y entonces? ¿Qué más?": {
+   "file": "F004.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 1,
+   "week": 1
+  },
+  "¡Estás más flaco! ¿Allá no te dan de comer?": {
+   "file": "F005.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 1,
+   "week": 1
+  },
+  "¿Y ya aprendiste español o qué?": {
+   "file": "F006.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 1,
+   "week": 1
+  },
+  "¿Ya comiste?": {
+   "file": "F007.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 4,
+   "week": 1
+  },
+  "¿Quieres más?": {
+   "file": "F008.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 4,
+   "week": 1
+  },
+  "¿Te gustó?": {
+   "file": "F009.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 4,
+   "week": 1
+  },
+  "¿Y allá qué comen?": {
+   "file": "F010.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 4,
+   "week": 1
+  },
+  "¡Pero si no comiste nada! ¡Come, mijo!": {
+   "file": "F011.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 4,
+   "week": 1
+  },
+  "¿Te pica? ¿Le pongo ají?": {
+   "file": "F012.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 4,
+   "week": 1
+  },
+  "¿Y cómo conociste a Emily?": {
+   "file": "F013.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 5,
+   "week": 1
+  },
+  "¿Hace cuánto están juntos?": {
+   "file": "F014.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 5,
+   "week": 1
+  },
+  "¿Y qué te gusta de ella?": {
+   "file": "F015.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 5,
+   "week": 1
+  },
+  "¿Tú quieres a mi hija?": {
+   "file": "F016.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 5,
+   "week": 1
+  },
+  "¿Y para cuándo la boda?": {
+   "file": "F017.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 5,
+   "week": 1
+  },
+  "Emily es brava, ¿cierto?": {
+   "file": "F018.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 5,
+   "week": 1
+  },
+  "¡Qué calor el de hoy!": {
+   "file": "F019.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 8,
+   "week": 2
+  },
+  "¿Y allá cómo está el clima?": {
+   "file": "F020.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 8,
+   "week": 2
+  },
+  "¿Viste el partido de Colombia?": {
+   "file": "F021.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 8,
+   "week": 2
+  },
+  "¿Y ese celular?": {
+   "file": "F022.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 8,
+   "week": 2
+  },
+  "¿Y tú juegas fútbol?": {
+   "file": "F023.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 8,
+   "week": 2
+  },
+  "Emily dice que tú haces música.": {
+   "file": "F024.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 11,
+   "week": 2
+  },
+  "¿Qué tipo de música?": {
+   "file": "F025.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 11,
+   "week": 2
+  },
+  "¿Y te gusta la champeta?": {
+   "file": "F026.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 11,
+   "week": 2
+  },
+  "¡Ponnos una canción tuya!": {
+   "file": "F027.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 11,
+   "week": 2
+  },
+  "¡Párate a bailar!": {
+   "file": "F028.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 11,
+   "week": 2
+  },
+  "¿Conoces a Joe Arroyo?": {
+   "file": "F029.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 11,
+   "week": 2
+  },
+  "¿Y tú cantas?": {
+   "file": "F030.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Orozco (cousins)",
+   "who": "cousins",
+   "day": 11,
+   "week": 2
+  },
+  "¿Y tú en qué trabajas?": {
+   "file": "F031.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 12,
+   "week": 2
+  },
+  "¿Y qué haces allá?": {
+   "file": "F032.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 12,
+   "week": 2
+  },
+  "¿Trabajas mucho, mijo?": {
+   "file": "F033.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 12,
+   "week": 2
+  },
+  "¿Igual que Tari?": {
+   "file": "F034.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 12,
+   "week": 2
+  },
+  "¿Y te pueden mandar lejos?": {
+   "file": "F035.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 12,
+   "week": 2
+  },
+  "¿Y eso no es peligroso?": {
+   "file": "F036.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 12,
+   "week": 2
+  },
+  "Mijo, tú que sabes de computadores, ¿me ayudas con el celular?": {
+   "file": "F037.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 12,
+   "week": 2
+  },
+  "¿Y tu familia dónde vive?": {
+   "file": "F038.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 13,
+   "week": 2
+  },
+  "¿Tienes hermanos?": {
+   "file": "F039.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 13,
+   "week": 2
+  },
+  "¿Y tu mamá cómo está?": {
+   "file": "F040.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 13,
+   "week": 2
+  },
+  "¿Les has contado de nosotros?": {
+   "file": "F041.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 13,
+   "week": 2
+  },
+  "¿Y tu familia es católica también?": {
+   "file": "F042.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 13,
+   "week": 2
+  },
+  "¿Cuándo los traes para conocerlos?": {
+   "file": "F043.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 13,
+   "week": 2
+  },
+  "¿Qué vas a hacer mañana?": {
+   "file": "F044.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 15,
+   "week": 3
+  },
+  "¿Vienes el domingo?": {
+   "file": "F045.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Cousins",
+   "who": "cousins",
+   "day": 15,
+   "week": 3
+  },
+  "¿Nos vemos en diciembre?": {
+   "file": "F046.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 15,
+   "week": 3
+  },
+  "¿Cuándo vuelves?": {
+   "file": "F047.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 15,
+   "week": 3
+  },
+  "Ahorita salimos.": {
+   "file": "F048.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 15,
+   "week": 3
+  },
+  "Vamos para donde la tía Tachi, ¿vienes?": {
+   "file": "F049.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Cousins",
+   "who": "cousins",
+   "day": 15,
+   "week": 3
+  },
+  "Ay, mijo, cambiamos el plan.": {
+   "file": "F050.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 15,
+   "week": 3
+  },
+  "Emily dice que eres ortodoxo. ¿Eso qué es?": {
+   "file": "F051.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 17,
+   "week": 3
+  },
+  "¿Y es muy distinto a ser católico?": {
+   "file": "F052.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 17,
+   "week": 3
+  },
+  "¿Ustedes creen en la Virgen?": {
+   "file": "F053.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 17,
+   "week": 3
+  },
+  "¿Y tienen santos?": {
+   "file": "F054.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 17,
+   "week": 3
+  },
+  "¿Quieres bendecir la mesa?": {
+   "file": "F055.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 17,
+   "week": 3
+  },
+  "¿Y un ortodoxo se puede casar con una católica?": {
+   "file": "F056.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 17,
+   "week": 3
+  },
+  "¿Y por qué no eres católico?": {
+   "file": "F057.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 17,
+   "week": 3
+  },
+  "¿Ustedes celebran la Navidad el 7 de enero?": {
+   "file": "F058.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 17,
+   "week": 3
+  },
+  "¿Cuándo te vas para Italia?": {
+   "file": "F059.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 19,
+   "week": 3
+  },
+  "¿Con quién vas?": {
+   "file": "F060.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 19,
+   "week": 3
+  },
+  "¿Ya conocías Italia?": {
+   "file": "F061.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 19,
+   "week": 3
+  },
+  "¿Y qué vas a hacer allá?": {
+   "file": "F062.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Cousins",
+   "who": "cousins",
+   "day": 19,
+   "week": 3
+  },
+  "¿Y ya tienes el pasaporte listo?": {
+   "file": "F063.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 19,
+   "week": 3
+  },
+  "Allá en enero hace un frío tremendo, ¿sabías?": {
+   "file": "F064.mp3",
+   "voice": "aYQAm4rWuigkeuRA5i92",
+   "voice_name": "Tachi",
+   "who": "tachi",
+   "day": 19,
+   "week": 3
+  },
+  "¿Y cuándo vienes a Cartagena?": {
+   "file": "F065.mp3",
+   "voice": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "Cousins",
+   "who": "cousins",
+   "day": 19,
+   "week": 3
+  },
+  "¿Aló? ¿Quién habla?": {
+   "file": "F066.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 21,
+   "week": 3
+  },
+  "¡Ay, mijo! ¿Cómo estás? ¿Y Emily?": {
+   "file": "F067.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 21,
+   "week": 3
+  },
+  "¿Cuándo vienen?": {
+   "file": "F068.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 21,
+   "week": 3
+  },
+  "Bueno, mijo, te dejo. Cuídate.": {
+   "file": "F069.mp3",
+   "voice": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "Rina",
+   "who": "rina",
+   "day": 21,
+   "week": 3
+  },
+  "¡Por fin! Mucho gusto. Emily me ha hablado mucho de ti.": {
+   "file": "F070.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "¿Cómo estuvo el viaje?": {
+   "file": "F071.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "¿Qué quieres comer? Aquí hay de todo.": {
+   "file": "F072.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "¡Salud! ¿Quieres decir algo?": {
+   "file": "F073.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "Bueno, mijo, cuídamela.": {
+   "file": "F074.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "Trátame de tú, hombre, que somos familia.": {
+   "file": "F075.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  },
+  "¿Y cuáles son tus intenciones con mi hija?": {
+   "file": "F076.mp3",
+   "voice": "XcXHoiygRdQvgfZ3z16a",
+   "voice_name": "Baye",
+   "who": "baye",
+   "day": 23,
+   "week": 4
+  }
+ }
+}

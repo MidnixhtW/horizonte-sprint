@@ -42,7 +42,7 @@ const ymd=t=>{try{if(typeof iso==="function")return iso(new Date(t))}catch(_){}c
 function planted(){const p=S(),t=td(),ids={};try{const sn=p.sn||{};Object.keys(sn).forEach(k=>{if(sn[k]&&ymd(sn[k])===t)ids[k]=1})}catch(_){}
   if(p.pt&&p.pt.d===t)Object.keys(p.pt.ids||{}).forEach(k=>{ids[k]=1});return Object.keys(ids).length}
 function note(k,id,ok,owned){const P=S().pl[k];if(ok&&!owned&&id){const p=S();if(!p.pt||p.pt.d!==td())p.pt={d:td(),ids:{}};p.pt.ids[id]=1}P.n++;if(ok)P.ok++;P.h.push(ok?1:0);if(P.h.length>60)P.h.shift();if(ok&&owned&&id&&!P.own[id])P.own[id]=td()}
-function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj):/.test(String(e.id)))return;   /* s122 fix 2: module answers count once, through their p122 events */
+function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj|cp):/.test(String(e.id)))return;   /* s122 fix 2: module answers count once, through their p122 events */
   const id=String(e.id),k=e.kind||"cold",ok=!!e.ok,old=age(id)>12e5,mem=old&&(k==="cold"||k==="audio"||k==="prod");
   const txt=id.replace(/^[a-z0-9]+[:|]/i,"");
   if(k==="audio")note("oido",id,ok,ok);
