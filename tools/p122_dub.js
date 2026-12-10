@@ -7,7 +7,7 @@
       or right after the clip), then he rates himself. He just heard it, so it reports kind "recent" (or "help" after a wrong pick).
    2. Doblaje de memoria (per line, on a later day than its first dub): the NPC clip plays, his line is hidden, he says it from
       memory, 👁 Revelar shows and plays it, he rates himself: ✅ "prod", 🟡 Casi = FSRS Hard on "pb:key:i" + kind "help".
-   A reel is 5 takes and ends with a recap ("Toma perfecta ×N"). No timers; a miss shows and plays the line again and the take
+   A reel is up to 5 takes (fewer when fewer lines are open) and ends with a recap ("Toma perfecta ×N"). No timers; a miss shows and plays the line again and the take
    still counts toward the reel (same progress). State: st.p122.dub. Test hook: window.HZp122_dub_test. */
 (function(){
 const R5=5,KEYS="abcd";
@@ -55,7 +55,7 @@ function djReport(x,v,mem,helped){const id="dj:"+x.id,ok=v>=1;
   /* the shared answer hook has no FSRS card for "dj:" ids; memory takes review the line's production card ("pb:", shared with
      🎙 Dilo de memoria) directly, unless the hook already mapped this id to a card */
   if(mem&&!djLastKey[id]){try{window.HZfsrs120&&HZfsrs120.grade("pb:"+x.key+":"+x.i,v===2?3:v===1?2:1)}catch(_){}}
-  try{window.HZbus&&HZbus.emit("p122",{mod:"dub",pillar:"flujo",ok,ms:null,said:true,chunk:x.line,dialect:"costeno"})}catch(_){}
+  try{window.HZbus&&HZbus.emit("p122",{mod:"dub",pillar:"flujo",ok,ms:null,said:!!mem,chunk:x.line,dialect:"costeno"})}catch(_){}
   const l=djRec(x.id),t=djToday();if(!l.d0)l.d0=t;l.n++;if(v===2)l.ok++;if(mem){l.m=t;if(v===2)l.mn++}djSave();return{id,ok,kind}}
 
 /* ---------- reel ---------- */
@@ -63,8 +63,7 @@ let RL=null;
 function djShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function djNewReel(mode){const all=djLines();let q;
   if(mode==="mem"){q=djShuffle(djMemList()).slice(0,R5)}
-  else{const by=all.slice().sort((a,b)=>(djRec(a.id).n-djRec(b.id).n)||(Math.random()-.5));q=[];
-    for(let k=0;q.length<R5&&by.length;k++)q.push(by[k%by.length])}   /* fewer lines than 5: retakes fill the reel */
+  else{const by=all.slice().sort((a,b)=>(djRec(a.id).n-djRec(b.id).n)||(Math.random()-.5));q=by.slice(0,Math.max(1,Math.min(R5,by.length)))}   /* reel = min(5, lines available), never the same line repeated to pad it */
   return{mode,q,t:0,phase:"npc",res:[],pick:null,wrong:0,pl:-1,order:null}}
 function djStart(mode){const r=djNewReel(mode);if(!r.q.length)return openScreen(djHome);RL=r;openScreen(djTake)}
 function djBack(){RL=null;try{if(typeof window.HZparcheHub==="function")return window.HZparcheHub()}catch(_){}toWorld()}
@@ -80,7 +79,7 @@ const RATE=[[2,"✅ Lo dije","I said it"],[1,"🟡 Casi","Close"],[0,"💭 No me
 
 /* ---------- screens ---------- */
 function djFocus(sel){setTimeout(()=>{try{const f=view.querySelector(sel);if(f)f.focus()}catch(_){}},80)}
-function djHead(title){return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="djx">◀ Volver</button></div>`}
+function djHead(title){return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="djx" data-back="1">◀ Volver</button></div>`}
 function djWireX(){const b=document.getElementById("djx");if(b)b.onclick=()=>{if(RL&&RL.phase!=="end"&&RL.q.length){RL=null;openScreen(djHome)}else djBack()}}
 function djHome(){djCss();RL=null;const all=djLines(),mem=djMemList(),d=DJ();
   view.innerHTML=`<div class="stack e108" id="dj122">${djHead("🎬 Doblaje")}

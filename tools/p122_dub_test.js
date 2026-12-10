@@ -21,7 +21,7 @@ T.start("script");let r=T.reel();assert.strictEqual(r.q.length,5);
 for(let t=0;t<5;t++){const x=r.q[t];T.pick(x.ch.indexOf(x.c));assert.strictEqual(r.phase,"line");T.dub();T.rate(t===4?0:2);if(t===4){assert.strictEqual(r.phase,"miss");T.next()}}
 assert.strictEqual(r.res.filter(o=>o.v===2).length,4);
 assert(calls.every(c=>c[0].startsWith("dj:")&&c[1]===1&&c[3]==="recent"&&c[4]===0));assert.strictEqual(calls[4][2],false);
-assert(emits.filter(e=>e[0]==="p122").every(e=>e[1].mod==="dub"&&e[1].pillar==="flujo"&&e[1].said&&e[1].dialect==="costeno"&&e[1].chunk));
+assert(emits.filter(e=>e[0]==="p122").every(e=>e[1].mod==="dub"&&e[1].pillar==="flujo"&&e[1].said===false&&e[1].dialect==="costeno"&&e[1].chunk)); /* s122 fix 8: script dubs are not memory */
 assert.strictEqual(grades.length,0,"script mode never grades FSRS directly");
 assert.strictEqual(T.state().reels,1);assert.strictEqual(T.state().perfect,4);
 /* wrong pick -> help, still a take */

@@ -40,7 +40,7 @@ ok(ans.length===res.n&&ans.every(a=>a[0].startsWith("sr:4:")&&a[1]===3&&a[3]==="
 ok(ev.filter(e=>e[0]==="p122"&&e[1].pillar==="oido").length===res.n,"oido evidence each turn");
 ok(ev.some(e=>e[0]==="p122boss"&&e[1].rank===4&&e[1].won===true),"p122boss emitted");
 console.log("calle events:",ev.filter(e=>e[0]==="p122"&&e[1].pillar==="calle").length,"of",res.n);
-res=T.sim(2,[0,1]);ok(!res.won,"half right loses");ok(G.st.p122.boss.tries[2]===1,"tries saved");ok(!G.st.p122.boss.won[2],"loss not saved as win");
+res=T.sim(2,[0,1]);ok(!res.won,"half right loses");ok(G.st.p122.bossx.tries[2]===1,"tries saved");ok(!G.st.p122.bossx.won[2]&&!(G.st.p122.boss||{}).tries,"loss not saved as win");
 ok(T.need(6)===5&&T.need(7)===5&&T.need(8)===6,"70% thresholds");
 G.HZparche122={state:()=>({rank:2,fp:250,bossReady:[1,2,3],bossWon:{1:"2026-12-01"}})};ok(T.status(1)==="won"&&T.status(3)==="ready"&&T.status(5)==="locked","core state");
 console.log(fails?fails+" FAILED":"all checks passed","xp",xp);process.exitCode=fails?1:0;

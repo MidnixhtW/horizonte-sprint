@@ -68,7 +68,7 @@ The hub (built by the lead) lists modules, and El Director may call `open()`. Ke
 | 6 | Mamador de gallo | 750–899 |
 | 7 | Hijo de La Heroica | 900–1000 |
 
-Content levels L1–L5 map to Mochilero, De la casa, Costeño adoptivo, Mamador de gallo, Hijo de La Heroica. (The pillar key stays `flujo`; its on-screen name is «Soltura».)
+Content levels L1–L5 map to Recién llegado (L1), Mi llave (L2), Costeño adoptivo (L3), Mamador de gallo (L4) and Hijo de La Heroica (L5): the same names fx122 writes over the old level labels. (The pillar key stays `flujo`; its on-screen name is «Soltura».)
 
 ## Return to the lead
 - A summary under 300 words: what the module does and how it plays;

@@ -123,8 +123,8 @@ function css(){if(document.getElementById("bc122css"))return;const s=document.cr
 #bc-root .bc-fb{font-size:15px}`;document.head.appendChild(s)}
 
 /* ---------- screen plumbing ---------- */
-const BC={ph:"home",q:[],i:0,sess:[],chk:[],ci:0,kind:"recent",t0:0,picked:null,pen:false,col:0,drew:false};
-const head=(title,id)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="${id||"bcBack"}">◀ Volver</button></div>`;
+const BC={ph:"home",q:[],i:0,sess:[],dr:[],chk:[],ci:0,kind:"recent",t0:0,picked:null,pen:false,col:0,drew:false};
+const head=(title,id)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="${id||"bcBack"}" data-back="1">◀ Volver</button></div>`;
 function focusFirst(sel){setTimeout(()=>{try{const b=view.querySelector(sel||"#bc-root .btn.gold:not([disabled]),#bc-root .opt:not([disabled]),#bc-root button:not([disabled])");b&&b.focus()}catch(_){}},80)}
 function leave(){penStop();BC.ph="home";
   for(const n of ["HZparcheHub","HZparche","HZparcheOpen"])if(typeof window[n]==="function"){try{window[n]();return}catch(_){}}
@@ -137,23 +137,23 @@ function go(ph){BC.ph=ph;render()}
 function rHome(){const q=toDraw(),due=dueChecks(),n=S().d.length,c=candidates();
   const src=c.real?"Palabras que se te resisten: las que olvidaste dos veces o más, y las que fallaste en la Libreta.":"Todavía no hay palabras difíciles. Empieza con doce palabras clave de la Costa.";
   const srcEn=c.real?"Words that keep slipping: forgotten twice or more, or fumbled in the Libreta.":"No stubborn words yet. Start with twelve key Costeño words.";
-  view.innerHTML=`<div class="stack e108" id="bc-root">${head("✏️ Boceto")}
+  view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("✏️ Boceto")}
    <div class="win stack"><div>Dibuja una palabra y se te queda. No tienes que dibujar bien: un garabato sirve.</div>
     <div class="small muted hz-nogl">Draw a word and it sticks. It doesn't have to be good: a scribble works.</div></div>
    <div class="win stack"><div class="lbl">✏️ Por dibujar · To draw: ${q.length}</div><div class="small">${E(src)}</div><div class="small muted hz-nogl">${E(srcEn)}</div>
     ${q.length?`<div class="small" lang="es">${q.slice(0,8).map(x=>"«"+E(hookFor(x.w).es)+"»").join(" · ")}${q.length>8?" …":""}</div>`:""}
     ${q.length?`<button class="btn gold wide" id="bcGo">✏️ Dibujar ${Math.min(ROUND,q.length)} palabra${Math.min(ROUND,q.length)>1?"s":""}</button>`:`<div class="small muted">Nada por dibujar ahora. <span class="hz-nogl">Nothing to draw right now.</span></div>`}</div>
    <div class="win stack"><div class="lbl">🔁 Repaso · Check: ${due.length}</div>
-    ${due.length?`<div class="small">Tus dibujos de otros días te esperan. Elige la palabra que va con cada uno.</div><div class="small muted hz-nogl">Your doodles from earlier days. Pick the word that goes with each.</div><button class="btn wide" id="bcChk">🔁 Repasar ${due.length}</button>`:`<div class="small muted">Vuelve otro día: el repaso llega mañana. <span class="hz-nogl">Come back another day for the check.</span></div>`}</div>
+    ${due.length?`<div class="small">Tus dibujos de otros días te esperan. Elige la palabra que va con cada uno.</div><div class="small muted hz-nogl">Your doodles from earlier days. Pick the word that goes with each.</div><button class="btn wide" id="bcChk">🔁 Repasar ${due.length}</button>`:`<div class="small muted">Repaso rápido ahora; el de memoria llega mañana. <span class="hz-nogl">Quick check right after you draw; the from-memory check comes tomorrow.</span></div>`}</div>
    <button class="btn wide" id="bcAlb">📒 Tu cuaderno de bocetos (${n}/${MAXD})</button></div>`;
-  const g=document.getElementById("bcGo");if(g)g.onclick=()=>{BC.q=q.slice(0,ROUND).map(x=>x.w);BC.i=0;BC.sess=[];go("draw")};
+  const g=document.getElementById("bcGo");if(g)g.onclick=()=>{BC.q=q.slice(0,ROUND).map(x=>x.w);BC.i=0;BC.sess=[];BC.dr=[];go("draw")};
   const k=document.getElementById("bcChk");if(k)k.onclick=()=>startCheck(due,"cold");
   document.getElementById("bcAlb").onclick=()=>go("album");focusFirst()}
 
 /* ---------- hook card + doodle pad ---------- */
 function rDraw(){const w=BC.q[BC.i];if(!w){if(BC.sess.length)return startCheck(BC.sess.slice(),"recent");return go("home")}
   const h=hookFor(w);BC.drew=false;
-  view.innerHTML=`<div class="stack e108" id="bc-root">${head("✏️ Boceto · "+(BC.i+1)+"/"+BC.q.length)}
+  view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("✏️ Boceto · "+(BC.i+1)+"/"+BC.q.length)}
    <div class="win stack"><div class="bc-hook">${h.pic}<div class="stack" style="gap:4px"><div class="bc-word" lang="es">${E(h.es)}</div><div class="small muted hz-nogl">${E(h.en)}</div></div></div>
     ${h.kw?`<div class="bc-kw hz-nogl">🔊 Suena como <b>${E(h.kw)}</b>: ${E(h.scene)}</div><div class="small muted hz-nogl">Sounds like ${E(h.kw)}. Picture it, then draw it your way.</div>`:`<div class="small muted hz-nogl">Draw what it means to you: a person, a place, a joke.</div>`}
     ${h.line?`<div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bcPlay">▶ Escuchar</button><span lang="es">«${E(h.line)}»</span></div>`:""}</div>
@@ -171,7 +171,7 @@ function rDraw(){const w=BC.q[BC.i];if(!w){if(BC.sess.length)return startCheck(B
 function playLine(l){try{const VMAP=skVM();if(l&&VMAP&&VMAP[l]&&window.HZplaySeq)window.HZplaySeq([l])}catch(_){}}
 function finishWord(w,keep){penStop();const o=W(w),t=TD();
   if(keep&&BC.drew){const img=thumb();if(img){const d=S().d;d.push({w,img,t});while(d.length>MAXD)d.shift();o.dn=(o.dn||0)+1}}
-  o.d0=o.d0||t;o.seen=t;o.n=(o.n||0)+1;if(o.redo)o.redo=0;BC.sess.push(w);sv();
+  o.d0=o.d0||t;o.seen=t;o.n=(o.n||0)+1;if(o.redo)o.redo=0;BC.sess.push(w);if(keep&&BC.drew)BC.dr.push(w);sv();
   try{gainXP(2)}catch(_){}try{keep&&BC.drew?sfx.ok(1):sfx.tap()}catch(_){}
   if(keep&&BC.drew)try{toast("📒 Guardado en tu cuaderno · Saved to your sketchbook")}catch(_){}
   BC.i++;render()}
@@ -238,7 +238,7 @@ function rCheck(){const w=BC.chk[BC.ci];if(!w)return rDone();const h=hookFor(w),
   if(!BC.opts||BC.opts.w!==w)BC.opts={w,o:optsFor(w)};const ops=BC.opts.o;
   const show=d?`<img src="${d.img}" alt="Tu dibujo">`:h.pic;
   const P=BC.picked;
-  view.innerHTML=`<div class="stack e108" id="bc-root">${head("🔁 Boceto · "+(BC.ci+1)+"/"+BC.chk.length)}
+  view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("🔁 Boceto · "+(BC.ci+1)+"/"+BC.chk.length)}
    <div class="win stack"><div class="lbl">${d?"Tu dibujo":"La pista"} · ${d?"Your doodle":"The picture"}</div><div class="bc-show">${show}</div>
     <div>¿Qué palabra es?</div><div class="small muted hz-nogl">Which word is it?</div>
     <div class="opts">${ops.map((x,i)=>{const ok=NORM(x)===NORM(h.es),cls=P==null?"":ok?" ok":P===i?" no":"";
@@ -259,17 +259,20 @@ function pick(i,kind){if(BC.picked!=null)return;const w=BC.chk[BC.ci],h=hookFor(
   try{window.HZbus&&window.HZbus.emit("p122",{mod:"sketch",pillar:"reflejo",ok,ms,chunk:h.es,dialect:h.costeno?"costeno":null,said:false})}catch(_){}
   try{gainXP(2)}catch(_){}try{ok?sfx.ok(1):sfx.tap()}catch(_){}
   render()}
+/* only words the player really drew count as "from your drawing": a saved doodle, or drawn in this very round */
+function wasDrawn(w){return !!lastDoodle(w)||(BC.kind==="recent"&&(BC.dr||[]).indexOf(w)>=0)}
 function rDone(){const n=BC.res.length,r=BC.res.filter(Boolean).length;BC.opts=null;
-  view.innerHTML=`<div class="stack e108" id="bc-root">${head("✏️ Boceto")}
-   <div class="win stack"><div class="bc-word">📒 ¡Listo!</div><div>${r} de ${n} palabras salieron de tu dibujo.</div>
-    <div class="small muted hz-nogl">${r} of ${n} words came back from your drawing. ${BC.kind==="recent"?"Tomorrow they come back as a check from memory.":"Missed ones go back to the drawing list, no penalty."}</div>
+  const dIdx=BC.chk.map((w,i)=>i).filter(i=>i<n&&wasDrawn(BC.chk[i])),nd=dIdx.length,rd=dIdx.filter(i=>BC.res[i]).length,np=n-nd,rp=r-rd;
+  view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("✏️ Boceto")}
+   <div class="win stack"><div class="bc-word">📒 ¡Listo!</div><div>${nd?rd+" de "+nd+(nd>1?" palabras salieron":" palabra salió")+" de tu dibujo."+(np?" Y "+rp+" de "+np+" con la pista.":""):rp+" de "+np+" palabra"+(np>1?"s":"")+" con la pista (sin dibujo)."}</div>
+    <div class="small muted hz-nogl">${nd?rd+" of "+nd+" drawn word"+(nd>1?"s":"")+" came back from your drawing."+(np?" Plus "+rp+" of "+np+" from the picture hint.":""):rp+" of "+np+" word"+(np>1?"s":"")+" from the picture hint (nothing drawn)."} ${BC.kind==="recent"?"Tomorrow they come back as a check from memory.":"Missed ones go back to the drawing list, no penalty."}</div>
     <button class="btn gold wide" id="bcHome">✏️ Volver al Boceto</button><button class="btn wide" id="bcAlb2">📒 Tu cuaderno de bocetos</button></div></div>`;
   try{if(n&&r===n)confetti()}catch(_){}
   document.getElementById("bcHome").onclick=()=>go("home");document.getElementById("bcAlb2").onclick=()=>go("album");focusFirst("#bcHome")}
 
 /* ---------- album ---------- */
 function rAlbum(){const d=S().d.slice().reverse();
-  view.innerHTML=`<div class="stack e108" id="bc-root">${head("📒 Tu cuaderno de bocetos")}
+  view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("📒 Tu cuaderno de bocetos")}
    <div class="win stack"><div class="small muted hz-nogl">Your sketchbook: your last ${MAXD} doodles. Tap one with ▶ to hear it in a line.</div>
     ${d.length?`<div class="bc-grid">${d.map((x,i)=>{const h=hookFor(x.w);return h.line?`<button class="btn bc-tile" data-bcal="${i}"><img src="${x.img}" alt=""><b lang="es">${E(h.es)}</b><span class="small">▶</span></button>`:`<div class="win bc-tile"><img src="${x.img}" alt=""><b lang="es">${E(h.es)}</b><span class="small muted">${E(x.t)}</span></div>`}).join("")}</div>`
       :`<div>Todavía no hay dibujos.</div><div class="small muted hz-nogl">No doodles yet. Draw a word and save it.</div>`}</div></div>`;
@@ -288,5 +291,5 @@ window.HZparcheMods.push({id:"sketch",icon:"✏️",es:"Boceto",en:"Draw the wor
   badge:()=>{try{const n=toDraw().length;return n?n+" por dibujar":""}catch(_){return ""}},
   open});
 window.HZp122_sketch_test={HOOKS,STARTER,candidates,toDraw,dueChecks,wordsForKey,wordsInText,hookFor,vmapLine,optsFor,state:S,BC,open,
-  finish:(w,keep)=>finishWord(w,keep),pick:(i,kind)=>pick(i,kind),startCheck};
+  finish:(w,keep)=>finishWord(w,keep),pick:(i,kind)=>pick(i,kind),startCheck,rDone};
 })();

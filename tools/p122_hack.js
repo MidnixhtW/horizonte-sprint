@@ -148,7 +148,7 @@ function css(){if(document.getElementById("hk122css"))return;document.head.inser
 #hk-root .opt.hk-ok{outline:2px solid #5fcf7a}#hk-root .opt.hk-no{opacity:.6}#hk-root .hk-note{font-size:15px;line-height:1.45}
 @keyframes hkpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#hk-root .hk-pop{animation:none}}</style>`)}
-const hdr=(t)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="hk-back">◀ Volver</button></div>`;
+const hdr=(t)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="hk-back" data-back="1">◀ Volver</button></div>`;
 function focusFirst(){setTimeout(()=>{try{const v=document.getElementById("hk-root");if(!v)return;const b=v.querySelector(".opts .opt:not([disabled])")||v.querySelector("#hk-next")||v.querySelector("#hk-go")||v.querySelector("button");b&&b.focus({preventScroll:true})}catch(_){}},30)}
 function stats(){const h=S(),nx=h.u<RULES.length?`<div class="small muted hz-nogl">Siguiente exploit: ${Math.min(NEED,h.r[RULES[h.u-1].id]||0)}/${NEED} usos de ${E(RULES[h.u-1].en)} → ${E(RULES[h.u-1].es)} · next exploit</div>`:`<div class="small muted">Todos los exploits abiertos · all exploits unlocked</div>`;
   return`<div class="small hz-nogl">🔓 ${h.u}/${RULES.length} exploits · Descifradas: <b>${decodedN()}</b> · Ya puedes leer ~<b>${fmt(reachN())}</b> palabras<div class="small muted">Words decoded · words you can now read (estimate)</div></div>${nx}`}
@@ -161,13 +161,13 @@ function menu(){css();G=null;const h=S();
   view.innerHTML=`<div class="stack e108" id="hk-root">${hdr("🔓 Hackeo de cognados")}
   <div class="win stack"><div class="small muted hz-nogl">Miles de palabras en inglés ya son español con un truco. Cada exploit abre cientos.<br>Thousands of English words are already Spanish with one trick.</div>${stats()}
   ${faOpen()?`<div class="small hz-nogl">🪤 Falsos amigos activos · trap words unlocked</div>`:`<div class="small muted hz-nogl">🪤 Falsos amigos: se abren con el exploit 5 · trap rounds open at exploit 5</div>`}
-  ${h.bc?`<div class="small">🔥 Mejor combo: x${h.bc}</div>`:""}
+  ${h.bc?`<div class="small">🔥 Mejor set: x${h.bc} aciertos</div>`:""}
   <button class="btn gold wide" id="hk-go">▶ Hackear · ${SET} rondas</button></div>
   <div class="win stack">${rows}</div></div>`;
   wire();onId("hk-go",start);focusFirst()}
 
 function start(){try{sfx.tap()}catch(_){}G={set:buildSet(),i:0,picked:null,okN:0,combo:0,best:0,t0:0,unl:[],news:0};openScreen(round)}
-function round(){css();const rd=G.set[G.i],h=S();const n=`Ronda ${G.i+1}/${SET}${G.combo>1?` · 🔥 Combo x${G.combo}`:""}`;let body="";
+function round(){css();const rd=G.set[G.i],h=S();const n=`Ronda ${G.i+1}/${SET}${G.combo>0?` · 🔥 Aciertos x${G.combo}`:""}`;let body="";
   if(rd.type==="hack")body=`<div class="lbl">🔓 Hackea la palabra <span class="small muted hz-nogl">· Hack the word</span></div><div class="hk-big hz-nogl">${E(rd.w.en)}</div><div class="small muted">¿Cómo queda en español? · Pick the Spanish form</div>`;
   else if(rd.type==="oido")body=`<div class="lbl">🎧 Oído hacker <span class="small muted hz-nogl">· Hacker ear</span></div><div class="small muted hz-nogl">¿Cuál palabra de la frase es un cognado hackeado? · Which word is the cognate?</div>${G.picked==null?`<div class="hk-ln">🔊 · · · · ·</div>`:""}<div><button class="btn sm" id="hk-play">▶ Otra vez</button></div>`;
   else body=`<div class="lbl">🪤 Falsos amigos <span class="small muted hz-nogl">· False friends</span></div><div class="hk-big hz-nogl">${E(rd.f.en)}</div><div class="small muted">¿Cuál es? Cuidado con la trampa · Watch for the trap</div>`;
@@ -189,12 +189,12 @@ function feedback(rd){const ok=rd.opts[G.picked]&&rd.opts[G.picked].ok,cor=rd.op
     if(L){const hl=E(L.line).replace(new RegExp("(^|[^A-Za-záéíóúñüÁÉÍÓÚÑÜ])("+L.tok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![A-Za-záéíóúñüÁÉÍÓÚÑÜ])","i"),"$1<b>$2</b>");
       ex=`<div class="row" style="gap:8px;align-items:flex-start">${VM()[L.line]?`<button class="btn sm" data-hkplay="${E(L.line)}" aria-label="Play">▶</button>`:""}<div class="hk-ln">En el juego: «${hl}»</div></div>`}
     else{const it=itemFor(rd.w.es);if(it)ex=`<div class="small muted">📘 «${E(it)}»</div>`}}
-  const top=ok?`<div class="hk-pop">HACK EXITOSO${G.combo>1?` · x${G.combo}`:""}</div>`:`<div class="hk-soft">Casi · era «${E(cor)}»</div>`;
+  const top=ok?`<div class="hk-pop">HACK EXITOSO${G.combo>1?` · 🔥 Aciertos x${G.combo}`:""}</div>`:`<div class="hk-soft">Casi · era «${E(cor)}»</div>`;
   const un=G.lastUnl?`<div class="hk-note">🔓 <b>¡Nuevo exploit!</b> ${E(G.lastUnl.en)} → ${E(G.lastUnl.es)} <span class="small muted hz-nogl">(${E(G.lastUnl.w[0][0])} → ${E(G.lastUnl.w[0][1])})</span>${G.lastUnl.i===4?`<div class="small">🪤 Falsos amigos activados</div>`:""}</div>`:"";
   return`<div class="stack" style="gap:6px">${top}${why}${ex}${un}${stats()}<button class="btn gold wide" id="hk-next">${G.i+1<SET?"Siguiente ▶":"Ver resultado ▶"}</button></div>`}
 function pick(j){if(!G||G.picked!=null)return;const rd=G.set[G.i],o=rd.opts[j];if(!o)return;const ms=G.t0?Date.now()-G.t0:null;G.picked=j;
   const isNew=!S().seen[rd.id];if(isNew&&rd.type!=="fa")G.news++;
-  if(o.ok){G.okN++;G.combo++;G.best=Math.max(G.best,G.combo);try{sfx.ok(G.combo)}catch(_){}}else{G.combo=0;try{sfx.tap()}catch(_){}}
+  if(o.ok){G.okN++;G.combo++;G.best=Math.max(G.best,G.combo);try{sfx.ok(G.combo)}catch(_){}}else{try{sfx.tap()}catch(_){}}   /* s122 fix 9: hits count up and never reset on a miss */
   const h=S();if(G.best>h.bc)h.bc=G.best;
   const unl=grade(rd,o.ok,ms);G.lastUnl=unl;try{gainXP(3)}catch(_){}
   if(unl){G.unl.push(unl);try{sfx.rank()}catch(_){}try{confetti()}catch(_){}try{toast("🔓 Nuevo exploit: "+unl.en+" → "+unl.es)}catch(_){}}
@@ -202,7 +202,7 @@ function pick(j){if(!G||G.picked!=null)return;const rd=G.set[G.i],o=rd.opts[j];i
 function next(){try{sfx.tap()}catch(_){}G.lastUnl=null;G.picked=null;G.i++;if(G.i>=SET){end();return}round()}
 function end(){const h=S();h.sets++;sv();try{gainXP(5)}catch(_){}const g=G;
   view.innerHTML=`<div class="stack e108" id="hk-root">${hdr("🔓 Hackeo de cognados")}<div class="win stack">
-  <div class="hk-pop">SET COMPLETO</div><div class="hk-note">Hackeaste ${g.okN}/${SET} · ${g.news} palabras nuevas · 🔥 combo máximo x${g.best}<div class="small muted hz-nogl">Hacked ${g.okN}/${SET} · ${g.news} new words · best combo</div></div>
+  <div class="hk-pop">SET COMPLETO</div><div class="hk-note">Hackeaste ${g.okN}/${SET} · ${g.news} palabras nuevas · 🔥 Aciertos x${g.best}<div class="small muted hz-nogl">Hacked ${g.okN}/${SET} · ${g.news} new words · hits</div></div>
   ${g.unl.map(u=>`<div class="hk-note">🔓 Desbloqueado: <b>${E(u.en)} → ${E(u.es)}</b></div>`).join("")}${stats()}
   <button class="btn gold wide" id="hk-go">▶ Otra ronda</button></div></div>`;
   G=null;wire();onId("hk-go",start);focusFirst()}

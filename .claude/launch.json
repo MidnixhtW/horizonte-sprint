@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"hz","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8765"],"port":8765}]}
+{"version":"0.0.1","configurations":[{"name":"hz","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8765"],"port":8765},{"name":"hz-mini1","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8766"],"port":8766},{"name":"hz-mini2","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8767"],"port":8767}]}
