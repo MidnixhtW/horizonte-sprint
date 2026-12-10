@@ -31,8 +31,9 @@ function grantNow(k){if(!st.garage)st.garage={own:["walk"],on:"walk",tele:false}
 
 /* ---------- missions for today ---------- */
 function anyEarlier(){try{const e=HZs108(),t=td();return Object.keys(e.done||{}).some(k=>e.done[k]&&e.done[k]!==t)}catch(_){return false}}
+/* s119: opening today's plan is the first step (endowed progress: a card that starts with real progress gets finished more often, Nunes & Drèze 2006) */
 function missions(){const d=D(),R=acc()>=.9?4:3,late=anyEarlier();
-  const m=[{id:"rc",es:"💭 Recuerdos con la gente del barrio",en:"Memories from people in the barrio",n:Math.min(d.rc,R),of:R}];
+  const m=[{id:"open",es:"🧭 Abriste el plan de hoy",en:"You opened today's plan",n:A().brief===td()?1:0,of:1},{id:"rc",es:"💭 Recuerdos con la gente del barrio",en:"Memories from people in the barrio",n:Math.min(d.rc,R),of:R}];
   if(late){m.push({id:"visit",es:"🔁 Vuelve a un lugar (sin traducción antes de elegir)",en:"Go back to a place you've finished",n:d.visit?1:0,of:1});
            m.push({id:"prod",es:"🎙 Di 2 frases de memoria",en:"Say 2 lines from memory (🎙 at a place you revisit)",n:Math.min(d.prod,2),of:2})}
   else{m.push({id:"first",es:"🧭 Termina una meta del mapa",en:"Finish one map goal",n:d.first?1:0,of:1});
@@ -45,12 +46,17 @@ function cands(){const out=[];try{const DD=HZd108(),e=HZs108(),t=td(),a=A();
   Object.keys(DD.enc).forEach(key=>{if(!e.done||!e.done[key])return;DD.enc[key].beats.forEach((b,i)=>{if(!b.say||b.ch.every(x=>x.ok)||!b.ch.some(x=>x.ok))return;
     const id=key+":"+i;if(a.rec[id]===t)return;const ws=b.w||[];const p=ws.length?ws.reduce((s,w)=>s+((HZw108(w)||{}).p||.5),0)/ws.length:.5;
     out.push({id,key,i,b,E:DD.enc[key],p,cold:e.done[key]!==t})})})}catch(_){}return out}
-function pickRecall(){const c=cands();if(!c.length)return null;const a=acc(),tg=a>=.9?.55:a<.7?.85:.7;
+/* s119 pacing cycle (Left 4 Dead's Director: build up, peak, relax). Phase comes from your last Recuerdos:
+   two misses in a row → relax (easy lines, calm barks, 90 s without a new 💭); three rights in a row → peak (one 🔥 Reto, the
+   hardest due line); after a peak → relax 60 s; otherwise build (target follows recent accuracy). */
+function phase(){const a=A(),ph=a.ph||(a.ph={p:"build",until:0,run:0,miss:0});if(ph.until&&Date.now()>ph.until){ph.p="build";ph.until=0}return ph}
+function tgFor(){const ph=phase(),a=acc();if(ph.p==="relax")return .85;if(ph.p==="peak")return .45;return a>=.9?.55:a<.7?.85:.7}
+function pickRecall(){const c=cands();if(!c.length)return null;const tg=tgFor();
   c.sort((x,y)=>(y.cold-x.cold)||Math.abs(x.p-tg)-Math.abs(y.p-tg)||(x.id<y.id?-1:1));return c[0]}
 
 /* ---------- which neighbour carries it ---------- */
 let MSG=null,lastMsgSet=0;const used=[];
-function chooseMessenger(){if(!pickRecall()){MSG=null;return}if(MSG&&NPCS.some(n=>n.id===MSG)&&Date.now()-lastMsgSet<90000)return;
+function chooseMessenger(){if(!pickRecall()){MSG=null;return}const ph=phase();if(ph.p==="relax"&&!MSG)return;if(MSG&&NPCS.some(n=>n.id===MSG)&&Date.now()-lastMsgSet<90000)return;
   const ok=NPCS.filter(n=>n&&n.x!=null&&n.id!=="boone"&&!used.includes(n.id));if(!ok.length){used.length=0;return}
   ok.sort((p,q)=>(Math.abs(p.x-P.x)+Math.abs(p.y-P.y))-(Math.abs(q.x-P.x)+Math.abs(q.y-P.y)));MSG=ok[0].id;lastMsgSet=Date.now()}
 window.HZdirector118=()=>({day:dayN(),score:score(),target:target(dayN()),msgr:MSG,missions:missions(),recall:(pickRecall()||{}).id||null,acc:acc(),state:A()});
@@ -60,12 +66,28 @@ let BARK=null,lastBark=0,lastCold=0,barkN=0;
 const POOL=[["Poquito a poquito se llega lejos.","Little by little you get far."],["Aquí todos te hablamos en español, ¿listo?","Everyone here talks to you in Spanish, ready?"],
   ["Si no entiendes, di: «¿Me repite, por favor?»","If you don't understand, say: «¿Me repite, por favor?»"],["¡Qué nota! Ya suenas más costeño.","Great! You sound more costeño already."],
   ["Escucha primero, después hablas.","Listen first, then talk."],["Los errores aquí no cuestan nada, mijo.","Mistakes cost nothing here."]];
-function barkFor(n){const d=dayN(),sc=score(),tg=target(d);
-  if(MSG===n.id)return["¡Oye! Tengo un recuerdo para ti. 💭","Hey! I've got a memory for you. Talk to me (A)."];
-  if(Date.now()-lastCold<120000)return["¡Te acordaste! Así se aprende.","You remembered! That's how it sticks."];
-  if(allDone())return["¡Misiones de hoy listas! Lo que sigue es pura ganancia.","Today's missions done! Anything more is a bonus."];
-  if(barkN%3===0)return sc>=tg?["¡Día "+d+" de 30 y vas al día!","Day "+d+" of 30 and you're on pace!"]:["Día "+d+" de 30. Un recuerdo más y te pones al día.","Day "+d+" of 30. One more memory gets you on pace."];
-  return POOL[(barkN+d)%POOL.length]}
+/* s119 barks pick by priority and condition, and a line rests before it can come back (Hades-style reactive lines) */
+let ev119={finds:-1,veh:-1,done:-1};
+const nFinds=()=>{try{return Object.keys(HZs108().found112||{}).length}catch(_){return 0}};
+const nDone=()=>{try{return Object.keys(HZs108().done||{}).length}catch(_){return 0}};
+const nVeh=()=>{try{return st.garage.own.length}catch(_){return 0}};
+const left=()=>missions().reduce((s,m)=>s+Math.max(0,m.of-m.n),0);
+const RULES=[
+ {id:"msg",pri:100,cd:0,when:n=>MSG===n.id,t:()=>phase().p==="peak"?["¡Oye! Tengo un reto para ti. 🔥","Hey! I've got a challenge for you. Talk to me (A)."]:["¡Oye! Tengo un recuerdo para ti. 💭","Hey! I've got a memory for you. Talk to me (A)."]},
+ {id:"veh",pri:90,cd:6e5,when:()=>ev119.veh>=0&&nVeh()>ev119.veh,t:()=>["¡Qué nave! Te la ganaste hablando.","Nice ride! You earned it by talking."]},
+ {id:"cold",pri:80,cd:9e4,when:()=>Date.now()-lastCold<120000,t:()=>["¡Te acordaste! Así se aprende.","You remembered! That's how it sticks."]},
+ {id:"find",pri:70,cd:3e5,when:()=>ev119.finds>=0&&nFinds()>ev119.finds,t:()=>["¿Encontraste algo? ¡Qué ojo tienes!","Found something? You've got a good eye!"]},
+ {id:"place",pri:60,cd:3e5,when:()=>ev119.done>=0&&nDone()>ev119.done,t:()=>["Me dijeron que ya pasaste por allá. ¡Bien!","I heard you already went there. Nice!"]},
+ {id:"one",pri:55,cd:2e5,when:()=>left()===1,t:()=>["¡Te falta solo una misión hoy!","Only one mission left today!"]},
+ {id:"relax",pri:50,cd:2e5,when:()=>phase().p==="relax",t:()=>["Tranquilo, vamos suave. Respira y escucha.","Easy now, we'll go gently. Breathe and listen."]},
+ {id:"done",pri:40,cd:6e5,when:()=>allDone(),t:()=>["¡Misiones de hoy listas! Lo que sigue es pura ganancia.","Today's missions done! Anything more is a bonus."]},
+ {id:"pace",pri:30,cd:4e5,when:()=>true,t:()=>{const d=dayN(),sc=score(),tg=target(d);return sc>=tg?["¡Día "+d+" de 30 y vas al día!","Day "+d+" of 30 and you're on pace!"]:["Día "+d+" de 30. Un recuerdo más y te pones al día.","Day "+d+" of 30. One more memory gets you on pace."]}},
+ {id:"pool",pri:10,cd:0,when:()=>true,t:()=>POOL[(barkN+dayN())%POOL.length]}];
+function barkFor(n){const a=A(),said=a.said=a.said||{},now=Date.now();
+  for(const r of RULES.slice().sort((x,y)=>y.pri-x.pri)){if(r.cd&&now-(said[r.id]||0)<r.cd)continue;let ok=false;try{ok=r.when(n)}catch(_){}if(!ok)continue;said[r.id]=now;
+    if(r.id==="veh")ev119.veh=nVeh();if(r.id==="find")ev119.finds=nFinds();if(r.id==="place")ev119.done=nDone();return r.t()}
+  return POOL[0]}
+setInterval(()=>{try{if(ev119.finds<0){ev119.finds=nFinds();ev119.done=nDone();ev119.veh=nVeh()}}catch(_){}},3000);
 function barks(){if(Date.now()-lastBark<25000)return;const n=NPCS.find(n=>n&&n.x!=null&&n.id!=="boone"&&Math.max(Math.abs(n.x-P.x),Math.abs(n.y-P.y))<=2);if(!n)return;
   lastBark=Date.now();barkN++;BARK={id:n.id,t:barkFor(n),until:Date.now()+3800}}
 
@@ -81,10 +103,10 @@ function barks(){if(Date.now()-lastBark<25000)return;const n=NPCS.find(n=>n&&n.x
 
 /* ---------- the Recuerdo screen ---------- */
 let RC=null;
-function openRecall(n){const c=pickRecall();if(!c)return false;RC={c,n,phase:"q",pick:null,t:Date.now()};openScreen(renderRecall);setTimeout(()=>{try{HZplaySeq([c.b.say])}catch(_){}},300);return true}
+function openRecall(n){const c=pickRecall();if(!c)return false;RC={c,n,phase:"q",pick:null,t:Date.now(),peak:phase().p==="peak"};openScreen(renderRecall);setTimeout(()=>{try{HZplaySeq([c.b.say])}catch(_){}},300);return true}
 function order(c){const k=c.b.ch.map((_,i)=>i),r=(dayN()+c.i)%k.length;return k.slice(r).concat(k.slice(0,r))}
 function renderRecall(){const R=RC;if(!R)return toWorld();const{c,n}=R,b=c.b,o=order(c),ch=R.pick!=null?b.ch[R.pick]:null,re=ch&&!ch.ok?ch.re:null;
-  view.innerHTML=`<div class="stack e108 ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">💭 Recuerdo · ${E(n.n)}</h1><button class="btn sm" id="rcx118">◀ Salir</button></div>
+  view.innerHTML=`<div class="stack e108 ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${R.peak?"🔥 Reto":"💭 Recuerdo"} · ${E(n.n)}</h1><button class="btn sm" id="rcx118">◀ Salir</button></div>
   <div class="win stack"><p class="hz-nogl" style="margin:0"><b>${E(n.n)}:</b> <span lang="es">¿Te acuerdas de ${E(c.E.title)}? ${E(b.who)} te dijo…</span><br><span class="small muted">Remember ${E(c.E.title)}? ${E(b.who)} said…</span></p>
   <div class="lbl">${E(b.who)}</div><div class="q108" lang="es">«${E(b.say)}» <button class="btn sm" id="rcp118" aria-label="Replay">🔊</button></div>
   ${R.phase==="q"?`<div class="small muted hz-nogl">¿Qué le dijiste? Sin traducción: de memoria. · What did you answer? No translation, from memory.</div>
@@ -99,6 +121,10 @@ function renderRecall(){const R=RC;if(!R)return toWorld();const{c,n}=R,b=c.b,o=o
   else setTimeout(()=>{try{const f=view.querySelector("[data-rc118]");f&&f.focus()}catch(_){}},80)}
 function pickRC(i){const R=RC;if(!R||R.phase!=="q"||Date.now()-R.t<450)return;const c=R.c,ch=c.b.ch[i];if(!ch)return;R.pick=i;R.phase="a";
   const a=A(),d=D();a.rec[c.id]=td();a.stamps++;d.rc++;if(ch.ok){d.ok++;if(c.cold){a.cold++;lastCold=Date.now()}}
+  /* album: a line counts once you get it right (cold on a later day, or any right pick) */
+  a.alb=a.alb||{};if(ch.ok&&!a.alb[c.id])a.alb[c.id]=c.cold?"frío":"hoy";
+  {const ph=phase(),wasPeak=ph.p==="peak";if(ch.ok){ph.run++;ph.miss=0}else{ph.miss++;ph.run=0}
+   if(wasPeak){ph.p="relax";ph.until=Date.now()+60000;ph.run=0}else if(ph.miss>=2){ph.p="relax";ph.until=Date.now()+90000;ph.miss=0}else if(ph.run>=3){ph.p="peak";ph.until=Date.now()+300000;ph.run=0}}
   try{HZbr90.ans("ai118:"+c.id,1,!!ch.ok,c.cold?"cold":"recent",c.b.ch.length)}catch(_){}
   try{HZplaySeq([ch.say,ch.ok?null:(ch.re&&ch.re.say)].filter(Boolean))}catch(_){}
   try{ch.ok?sfx.ok(1):sfx.tap&&sfx.tap()}catch(_){}
@@ -110,17 +136,26 @@ try{const tt=talkTo;talkTo=function(n){try{if(n&&MSG===n.id&&openRecall(n))retur
 window.HZaiFin118=(key,first,cold)=>{const d=D();if(first)d.first=1;if(cold)d.visit=1;save()};
 {const a0=HZbr90.ans;HZbr90.ans=function(id,L,ok,kind){const r=a0.apply(this,arguments);try{if(kind==="prod"&&ok){D().prod++;A().prod++;save()}}catch(_){}return r}}
 
+/* s119: a weekly goal with slack (any 5 of 7 days), counted per calendar week starting Monday; missing days costs nothing */
+function week(){const a=A(),t=new Date(td()+"T12:00:00"),dow=(t.getDay()+6)%7,mon=new Date(t.getTime()-dow*864e5);let n=0;
+  for(let i=0;i<7;i++){const dt=new Date(mon.getTime()+i*864e5).toISOString().slice(0,10),o=a.days[dt];if(o&&(o.rc||o.visit||o.first||o.prod))n++}return{n,of:5}}
+function albumAll(){const out={};try{const DD=HZd108();Object.keys(DD.enc).forEach(key=>{const ids=[];DD.enc[key].beats.forEach((b,i)=>{if(b.say&&!b.ch.every(x=>x.ok)&&b.ch.some(x=>x.ok))ids.push(key+":"+i)});if(ids.length)out[key]={t:DD.enc[key].title,ids}})}catch(_){}return out}
+window.HZalbum119=()=>{const a=A(),al=albumAll();return Object.keys(al).map(k=>({k,t:al[k].t,n:al[k].ids.filter(id=>a.alb&&a.alb[id]).length,of:al[k].ids.length}))};
 /* ---------- the Director panel ---------- */
 function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),t=td();
+  const ph=phase(),phl={build:["⬆️ Subiendo","building up"],peak:["🔥 Reto listo","challenge ready"],relax:["🌴 Suave","easing off"]}[ph.p]||["",""];
   const pace=sc>tg?["¡Vas adelantado!","You're ahead of the plan."]:sc===tg?["Vas al día.","You're on pace."]:["Un poquito detrás, sin problema: un recuerdo y una visita te ponen al día.","A little behind, no problem: one memory and one visit get you back on pace."];
   const dots=Array.from({length:30},(_,i)=>{const dt=new Date(Date.parse(a.start)+i*864e5).toISOString().slice(0,10),o=a.days[dt],on=o&&(o.rc||o.visit||o.first||o.prod);
     return `<span title="Día ${i+1}" style="display:inline-block;width:14px;height:14px;margin:2px;border-radius:3px;border:1px solid #5a3d28;background:${on?"#e9b23c":"transparent"};${i+1===Math.min(30,d)?"outline:2px solid #f3e6cc;":""}"></span>`}).join("");
   const veh=Object.keys(REQ).map(k=>{const own=st.garage&&st.garage.own&&st.garage.own.includes(k),wait=a.vw.includes(k);
     return `<div class="row" style="justify-content:space-between"><span>${own?"✅":"🔒"} ${E(VEH[k].n)}</span><span class="small muted">${label(REQ[k])}${wait&&!own?" · te espera":""}</span></div>`}).join("");
   view.innerHTML=`<div class="stack ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🧭 El Director · Día ${Math.min(30,d)} de 30</h1><button class="btn sm" id="dx118">◀ Volver</button></div>
-  <div class="win stack hz-nogl"><div><b>${label(sc)}</b> <span class="muted">· meta de hoy ${label(tg)} · today's pace target</span></div><div>${pace[0]} <span class="small muted">${pace[1]}</span></div>${d>30?`<div class="small">Pasaste los 30 días: el barrio sigue, sin reloj. · Past day 30: the barrio keeps going, no clock.</div>`:""}</div>
+  <div class="win stack hz-nogl"><div><b>${label(sc)}</b> <span class="muted">· meta de hoy ${label(tg)} · today's pace target</span></div><div>${pace[0]} <span class="small muted">${pace[1]}</span></div><div class="small">Ritmo del Director: <b>${phl[0]}</b> <span class="muted">· ${phl[1]}</span></div>${d>30?`<div class="small">Pasaste los 30 días: el barrio sigue, sin reloj. · Past day 30: the barrio keeps going, no clock.</div>`:""}</div>
   <div class="win stack hz-nogl"><div class="lbl">Hoy · Today</div>${ms.map(m=>`<div class="row" style="justify-content:space-between;gap:8px"><span>${m.n>=m.of?"✅":"⬜"} <span lang="es">${E(m.es)}</span><br><span class="small muted">${E(m.en)}</span></span><b>${m.n}/${m.of}</b></div>`).join("")}</div>
-  <div class="win stack hz-nogl"><div class="lbl">30 días · 30 days</div><div>${dots}</div><div class="small muted">Un día cuenta con cualquier misión. Si faltas, no pierdes nada. · Any mission counts the day. Missing a day costs nothing.</div></div>
+  <div class="win stack hz-nogl"><div class="lbl">30 días · 30 days</div><div>${dots}</div><div class="small muted">Un día cuenta con cualquier misión. Si faltas, no pierdes nada. · Any mission counts the day. Missing a day costs nothing.</div>
+   ${(()=>{const w=week();return `<div>📅 Esta semana: <b>${Math.min(w.n,w.of)}/${w.of}</b> días ${w.n>=w.of?"✅":""} <span class="small muted">· this week, any 5 of 7 days</span></div>`})()}</div>
+  <div class="win stack hz-nogl"><div class="lbl">📒 Álbum de recuerdos · memory album</div>${HZalbum119().map(r=>`<div class="row" style="justify-content:space-between"><span>${r.n>=r.of&&r.of?"⭐":"💭"} ${E(r.t)}</span><span class="small">${r.n}/${r.of}</span></div>`).join("")||`<div class="small muted">Termina un lugar y la gente te traerá sus frases. · Finish a place and people will bring its lines back.</div>`}</div>
+  <div class="win stack hz-nogl"><div class="lbl">🎲 Suerte a la vista · the odds, shown</div>${(()=>{try{const L=window.HZluck119?HZluck119():[];return L.map(x=>`<div class="row" style="justify-content:space-between"><span>${E(x.n)}</span><span class="small">${x.v}</span></div>`).join("")}catch(_){return ""}})()}<div class="small muted">La suerte sube cada vez que no sale, y vuelve a la base cuando sale. · Each miss raises the chance; a hit resets it.</div></div>
   <div class="win stack hz-nogl"><div class="lbl">Vehículos de la familia · earned with fluency</div>${veh}</div>
   <div class="win stack hz-nogl"><div class="lbl">Cómo decide el Director · how it decides</div><div class="small">Lee tu Brújula y tu Libreta. Elige recuerdos con más o menos 70% de chance de que los sepas: más difíciles cuando vas bien, más fáciles después de fallar. La persona con 💭 tiene uno para ti. · It reads your coach and your Libreta and picks memories you have about a 70% chance of knowing: harder when you're on a roll, easier after misses. The person with 💭 has one for you.</div>
    <div class="small muted">Sellos de recuerdo: ${a.stamps} · de memoria (frío): ${a.cold} · dichas en voz alta: ${a.prod}</div></div>
@@ -134,7 +169,7 @@ function chip(){try{let c=document.getElementById("ai118chip");const h=document.
 
 /* ---------- the loop ---------- */
 const calm=()=>typeof mode!=="undefined"&&mode==="world"&&!(typeof dlgOpen!=="undefined"&&dlgOpen)&&!document.getElementById("stop114")&&!document.querySelector(".overlay")&&view.hidden;
-function brief(){const a=A(),t=td();if(a.brief===t)return false;a.brief=t;save();const d=Math.min(30,dayN()),ms=missions();
+function brief(){const a=A(),t=td();if(a.brief===t)return false;a.brief=t;save();const d=Math.min(30,dayN()),ms=missions().filter(m=>m.id!=="open");
   dialog([{who:"Emily",t:"¡Día "+d+" de 30, mi amor! Hoy: "+ms.map(m=>m.es.replace(/^\S+\s/,"").toLowerCase()).join(" · ")+". (Day "+d+" of 30. Today: "+ms.map(m=>m.en.split(" (")[0].toLowerCase()).join(" · ")+". Tap 🧭 for the plan.)"}]);return true}
 function milestones(){const a=A(),d=dayN();for(const m of [7,14,21,30]){if(d>=m&&!a.mile.includes(m)){a.mile.push(m);save();
   const sc=score();dialog([{who:"Emily",t:m===30?"¡Treinta días, mi amor! Empezaste en "+label(a.n0)+" y hoy estás en "+label(sc)+". "+a.cold+" recuerdos de memoria y "+a.prod+" frases dichas en voz alta. ¡Mi familia lo va a notar! (Thirty days! You started at "+label(a.n0)+" and you're at "+label(sc)+" today. "+a.cold+" cold recalls and "+a.prod+" lines said aloud.)":"¡Día "+m+"! Ya van "+a.stamps+" sellos de recuerdo y estás en "+label(sc)+". (Day "+m+"! "+a.stamps+" memory stamps so far, and you're at "+label(sc)+".)"}]);try{confetti()}catch(_){}return true}}return false}
