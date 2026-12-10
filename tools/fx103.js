@@ -18,6 +18,9 @@ function rep(a, b, n = 1) { const c = s.split(a).length - 1; if (c !== n) throw 
 function cut(a, z) { const i = s.indexOf(a); if (i < 0) throw new Error('fx103 cut: no start ' + a.slice(0, 60)); const j = s.indexOf(z, i); if (j < 0) throw new Error('fx103 cut: no end ' + z.slice(0, 60)); if (s.indexOf(a, i + 1) >= 0) throw new Error('fx103 cut: start twice ' + a.slice(0, 60)); s = s.slice(0, i) + s.slice(j + z.length); }
 
 /* ---------- A. chance ---------- */
+/* s118 (2026-12-10): the user asked for the chance rewards back ("it was fun"). Section A only runs with HZ_NOCHANCE=1. */
+const NOCHANCE103=process.env.HZ_NOCHANCE==="1";
+if(NOCHANCE103){
 rep('if(st.carePity==null)st.carePity=0;', 'delete st.carePity;');
 cut('/* Pity timer: after 7 care packages', 'ITEMDEF[c2].n+"."}}\n');
 rep('const SKINS=["#F1C27D"', 'function openCare(){return{t:""}} /* the fixed rotation lives in section 45a */\nconst SKINS=["#F1C27D"');
@@ -63,6 +66,7 @@ rep('if(st.evd.d!==td&&!st.evd.pend&&Math.random()<.3&&Object.keys(st.seen||{}).
 rep('const ev=EVS[Math.floor(Math.random()*EVS.length)];', 'st.evd.i=((st.evd.i||0)+1)%EVS.length;const ev=EVS[st.evd.i];');
 rep('/* Pity timer', 'x', 0);
 
+}
 /* ---------- B. hint cards ---------- */
 { const i = s.indexOf('const VIZSRC58=['), j = s.indexOf('const NORM58=', i); if (i < 0 || j < 0) throw new Error('fx103: VIZSRC58 not found');
   let v = s.slice(i, j); const r1 = (a, b) => { const c = v.split(a).length - 1; if (c !== 1) throw new Error('fx103 viz: ' + a + ' x' + c); v = v.split(a).join(b); };
@@ -124,7 +128,7 @@ rep('window.HZ101ok=true;\n\n})();\n</script>', 'window.HZ101ok=true;\n' + CORE 
 rep('</head>', '<meta name="fx103-applied" content="1"></head>');
 rep(`'<div class="small muted">'+M.n+' respuestas · '+cov+'% de tu nivel · '+Math.round(brAcc(20)*100)+'% recientes. Answers, level owned, recent hits.</div>'`,
     `'<div class="small muted">'+M.n+' respuestas · '+Math.round(brAcc(20)*100)+'% recientes. Answers, recent hits.</div>'+goal103()`);
-if (s.split('carePity').length - 1 !== 1) throw new Error('fx103: carePity left: ' + (s.split('carePity').length - 1));
-for (const bad of ['Math.random()<.03', 'Math.random()<.02', 'CRITICAL HIT! +15', 'chestluck")?200']) if (s.includes(bad)) throw new Error('fx103: still has ' + bad);
+if (NOCHANCE103 && s.split('carePity').length - 1 !== 1) throw new Error('fx103: carePity left: ' + (s.split('carePity').length - 1));
+if (NOCHANCE103) for (const bad of ['Math.random()<.03', 'Math.random()<.02', 'CRITICAL HIT! +15', 'chestluck")?200']) if (s.includes(bad)) throw new Error('fx103: still has ' + bad);
 fs.writeFileSync(F, s);
 console.log('fx103 ok');

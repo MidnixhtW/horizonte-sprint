@@ -736,11 +736,17 @@
        "ic": "✌️",
        "act": "Levantas dos dedos",
        "en": "Hold up two fingers",
-       "ok": 1
+       "ok": 1,
+       "w": [
+        "dos"
+       ]
       },
       {
        "say": "Para dos, por favor.",
-       "ok": 1
+       "ok": 1,
+       "w": [
+        "dos"
+       ]
       },
       {
        "ic": "🤔",
@@ -765,7 +771,11 @@
      "ch": [
       {
        "say": "Dos limonadas de coco, por favor.",
-       "ok": 1
+       "ok": 1,
+       "w": [
+        "dos",
+        "limonada de coco"
+       ]
       },
       {
        "say": "Dos limones, por favor.",
@@ -816,7 +826,10 @@
      "ch": [
       {
        "say": "Sí, ¿a qué hora sale la lancha?",
-       "ok": 1
+       "ok": 1,
+       "w": [
+        "lancha"
+       ]
       },
       {
        "ic": "👍",
