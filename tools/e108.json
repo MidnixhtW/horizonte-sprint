@@ -113,7 +113,7 @@
    0.25
   ],
   "mochila": [
-   "bag",
+   "woven shoulder bag",
    0.2
   ],
   "ciento veinte mil": [
@@ -383,7 +383,7 @@
         "who": "Señora Rina",
         "say": "¡Ay, no, mijo! Tienes calor. Toma, un vaso de agua fría.",
         "nar": "Emily covers her face, laughing. Rina smiles and hands you a cold glass of {agua}.",
-        "why": "«Caliente» is for things, like hot food. For a person who feels hot, say «tengo calor»."
+        "why": "«Estoy caliente» about yourself sounds like \"I'm turned on\" (or \"I'm mad\"). For the heat, say «tengo calor»."
        }
       }
      ]

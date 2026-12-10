@@ -37,7 +37,7 @@ function open108(key){const D=D108.enc[key];if(!D)return false;const e=S108();co
 function old117(k){const d=S108().ud&&S108().ud[k];return !!(d&&d.some(x=>x!==today()))}
 function has117(txt,w){const L="a-záéíóúñü";const re=new RegExp("(^|[^"+L+"])"+w.toLowerCase().split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>"\\"+c)+"(?:e?s)?").join("\\s+")+"(?![a-záéíóúñü])","i");return re.test(txt)}
 function say108(lines){try{(window.HZplaySeq||(()=>false))(lines.filter(Boolean))}catch(_){}}
-function next108(){const r=R108;r.i++;r.phase="q";if(r.gl)r.gl=new Set();r.pick=null;r.nh=null;r.rh=null;r.ack=r.ackNext||null;r.ackNext=null;r.t0=Date.now();if(r.i>=r.E.beats.length)finish108();render108()}
+function next108(){const r=R108;r.i++;r.phase="q";r.rev=0;r.thought=0;if(r.gl)r.gl=new Set();r.pick=null;r.nh=null;r.rh=null;r.ack=r.ackNext||null;r.ackNext=null;r.t0=Date.now();if(r.i>=r.E.beats.length)finish108();render108()}
 function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.done[r.key];r.first=first;e.done[r.key]=today();
   const x0=st.xp,c0=st.cash;
   /* s117: rewards and items only on the first clear; a visit on a later day gives a small +10 XP once per day; no cash farming */
@@ -56,21 +56,31 @@ function ready108(){return R108&&Date.now()-(R108.rt||0)>=450}
 function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.now();
   if(r.phase==="end"){const nx=E.next&&D108.enc[E.next]&&avail108(E.next)?D108.enc[E.next]:null;
     view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${esc(E.title)}</h1></div>
+    ${(()=>{/* s121 Informe (after-action review): what you got, what to hear again, what comes next */const L=r.log||[];if(!L.length)return "";const okN=L.filter(x=>x.ok).length,miss=L.filter(x=>!x.ok);
+      const rows=miss.map(x=>{const bb=E.beats[x.i],right=bb.ch.find(y=>y.ok&&y.say)||bb.ch.find(y=>y.ok);return `<div class="small" style="margin-top:4px">${bb.say?`<span lang="es">«${esc(bb.say)}»</span><br>`:""}Tú: ${choice108(bb.ch[x.k])}<br>Mejor: ${choice108(right)} ${right&&right.say?`<button class="btn sm" data-inf="${esc(right.say)}" aria-label="Oír">🔊</button>`:""}</div>`}).join("");
+      return `<div class="win stack hz-nogl" style="text-align:left"><div class="lbl">📋 Informe · debrief</div><div class="small">✅ ${okN} de ${L.length}${r.cold?" · sin traducción, de memoria":" · con ayuda en pantalla"}</div>${rows}
+        <div class="small muted">${r.cold?"Lo que fallaste vuelve con la gente del barrio (💭). · Misses come back through the 💭 neighbours.":"Vuelve otro día: te lo pregunto sin traducción. · Come back another day: I'll ask without the translation."}</div></div>`})()}
     <div class="win stack" style="text-align:center"><p class="nar108 hz-nogl">${r.eh}</p>${r.mem&&r.mem.at==="end"?`<div class="mem112" style="text-align:left"><div class="lbl">${esc(r.mem.who)} 💬</div><div class="q108" lang="es">«${esc(r.mem.say)}»</div><div class="small muted hz-nogl">${esc(r.mem.en)}</div></div>`:""}${r.got?`<div class="lbl">${esc(r.got)}</div>`:""}${r.paid?`<div class="small">${esc(r.paid)}</div>`:""}${E.bag&&r.first?`<div class="small">🎒 ${esc(E.bag)}</div>`:""}
     ${(E.trust&&r.first?E.trust:0)+(r.gt||0)?`<div class="small">❤️ Confianza +${(E.trust&&r.first?E.trust:0)+(r.gt||0)}</div>`:""}
     ${nx?`<button class="btn gold wide" id="nx108">${esc(nx.title)} ▶</button>`:""}${r.cold&&dlq117(E).length?`<button class="btn wide" id="dl117">🎙 Dilo de memoria · Say it from memory (${dlq117(E).length})</button>`:""}<button class="btn wide" id="lb108">📓 Libreta</button><button class="btn wide" data-back>Volver al barrio</button></div></div>`;
     if(r.mem&&r.mem.at==="end"&&!r.memEnd){r.memEnd=1;setTimeout(()=>say108([r.mem.say]),400)}
+    view.querySelectorAll("[data-inf]").forEach(x=>x.onclick=()=>say108([x.dataset.inf]));
     wireBack();wireW108();const g=document.getElementById("nx108"),lb=document.getElementById("lb108"),dl=document.getElementById("dl117");if(g)g.onclick=()=>{if(ready108())open108(E.next)};lb.onclick=()=>{if(ready108())lib108()};if(dl)dl.onclick=()=>{if(ready108())dl117(E)};
     setTimeout(()=>{try{(g||lb).focus()}catch(_){}},80);return}
   const b=E.beats[r.i];if(r.phase==="q"&&r.pl!==r.i){r.pl=r.i;setTimeout(()=>say108([r.i===0&&r.mem&&!r.mem.at?r.mem.say:null,b.say]),250)}if(r.nh==null)r.nh=W108(b.nar,b.w);
+  /* s121 think first (later-day visits): the NPC line plays, the narration and its echo words stay hidden, the options wait for
+     "Ya lo pensé" (no timer), and correct gestures drop out when a correct spoken line exists, so the pick needs the Spanish. */
+  const spk=b.ch.some(x=>x.ok&&x.say)&&!b.ch.every(x=>x.ok),think=r.cold&&spk,thinking=think&&r.phase==="q"&&!r.rev;
+  const vis=b.ch.map((x,k)=>k).filter(k=>!(think&&b.ch[k].ok&&!b.ch[k].say));
   const c=r.pick!=null?b.ch[r.pick]:null,re=c&&(c.re||(c.ok&&b.after?b.after:null));
   if(r.phase!=="q"&&r.rh==null)r.rh=W108([re&&re.nar,c&&c.out].filter(Boolean).join(" "),b.w);
   const e=S108();
   view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${esc(E.title)}</h1>${backBtn("Salir")}</div>
    <div class="small muted">🎯 <span lang="es">${esc(E.goal[0])}</span> · ${esc(E.goal[1])} · ${r.i+1}/${E.beats.length}${E.cost&&!e.done[r.key]?` · 👛 ${pesos108(e.pesos)}`:""}</div>
-   <div class="win stack">${r.phase==="q"&&r.ack?`<div class="you108 small hz-nogl">✓ ${choice108(r.ack)}</div>`:""}${r.i===0&&r.phase==="q"&&r.mem&&!r.mem.at?`<div class="mem112"><div class="lbl">${esc(r.mem.who)} 💬</div><div class="q108" lang="es">«${esc(r.mem.say)}»</div><div class="small muted hz-nogl">${esc(r.mem.en)}</div></div>`:""}<p class="nar108 hz-nogl">${r.nh}</p>
+   <div class="win stack">${r.phase==="q"&&r.ack?`<div class="you108 small hz-nogl">✓ ${choice108(r.ack)}</div>`:""}${r.i===0&&r.phase==="q"&&r.mem&&!r.mem.at?`<div class="mem112"><div class="lbl">${esc(r.mem.who)} 💬</div><div class="q108" lang="es">«${esc(r.mem.say)}»</div><div class="small muted hz-nogl">${esc(r.mem.en)}</div></div>`:""}${think&&r.phase==="q"?"":`<p class="nar108 hz-nogl">${r.nh}</p>`}
    ${b.say?`<div class="lbl">${esc(b.who)}</div><div class="q108" lang="es">«${esc(b.say)}» <button class="btn sm" id="rp108" aria-label="Replay">🔊</button></div>`:""}
-   ${r.phase==="q"?`<div class="opts">${b.ch.map((x,k)=>`<button class="opt" data-myv="1" data-c108="${k}"><span class="k">${"ABCD"[k]}</span><span class="c108">${choice108(x)}</span></button>`).join("")}</div>`
+   ${thinking?`<p class="small hz-nogl" style="margin:0">💭 <span lang="es">Piensa qué le contestas, o dilo en voz alta.</span> <span class="muted">Think of your answer, or say it out loud. No rush.</span></p><button class="btn gold wide" id="th108">💭 Ya lo pensé · Ver opciones</button>`
+   :r.phase==="q"?`<div class="opts">${vis.map((k,j)=>`<button class="opt" data-myv="1" data-c108="${k}"><span class="k">${"ABCD"[j]}</span><span class="c108">${choice108(b.ch[k])}</span></button>`).join("")}</div>`
    :`<div class="you108 small hz-nogl">${choice108(c)}</div>
      ${re&&re.say?`<div class="lbl">${esc(re.who)}</div><div class="q108" lang="es">«${esc(re.say)}» <button class="btn sm" id="rr108" aria-label="Replay">🔊</button></div>`:""}
      ${r.rh?`<p class="nar108 hz-nogl">${r.rh}</p>`:""}${re&&re.why?`<p class="small why108 hz-nogl">💡 ${W108(re.why)}</p>`:""}<button class="btn gold wide" id="go108">Seguir ▶</button>`}
@@ -80,16 +90,19 @@ function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.n
   const rr=document.getElementById("rr108");if(rr)rr.onclick=()=>say108([re.say]);
   view.querySelectorAll("[data-c108]").forEach(x=>x.onclick=()=>pick108(+x.dataset.c108));
   const go=document.getElementById("go108");if(go)go.onclick=()=>{if(ready108())next108()};
-  setTimeout(()=>{try{const f=go||view.querySelector("[data-c108]");if(f&&!view.contains(document.activeElement))f.focus()}catch(_){}},80)}
+  const th=document.getElementById("th108");if(th)th.onclick=()=>{if(!ready108())return;r.rev=1;r.thought=1;r.t0=Date.now();render108()};
+  setTimeout(()=>{try{const f=th||go||view.querySelector("[data-c108]");if(f&&!view.contains(document.activeElement))f.focus()}catch(_){}},80)}
 function pick108(k){const r=R108;if(!r||r.phase!=="q"||!ready108())return;const b=r.E.beats[r.i],c=b.ch[k];if(!c)return;r.pick=k;r.ack=null;try{if(r.key==="kiosco"&&r.i===1)S108().aji113=k===1?"sin":"poco"}catch(_){}
   const dt=Date.now()-r.t0,ok=!!c.ok,ws=b.w||[];
   sig108(ws,ok?"good":"fumble");if(dt>15000)sig108(ws,"slow");
   if(ok){try{catch52(words52(ws.join(" ")),"e108")}catch(_){}}
   const e=S108();e.ud=e.ud||{};const txt=((c.say||"")+" "+(c.act||"")).toLowerCase();const uw=c.w||ws.filter(w=>has117(txt,w));
-  if(ok&&!b.ch.every(x=>x.ok))uw.forEach(w=>{e.used[w]=(e.used[w]||0)+1;const d=e.ud[w]||(e.ud[w]=[]);const t=today();if(!d.includes(t)){d.push(t);if(d.length>5)d.shift()}});
+  /* s121: the Libreta ✋ only counts a word you picked without its gloss on screen (honest credit) */
+  if(ok&&!b.ch.every(x=>x.ok))uw.filter(w=>r.thought||!(r.gl&&r.gl.has(w))).forEach(w=>{e.used[w]=(e.used[w]||0)+1;const d=e.ud[w]||(e.ud[w]=[]);const t=today();if(!d.includes(t)){d.push(t);if(d.length>5)d.shift()}});
   /* s117: the coach only counts a pick as cold when its key word was shown unglossed on a later-day visit; glossed picks are "recent" (weight .5) */
-  const kind117=r.cold&&ws.some(w=>old117(w)&&!(r.gl&&r.gl.has(w)))?"cold":"recent";
-  const free=b.ch.every(x=>x.ok);if(!free){try{window.HZbr90&&HZbr90.ans("e108:"+r.key+":"+r.i,1,ok,kind117,b.ch.length)}catch(_){}}
+  const kind117=r.cold&&ws.some(w=>old117(w)&&(r.thought||!(r.gl&&r.gl.has(w))))?"cold":"recent";
+  const free=b.ch.every(x=>x.ok);if(!free){try{window.HZbr90&&HZbr90.ans("e108:"+r.key+":"+r.i,1,ok,kind117,r.thought?view.querySelectorAll("[data-c108]").length||b.ch.length:b.ch.length)}catch(_){}
+    (r.log=r.log||[]).push({i:r.i,ok,k})}
   try{meet52([b.say,c.say,c.re&&c.re.say].filter(Boolean).join(" "),r.E.title)}catch(_){}
   try{ok?sfx.ok(1):sfx.tap&&sfx.tap()}catch(_){}
   const re=c.re||(ok&&b.after?b.after:null);
@@ -127,6 +140,7 @@ function dlr117(){const d=DL117;if(!d)return toWorld();const it=d.q[d.i];
   const sh=document.getElementById("dls117");if(sh){sh.onclick=()=>{d.show=1;dlr117();say108([it.ans])};setTimeout(()=>{try{sh.focus()}catch(_){}},80)}
   view.querySelectorAll("[data-r117]").forEach(x=>x.onclick=()=>{const v=+x.dataset.r117;if(v===2)d.said++;
     if(v!==1){try{window.HZbr90&&HZbr90.ans("e117:"+d.key+":"+it.i,1,v===2,"prod",0)}catch(_){}}
+    else{try{window.HZfsrs120&&HZfsrs120.grade("pb:"+d.key+":"+it.i,2)}catch(_){}}   /* s121: «Casi» is a Hard review, not nothing */
     try{meet52(it.ans,d.E.title)}catch(_){}d.i++;d.show=0;dlr117()});
   const f=view.querySelector("[data-r117]");if(f)setTimeout(()=>{try{f.focus()}catch(_){}},80)}
 window.HZd108=()=>D108;window.HZs108=S108;window.HZch108=choice108;

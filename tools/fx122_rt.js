@@ -1,0 +1,135 @@
+/* ===== s122 El Método Parche: Parche ranks + Fluidez Parche (FP 0–1000) replace the ILR level labels.
+   FP = Oído + Reflejo + Flujo + Ritmo + Calle. Each pillar = max · (1 − e^(−owned/K)) · (0.6 + 0.4 · accuracy),
+   where "owned" counts items answered right from memory (cold, by ear or said aloud), never ones shown minutes before.
+   Reflejo also counts every FSRS card whose stability reached 7 days.
+   A rank needs: FP at its threshold, every pillar at half its share, 8+ answers from memory over 2+ days, and its «Sin red»
+   boss beaten on a later day than the threshold was first reached. Ranks never drop. Content levels (old curFL) follow the rank,
+   and the rank never sits below the content level you already earned. ===== */
+(function(){
+const DAY=864e5,E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const td=()=>today();
+const RK=[
+ ["Turista","Tourist",0,"Te defiendes con gestos y cognados.","You get by with gestures and cognates."],
+ ["Recién llegado","Just landed",100,"Saludas, pides y pagas con frases hechas.","You greet, order and pay with set phrases."],
+ ["Mochilero","Backpacker",200,"Agarras precios, números y direcciones de oído.","You catch prices, numbers and directions by ear."],
+ ["Mi llave","My buddy",300,"Charlas un par de minutos y sabes cuándo va usted o tú.","Two minutes of small talk; usted or tú without thinking."],
+ ["De la casa","One of the family",450,"Cuentas lo que pasó ayer y sigues la charla de la familia.","You tell what happened yesterday and follow family chatter."],
+ ["Costeño adoptivo","Adopted costeño",600,"Sigues el habla rápida de la costa, sin eses, y pillas los chistes.","You follow fast coastal speech and get the jokes."],
+ ["Mamador de gallo","Banter pro",750,"Te mamas gallo de vuelta e improvisas.","You tease back and improvise."],
+ ["Hijo de La Heroica","Child of La Heroica",900,"Charlas sin guion con costeños, rolos y paisas.","Unscripted talk with coastal, Bogotá and Paisa speakers."]];
+const BOSS=["","El tinto del aeropuerto","Bazurto sin subtítulos","El almuerzo de Rina","El sancocho del domingo","Dominó en la terraza con Baye","El brindis","La llamada de la abuela"];
+const PL=[["oido","Oído","Ear",250,"🎧",120,"Entender de oído, sin texto","Understanding by ear, no text"],
+ ["reflejo","Reflejo","Reflex",250,"⚡",150,"Frases que te salen al instante y se quedan","Phrases that come instantly and stick"],
+ ["flujo","Soltura","Flow",200,"🗣",50,"Decirlo tú, en voz alta y de memoria","Saying it yourself, aloud, from memory"],
+ ["ritmo","Ritmo","Rhythm",150,"🥁",60,"Aguantar el acento costeño rápido","Keeping up with the fast coastal accent"],
+ ["calle","Calle","Street sense",150,"🛺",80,"Saber qué decir y cómo, con quién","Knowing what fits, and with whom"]];
+const HOW={oido:["boss","hack"],reflejo:["hack","sketch"],flujo:["dub"],ritmo:["boss","det"],calle:["det","boss"]};
+const ARCS=[[1,3,"El llegue","The arrival",["¿Qué más pues?","Bien, ¿y usted?","Mucho gusto","¿Me regala un tinto?","A la orden","De una"]],
+ [4,7,"La calle","The street",["¿Cuánto vale?","una luca","la plata","¿Dónde queda…?","derecho / a la izquierda","Qué pena con usted","Hágale"]],
+ [8,11,"El barrio","The barrio",["mi llave","Chévere","Bacano","¿Sí o qué?","Ahorita","¡Qué nota!","usted / tú"]],
+ [12,15,"La casa","Home",["¿Ya almorzó?","Siéntese, está en su casa","Me gustó / me encantó","Ayer fui…"]],
+ [16,19,"La costa","The coast",["¡Eche!","Ajá","Pelao","¡Ey, mi vale!","lo' pelao'","Vaina"]],
+ [20,23,"Sin subtítulos","No subtitles",["Mamar gallo","Estar amañado","Camellar","¡Qué berraquera! (paisa)","¡Uy, qué boleta! (rolo)"]],
+ [24,27,"El parche","The crew",["Parchar","Rumbear","¿Nos vemos ahorita?","¿Qué plan?"]],
+ [28,30,"El brindis","The toast",["Tu brindis, con tus frases","Your toast, in your phrases"]]];
+const COAST=/\b(eche|ajá|aja|mi llave|pelao|vale|vaina|ahorita|ombe|cuadro)\b|\w'(\s|$)/i;
+const POL=/\b(usted|regala|regáleme|qué pena|por favor|le provoca|a la orden|siéntese|con permiso|disculpe)\b/i;
+function S(){st.p122=st.p122||{};const p=st.p122;p.pl=p.pl||{};PL.forEach(([k])=>{p.pl[k]=p.pl[k]||{n:0,ok:0,own:{},h:[]}});
+  p.cd=p.cd||{n:0,days:{}};p.th=p.th||{};p.boss=p.boss||{};p.rank=p.rank||0;p.d0=p.d0||td();return p}
+const age=id=>{try{const f=HZbr90.state().fs||{},t=f[id];return t?Date.now()-t:1e12}catch(_){return 1e12}};
+function note(k,id,ok,owned){const P=S().pl[k];P.n++;if(ok)P.ok++;P.h.push(ok?1:0);if(P.h.length>60)P.h.shift();if(ok&&owned&&id&&!P.own[id])P.own[id]=td()}
+function onAns(e){if(!e||!e.id)return;const id=String(e.id),k=e.kind||"cold",ok=!!e.ok,old=age(id)>12e5,mem=old&&(k==="cold"||k==="audio"||k==="prod");
+  const txt=id.replace(/^[a-z0-9]+[:|]/i,"");
+  if(k==="audio")note("oido",id,ok,ok);
+  if(k==="prod")note("flujo",id,ok,mem);
+  if(k==="cold"||k==="prod")note("reflejo",id,ok,mem);
+  if(k==="audio"&&COAST.test(txt))note("ritmo",id,ok,ok);
+  if(/^(e108|ai118|b:|sr:|dt:)/.test(id)||POL.test(txt))note("calle",id,ok,mem||k==="audio");
+  if(ok&&mem){const c=S().cd;c.n++;c.days[td()]=1}
+  save();tick()}
+function onP(e){if(!e||!e.pillar||!S().pl[e.pillar])return;const id=(e.mod||"m")+"|"+(e.chunk||e.id||""),sn=S().sn||(S().sn={}),seen=sn[id];if(!seen)sn[id]=Date.now();const later=!!seen&&Date.now()-seen>12e5;
+  note(e.pillar,id,!!e.ok,!!e.ok&&(e.said||e.pillar==="oido"||e.pillar==="ritmo"||later));
+  if(e.dialect&&e.pillar!=="ritmo"&&e.ok)note("ritmo",id+"#d",true,true);save();tick()}
+function onBoss(e){if(!e||!e.rank)return;if(e.won){const b=S().boss;if(!b[e.rank])b[e.rank]=td();save();tick()}}
+function stable7(){try{return Object.values(st.fs120||{}).filter(c=>c&&c.S>=7).length}catch(_){return 0}}
+function pillars(){const p=S(),o={};PL.forEach(([k,,,mx,,K])=>{const P=p.pl[k];let own=Object.keys(P.own).length;if(k==="reflejo")own+=stable7();
+  const acc=(P.h.reduce((a,b)=>a+b,0)+1)/(P.h.length+2);o[k]={v:Math.round(mx*(1-Math.exp(-own/K))*(.6+.4*acc)),mx,own,acc}});return o}
+const fp=pl=>Math.min(1000,PL.reduce((a,[k])=>a+pl[k].v,0));
+const baseFL=()=>{try{return (FL0||curFL)()}catch(_){return 1}};
+const rankOfFL=fl=>[0,0,3,5,6,7][fl]||0,flOfRank=r=>[1,1,1,2,2,3,4,5][r]||1;
+function crit(r,pl,f){const t=RK[r][2],p=S();return[
+  {id:"fp",ok:f>=t,es:"Llega a "+t+" FP",en:"Reach "+t+" FP",v:f+"/"+t},
+  {id:"bal",ok:PL.every(([k,,,mx])=>pl[k].v>=Math.round(.5*mx*t/1000)),es:"Cada pilar a la mitad de su parte",en:"Every pillar at half its share",
+   v:PL.filter(([k,,,mx])=>pl[k].v<Math.round(.5*mx*t/1000)).map(x=>x[1]).join(", ")||"✓"},
+  {id:"mem",ok:p.cd.n>=8&&Object.keys(p.cd.days).length>=2,es:"8 respuestas de memoria en 2 días",en:"8 answers from memory over 2 days",v:p.cd.n+" · "+Object.keys(p.cd.days).length+" días"},
+  {id:"boss",ok:!!(p.boss[r]&&p.th[r]&&p.boss[r]>p.th[r]),es:"Gana «"+BOSS[r]+"» otro día",en:"Beat the boss on a later day",
+   v:p.boss[r]?(p.th[r]&&p.boss[r]>p.th[r]?"✓":"ganado el mismo día: vuelve mañana"):(window.HZboss122?"pendiente":"—")}]}
+function state(){const p=S(),pl=pillars(),f=fp(pl);let r=p.rank;
+  for(let n=r+1;n<RK.length;n++){const c=crit(n,pl,f);if(c[0].ok&&c[1].ok&&c[2].ok&&!p.th[n])p.th[n]=td();
+    const bossOK=c[3].ok||(!window.HZboss122&&p.th[n]&&p.th[n]<td());if(c[0].ok&&c[1].ok&&c[2].ok&&bossOK)r=n;else break}
+  const floor=rankOfFL(baseFL());r=Math.max(r,floor,p.rank);
+  const ready=[];for(let n=1;n<RK.length;n++){const c=crit(n,pl,f);if(c[0].ok&&c[1].ok&&c[2].ok&&!p.boss[n])ready.push(n)}
+  return{rank:r,fp:f,pillars:Object.fromEntries(PL.map(([k])=>[k,pl[k].v])),pl,bossReady:ready,bossWon:Object.assign({},p.boss),th:Object.assign({},p.th)}}
+let busy=false;
+function tick(){if(busy)return;busy=true;try{const s=state(),p=S();if(s.rank>p.rank){const was=p.rank;p.rank=s.rank;save();celebrate(was,s.rank)}hud(s)}catch(e){}busy=false}
+function celebrate(was,r){try{sfx.rank()}catch(_){}try{confetti()}catch(_){}
+  const d=document.createElement("div");d.className="overlay";d.id="p122up";
+  d.innerHTML=`<div class="win stack hz-nogl" style="max-width:520px;text-align:center"><div class="lbl">🎖 ¡Subiste de rango! · Rank up!</div>
+   <h1 class="pix" style="font-size:20px">${E(RK[r][0])}</h1><div class="small muted">${E(RK[r][1])}</div>
+   <div>${E(RK[r][3])}</div><div class="small muted">${E(RK[r][4])}</div>
+   <div class="small">Emily: «¡Eche, mi amor! ¡Ya eres ${E(RK[r][0].toLowerCase())}!»</div>
+   <button class="btn gold wide" id="p122ok">¡De una!</button></div>`;
+  document.body.appendChild(d);const b=d.querySelector("#p122ok");b.onclick=()=>d.remove();setTimeout(()=>{try{b.focus()}catch(_){}},50)}
+function hud(s){s=s||state();const e=document.getElementById("hLv");if(e){e.classList.add("hz-nogl");e.textContent="🎖 "+RK[s.rank][0];e.title=RK[s.rank][1]+" · "+s.fp+" FP · Fluidez Parche"}   /* s122 Dre: hz-nogl stops «TuristaTourist» */
+  let c=document.getElementById("p122chip");const h=document.getElementById("hCash");
+  if(!c&&h){c=document.createElement("button");c.id="p122chip";c.type="button";c.className="chip";c.title="El Parche · tu rango y tu Fluidez";c.onclick=()=>window.HZparche122();
+    h.insertAdjacentElement("beforebegin",c)}
+  if(c)c.textContent="🎖 "+s.fp+" FP"+(s.bossReady.length?" · ⚔":"")}
+const dayN=()=>{try{return HZdirector118().day}catch(_){return Math.max(1,Math.floor((Date.parse(td())-Date.parse(S().d0))/DAY)+1)}};
+const arcOf=d=>ARCS.find(a=>d>=a[0]&&d<=a[1])||ARCS[ARCS.length-1];
+const mods=()=>(window.HZparcheMods||[]);
+const modBy=id=>mods().find(m=>m.id===id);
+function suggest(s){const pl=s.pl;let w=null;PL.forEach(([k,,,mx])=>{const r=pl[k].v/mx;if(!w||r<w.r)w={k,r}});
+  const m=(HOW[w.k]||[]).map(modBy).find(m=>m&&(!m.available||m.available())&&(m.id!=="boss"||s.bossReady.length));return{k:w.k,m}}   /* s122 Dre: no boss tip while every boss is locked */
+function bar(v,mx){const p=Math.round(100*Math.min(1,v/Math.max(1,mx)));return `<div style="height:10px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:var(--gold,#f5c542)"></i></div>`}
+function render(){const s=state(),r=s.rank,nx=r+1<RK.length?r+1:null,d=dayN(),arc=arcOf(d),sg=suggest(s);
+  const cr=nx?crit(nx,s.pl,s.fp):[];
+  view.innerHTML=`<div class="stack e108 p122 hz-nogl"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🎖 El Parche · ${E(RK[r][0])}</h1><button class="btn sm" id="p122bk">◀ Volver</button></div>
+  <div class="win stack"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:18px">${s.fp} FP</b><span class="small muted">Fluidez Parche · 0–1000</span></div>
+   ${bar(s.fp,nx?RK[nx][2]:1000)}<div>${E(RK[r][3])}</div><div class="small muted">${E(RK[r][4])}</div></div>
+  <div class="win stack"><div class="lbl">Tus cinco pilares · Your five pillars</div>
+   ${PL.map(([k,es,en,mx,ic])=>{const x=s.pl[k];return `<div><div class="row" style="justify-content:space-between"><span>${ic} <b>${es}</b> <span class="small muted">${en}</span></span><span>${x.v}/${mx}</span></div>${bar(x.v,mx)}<div class="small muted">${E(PL.find(p=>p[0]===k)[6])} · ${x.own} ${k==="reflejo"?"frases fijas":"de memoria"}</div></div>`}).join("")}
+   ${sg.m?`<button class="btn wide" id="p122sg">💡 Para subir ${E(PL.find(p=>p[0]===sg.k)[1])}: ${E(sg.m.icon+" "+sg.m.es)}</button>`:""}</div>
+  ${nx?`<div class="win stack"><div class="lbl">Próximo rango · Next rank: ${E(RK[nx][0])} (${RK[nx][2]} FP)</div>
+   ${cr.map(c=>`<div>${c.ok?"✅":"⬜"} ${E(c.es)} <span class="small muted">· ${E(c.en)} · ${E(c.v)}</span></div>`).join("")}
+   ${window.HZboss122&&s.bossReady.length?s.bossReady.map(n=>`<button class="btn gold wide" data-boss="${n}">⚔ Reta a «${E(BOSS[n])}»</button>`).join(""):""}</div>`:""}
+  <div class="win stack"><div class="lbl">🎮 Juegos del parche · Crew games</div><div class="opts">
+   ${mods().map((m,i)=>{const av=!m.available||m.available();return `<button class="opt" data-mod="${E(m.id)}" ${av?"":"disabled"}><span class="k">${E(m.icon)}</span><span class="c108"><b>${E(m.es)}</b> <span class="small muted">${E(m.en)}</span> ${m.badge?`<span class="chip small">${E(m.badge()||"")}</span>`:""}</span></button>`}).join("")||'<div class="small muted">Pronto · Coming soon</div>'}</div></div>
+  <div class="win stack"><div class="lbl">🗓 Día ${Math.min(30,d)} de 30 · ${E(arc[2])} <span class="small muted">(${E(arc[3])})</span></div>
+   <div>${arc[4].map(c=>`<span class="chip">${E(c)}</span>`).join(" ")}</div>
+   <details><summary class="small">Los 30 días · The 30 days</summary>${ARCS.map(a=>`<div class="small">${a===arc?"▶":"·"} Días ${a[0]}–${a[1]}: <b>${E(a[2])}</b> · ${E(a[4].slice(0,3).join(", "))}…</div>`).join("")}</details></div>
+  <div class="win stack"><div class="lbl">Los rangos · The ranks</div>
+   ${RK.map((x,i)=>`<div class="small">${i<r?"✅":i===r?"🎖":"⬜"} <b>${i}. ${E(x[0])}</b> · ${x[2]} FP${i?` · ⚔ ${E(BOSS[i])}`:""}${s.bossWon[i]?" ✓":""}<div class="muted">${E(x[4])}</div></div>`).join("")}
+   <div class="small muted">Los rangos nunca bajan. Ranks never drop.</div></div>
+  <button class="btn wide" id="p122dir">🧭 El Director · tu plan de hoy</button></div>`;
+  const q=x=>view.querySelector(x);q("#p122bk").onclick=()=>toWorld();
+  if(q("#p122sg"))q("#p122sg").onclick=()=>sg.m.open();
+  q("#p122dir").onclick=()=>{try{HZdir118()}catch(_){}};
+  view.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>{const m=modBy(b.dataset.mod);if(m)m.open()});
+  view.querySelectorAll("[data-boss]").forEach(b=>b.onclick=()=>window.HZboss122(+b.dataset.boss));
+  const f=view.querySelector("#p122sg,[data-boss],[data-mod]:not([disabled])");setTimeout(()=>{try{(f||q("#p122bk")).focus()}catch(_){}},30)}
+window.HZparche122=()=>openScreen(render);window.HZparcheHub=()=>window.HZparche122();window.HZparche122.open=window.HZparcheHub;
+window.HZparche122.state=state;window.HZparche122.RK=RK;window.HZparche122.BOSS=BOSS;window.HZparche122.suggest=()=>{const s=state(),g=suggest(s);return{pillar:g.k,mod:g.m&&g.m.id}};
+window.HZparche122.rankName=fl=>RK[rankOfFL(fl)||1][0];
+document.addEventListener("keydown",e=>{try{if(mode==="screen"&&document.querySelector(".p122")&&e.key==="Escape"){e.preventDefault();toWorld()}}catch(_){}},true);
+/* content level follows the rank (the rank is earned with bosses and balance), never the other way down */
+const FL0=typeof curFL==="function"?curFL:null;
+try{if(FL0){curFL=function(){const b=FL0.apply(this,arguments);try{return Math.max(b,flOfRank(S().rank))}catch(_){return b}};window.HZFL=curFL}}catch(_){}
+try{const u0=updHud;updHud=function(){const r=u0.apply(this,arguments);try{hud()}catch(_){}return r}}catch(_){}
+const on=()=>{if(!window.HZbus)return setTimeout(on,500);HZbus.on("answer",onAns);HZbus.on("p122",onP);HZbus.on("p122boss",onBoss)};on();
+/* El Director's voice for the parche: one nudge a day when a boss opens */
+setInterval(()=>{try{if(mode!=="world")return;const s=state(),p=S();tick();if(s.bossReady.length&&p.nag!==td()&&window.HZboss122){p.nag=td();save();
+  toast("🎖 Emily: «¡Ya puedes retar a "+BOSS[s.bossReady[0]]+"! Toca 🎖.» · A rank boss is open: tap 🎖.")}}catch(e){}},4000);
+setTimeout(tick,1500);
+window.HZ122ok=true;
+})();

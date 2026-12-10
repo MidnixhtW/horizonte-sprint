@@ -8,7 +8,7 @@ fs.writeFileSync('tools/e108_rt.js',s);
 const d=JSON.parse(fs.readFileSync('tools/e108.json','utf8'));const W=d.words,E=d.enc;
 W["mi llave"]=["buddy",.15];W["derecho"]=["straight ahead",.15];W["jugo"]=["juice",.3];
 E.kiosco.beats[2].ch[2].re.why="«Mi llave» is coastal slang for buddy. Word for word it means my key.";
-E.casa.beats[1].ch[2].re.why="«Caliente» is for things, like hot food. For a person who feels hot, say «tengo calor».";
+E.casa.beats[1].ch[2].re.why="«Estoy caliente» about yourself sounds like \"I'm turned on\" (or \"I'm mad\"). For the heat, say «tengo calor».";
 const bv=E.bovedas.beats[3];bv.nar="He points {derecho}, holds up three fingers, then turns his hand to the {izquierda}.";bv.w=["derecho","izquierda"];
 bv.ch[2].re.why="«Derecho» means straight ahead. «Derecha» means right. One letter apart.";
 E.bovedas.end="You carry Rina's gift, a {mochila} wrapped in paper. Three blocks to the {plaza}.";

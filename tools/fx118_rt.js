@@ -44,26 +44,35 @@ const allDone=()=>missions().every(x=>x.n>=x.of);
 /* ---------- recall: pick the line closest to your sweet spot ---------- */
 function cands(){const out=[];try{const DD=HZd108(),e=HZs108(),t=td(),a=A();
   Object.keys(DD.enc).forEach(key=>{if(!e.done||!e.done[key])return;DD.enc[key].beats.forEach((b,i)=>{if(!b.say||b.ch.every(x=>x.ok)||!b.ch.some(x=>x.ok))return;
-    const id=key+":"+i;if(a.rec[id]===t)return;const ws=b.w||[];const p=ws.length?ws.reduce((s,w)=>s+((HZw108(w)||{}).p||.5),0)/ws.length:.5;
-    out.push({id,key,i,b,E:DD.enc[key],p,cold:e.done[key]!==t})})})}catch(_){}return out}
+    const id=key+":"+i;if(a.rec[id]===t)return;const ws=b.w||[];let p=ws.length?ws.reduce((s,w)=>s+((HZw108(w)||{}).p||.5),0)/ws.length:.5;
+    /* s120: the line's own FSRS card wins when it has one; knowledge-component weakness raises its priority */
+    try{const r=window.HZfsrs120&&HZfsrs120.Rnow("b:"+key+":"+i);if(r!=null)p=r}catch(_){}
+    let weak=0;try{const W=Object.fromEntries((window.HZkc120?HZkc120():[]).map(x=>[x.k,x.weak]));const tg=window.HZtags120?HZtags120("e108:"+key+":"+i):[];if(tg.length)weak=Math.max(...tg.map(k=>W[k]||0))}catch(_){}
+    out.push({id,key,i,b,E:DD.enc[key],p,weak,cold:e.done[key]!==t})})})}catch(_){}return out}
 /* s119 pacing cycle (Left 4 Dead's Director: build up, peak, relax). Phase comes from your last Recuerdos:
    two misses in a row → relax (easy lines, calm barks, 90 s without a new 💭); three rights in a row → peak (one 🔥 Reto, the
    hardest due line); after a peak → relax 60 s; otherwise build (target follows recent accuracy). */
 function phase(){const a=A(),ph=a.ph||(a.ph={p:"build",until:0,run:0,miss:0});if(ph.until&&Date.now()>ph.until){ph.p="build";ph.until=0}return ph}
 function tgFor(){const ph=phase(),a=acc();if(ph.p==="relax")return .85;if(ph.p==="peak")return .45;return a>=.9?.55:a<.7?.85:.7}
 function pickRecall(){const c=cands();if(!c.length)return null;const tg=tgFor();
-  c.sort((x,y)=>(y.cold-x.cold)||Math.abs(x.p-tg)-Math.abs(y.p-tg)||(x.id<y.id?-1:1));return c[0]}
+  /* s120 utility: closeness to the target recall (Gaussian, σ 0.15) times a boost for weak knowledge components; cold lines first */
+  const U=x=>Math.exp(-Math.pow((x.p-tg)/.15,2)/2)*(1+.6*(x.weak||0));
+  c.sort((x,y)=>(y.cold-x.cold)||U(y)-U(x)||(x.id<y.id?-1:1));return c[0]}
 
 /* ---------- which neighbour carries it ---------- */
 let MSG=null,lastMsgSet=0;const used=[];
 function chooseMessenger(){if(!pickRecall()){MSG=null;return}const ph=phase();if(ph.p==="relax"&&!MSG)return;if(MSG&&NPCS.some(n=>n.id===MSG)&&Date.now()-lastMsgSet<90000)return;
   const ok=NPCS.filter(n=>n&&n.x!=null&&n.id!=="boone"&&!used.includes(n.id));if(!ok.length){used.length=0;return}
-  ok.sort((p,q)=>(Math.abs(p.x-P.x)+Math.abs(p.y-P.y))-(Math.abs(q.x-P.x)+Math.abs(q.y-P.y)));MSG=ok[0].id;lastMsgSet=Date.now()}
+  /* s121 places as memory hooks (method of loci): the 💭 goes to a neighbour near the place the line belongs to, when one is close
+     to it; otherwise to the neighbour nearest you */
+  let ax=P.x,ay=P.y;try{const PL={kiosco:"ct_kiosco",bazurto:"ct_bazurto",bovedas:"ct_bovedas",plaza:"ct_sdomingo",lancha:"ct_muelle"},bid=PL[(pickRecall()||{}).key],bb=bid&&BUILD.find(x=>x.id===bid);
+    if(bb&&ok.some(n=>Math.abs(n.x-bb.dx)+Math.abs(n.y-bb.dy)<=14)){ax=bb.dx;ay=bb.dy}}catch(_){}
+  ok.sort((p,q)=>(Math.abs(p.x-ax)+Math.abs(p.y-ay))-(Math.abs(q.x-ax)+Math.abs(q.y-ay)));MSG=ok[0].id;lastMsgSet=Date.now()}
 window.HZdirector118=()=>({day:dayN(),score:score(),target:target(dayN()),msgr:MSG,missions:missions(),recall:(pickRecall()||{}).id||null,acc:acc(),state:A()});
 
 /* ---------- barks: short lines as you walk past ---------- */
 let BARK=null,lastBark=0,lastCold=0,barkN=0;
-const POOL=[["Poquito a poquito se llega lejos.","Little by little you get far."],["Aquí todos te hablamos en español, ¿listo?","Everyone here talks to you in Spanish, ready?"],
+const POOL=[["Poco a poco se va lejos.","Little by little you get far."],["Aquí todos te hablamos en español, ¿listo?","Everyone here talks to you in Spanish, ready?"],
   ["Si no entiendes, di: «¿Me repite, por favor?»","If you don't understand, say: «¿Me repite, por favor?»"],["¡Qué nota! Ya suenas más costeño.","Great! You sound more costeño already."],
   ["Escucha primero, después hablas.","Listen first, then talk."],["Los errores aquí no cuestan nada, mijo.","Mistakes cost nothing here."]];
 /* s119 barks pick by priority and condition, and a line rests before it can come back (Hades-style reactive lines) */
@@ -78,8 +87,9 @@ const RULES=[
  {id:"cold",pri:80,cd:9e4,when:()=>Date.now()-lastCold<120000,t:()=>["¡Te acordaste! Así se aprende.","You remembered! That's how it sticks."]},
  {id:"find",pri:70,cd:3e5,when:()=>ev119.finds>=0&&nFinds()>ev119.finds,t:()=>["¿Encontraste algo? ¡Qué ojo tienes!","Found something? You've got a good eye!"]},
  {id:"place",pri:60,cd:3e5,when:()=>ev119.done>=0&&nDone()>ev119.done,t:()=>["Me dijeron que ya pasaste por allá. ¡Bien!","I heard you already went there. Nice!"]},
+ {id:"dilo",pri:57,cd:3e5,when:()=>A().speak&&Date.now()-A().speak<36e5&&anyEarlier(),t:()=>["Cuando vuelvas a un lugar, prueba el 🎙: dilo de memoria.","When you revisit a place, try the 🎙: say it from memory."]},
  {id:"one",pri:55,cd:2e5,when:()=>left()===1,t:()=>["¡Te falta solo una misión hoy!","Only one mission left today!"]},
- {id:"relax",pri:50,cd:2e5,when:()=>phase().p==="relax",t:()=>["Tranquilo, vamos suave. Respira y escucha.","Easy now, we'll go gently. Breathe and listen."]},
+ {id:"relax",pri:50,cd:2e5,when:()=>phase().p==="relax",t:()=>["Tranquilo, que no hay afán. Respira y escucha.","Easy now, we'll go gently. Breathe and listen."]},
  {id:"done",pri:40,cd:6e5,when:()=>allDone(),t:()=>["¡Misiones de hoy listas! Lo que sigue es pura ganancia.","Today's missions done! Anything more is a bonus."]},
  {id:"pace",pri:30,cd:4e5,when:()=>true,t:()=>{const d=dayN(),sc=score(),tg=target(d);return sc>=tg?["¡Día "+d+" de 30 y vas al día!","Day "+d+" of 30 and you're on pace!"]:["Día "+d+" de 30. Un recuerdo más y te pones al día.","Day "+d+" of 30. One more memory gets you on pace."]}},
  {id:"pool",pri:10,cd:0,when:()=>true,t:()=>POOL[(barkN+dayN())%POOL.length]}];
@@ -102,12 +112,25 @@ function barks(){if(Date.now()-lastBark<25000)return;const n=NPCS.find(n=>n&&n.x
     cx.fillStyle="#f3e6cc";cx.font=`700 ${f1}px system-ui,sans-serif`;cx.fillText(BARK.t[0],bx+w/2,by+f1+4);cx.globalAlpha=.75;cx.font=`${f2}px system-ui,sans-serif`;cx.fillText(BARK.t[1],bx+w/2,by+f1+f2+9);cx.restore()}}}catch(_){}}}
 
 /* ---------- the Recuerdo screen ---------- */
+/* s122 Dre: advisor #2, «¿Te acuerdas de El kiosco…? Vendedor… te dijo» → «¿Te acuerdas del kiosco…? El vendedor… te dijo» */
+const RCDE={kiosco:"del kiosco de arepas",casa:"del almuerzo en casa de Rina",bendicion:"de la bendición de la mesa",bazurto:"de los mangos en Bazurto",bovedas:"del regalo en Las Bóvedas",plaza:"de la limonada en Santo Domingo",lancha:"de la lancha a las islas",regalo:"de los regalos para la señora Rina"};
+const rcDe=c=>RCDE[c.key]||("de "+String(c.E.title||"")).replace(/^de El /,"del ").replace(/^de (La|Los|Las) /,(m,a)=>"de "+a.toLowerCase()+" ");
+const rcWho=w=>{w=String(w||"");if(/^(El|La|Los|Las|Tía|Tío|Emily|Baye|Fredo|Tari|Rina)\b/.test(w))return w;if(/^Señora /.test(w))return "La s"+w.slice(1);if(/^(Vendedor|Policía|Mesero|Lanchero|Señor)/.test(w))return "El "+w[0].toLowerCase()+w.slice(1);if(/^(Vendedora|Artesana|Mesera)/.test(w))return "La "+w[0].toLowerCase()+w.slice(1);return w};
 let RC=null;
 function openRecall(n){const c=pickRecall();if(!c)return false;RC={c,n,phase:"q",pick:null,t:Date.now(),peak:phase().p==="peak"};openScreen(renderRecall);setTimeout(()=>{try{HZplaySeq([c.b.say])}catch(_){}},300);return true}
-function order(c){const k=c.b.ch.map((_,i)=>i),r=(dayN()+c.i)%k.length;return k.slice(r).concat(k.slice(0,r))}
+/* s121: correct gestures drop out when a correct spoken line exists, so only remembering the Spanish wins (no "not the rude one") */
+function order(c){const say=c.b.ch.some(x=>x.ok&&x.say);const k=c.b.ch.map((_,i)=>i).filter(i=>!(say&&c.b.ch[i].ok&&!c.b.ch[i].say)),r=(dayN()+c.i)%k.length;return k.slice(r).concat(k.slice(0,r))}
 function renderRecall(){const R=RC;if(!R)return toWorld();const{c,n}=R,b=c.b,o=order(c),ch=R.pick!=null?b.ch[R.pick]:null,re=ch&&!ch.ok?ch.re:null;
+  /* s121 think first: options wait for "Ya lo pensé" (no timer). On a 🔥 Reto the line is heard before it is read. */
+  if(R.phase==="q"&&!R.rev){view.innerHTML=`<div class="stack e108 ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${R.peak?"🔥 Reto":"💭 Recuerdo"} · ${E(n.n)}</h1><button class="btn sm" id="rcx118">◀ Salir</button></div>
+    <div class="win stack"><p class="hz-nogl" style="margin:0"><b>${E(n.n)}:</b> <span lang="es">¿Te acuerdas ${E(rcDe(c))}? ${E(rcWho(b.who))} te dijo…</span><br><span class="small muted">Remember ${E(c.E.title)}? ${E(b.who)} said…</span></p>
+    <div class="lbl">${E(b.who)}</div><div class="q108" lang="es">${R.peak?"🔊 …":"«"+E(b.say)+"»"} <button class="btn sm" id="rcp118" aria-label="Replay">🔊</button></div>
+    <p class="small hz-nogl" style="margin:0">💭 <span lang="es">¿Qué le contestaste? Piénsalo o dilo en voz alta.</span> <span class="muted">What did you answer? Think it or say it out loud. No rush.</span></p>
+    <button class="btn gold wide" id="rct118">💭 Ya lo pensé · Ver opciones</button></div></div>`;
+    document.getElementById("rcx118").onclick=()=>{RC=null;toWorld()};document.getElementById("rcp118").onclick=()=>{try{HZplaySeq([b.say])}catch(_){}};
+    const t=document.getElementById("rct118");t.onclick=()=>{R.rev=1;R.t=Date.now();renderRecall()};setTimeout(()=>{try{t.focus()}catch(_){}},80);return}
   view.innerHTML=`<div class="stack e108 ai118"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${R.peak?"🔥 Reto":"💭 Recuerdo"} · ${E(n.n)}</h1><button class="btn sm" id="rcx118">◀ Salir</button></div>
-  <div class="win stack"><p class="hz-nogl" style="margin:0"><b>${E(n.n)}:</b> <span lang="es">¿Te acuerdas de ${E(c.E.title)}? ${E(b.who)} te dijo…</span><br><span class="small muted">Remember ${E(c.E.title)}? ${E(b.who)} said…</span></p>
+  <div class="win stack"><p class="hz-nogl" style="margin:0"><b>${E(n.n)}:</b> <span lang="es">¿Te acuerdas ${E(rcDe(c))}? ${E(rcWho(b.who))} te dijo…</span><br><span class="small muted">Remember ${E(c.E.title)}? ${E(b.who)} said…</span></p>
   <div class="lbl">${E(b.who)}</div><div class="q108" lang="es">«${E(b.say)}» <button class="btn sm" id="rcp118" aria-label="Replay">🔊</button></div>
   ${R.phase==="q"?`<div class="small muted hz-nogl">¿Qué le dijiste? Sin traducción: de memoria. · What did you answer? No translation, from memory.</div>
     <div class="opts">${o.map((i,k)=>`<button class="opt" data-rc118="${i}"><span class="k">${"ABCD"[k]}</span><span class="c108">${HZch108(b.ch[i])}</span></button>`).join("")}</div>`
@@ -157,7 +180,14 @@ function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),
   <div class="win stack hz-nogl"><div class="lbl">📒 Álbum de recuerdos · memory album</div>${HZalbum119().map(r=>`<div class="row" style="justify-content:space-between"><span>${r.n>=r.of&&r.of?"⭐":"💭"} ${E(r.t)}</span><span class="small">${r.n}/${r.of}</span></div>`).join("")||`<div class="small muted">Termina un lugar y la gente te traerá sus frases. · Finish a place and people will bring its lines back.</div>`}</div>
   <div class="win stack hz-nogl"><div class="lbl">🎲 Suerte a la vista · the odds, shown</div>${(()=>{try{const L=window.HZluck119?HZluck119():[];return L.map(x=>`<div class="row" style="justify-content:space-between"><span>${E(x.n)}</span><span class="small">${x.v}</span></div>`).join("")}catch(_){return ""}})()}<div class="small muted">La suerte sube cada vez que no sale, y vuelve a la base cuando sale. · Each miss raises the chance; a hit resets it.</div></div>
   <div class="win stack hz-nogl"><div class="lbl">Vehículos de la familia · earned with fluency</div>${veh}</div>
-  <div class="win stack hz-nogl"><div class="lbl">Cómo decide el Director · how it decides</div><div class="small">Lee tu Brújula y tu Libreta. Elige recuerdos con más o menos 70% de chance de que los sepas: más difíciles cuando vas bien, más fáciles después de fallar. La persona con 💭 tiene uno para ti. · It reads your coach and your Libreta and picks memories you have about a 70% chance of knowing: harder when you're on a roll, easier after misses. The person with 💭 has one for you.</div>
+  ${(()=>{try{const B=HZbrain120(),K=B.knobs||{},SN={escuchar:"👂 Escuchar",leer:"📖 Leer",usar:"🗣️ Usar",decir:"🎙 Decir"};
+    const sk=B.skills.map(x=>{const pc=x.n?Math.round(100/(1+Math.exp(-(x.th+1)))):0;return `<div class="row" style="justify-content:space-between;gap:8px"><span>${SN[x.k]}</span><span class="small" style="flex:1;margin:0 8px;height:8px;border-radius:4px;background:linear-gradient(90deg,#e9b23c ${pc}%,rgba(255,255,255,.12) ${pc}%)"></span><span class="small muted">${x.n?"±"+x.se:"sin datos"}</span></div>`}).join("");
+    const kc=B.kc.filter(x=>x.s+x.f>=2).slice(0,3).map(x=>`<span class="chip small">${E(KCN[x.k]||x.k)} ${Math.round((1-x.weak)*100)}%</span>`).join(" ");
+    const dec=(B.dec||[]).slice(0,4).map(d=>`<div class="small">• <span lang="es">${E(d.es)}</span><br><span class="muted">${E(d.en)}</span></div>`).join("");
+    return `<div class="win stack hz-nogl"><div class="lbl">🧠 Cerebro del Director · what it's tuning</div>${sk}
+     <div class="small">Repaso cuando tu memoria baja de <b>${Math.round((K.due||.8)*100)}%</b> · punto justo <b>${Math.round((K.zpd||.55)*100)}%</b> · una pelea cada <b>${K.enc||12}</b> pasos · pendientes: ${B.backlog}</div>
+     ${kc?`<div class="small">Para reforzar · to strengthen: ${kc}</div>`:""}${dec?`<div class="lbl" style="margin-top:6px">Decisiones · decisions</div>${dec}`:""}</div>`}catch(e){return ""}})()}
+  <div class="win stack hz-nogl"><div class="lbl">Cómo decide el Director · how it decides</div><div class="small">Lee tu Brújula y tu Libreta. Elige recuerdos con más o menos 70% de probabilidad de que los sepas: más difíciles cuando vas bien, más fáciles después de fallar. La persona con 💭 tiene uno para ti. · It reads your coach and your Libreta and picks memories you have about a 70% chance of knowing: harder when you're on a roll, easier after misses. The person with 💭 has one for you.</div>
    <div class="small muted">Sellos de recuerdo: ${a.stamps} · de memoria (frío): ${a.cold} · dichas en voz alta: ${a.prod}</div></div>
   ${MSG?`<button class="btn gold wide" id="dg118">💭 Llévame al recuerdo · Take me to the memory</button>`:""}</div>`;
   document.getElementById("dx118").onclick=()=>toWorld();const g=document.getElementById("dg118");if(g)g.onclick=()=>{toWorld();try{setNav({npc:MSG},(NPCS.find(n=>n.id===MSG)||{}).n)}catch(_){}};
@@ -175,7 +205,47 @@ function milestones(){const a=A(),d=dayN();for(const m of [7,14,21,30]){if(d>=m&
   const sc=score();dialog([{who:"Emily",t:m===30?"¡Treinta días, mi amor! Empezaste en "+label(a.n0)+" y hoy estás en "+label(sc)+". "+a.cold+" recuerdos de memoria y "+a.prod+" frases dichas en voz alta. ¡Mi familia lo va a notar! (Thirty days! You started at "+label(a.n0)+" and you're at "+label(sc)+" today. "+a.cold+" cold recalls and "+a.prod+" lines said aloud.)":"¡Día "+m+"! Ya van "+a.stamps+" sellos de recuerdo y estás en "+label(sc)+". (Day "+m+"! "+a.stamps+" memory stamps so far, and you're at "+label(sc)+".)"}]);try{confetti()}catch(_){}return true}}return false}
 function vehicles(){const a=A(),sc=score();const k=a.vw.find(k=>sc>=REQ[k]);if(!k)return false;a.vw=a.vw.filter(x=>x!==k);grantNow(k);
   dialog([{who:"Emily",t:"¡Te lo ganaste con tu español! Ya llegaste a "+label(REQ[k])+": "+VEH[k].n+" es tuyo. (You earned it with your Spanish! You reached "+label(REQ[k])+": the "+VEH[k].n+" is yours.) 🛹 "+VEH[k].d}]);try{confetti();sfx.rank()}catch(_){}return true}
-setInterval(()=>{try{chip();if(!calm())return;if(vehicles()||milestones()||brief())return;chooseMessenger();barks()}catch(e){}},2000);
+/* ---------- s120 the brain: a utility AI over the algorithms in fx120 ----------
+   Every tick it (a) sets the knobs the lesson, review and encounter systems read (HZK120), from your backlog, accuracy and the
+   pacing phase, and (b) scores a few repair actions with multiplied considerations plus Dave Mark's compensation factor,
+   runs the best one above 0.35 (at most one every 20 s), and writes down why. Nothing is random. */
+const clamp01=x=>Math.max(0,Math.min(1,x)),lin=(x,a,b)=>clamp01((x-a)/(b-a));
+function comp(sc){const n=sc.length,mod=1-1/n;let u=1;for(const s of sc){u*=s+(1-s)*mod*s}return u}
+const KCN={numeros:"los números",usted:"usted y el trato formal",ser:"ser",estar:"estar",tener:"tener (calor, hambre…)",por_para:"por y para",preguntas:"las preguntas",pasado:"el pasado",gustar:"gustar",costeno:"el habla costeña",comida:"la comida",direcciones:"las direcciones",dinero:"el dinero y los precios",saludos:"los saludos"};
+let DEC=null;function note(es,en){const a=A();a.dec=a.dec||[];a.dec.unshift({t:Date.now(),es,en});a.dec=a.dec.slice(0,8);save()}
+function backlog(){let n=0;try{const K=window.HZK120,ids=Object.keys(st.mem||{}).slice(0,1500);for(const id of ids){const r=recallP(id);if(r!=null&&r<K.due)n++}
+  /* s121: scene lines (b:) count too, so the Director's load reading includes what you met in the barrio */
+  for(const k of Object.keys(st.fs120||{})){if(!k.startsWith("b:"))continue;const r=HZfsrs120.Rnow(k);if(r!=null&&r<K.due)n++}}catch(_){}return n}
+let lastKnob=null;
+function knobs(){const K=window.HZK120;if(!K)return;const ph=phase().p,a=acc(),bl=backlog();
+  const ret=bl>40?.85:bl<10?.92:.9,zpd=ph==="relax"?.7:ph==="peak"?.45:a>=.9?.5:a<.7?.65:.55,enc=ph==="relax"?18:ph==="peak"?8:12;
+  const nk={ret,due:+(ret-.1).toFixed(2),dirMax:+(ret-.15).toFixed(2),zpd,enc},sig=JSON.stringify(nk);if(sig===lastKnob)return;
+  const first=lastKnob===null;lastKnob=sig;Object.assign(K,nk);if(first&&!A().dec)note("Empecé a ajustar el repaso a tu ritmo.","I started tuning review to your pace.");if(first)return;
+  note("Repaso al "+Math.round(nk.due*100)+"% · punto justo "+Math.round(zpd*100)+"% · una pelea cada "+enc+" pasos",
+       (bl>40?"Lots due ("+bl+"), so reviews come a bit later":bl<10?"Little due, so reviews come a bit sooner":"Normal review load")+"; "+(ph==="relax"?"easing off after misses":ph==="peak"?"pushing harder while you're hot":"following your accuracy")+".")}
+{const LS={};window.HZbus=window.HZbus||{on:(e,f)=>{(LS[e]=LS[e]||[]).push(f)},emit:(e,p)=>{(LS[e]||[]).forEach(f=>{try{f(p)}catch(_){}})}}}
+let sess0=null,sess=[];window.HZbus.on("answer",e=>{if(!sess0)sess0=e.t;sess.push(e.ok?1:0);if(sess.length>30)sess.shift()});
+const ACTS=[
+ {id:"conf",cd:6e4,score(){const c=Object.values((st.lm&&st.lm.conf)||{}).filter(o=>o.n>=2&&IBY[o.id]&&A().fixd?.[o.id]!==td()).sort((a,b)=>b.n-a.n)[0];this.c=c;return c?comp([lin(c.n,1,4),.9]):0},
+  run(){const c=this.c;try{wound(c.id)}catch(_){}(A().fixd=A().fixd||{})[c.id]=td();const it=IBY[c.id];note("Traje de vuelta «"+String(it.a||it.q).slice(0,40)+"»: lo confundiste "+c.n+" veces.","Brought this back to review: you mixed it up "+c.n+" times.")}},
+ {id:"kc",cd:9e4,score(){const w=(window.HZkc120?HZkc120():[]).find(x=>x.s+x.f>=3&&x.weak>.45&&A().kcd?.[x.k]!==td());this.w=w;if(!w)return 0;
+   /* a line with that tag that isn't already queued: the weakest one you've met, else one you haven't met yet */
+   const pool=ITEMS.filter(it=>it&&it.kind==="m"&&!(st.w&&st.w[it.id])&&(HZtags120("m:"+it.id)||[]).includes(w.k));
+   const met=pool.filter(it=>st.mem&&st.mem[it.id]).map(it=>[it.id,recallP(it.id)]).filter(x=>x[1]!=null&&x[1]<.95).sort((a,b)=>a[1]-b[1]);
+   const fresh=pool.find(it=>!(st.mem&&st.mem[it.id]));this.id=met.length?met[0][0]:fresh&&fresh.id;
+   return this.id?comp([lin(w.weak,.4,.8),lin(w.s+w.f,2,6)]):0},
+  run(){try{wound(this.id)}catch(_){}(A().kcd=A().kcd||{})[this.w.k]=td();note("Hay que reforzar "+(KCN[this.w.k]||this.w.k)+": puse una frase de eso en tu repaso.","You're weakest on "+(KCN[this.w.k]||this.w.k)+", so one of those lines is in your review now.")}},
+ {id:"speak",cd:6e5,score(){const S=window.HZskills120?Object.fromEntries(HZskills120().map(x=>[x.k,x])):null;if(!S||!anyEarlier())return 0;const gap=S.leer.th-S.decir.th;this.gap=gap;return comp([lin(gap,.3,1.5),S.decir.n<3?1:.6])},
+  run(){A().speak=Date.now();note("Hablar va detrás de leer: te voy a pedir frases de memoria (🎙).","Speaking lags reading, so I'll nudge you toward 🎙 say-it-from-memory.")}},
+ {id:"rest",cd:864e5,score(){if(!sess0||sess.length<10)return 0;const mins=(Date.now()-sess0)/6e4,last=sess.slice(-10).reduce((a,b)=>a+b,0)/10;return comp([lin(mins,25,45),lin(acc()-last,.1,.35)])},
+  run(){note("Llevas rato y la precisión bajó: te propuse un descanso.","You've been at it a while and accuracy dipped, so I suggested a break.");
+   dialog([{who:"Emily",t:"Mi amor, llevas un buen rato. ¿Un descanso? Lo que aprendiste se queda guardado. (You've been at it a while. Take a break? What you learned stays saved.)"}])}}];
+let lastAct=0;
+function brain(){knobs();if(Date.now()-lastAct<2e4)return false;const a=A(),cd=a.acd=a.acd||{};let best=null,bs=.35;
+  for(const x of ACTS){if(Date.now()-(cd[x.id]||0)<x.cd)continue;let s=0;try{s=x.score()}catch(_){}if(s>bs){bs=s;best=x}}
+  if(!best)return false;cd[best.id]=Date.now();lastAct=Date.now();try{best.run()}catch(_){}save();return best.id==="rest"}
+window.HZbrain120=()=>({knobs:window.HZK120,dec:A().dec||[],skills:window.HZskills120?HZskills120():[],kc:window.HZkc120?HZkc120().slice(0,5):[],backlog:backlog()});
+setInterval(()=>{try{chip();if(!calm())return;if(vehicles()||milestones()||brief())return;if(brain())return;chooseMessenger();barks()}catch(e){}},2000);
 document.head.insertAdjacentHTML("beforeend",`<style id="ai118css">#ai118chip{cursor:pointer;margin-right:6px;white-space:nowrap}.ai118 .opt .c108{display:flex;gap:.5em;align-items:baseline;text-align:left;min-width:0}</style>`);
 window.HZ118ok=true;
 })();
