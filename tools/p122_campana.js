@@ -604,8 +604,8 @@ try{document.addEventListener("keydown",e=>{try{if(typeof mode!=="undefined"&&mo
 /* ---------- open + chip ---------- */
 function open(n){startCourse();CP.day=n||curDay();CP.scr="home";openScreenSafe(render)}
 function chipUpd(){hudSync();try{if(typeof document==="undefined"||!document.getElementById)return;const h=document.getElementById("hCash");let c=document.getElementById("cp124chip");
-  if(!c&&h&&document.createElement){css();c=document.createElement("button");c.id="cp124chip";c.type="button";c.className="chip gold";c.title="La Campaña · tus 30 días";c.onclick=()=>open();h.insertAdjacentElement("beforebegin",c)}
-  if(c&&D()){const n=curDay(),R=DR(n);c.textContent="🗺 Día "+n+(R.done?" ✅":"")}}catch(_){}}
+  if(!c&&h&&document.createElement){css();c=document.createElement("button");c.id="cp124chip";c.type="button";c.className="chip gold pri125";c.title="La Campaña · tus 30 días";c.onclick=()=>open();h.insertAdjacentElement("beforebegin",c)}
+  if(c&&D()){const n=curDay(),R=DR(n),T=core(n),k=Math.min(T.length,T.filter(s=>stepDone(n,s)).length+1);c.textContent="🗺 Día "+n+(R.done?" ✓":" · paso "+k+"/"+T.length)}}catch(_){}}
 try{if(typeof setInterval==="function")setInterval(chipUpd,3000)}catch(_){}
 
 /* ---------- the spine: HZstep / HZnext follow today's day ---------- */
@@ -623,7 +623,8 @@ try{setTimeout(hookArrivals,0);setTimeout(hookArrivals,1500)}catch(_){}
 /* ---------- for other systems: Director, gente, Boceto, pictures ---------- */
 window.HZcampana124=function(n){return open(n)};
 window.HZcampana124.today=function(){const n=curDay(),r=dayRec(n),t=treeOf(n);if(!r)return null;
-  return {day:n,week:weekOf(n),name:WK[weekOf(n)].es,setting:WK[weekOf(n)].set,tree:t?{id:t.id,title:t.title}:null,
+  const T=core(n),dn=T.filter(s=>stepDone(n,s)).length;
+  return {day:n,done:!!DR(n).done,k:Math.min(T.length,dn+1),total:T.length,week:weekOf(n),name:WK[weekOf(n)].es,setting:WK[weekOf(n)].set,tree:t?{id:t.id,title:t.title}:null,
     step:(()=>{const x=nextStep(n);return x?{k:x,ic:STEP[x].ic,es:STEP[x].es,en:STEP[x].en}:null})(),
     phrases:NP(n).map(ph).filter(Boolean).map(p=>({id:p.id,es:disp(p.es),en:disp(p.en),reg:p.reg,who:p.who})),next:nextStep(n)}};
 window.HZcampana124.due=function(lim){const c=S(),t=TD(),F=window.HZfsrs120;const ids=Object.keys(c.seen).filter(id=>ph(id)&&c.seen[id]<t);

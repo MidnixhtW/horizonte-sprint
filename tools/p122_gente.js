@@ -400,13 +400,14 @@ const ACT={out(){surprise(false)},home(){CH=null;openScreen(home)},card(d){openS
 /* ---------- gentle spawn timer: never interrupts an open screen ---------- */
 let pending=null,moved=false,lastPos="",lastSpawn=Date.now();
 function chip(on,name){try{let c=document.getElementById("gn123chip");const h=document.getElementById("hCash");
- if(!on){if(c)c.remove();return}css();if(!c&&h){c=document.createElement("button");c.id="gn123chip";c.type="button";c.className="chip";c.title="Alguien te saluda · Someone says hi";c.onclick=()=>openPending();h.insertAdjacentElement("beforebegin",c)}
+ if(!on){if(c)c.remove();return}css();if(!c&&h){c=document.createElement("button");c.id="gn123chip";c.type="button";c.className="chip sec125";c.title="Alguien te saluda · Someone says hi";c.onclick=()=>openPending();h.insertAdjacentElement("beforebegin",c)}
  if(c)c.textContent="🧑‍🤝‍🧑 "+name}catch(_){}}
 function openPending(){if(!pending)return false;try{if(typeof mode!=="undefined"&&mode!=="world")return false}catch(_){}const p=pending;pending=null;chip(false);startChat(p.c,p.ret);return true}
 function spawnPending(){const e=pickEncounter(false);pending={c:e.c,ret:e.ret,t:Date.now()};
  try{toast("👋 Alguien te saluda: "+e.c.name+" · Toca 🧑‍🤝‍🧑")}catch(_){}chip(true,e.c.name);return pending}
 function sample(){try{if(typeof P!=="undefined"&&P){const k=P.x+","+P.y;if(k!==lastPos){lastPos=k;moved=true}}}catch(_){}}
-function minute(){try{if(typeof mode==="undefined"||mode!=="world")return;if(pending){if(Date.now()-pending.t>10*60000){pending=null;chip(false)}return}
+const held125=()=>{try{const t=window.HZcampana124&&HZcampana124.today&&HZcampana124.today();return !!(t&&!t.done)}catch(_){return false}};   /* s125: side quests wait until today's campaign day is done */
+function minute(){try{if(typeof mode==="undefined"||mode!=="world")return;if(held125())return;if(pending){if(Date.now()-pending.t>10*60000){pending=null;chip(false)}return}
  if(!moved||Date.now()-lastSpawn<3*60000)return;let ok;try{ok=window.HZprd?HZprd("gente123",.25):Math.random()<.25}catch(_){ok=Math.random()<.25}
  if(!ok)return;moved=false;lastSpawn=Date.now();spawnPending()}catch(_){}}
 try{if(typeof setInterval==="function"){setInterval(sample,5000);setInterval(minute,60000)}}catch(_){}

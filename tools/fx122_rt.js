@@ -92,7 +92,7 @@ function celebrate(was,r){try{sfx.rank()}catch(_){}try{confetti()}catch(_){}
   document.body.appendChild(d);const b=d.querySelector("#p122ok");b.onclick=()=>d.remove();setTimeout(()=>{try{b.focus()}catch(_){}},50)}
 function hud(s){s=s||state();const e=document.getElementById("hLv");if(e){e.classList.add("hz-nogl");e.textContent="🎖 "+RK[s.rank][0];e.title=RK[s.rank][1]+" · "+s.fp+" FP · Fluidez Parche"}   /* s122 Dre: hz-nogl stops «TuristaTourist» */
   let c=document.getElementById("p122chip");const h=document.getElementById("hCash");
-  if(!c&&h){c=document.createElement("button");c.id="p122chip";c.type="button";c.className="chip";c.title="El Parche · tu rango y tu Fluidez";c.onclick=()=>window.HZparche122();
+  if(!c&&h){c=document.createElement("button");c.id="p122chip";c.type="button";c.className="chip sec125";c.title="El Parche · tu rango y tu Fluidez";c.onclick=()=>window.HZparche122();
     h.insertAdjacentElement("beforebegin",c)}
   if(c){const pn=planted();c.textContent="🎖 "+s.fp+" FP"+(pn>0?" · 🌱"+pn:"")+(s.bossReady.length?" · ⚔":"")}}
 const dayN=()=>{try{return HZdirector118().day}catch(_){return Math.max(1,Math.floor((Date.parse(td())-Date.parse(S().d0))/DAY)+1)}};
@@ -102,9 +102,11 @@ const modBy=id=>mods().find(m=>m.id===id);
 function suggest(s){const pl=s.pl;let w=null;PL.forEach(([k,,,mx])=>{const r=pl[k].v/mx;if(!w||r<w.r)w={k,r}});
   const m=(HOW[w.k]||[]).map(modBy).find(m=>m&&(!m.available||m.available())&&(m.id!=="boss"||s.bossReady.length));return{k:w.k,m}}   /* s122 Dre: no boss tip while every boss is locked */
 function bar(v,mx){const p=Math.round(100*Math.min(1,v/Math.max(1,mx)));return `<div style="height:10px;background:rgba(255,255,255,.12);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:var(--gold,#f5c542)"></i></div>`}
-function render(){const s=state(),r=s.rank,nx=r+1<RK.length?r+1:null,d=dayN(),arc=arcOf(d),sg=suggest(s);
+const camp125=()=>{try{return window.HZcampana124&&HZcampana124.today&&HZcampana124.today()}catch(_){return null}};
+function render(){const s=state(),cd=camp125(),cm=modBy("campana"),r=s.rank,nx=r+1<RK.length?r+1:null,d=dayN(),arc=arcOf(d),sg=suggest(s);
   const cr=nx?crit(nx,s.pl,s.fp):[],pn=planted();
   view.innerHTML=`<div class="stack e108 p122 hz-nogl"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🎖 El Parche · ${E(RK[r][0])}</h1><button class="btn sm" id="p122bk">◀ Volver</button></div>
+  ${cm&&(!cm.available||cm.available())?`<button class="btn gold wide" id="p122camp" data-mod="campana" style="text-align:left;padding:14px"><span style="font-size:18px">🗺 <b>Hoy: Día ${cd?cd.day:""}</b></span> <span class="small">${cd?(cd.done?"✓ Listo · Done":"· paso "+cd.k+"/"+cd.total+(cd.step?" · "+E(cd.step.ic+" "+cd.step.es):"")):"La Campaña"}</span><br><span class="small">${cd&&cd.done?"Ya puedes salir al barrio. · You can head out to the barrio now.":"Tu curso de 30 días · Your 30-day course"}</span></button>`:""}
   <div class="win stack"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:18px">${s.fp} FP</b><span class="small muted">Fluidez Parche · 0–1000</span></div>
    ${bar(s.fp,nx?RK[nx][2]:1000)}<div>${E(RK[r][3])}</div><div class="small muted">${E(RK[r][4])}</div>
    ${pn>0?`<div class="small" id="p122seed">🌱 ${pn} ${pn===1?"frase sembrada hoy · cuenta mañana cuando la recuerdes · 1 phrase planted today; it counts tomorrow when you recall it":"frases sembradas hoy · cuentan mañana cuando las recuerdes · "+pn+" phrases planted today; they count tomorrow when you recall them"}</div>`:""}</div>
@@ -114,8 +116,8 @@ function render(){const s=state(),r=s.rank,nx=r+1<RK.length?r+1:null,d=dayN(),ar
   ${nx?`<div class="win stack"><div class="lbl">Próximo rango · Next rank: ${E(RK[nx][0])} (${RK[nx][2]} FP)</div>
    ${cr.map(c=>`<div>${c.ok?"✅":"⬜"} ${E(c.es)} <span class="small muted">· ${E(c.en)} · ${E(c.v)}</span></div>`).join("")}
    ${window.HZboss122&&s.bossReady.length?s.bossReady.map(n=>`<button class="btn gold wide" data-boss="${n}">⚔ Reta a «${E(BOSS[n])}»</button>`).join(""):""}</div>`:""}
-  <div class="win stack"><div class="lbl">🎮 Juegos del parche · Crew games</div><div class="opts">
-   ${mods().map((m,i)=>{const av=!m.available||m.available();return `<button class="opt" data-mod="${E(m.id)}" ${av?"":"disabled"}><span class="k">${E(m.icon)}</span><span class="c108"><b>${E(m.es)}</b> <span class="small muted">${E(m.en)}</span> ${m.badge?`<span class="chip small">${E(m.badge()||"")}</span>`:""}</span></button>`}).join("")||'<div class="small muted">Pronto · Coming soon</div>'}</div></div>
+  <div class="win stack"><div class="lbl">🎮 Después de tu día · After your day</div><div class="opts">
+   ${mods().filter(m=>m.id!=="campana").map((m,i)=>{const av=!m.available||m.available();return `<button class="opt" data-mod="${E(m.id)}" ${av?"":"disabled"}><span class="k">${E(m.icon)}</span><span class="c108"><b>${E(m.es)}</b> <span class="small muted">${E(m.en)}</span> ${m.badge?`<span class="chip small">${E(m.badge()||"")}</span>`:""}</span></button>`}).join("")||'<div class="small muted">Pronto · Coming soon</div>'}</div></div>
   <div class="win stack"><div class="lbl">🗓 Día ${Math.min(30,d)} de 30 · ${E(arc[2])} <span class="small muted">(${E(arc[3])})</span></div>
    <div>${arc[4].map(c=>`<span class="chip">${E(c)}</span>`).join(" ")}</div>
    <details><summary class="small">Los 30 días · The 30 days</summary>${ARCS.map(a=>`<div class="small">${a===arc?"▶":"·"} Días ${a[0]}–${a[1]}: <b>${E(a[2])}</b> · ${E(a[4].slice(0,3).join(", "))}…</div>`).join("")}</details></div>
@@ -128,7 +130,7 @@ function render(){const s=state(),r=s.rank,nx=r+1<RK.length?r+1:null,d=dayN(),ar
   q("#p122dir").onclick=()=>{try{HZdir118()}catch(_){}};
   view.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>{const m=modBy(b.dataset.mod);if(m)m.open()});
   view.querySelectorAll("[data-boss]").forEach(b=>b.onclick=()=>window.HZboss122(+b.dataset.boss));
-  const f=view.querySelector("#p122sg,[data-boss],[data-mod]:not([disabled])");setTimeout(()=>{try{(f||q("#p122bk")).focus()}catch(_){}},30)}
+  const f=view.querySelector("#p122camp,#p122sg,[data-boss],[data-mod]:not([disabled])");setTimeout(()=>{try{(f||q("#p122bk")).focus()}catch(_){}},30)}
 window.HZparche122=()=>openScreen(render);window.HZparcheHub=()=>window.HZparche122();window.HZparche122.open=window.HZparcheHub;
 window.HZparche122.state=state;window.HZparche122.planted=planted;window.HZparche122.RK=RK;window.HZparche122.BOSS=BOSS;window.HZparche122.suggest=()=>{const s=state(),g=suggest(s);return{pillar:g.k,mod:g.m&&g.m.id}};
 window.HZparche122.rankName=fl=>RK[rankOfFL(fl)||1][0];

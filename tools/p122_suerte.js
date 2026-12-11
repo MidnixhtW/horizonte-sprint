@@ -252,14 +252,15 @@ function surDoneView(){const R0=SR,p=R0.pay,ev=R0.ev,from=cash()-p.coins;
   const b=view.querySelector&&view.querySelector("#suOk");if(b)b.onclick=()=>{SR=null;suHome()}}
 
 /* ---------- auto-timer: ~1 check a minute while walking the world ---------- */
+const held125=()=>{try{const t=window.HZcampana124&&HZcampana124.today&&HZcampana124.today();return !!(t&&!t.done)}catch(_){return false}};   /* s125: side quests wait until today's campaign day is done */
 function chipSync(){try{const d=S();let c=document.getElementById("suChip");
-    if(!c&&d.chip){const h=document.getElementById("hCash");if(!h)return;c=document.createElement("button");c.id="suChip";c.className="chip gold";c.type="button";c.textContent="🎲 ¡Sorpresa!";c.title="Sorpresa callejera";
+    if(!c&&d.chip&&!held125()){const h=document.getElementById("hCash");if(!h)return;c=document.createElement("button");c.id="suChip";c.className="chip sec125";c.type="button";c.textContent="🎲 ¡Sorpresa!";c.title="Sorpresa callejera";
       c.onclick=()=>{surprise()};h.parentNode.insertBefore(c,h.nextSibling)}
-    if(c){c.hidden=!d.chip}}catch(_){}}
-function suTick(){try{if(mode!=="world")return false;
+    if(c){c.hidden=!d.chip||held125()}}catch(_){}}
+function suTick(){try{if(mode!=="world")return false;if(held125()){chipSync();return false}
     try{if(document.querySelector&&document.querySelector(".overlay"))return false}catch(_){}
     try{if(typeof view!=="undefined"&&view&&view.hidden===false)return false}catch(_){}
-    const d=S();if(d.chip)return false;
+    const d=S();if(d.chip){chipSync();return false}
     if(R("suerte123",.2)){d.chip=true;suSave();try{toast("🌟 ¡Sorpresa! Toca 🎲")}catch(_){}chipSync();return true}}catch(_){}return false}
 
 /* ================= juice ================= */
