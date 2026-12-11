@@ -5,6 +5,23 @@
    cases come back on later days as one-question "re-open the case" checks (kind "cold"). */
 (function(){
 "use strict";
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const DT_GL={ /* English gists for clue lines (shown small, under the Spanish) */
 "¿Me regala un tinto, por favor?":"Can I get a coffee, please?",
 "Buenas. ¿Me regala un tinto, por favor?":"Morning. Can I get a coffee, please?",
@@ -174,7 +191,7 @@ const css=`<style>.dt-hl{background:rgba(255,214,102,.28);color:inherit;border-b
 .dt-ev .es{font-size:17px;line-height:1.35}.dt-ev .en{font-size:14px;opacity:.75;margin-top:2px}
 .dt-card{border:2px solid #ffd666;border-radius:8px;padding:10px 12px}.dt-file{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
 .dt-sit{font-size:15px;opacity:.85}</style>`;
-function head(title,back){return css+`<div class="stack e108" id="dt-root"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="dtBack" data-back="1" data-myv="1">◀ Volver</button></div>`}
+function head(title,back){return css+`<div class="stack e108" id="dt-root"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="dtBack" data-back="1" data-myv="1" aria-label="Volver · Back">◀ Volver</button></div>`}
 function focus1(sel){setTimeout(()=>{try{const b=view.querySelector(sel)||view.querySelector("#dt-root .opts .opt,#dt-root .btn.gold");if(b)b.focus()}catch(_){}},120)}
 function goHub(){try{if(typeof window.HZparcheHub==="function")return window.HZparcheHub()}catch(_){}toWorld()}
 
@@ -202,7 +219,7 @@ function caseView(){const c=CUR;if(!c)return board();const no=String(c.no).padSt
   if(MODE==="case"&&PH==="clues"){
     h+=`<div class="lbl">📁 Evidencia · 3 pistas</div><div class="small muted hz-nogl">Three real lines. Something in them repeats. Listen and look.</div>`;
     h+=c.clues.map((t,i)=>`<div class="dt-ev"><button class="btn sm" data-pl="${i}" data-myv="1" aria-label="Escuchar pista ${i+1}">▶</button><div><div class="es">${hilite(t,c.hl)}</div><div class="en hz-nogl">${E(gist(t)||"")}</div></div></div>`).join("");
-    h+=`<div class="row" style="gap:8px"><button class="btn sm" id="dtAll" data-myv="1">🔊 Oír todo</button></div><button class="btn gold wide" id="dtGo" data-myv="1">🔍 Tengo una teoría<div class="small hz-nogl" style="opacity:.8">I've got a theory</div></button>`;
+    h+=`<div class="row" style="gap:8px"><button class="btn sm" id="dtAll" data-myv="1" data-padx="1">🔊 Oír todo<span class="p130g hz-b x" aria-hidden="true">X</span></button></div><button class="btn gold wide" id="dtGo" data-myv="1">🔍 Tengo una teoría<div class="small hz-nogl" style="opacity:.8">I've got a theory</div></button>`;
     h+=`</div></div>`;view.innerHTML=h;
     view.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{try{HZplaySeq([c.clues[+b.dataset.pl]])}catch(_){}});
     view.querySelector("#dtAll").onclick=playClues;view.querySelector("#dtGo").onclick=()=>{PH="predict";caseView()};
@@ -220,7 +237,7 @@ function caseView(){const c=CUR;if(!c)return board();const no=String(c.no).padSt
   /* reveal */
   const ok=PICK&&PICK.ok,d=S(),i=c.no-1;
   h+=`<div class="lbl">${ok?"¡Exacto, detective!":"Casi. Esta es la línea real:"}</div>`;
-  h+=`<div class="dt-ev"><button class="btn sm" id="dtPl" data-myv="1" aria-label="Escuchar">▶</button><div><div class="es">${hilite(line,c.hl)}</div><div class="en hz-nogl">${E(gist(line)||T.sit)}</div></div></div>`;
+  h+=`<div class="dt-ev"><button class="btn sm" id="dtPl" data-myv="1" data-padx="1" aria-label="Escuchar">▶<span class="p130g hz-b x" aria-hidden="true">X</span></button><div><div class="es">${hilite(line,c.hl)}</div><div class="en hz-nogl">${E(gist(line)||T.sit)}</div></div></div>`;
   if(!ok&&PICK)h+=`<div class="small hz-nogl">Your pick «${E(PICK.t)}» breaks the pattern. ${E(T.why)}</div>`;
   h+=`<div class="dt-card stack"><div class="pix" style="font-size:13px">🔍 ${MODE==="cold"?"Caso confirmado":"Caso resuelto"}: «${E(c.es)}»</div><div class="hz-nogl" style="font-size:15px">Truco costeño: ${c.trick}</div><div class="small"><b>${E(DT_END[i%DT_END.length])}</b> <span class="muted hz-nogl">${E(DT_ENDen[i%DT_ENDen.length])}</span></div></div>`;
   const nx=cases().find(x=>state(x)==="open");const due=coldDue();
@@ -249,6 +266,11 @@ function pick(o,os){if(PH!=="predict")return;const c=CUR,ms=Date.now()-T0,ok=!!o
   if(first){try{confetti()}catch(_){}try{toast("🔍 Caso #"+String(c.no).padStart(2,"0")+" resuelto")}catch(_){}}
   PICK=o;PH="reveal";caseView();
   setTimeout(()=>{try{HZplaySeq([line])}catch(_){}},150)}
+
+/* ---------- keys (s130): Escape goes back (B sends it when ◀ Volver is scrolled away), a/b/c answer ---------- */
+try{document.addEventListener("keydown",e=>{try{if(typeof mode!=="undefined"&&mode!=="screen")return;if(!document.getElementById("dt-root")||e.ctrlKey||e.altKey||e.metaKey)return;
+  const k=(e.key||"").toLowerCase();if(k==="escape"){const b=document.getElementById("dtBack");if(b){e.preventDefault();b.click()}return}
+  if(PH==="predict"&&k.length===1&&"abc".includes(k)){const b=view.querySelector(`#dt-root [data-o="${"abc".indexOf(k)}"]`);if(b){e.preventDefault();b.click()}}}catch(_){}})}catch(_){}
 
 /* ---------- register ---------- */
 window.HZparcheMods=window.HZparcheMods||[];

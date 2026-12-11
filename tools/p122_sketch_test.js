@@ -1,4 +1,8 @@
 /* node tools/p122_sketch_test.js : logic test for the ✏️ Boceto module with stubbed globals (no browser) */
+/* s130 Deck: every back control (data-back) has an aria-label with Back or Close, so the Deck B button finds it; the shared pad layer is present */
+{const src130=require("fs").readFileSync(require("path").join(__dirname,"p122_sketch.js"),"utf8"),bs130=src130.match(/<button[^>]*\bdata-back\b[^>]*>/g)||[];
+ require("assert")(bs130.length>0,"back buttons found");bs130.forEach(b=>require("assert")(/aria-label=[\s\S]*?\b(Back|Close)\b/.test(b),"back button without a Back/Close aria-label: "+b));
+ require("assert")(/window\.HZp130pad=1/.test(src130)&&/data-pad[xy]|data-padlb|data-nopadx/.test(src130),"Deck pad layer and a pad shortcut present");}
 const fs=require("fs"),path=require("path"),assert=require("assert");
 const src=fs.readFileSync(path.join(__dirname,"p122_sketch.js"),"utf8");
 const el=()=>({onclick:null,disabled:false,dataset:{},classList:{add(){},remove(){},toggle(){}},style:{},addEventListener(){},focus(){},getContext:()=>null,click(){this.onclick&&this.onclick()}});

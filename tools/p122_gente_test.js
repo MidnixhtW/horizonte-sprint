@@ -1,4 +1,8 @@
 /* node tools/p122_gente_test.js : logic test for p122_gente.js with stubbed globals (no browser) */
+/* s130 Deck: every back control (data-back) has an aria-label with Back or Close, so the Deck B button finds it; the shared pad layer is present */
+{const src130=require("fs").readFileSync(require("path").join(__dirname,"p122_gente.js"),"utf8"),bs130=src130.match(/<button[^>]*\bdata-back\b[^>]*>/g)||[];
+ require("assert")(bs130.length>0,"back buttons found");bs130.forEach(b=>require("assert")(/aria-label=[\s\S]*?\b(Back|Close)\b/.test(b),"back button without a Back/Close aria-label: "+b));
+ require("assert")(/window\.HZp130pad=1/.test(src130)&&/data-pad[xy]|data-padlb|data-nopadx/.test(src130),"Deck pad layer and a pad shortcut present");}
 const fs=require("fs"),assert=require("assert");
 const g=global;let day="2026-12-10";const calls=[],emits=[],toasts=[],played=[];let cash0=0,xpGain=0,freeTickets=0,navs=0;
 g.window=g;g.st={cash:0};g.save=()=>{};g.today=()=>day;g.esc=t=>String(t);g.toast=t=>toasts.push(t);g.confetti=()=>{};g.gainXP=n=>{xpGain+=n};

@@ -6,6 +6,23 @@
    Also: window.HZpicFor(text) -> data URL, small pictures beside Spanish answer options and Libreta rows, vizFind58 wrap. */
 (function(){
 "use strict";
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const NORM=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,;:«»"()]/g," ").replace(/\s+/g," ").trim();
 const TD=()=>{try{return today()}catch(_){return new Date().toISOString().slice(0,10)}};
 const E=t=>{try{return esc(t)}catch(_){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}};
@@ -72,21 +89,21 @@ function optsFor(k){const pool=(isSent(k)?sentKeys():wordKeys()).filter(x=>x!==k
   const o=[k,...d].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return {o,ans:o.indexOf(k)}}
 
 /* ---------- rendering ---------- */
-const back=()=>`<button class="btn sm" id="pcBack" data-back>◀ Volver</button>`;
-function head(t){return `<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1>${back()}</div>`}
+const back=()=>`<button class="btn sm" id="pcBack" data-back aria-label="Volver · Back">◀ Volver</button>`;
+function head(t){return `<div class="stack e108" id="pcRoot"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1>${back()}</div>`}
 function card(k,big){const u=PICS()[k],s=isSent(k);
   return `<img alt="" src="${u}" style="width:${big?(s?192:120):(s?128:72)}px;height:${big?(s?144:120):(s?96:72)}px;image-rendering:pixelated;border-radius:6px">`}
 function renderBrowse(){const p=S(),f=PM.flip,ks=keys();
-  let h=head("🖼 Álbum de fotos")+`<div class="win stack hz-nogl"><div class="small">Toca una foto para ver la palabra. <span class="muted">Tap a picture to see the word.</span></div>
-  <div class="row" style="flex-wrap:wrap;gap:8px">${ks.map(k=>`<button class="btn sm pcCard" data-k="${E(k)}" style="padding:4px;${f===k?"outline:2px solid gold":""}">${card(k,false)}<div class="small" style="max-width:${isSent(k)?128:72}px">${p.seen[k]||f===k?E(k):"?"}</div></button>`).join("")}</div></div>`;
-  if(f){const l=lineFor(f);h+=`<div class="win stack hz-nogl" style="text-align:center">${card(f,true)}<div class="pix" style="font-size:16px" lang="es">${E(f)}</div>${l?`<button class="btn sm" id="pcSay">🔊 Escuchar</button>`:""}<div class="small muted">${E(EN()[f]||"")}</div></div>`}
+  let h=head("🖼 Álbum de fotos")+`<div class="win stack hz-nogl"><div class="small"><span class="p130kb">Toca una foto para ver la palabra. <span class="muted">Tap a picture to see the word.</span></span><span class="p130pd">Mueve el aro a una foto y pulsa A para ver la palabra. <span class="muted">Ring a picture and press A to see the word.</span></span></div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${ks.map(k=>`<button class="btn sm pcCard" data-k="${E(k)}" style="padding:4px;${f===k?"outline:2px solid gold":""}">${card(k,false)}<div class="small" style="max-width:${isSent(k)?128:72}px">${p.seen[k]||f===k?E(k):"?"}</div>${f===k&&EN()[k]?`<div class="small muted" style="max-width:${isSent(k)?128:72}px">${E(EN()[k])}</div>`:""}</button>`).join("")}</div></div>`;
+  if(f){const l=lineFor(f);h+=`<div class="win stack hz-nogl" style="text-align:center">${card(f,true)}<div class="pix" style="font-size:16px" lang="es">${E(f)}</div>${l?`<button class="btn sm" id="pcSay" data-padx="1">🔊 Escuchar<span class="p130g hz-b x" aria-hidden="true">X</span></button>`:""}<div class="small muted">${E(EN()[f]||"")}</div></div>`}
   h+=`<button class="btn gold wide" id="pcPlay">¿Qué ves? <span class="small">· play</span></button></div>`;
   view.innerHTML=h;wire()}
 function renderPlay(){const k=PM.q[PM.i];if(k==null)return renderEnd();
   const o=PM.opts,p=S(),first=PM.got==null;
   let h=head(`🖼 ¿Qué ves? <span class="small">${PM.i+1}/${PM.q.length}</span>`)+`<div class="win stack hz-nogl" style="text-align:center">${card(k,true)}`;
   if(first)h+=`<div class="opts">${o.o.map((x,i)=>`<button class="opt pcOpt" data-i="${i}"><span class="k">${"ABC"[i]}</span><span class="c108" lang="es">${E(x)}</span></button>`).join("")}</div>`;
-  else{h+=`<div class="pix" style="font-size:15px" lang="es">${PM.got?"✔ ":"👉 "}${E(k)}</div><div class="small muted">${E(EN()[k]||"")}</div>${PM.got?"":`<div class="small">Casi. Esta es la respuesta, y seguimos igual. <span class="muted">Close. This is the answer; same progress.</span></div>`}${lineFor(k)?`<button class="btn sm" id="pcSay">🔊 Escuchar</button>`:""}<button class="btn gold wide" id="pcNext">Seguir ▶</button>`}
+  else{h+=`<div class="pix" style="font-size:15px" lang="es">${PM.got?"✔ ":"👉 "}${E(k)}</div><div class="small muted">${E(EN()[k]||"")}</div>${PM.got?"":`<div class="small">Casi. Esta es la respuesta, y seguimos igual. <span class="muted">Close. This is the answer; same progress.</span></div>`}${lineFor(k)?`<button class="btn sm" id="pcSay" data-padx="1">🔊 Escuchar<span class="p130g hz-b x" aria-hidden="true">X</span></button>`:""}<button class="btn gold wide" id="pcNext">Seguir ▶</button>`}
   h+=`</div></div>`;view.innerHTML=h;wire()}
 function renderEnd(){const n=PM.res.filter(Boolean).length;
   view.innerHTML=head("🖼 ¿Qué ves?")+`<div class="win stack hz-nogl"><div class="pix" style="font-size:15px">${n}/${PM.res.length} ✔</div><div class="small muted">Las fotos nuevas ya están en tu álbum. · New pictures are in your album.</div><button class="btn gold wide" id="pcAgain">Otra ronda · Another round</button><button class="btn wide" id="pcAlbum">Ver el álbum · Browse</button></div></div>`;
@@ -111,7 +128,8 @@ function wire(){
   view.querySelectorAll(".pcOpt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   const m=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   m("pcSay",()=>say(PM.ph==="play"?PM.q[PM.i]:PM.flip));m("pcPlay",start);m("pcNext",next);m("pcAgain",start);m("pcAlbum",()=>{PM.ph="browse";renderBrowse()});
-  const f=view.querySelector("#pcNext,#pcAgain,.pcOpt,#pcPlay");if(f&&f.focus)f.focus()}
+  let f=null;if(PM.ph!=="play"&&PM.flip!=null)f=[...view.querySelectorAll(".pcCard")].find(b=>b.dataset.k===PM.flip)||null;
+  f=f||view.querySelector("#pcNext,#pcAgain,.pcOpt,#pcPlay");if(f&&f.focus)f.focus()}
 document.addEventListener("keydown",e=>{if(typeof mode!=="undefined"&&mode!=="screen")return;if(!view||!view.querySelector||!view.querySelector("#pcBack"))return;
   const k=(e.key||"").toLowerCase();
   if(PM.ph==="play"&&PM.got==null&&"abc".includes(k)&&k.length===1){const i="abc".indexOf(k);if(PM.opts&&i<PM.opts.o.length){e.preventDefault();pick(i)}}

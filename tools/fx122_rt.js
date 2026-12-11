@@ -54,7 +54,7 @@ function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj|cp):/.test(String(e.i
   if(ok&&mem){const c=S().cd;c.n++;c.days[td()]=1}
   save();tick()}
 function onP(e){if(!e||!e.pillar||!S().pl[e.pillar])return;const id=(e.mod||"m")+"|"+(e.chunk||e.id||""),sn=S().sn||(S().sn={}),seen=sn[id];if(!seen)sn[id]=Date.now();const later=!!seen&&Date.now()-seen>12e5;
-  const own=!!e.ok&&(e.said||e.pillar==="oido"||later);note(e.pillar,id,!!e.ok,own);   /* s122 fix 3: ritmo no longer owned on first sight */
+  const help=e.kind==="help"||e.kind==="recent",own=!!e.ok&&!help&&(e.said||(e.pillar==="oido"&&(!e.kind||e.kind==="audio"))||later);   /* s128: helped or just-shown answers never own; Oído owns on first sight only when heard without text */note(e.pillar,id,!!e.ok,own);   /* s122 fix 3: ritmo no longer owned on first sight */
   if(own&&(later||e.said)){const c=S().cd;c.n++;c.days[td()]=1}   /* s126: a module answer from memory counts toward "answers from memory" */
   if(e.dialect&&e.pillar!=="ritmo"&&e.ok&&COAST.test(String(e.chunk||"")))note("ritmo",id+"#d",true,later||!!e.said||e.pillar==="oido");save();tick()}
 function onBoss(e){if(!e||!e.rank||e.practice)return;if(e.won){const p=S(),b=p.boss,r=e.rank;if(!b[r]||!(p.th[r]&&bossDayOK(r,b[r],p.th[r])))b[r]=td();save();tick()}}

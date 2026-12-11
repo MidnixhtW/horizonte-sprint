@@ -6,6 +6,23 @@
    No timers, no typing, no penalty for a miss. */
 (function(){
 "use strict";
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const NORM=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,;:«»"()]/g," ").replace(/\s+/g," ").trim();
 const TD=()=>{try{return today()}catch(_){return new Date().toISOString().slice(0,10)}};
 const E=t=>{try{return esc(t)}catch(_){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}};
@@ -59,6 +76,7 @@ const HBY={};HOOKS.forEach(h=>{HBY[NORM(h[0])]=h});
 const STARTER=["tinto","arepa","plata","luca","ahorita","pelao","vaina","calor","cuadra","izquierda","derecho","bendición"];
 const COLORS=[["#1b1b2f","tinta"],["#e4572e","coral"],["#2a9d8f","mar"]];
 const MAXD=20,ROUND=3,CHK=6;
+const GX=`<span class="p130g hz-b x" aria-hidden="true">X</span>`;   /* s130: X replays the line */
 
 /* ---------- state ---------- */
 function S(){st.p122=st.p122||{};const o=st.p122.sketch=st.p122.sketch||{};o.m=o.m||{};o.d=o.d||[];return o}
@@ -112,7 +130,7 @@ function css(){if(document.getElementById("bc122css"))return;const s=document.cr
 #bc-root canvas.bc-cv{width:100%;height:100%;display:block;border-radius:8px;background:#fdf6e3;touch-action:none;border:2px solid var(--line,#445);cursor:crosshair}
 #bc-root .bc-cur{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #e4572e;border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 2px #fff}
 #bc-root .bc-pad.pen .bc-cur{display:block}
-#bc-root .bc-sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;padding:0;min-width:40px}
+#bc-root .bc-sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;padding:0;min-width:44px}
 #bc-root .bc-sw.on{border-color:#fff;box-shadow:0 0 0 2px #e4572e}
 #bc-root .bc-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 #bc-root .bc-show{display:flex;justify-content:center;align-items:center;min-height:110px}
@@ -124,7 +142,7 @@ function css(){if(document.getElementById("bc122css"))return;const s=document.cr
 
 /* ---------- screen plumbing ---------- */
 const BC={ph:"home",q:[],i:0,sess:[],dr:[],chk:[],ci:0,kind:"recent",t0:0,picked:null,pen:false,col:0,drew:false};
-const head=(title,id)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="${id||"bcBack"}" data-back="1">◀ Volver</button></div>`;
+const head=(title,id)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="${id||"bcBack"}" data-back="1" aria-label="Volver · Back">◀ Volver</button></div>`;
 function focusFirst(sel){setTimeout(()=>{try{const b=view.querySelector(sel||"#bc-root .btn.gold:not([disabled]),#bc-root .opt:not([disabled]),#bc-root button:not([disabled])");b&&b.focus()}catch(_){}},80)}
 function leave(){penStop();BC.ph="home";
   for(const n of ["HZparcheHub","HZparche","HZparcheOpen"])if(typeof window[n]==="function"){try{window[n]();return}catch(_){}}
@@ -156,12 +174,12 @@ function rDraw(){const w=BC.q[BC.i];if(!w){if(BC.sess.length)return startCheck(B
   view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("✏️ Boceto · "+(BC.i+1)+"/"+BC.q.length)}
    <div class="win stack"><div class="bc-hook">${h.pic}<div class="stack" style="gap:4px"><div class="bc-word" lang="es">${E(h.es)}</div><div class="small muted hz-nogl">${E(h.en)}</div></div></div>
     ${h.kw?`<div class="bc-kw hz-nogl">🔊 Suena como <b>${E(h.kw)}</b>: ${E(h.scene)}</div><div class="small muted hz-nogl">Sounds like ${E(h.kw)}. Picture it, then draw it your way.</div>`:`<div class="small muted hz-nogl">Draw what it means to you: a person, a place, a joke.</div>`}
-    ${h.line?`<div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bcPlay">▶ Escuchar</button><span lang="es">«${E(h.line)}»</span></div>`:""}</div>
+    ${h.line?`<div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bcPlay" data-padx="1">▶ Escuchar${GX}</button><span lang="es">«${E(h.line)}»</span></div>`:""}</div>
    <div class="win stack"><div class="lbl">Dibújala · Draw it (opcional · optional)</div>
     <div class="bc-pad" id="bcPad"><canvas class="bc-cv" id="bcCv" width="320" height="240" aria-label="Lienzo para dibujar «${E(h.es)}»"></canvas><div class="bc-cur" id="bcCur"></div></div>
     <div class="bc-tools">${COLORS.map((c,i)=>`<button class="bc-sw${i===BC.col?" on":""}" data-bcsw="${i}" style="background:${c[0]}" aria-label="Color ${c[1]}"></button>`).join("")}
      <button class="btn sm" id="bcClr">🧽 Borrar</button><button class="btn sm" id="bcPen">🎮 Lápiz con control</button></div>
-    <div class="small muted hz-nogl" id="bcPenTip">Touch or mouse: draw on the paper. Controller: tap «Lápiz con control», move with the stick or d-pad, hold A to draw, B when done.</div>
+    <div class="small muted hz-nogl" id="bcPenTip"><span class="p130kb">Touch or mouse: draw on the paper. Controller: press «Lápiz con control», move with the stick or d-pad, hold A to draw, B when done.</span><span class="p130pd">Pulsa A en «🎮 Lápiz con control»: el stick o la cruceta mueven el lápiz, mantén A para dibujar, X cambia el color, Y borra, B termina. · Press A on the pen button: stick/d-pad moves, hold A draws, X colour, Y erase, B done.</span></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold wide" id="bcSave" disabled>💾 Guardar</button><button class="btn wide" id="bcSkip">⏭ Saltar dibujo</button></div></div></div>`;
   wirePad();
   const p=document.getElementById("bcPlay");if(p)p.onclick=()=>playLine(h.line);
@@ -185,21 +203,23 @@ function wirePad(){const cv=document.getElementById("bcCv");if(!cv)return;ctx=cv
   cv.addEventListener("pointerdown",e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}last=pt(e);dot(last)});
   cv.addEventListener("pointermove",e=>{if(!last)return;e.preventDefault();const p=pt(e);seg(last,p);last=p});
   const up=()=>{last=null};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",up);
-  view.querySelectorAll("[data-bcsw]").forEach(b=>b.onclick=()=>{BC.col=+b.dataset.bcsw;view.querySelectorAll("[data-bcsw]").forEach(x=>x.classList.toggle("on",x===b));try{sfx.tap()}catch(_){}});
-  document.getElementById("bcClr").onclick=()=>{ctx.fillStyle="#fdf6e3";ctx.fillRect(0,0,cv.width,cv.height);BC.drew=false;const s=document.getElementById("bcSave");if(s)s.disabled=true};
+  view.querySelectorAll("[data-bcsw]").forEach(b=>b.onclick=()=>setCol(+b.dataset.bcsw));
+  document.getElementById("bcClr").onclick=()=>clearPad();
   document.getElementById("bcPen").onclick=()=>penStart()}
+function setCol(i){BC.col=i;view.querySelectorAll("[data-bcsw]").forEach(x=>x.classList.toggle("on",+x.dataset.bcsw===i));try{curPos()}catch(_){}try{sfx.tap()}catch(_){}}
+function clearPad(){const cv=document.getElementById("bcCv");if(!cv||!ctx)return;ctx.fillStyle="#fdf6e3";ctx.fillRect(0,0,cv.width,cv.height);BC.drew=false;const s=document.getElementById("bcSave");if(s&&!BC.pen)s.disabled=true}
 function mark(){if(BC.drew)return;BC.drew=true;const s=document.getElementById("bcSave");if(s)s.disabled=false}
 function seg(a,b){if(!ctx)return;ctx.strokeStyle=COLORS[BC.col][0];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();mark()}
 function dot(p){if(!ctx)return;ctx.fillStyle=COLORS[BC.col][0];ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();mark()}
 
 /* ---------- controller pen: stick or d-pad moves, A held draws, B (or Menu/Escape) finishes ---------- */
-const PEN={x:160,y:120,down:false,wait:true};
+const PEN={x:160,y:120,down:false,wait:true,px:true,py:true};
 function getPad(){try{if(window.HZpadM)return window.HZpadM;const ps=navigator.getGamepads?[...navigator.getGamepads()].filter(g=>g&&g.connected!==false):[];return ps.find(g=>g.mapping==="standard")||ps[0]||null}catch(_){return null}}
 const pr=(p,i)=>!!(p&&p.buttons&&p.buttons[i]&&(p.buttons[i].pressed||p.buttons[i].value>.5));
-function penStart(){if(BC.pen)return;const pad=document.getElementById("bcPad");if(!pad)return;BC.pen=true;PEN.wait=true;PEN.down=false;pad.classList.add("pen");
+function penStart(){if(BC.pen)return;const pad=document.getElementById("bcPad");if(!pad)return;BC.pen=true;PEN.wait=true;PEN.down=false;PEN.px=true;PEN.py=true;pad.classList.add("pen");
   view.querySelectorAll("#bc-root button").forEach(b=>{if(b.id==="bcPen")return;if(!b.disabled){b.disabled=true;b.dataset.bcdis="1"}});
   const pb=document.getElementById("bcPen");if(pb){pb.textContent="✅ Listo (B)";pb.onclick=()=>penStop();try{pb.focus()}catch(_){}}
-  const tip=document.getElementById("bcPenTip");if(tip)tip.textContent="Lápiz activo: stick o cruceta para mover, mantén A para dibujar, B para terminar. Pen on: stick/d-pad moves, hold A draws, B finishes.";
+  const tip=document.getElementById("bcPenTip");if(tip)tip.textContent="Lápiz activo: stick o cruceta para mover, mantén A para dibujar, X cambia el color, Y borra, B termina. Pen on: stick/d-pad moves, hold A draws, X colour, Y erase, B finishes.";
   try{pad.scrollIntoView({block:"center"})}catch(_){}
   /* the shared router scrolls the page when up/down finds no button; hold every scroller still while the pen is on */
   LOCK.clear();for(let el=pad.parentElement;el;el=el.parentElement)LOCK.set(el,el.scrollTop);const se=document.scrollingElement;if(se)LOCK.set(se,se.scrollTop);
@@ -207,10 +227,10 @@ function penStart(){if(BC.pen)return;const pad=document.getElementById("bcPad");
 const LOCK=new Map();
 function hold(){LOCK.forEach((v,el)=>{if(el.scrollTop!==v)el.scrollTop=v})}
 document.addEventListener("scroll",e=>{if(!BC.pen)return;const el=e.target===document?document.scrollingElement:e.target;if(el&&LOCK.has(el)&&el.scrollTop!==LOCK.get(el))el.scrollTop=LOCK.get(el)},true);
-function penStop(){if(!BC.pen)return;BC.pen=false;PEN.down=false;LOCK.clear();const pad=document.getElementById("bcPad");if(pad)pad.classList.remove("pen");
+function penStop(viaPad){if(!BC.pen)return;BC.pen=false;PEN.down=false;LOCK.clear();const pad=document.getElementById("bcPad");if(pad)pad.classList.remove("pen");
   view.querySelectorAll("#bc-root button[data-bcdis]").forEach(b=>{b.disabled=false;delete b.dataset.bcdis});
   const s=document.getElementById("bcSave");if(s)s.disabled=!BC.drew;
-  const pb=document.getElementById("bcPen");if(pb){pb.textContent="🎮 Lápiz con control";pb.onclick=()=>penStart();try{pb.focus()}catch(_){}}}
+  const pb=document.getElementById("bcPen");if(pb){pb.textContent="🎮 Lápiz con control";pb.onclick=()=>penStart();try{(viaPad&&BC.drew&&s?s:pb).focus()}catch(_){}}}
 function curPos(){const c=document.getElementById("bcCur");if(c){c.style.left=(PEN.x/320*100)+"%";c.style.top=(PEN.y/240*100)+"%";c.style.borderColor=COLORS[BC.col][0]}}
 function penTick(){if(!BC.pen)return;if(!document.getElementById("bcCv")){BC.pen=false;return}
   const p=getPad();if(p){let dx=0,dy=0;const ax=p.axes[0]||0,ay=p.axes[1]||0;
@@ -219,12 +239,13 @@ function penTick(){if(!BC.pen)return;if(!document.getElementById("bcCv")){BC.pen
     const a=pr(p,0);if(PEN.wait){if(!a)PEN.wait=false}
     const from={x:PEN.x,y:PEN.y};PEN.x=Math.max(0,Math.min(320,PEN.x+dx));PEN.y=Math.max(0,Math.min(240,PEN.y+dy));
     if(a&&!PEN.wait){if(!PEN.down)dot(from);PEN.down=true;if(dx||dy)seg(from,{x:PEN.x,y:PEN.y})}else PEN.down=false;
-    if(pr(p,1)||pr(p,9)){BC.swB=true;penStop();return}
+    const x=pr(p,2),y=pr(p,3);if(x&&!PEN.px)setCol((BC.col+1)%COLORS.length);if(y&&!PEN.py)clearPad();PEN.px=x;PEN.py=y;
+    if(pr(p,1)||pr(p,9)){BC.swB=true;penStop(true);return}
     curPos()}
   hold();requestAnimationFrame(penTick)}
 /* swallow the shared pad router's A/B/X while the pen is on, so A draws instead of clicking */
 (function(){const prev=window.HZsc77;window.HZsc77=function(down,fe,setFocus){
-  if(BC.pen&&document.getElementById("bcCv")){try{if(down(1)||down(9)){BC.swB=true;penStop()}}catch(_){}return true}
+  if(BC.pen&&document.getElementById("bcCv")){try{if(down(1)||down(9)){BC.swB=true;penStop(true)}}catch(_){}return true}
   if(BC.swB){const p=getPad();if(pr(p,1)||pr(p,9))return true;BC.swB=false}
   return prev?prev.apply(this,arguments):false}})();
 
@@ -249,7 +270,7 @@ function rCheck(){const w=BC.chk[BC.ci];if(!w)return rDone();const h=hookFor(w),
 function fb(h,ok){const why=h.kw?`Suena como <b>${E(h.kw)}</b>: ${E(h.scene)}`:E(h.en);
   return `<div class="bc-fb">${ok?"✅ ¡Eso! ":"💡 Era "}<b lang="es">«${E(h.es)}»</b> <span class="muted hz-nogl">${E(h.en)}</span></div>
    <div class="small hz-nogl">${why}</div>${ok?"":`<div class="small muted">Cuenta igual: lo vuelves a dibujar otro día. <span class="hz-nogl">It still counts; you'll draw it again another day.</span></div>`}
-   ${h.line?`<div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bcPlay">▶ Escuchar</button><span lang="es">«${E(h.line)}»</span></div>`:""}
+   ${h.line?`<div class="row" style="gap:8px;align-items:center"><button class="btn sm" id="bcPlay" data-padx="1">▶ Escuchar${GX}</button><span lang="es">«${E(h.line)}»</span></div>`:""}
    <button class="btn gold wide" id="bcNext">Siguiente ▶</button>`}
 function pick(i,kind){if(BC.picked!=null)return;const w=BC.chk[BC.ci],h=hookFor(w),ok=NORM(BC.opts.o[i])===NORM(h.es),ms=Math.round(performance.now()-BC.t0),o=W(w),t=TD();
   BC.picked=i;o.ck=t;o.cn=(o.cn||0)+1;
@@ -273,7 +294,7 @@ function rDone(){const n=BC.res.length,r=BC.res.filter(Boolean).length;BC.opts=n
 /* ---------- album ---------- */
 function rAlbum(){const d=S().d.slice().reverse();
   view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("📒 Tu cuaderno de bocetos")}
-   <div class="win stack"><div class="small muted hz-nogl">Your sketchbook: your last ${MAXD} doodles. Tap one with ▶ to hear it in a line.</div>
+   <div class="win stack"><div class="small muted hz-nogl">Your sketchbook: your last ${MAXD} doodles. <span class="p130kb">Tap one with ▶ to hear it in a line.</span><span class="p130pd">Press A on one with ▶ to hear it in a line.</span></div>
     ${d.length?`<div class="bc-grid">${d.map((x,i)=>{const h=hookFor(x.w);return h.line?`<button class="btn bc-tile" data-bcal="${i}"><img src="${x.img}" alt=""><b lang="es">${E(h.es)}</b><span class="small">▶</span></button>`:`<div class="win bc-tile"><img src="${x.img}" alt=""><b lang="es">${E(h.es)}</b><span class="small muted">${E(x.t)}</span></div>`}).join("")}</div>`
       :`<div>Todavía no hay dibujos.</div><div class="small muted hz-nogl">No doodles yet. Draw a word and save it.</div>`}</div></div>`;
   view.querySelectorAll("[data-bcal]").forEach(b=>b.onclick=()=>playLine(hookFor(d[+b.dataset.bcal].w).line));focusFirst()}

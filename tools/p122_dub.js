@@ -10,6 +10,23 @@
    A reel is up to 5 takes (fewer when fewer lines are open) and ends with a recap ("Toma perfecta ×N"). No timers; a miss shows and plays the line again and the take
    still counts toward the reel (same progress). State: st.p122.dub. Test hook: window.HZp122_dub_test. */
 (function(){
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const R5=5,KEYS="abcd";
 const DJ=()=>{st.p122=st.p122||{};const d=st.p122.dub=st.p122.dub||{};d.l=d.l||{};d.reels=d.reels||0;d.perfect=d.perfect||0;return d};
 const djVM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||{}};   /* s122 Dre: VMAP is not a page global; HZvm88 is */
@@ -79,7 +96,7 @@ const RATE=[[2,"✅ Lo dije","I said it"],[1,"🟡 Casi","Close"],[0,"💭 No me
 
 /* ---------- screens ---------- */
 function djFocus(sel){setTimeout(()=>{try{const f=view.querySelector(sel);if(f)f.focus()}catch(_){}},80)}
-function djHead(title){return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="djx" data-back="1">◀ Volver</button></div>`}
+function djHead(title){return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="djx" data-back="1" aria-label="Volver · Back">◀ Volver</button></div>`}
 function djWireX(){const b=document.getElementById("djx");if(b)b.onclick=()=>{if(RL&&RL.phase!=="end"&&RL.q.length){RL=null;openScreen(djHome)}else djBack()}}
 function djHome(){djCss();RL=null;const all=djLines(),mem=djMemList(),d=DJ();
   view.innerHTML=`<div class="stack e108" id="dj122">${djHead("🎬 Doblaje")}
@@ -98,8 +115,8 @@ function djClap(r,x){const n=r.t+1;
 function djTake(){djCss();const r=RL;if(!r)return djHome();if(r.t>=r.q.length)return djEnd();
   const x=r.q[r.t],mem=r.mode==="mem",l=djRec(x.id),note=djNote(x.line,l.n);
   if(r.phase==="npc"&&r.pl!==r.t){r.pl=r.t;r.order=djShuffle(x.ch.map((_,k)=>k));setTimeout(()=>djPlay([x.npc]),250)}
-  const npcHtml=`<div class="lbl">${djE(x.who)}</div><div class="q108" lang="es">«${djE(x.npc)}» <button class="btn sm" id="djpn" aria-label="Oír otra vez">🔊</button></div>`;
-  const lineHtml=`<div class="lbl">🎙 Tú</div><div class="q108 dj122-line" lang="es">«${djE(x.line)}» <button class="btn sm" id="djpl" aria-label="Oír tu línea">🔊</button></div>${x.en?`<div class="small muted hz-nogl">${djE(x.en)}</div>`:""}`;
+  const npcHtml=`<div class="lbl">${djE(x.who)}</div><div class="q108" lang="es">«${djE(x.npc)}» <button class="btn sm" id="djpn" aria-label="Oír otra vez"${r.phase==="npc"?` data-padx="1">🔊<span class="p130g hz-b x" aria-hidden="true">X</span>`:">🔊"}</button></div>`;
+  const lineHtml=`<div class="lbl">🎙 Tú</div><div class="q108 dj122-line" lang="es">«${djE(x.line)}» <button class="btn sm" id="djpl" aria-label="Oír tu línea" data-padx="1">🔊<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>${x.en?`<div class="small muted hz-nogl">${djE(x.en)}</div>`:""}`;
   const noteHtml=`<div class="dj122-note hz-nogl">🎬 <b>Nota del director:</b> <span lang="es">${djE(note[0])}</span><div class="small muted">${djE(note[1])}</div></div>`;
   const rateHtml=`<div class="small muted hz-nogl">¿Cómo te salió? · How did that take go?</div><div class="opts">${RATE.map(([v,es,en],k)=>`<button class="opt" data-djk="${k}" data-djr="${v}"><span class="k">${"ABC"[k]}</span><span>${es} <span class="small muted hz-nogl">· ${en}</span></span></button>`).join("")}</div>`;
   let body="";

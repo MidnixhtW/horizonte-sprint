@@ -3,6 +3,10 @@
    arrival hooks (talkTo / enterBuilding), the Italy finale, Mapa de Charla, story bank, rescue kit, Radio Familia, today()/due().
    s125: 🔁 Repaso, 👂 Oído y yo, ≤8 say phrases a day, Spanish-first checks, cpa: production cards (🟡 = Hard), 📋 Informe,
    Misión real questions, 🎖 Revista, story schedule, same-tree distractors, camp125 events. */
+/* s130 Deck: every back control (data-back) has an aria-label with Back or Close, so the Deck B button finds it; the shared pad layer is present */
+{const src130=require("fs").readFileSync(require("path").join(__dirname,"p122_campana.js"),"utf8"),bs130=src130.match(/<button[^>]*\bdata-back\b[^>]*>/g)||[];
+ require("assert")(bs130.length>0,"back buttons found");bs130.forEach(b=>require("assert")(/aria-label=[\s\S]*?\b(Back|Close)\b/.test(b),"back button without a Back/Close aria-label: "+b));
+ require("assert")(/window\.HZp130pad=1/.test(src130)&&/data-pad[xy]|data-padlb|data-nopadx/.test(src130),"Deck pad layer and a pad shortcut present");}
 const fs=require("fs"),path=require("path"),assert=require("assert");
 process.chdir(path.join(__dirname,".."));
 const data=JSON.parse(fs.readFileSync("data/mi_espanol.json","utf8"));
@@ -28,9 +32,10 @@ Object.assign(G,{window:G,st:{cash:0},save(){},today:()=>DATE,esc:s=>String(s).r
   HZstep:()=>({k:"orig",es:"Original",en:"orig"}),HZnext:()=>{calls.origNext=(calls.origNext||0)+1},
   navTarget:navT,setNav(go,label){G.st.nav=Object.assign({},go,{label});calls.nav.push(G.st.nav)},clearNav(){G.st.nav=null},
   dialog(lines,cb){calls.dlg.push(lines);cb&&cb()},
-  document:{getElementById:id=>id==="hCash"?{insertAdjacentElement(el){G.__chip=el}}:id==="cp124chip"?G.__chip||null:null,createElement:()=>({}),head:{appendChild(){}},addEventListener(){}}});
+  document:{getElementById:id=>id==="hCash"?{insertAdjacentElement(pos,el){G.__chip=el}}:id==="cp124chip"?G.__chip||null:null,createElement:()=>({}),head:{appendChild(){}},addEventListener(){}}});
 G.talkTo=function(n){calls.talkOrig=(calls.talkOrig||0)+1};G.enterBuilding=function(b){calls.enterOrig=(calls.enterOrig||0)+1};
 G.HZmi124=data;
+const winL={};G.addEventListener=(t,f)=>{(winL[t]=winL[t]||[]).push(f)};G.HZx=()=>{calls.origX=(calls.origX||0)+1};   /* s128: catch window listeners; the pad X chain */
 new Function(src)();
 const T=G.HZp122_campana_test;assert(T,"test hook");T.hookArrivals();
 assert.strictEqual(G.HZparcheMods[0].id,"campana","first entry in El Parche");
@@ -56,7 +61,9 @@ let miss=0,frasesStats=[],escuchaYou=0,misQ=0;const turnOpts=[],order={};
 function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${s} opened`);assert.strictEqual(C.step,s);let guard=0;
   while(C.scr==="step"||C.scr==="story"){assert(guard++<300,"loop "+n+" "+s);
     if(s==="escucha"){const l=C.list[C.i],h=view.innerHTML,fam=C.list.filter(x=>x.who!=="you").length;
+      if(!l){if(/data-cp="escmore"/.test(h))assert(fam<=8,"s128: the optional round comes after 8 family lines");else assert(/Para reconocer/.test(h),"s128: listen-only lines on one card screen");T.act("next");continue}
       assert(new RegExp("🎧 Escucha · <span class=\"small\">\\d+/"+fam+"<").test(h),"counter counts family lines only: /"+fam);
+      assert(fam<=8,"s128: at most 8 family lines before the optional round");if(l.who!=="you"&&l.es)assert(/data-cp="got"/.test(h)&&/data-cp="nogot"/.test(h),"s128: a verb on every family line");
       if(l&&l.who==="you"){escuchaYou++;assert(/Tú dirías/.test(h)&&/pronto lo dirás tú/.test(h),"soft player row");assert(!/Sin audio/.test(h)&&!/data-cp="say"/.test(h)&&!/🔊/.test(h),"no audio badge on player lines")}
       const b4=calls.say.length;T.act("next");const l2=C.list[C.i];if(l2&&l2.who==="you")assert.strictEqual(calls.say.length,b4,"autoplay skips the player's lines");continue}
     if(isChk()){const K=C.chk;if(K.got==null){checkOpts();const r=correctIdx();assert(r>=0);ansPos[r]++;T.act("pick",(miss++%4===3)?(r+1)%K.q[K.i].o.length:r)}
@@ -285,5 +292,83 @@ DATE=addDays(d0,9);assert.strictEqual(T.curDay(),1,"capped by completed days");
  const tt=T.treeTurns(2);const t01=data.trees.find(t=>t.id==="t01"),mine=new Set();t01.questions.forEach(q=>q.answers.forEach(a=>mine.add(clean(a.es))));t01.curveballs.forEach(c=>mine.add(clean(c.move.es)));
  tt.filter(x=>x.kind==="q").forEach(x=>x.opts.forEach(o=>assert(mine.has(o.es),"same-tree distractor: "+o.es)))}
 {/* today(): say list, listen list, due count */const t=G.HZcampana124.today();assert(Array.isArray(t.listen)&&typeof t.due==="number"&&t.phrases.length<=8)}
+/* ---------- s128 checks ---------- */
+{/* a check never shows one situation more than twice */const B=T.batches(1),sits={};B.forEach((b,i)=>T.buildCheck(1,b,i===0).q.forEach(q=>{if(q.mode==="sit")sits[q.sit[0]]=(sits[q.sit[0]]||0)+1}));
+ Object.keys(sits).forEach(k=>assert(sits[k]<=2,"s128 situation repeats: "+k))}
+{/* 👁 Ver texto = helped: reported as "help", pillar event carries the kind */T.openStep(1,"oido");const K=T.CP.chk;assert(K&&K.q.length,"oido check opened");
+ K.eye=true;const a0=calls.ans.length,b0=calls.bus.length;T.act("pick",K.q[K.i].ans);const a=calls.ans[a0],e=calls.bus.slice(b0).find(x=>x[0]==="p122");
+ assert(a&&a[3]==="help","Ver texto answer reported as help, got "+(a&&a[3]));assert(e&&e[1].kind==="help","pillar event carries kind help");G.mode="world"}
+{/* s128: X on a Campaña card with a go button = «🧭 Vamos (X)» (keyboard x/X and pad X via HZx); elsewhere X passes through */
+ const kd=winL.keydown||[];assert(kd.length,"window keydown listener registered");
+ const fire=k=>{const e={key:k,stopped:0,prevented:0,preventDefault(){this.prevented++},stopImmediatePropagation(){this.stopped++},stopPropagation(){this.stopped++}};kd.forEach(f=>f(e));return e};
+ const q0=view.querySelector,m0=G.mode;let clicked=0,on=true;const fake={dataset:{v:"escucha"},click(){clicked++}};
+ view.querySelector=sel=>sel==="#cpRoot"?{}:(sel==='[data-cp="go"]'&&on)?fake:null;
+ G.mode="screen";let e=fire("x");assert(clicked===1&&e.stopped&&e.prevented,"keyboard x presses the go button");fire("X");assert.strictEqual(clicked,2,"X too");
+ const x0=calls.origX||0;G.HZx();assert(clicked===3&&(calls.origX||0)===x0,"pad X (HZx) presses it, not the older X action");
+ on=false;e=fire("x");assert(clicked===3&&!e.stopped&&!e.prevented,"no go button: X passes through");G.HZx();assert.strictEqual(calls.origX,x0+1,"no go button: HZx falls through");
+ on=true;G.mode="world";e=fire("x");assert(clicked===3&&!e.stopped,"map: X untouched (HZnext keeps it)");
+ G.mode="screen";const nv=calls.nav.length;fake.click=()=>T.act("go",fake.dataset.v);T.CP.day=1;fire("x");assert(calls.nav.length>nv||T.CP.scr==="step","the go action runs");
+ view.querySelector=q0;G.mode=m0}
+/* ---------- s129 checks ---------- */
+const lastAns=()=>calls.ans[calls.ans.length-1];
+{/* 🔁 Otra oportunidad: a forced miss comes back 2-4 items later in the same check, another mode, labelled, reported "recent" */
+ G.st={cash:0};DATE=d0;G.mode="screen";const n=5,pool=T.NP(n).concat(T.LP(n),T.NP(4),T.LP(4));
+ const id=pool.find(x=>VM[data.phrases.find(p=>p.id===x).es]&&!T.cueFor(x)&&!G.HZpicFor(data.phrases.find(p=>p.id===x).es))||pool.find(x=>VM[data.phrases.find(p=>p.id===x).es]);
+ const q1=T.mkQ(id,pool,{});assert(q1&&q1.mode!=="heard","first ask is not audio-first: "+q1.mode);
+ const rest=pool.filter(x=>x!==id).slice(0,3).map(x=>T.mkQ(x,pool,{}));
+ Object.assign(T.CP,{day:n,step:"frases",ph:"chk",scr:"step",bs:[[id]],bi:0,showEn:false,chk:{q:[q1].concat(rest),i:0,got:null,t0:Date.now(),pool}});T.render();
+ const K=T.CP.chk,len0=K.q.length,xp0=calls.xp,q0n=Object.keys(T.S().queue).length;
+ T.act("pick",(q1.ans+1)%3);const xpMiss=calls.xp-xp0;
+ assert.strictEqual(K.q.length,len0+1,"a miss adds one revenge item");const ri=K.q.findIndex(q=>q.rv);
+ assert(ri>=2&&ri<=4,"revenge 2-4 items later, at "+ri);const rq=K.q[ri];
+ assert.strictEqual(rq.pid,id);assert.notStrictEqual(rq.mode,q1.mode,"asked another way");assert.strictEqual(rq.mode,"heard","clip exists: audio-first");
+ assert.strictEqual(rq.o.length,3);assert.strictEqual(rq.o[rq.ans].es,q1.o[q1.ans].es);
+ const old=new Set(q1.o.filter((o,i)=>i!==q1.ans).map(o=>o.es));assert(rq.o.filter((o,i)=>i!==rq.ans).every(o=>!old.has(o.es)),"fresh distractors");
+ assert(T.S().queue[id],"queueMiss kept: it still comes back tomorrow");
+ T.act("next");const xp1=calls.xp;T.act("pick",K.q[1].ans);assert.strictEqual(calls.xp-xp1,xpMiss,"same XP on a miss and a hit ("+xpMiss+")");assert(xpMiss>0);
+ T.act("next");if(K.i<ri){T.act("pick",K.q[K.i].ans);T.act("next")}assert.strictEqual(K.i,ri);
+ assert(/🔁 Otra oportunidad/.test(view.innerHTML)&&/another shot/.test(view.innerHTML),"revenge item labelled");
+ const xp2=calls.xp;T.act("pick",rq.ans);const a=lastAns();assert.strictEqual(a[0],"cp:"+id);assert.strictEqual(a[3],"recent","revenge reported as recent");assert.strictEqual(a[2],true);
+ assert.strictEqual(calls.xp,xp2,"the revenge item earns no XP of its own");assert(T.S().queue[id],"a right revenge does not unqueue tomorrow's Repaso");
+ assert(!T.S().own[id],"a revenge hit never makes a phrase owned");
+ /* a missed revenge never spawns another; at most 2 extra items per check */
+ const ids=pool.slice(0,5),Q=ids.map(x=>T.mkQ(x,pool,{})).filter(Boolean);Object.assign(T.CP,{chk:{q:Q,i:0,got:null,t0:Date.now(),pool}});T.render();const K2=T.CP.chk,l2=Q.length;let g=0;
+ while(K2.i<K2.q.length&&g++<20){T.act("pick",(K2.q[K2.i].ans+1)%K2.q[K2.i].o.length);if(K2.i+1<K2.q.length)T.act("next");else break}
+ assert.strictEqual(K2.q.length,l2+2,"never more than 2 extra items");assert.strictEqual(K2.q.filter(q=>q.rv).length,2);
+ assert.strictEqual(new Set(K2.q.filter(q=>q.rv).map(q=>q.pid)).size,2,"one revenge per phrase");
+ /* «sit» with no clip and no picture: a different situation */
+ const sid=data.phrases.find(p=>!VM[p.es]&&!G.HZpicFor(p.es)&&!T.cueFor(p.id)&&T.NP(p.day).includes(p.id)).id,qs=T.mkQ(sid,pool,{});assert.strictEqual(qs.mode,"sit");
+ Object.assign(T.CP,{chk:{q:[qs,T.mkQ(ids[0],pool,{})],i:0,got:null,t0:Date.now(),pool}});T.render();T.act("pick",(qs.ans+1)%3);const rs=T.CP.chk.q.find(q=>q.rv);
+ assert(rs&&rs.mode==="sit"&&rs.sit[0]!==qs.sit[0],"sit comes back in another situation: "+(rs&&rs.sit[0]));
+ /* 👂 Oído: the same ear item, options shuffled, reported recent */
+ T.openStep(1,"oido");const K3=T.CP.chk,o1=K3.q[0],xo=calls.xp;T.act("pick",(o1.ans+1)%o1.o.length);const xm=calls.xp-xo;const ro=K3.q.find(q=>q.rv);
+ assert(ro&&ro.mode==="oid"&&ro.id===o1.id&&ro.o[ro.ans].es===o1.o[o1.ans].es,"oído revenge: same item");
+ T.act("next");const xh=calls.xp;T.act("pick",K3.q[1].ans);assert.strictEqual(calls.xp-xh,xm,"oído: same XP on a miss and a hit");
+ while(!K3.q[K3.i].rv){if(K3.got!=null)T.act("next");else T.act("pick",K3.q[K3.i].ans)}assert(/Otra oportunidad/.test(view.innerHTML));T.act("pick",K3.q[K3.i].ans);assert.strictEqual(lastAns()[3],"recent");
+ G.mode="world"}
+{/* ⚡ Día mínimo: no due items → 4 of the day's say phrases (cue/sit), then one Árbol turn; the day counts, tagged min; new phrases stay unseen */
+ G.st={cash:0};DATE=d0;G.mode="screen";T.CP.day=1;T.CP.scr="home";T.render();assert(/⚡ Día mínimo \(3 min\)/.test(view.innerHTML)&&/busy-day version/.test(view.innerHTML),"Día mínimo button on the day screen");
+ const b0=calls.bus.length;T.act("min");const K=T.CP.chk;assert.strictEqual(T.CP.step,"minimo");assert(K.q.length===4&&!K.due,"4 items from the day");
+ K.q.forEach(q=>{assert(T.NP(1).includes(q.pid),"day's say phrase");assert(q.mode==="cue"||q.mode==="sit"||q.mode==="pic"&&false,"cue or sit: "+q.mode);assert(!q.hide,"no audio-first")});
+ assert(/Día mínimo/.test(view.innerHTML)&&/El día cuenta igual/.test(view.innerHTML));
+ let g=0,missed=0;while(T.CP.scr==="step"&&g++<40){const C=T.CP;
+   if(C.ph==="chk"){const Q=C.chk;if(Q.got==null){checkOpts();T.act("pick",missed++===0?(Q.q[Q.i].ans+1)%3:Q.q[Q.i].ans)}else T.act("next");continue}
+   if(C.got==null){if(/data-cp="reveal"/.test(view.innerHTML)){T.act("reveal");continue}assert(/🌳 Árbol/.test(view.innerHTML),"one tree turn");checkOpts();T.act("pick",correctIdx());continue}
+   if(/data-cp="rate"/.test(view.innerHTML))T.act("rate",2);else T.act("next")}
+ assert.strictEqual(T.CP.turns.length,1,"one Árbol turn");
+ const R=T.S().days[1];assert(R.done&&R.min===true&&R.st.minimo,"day done and tagged min");assert.strictEqual(T.CP.scr,"recap");
+ const h=view.innerHTML;assert(/Día mínimo ✓/.test(h)&&/El día completo sigue abierto cuando quieras/.test(h),"Informe: Día mínimo ✓ and the full day stays open");
+ const ev=calls.bus.slice(b0).filter(b=>b[0]==="camp125").map(b=>b[1]);assert(ev.some(e=>e.day===1&&e.step==="day"&&e.done),"camp125 day-done event");assert(calls.bus.slice(b0).some(b=>b[0]==="cp124day"&&b[1].day===1));
+ T.NP(1).forEach(id=>{assert(!T.S().seen[id],"new phrase left unseen: "+id);assert(!T.S().queue[id],"new phrase not queued: "+id);assert(!T.S().own[id])});
+ assert.strictEqual(T.DR(1).sown.length,0,"nothing planted yet");assert.strictEqual(G.HZcampana124.today().done,true,"today() sees it done");assert.strictEqual(T.pending(),null,"the spine moves on");
+ assert.strictEqual(T.playMax(),2,"day 2 unlocks");T.chipUpd();assert(G.__chip&&/Día 1 ✓/.test(G.__chip.textContent),"HUD chip shows done: "+(G.__chip&&G.__chip.textContent));
+ T.CP.scr="home";T.render();assert(/Día mínimo ✓/.test(view.innerHTML)&&!/data-cp="min"/.test(view.innerHTML)&&/data-cp="go"/.test(view.innerHTML),"home: min tag, full day still playable");
+ /* a later full play upgrades it */
+ for(const s of T.core(1)){if(T.CP.scr==="recap")break;T.openStep(1,s);playStep(1,s);if(T.CP.scr==="offer")T.act("offerno")}
+ assert.strictEqual(T.S().days[1].min,false,"full day upgrades the min day");assert(T.S().days[1].full);assert(!/Día mínimo ✓/.test((T.CP.scr="recap",T.render(),view.innerHTML)));
+ assert(T.NP(1).every(id=>T.S().seen[id]),"full day teaches the phrases it held back")}
+{/* ⚡ Día mínimo with due items: up to 4 due, audio first */
+ G.st={cash:0};DATE=d0;G.mode="screen";T.S().d0=addDays(d0,-1);T.S().days[1]={st:{},sown:[],done:addDays(d0,-1)};T.NP(1).forEach(id=>T.S().seen[id]=addDays(d0,-1));
+ const due=T.dueIds(4);assert(due.length===4);T.CP.day=2;T.act("min");const K=T.CP.chk;assert(K.due&&K.q.length===4&&K.q.every(q=>due.includes(q.pid)),"due items first")}
 console.log(`p122_campana ok: 30 days walked, ${screens} screens, ${A.length} answers, ${optCount} Spanish options, ${picOpts} picture options, steps ${JSON.stringify(stepsSeen)}`);
 setTimeout(()=>process.exit(0),10);

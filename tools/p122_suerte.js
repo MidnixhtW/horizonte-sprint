@@ -12,6 +12,23 @@
    4. 🌟 Sorpresas callejeras: window.HZsuerte123.surprise(), eight street events; the auto-timer lights a chip next to #hCash.
    State: st.p122.suerte. Reporting: HZbr90.ans("su:"+id, ...) and HZbus "p122" (mod "suerte"). Test hook: window.HZp122_suerte_test. */
 (function(){
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const KEYS="abcd",CH_COST=5,CH_MAX=3,CH_ONE=12,CH_JP=300,CH_P1=.18,CH_PJ=.01,SC_COST=5,SC_P=.22,DM_TIERS=[0,5,10,20],DM_TURNS=5,DM_WIN=3,DM_TILE=.5;
 const SU={on:false,back:null,opt:null,nopt:0,t0:0};
 /* ---------- plumbing ---------- */
@@ -138,7 +155,7 @@ function scratchView(){const c=SC,n=c.rev.filter(Boolean).length;
   if(c.step==="meaning")return scMeaningView();
   if(c.step==="done")return scDoneView();
   const cells=c.cells.map((x,i)=>`<button class="btn su123-cell${c.rev[i]?" on":""}" data-c="${i}" ${c.rev[i]?"":`aria-label="Raspar ${i+1}"`}>${c.rev[i]?`<span class="su123-e">${x.e}</span><span>${x.w}</span>`:"⬜ raspa"}</button>`).join("");
-  suFrame("🪙 Raspa y gana",`<div class="lbl">Raspa la tarjeta</div><div class="su123-grid">${cells}</div><div class="small muted">Un toque raspa toda la tarjeta. One press scratches the whole card.</div>`,scratchHome);
+  suFrame("🪙 Raspa y gana",`<div class="lbl">Raspa la tarjeta</div><div class="su123-grid">${cells}</div><div class="small muted"><span class="p130kb">Un toque raspa toda la tarjeta.</span><span class="p130pd">Pulsa A en una casilla: raspa toda la tarjeta.</span> One press scratches the whole card.</div>`,scratchHome);
   const all=view.querySelectorAll?view.querySelectorAll("[data-c]"):[];
   [].forEach.call(all,b=>b.onclick=()=>scScratch(+b.dataset.c));
   const next=c.rev.indexOf(0),f=view.querySelector&&view.querySelector('[data-c="'+next+'"]');if(f&&f.focus)f.focus()}
@@ -262,7 +279,7 @@ function suTick(){try{if(mode!=="world")return false;if(held125()){chipSync();re
     try{if(document.querySelector&&document.querySelector(".overlay"))return false}catch(_){}
     try{if(typeof view!=="undefined"&&view&&view.hidden===false)return false}catch(_){}
     const d=S();if(d.chip){chipSync();return false}
-    if(R("suerte123",.2)){d.chip=true;suSave();try{toast("🌟 ¡Sorpresa! Toca 🎲")}catch(_){}chipSync();return true}}catch(_){}return false}
+    if(R("suerte123",.2)){d.chip=true;suSave();try{let pd=false;try{pd=document.body.dataset.input==="pad"}catch(_){}toast(pd?"🌟 ¡Sorpresa! RT 🎖 → 🎲 La suerte → 🌟":"🌟 ¡Sorpresa! Toca 🎲")}catch(_){}chipSync();return true}}catch(_){}return false}
 
 /* ================= juice ================= */
 function suJuice(){try{confetti()}catch(_){}try{sfx.rank()}catch(_){}
@@ -279,7 +296,7 @@ function suCss(){if(cssDone)return;cssDone=true;try{if(document.getElementById("
 /* ================= UI plumbing ================= */
 const suOpt=(i,t)=>`<button class="opt" data-i="${i}"><span class="k">${KEYS[i].toUpperCase()}</span><span class="c108" data-pic="1">${suE(t)}</span></button>`;   /* data-pic: no auto-picture (a 💧 under «Fruta con agua por dentro» misled) */
 function suFrame(title,body,back){suCss();SU.on=true;SU.back=back||suHome;SU.opt=null;SU.nopt=0;try{SU.t0=Date.now()}catch(_){}
-  view.innerHTML=`<div class="stack e108 hz-nogl su123"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" data-back id="su123back">◀ Volver</button></div><div class="win stack">${body}</div></div>`;
+  view.innerHTML=`<div class="stack e108 hz-nogl su123"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" data-back id="su123back" aria-label="Volver · Back">◀ Volver</button></div><div class="win stack">${body}</div></div>`;
   try{const b=view.querySelector("[data-back]");if(b)b.onclick=()=>SU.back&&SU.back()}catch(_){}
   setTimeout(()=>{try{if(view.querySelector("[data-c]"))return;const f=view.querySelector(".btn.gold:not([disabled])")||view.querySelector(".opt:not([disabled])")||view.querySelector(".btn:not([data-back]):not([disabled])")||view.querySelector("[data-back]");if(f&&f.focus)f.focus()}catch(_){}},0)}
 function suBindOpts(n,fn){SU.opt=fn;SU.nopt=n;try{[].forEach.call(view.querySelectorAll(".opt[data-i]"),b=>{b.onclick=()=>{if(!b.disabled)fn(+b.dataset.i)}})}catch(_){}
@@ -295,7 +312,7 @@ try{document.addEventListener("keydown",e=>{try{if(!SU.on||mode==="world"||!view
 function suBackOut(){SU.on=false;CH=null;SC=null;DM=null;SR=null;try{if(typeof window.HZparcheHub==="function")return window.HZparcheHub()}catch(_){}toWorld()}
 function suHome(){CH=null;SC=null;DM=null;SR=null;const d=tDay(),pend=chPending().length;
   const chb=pend?"¡Resultado listo!":d.tN===0?"Hoy gratis":d.tN+"/"+CH_MAX+" hoy";
-  const G=[["🎟 El chance","Daily lottery · "+chb,chanceScreen],["🪙 Raspa y gana","Scratch card",scratchHome],["🁫 Dominó con apuesta","Dominoes with Baye",dominoHome],["🌟 Sorpresas callejeras","Street surprise",surprise],["📊 Tu suerte","Your luck",recordsView]];
+  const G=[["🎟 El chance","Daily lottery · "+chb,chanceScreen],["🪙 Raspa y gana","Scratch card",scratchHome],["🁫 Dominó con apuesta","Dominoes with Baye",dominoHome],["🌟 Sorpresas callejeras"+(S().chip?" · ¡te espera una!":""),"Street surprise"+(S().chip?" · one is waiting":""),surprise],["📊 Tu suerte","Your luck",recordsView]];
   suFrame("🎲 La suerte costeña",`<p>«Aquí la suerte se gana entendiendo. ¡Escoge tu juego!»</p><div class="small muted">Coins only, no real money. Every game is played in Spanish; a miss never costs learning progress.</div>
    <div class="opts">${G.map((g,i)=>`<button class="opt" data-i="${i}"><span class="k">${KEYS[i]?KEYS[i].toUpperCase():"E"}</span><span class="c108">${g[0]}<br><span class="small muted">${g[1]}</span></span></button>`).join("")}</div>`,suBackOut);
   SU.back=suBackOut;SU.opt=i=>G[i]&&G[i][2]();SU.nopt=4;try{[].forEach.call(view.querySelectorAll(".opt[data-i]"),b=>{b.onclick=()=>G[+b.dataset.i][2]()})}catch(_){}}

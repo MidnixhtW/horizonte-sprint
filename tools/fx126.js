@@ -52,10 +52,13 @@ function patch(s, log = console.log) {
   soft('pad chips LB/RB', "add(document.getElementById('hRing'), 'LB'); add(warpBtn(), 'RB');", "add(document.getElementById('cp124chip'), 'LT'); add(document.getElementById('p122chip'), 'RT');");
   soft('pad legend', '${GLY.LB} Drill', '${GLY.LB} Bailar');
   soft('pad help English line', '(in dialogue, from Costeño adoptivo)', '(in dialogue, from Etapa 3)');
-  /* old XP levels said «Rango N» next to the Parche rank */
-  soft('xp pop', 'popText("¡RANGO "+l1+"!","var(--sky)")', 'popText("⭐ XP "+l1,"var(--sky)")');
-  soft('xp toast', 'toast("Rango "+l1+": "+r.t)', 'toast("⭐ XP "+l1+": "+r.t)');
-  soft('xp toast 2', 'toast("¡Rango "+lvAfter+"! 🎉")', 'toast("⭐ XP "+lvAfter+" 🎉")');
+  /* old XP levels said «Rango N» next to the Parche rank; s128: the XP number is gone too (Parche ranks and FP replaced XP).
+     A hidden XP level-up keeps only what is useful: the loot («+$118») and what opened in the barrio, in Spanish. */
+  soft('xp pop', 'popText("¡RANGO "+l1+"!","var(--sky)")', 'popText("🎉","var(--sky)")');
+  soft('xp toast', 'toast("Rango "+l1+": "+r.t)', 'toast("🎁 "+String(r.t).replace(/^\\$(\\d+) in pesos\\.?$/,"+$$$1"))');
+  soft('xp toast 2', 'toast("¡Rango "+lvAfter+"! 🎉");', '');
+  soft('barrio opens toast', 'toast("New in the barrio: "+opened.map(b=>b.n).join(" and ")+" just opened.")',
+    'toast("🎉 ¡Nuevo en el barrio! "+opened.map(b=>b.n).join(" y ")+(opened.length>1?" abrieron":" abrió"))');
   return s;
 }
 module.exports = { patch };

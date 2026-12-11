@@ -1,5 +1,9 @@
 /* node tools/p122_boss_test.js : loads tools/p122_boss.js with stubbed globals and REAL content pulled from cur/emp.html
    (VMAP keys, D108 encounters, HZREN, SCN rounds approximated by regex), then checks pools, voicing, reporting and a fight. */
+/* s130 Deck: every back control (data-back) has an aria-label with Back or Close, so the Deck B button finds it; the shared pad layer is present */
+{const src130=require("fs").readFileSync(require("path").join(__dirname,"p122_boss.js"),"utf8"),bs130=src130.match(/<button[^>]*\bdata-back\b[^>]*>/g)||[];
+ require("assert")(bs130.length>0,"back buttons found");bs130.forEach(b=>require("assert")(/aria-label=[\s\S]*?\b(Back|Close)\b/.test(b),"back button without a Back/Close aria-label: "+b));
+ require("assert")(/window\.HZp130pad=1/.test(src130)&&/data-pad[xy]|data-padlb|data-nopadx/.test(src130),"Deck pad layer and a pad shortcut present");}
 const fs=require("fs"),path=require("path");const root=path.join(__dirname,"..");
 const s=fs.readFileSync(path.join(root,"cur/emp.html"),"utf8");
 function objAt(i){let d=0,k=i;for(;k<s.length;k++){const c=s[k];if(c==='"'){k++;while(s[k]!=='"'){if(s[k]==="\\")k++;k++}continue}if(c==="{")d++;else if(c==="}"){d--;if(!d)break}}return JSON.parse(s.slice(i,k+1))}

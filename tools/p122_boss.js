@@ -8,6 +8,23 @@
    Content: HZd108().enc beats plus voiced SCN rounds; a line without a VMAP clip is never used. ===== */
 (function(){
 "use strict";
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const RANKS=["Turista","Recién llegado","Mochilero","Mi llave","De la casa","Costeño adoptivo","Mamador de gallo","Hijo de La Heroica"];
 /* d: HZd108 encounter keys; k: SCN scene keys (whole scenes); t: text filter over SCN rounds (NPC line, reply or speaker; npcOnly: NPC line only);
    mix: fill from everything voiced; audio: options are clips only, no text, no gestures */
@@ -158,10 +175,10 @@ function css(){if(document.getElementById("sr122css"))return;const s=document.cr
 #sr122 .sr-hp>i{display:block;height:100%;background:#d9483b}#sr122 .sr-hid{font-size:16px;padding:14px;border:2px dashed rgba(127,127,127,.5);border-radius:8px;text-align:center}
 #sr122 .sr-line{font-size:17px}#sr122 .sr-ok{color:#2e8b57;font-weight:bold}#sr122 .sr-no{color:#c0392b;font-weight:bold}#sr122 .opt[disabled]{opacity:.55}
 #sr122 .opt.sr-arm{outline:3px solid #c9a227}#sr122 .sr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sr122 .small{font-size:14px}`;document.head.appendChild(s)}
-function hdr(title,back){if(F&&F.practice&&UI==="fight")title="🥊 Práctica · "+title;return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="sr-back" data-back="1">◀ ${back||"Volver"}</button></div>`}
+function hdr(title,back){if(F&&F.practice&&UI==="fight")title="🥊 Práctica · "+title;return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="sr-back" data-back="1" aria-label="${back?"Volver a "+back:"Volver"} · Back">◀ ${back||"Volver"}</button></div>`}
 function lineH(t){return `<span lang="es" class="sr-line">«${H(t)}»</span>`}
 function optH(o,k,audio,armed){const key=`<span class="k">${"ABCD"[k]}</span>`;
-  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?"▶ Toca otra vez para decirla":"Respuesta "+"ABCD"[k]}</span></button>`;
+  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?`▶ <span class="p130kb">Toca otra vez para decirla</span><span class="p130pd">Pulsa A otra vez para decirla</span>`:`Respuesta ${k+1}`}</span></button>`;
   return `<button class="opt" data-sr="${k}" data-myv="1">${key}<span class="c108">${o.say?`<span class="i108">🗣️</span><span lang="es">«${H(o.say)}»</span>`:`<span class="i108">${H(o.ic||"👉")}</span><span lang="es">${H(o.act)}</span>`}</span></button>`}
 function youH(o){return o.say?lineH(o.say):`<span>${H(o.ic||"👉")} <span lang="es">${H(o.act)}</span></span>`}
 function enH(t,f){return t&&!(f&&f.sinRed)?`<div class="small muted hz-nogl">${H(t)}</div>`:""}
@@ -173,7 +190,7 @@ function lockH(r){const c=core(),RK=window.HZparche122&&HZparche122.RK,thr=RK&&R
 const THR=[0,50,200,300,450,600,750,900];
 function listH(){const rows=[1,2,3,4,5,6,7].map(r=>{const B=BOSS[r],s=status(r),w=wonMap()[r];
     const st_=s==="won"?`✅ Ganado${typeof w==="string"?" · "+H(w):""}`:s==="ready"?"⚔️ ¡Listo para pelear!":lockH(r);
-    return `<button class="opt" data-boss="${r}" data-myv="1" ${s==="locked"?"disabled aria-disabled=\"true\"":""}><span class="k">${r}</span><span class="c108" style="display:block;text-align:left"><b>${B.ic} ${H(B.es)}</b><br><span class="small">Sube a: ${H(RANKS[r])} · ${st_}</span><br><span class="small muted hz-nogl">${H(B.en)} · rank ${r} boss</span></span></button>`}).join("");
+    return `<button class="opt" data-boss="${r}" data-myv="1" ${s==="locked"?"disabled aria-disabled=\"true\"":""}><span class="k p130keep">${r}</span><span class="c108" style="display:block;text-align:left"><b>${B.ic} ${H(B.es)}</b><br><span class="small">Sube a: ${H(RANKS[r])} · ${st_}</span><br><span class="small muted hz-nogl">${H(B.en)} · rank ${r} boss</span></span></button>`}).join("");
   const c=core();return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red")}<div class="win stack"><div class="small">Jefes de rango: solo audio, sin red. Perder no cuesta nada.${c?` · FP ${H(c.fp)}`:""}</div><div class="small muted hz-nogl">Rank-up bosses: audio only, no safety net. Losing costs nothing.</div>
    <button class="btn gold wide" id="sr-spar" data-myv="1">🥊 Práctica: conoce la pelea · no cuenta para el rango</button><div class="small muted hz-nogl">Sparring: 4 turns to learn the format. It never counts for your rank.</div>
    <div class="opts">${rows}</div></div></div>`}
@@ -182,7 +199,7 @@ function introH(){const B=BOSS[LR],on=!!introH.sr;if(!introH.pre||introH.pre.r!=
    <div style="font-size:40px">${B.ic}</div><div class="pix sr-big">${H(B.es)}</div>
    <div>❤️ ${n} turnos · gana con ${need(n)} · sube a <b>${H(RANKS[LR])}</b></div>
    <div lang="es">${H(B.fun)}</div><div class="small muted hz-nogl">${H(B.funEn)}</div>
-   <div class="small">🔇 El texto no se ve. Escucha, toca 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
+   <div class="small">🔇 El texto no se ve. Escucha, <span class="p130kb">toca</span><span class="p130pd">pulsa A en</span> 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
    <div class="small muted hz-nogl">Text is hidden. Listen, open the options whenever you're ready, and answer. No timer.</div>
    <button class="btn sm" id="sr-red" aria-pressed="${on}">${on?"✅":"⬜"} Modo sin red total</button>
    <div class="small muted hz-nogl">Optional: no English even after you answer. Win for a chance at +$${BONUS} coins.</div>
@@ -191,11 +208,11 @@ function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e10
   if(f.phase==="end")return endH();const t=f.turns[f.i],B=f.B;let body="";
   if(f.phase==="listen"||f.phase==="pick"){
     body=`<div class="small">🗣️ ${H(t.who||"…")}</div><div class="sr-hid">🔇 ${B.audio?"📞 Al teléfono":"Texto oculto"}</div>
-     <div class="sr-row"><button class="btn sm" id="sr-rep" data-myv="1">🔊 otra vez</button>${f.phase==="listen"?`<button class="btn gold" id="sr-see" data-myv="1">👁 Ver opciones</button>`:""}</div>
+     <div class="sr-row"><button class="btn sm" id="sr-rep" data-myv="1" data-padx="1">🔊 otra vez<span class="p130g hz-b x" aria-hidden="true">X</span></button>${f.phase==="listen"?`<button class="btn gold" id="sr-see" data-myv="1">👁 Ver opciones</button>`:""}</div>
      ${f.phase==="pick"?`<div class="opts">${t.opts.map((o,k)=>optH(o,k,B.audio,f.armed===k)).join("")}</div>`:""}`}
   else{const R=f.res,o=R.o;
     body=`<div class="${R.ok?"sr-ok":"sr-no"}">${R.ok?"✔ ¡Eso!":"✖ Casi. Sigue la charla."}</div>
-     <div><span class="small">🗣️ ${H(t.who||"")} dijo:</span><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-pl="npc" data-myv="1" aria-label="Oír">🔊</button></div>${enH(t.en,f)}</div>
+     <div><span class="small">🗣️ ${H(t.who||"")} dijo:</span><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-pl="npc" data-myv="1" data-padx="1" aria-label="Oír">🔊<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>${enH(t.en,f)}</div>
      <div><span class="small">Tú:</span><div class="sr-row">${youH(o)}${o.say?`<button class="btn sm" data-pl="you" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(o.en,f)}</div>
      ${!R.ok?`<div><span class="small">Lo mejor:</span><div class="sr-row">${youH(t.right)}${t.right.say?`<button class="btn sm" data-pl="right" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(t.right.en,f)}</div>`:""}
      ${R.ans?`<div><span class="small">${R.ok?"Te responde:":"Así te respondería:"}</span><div class="sr-row">${lineH(R.ans.say)}<button class="btn sm" data-pl="ans" data-myv="1" aria-label="Oír">🔊</button></div>${enH(R.ans.en,f)}</div>`:""}

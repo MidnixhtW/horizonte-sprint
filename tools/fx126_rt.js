@@ -81,6 +81,7 @@ html body:not(#z126):not(#y126) [role=tab].on .hz-gl,html body:not(#z126):not(#y
 }
 html body:not(#z126):not(#y126) #view .bt #qtxt,html body:not(#z126):not(#y126) #view .bt .slab{min-height:96px}
 #toast126{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(400px,calc(100% - 32px))}
+html body:not(#z126):not(#y126) #toast126.up126{bottom:var(--dlg126,16px)!important;max-height:calc(100vh - var(--dlg126,16px) - 16px)!important;overflow:hidden!important}   /* s128: lifted above the open dialogue box */
 #toast126>.toast{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:100%!important;animation:none!important}
 html body:not(#z126):not(#y126) #obj72{left:16px!important;right:auto!important;top:132px!important;bottom:auto!important;transform:none!important;transform-origin:top left!important;max-width:min(520px,42vw)!important}
 html body:not(#z126):not(#y126) #card116{position:fixed!important;top:124px!important;right:16px!important;left:auto!important;bottom:auto!important;transform:none!important;max-width:min(420px,38vw)!important;z-index:60!important}
@@ -219,7 +220,15 @@ function hubRow(){try{const v=VIEW(),top=v&&v.querySelector("#todayTop");if(!top
 
 /* ================= 5: overlays ================= */
 function toastBox(){let b=$("toast126");if(!b){b=D.createElement("div");b.id="toast126";b.setAttribute("aria-live","polite");D.body.appendChild(b)}return b}
-function adoptToast(t){try{if(t.parentElement&&t.parentElement.id==="toast126")return;retoast(t);toastBox().appendChild(t)}catch(_){}}
+function adoptToast(t){try{if(t.parentElement&&t.parentElement.id==="toast126")return;retoast(t);toastBox().appendChild(t);placeToasts()}catch(_){}}
+/* s128: the toast column never covers the bottom dialogue box (#dlg): while it is open the column sits above its top edge */
+function dlgRect(){const d=$("dlg");if(!d||d.hidden||!vis(d))return null;const r=d.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?r:null}
+function placeToasts(){try{const b=$("toast126");if(!b)return;const r=dlgRect();
+  if(r&&r.right>innerWidth-16-Math.min(400,innerWidth-32)){const up=Math.round(Math.min(innerHeight-60,Math.max(16,innerHeight-r.top+8)));const v=up+"px";
+    if(b.style.getPropertyValue("--dlg126")!==v)b.style.setProperty("--dlg126",v);b.classList.add("up126")}
+  else if(b.classList.contains("up126")){b.classList.remove("up126");b.style.removeProperty("--dlg126")}}catch(_){}}
+function toastClear(){try{const b=$("toast126"),r=dlgRect();if(!b||!r||!b.firstElementChild)return true;const t=b.getBoundingClientRect();
+  return t.bottom<=r.top+1||t.left>=r.right||t.right<=r.left}catch(_){return true}}
 /* ================= 6: 12px floor ================= */
 const seen=new WeakSet();
 function floor12(root){try{const r=root||D.body;const all=r.querySelectorAll("*");for(let i=0;i<all.length&&i<4000;i++){const e=all[i];if(seen.has(e))continue;seen.add(e);
@@ -232,17 +241,18 @@ function onView(){if(vq)return;vq=setTimeout(()=>{vq=0;const v=VIEW();relabel(v)
 function onBody(muts){let viewHit=false;for(const m of muts){for(const n of m.addedNodes){if(n.nodeType!==1)continue;
     if(n.classList&&n.classList.contains("toast"))adoptToast(n);
     const v=VIEW();if(v&&(n===v||v.contains(n)))viewHit=true;else if(n.querySelector&&(n.matches(".hzi-opt,.opt")||n.querySelector(".opt,.hzi-opt")))relabel(n)}}
-  if(viewHit)onView()}
+  if(viewHit)onView();const tb=$("toast126");if(tb&&(tb.firstElementChild||tb.classList.contains("up126")))placeToasts()}
 function boot(){try{css();const mo=new MutationObserver(onBody);mo.observe(D.body,{childList:true,subtree:true});
-  D.querySelectorAll(".toast").forEach(adoptToast);onView()}catch(_){}}
+  D.querySelectorAll(".toast").forEach(adoptToast);onView();
+  const dl=$("dlg");if(dl)new MutationObserver(placeToasts).observe(dl,{attributes:true,attributeFilter:["hidden","class","style"]});addEventListener("resize",placeToasts)}catch(_){}}
 if(D.body)boot();else addEventListener("DOMContentLoaded",boot);
-function tick(){try{css();spine();hLv();hideDup($("hzTop")||undefined);if(M()==="world"){const h=D.querySelector("#world .hud");if(h)floor12(h)}check()}catch(_){}}
+function tick(){try{css();spine();hLv();placeToasts();hideDup($("hzTop")||undefined);if(M()==="world"){const h=D.querySelector("#world .hud");if(h)floor12(h)}check()}catch(_){}}
 setInterval(tick,1000);setTimeout(tick,500);
 
 /* ================= self-check ================= */
 function check(){try{const c=$("cp124chip");if(!c||M()!=="world"||!vis(c))return window.HZ126ok;const cs=getComputedStyle(c),n=$("hudNext");
   const r={chipBg:cs.backgroundColor,chipFont:cs.fontSize,chipGold:cs.backgroundColor==="rgb(233, 178, 60)",chipBig:parseFloat(cs.fontSize)>=16,
-    nextWood:!n||getComputedStyle(n).backgroundColor==="rgb(90, 61, 40)",viewWide:(()=>{const v=VIEW();return !!v&&(innerWidth<1000||getComputedStyle(v).maxWidth==="1120px")})()};
+    nextWood:!n||getComputedStyle(n).backgroundColor==="rgb(90, 61, 40)",toastClear:toastClear(),viewWide:(()=>{const v=VIEW();return !!v&&(innerWidth<1000||getComputedStyle(v).maxWidth==="1120px")})()};
   try{const cv=$("cv");if(cv&&cv.width){const k=parseFloat(cv.style.width||cv.getBoundingClientRect().width)*(devicePixelRatio||1)/cv.width;r.mapScale=Math.round(k*1000)/1000;r.mapInteger=Math.abs(k-Math.round(k))<0.01}}catch(_){}
   window.HZ126last=r;window.HZ126ok=r.chipGold&&r.chipBig&&r.nextWood;return window.HZ126ok}catch(_){return false}}
 window.HZ126check=()=>{check();return window.HZ126last||null};

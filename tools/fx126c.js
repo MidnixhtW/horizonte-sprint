@@ -60,7 +60,7 @@ function patch(s) {
   rep('<button class="btn sm" id="bfocus">Focus (-1 OD): remove a wrong answer</button><span class="small muted">Spend overdrive for a clearer read.</span>',
     '<button class="btn sm" id="bfocus">Enfocar (-1 racha): quita una opción mala<span class="hz-gl" data-l96="1">Focus: remove a wrong answer</span></button><span class="small muted">Gasta racha para ver más claro.<span class="hz-gl" data-l96="1">Spend your streak for a clearer read.</span></span>');
   rep('<div class="lbl" style="color:var(--gold);text-align:center">Strike! Tap when the bar hits gold</div>',
-    '<div class="lbl" style="color:var(--gold);text-align:center">¡Golpe! Pulsa cuando la barra llegue al dorado</div><span class="hz-gl" data-l96="1" style="text-align:center">Strike! Press when the bar hits gold</span>');
+    '<div class="lbl" style="color:var(--gold);text-align:center">¡Golpe! Toca cuando la barra llegue al dorado</div><span class="hz-gl" data-l96="1" style="text-align:center">Strike! Press when the bar hits gold</span>');
   rep('<b>${b.lastOk?b.strikeMsg||"Hit!":b.pick===-1?"Time\'s up!":"Almost. Good catch."}</b> ${explainHTML(q,b.pick)||((b.lastOk?"":"Answer: "+esc(q.opts.find(o=>o.ok).t)+". ")+esc(q.why||""))}${b.betMsg?`<div class="small" style="margin-top:6px;color:${b.lastOk?"var(--gold)":"var(--bad)"}"><b>${esc(b.betMsg)}</b></div>`:""}',
     '<b>${(window.HZtt126||esc)(b.lastOk?b.strikeMsg||"Hit!":b.pick===-1?"Time\'s up!":"Almost. Good catch.")}</b> ${explainHTML(q,b.pick)||((b.lastOk?"":"Respuesta: "+esc(q.opts.find(o=>o.ok).t)+". ")+esc(q.why||""))}${b.betMsg?`<div class="small" style="margin-top:6px;color:${b.lastOk?"var(--gold)":"var(--sky)"}"><b>${(window.HZtt126||esc)(b.betMsg)}</b></div>`:""}');
   rep('<div class="small muted" style="margin-top:6px">Truco: ${esc(LBY[q.it.lid].mn)}</div>`:""}${!b.lastOk?`<div class="small" style="margin-top:6px;color:var(--sky)"><b>Comeback:</b> This one will come back in El Café or training so you can lock it in.</div>`:""}',
@@ -168,7 +168,7 @@ function patch(s) {
   /* ---------- 6. auto-walk to an NPC: face them on arrival and open the talk ---------- */
   rep('if(!p||blockedT(p[0],p[1])){autoWalk=false;updHud();if(p||!navPath)toast(',
     'if(!p&&navPath&&!navPath.length){const tg=navTarget(st.nav);if(tg&&Math.abs(tg.x-P.x)+Math.abs(tg.y-P.y)===1&&MAP[tg.y][tg.x]!=="D"){P.dir=tg.x>P.x?"right":tg.x<P.x?"left":tg.y>P.y?"down":"up";autoWalk=false;updHud();\n' +
-    '    setTimeout(()=>{try{if(mode==="world"&&!dlgOpen){if(npcAt(tg.x,tg.y))interact();else toast("Ya llegaste · pulsa A · You\'re here, press A")}}catch(e){}},120);return}}\n' +
+    '    setTimeout(()=>{try{if(mode==="world"&&!dlgOpen){if(npcAt(tg.x,tg.y))interact();else toast("Ya llegaste · toca A · You\'re here, press A")}}catch(e){}},120);return}}\n' +
     '  if(!p||blockedT(p[0],p[1])){autoWalk=false;updHud();if(p||!navPath)toast(');
   return s;
 }

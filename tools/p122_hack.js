@@ -5,6 +5,23 @@
    Reports every answer to HZbr90.ans("hk:"+id, ...) and emits HZbus "p122" pillar "reflejo" (and "oido" on audio rounds). */
 (function(){
 "use strict";
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const MOD="hack",NEED=6,SET=6;
 const E=t=>{try{return esc(t)}catch(_){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -86,8 +103,11 @@ const sv=()=>{try{save()}catch(_){}};
 const unlocked=()=>RULES.slice(0,S().u);
 const faOpen=()=>S().u>=5;
 function decodedN(){const h=S();return Object.keys(h.seen).filter(k=>!/^fa:/.test(k)).length}
-function reachN(){const h=S();let n=0;unlocked().forEach(r=>{n+=r.reach*Math.min(1,(h.r[r.id]||0)/NEED)});return Math.round(n/50)*50}
-const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+/* s128: honest reach. Only finished exploits (NEED uses) count, never answers given: each finished trick adds its rule's word count. */
+const doneRules=()=>{const h=S();return unlocked().filter(r=>(h.r[r.id]||0)>=NEED)};
+function reachN(){let n=0;doneRules().forEach(r=>{n+=r.reach});return Math.round(n/50)*50}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const fmtEn=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");
 
 /* ---------- voiced lines (VMAP) and lesson items ---------- */
 const VM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||{}};
@@ -148,10 +168,10 @@ function css(){if(document.getElementById("hk122css"))return;document.head.inser
 #hk-root .opt.hk-ok{outline:2px solid #5fcf7a}#hk-root .opt.hk-no{opacity:.6}#hk-root .hk-note{font-size:15px;line-height:1.45}
 @keyframes hkpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#hk-root .hk-pop{animation:none}}</style>`)}
-const hdr=(t)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="hk-back" data-back="1">◀ Volver</button></div>`;
+const hdr=(t)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="hk-back" data-back="1" aria-label="Volver · Back">◀ Volver</button></div>`;
 function focusFirst(){setTimeout(()=>{try{const v=document.getElementById("hk-root");if(!v)return;const b=v.querySelector(".opts .opt:not([disabled])")||v.querySelector("#hk-next")||v.querySelector("#hk-go")||v.querySelector("button");b&&b.focus({preventScroll:true})}catch(_){}},120)}   /* s126: after the screen settles, so the panel never keeps focus */
-function stats(){const h=S(),nx=h.u<RULES.length?`<div class="small muted hz-nogl">Siguiente exploit: ${Math.min(NEED,h.r[RULES[h.u-1].id]||0)}/${NEED} usos de ${E(RULES[h.u-1].en)} → ${E(RULES[h.u-1].es)} · next exploit</div>`:`<div class="small muted">Todos los exploits abiertos · all exploits unlocked</div>`;
-  return`<div class="small hz-nogl">🔓 ${h.u}/${RULES.length} exploits · Descifradas: <b>${decodedN()}</b> · Ya puedes leer ~<b>${fmt(reachN())}</b> palabras<div class="small muted">Words decoded · words you can now read (estimate)</div></div>${nx}`}
+function stats(){const h=S(),cur=RULES[h.u-1],curN=h.r[cur.id]||0,dn=doneRules().length,nx=h.u<RULES.length||curN<NEED?`<div class="small muted hz-nogl">Siguiente exploit: ${Math.min(NEED,curN)}/${NEED} usos de ${E(cur.en)} → ${E(cur.es)} · este truco abre ~${fmt(cur.reach)} palabras<div class="small muted">Next exploit · this trick opens about ${fmtEn(cur.reach)} words</div></div>`:`<div class="small muted">Todos los exploits completos · all exploits finished</div>`;
+  return`<div class="small hz-nogl">🔓 ${h.u}/${RULES.length} exploits · Descifradas: <b>${decodedN()}</b>${dn?` · ${dn} ${dn>1?"trucos completos abren":"truco completo abre"} ~<b>${fmt(reachN())}</b> palabras`:""}<div class="small muted">Words decoded${dn?" · finished tricks open about "+fmtEn(reachN())+" words (estimate)":""}</div></div>${nx}`}
 function back(){try{if(G){G=null;openScreen(menu);return}if(typeof window.HZparcheHub==="function"){window.HZparcheHub();return}toWorld()}catch(_){try{toWorld()}catch(__){}}}
 const onId=(i,f)=>{const b=document.getElementById(i);if(b)b.onclick=f};
 function wire(){const b=document.getElementById("hk-back");if(b)b.onclick=()=>{try{sfx.tap()}catch(_){}back()}}
@@ -169,7 +189,7 @@ function menu(){css();G=null;const h=S();
 function start(){try{sfx.tap()}catch(_){}G={set:buildSet(),i:0,picked:null,okN:0,combo:0,best:0,t0:0,unl:[],news:0};openScreen(round)}
 function round(){css();const rd=G.set[G.i],h=S();const n=`Ronda ${G.i+1}/${SET}${G.combo>0?` · 🔥 Aciertos x${G.combo}`:""}`;let body="";
   if(rd.type==="hack")body=`<div class="lbl">🔓 Hackea la palabra <span class="small muted hz-nogl">· Hack the word</span></div><div class="hk-big hz-nogl">${E(rd.w.en)}</div><div class="small muted">¿Cómo queda en español? · Pick the Spanish form</div>`;
-  else if(rd.type==="oido")body=`<div class="lbl">🎧 Oído hacker <span class="small muted hz-nogl">· Hacker ear</span></div><div class="small muted hz-nogl">¿Cuál palabra de la frase es un cognado hackeado? · Which word is the cognate?</div>${G.picked==null?`<div class="hk-ln">🔊 · · · · ·</div>`:""}<div><button class="btn sm" id="hk-play">▶ Otra vez</button></div>`;
+  else if(rd.type==="oido")body=`<div class="lbl">🎧 Oído hacker <span class="small muted hz-nogl">· Hacker ear</span></div><div class="small muted hz-nogl">¿Cuál palabra de la frase es un cognado hackeado? · Which word is the cognate?</div>${G.picked==null?`<div class="hk-ln">🔊 · · · · ·</div>`:""}<div><button class="btn sm" id="hk-play" data-padx="1">▶ Otra vez<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>`;
   else body=`<div class="lbl">🪤 Falsos amigos <span class="small muted hz-nogl">· False friends</span></div><div class="hk-big hz-nogl">${E(rd.f.en)}</div><div class="small muted">¿Cuál es? Cuidado con la trampa · Watch for the trap</div>`;
   const P=G.picked;
   const opts=`<div class="opts">${rd.opts.map((o,j)=>`<button class="opt ${P!=null?(o.ok?"hk-ok":j===P?"hk-no":""):""}" data-hk="${j}" ${P!=null?"disabled":""}><span class="k">${"ABCD"[j]}</span><span class="c108">${E(o.t)}</span></button>`).join("")}</div>`;
@@ -187,7 +207,7 @@ function feedback(rd){const ok=rd.opts[G.picked]&&rd.opts[G.picked].ok,cor=rd.op
   else{const r=RBY[rd.w.rule];why=`<div class="hk-note">🔧 ${E(r.why)}<div class="small muted hz-nogl">${E(rd.w.en)} → ${E(rd.w.es)} · ${E(r.whyEn)}</div>${rd.w.es==="reservación"?'<div class="small">💡 En Colombia se dice más «la reserva». <span class="muted hz-nogl">In Colombia people mostly say «la reserva».</span></div>':""}</div>`;
     const L=rd.type==="oido"?{line:rd.line,tok:low(cor)}:lineFor(rd.w.es);
     if(L){const hl=E(L.line).replace(new RegExp("(^|[^A-Za-záéíóúñüÁÉÍÓÚÑÜ])("+L.tok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![A-Za-záéíóúñüÁÉÍÓÚÑÜ])","i"),"$1<b>$2</b>");
-      ex=`<div class="row" style="gap:8px;align-items:flex-start">${VM()[L.line]?`<button class="btn sm" data-hkplay="${E(L.line)}" aria-label="Play">▶</button>`:""}<div class="hk-ln hz-nogl">En el juego: «${hl}»</div></div>`}
+      ex=`<div class="row" style="gap:8px;align-items:flex-start">${VM()[L.line]?`<button class="btn sm" data-hkplay="${E(L.line)}" data-padx="1" aria-label="Play">▶<span class="p130g hz-b x" aria-hidden="true">X</span></button>`:""}<div class="hk-ln hz-nogl">En el juego: «${hl}»</div></div>`}
     else{const it=itemFor(rd.w.es);if(it)ex=`<div class="small muted">📘 «${E(it)}»</div>`}}
   const top=ok?`<div class="hk-pop">HACK EXITOSO${G.combo>1?` · 🔥 Aciertos x${G.combo}`:""}</div>`:`<div class="hk-soft">Casi · era «${E(cor)}»</div>`;
   const un=G.lastUnl?`<div class="hk-note">🔓 <b>¡Nuevo exploit!</b> ${E(G.lastUnl.en)} → ${E(G.lastUnl.es)} <span class="small muted hz-nogl">(${E(G.lastUnl.w[0][0])} → ${E(G.lastUnl.w[0][1])})</span>${G.lastUnl.i===4?`<div class="small">🪤 Falsos amigos activados</div>`:""}</div>`:"";
@@ -217,5 +237,5 @@ document.addEventListener("keydown",e=>{try{if(e.defaultPrevented||e.ctrlKey||e.
 window.HZparcheMods=window.HZparcheMods||[];
 window.HZparcheMods.push({id:MOD,icon:"🔓",es:"Hackeo de cognados",en:"Cognate hacks: read Spanish on sight",rank:0,available:()=>true,badge:()=>S().u+"/"+RULES.length,open:()=>openScreen(menu)});
 
-window.HZp122_hack_test={RULES,FA,WBY,S,buildSet,mkHack,mkOido,mkFa,grade,lineFor,oidoOpts,decodedN,reachN,unlocked,faOpen,menu,start,pick,next,get G(){return G}};
+window.HZp122_hack_test={RULES,FA,WBY,S,buildSet,mkHack,mkOido,mkFa,grade,lineFor,oidoOpts,decodedN,reachN,doneRules,stats,unlocked,faOpen,menu,start,pick,next,get G(){return G}};
 })();

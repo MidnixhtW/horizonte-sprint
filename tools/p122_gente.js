@@ -5,6 +5,23 @@
    the personality flavors it. Return visits, friendship (no loss), album, surprise spawns (HZgente123.surprise()).
    Text only: no TTS, no typing, no timers on answers. State: st.p122.gente. Test hook: window.HZp122_gente_test. */
 (function(){
+/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
+   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
+   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
+   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+(function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
+ const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
+ try{const s=document.createElement("style");s.id="p130css";
+  s.textContent=`.p130g,.p130pd{display:none}body[data-input=pad] .p130g{display:inline-flex;margin-left:.4em}body[data-input=pad] .p130pd{display:inline}body[data-input=pad] .p130kb{display:none}
+body[data-input=pad] :is(${R}) .k:not(.p130keep){display:none}
+body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document.head.appendChild(s)}catch(_){}
+ const prev=window.HZsc77,MAP=[[2,"padx"],[3,"pady"],[4,"padlb"],[5,"padrb"]];
+ window.HZsc77=function(down,fe,setFocus){if(prev&&prev.apply(this,arguments))return true;
+  try{const v=document.getElementById("view");if(!v||v.hidden||!v.querySelector(R))return false;
+   const sh=e=>e&&!e.disabled&&e.getClientRects().length;
+   for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
+  return false}}catch(_){}})();
 const VM=()=>window.HZvm88||window.VMAP||{};
 const E=t=>{try{return esc(String(t))}catch(_){return String(t)}};
 /* ---------- rng ---------- */
@@ -341,7 +358,7 @@ function finish(){const G=gS(),c=CH.c,rec=CH.rec,day=today(),R=mb32((c.seed^CH.c
 function css(){try{if(document.getElementById("gn123css"))return;const s=document.createElement("style");s.id="gn123css";
  s.textContent=".gn123 .gnb{display:flex;gap:10px;align-items:center}.gn123 .gnl{font-size:16px;font-weight:700}.gn123 .gnbub{border:2px solid #7a5b2e;border-radius:12px;padding:10px 12px;background:#fff8e6;color:#2a1c0a;font-size:16px}.gn123 .gnen{font-size:14px}.gn123 .gngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.gn123 .gnc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font-size:14px;cursor:pointer}.gn123 .gnrz{font-size:14px;border:1px dashed currentColor;border-radius:8px;padding:4px 8px;display:inline-block}.gn123 .gnfn{font-size:14px;border-left:4px solid #e9a23b;padding-left:8px}@keyframes gn123p{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}#gn123chip{animation:gn123p 1.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#gn123chip{animation:none}}";
  document.head.appendChild(s)}catch(_){}}
-const head=t=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="gnx" data-back="1">◀ Volver</button></div>`;
+const head=t=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="gnx" data-back="1" aria-label="Volver · Back">◀ Volver</button></div>`;
 function focus(sel){try{setTimeout(()=>{try{const f=view.querySelector(sel);if(f)f.focus()}catch(_){}},80)}catch(_){}}
 function wire(){try{const x=document.getElementById("gnx");if(x)x.onclick=()=>{if(SCR==="home"){back()}else{CH=null;openScreen(home)}};
  view.querySelectorAll("[data-gact]").forEach(b=>b.onclick=()=>ACT[b.dataset.gact]&&ACT[b.dataset.gact](b.dataset))}catch(_){}}
@@ -354,13 +371,14 @@ function home(){css();SCR="home";CH=null;const L=metList(),G=gS(),ready=eligible
   <p style="margin:0" lang="es">La gente del barrio: gente nueva cada vez, con su oficio, su manera de ser y su frase. Conócelos, que algunos vuelven.</p>
   <div class="small muted">New neighbours every time. Some come back and remember you.</div>
   ${legend}
-  <button class="btn gold wide" data-gact="out" data-gk="0"><span class="k">A</span> 👋 Salir a la calle <span class="small">· Go out</span></button>
+  <button class="btn ${pending?"":"gold "}wide" data-gact="out" data-gk="0"><span class="k">A</span> 👋 Salir a la calle <span class="small">· Go out</span></button>
+  ${pending?`<button class="btn gold wide" data-gact="pend">👋 ${E(pending.c.name)} te saluda <span class="small">· says hi</span></button>`:""}
   ${ready?`<div class="small">👋 ${ready} amigo${ready>1?"s":""} te pueden saludar hoy.</div>`:""}
   <div class="lbl">Conocidos: ${L.length}${G.shinies?` · ✨ ${G.shinies}`:""}</div>
   ${L.length?`<div class="gngrid">${L.map(r=>{const c=genChar(r.seed);return `<button class="btn gnc" data-gact="card" data-s="${r.seed}">${portrait(c,56)}<span>${E(c.name)}</span><span class="small muted">${hearts(r.fr)}</span></button>`}).join("")}</div>`:`<p class="small muted">Todavía no conoces a nadie. · You haven't met anyone yet.</p>`}
   ${(G.frases||[]).length?`<div class="lbl">Frases de la casa</div>${G.frases.map(f=>`<div class="small">«${E(f[0])}» <span class="muted">· ${E(f[1])}</span></div>`).join("")}`:""}
   ${(G.hats||[]).length?`<div class="small">🎩 Sombreros y gorras: ${G.hats.map(E).join(", ")}</div>`:""}</div></div>`;
- wire();focus("[data-gact=out]")}
+ wire();focus(pending?"[data-gact=pend]":"[data-gact=out]")}
 function card(seed){css();SCR="card";const c=genChar(+seed),r=gS().met[c.id]||{fr:0,visits:0,chats:0},j=JBY[c.job];
  view.innerHTML=`<div class="stack e108 gn123" id="gn123">${head("🧑‍🤝‍🧑 "+E(c.name))}<div class="win stack hz-nogl">
   <div class="gnb">${portrait(c,96)}<div class="stack"><div class="gnl">${E(c.name)}</div>${randTag}</div></div>
@@ -378,7 +396,7 @@ function chatView(){css();SCR="chat";if(!CH)return home();const c=CH.c,T=CH.chat
  if(CH.phase==="end")return endView(top);
  const v=curV(),dots=T.map((_,i)=>i<CH.t||(i===CH.t&&CH.phase==="fb")?"●":i===CH.t?"◉":"○").join(" ");
  const play=!!VM()[v.npc.es];
- let body=`<div class="small muted">${dots} · ${CH.t+1}/${T.length}</div><div class="gnbub" lang="es">${E(v.npc.es)}</div><div class="gnen small muted hz-nogl">${E(v.npc.en)}</div>${play?`<button class="btn sm" data-gact="play" id="gnplay">🔊 Oír</button>`:""}`;
+ let body=`<div class="small muted">${dots} · ${CH.t+1}/${T.length}</div><div class="gnbub" lang="es">${E(v.npc.es)}</div><div class="gnen small muted hz-nogl">${E(v.npc.en)}</div>${play?`<button class="btn sm" data-gact="play" id="gnplay" data-padx="1">🔊 Oír<span class="p130g hz-b x" aria-hidden="true">X</span></button>`:""}`;
  if(CH.phase==="ask"){body+=`<div class="opts">${v.opts.map((o,i)=>`<button class="opt" data-gact="pick" data-i="${i}" data-gk="${i}"><span class="k">${"ABC"[i]}</span><span class="c108" lang="es">${E(o.es)}</span></button>`).join("")}</div>`}
  else{const o=CH.pk,rx=pick(mb32(c.seed+CH.t*31+7),v.rx[o==="off"?"off":"fit"]);
   body+=`<div class="win stack hz-nogl"><div class="small">${o==="off"?"💬 Se entendió, pero suena raro.":o==="best"?"✅ ¡Justo así se dice!":"✅ También vale."}</div>
@@ -401,15 +419,16 @@ function newChar(){const G=gS();for(let i=0;i<20;i++){const s=Math.floor(Math.ra
 function pickEncounter(forceNew){const rets=forceNew?[]:eligibleReturns();if(rets.length&&Math.random()<0.4){const r=pick(Math.random,rets);return{c:genChar(r.seed),ret:true}}return{c:newChar(),ret:false}}
 function surprise(forceNew){const e=pickEncounter(forceNew);startChat(e.c,e.ret);return e.c}
 const ACT={out(){surprise(false)},home(){CH=null;openScreen(home)},card(d){openScreen(()=>card(d.s))},chat(d){startChat(genChar(+d.s),true)},
- pick(d){pickOpt(+d.i)},next(){nextTurn()},play(){try{const v=curV();if(window.HZplaySeq&&VM()[v.npc.es])HZplaySeq([v.npc.es])}catch(_){}}};
+ pick(d){pickOpt(+d.i)},pend(){const p=pending;if(!p)return;pending=null;chip(false);startChat(p.c,p.ret)},next(){nextTurn()},play(){try{const v=curV();if(window.HZplaySeq&&VM()[v.npc.es])HZplaySeq([v.npc.es])}catch(_){}}};
 /* ---------- gentle spawn timer: never interrupts an open screen ---------- */
+const padOn=()=>{try{return document.body.dataset.input==="pad"}catch(_){return false}};
 let pending=null,moved=false,lastPos="",lastSpawn=Date.now();
 function chip(on,name){try{let c=document.getElementById("gn123chip");const h=document.getElementById("hCash");
  if(!on){if(c)c.remove();return}css();if(!c&&h){c=document.createElement("button");c.id="gn123chip";c.type="button";c.className="chip sec125";c.title="Alguien te saluda · Someone says hi";c.onclick=()=>openPending();h.insertAdjacentElement("beforebegin",c)}
  if(c)c.textContent="🧑‍🤝‍🧑 "+name}catch(_){}}
 function openPending(){if(!pending)return false;try{if(typeof mode!=="undefined"&&mode!=="world")return false}catch(_){}const p=pending;pending=null;chip(false);startChat(p.c,p.ret);return true}
 function spawnPending(){const e=pickEncounter(false);pending={c:e.c,ret:e.ret,t:Date.now()};
- try{toast("👋 Alguien te saluda: "+e.c.name+" · Toca 🧑‍🤝‍🧑")}catch(_){}chip(true,e.c.name);return pending}
+ try{toast("👋 Alguien te saluda: "+e.c.name+(padOn()?" · RT 🎖 → 🧑‍🤝‍🧑 Tu gente":" · Toca 🧑‍🤝‍🧑"))}catch(_){}chip(true,e.c.name);return pending}
 function sample(){try{if(typeof P!=="undefined"&&P){const k=P.x+","+P.y;if(k!==lastPos){lastPos=k;moved=true}}}catch(_){}}
 const held125=()=>{try{const t=window.HZcampana124&&HZcampana124.today&&HZcampana124.today();return !!(t&&!t.done)}catch(_){return false}};   /* s125: side quests wait until today's campaign day is done */
 function minute(){try{if(typeof mode==="undefined"||mode!=="world")return;if(held125())return;if(pending){if(Date.now()-pending.t>10*60000){pending=null;chip(false)}return}

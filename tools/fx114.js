@@ -10,7 +10,7 @@ const all=(a,b)=>{const n=s.split(a).length-1;if(n<1)throw new Error('missing '+
 /* 1 */
 rep('if(gap===1&&!H.fz[wk]){H.fz[wk]=1;H.last=addDays(td,-1);setTimeout(()=>toast("Comodín usado: your streak survived yesterday. One per week."),1500)}else H.streak=0}',
     'setTimeout(()=>toast("¡Qué bueno verte! Tus "+H.streak+" días de plan siguen aquí · Welcome back, your days are kept"),1500)}');
-rep('"🎉 ¡Plan de hoy completo! Racha: "+H.streak+" día"+(H.streak===1?"":"s")+". +40 XP"','"🎉 ¡Plan de hoy completo! Días de plan: "+H.streak+" · +40 XP"');
+rep('"🎉 ¡Plan de hoy completo! Racha: "+H.streak+" día"+(H.streak===1?"":"s")+". +40 XP"','"🎉 ¡Plan de hoy completo! Días de plan: "+H.streak');
 rep('🔥 Racha ${H.streak||0} · comodín ${fz}/1','📅 ${H.streak||0} días de plan · days');
 rep('hot.textContent="🔥 "+s+','hot.textContent="📅 "+s+');
 all('A 7-day Hoy streak','7 days of Hoy plans');all('A 30-day Hoy streak','30 days of Hoy plans');

@@ -3,7 +3,8 @@
    1 Battles: every other question the foe attacks with a recorded scene line, no text. Pick the right Spanish reply.
      Right = Parada perfecta: hit-stop, shake, sparks and a contragolpe (bonus XP, extra boss damage).
      ¿Cómo así? replays the line at 0.75x and never costs anything. Showing the text makes it a normal block.
-     En racha: 3 right in a row turns on Modo Costeño (aura, +5 XP per right answer) until a miss.
+     En racha: 3 right in a row turns on Modo Costeño (aura, +5 XP per right answer). A miss pauses the combo, never resets it (s128).
+     Every 5th in a row is a finisher (window.HZfin128 from fx128c): Costeño shout, crit sound, extra boss damage.
    2 Map: buseta stops and lancha docks. Talk to the ayudante or lanchero, pick where you're going, answer one line.
      Right = llegada rápida (+15 XP). Wrong = same ride, same place, and the right line with its meaning.
    3 Relicario: worn pairs make synergies (Gracia, Vigilancia, Luz, Caridad), listed in the Relicario.
@@ -17,7 +18,7 @@ function rep(a, b, n = 1) { const c = s.split(a).length - 1; if (c !== n) throw 
 const CORE = `
 /* ---------- 98. parry battles, buseta and lancha, relic synergies ---------- */
 const RM98=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SYN98={gracia:{p:["komboskini","charbel"],n:"Gracia",d:"After a miss, your next right answer brings your racha back.",es:"Después de un error, tu racha vuelve con el siguiente acierto."},
+const SYN98={gracia:{p:["komboskini","charbel"],n:"Gracia",d:"Every Parada perfecta adds +1 to your combo.",es:"Cada parada perfecta suma +1 a tu combo."},
  vigilancia:{p:["jorge","vela"],n:"Vigilancia",d:"Every Parada perfecta is also a critical: contragolpe x2.5 instead of x2.",es:"Cada parada perfecta es crítica."},
  luz:{p:["rosario","cedro"],n:"Luz",d:"Modo Costeño starts after 2 right in a row instead of 3.",es:"El Modo Costeño empieza con dos aciertos."},
  caridad:{p:["carmen","claver"],n:"Caridad",d:"In Modo Costeño every right answer also gives $3.",es:"En Modo Costeño cada acierto da 3 pesos."}};
@@ -31,7 +32,7 @@ function sparks98(el){if(RM98()||!el)return;const R=el.getBoundingClientRect(),c
   for(let i=0;i<14;i++){const d=document.createElement("i");d.className="sp98";const a=Math.random()*Math.PI*2,v=40+Math.random()*70;d.style.left=cx+"px";d.style.top=cy+"px";d.style.setProperty("--dx",Math.cos(a)*v+"px");d.style.setProperty("--dy",Math.sin(a)*v+"px");document.body.appendChild(d);setTimeout(()=>d.remove(),600)}}
 function hit98(){const w=document.querySelector(".wrap");if(w){w.classList.add("hs98");setTimeout(()=>{w.classList.remove("hs98");if(!RM98()){w.classList.remove("shake");void w.offsetWidth;w.classList.add("shake")}sparks98(view.querySelector(".arena"))},45)}}
 function parry98(b){const vig=syn98("vigilancia"),m=vig?2.5:2,xp=Math.round(6*m);st.p98=(st.p98||0)+1;gainXP(xp);b.xp=(b.xp||0)+xp;
-  if(b.mode==="boss"&&b.foeHP>1){b.foeHP=Math.max(1,b.foeHP-Math.round(6*m))}if(vig)st.crits=(st.crits||0)+1;hit98();
+  if(b.mode==="boss"&&b.foeHP>1){b.foeHP=Math.max(1,b.foeHP-Math.round(6*m))}if(vig)st.crits=(st.crits||0)+1;if(syn98("gracia")){b.combo=(b.combo||0)+1;b.maxCombo=Math.max(b.maxCombo||0,b.combo);setTimeout(()=>popText("¡Gracia! +1 combo · grace","#7FB2FF"),420)}hit98();
   setTimeout(()=>popText("¡PARADA PERFECTA! Contragolpe x"+m+(vig?" · Vigilancia":""),"#f4dc8f"),60)}
 /* the foe attacks every other question with a recorded scene line: hear it, pick the right reply */
 let PL98=null;
@@ -41,7 +42,7 @@ function atk98(){const L=pool98();if(!L.length)return null;const u=st.p98u||(st.
   const o=shuffle([{t:r.ok,ok:true,why:""}].concat(shuffle(r.wrong.filter((w,i,a)=>w&&w[0]&&w[0].trim()!==String(r.ok).trim()&&a.findIndex(x=>x&&x[0]===w[0])===i)).slice(0,2).map(w=>({t:w[0],ok:false,why:w[1]||""}))));return {r,o,pick:null,show:false}}
 function racha98(b){const ar=view.querySelector(".arena"),hot=(b.combo||0)>=need98();if(ar)ar.classList.toggle("r98",hot);
   const host=view.querySelector(".bt");if(hot&&host&&!view.querySelector(".rc98")){const c=document.createElement("div");c.className="rc98 hz-nogl";c.innerHTML="🔥 En racha · Modo Costeño x"+b.combo+" <small>+5 XP por acierto · per right answer"+(syn98("caridad")?" · +$3":"")+"</small>";const s=view.querySelector(".slab");if(s)s.insertAdjacentElement("beforebegin",c);else host.appendChild(c)}}
-function onRight98(b,parry){if(syn98("gracia")&&b._g98>0&&b.combo<=b._g98){b.combo=b._g98+1;b.maxCombo=Math.max(b.maxCombo||0,b.combo);setTimeout(()=>popText("¡Gracia! Racha x"+b.combo,"#7FB2FF"),420)}b._g98=0;
+function onRight98(b,parry){
   if(b.combo>=need98()){gainXP(5);b.xp=(b.xp||0)+5;if(syn98("caridad")){gainCash(3);b.cash=(b.cash||0)+3}if(b.combo===need98())setTimeout(()=>popText("¡MODO COSTEÑO!","#FF8A3D"),parry?700:120)}}
 function bar98(){const b=typeof battle!=="undefined"?battle:null;if(!b||!b.active||b.mode==="medic"||!view||view.hidden)return;const host=view.querySelector(".bt");if(!host)return;
   if(b.phase==="q"&&b.i%2===1&&b._atk98!==b.i){b._atk98=b.i;b.A98=atk98();if(b.A98)setTimeout(()=>{try{playLine(b.A98.r.say)}catch(e){}},350)}
@@ -55,15 +56,16 @@ function bar98(){const b=typeof battle!=="undefined"?battle:null;if(!b||!b.activ
   d.innerHTML=h;host.appendChild(d);
   const q=id=>document.getElementById(id);if(q("a98play"))q("a98play").onclick=()=>playLine(A.r.say);if(q("a98slow"))q("a98slow").onclick=()=>slow98(A.r.say);if(q("a98show"))q("a98show").onclick=()=>{A.show=true;renderBattle()};
   d.querySelectorAll("[data-a98]").forEach(x=>x.onclick=()=>{if(A.pick!=null)return;A.pick=+x.dataset.a98;const ok=A.o[A.pick].ok;
-    if(ok){b.combo=(b.combo||0)+1;b.maxCombo=Math.max(b.maxCombo||0,b.combo);sfx.ok&&sfx.ok(b.combo);onRight98(b,!A.show);if(A.show){gainXP(4);b.xp=(b.xp||0)+4}else parry98(b)}
-    else{if(b.combo>0)b._g98=b.combo;b.combo=0;sfx.no&&sfx.no()}save();renderBattle();const g=q("a98go");if(g)g.focus()});
+    if(ok){b.combo=(b.combo||0)+1;b.maxCombo=Math.max(b.maxCombo||0,b.combo);sfx.ok&&sfx.ok(b.combo);onRight98(b,!A.show);if(A.show){gainXP(4);b.xp=(b.xp||0)+4}else parry98(b);
+      if(b.combo%5===0&&window.HZfin128){HZfin128();if(b.mode==="boss"&&b.foeHP>1)b.foeHP=Math.max(1,b.foeHP-10)}}
+    else{if(b.combo>0)setTimeout(()=>popText("⏸ combo en pausa · combo paused","#7FB2FF"),120);sfx.no&&sfx.no()}save();renderBattle();const g=q("a98go");if(g)g.focus()});
   const g=q("a98go");if(g)g.onclick=()=>{b.A98=null;renderBattle()};
   if(A.pick==null){const f=d.querySelector("[data-a98]");if(f&&!d.contains(document.activeElement))setTimeout(()=>f.focus(),20)}}
 {const _rb98=renderBattle;renderBattle=function(){const r=_rb98.apply(this,arguments);try{bar98()}catch(e){console.warn(e)}return r}}
 {const _a98=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;if(b&&b.A98)return;let pre=null;
   try{if(b&&b.phase==="q"&&b.mode!=="medic")pre={i:b.i,combo:b.combo||0}}catch(e){}
   const r=_a98.apply(this,arguments);
-  try{if(pre&&b.pick===k){if(b.lastOk){onRight98(b,false)}else{if(pre.combo>0)b._g98=pre.combo}}}catch(e){console.warn(e)}return r}}
+  try{if(pre&&b.pick===k&&b.lastOk)onRight98(b,false)}catch(e){console.warn(e)}return r}}
 /* 2. buseta stops and lancha docks */
 const STOP98=[["bus","Barrio",17,27],["bus","Manga",20,37],["bus","Bazurto",50,37],["bus","Getsemaní",70,36],["bus","el Centro",76,32],["bus","La Popa",96,18],["bus","Bocagrande",44,49],
  ["lan","Manga",14,52],["lan","Bocagrande",62,52],["lan","el Castillo",100,52]];

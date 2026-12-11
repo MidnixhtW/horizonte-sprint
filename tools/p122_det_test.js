@@ -1,4 +1,8 @@
 /* node tools/p122_det_test.js — builds the Detective cases from the real VMAP in cur/emp.html and plays them with stubbed globals */
+/* s130 Deck: every back control (data-back) has an aria-label with Back or Close, so the Deck B button finds it; the shared pad layer is present */
+{const src130=require("fs").readFileSync(require("path").join(__dirname,"p122_det.js"),"utf8"),bs130=src130.match(/<button[^>]*\bdata-back\b[^>]*>/g)||[];
+ require("assert")(bs130.length>0,"back buttons found");bs130.forEach(b=>require("assert")(/aria-label=[\s\S]*?\b(Back|Close)\b/.test(b),"back button without a Back/Close aria-label: "+b));
+ require("assert")(/window\.HZp130pad=1/.test(src130)&&/data-pad[xy]|data-padlb|data-nopadx/.test(src130),"Deck pad layer and a pad shortcut present");}
 const fs=require("fs"),path=require("path");
 const html=fs.readFileSync(path.join(__dirname,"..","cur","emp.html"),"utf8");
 const a=html.indexOf("VMAP={",125000000)+5,b=html.indexOf("};\nObject.assign(VMAP,",a)+1;
