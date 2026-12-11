@@ -20,7 +20,7 @@
   "placeholders": "Fill [nombre], [lugar], [tiempo], [número], [ciudad], [santo] with his real details before drilling."
  },
  "counts": {
-  "phrases": 482,
+  "phrases": 490,
   "stories": 10,
   "trees": 12,
   "rescue_kit": 20,
@@ -39,35 +39,35 @@
    "music": 20,
    "plans": 36,
    "past": 31,
-   "faith": 40,
+   "faith": 48,
    "jokes": 21,
    "goodbye": 22
   },
   "by_who": {
-   "any": 373,
+   "any": 377,
    "cousins": 15,
    "rina": 37,
-   "baye": 31,
+   "baye": 35,
    "emily": 22,
    "tachi": 1,
    "tari": 3
   },
   "by_stage": {
-   "1": 12,
+   "1": 14,
    "2": 35,
    "3": 154,
-   "4": 246,
-   "5": 35
+   "4": 251,
+   "5": 36
   },
   "by_reg": {
-   "usted": 73,
+   "usted": 75,
    "tú": 56,
-   "tú/usted": 353
+   "tú/usted": 359
   },
   "by_freq": {
-   "high": 204,
-   "med": 247,
-   "low": 31
+   "high": 205,
+   "med": 253,
+   "low": 32
   }
  },
  "weeks": [
@@ -5244,7 +5244,7 @@
    "day": 24,
    "stage": 4,
    "freq": "low",
-   "note": "In Cartagena it's usually «comida árabe»: «¿Usted cocina comida árabe? ¿Quibbe?»"
+   "note": "Baye is Lebanese, so «comida libanesa» is exactly right with him. Around Cartagena the same food is often called «comida árabe». Add «¿Quibbe?» to sound in the know."
   },
   {
    "id": "p385",
@@ -6551,6 +6551,118 @@
    "stage": 1,
    "freq": "high",
    "note": "Listen-only. What an elder says when you greet or thank them. Smile: «Amén, gracias»."
+  },
+  {
+   "id": "p483",
+   "en": "My girlfriend's family is Maronite.",
+   "es": "La familia de mi novia es maronita.",
+   "lit": "The family of my girlfriend is Maronite",
+   "fn": "faith",
+   "who": "any",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 17,
+   "stage": 4,
+   "freq": "high",
+   "note": "Maronites are Eastern Catholics, mostly from Lebanon, in full communion with Rome, with their own Syriac liturgy."
+  },
+  {
+   "id": "p484",
+   "en": "Do you go to the Maronite church there in Lebanon?",
+   "es": "¿Usted va a la iglesia maronita allá en el Líbano?",
+   "lit": "You go to the church Maronite there in the Lebanon?",
+   "fn": "faith",
+   "who": "baye",
+   "reg": "usted",
+   "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
+   "day": 17,
+   "stage": 4,
+   "freq": "med",
+   "note": "Say «el Líbano»: the article is the normal form."
+  },
+  {
+   "id": "p485",
+   "en": "Are you devoted to Saint Charbel?",
+   "es": "¿Usted le tiene devoción a San Charbel?",
+   "lit": "You to-him have devotion to Saint Charbel?",
+   "fn": "faith",
+   "who": "baye",
+   "reg": "usted",
+   "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
+   "day": 17,
+   "stage": 4,
+   "freq": "med",
+   "note": "San Charbel (Sharbel Makhlouf) is the Lebanese Maronite monk-saint, much loved in Lebanon and very popular in Colombia too. Ask it, then just listen."
+  },
+  {
+   "id": "p486",
+   "en": "(you'll hear) Saint Charbel, pray for us.",
+   "es": "San Charbel, ruega por nosotros.",
+   "lit": "Saint Charbel, pray for us",
+   "fn": "faith",
+   "who": "any",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 17,
+   "stage": 1,
+   "freq": "med",
+   "note": "Listen-only. A short prayer you may hear at home or at church. You don't need to say it yourself."
+  },
+  {
+   "id": "p487",
+   "en": "(you'll hear) Father (to a Lebanese priest)",
+   "es": "abuna",
+   "lit": "our-father (Arabic)",
+   "fn": "faith",
+   "who": "baye",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 19,
+   "stage": 1,
+   "freq": "med",
+   "note": "Listen-only. Baye may call the priest «abuna». You can simply say «Buenos días, padre». Antiochian Orthodox Arabs say «abuna» too, so it's shared ground."
+  },
+  {
+   "id": "p488",
+   "en": "Part of the Mass is in Aramaic, right?",
+   "es": "Parte de la misa es en arameo, ¿cierto?",
+   "lit": "Part of the Mass is in Aramaic, right?",
+   "fn": "faith",
+   "who": "any",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 19,
+   "stage": 4,
+   "freq": "med",
+   "note": "The Maronite liturgy keeps prayers in Syriac, a form of Aramaic close to the language Jesus spoke."
+  },
+  {
+   "id": "p489",
+   "en": "Our liturgies are alike: both come from the East.",
+   "es": "Nuestras liturgias se parecen: las dos vienen de Oriente.",
+   "lit": "Our liturgies resemble-each-other: the two come from East",
+   "fn": "faith",
+   "who": "any",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 19,
+   "stage": 5,
+   "freq": "med",
+   "note": "Orthodox and Maronites share Eastern roots. Common ground, no debate."
+  },
+  {
+   "id": "p490",
+   "en": "I'd love to visit Annaya someday.",
+   "es": "Me encantaría conocer Annaya algún día.",
+   "lit": "To-me it-would-delight to-know Annaya some day",
+   "fn": "faith",
+   "who": "baye",
+   "reg": "tú/usted",
+   "reg_note": "No tú/usted form: works the same with everyone.",
+   "day": 19,
+   "stage": 4,
+   "freq": "low",
+   "note": "Annaya is Saint Charbel's monastery in the Lebanese mountains."
   }
  ],
  "stories": [
@@ -9476,27 +9588,35 @@
     "p273",
     "p274",
     "p275",
-    "p276"
+    "p276",
+    "p483",
+    "p484",
+    "p485",
+    "p486"
    ],
    "say": [
     "p261",
-    "p263",
     "p264",
     "p265",
     "p266",
     "p267",
     "p268",
-    "p275"
+    "p275",
+    "p483"
    ],
    "listen": [
     "p262",
+    "p263",
     "p269",
     "p270",
     "p271",
     "p272",
     "p273",
     "p274",
-    "p276"
+    "p276",
+    "p484",
+    "p485",
+    "p486"
    ],
    "tree": "t09",
    "story": "s04:7",
@@ -9571,7 +9691,11 @@
     "p306",
     "p307",
     "p308",
-    "p309"
+    "p309",
+    "p487",
+    "p488",
+    "p489",
+    "p490"
    ],
    "say": [
     "p295",
@@ -9590,7 +9714,11 @@
     "p303",
     "p304",
     "p308",
-    "p309"
+    "p309",
+    "p487",
+    "p488",
+    "p489",
+    "p490"
    ],
    "tree": "t02",
    "story": "s10:7",

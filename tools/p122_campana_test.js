@@ -237,7 +237,7 @@ DATE=addDays(d0,9);assert.strictEqual(T.curDay(),1,"capped by completed days");
  ["Con permiso.","¿Qué le provoca?","Dios me lo bendiga.","¿Y usted?"].forEach(es=>assert(byEs(es)&&byEs(es).day===1,"day 1 ritual: "+es));
  assert(data.days[0].say.includes(byEs("Con permiso.").id)&&data.days[0].say.includes(byEs("¿Y usted?").id),"day 1: say «Con permiso» and «¿Y usted?»");
  assert(!data.phrases.some(p=>p.es==="¿Me da la bendición?"),"¿Me da la bendición? is not taught to say");const b=byEs("¡Bendición, mami!");assert(b&&b.stage===1&&/Ask Emily/.test(b.note)&&!data.days[b.day-1].say.includes(b.id),"bendición: listen-only with a note");
- assert(!JSON.stringify(data).match(/San Charbel|Maronit/),"no unconfirmed Maronite content");
+ {const mar=data.phrases.filter(p=>/maronit|Charbel|abuna|Annaya|arameo/i.test(p.es));assert(mar.length>=7,"s127: Maronite lines present ("+mar.length+")");mar.filter(p=>/^\(you'll hear\)/.test(p.en)).forEach(p=>assert(p.stage===1&&!data.days[p.day-1].say.includes(p.id),"s127 listen-only: "+p.es))}
  data.days.forEach(d=>{assert(d.say.length<=8);assert.strictEqual(d.say.length+d.listen.length,d.new_phrases.length);d.say.forEach(id=>assert(P(id).stage>1,"stage-1 lines are never said"))});
  const cnt={};data.days.forEach(d=>String(d.story||"").split(",").map(x=>x.trim().split(":")[0]).filter(Boolean).forEach(s=>cnt[s]=(cnt[s]||0)+1));data.stories.forEach(s=>assert(cnt[s.id]>=3,"story "+s.id+" scheduled "+cnt[s.id]+"x"));
  data.stories.forEach(s=>assert(data.days.some(d=>String(d.story||"").includes(s.id+":25")),"full version scheduled: "+s.id));

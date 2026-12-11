@@ -406,7 +406,7 @@ food|any|N|4|high|I'll have the same.|Yo quiero lo mismo.|I want the same|
 food|baye|U|4|med|I'll order what you're having, Baye.|Pido lo mismo que usted, Baye.|I-order the same as you, Baye|
 food|any|N|4|med|The pasta here is amazing.|La pasta aquí está buenísima.|The pasta here is very-good|
 food|any|N|4|med|Better than Olive Garden, lol.|Mejor que Olive Garden, jaja.|Better than Olive Garden, haha|
-food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|In Cartagena it's usually «comida árabe»: «¿Usted cocina comida árabe? ¿Quibbe?»
+food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|Baye is Lebanese, so «comida libanesa» is exactly right with him. Around Cartagena the same food is often called «comida árabe». Add «¿Quibbe?» to sound in the know.
 food|rina|U|4|med|What's your favorite food from Cartagena?|¿Cuál es su comida favorita de Cartagena?|Which is your food favorite of Cartagena?|
 food|any|N|4|med|I want to try arepa de huevo.|Quiero probar la arepa de huevo.|I-want to-try the arepa of egg|
 food|any|N|4|low|I love patacones.|Me encantan los patacones.|To-me enchant the patacones|Fried green plantain.
@@ -513,3 +513,14 @@ jokes|any|N|5|med|Next year: full costeño. Eche!|El otro año, costeño complet
 respect|any|U|3|high|Excuse me (getting up, passing, coming in).|Con permiso.|With permission|Say it when you stand up from the table, pass in front of someone or walk into a room. Elders notice it.
 food|any|U|1|high|(you'll hear) What would you like? What are you in the mood for?|¿Qué le provoca?|What to-you it-provokes?|Listen-only. Offering food or a drink. «Provocar» = to feel like. To you they may say «¿Qué te provoca?». Answer: «Un tintico, gracias».
 faith|any|N|1|high|(you'll hear) God bless you, honey.|Dios me lo bendiga.|God to-me him bless|Listen-only. What an elder says when you greet or thank them. Smile: «Amén, gracias».
+# s127: Maronite family (confirmed by the user 2026-12-10; appended so earlier ids never change)
+@17
+faith|any|N|4|high|My girlfriend's family is Maronite.|La familia de mi novia es maronita.|The family of my girlfriend is Maronite|Maronites are Eastern Catholics, mostly from Lebanon, in full communion with Rome, with their own Syriac liturgy.
+faith|baye|U|4|med|Do you go to the Maronite church there in Lebanon?|¿Usted va a la iglesia maronita allá en el Líbano?|You go to the church Maronite there in the Lebanon?|Say «el Líbano»: the article is the normal form.
+faith|baye|U|4|med|Are you devoted to Saint Charbel?|¿Usted le tiene devoción a San Charbel?|You to-him have devotion to Saint Charbel?|San Charbel (Sharbel Makhlouf) is the Lebanese Maronite monk-saint, much loved in Lebanon and very popular in Colombia too. Ask it, then just listen.
+faith|any|N|1|med|(you'll hear) Saint Charbel, pray for us.|San Charbel, ruega por nosotros.|Saint Charbel, pray for us|Listen-only. A short prayer you may hear at home or at church. You don't need to say it yourself.
+@19
+faith|baye|N|1|med|(you'll hear) Father (to a Lebanese priest)|abuna|our-father (Arabic)|Listen-only. Baye may call the priest «abuna». You can simply say «Buenos días, padre». Antiochian Orthodox Arabs say «abuna» too, so it's shared ground.
+faith|any|N|4|med|Part of the Mass is in Aramaic, right?|Parte de la misa es en arameo, ¿cierto?|Part of the Mass is in Aramaic, right?|The Maronite liturgy keeps prayers in Syriac, a form of Aramaic close to the language Jesus spoke.
+faith|any|N|5|med|Our liturgies are alike: both come from the East.|Nuestras liturgias se parecen: las dos vienen de Oriente.|Our liturgies resemble-each-other: the two come from East|Orthodox and Maronites share Eastern roots. Common ground, no debate.
+faith|baye|N|4|low|I'd love to visit Annaya someday.|Me encantaría conocer Annaya algún día.|To-me it-would-delight to-know Annaya some day|Annaya is Saint Charbel's monastery in the Lebanese mountains.
