@@ -46,7 +46,7 @@ const PPL={
  baye:{es:"Baye",a:"A Baye",en:"Baye",sub:"El papá de Emily · libanés, vive en el Líbano",subEn:"Emily's dad · Lebanese, lives in Lebanon",emo:"👨🏽",col:"#4f6d8a",ud:true},
  tari:{es:"Tari",a:"A Tari",en:"Tari",sub:"El hermano mayor de Emily",subEn:"Emily's older brother",emo:"🧔🏽",col:"#2f6b4f",ud:false},
  fredo:{es:"Fredo",a:"A Fredo",en:"Fredo",sub:"El hermanito de Emily, 16 años",subEn:"Emily's little brother, 16",emo:"🧑🏽",col:"#7a6a2f",ud:false},
- tachi:{es:"Tía Tachi",a:"A Tía Tachi",en:"Aunt Tachi",sub:"La tía de Emily · habla rapidísimo",subEn:"Emily's aunt · talks very fast",emo:"👩🏽‍🦱",col:"#7a3b5e",ud:false}};
+ tachi:{es:"Tía Tachi",a:"A Tía Tachi",en:"Aunt Tachi",sub:"La tía de Emily · habla rapidísimo",subEn:"Emily's aunt · talks very fast",emo:"👩🏽‍🦱",col:"#7a3b5e",ud:true}};
 
 /* ---------- ranks: cumulative trust points; never decays ---------- */
 const THR=[0,4,10,18,28,40,54,70,88];
@@ -179,9 +179,9 @@ const SCENES={
    ["tachi","Mira esta foto de la fiesta. ¡Yo bailé toda la noche!","Look at this photo of the party. I danced all night!"],
    ["tachi","Todo el mundo dice que hablo rápido. ¡Mentira! Ustedes escuchan lento.","Everyone says I talk fast. Lies! You all just listen slowly."],
    ["tachi","Pero contigo hablo más despacito, porque te quiero, ¿sí?","But with you I talk a little slower, because I love you, okay?"]],
-  opts:[["Yo también te quiero, tía.","¡Ay, mijo! Me vas a hacer llorar.","Oh, honey! You're going to make me cry.",1],
+  opts:[["Yo también la quiero, tía.","¡Ay, mijo! Me vas a hacer llorar.","Oh, honey! You're going to make me cry.",1],
    ["¡Qué bonita la foto!","¿Verdad? Estaba flaquita.","Right? I was so skinny.",0],
-   ["Habla rápido, tía, que yo aprendo.","¡Eso es! Así se aprende, a lo costeño.","That's it! That's how you learn, costeño style.",0]]},
+   ["Hable rápido, tía, que yo aprendo.","¡Eso es! Así se aprende, a lo costeño.","That's it! That's how you learn, costeño style.",0]]},
  fredo2:{who:"fredo",r:2,ic:"⚽",es:"Fútbol en la cancha",en:"Football on the pitch",lines:[
    ["nar","Cancha del barrio, al atardecer. Fredo te pasa el balón.","The barrio pitch at sunset. Fredo passes you the ball."],
    ["fredo","¡Ey, cuñao! ¿Tú juegas o qué?","Hey, bro! You play or what?"],
