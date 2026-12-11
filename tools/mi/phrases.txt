@@ -9,7 +9,7 @@ rescue|any|N|2|high|What do you mean?|¿Cómo así?|How so?|Very Colombian. Buys
 rescue|any|N|3|high|I'm still learning.|Todavía estoy aprendiendo.|Still I-am learning|
 rescue|any|N|4|high|I understand more than I speak.|Entiendo más de lo que hablo.|I-understand more than what I-speak|Tells the table: keep talking, I'm following.
 greet|any|N|2|high|Hi!|¡Hola!|Hello!|
-greet|any|N|2|high|Hey, what's up?|¿Qué más?|What more?|Everyday coastal hello. Answer: «Bien, ¿y tú?».
+greet|any|N|2|high|Hey, what's up?|¿Qué más?|What more?|Everyday Colombian hello. Answer: «Bien, ¿y tú?».
 greet|cousins|N|2|high|Yo! What's good?|¡Ajá! ¿Y entonces?|Aha! And so?|Classic costeño hello. «Ajá» carries the mood.
 greet|any|N|2|high|Good morning!|¡Buenos días!|Good days!|
 greet|any|N|2|high|Good evening.|Buenas noches.|Good nights|Also a hello after dark, not only goodbye.
@@ -21,7 +21,7 @@ react|any|N|2|high|Thank you.|Gracias.|Thanks|
 react|any|N|2|high|Bet.|¡De una!|Of one!|Your "Bet". Instant yes.
 react|any|N|2|high|Bet, let's go.|¡Dale, de una!|Give-it, of one!|
 react|any|N|2|high|That's wild.|¡Qué locura!|What craziness!|Safe with everyone, even Rina.
-react|cousins|N|3|high|Bro, that's insane.|¡Eche, eso está loco!|Eche, that is crazy|«¡Eche!» is pure Cartagena surprise. Great with cousins.
+react|cousins|N|3|high|Bro, that's insane.|¡Eche, qué locura!|Eche, what craziness!|«¡Eche!» is pure Cartagena surprise. Great with cousins.
 react|any|N|2|high|Facts.|¡Exacto!|Exact!|
 react|any|N|2|high|Facts, that's how it is.|¡Así es!|Thus it-is!|
 react|cousins|N|3|med|Facts, for real.|¡Eso es así!|That is thus!|Coastal way to back someone up.
@@ -32,7 +32,7 @@ react|any|N|3|high|Realistically...|Siendo realista...|Being realistic...|Replac
 react|any|N|2|high|Uh-huh, yeah.|Ajá, ajá.|Aha, aha|Costeño listening noise. Keeps them talking while you catch up.
 react|any|N|2|high|Seriously?|¿En serio?|In serious?|
 react|any|N|2|high|No way!|¡No puede ser!|Not it-can be!|
-react|any|N|2|high|It is what it is.|Es lo que es.|It-is what it-is|You already say this. Also natural: «Así es la vida».
+react|any|N|2|high|It is what it is.|Es lo que hay.|It-is what there-is|Your "it is what it is", the Colombian way. With Rina, about the future: «Dios dirá».
 react|any|N|2|med|I don't care.|No me importa.|Not to-me it-matters|Can sound cold. For "doesn't matter, all good" say «No importa» or «Tranquilo».
 react|any|N|2|high|No worries, it's fine.|Tranquilo, no pasa nada.|Calm, nothing happens|
 react|cousins|N|2|high|Bro.|¡Mi llave!|My key!|Coastal "bro". «Hermano» works everywhere too.
@@ -146,7 +146,7 @@ food|any|N|3|high|A little more, please.|Un poquito más, por favor.|A little-bi
 food|any|N|3|high|What's this called?|¿Cómo se llama esto?|How itself calls this?|
 food|any|N|3|med|It's spicy!|¡Pica!|It-stings!|
 food|any|N|3|high|I'm starving.|Tengo un hambre...|I-have a hunger...|Trailing off = "so hungry".
-food|any|N|4|high|Food is basically my whole personality.|La comida es mi personalidad, la verdad.|The food is my personality, the truth|
+food|any|N|4|high|I'm a big eater, honestly.|Yo soy de buen comer, la verdad.|I am of good eating, the truth|Safe with elders. With the cousins you can joke: «La comida es mi personalidad».
 food|any|T|3|med|Want some?|¿Quieres?|You-want?|
 food|rina|U|4|med|Do you need anything?|¿Necesita algo?|You-need something?|
 food|any|T|1|high|(you'll hear) Did you eat yet?|¿Ya comiste?|Already you-ate?|Listen-only. You'll hear it all the time. Answer «Sí, ya comí» or «Todavía no».
@@ -160,7 +160,7 @@ opinion|any|N|3|high|I think it's great.|Me parece genial.|To-me it-seems great|
 opinion|any|N|3|high|I think so.|Creo que sí.|I-believe that yes|
 opinion|any|N|3|high|I don't think so.|Creo que no.|I-believe that no|
 opinion|any|N|3|high|I like it a lot.|Me gusta mucho.|To-me it-pleases much|
-opinion|any|N|3|high|That's so cool.|¡Qué bacano!|What cool!|Coastal "cool". Opposite: «¡Qué barro!» (lame), playful.
+opinion|any|N|3|high|That's so cool.|¡Qué bacano!|What cool!|Colombian "cool", very common on the coast. Opposite: «¡Qué mamera!» (what a drag).
 opinion|any|N|3|med|It's pretty good.|Está muy bueno.|It-is very good|
 opinion|any|N|3|med|It's not bad.|No está mal.|Not it-is bad|
 opinion|any|N|3|med|It's kind of boring.|Es medio aburrido.|It-is half boring|
@@ -172,7 +172,7 @@ opinion|any|N|3|med|Hmm, I'm not sure.|Mmm, no sé.|Hmm, not I-know|
 opinion|any|N|4|med|To me it's the best one.|Para mí es el mejor.|For me it-is the best|
 opinion|any|N|4|med|I agree, but...|Estoy de acuerdo, pero...|I-am of agreement, but...|
 opinion|any|N|4|med|It depends.|Depende.|It-depends|
-opinion|any|N|4|low|I don't fully agree.|No estoy tan de acuerdo.|Not I-am so in agreement|Soft disagreement, the coastal way.
+opinion|any|N|4|low|I don't fully agree.|No estoy tan de acuerdo.|Not I-am so in agreement|Soft disagreement, the Colombian way.
 opinion|any|N|2|high|Perfect!|¡Perfecto!|Perfect!|
 @11
 music|any|N|3|high|I make music. Beats, mostly.|Hago música. Más que todo beats.|I-make music. More than all beats|«Más que todo» = mostly, very Colombian.
@@ -189,7 +189,7 @@ music|any|N|4|med|I like salsa too.|También me gusta la salsa.|Also to-me pleas
 music|any|N|4|low|Joe Arroyo, right? From Cartagena.|Joe Arroyo, ¿cierto? De Cartagena.|Joe Arroyo, right? From Cartagena|Cartagena's salsa legend. Saying his name opens hearts.
 music|any|U|4|low|Let me show you a song of mine.|Le muestro una canción mía.|To-you I-show a song mine|«Te muestro» with tú.
 music|any|N|4|low|What's that song called?|¿Cómo se llama esa canción?|How itself calls that song?|
-music|cousins|T|4|low|Turn it up!|¡Súbele!|Raise-it!|Party word for cousins.
+music|cousins|T|4|low|Turn it up!|¡Súbale!|Raise-it!|Party word for cousins. Colombians say «súbale» even to friends.
 music|any|N|4|low|I listen to music all day.|Escucho música todo el día.|I-listen music all the day|
 music|any|N|1|med|(you'll hear) vallenato|el vallenato|the vallenato|Listen-only. Accordion music from the coast.
 music|any|N|4|low|Music relaxes me.|La música me relaja.|The music me relaxes|
@@ -202,7 +202,7 @@ about-me|any|N|4|med|I study for promotions.|Estudio para los ascensos.|I-study 
 about-me|any|N|4|med|I also make apps.|También hago aplicaciones.|Also I-make applications|
 about-me|any|N|4|low|I like helping people.|Me gusta ayudar a la gente.|To-me pleases to-help to the people|
 about-me|any|N|4|med|Tari and I are both in the Air Force.|Tari y yo estamos en la Fuerza Aérea.|Tari and I are in the Force Air|
-plans|any|N|3|high|Let's do it.|¡Hagámoslo!|Let's-do-it!|«¡Dale!» also works.
+plans|any|N|3|high|Let's do it.|¡Dale, hagámosle!|Give-it, let's-do-it!|Colombians say «hagámosle» (frozen «le»). «¡Dale!» alone works too.
 plans|any|N|2|high|Let's go!|¡Vamos!|We-go!|You'll hear «¡Vamo'!» with no s.
 plans|any|N|3|high|Okay, count me in.|Listo, cuenten conmigo.|Ready, count with-me|
 plans|any|N|3|med|Not now.|Ahora no.|Now no|
@@ -291,7 +291,7 @@ faith|any|N|4|med|Faith is really important to me.|La fe es muy importante para 
 faith|any|N|4|med|I made a prayer app.|Hice una aplicación de oración.|I-made an application of prayer|
 faith|any|T|1|high|(you'll hear) God bless you.|Que Dios te bendiga.|That God you bless|Listen-only. Answer «Amén» or «Igualmente».
 faith|any|N|3|high|Likewise.|Igualmente.|Equally|
-faith|rina|U|4|high|Your blessing, Ms. Rina?|¿Me da la bendición?|To-me you-give the blessing?|Colombian custom: the young ask elders for a blessing. Ask Emily first if her family does it.
+faith|rina|N|1|high|(you'll hear Emily or Fredo) Your blessing, Mom!|¡Bendición, mami!|Blessing, mommy!|Listen-only. Children greet their own mom this way. Ask Emily whether the family would welcome «¿Me da la bendición?» from you before you say it.
 @18
 faith|any|N|4|high|We're very similar.|Somos muy parecidos.|We-are very similar|
 faith|any|N|5|med|We have the same sacraments.|Tenemos los mismos sacramentos.|We-have the same sacraments|
@@ -378,7 +378,7 @@ plans|any|N|4|med|Where are we going today?|¿Para dónde vamos hoy?|For where w
 plans|any|N|4|med|What time do we leave?|¿A qué hora salimos?|At what hour we-leave?|
 plans|any|T|4|med|I'll text you when I land.|Te escribo cuando aterrice.|You I-write when I-land|Subjunctive inside a chunk; learn it whole.
 plans|any|N|4|low|I've still got jet lag.|Todavía tengo jet lag.|Still I-have jet lag|
-plans|any|N|4|med|I'm so ready.|Estoy listo.|I-am ready|
+plans|any|N|4|med|I'm ready.|Estoy listo.|I-am ready|
 plans|any|N|4|low|Let's take a picture.|Tomémonos una foto.|Let's-take-ourselves a photo|
 plans|any|N|3|low|It's freezing!|¡Qué frío!|What cold!|Florence in January. Costeños suffer; joke about it.
 jokes|any|N|4|med|A costeño can't handle this cold!|¡Eche, un costeño no aguanta este frío!|Eche, a costeño not endures this cold!|
@@ -406,7 +406,7 @@ food|any|N|4|high|I'll have the same.|Yo quiero lo mismo.|I want the same|
 food|baye|U|4|med|I'll order what you're having, Baye.|Pido lo mismo que usted, Baye.|I-order the same as you, Baye|
 food|any|N|4|med|The pasta here is amazing.|La pasta aquí está buenísima.|The pasta here is very-good|
 food|any|N|4|med|Better than Olive Garden, lol.|Mejor que Olive Garden, jaja.|Better than Olive Garden, haha|
-food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|
+food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|In Cartagena it's usually «comida árabe»: «¿Usted cocina comida árabe? ¿Quibbe?»
 food|rina|U|4|med|What's your favorite food from Cartagena?|¿Cuál es su comida favorita de Cartagena?|Which is your food favorite of Cartagena?|
 food|any|N|4|med|I want to try arepa de huevo.|Quiero probar la arepa de huevo.|I-want to-try the arepa of egg|
 food|any|N|4|low|I love patacones.|Me encantan los patacones.|To-me enchant the patacones|Fried green plantain.
@@ -508,3 +508,8 @@ emily|emily|N|5|med|Thanks for being so patient with me.|Gracias por la pacienci
 feelings|any|N|5|med|Thank you for being patient with my Spanish.|Gracias por la paciencia con mi español.|Thanks for the patience with my Spanish|
 plans|any|U|5|med|Next time I'll speak better, I promise you.|La próxima vez hablo mejor, se lo prometo.|The next time I-speak better, to-you it I-promise|
 jokes|any|N|5|med|Next year: full costeño. Eche!|El otro año, costeño completo. ¡Eche!|The other year, costeño complete. Eche!|«El otro año» = next year in Colombia.
+# s125: week-1 elder and table ritual (appended so earlier ids never change)
+@1
+respect|any|U|3|high|Excuse me (getting up, passing, coming in).|Con permiso.|With permission|Say it when you stand up from the table, pass in front of someone or walk into a room. Elders notice it.
+food|any|U|1|high|(you'll hear) What would you like? What are you in the mood for?|¿Qué le provoca?|What to-you it-provokes?|Listen-only. Offering food or a drink. «Provocar» = to feel like. To you they may say «¿Qué te provoca?». Answer: «Un tintico, gracias».
+faith|any|N|1|high|(you'll hear) God bless you, honey.|Dios me lo bendiga.|God to-me him bless|Listen-only. What an elder says when you greet or thank them. Smile: «Amén, gracias».

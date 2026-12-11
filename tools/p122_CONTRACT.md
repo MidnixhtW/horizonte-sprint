@@ -59,8 +59,8 @@ The hub (built by the lead) lists modules, and El Director may call `open()`. Ke
 ## Parche ranks (for the `rank` field and boss gating)
 | # | Rank | FP band |
 |---|---|---|
-| 0 | Turista | 0–99 |
-| 1 | Recién llegado | 100–199 |
+| 0 | Turista | 0–49 |
+| 1 | Recién llegado | 50–199 (s126: 50 FP, 5 memory answers any day, boss same day OK) |
 | 2 | Mochilero | 200–299 |
 | 3 | Mi llave | 300–449 |
 | 4 | De la casa | 450–599 |

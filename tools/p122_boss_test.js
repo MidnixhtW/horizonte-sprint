@@ -35,7 +35,7 @@ for(let r=1;r<=7;r++){const ts=T.build(r);ok(ts.length>=6&&ts.length<=8,"rank "+
   if(r===3)console.log("rank 3 sample:",ts.map(t=>t.id+" :: "+t.say).join("\n  "))}
 G.HZparche122=undefined;ok(T.status(1)==="ready"&&T.status(2)==="locked","fallback bossReady [1]");
 ans.length=0;ev.length=0;
-let res=T.sim(4,[1,1,1,1,1,1,1,1],true);ok(res.won,"all right wins");ok(care===1,"sin red total win rolls care");
+G.st.cash=0;let res=T.sim(4,[1,1,1,1,1,1,1,1],true);ok(res.won,"all right wins");ok(care===0&&G.st.cash===25&&res.care&&res.care.coins===25,"sin red total win pays coins only, never a care package");
 ok(ans.length===res.n&&ans.every(a=>a[0].startsWith("sr:4:")&&a[1]===3&&a[3]==="audio"),"HZbr90.ans per turn with sr:4:, L3, audio");
 ok(ev.filter(e=>e[0]==="p122"&&e[1].pillar==="oido").length===res.n,"oido evidence each turn");
 ok(ev.some(e=>e[0]==="p122boss"&&e[1].rank===4&&e[1].won===true),"p122boss emitted");
@@ -43,6 +43,11 @@ console.log("calle events:",ev.filter(e=>e[0]==="p122"&&e[1].pillar==="calle").l
 res=T.sim(2,[0,1]);ok(!res.won,"half right loses");ok(G.st.p122.bossx.tries[2]===1,"tries saved");ok(!G.st.p122.bossx.won[2]&&!(G.st.p122.boss||{}).tries,"loss not saved as win");
 ok(T.need(6)===5&&T.need(7)===5&&T.need(8)===6,"70% thresholds");
 G.HZparche122={state:()=>({rank:2,fp:250,bossReady:[1,2,3],bossWon:{1:"2026-12-01"}})};ok(T.status(1)==="won"&&T.status(3)==="ready"&&T.status(5)==="locked","core state");
+/* s126: rank 1 uses arrival scenes only and short distractors; locks show FP needed; practice never counts */
+T.build(1).forEach(t=>{ok(!/^e\.(kiosco|plaza)/.test(t.src),"airport boss off-scene "+t.id);t.opts.forEach(o=>ok(!o.say||(o.say.split(/\s+/).length<=8||o.ok)&&!/por un lado|;/i.test(o.say),"rank-1 distractor level: "+o.say))});
+G.HZparche122={RK:[[0,0,0],[0,0,50],[0,0,200],[0,0,300],[0,0,450],[0,0,600],[0,0,750],[0,0,900]],state:()=>({rank:0,fp:12,bossReady:[],bossWon:{}})};
+ok(T.lockH(1)==="🔒 Faltan 38 FP"&&T.lockH(3)==="🔒 Faltan 288 FP","lock shows FP needed: "+T.lockH(1));
+ev.length=0;const sp=T.spar([1]);ok(sp.practice&&sp.n===4,"practice is 4 turns");ok(!ev.some(e=>e[0]==="p122boss"),"practice never emits p122boss");ok(!G.st.p122.bossx.won[1],"practice never saves a win");
 console.log(fails?fails+" FAILED":"all checks passed","xp",xp);process.exitCode=fails?1:0;
 if(process.argv[2]==="dump")for(let r=1;r<=7;r++){const p=T.pool(r);console.log("== rank",r,T.BOSS[r].es);p.main.forEach(t=>console.log("  ",t.id,"|",t.say,"=>",t.opts.filter(o=>o.ok).map(o=>o.say||o.act).join(" / ")))}
 if(process.argv[2]==="turn"){const t=T.build(+process.argv[3]||5);console.log(JSON.stringify(t.slice(0,3),null,1))}

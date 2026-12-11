@@ -161,7 +161,7 @@ function spotCheck(){const k=P.x+","+P.y;if(k===lastTile)return;lastTile=k;const
 const esc116=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let cardT=0;
 function card(html,ms){let c=document.getElementById("card116");if(!c){c=document.createElement("div");c.id="card116";c.setAttribute("role","status");c.onclick=()=>c.remove();document.body.appendChild(c)}
-  c.innerHTML=html+`<div class="x116">toca para cerrar · tap to close</div>`;clearTimeout(cardT);cardT=setTimeout(()=>{const d=document.getElementById("card116");if(d)d.remove()},ms||6000)}
+  c.innerHTML=html+`<div class="x116">se cierra sola · closes on its own</div>`;clearTimeout(cardT);cardT=setTimeout(()=>{const d=document.getElementById("card116");if(d)d.remove()},ms||6000)}
 
 /* ---------------- fireworks ---------------- */
 let FW=0;

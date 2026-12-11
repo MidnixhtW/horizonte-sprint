@@ -43,6 +43,12 @@ for (const p of phrases) {
   if (seen.has(k)) throw new Error('dup ' + p.id + ' = ' + seen.get(k) + ': ' + p.es);
   seen.set(k, p.id);
 }
+// s125: the whole rescue kit lands in week 1, «¿Y usted?» on day 1, and a few day-2 fillers move to week 2.
+// Moving a phrase changes its day only; ids stay stable (saves and FSRS cards are keyed by id).
+const DAYMOVE = { '¿Y usted?': 1, '¿Cómo?': 2, 'Amor, ¿qué dijo?': 2, '¿O sea que...?': 2, 'Se está cortando.': 3, '¿Me lo escribe por WhatsApp?': 3,
+  'Más o menos entendí.': 4, '¿Me lo explica de otra forma?': 5, 'Espérense, uno por uno, jaja.': 6, '¿Es como...?': 6, 'No sé cómo decirlo, pero...': 7,
+  '¡Eso es así!': 8, 'Es lo que hay.': 9, 'No me importa.': 10 };
+for (const [es, d] of Object.entries(DAYMOVE)) { const p = phrases.find(x => x.es === es); if (!p) throw new Error('DAYMOVE missing ' + es); p.day = d; }
 const byEs = es => { const p = phrases.find(x => x.es === es); if (!p) throw new Error('missing phrase ' + es); return p.id; };
 
 // ---------- stories ----------
@@ -70,8 +76,8 @@ const stories = [
   S('s04', 'Mi fe (my faith and Orthodoxy)',
     ['Soy cristiano ortodoxo.', 'Los domingos voy a la Divina Liturgia.', 'Es como la misa.', 'Rezo todos los días.', 'La fe es muy importante para mí.'],
     ['I\'m Orthodox Christian.', 'On Sundays I go to the Divine Liturgy.', 'It\'s like the Mass.', 'I pray every day.', 'Faith is really important to me.'],
-    ['Soy cristiano ortodoxo; me recibieron en la Iglesia por la crismación.', 'Los domingos voy a la Divina Liturgia, que se parece mucho a la misa.', 'Ortodoxos y católicos tenemos los mismos sacramentos, y también queremos mucho a la Virgen y a los santos.', 'La diferencia más grande es lo del papa.', 'Para mí, lo importante es que todos amamos a Cristo.'],
-    ['I\'m Orthodox Christian; I was received into the Church by chrismation.', 'On Sundays I go to the Divine Liturgy, which is a lot like the Mass.', 'Orthodox and Catholics have the same sacraments, and we also love the Virgin Mary and the saints.', 'The biggest difference is the Pope thing.', 'For me, what matters is that we all love Christ.']),
+    ['Soy cristiano ortodoxo; me recibieron en la Iglesia con la crismación.', 'Los domingos voy a la Divina Liturgia, que se parece mucho a la misa.', 'Ortodoxos y católicos tenemos los mismos sacramentos, y también queremos mucho a la Virgen y a los santos.', 'La diferencia más grande es lo del papa.', 'Para mí, lo importante es que todos amamos a Cristo.'],
+    ['I\'m Orthodox Christian; I was received into the Church through chrismation.', 'On Sundays I go to the Divine Liturgy, which is a lot like the Mass.', 'Orthodox and Catholics have the same sacraments, and we also love the Virgin Mary and the saints.', 'The biggest difference is the Pope thing.', 'For me, what matters is that we all love Christ.']),
   S('s05', 'Cómo conocí a Emily (how I met Emily)',
     ['Conocí a Emily en [lugar].', 'Ella es muy linda y muy inteligente.', 'Hablamos por horas.', 'Al principio yo estaba nervioso.', 'Ahora es mi novia y la quiero mucho.'],
     ['I met Emily [where].', 'She\'s really pretty and really smart.', 'We talked for hours.', 'At first I was nervous.', 'Now she\'s my girlfriend and I love her a lot.'],
@@ -86,8 +92,8 @@ const stories = [
   S('s07', 'La comida que me encanta (food I love)',
     ['Me encanta la comida.', 'Siempre tengo hambre, jaja.', 'Me encantan los patacones.', 'Quiero probar la arepa de huevo.', 'La comida de la señora Rina es deliciosa.'],
     ['I love food.', 'I\'m always hungry, lol.', 'I love patacones.', 'I want to try arepa de huevo.', 'Ms. Rina\'s food is delicious.'],
-    ['La comida es mi personalidad, la verdad.', 'En Estados Unidos como mucha hamburguesa, pero la comida colombiana es otro nivel.', 'Me encantan los patacones, y quiero probar la arepa de huevo de Cartagena.', 'A la señora Rina todo le queda delicioso.', 'Y en Italia, la pasta... ¡qué locura!'],
-    ['Food is my whole personality, honestly.', 'In the States I eat a lot of burgers, but Colombian food is another level.', 'I love patacones, and I want to try Cartagena\'s arepa de huevo.', 'Everything Ms. Rina makes comes out delicious.', 'And in Italy, the pasta... that\'s wild!']),
+    ['Yo soy de buen comer, la verdad.', 'En Estados Unidos como mucha hamburguesa, pero la comida colombiana es otro nivel.', 'Me encantan los patacones, y quiero probar la arepa de huevo de Cartagena.', 'A la señora Rina todo le queda delicioso.', 'Y en Italia, la pasta... ¡qué locura!'],
+    ['I\'m a big eater, honestly.', 'In the States I eat a lot of burgers, but Colombian food is another level.', 'I love patacones, and I want to try Cartagena\'s arepa de huevo.', 'Everything Ms. Rina makes comes out delicious.', 'And in Italy, the pasta... that\'s wild!']),
   S('s08', 'Mi familia (my family)',
     ['Mi familia vive en Estados Unidos.', 'Mi mamá se llama [nombre].', 'Tengo [número] hermanos.', 'Los quiero mucho.', 'Los extraño.'],
     ['My family lives in the States.', 'My mom\'s name is [name].', 'I have [number] siblings.', 'I love them a lot.', 'I miss them.'],
@@ -102,8 +108,8 @@ const stories = [
   S('s10', 'Planes y el viaje (plans and the trip)',
     ['En enero voy para Italia.', 'Voy con Emily y Tari.', 'Vamos a ver a Baye.', 'Estoy un poco nervioso.', 'Pero estoy feliz.'],
     ['In January I\'m going to Italy.', 'I\'m going with Emily and Tari.', 'We\'re going to see Baye.', 'I\'m a little nervous.', 'But I\'m happy.'],
-    ['En enero vamos para Florencia, en Italia: Emily, Tari y yo.', 'Allá vamos a ver a Baye, y va a ser la primera vez que lo conozco en persona.', 'Estoy un poco nervioso, pero también muy emocionado.', 'Allá yo sigo a Baye: lo que él diga.', 'Mi meta es hablar con él en español, aunque sea despacito.'],
-    ['In January we\'re going to Florence, in Italy: Emily, Tari and me.', 'We\'re seeing Baye there, and it\'ll be the first time I meet him in person.', 'I\'m a little nervous, but also really excited.', 'Over there I follow Baye: whatever he says.', 'My goal is to talk with him in Spanish, even if it\'s slowly.'])
+    ['En enero vamos para Florencia, en Italia: Emily, Tari y yo.', 'Allá vamos a ver a Baye, y por fin lo voy a conocer en persona.', 'Estoy un poco nervioso, pero también muy emocionado.', 'Allá yo sigo a Baye: lo que él diga.', 'Mi meta es hablar con él en español, aunque sea despacito.'],
+    ['In January we\'re going to Florence, in Italy: Emily, Tari and me.', 'We\'re seeing Baye there, and I\'ll finally meet him in person.', 'I\'m a little nervous, but also really excited.', 'Over there I follow Baye: whatever he says.', 'My goal is to talk with him in Spanish, even if it\'s slowly.'])
 ];
 // notes on stories
 stories.find(s => s.id === 's09').note = '«Hacer el oso» = embarrass yourself; «a punta de osos» = by way of embarrassing moments. Very Colombian. The story is built from his real "realisticalmente" habit; adjust if it didn\'t happen this way.';
@@ -131,7 +137,7 @@ const trees = [
     questions: [
       Q('rina', '¿Cuándo te vas para Italia?', 'When are you leaving for Italy?', [A('En enero.', 'In January.')]),
       Q('rina', '¿Con quién vas?', 'Who are you going with?', [A('Con Emily y Tari. Vamos a ver a Baye.', 'With Emily and Tari. We\'re going to see Baye.', 's10')]),
-      Q('tachi', '¿Ya conocías Italia?', 'Have you been to Italy before?', [A('No, es mi primera vez.', 'No, it\'s my first time.')]),
+      Q('tachi', '¿Ya conocías Italia?', 'Have you been to Italy before?', [A('No, va a ser mi primera vez.', 'No, it\'ll be my first time.')]),
       Q('cousins', '¿Y qué vas a hacer allá?', 'And what are you going to do there?', [A('Lo que diga Baye, jaja.', 'Whatever Baye says, lol.'), A('Comer pasta y conocer Florencia.', 'Eat pasta and see Florence.', 's07')])],
     ask_back: [R('¿Usted conoce Italia?', 'Have you been to Italy?'), R('¿Qué me recomienda?', 'What do you recommend?'), R('¿Usted ha viajado mucho?', 'Have you traveled a lot?')],
     curveballs: [
@@ -147,7 +153,7 @@ const trees = [
       Q('tachi', '¿Igual que Tari?', 'Same as Tari?', [A('Sí, los dos estamos en la Fuerza Aérea.', 'Yes, we\'re both in the Air Force.')])],
     ask_back: [R('¿Y usted a qué se dedica?', 'And what do you do?'), R('¿Cómo va su trabajo?', 'How\'s your work going?'), R('¿Y Tari cómo va?', 'And how\'s Tari doing?')],
     curveballs: [
-      C('rina', '¿Y te pueden mandar lejos?', 'Could they send you far away?', 'No sé todavía. Es lo que es.', 'I don\'t know yet. It is what it is.'),
+      C('rina', '¿Y te pueden mandar lejos?', 'Could they send you far away?', 'No sé todavía. Dios dirá.', 'I don\'t know yet. God will say.'),
       C('rina', '¿Y eso no es peligroso?', 'Isn\'t that dangerous?', 'Tranquila, señora Rina, todo bien. Me cuido.', 'Don\'t worry, Ms. Rina, all good. I take care of myself.'),
       C('rina', 'Mijo, tú que sabes de computadores, ¿me ayudas con el celular?', 'Honey, you know computers, can you help me with my phone?', '¡Claro! A ver, ¿qué le pasó?', 'Of course! Let\'s see, what happened to it?')],
     rescue: [R('Perdón, no le entendí.', 'Sorry, I didn\'t catch that.'), R('¿Qué significa [palabra]?', 'What does [word] mean?')] },
@@ -161,7 +167,7 @@ const trees = [
     curveballs: [
       C('tachi', '¿Y para cuándo la boda?', 'So when\'s the wedding?', '¡Eche! Poco a poco, jaja.', 'Eche! One step at a time, lol.'),
       C('cousins', 'Emily es brava, ¿cierto?', 'Emily\'s got a temper, right?', 'Un poquito, pero así la quiero.', 'A little, but I love her like that.'),
-      C('emily', '(Emily teases you in fast Spanish to her cousins.)', '', '¡Te escuché, ah!', 'I heard you!')],
+      C('emily', '(Emily teases you in fast Spanish to her cousins.)', '', '¡Ajá, te escuché!', 'Aha, I heard you!')],
     rescue: [R('Amor, ¿qué dijo?', 'Babe, what did she say?'), R('Emily, ¿me ayudas?', 'Emily, help me out?')] },
   { id: 't05', title: 'La familia (family)', with: ['rina', 'tachi'], day: 13, zone_start: 'A', zone_day30: 'B',
     questions: [
@@ -219,7 +225,7 @@ const trees = [
       Q('tachi', '¿Ustedes creen en la Virgen?', 'Do you believe in the Virgin Mary?', [A('¡Claro! La queremos mucho. La llamamos la Madre de Dios.', 'Of course! We love her a lot. We call her the Mother of God.')]),
       Q('rina', '¿Y tienen santos?', 'And do you have saints?', [A('Sí, muchos. Mi santo patrón es [santo].', 'Yes, lots. My patron saint is [saint].')]),
       Q('rina', '¿Quieres bendecir la mesa?', 'Would you like to bless the table?', [A('Con mucho gusto.', 'With pleasure.')])],
-    ask_back: [R('¿Usted va a misa?', 'Do you go to Mass?'), R('¿Cuál es su santo favorito?', 'Who\'s your favorite saint?'), R('¿Qué santo quieren mucho en Cartagena?', 'Which saint is loved in Cartagena?')],
+    ask_back: [R('¿Usted va a misa?', 'Do you go to Mass?'), R('¿Cuál es su santo favorito?', 'Who\'s your favorite saint?'), R('¿A qué santo le tienen más devoción en Cartagena?', 'Which saint are people most devoted to in Cartagena?')],
     curveballs: [
       C('tachi', '¿Y un ortodoxo se puede casar con una católica?', 'Can an Orthodox man marry a Catholic woman?', 'Sí se puede, pero hay que hablar con el padre.', 'Yes, it\'s possible, but you have to talk with the priest.'),
       C('rina', '¿Y por qué no eres católico?', 'And why aren\'t you Catholic?', 'Buena pregunta. La verdad, encontré mi casa en la Iglesia ortodoxa. Pero respeto mucho la católica.', 'Good question. Honestly, I found my home in the Orthodox Church. But I really respect the Catholic Church.'),
@@ -266,6 +272,7 @@ const trees = [
     rescue: [R('No se escucha bien.', 'I can\'t hear well.'), R('Ya la llamo.', 'I\'ll call you right back.')],
     note: 'No lips, compressed audio: a phone call is one step harder on the voice axis than the same talk in person. Ask for video when you can.' }
 ];
+for (const t of trees) for (const c of t.curveballs) if (c.es === '¿Te pica? ¿Le pongo ají?') c.note = '«Le» here is the food («le pongo ají» = shall I put ají on it), not usted.';
 // link answers that match a phrase in the bank
 for (const t of trees) for (const q of t.questions) for (const a of q.answers) { const p = phrases.find(x => x.es === a.es); if (p) a.phrase = p.id; }
 
@@ -283,14 +290,14 @@ const ear_drills = [
   D('e02', 'Final s dropped (plurals)', '«lo\' niño\'», «la\' arepa\'», «vamo\'»', 'los niños, las arepas, vamos', 'the kids, the arepas, let\'s go', 'Plural lives in «lo/la» and the verb, not the end of the noun.', 'One or many? Decide from the article. Self-rate 1-3.'),
   D('e03', 'Dropped d between vowels', '«cansao», «pescao», «pelao», «to\'», «na\'»', 'cansado, pescado, pelado, todo, nada', 'tired, fish, kid, all, nothing', '-ado becomes -ao; todo and nada shrink to one syllable.', 'Match the short form to the full word, then shadow the short form.'),
   D('e04', '«pa\'» for para', '«pa\' la casa», «pa\'lante», «¿pa\' qué?»', 'para la casa, para adelante, ¿para qué?', 'home, forward, what for?', 'A quick "pa" glued to the next word.', 'Count the «pa\'» in a clip of family talk.'),
-  D('e05', 'r and l swap', '«puelta», «calne», «arma» (for alma)', 'puerta, carne, alma', 'door, meat, soul', 'An l-ish sound where r should be (and sometimes the reverse).', 'Awareness only. Don\'t copy it yet.'),
+  D('e05', 'r before a consonant: doubled, or l-ish', '«canne», «puetta», «veddá»; sometimes «calne», «puelta»', 'carne, puerta, verdad', 'meat, door, truth', 'In Cartagena the r before a consonant often copies the next sound (canne, puetta); an l-ish r is rarer. The word is still there.', 'Awareness only. Don\'t copy it yet.'),
   D('e06', 'Final n sounds like "ng"', '«pang», «corazóng»', 'pan, corazón', 'bread, heart', 'Words ending in n close at the back of the mouth.', 'Awareness only.'),
   D('e07', 'Soft j and g', '«hamón» (jamón), «hente» (gente)', 'jamón, gente', 'ham, people', 'A light breath, not a throat scrape.', 'Say «gente», «Jesús», «ají» softly.'),
   D('e08', '«Ajá» in four tunes', '«¡Ajá!» / «ajá...» / «¿ajá?» / «ajá, ajá»', '-', 'hey! / right... / and so? / uh-huh', 'The melody is the meaning: greeting, doubt, "so what happened?", listening.', 'Hear one, name which of the four it is.'),
   D('e09', 'Tag questions', '«¿cierto?», «¿oíste?», «¿ah?», «¿sí o qué?»', '-', 'right? / okay? / huh? / or what?', 'A short rising word at the end means "agree with me" and wants a nod or «ajá».', 'Every time you hear one, nod or say «ajá».'),
   D('e10', 'Diminutives', '«momentico», «ahorita», «poquito», «calientico», «despacito»', '-', 'a sec, in a bit, a little, nice and hot, slowly', '-ico after t, -ito elsewhere. Warmth, not smallness.', 'Spot them; use «momentico» and «poquito» yourself.'),
   D('e11', 'Coastal exclamations', '«¡Eche!», «¡Ombe!», «¡Ay, Dios mío!», «¡No joda!»', '-', 'whoa!, come on!, oh my God!, damn!', 'Surprise, protest, shock. «No joda» is hear-only around elders.', 'React to each with the right face; say only the first three.'),
-  D('e12', 'Word-gluing at family speed', '«¿quiubo?», «pa\'na\'», «¿qué\'lo que pasa?»', '¿qué hubo?, para nada, ¿qué es lo que pasa?', 'what\'s up?, not at all, what\'s going on?', 'Three or four words become one sound. Catch the stressed syllable.', 'Shadow one 10-second clip a day at full speed.'),
+  D('e12', 'Word-gluing at family speed', '«¿quiubo?», «pa\'na\'», «¿qué e\' lo que pasa?»', '¿qué hubo?, para nada, ¿qué es lo que pasa?', 'what\'s up?, not at all, what\'s going on?', 'Three or four words become one sound. Catch the stressed syllable.', 'Shadow one 10-second clip a day at full speed.'),
   D('e13', '«Mijo / mija»', '«¡Ay, mijo!», «mija, ven»', 'mi hijo, mi hija', 'honey (son/daughter)', 'Rina and Baye will call you this. It means you\'re family.', 'Smile when you hear it. No answer needed.'),
   D('e14', '«Ahorita» timing', '«ahorita voy», «ahorita no»', '-', 'in a bit / later / not now', 'Can mean now, soon, or much later. Context and tone decide.', 'Ask «¿ahorita ya?» when timing matters.'),
   D('e15', 'Phone audio', 'cut syllables, no lips, «¿aló?»', '-', '-', 'Catch the nouns and the question word; let the rest go.', 'Listen to a voice note with eyes closed; write the 3 key words.'),
@@ -299,42 +306,42 @@ const ear_drills = [
 
 // ---------- daily plan data ----------
 const weeks = [
-  { n: 1, name: 'Oído y yo', en: 'Ear and me', days: [1, 7], goal: 'Hear Cartagena Spanish, say who you are, rescue yourself, greet with usted and warmth.' },
-  { n: 2, name: 'Pregunta de vuelta', en: 'Ask it back', days: [8, 14], goal: 'Every answer ends with a question back. Food, opinions, music, family.' },
-  { n: 3, name: 'Ayer y mañana', en: 'Yesterday and tomorrow', days: [15, 21], goal: 'Past and future as chunks. Tell your stories. Faith at the table. Phone calls.' },
-  { n: 4, name: 'Italia', en: 'Italy', days: [22, 30], goal: 'Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full dinner.' }
+  { n: 1, name: 'Oído y yo', en: 'Ear and me', days: [1, 7], goal: 'Hear Cartagena Spanish, say who you are, rescue yourself, greet with usted and warmth.', goal_es: 'Oír el español de Cartagena, decir quién eres, rescatarte y saludar con usted y cariño.' },
+  { n: 2, name: 'Devuelve la pregunta', en: 'Ask it back', days: [8, 14], goal: 'Every answer ends with a question back. Food, opinions, music, family.', goal_es: 'Cada respuesta termina con una pregunta de vuelta. Comida, opiniones, música, familia.' },
+  { n: 3, name: 'Ayer y mañana', en: 'Yesterday and tomorrow', days: [15, 21], goal: 'Past and future as chunks. Tell your stories. Faith at the table. Phone calls.', goal_es: 'Ayer y mañana en frases hechas. Tus historias. La fe en la mesa. Llamadas.' },
+  { n: 4, name: 'Italia', en: 'Italy', days: [22, 30], goal: 'Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full dinner.', goal_es: 'Conocer a Baye: usted y cariño, seguir su ritmo, brindar, dar las gracias y despedirte. Una cena completa.' }
 ];
 const plan = [
   [1, 't01', null, 20, 'Rina at the door. Emily is Rina greeting you as you walk in. You: greet with usted, answer, ask back «¿Y usted?». Use one rescue line on purpose.'],
   [2, 't01', null, 20, 'Cousin with wild news. Emily is a cousin telling crazy stories fast. You may only react: «¡De una!», «¡Qué locura!», «¡Exacto!», «O sea...», «La verdad...».'],
-  [3, 't01', 's01', 20, 'Tachi meets you. Emily is Tía Tachi: «¿Y tú quién eres?». You: three about-me lines and «Mucho gusto».'],
+  [3, 't01', 's01:7', 20, 'Tachi meets you. Emily is Tía Tachi: «¿Y tú quién eres?». You: three about-me lines and «Mucho gusto».'],
   [4, 't06', null, 22, 'Rina\'s kitchen. Emily is Rina cooking. You: offer help («¿Le ayudo con algo?»), ask where things go, compliment the house.'],
-  [5, 't04', null, 22, 'Just Emily, Spanish only. She talks about her day; you keep it going with «ajá», «¿y entonces?», «¿todo bien, mi amor?».'],
+  [5, 't04', 's01:7', 22, 'Just Emily, Spanish only. She talks about her day; you keep it going with «ajá», «¿y entonces?», «¿todo bien, mi amor?».'],
   [6, 't01', null, 22, 'Rina catch-up. Emily is Rina asking how you\'ve been and how you feel. You: «¿Cómo ha estado?», two feelings, one ask-back.'],
-  [7, 't01', 's01, s06', 25, 'Story test. Emily is Tachi. Tell s01 and s06 (day-7 versions). She asks one yes/no question about each.'],
+  [7, 't01', 's01:7, s06:7', 25, 'Story test. Emily is Tachi. Tell s01 and s06 (day-7 versions). She asks one yes/no question about each.'],
   [8, 't10', null, 25, 'Ask-back ping-pong. Emily is Rina giving short answers. Every answer you give must end with a question back. Count them.'],
-  [9, 't06', 's07', 25, 'Dinner at Rina\'s. Emily is Rina serving food. Accept, refuse politely, compliment the cook, ask what it\'s called.'],
-  [10, 't10', null, 25, 'Fredo shows you a game. Emily is Fredo. Give opinions: «Me parece...», «¡Qué bacano!», «Es medio aburrido».'],
-  [11, 't08', 's03', 28, 'A cousin asks about your music. Tell s03 (day-7). React when they try to make you dance.'],
-  [12, 't03', 's02', 28, 'Tari talks work. Emily is Tari. Keep it general; close sensitive questions with «No puedo contar mucho».'],
-  [13, 't05', 's08', 28, 'Photo album. Emily is Rina with old photos. Ask «¿Quién es ese?», «¿Esa es Emily de chiquita?», react.'],
-  [14, 't10', null, 28, 'Switch hats. Emily flips between Rina (usted) and a cousin (tú) every minute. You switch with her. Weather and heat small talk.'],
-  [15, 't07', null, 30, 'Rina asks about your week. Answer in the past: «Trabajé», «Fui a la iglesia», «Dormí mal».'],
-  [16, 't04', 's05', 30, 'Tachi wants the love story. Tell s05 (day-7). Handle «¿Y para cuándo la boda?».'],
-  [17, 't09', 's04', 30, 'Rina asks what Orthodox means. Tell s04 (day-7). Bless the table if she asks.'],
-  [18, 't09', null, 30, 'Catholic aunt. Emily is a devout aunt: the Virgin, saints, Mass. You find common ground; ask about San Pedro Claver.'],
-  [19, 't02', 's10', 30, 'Trip plans. Emily is Rina asking about Italy. Tell s10 (day-7). Answer «¿Y el pasaporte?».'],
-  [20, 't10', 's09', 30, 'Teasing round. Emily is a cousin teasing you. Banter back: «¡Me pillaste!», «Estoy mamando gallo». Tell s09.'],
-  [21, 't12', null, 30, 'Phone call, back to back (no faces). Emily is Rina calling. Handle a "bad signal" and a hand-off to Tachi.'],
-  [22, 't02', null, 32, 'Airport and Florence. Emily is Tari on the trip. Plans, times, «¡Qué frío!».'],
-  [23, 't11', 's10', 32, 'Meeting Baye. Emily is Baye. Usted plus warmth: name, «mucho gusto, por fin lo conozco», thank him.'],
-  [24, 't11', 's07', 32, 'Restaurant with Baye. Emily is Baye ordering. Follow his lead: «¿Qué me recomienda?», «Pido lo mismo que usted».'],
-  [25, 't09', 's04, s03', 32, 'Table talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each.'],
-  [26, 't11', null, 32, 'The toast. Emily is Baye: «¿Quieres decir algo?». Give a 3-line toast. Accept tú if he offers it.'],
-  [27, 't11', 's06', 35, 'Curveball day. Emily is Baye asking unexpected things. Use at least three rescue moves without English.'],
-  [28, 't12', null, 35, 'Call with Baye. Emily is Baye on the phone from far away. Greeting, news, «la señal está mala», goodbye.'],
-  [29, 't11', 's10', 35, 'Goodbyes. Emily is Baye, then Rina. Thanks, «yo se la cuido», blessings, «que descanse».'],
-  [30, 'all', 'any', 35, 'Full dinner, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?']
+  [9, 't06', 's07:7', 25, 'Dinner at Rina\'s. Emily is Rina serving food. Accept, refuse politely, compliment the cook, ask what it\'s called.'],
+  [10, 't10', 's06:7', 25, 'Fredo shows you a game. Emily is Fredo. Give opinions: «Me parece...», «¡Qué bacano!», «Es medio aburrido».'],
+  [11, 't08', 's03:7', 28, 'A cousin asks about your music. Tell s03 (day-7). React when they try to make you dance.'],
+  [12, 't03', 's02:7, s07:7', 28, 'Tari talks work. Emily is Tari. Keep it general; close sensitive questions with «No puedo contar mucho».'],
+  [13, 't05', 's08:7', 28, 'Photo album. Emily is Rina with old photos. Ask «¿Quién es ese?», «¿Esa es Emily de chiquita?», react.'],
+  [14, 't10', 's03:7', 28, 'Switch hats. Emily flips between Rina (usted) and a cousin (tú) every minute. You switch with her. Weather and heat small talk.'],
+  [15, 't07', 's01:25, s02:7', 30, 'Rina asks about your week. Answer in the past: «Trabajé», «Fui a la iglesia», «Dormí mal».'],
+  [16, 't04', 's05:7', 30, 'Tachi wants the love story. Tell s05 (day-7). Handle «¿Y para cuándo la boda?».'],
+  [17, 't09', 's04:7', 30, 'Rina asks what Orthodox means. Tell s04 (day-7). Bless the table if she asks.'],
+  [18, 't09', 's08:7, s05:7', 30, 'Catholic aunt. Emily is a devout aunt: the Virgin, saints, Mass. You find common ground; ask about San Pedro Claver.'],
+  [19, 't02', 's10:7', 30, 'Trip plans. Emily is Rina asking about Italy. Tell s10 (day-7). Answer «¿Y el pasaporte?».'],
+  [20, 't10', 's09:7', 30, 'Teasing round. Emily is a cousin teasing you. Banter back: «¡Me pillaste!», «Estoy mamando gallo». Tell s09.'],
+  [21, 't12', 's04:7', 30, 'Phone call, back to back (no faces). Emily is Rina calling. Handle a "bad signal" and a hand-off to Tachi.'],
+  [22, 't02', 's02:25, s09:7', 32, 'Airport and Florence. Emily is Tari on the trip. Plans, times, «¡Qué frío!».'],
+  [23, 't11', 's10:7', 32, 'Meeting Baye. Emily is Baye. Usted plus warmth: name, «mucho gusto, por fin lo conozco», thank him.'],
+  [24, 't11', 's07:25', 32, 'Restaurant with Baye. Emily is Baye ordering. Follow his lead: «¿Qué me recomienda?», «Pido lo mismo que usted».'],
+  [25, 't09', 's04:25, s03:25', 32, 'Table talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each.'],
+  [26, 't11', 's08:25', 32, 'The toast. Emily is Baye: «¿Quieres decir algo?». Give a 3-line toast. Accept tú if he offers it.'],
+  [27, 't11', 's06:25', 35, 'Curveball day. Emily is Baye asking unexpected things. Use at least three rescue moves without English.'],
+  [28, 't12', 's05:25', 35, 'Call with Baye. Emily is Baye on the phone from far away. Greeting, news, «la señal está mala», goodbye.'],
+  [29, 't11', 's10:25', 35, 'Goodbyes. Emily is Baye, then Rina. Thanks, «yo se la cuido», blessings, «que descanse».'],
+  [30, 'all', 's09:25', 35, 'Full dinner, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?']
 ];
 const missions = {
   1: 'Greet Rina or Tachi in Spanish, for real (in person, on a call, or typed): hello, one usted question, one ask-back. Note what she said back.',
@@ -342,9 +349,22 @@ const missions = {
   3: 'On a call, tell Tachi or a cousin one of your stories (s05 or s06) and answer one follow-up question.',
   4: 'Italy: meet Baye in Spanish (greeting, thanks, one toast), and at one meal follow 10 minutes with no English. Emily keeps the checklist.'
 };
+// s125: at most 8 new phrases to SAY per day; the rest of the day is listen/recognize-only (Escucha, Repaso), never drilled for production.
+// Order: pinned lines, then the rescue kit, then high-frequency short chunks. Stage-1 (you'll hear) lines are never said.
+const SAYMAX = 8, SAYPIN = { 1: ['Con permiso.', '¿Y usted?'] };
+const KITID = new Set(rescue_kit.map(r => r.phrase)), FQ = { high: 0, med: 1, low: 2 };
+const SAYC = {};
+function sayList(d) { if (SAYC[d]) return SAYC[d]; const pin = (SAYPIN[d] || []).map(byEs);
+  const pool = phrases.filter(p => p.day === d && p.stage > 1 && !pin.includes(p.id) && !/\[/.test(p.es));
+  const score = p => (KITID.has(p.id) ? 0 : 100) + FQ[p.freq] * 10 + p.stage + p.es.length / 100;
+  const pick = new Set(pin.concat(pool.slice().sort((a, b) => score(a) - score(b)).map(p => p.id)).slice(0, SAYMAX));
+  return SAYC[d] = phrases.filter(p => pick.has(p.id)).map(p => p.id); }
+// s125: a tree's day is the first day it is practiced (t06 day 4, t04 day 5, t10 day 8, t07 day 15), so nothing is drilled before its day
+for (const t of trees) { const f = plan.find(r => r[1] === t.id); if (f && f[0] < t.day) t.day = f[0]; }
 const out = {
   title: 'Mi español',
-  version: 's124',
+  version: 's125',
+  promise: { es: 'En 30 días: saludas con respeto, cuentas tus historias, devuelves la pregunta y te rescatas sin pasarte al inglés. Una charla paciente de 3 a 5 minutos con la familia. La fluidez viene después, en la mesa de verdad.', en: 'In 30 days: greet with respect, tell your stories, ask back, and rescue yourself without switching to English. A patient 3-5 minute talk with the family. Fluency comes after, at the real table.' },
   learner: 'Emily\'s boyfriend: Air Force, Orthodox, makes music, loves RPGs. Learning Costeño Spanish for Emily\'s Cartagena family (Rina, Tachi and the cousins in Florida; Baye in Italy, with Tari and Emily).',
   rules: {
     register: 'Tú with Emily, Tari, Fredo, cousins and peers. Usted plus warmth with Rina, Baye and Tachi until they invite tú. Rina and Baye will likely tú you and say «mijo»; that is affection and doesn\'t change your usted.',
@@ -363,6 +383,7 @@ const out = {
   days: plan.map(([d, tree, story, input, card]) => ({
     day: d, week: weeks.find(w => d >= w.days[0] && d <= w.days[1]).n,
     new_phrases: phrases.filter(p => p.day === d).map(p => p.id),
+    say: sayList(d), listen: phrases.filter(p => p.day === d && !sayList(d).includes(p.id)).map(p => p.id),
     tree, story, input_min: input, emily_card: card,
     ...(d % 7 === 0 || d === 30 ? { mission_due: d === 30 ? missions[4] : missions[d / 7] } : {})
   })),
@@ -378,7 +399,7 @@ L.push('# Mi español: 30-day plan (s124)', '');
 L.push('A personal Costeño Spanish course for talking with Emily\'s family: Rina, Tachi and the cousins in Florida, and Baye in Italy with Tari and Emily. Data: `data/mi_espanol.json` (' + phrases.length + ' phrases, 10 stories in two versions, 12 conversation trees, a 20-line rescue kit, 16 ear drills). Method: `reports/Fast acquisition research (s124).md`.', '');
 L.push('> **What day 30 honestly looks like**', '>');
 L.push('> - About 35 hours of work in total. FSI puts real working Spanish at 600-750 class hours, so this is a strong start, not fluency.');
-L.push('> - You can say most of these ' + phrases.length + ' phrases on demand, as whole chunks, and tell your 10 stories slowly.');
+L.push('> - You own about 200-250 of these ' + phrases.length + ' phrases (about 8 new ones to say each day; the rest you learn to recognize), and you tell your 10 stories slowly.');
 L.push('> - You understand about 60-80% of speech that\'s slowed down and aimed at you, and about 20-40% of fast family talk at full speed.');
 L.push('> - You can hold a patient 3-5 minute one-on-one in Spanish (about A1 to low A2) on family, food, faith, music, work and the trip, using rescue lines instead of going quiet.');
 L.push('> - Not yet: free improvising, following group banter, grammar control (past vs. imperfect, subjunctive), or phone calls with no video.');
@@ -438,7 +459,7 @@ L.push('In your culture "sir" and "ma\'am" show respect but can feel distant. In
 L.push('- Use their name: «señora Rina», «Baye». Never "señor".');
 L.push('- Warm openers: «¡Qué gusto verla!», «¿Y cómo ha estado?», «Cuénteme».');
 L.push('- Serve and offer: «¿Le ayudo con algo?», «Déjeme y le ayudo».');
-L.push('- Ask their opinion: «¿Usted qué opina?». Ask for a blessing if the family does it: «¿Me da la bendición?».');
+L.push('- Ask their opinion: «¿Usted qué opina?». Listen for «¡Bendición, mami!» from Emily and Fredo; ask Emily before you ask for a blessing yourself.');
 L.push('- When they invite tú («tutéame», «no me trates de usted»), switch at once with a smile. Holding on to usted after that feels cold.', '');
 L.push('## Ear drills', '');
 for (const e of ear_drills) L.push('- **' + e.feature + ':** ' + e.hear + (e.standard !== '-' ? ' = ' + e.standard : '') + '. ' + e.listen_for);

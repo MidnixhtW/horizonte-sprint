@@ -2,7 +2,7 @@
    1. Every on-screen ILR label becomes its Parche rank name (content levels 0+,1,1+,2,2+ → Recién llegado, Parcero,
       Costeño adoptivo, Mamador de gallo, Hijo de la tierra; ILR 0 → Turista). Uppercase signs stay uppercase.
    2. The Hoy coach line shows your Parche rank and FP instead of the ILR band.
-   3. Core runtime tools/fx122_rt.js: FP score, ranks, rank-ups, the 🎖 hub with the 30-day arcs, content level follows rank.
+   3. Core runtime tools/fx122_rt.js: FP score, ranks, rank-ups, the 🎖 hub (its day card reads La Campaña, the one 30-day plan; s126 retired the second ARCS plan), content level follows rank.
    4. Every Método Parche module tools/p122_<id>.js (contract: tools/p122_CONTRACT.md) is injected after the core. */
 const fs=require('fs');const f='cur/emp.html';let s=fs.readFileSync(f,'utf8');
 if(s.includes('id="fx122"'))throw new Error('fx122 already applied');

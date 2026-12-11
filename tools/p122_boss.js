@@ -2,7 +2,9 @@
    One boss per Parche rank 1-7. Each turn: the NPC clip plays with its text hidden (🔊 otra vez replays it), the player
    opens 👁 Ver opciones when ready (no timer), picks a Spanish reply, then the line, his reply's clip and a short English
    gist appear. Win with 70% right over 6-8 turns. A miss shows the right line and how the NPC answers, then goes on.
-   Losing costs nothing. Opt-in "Modo sin red total" hides English even after picks for a bonus chance roll on a win.
+   Losing costs nothing. Opt-in "Modo sin red total" hides English even after picks for a bonus coin roll on a win (coins only).
+   s126: locked bosses show the FP still needed; an opt-in «🥊 Práctica» (4 turns of the rank-1 scene) lets a Day-1 player meet
+   the fight format and never counts for rank; the airport boss uses only arrival scenes; distractors for early ranks are short.
    Content: HZd108().enc beats plus voiced SCN rounds; a line without a VMAP clip is never used. ===== */
 (function(){
 "use strict";
@@ -10,12 +12,12 @@ const RANKS=["Turista","Recién llegado","Mochilero","Mi llave","De la casa","Co
 /* d: HZd108 encounter keys; k: SCN scene keys (whole scenes); t: text filter over SCN rounds (NPC line, reply or speaker; npcOnly: NPC line only);
    mix: fill from everything voiced; audio: options are clips only, no text, no gestures */
 const BOSS=[null,
- {r:1,ic:"☕",es:"El tinto del aeropuerto",en:"The airport coffee",d:["kiosco","plaza"],k:/^(f_air|f_taxi|cafe|ct_tintero|ct_coco|lt_kiosco|lt_santodomingo)$/,t:null,
-  fun:"Recién aterrizas. Hace un calor tremendo y nadie habla despacio.",funEn:"You just landed. It's brutally hot and nobody talks slowly."},
+ {r:1,ic:"☕",es:"El tinto del aeropuerto",en:"The airport coffee",d:[],k:/^(f_air|f_taxi|cafe|ct_tintero|ct_coco)$/,t:null,
+  fun:"Recién aterrizas: migración, el taxi y el primer tinto. Hace un calor tremendo y nadie habla despacio.",funEn:"You just landed: immigration, the taxi and your first coffee. It's brutally hot and nobody talks slowly."},
  {r:2,ic:"🥭",es:"Bazurto sin subtítulos",en:"Bazurto, no subtitles",d:["bazurto"],k:/^(c_bazurto|ct_palenquera|ct_pescador|ct_coco|ct_sombrerero)$/,t:/mangos?\b|mi amor|mi vida|cada uno|pesca|fruta|dulcecit/i,
   fun:"El mercado grita. Las vendedoras te dicen «mi amor» y no esperan.",funEn:"The market shouts. Vendors call you «mi amor» and don't wait."},
  {r:3,ic:"🍲",es:"El almuerzo de Rina",en:"Rina's lunch",d:["casa","bendicion","regalo"],k:/^(c_almuerzo|f_mesa)$/,t:null,
-  fun:"La señora Rina te sirve el plato más grande. Ella te está midiendo.",funEn:"Mrs. Rina serves you the biggest plate. She's sizing you up."},
+  fun:"La señora Rina te sirve el plato más grande. Ella te está midiendo.",funEn:"Ms. Rina serves you the biggest plate. She's sizing you up."},
  {r:4,ic:"🍽️",es:"El sancocho del domingo",en:"Sunday sancocho",d:["casa","plaza"],k:/^(f_mesa|f_sobremesa|familia|c_almuerzo|f_qurbono)$/,t:/(^|[^a-záéíóúüñ])(Rina|Baye|mijo)(?![a-záéíóúüñ])/i,
   fun:"Toda la familia en una mesa, todos hablando a la vez.",funEn:"The whole family at one table, everyone talking at once."},
  {r:5,ic:"🁫",es:"Dominó en la terraza con Baye",en:"Dominoes on the porch with Baye",d:["lancha"],k:/^(comoasi|fin)$/,t:/(^|[^a-záéíóúüñ])(eche|ajá|mi llave|pelaos?|Jairo)(?![a-záéíóúüñ])/i,
@@ -105,7 +107,9 @@ function dress(t,rank,B,bank){const audio=!!B.audio,hard=t.hard||audio;const n=h
      when the NPC is inviting or offering: either could be right here too */
   const ws=t=>new Set((t.toLowerCase().match(/[a-záéíóúüñ]{4,}/g)||[]));const nw=ws(t.say),lap=c=>[...ws(c)].filter(w=>nw.has(w)).length;
   const inv=INV.test(t.say);
-  const cand=shuf(bank.filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))));
+  /* s126: early bosses never borrow long, advanced lines (no C1 «Por un lado…; por otro lado…» in a rank-1 fight) */
+  const maxW=rank<=2?8:rank<=4?12:99,lvlOK=x=>(x.split(/\s+/).length<=maxW)&&(rank>4||!/;|por un lado|por otro lado|sin embargo|aunque|hubiera|hubiese|extrañaría/i.test(x));
+  const cand=shuf(bank.filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))&&lvlOK(b.say)));
   while(list.length<n&&cand.length){const c=cand.pop();used.add(c.say);list.push({say:c.say,act:null,en:eng(c.say),ok:false,re:null,why:""})}
   return Object.assign({},t,{opts:shuf(list),right})}
 function build(rank){const B=BOSS[rank];if(!B)return [];const P=pool(rank),N=target(rank),bank=replyBank();
@@ -122,8 +126,9 @@ function play(lines,delay){stopSeq();lines=(lines||[]).map(tx).filter(has);let d
 
 /* ---------- fight state and logic (no DOM, so node can test it) ---------- */
 let F=null,UI="list",LR=1;
-function start(rank,sinRed){const B=BOSS[rank];const pre=introH.pre;const turns=pre&&pre.r===rank?pre.turns:build(rank);introH.pre=null;
-  F={rank,B,turns,i:0,phase:"listen",hits:0,log:[],sinRed:!!sinRed,t0:Date.now(),armed:-1,armT:0,pick:-1,res:null};return F}
+function start(rank,sinRed,practice){const B=BOSS[rank];const pre=introH.pre;let turns=!practice&&pre&&pre.r===rank?pre.turns:build(rank);introH.pre=null;
+  if(practice)turns=turns.slice(0,4);   /* 🥊 Práctica: a short sparring round that never counts for rank */
+  F={rank,B,turns,i:0,phase:"listen",hits:0,log:[],sinRed:!practice&&!!sinRed,practice:!!practice,t0:Date.now(),armed:-1,armT:0,pick:-1,res:null};return F}
 function answer(k){const f=F;if(!f||f.phase!=="pick")return null;const t=f.turns[f.i];const o=t&&t.opts[k];if(!o)return null;
   const ok=!!o.ok,ms=Math.max(0,Date.now()-f.t0);f.phase="after";f.pick=k;if(ok)f.hits++;
   f.log.push({i:f.i,k,ok});
@@ -136,13 +141,16 @@ function answer(k){const f=F;if(!f||f.phase!=="pick")return null;const t=f.turns
   f.res={ok,o,ans,why:o.why||(!ok?t.why:"")};return f.res}
 function nextTurn(){const f=F;if(!f)return;f.i++;f.pick=-1;f.res=null;f.armed=-1;f.t0=Date.now();f.phase=f.i>=f.turns.length?"end":"listen";if(f.phase==="end")finish()}
 function finish(){const f=F,b=S(),r=f.rank,n=f.turns.length;const won=n>0&&f.hits>=need(n);f.won=won;
+  if(f.practice){f.xp=0;f.care=null;f.first=false;b.spar=(b.spar||0)+1;sv();try{if(won)sfx.ok(1)}catch(_){}return}   /* no rank, no boss event */
   b.tries[r]=(b.tries[r]||0)+1;b.best[r]=Math.max(b.best[r]||0,n?Math.round(100*f.hits/n):0);
   f.first=won&&!b.won[r];if(won&&!b.won[r])b.won[r]=day();
   /* same progress win or lose: a small XP once a day per boss */
   f.xp=0;if(b.xp[r]!==day()){b.xp[r]=day();f.xp=20;try{gainXP(20)}catch(_){}}
-  f.care=null;if(won&&f.sinRed){try{if(window.HZprd&&HZprd("boss122",.5)&&typeof openCare==="function")f.care=openCare()}catch(_){}}
+  /* s126: the sin-red bonus is a coin roll only (chance rewards pay coins, never looks or items) */
+  f.care=null;if(won&&f.sinRed){try{if(window.HZprd&&HZprd("boss122",.5)){const s0=ST();if(s0){s0.cash=Math.max(0,(s0.cash||0)+BONUS);f.care={coins:BONUS};try{updHud()}catch(_){}}}}catch(_){}}
   sv();emit("p122boss",{rank:r,won});
-  try{if(won){sfx.rank();confetti()}if(f.care){toast("🎁 Bonus sin red: "+(f.care.t||""));if(f.care.rare)confetti()}}catch(_){}}
+  try{if(won){sfx.rank();confetti()}if(f.care)toast("🪙 Bonus sin red: +$"+f.care.coins)}catch(_){}}
+const BONUS=25;
 
 /* ---------- UI ---------- */
 function css(){if(document.getElementById("sr122css"))return;const s=document.createElement("style");s.id="sr122css";
@@ -150,29 +158,34 @@ function css(){if(document.getElementById("sr122css"))return;const s=document.cr
 #sr122 .sr-hp>i{display:block;height:100%;background:#d9483b}#sr122 .sr-hid{font-size:16px;padding:14px;border:2px dashed rgba(127,127,127,.5);border-radius:8px;text-align:center}
 #sr122 .sr-line{font-size:17px}#sr122 .sr-ok{color:#2e8b57;font-weight:bold}#sr122 .sr-no{color:#c0392b;font-weight:bold}#sr122 .opt[disabled]{opacity:.55}
 #sr122 .opt.sr-arm{outline:3px solid #c9a227}#sr122 .sr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sr122 .small{font-size:14px}`;document.head.appendChild(s)}
-function hdr(title,back){return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="sr-back" data-back="1">◀ ${back||"Volver"}</button></div>`}
+function hdr(title,back){if(F&&F.practice&&UI==="fight")title="🥊 Práctica · "+title;return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="sr-back" data-back="1">◀ ${back||"Volver"}</button></div>`}
 function lineH(t){return `<span lang="es" class="sr-line">«${H(t)}»</span>`}
 function optH(o,k,audio,armed){const key=`<span class="k">${"ABCD"[k]}</span>`;
-  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?"▶ Pulsa otra vez para decirla":"Respuesta "+"ABCD"[k]}</span></button>`;
+  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?"▶ Toca otra vez para decirla":"Respuesta "+"ABCD"[k]}</span></button>`;
   return `<button class="opt" data-sr="${k}" data-myv="1">${key}<span class="c108">${o.say?`<span class="i108">🗣️</span><span lang="es">«${H(o.say)}»</span>`:`<span class="i108">${H(o.ic||"👉")}</span><span lang="es">${H(o.act)}</span>`}</span></button>`}
 function youH(o){return o.say?lineH(o.say):`<span>${H(o.ic||"👉")} <span lang="es">${H(o.act)}</span></span>`}
 function enH(t,f){return t&&!(f&&f.sinRed)?`<div class="small muted hz-nogl">${H(t)}</div>`:""}
 function hpH(f){const n=f.turns.length,left=Math.max(0,n-f.i);const won=n>0&&f.hits>=need(n);return `<div class="small hz-nogl">❤️ ${f.B.es}: quedan ${left} ${left===1?"turno":"turnos"} · ${won?"✔ ¡Ya ganaste! Sigue por gusto · You've won, keep going for fun":"✔ "+f.hits+"/"+need(n)}</div><div class="sr-hp"><i style="width:${n?100*left/n:0}%"></i></div>`}
 
 function render(){const v=VIEW();if(!v)return;css();v.innerHTML=UI==="list"?listH():UI==="intro"?introH():fightH();wire()}
+function lockH(r){const c=core(),RK=window.HZparche122&&HZparche122.RK,thr=RK&&RK[r]?RK[r][2]:THR[r],fp=c&&+c.fp||0,n=Math.max(0,thr-fp);
+  return n>0?"🔒 Faltan "+n+" FP":"🔒 FP listos: mira en 🎖 lo que falta"}
+const THR=[0,50,200,300,450,600,750,900];
 function listH(){const rows=[1,2,3,4,5,6,7].map(r=>{const B=BOSS[r],s=status(r),w=wonMap()[r];
-    const st_=s==="won"?`✅ Ganado${typeof w==="string"?" · "+H(w):""}`:s==="ready"?"⚔️ ¡Listo para pelear!":"🔒 Sigue sumando Fluidez Parche";
+    const st_=s==="won"?`✅ Ganado${typeof w==="string"?" · "+H(w):""}`:s==="ready"?"⚔️ ¡Listo para pelear!":lockH(r);
     return `<button class="opt" data-boss="${r}" data-myv="1" ${s==="locked"?"disabled aria-disabled=\"true\"":""}><span class="k">${r}</span><span class="c108" style="display:block;text-align:left"><b>${B.ic} ${H(B.es)}</b><br><span class="small">Sube a: ${H(RANKS[r])} · ${st_}</span><br><span class="small muted hz-nogl">${H(B.en)} · rank ${r} boss</span></span></button>`}).join("");
-  const c=core();return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red")}<div class="win stack"><div class="small">Jefes de rango: solo audio, sin red. Perder no cuesta nada.${c?` · FP ${H(c.fp)}`:""}</div><div class="small muted hz-nogl">Rank-up bosses: audio only, no safety net. Losing costs nothing.</div><div class="opts">${rows}</div></div></div>`}
+  const c=core();return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red")}<div class="win stack"><div class="small">Jefes de rango: solo audio, sin red. Perder no cuesta nada.${c?` · FP ${H(c.fp)}`:""}</div><div class="small muted hz-nogl">Rank-up bosses: audio only, no safety net. Losing costs nothing.</div>
+   <button class="btn gold wide" id="sr-spar" data-myv="1">🥊 Práctica: conoce la pelea · no cuenta para el rango</button><div class="small muted hz-nogl">Sparring: 4 turns to learn the format. It never counts for your rank.</div>
+   <div class="opts">${rows}</div></div></div>`}
 function introH(){const B=BOSS[LR],on=!!introH.sr;if(!introH.pre||introH.pre.r!==LR)introH.pre={r:LR,turns:build(LR)};const n=introH.pre.turns.length;   /* s122 fix 10: real turn count, win = ceil(70%) */
   return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red","Jefes")}<div class="win stack" style="text-align:center">
    <div style="font-size:40px">${B.ic}</div><div class="pix sr-big">${H(B.es)}</div>
    <div>❤️ ${n} turnos · gana con ${need(n)} · sube a <b>${H(RANKS[LR])}</b></div>
    <div lang="es">${H(B.fun)}</div><div class="small muted hz-nogl">${H(B.funEn)}</div>
-   <div class="small">🔇 El texto no se ve. Escucha, pulsa 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
+   <div class="small">🔇 El texto no se ve. Escucha, toca 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
    <div class="small muted hz-nogl">Text is hidden. Listen, open the options whenever you're ready, and answer. No timer.</div>
    <button class="btn sm" id="sr-red" aria-pressed="${on}">${on?"✅":"⬜"} Modo sin red total</button>
-   <div class="small muted hz-nogl">Optional: no English even after you answer. Win for a bonus 🎁 chance.</div>
+   <div class="small muted hz-nogl">Optional: no English even after you answer. Win for a chance at +$${BONUS} coins.</div>
    <button class="btn gold wide" id="sr-go">⚔️ ¡A pelear!</button></div></div>`}
 function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red","Jefes")}<div class="win stack"><div>No hay líneas grabadas para este jefe todavía.</div><div class="small muted hz-nogl">No recorded lines for this boss yet.</div></div></div>`;
   if(f.phase==="end")return endH();const t=f.turns[f.i],B=f.B;let body="";
@@ -191,11 +204,11 @@ function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e10
   return `<div class="stack e108" id="sr122">${hdr(B.ic+" "+H(B.es),"Jefes")}<div class="win stack">${hpH(f)}${body}</div></div>`}
 function endH(){const f=F,n=f.turns.length,B=f.B;const miss=f.log.filter(x=>!x.ok);
   const rows=miss.map(x=>{const t=f.turns[x.i];return `<div class="small" style="margin-top:6px"><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-ph="${x.i}" data-myv="1" aria-label="Oír">🔊</button></div>Mejor: ${youH(t.right)}${enH(t.en,f)}</div>`}).join("");
-  const care=f.care?`<div>🎁 ¡Bonus sin red! Paquete: ${H(f.care.t||"")}</div>`:"";
+  const care=f.care?`<div>🪙 ¡Bonus sin red! +$${f.care.coins}</div>`:"";
   return `<div class="stack e108" id="sr122">${hdr(B.ic+" "+H(B.es),"Jefes")}<div class="win stack" style="text-align:center">
-   <div class="pix sr-big">${f.won?"🏆 ¡Ganaste!":"🤝 Vuelve cuando quieras"}</div>
+   <div class="pix sr-big">${f.practice?"🥊 ¡Buen calentamiento!":f.won?"🏆 ¡Ganaste!":"🤝 Vuelve cuando quieras"}</div>
    <div>✔ ${f.hits} de ${n} · necesitabas ${need(n)}</div>
-   ${f.won?`<div>Subes a <b>${H(RANKS[f.rank])}</b>.</div><div class="small muted hz-nogl">You beat the rank ${f.rank} boss.</div>`:`<div class="small">Perder no cuesta nada. Cada vez suena distinto.</div><div class="small muted hz-nogl">Losing costs nothing. Retry any time; the lines change.</div>`}
+   ${f.practice?`<div>🥊 Práctica lista. No cuenta para el rango: ya conoces la pelea.</div><div class="small muted hz-nogl">Sparring done. It doesn't count for rank; now you know the format.</div>`:f.won?`<div>Subes a <b>${H(RANKS[f.rank])}</b>.</div><div class="small muted hz-nogl">You beat the rank ${f.rank} boss.</div>`:`<div class="small">Perder no cuesta nada. Cada vez suena distinto.</div><div class="small muted hz-nogl">Losing costs nothing. Retry any time; the lines change.</div>`}
    ${f.xp?`<div class="small">+${f.xp} XP</div>`:""}${care}
    ${rows?`<div style="text-align:left"><div class="lbl">Para oír otra vez</div>${rows}</div>`:""}
    <button class="btn gold wide" id="sr-again" data-myv="1">🔁 Otra vez</button><button class="btn wide" id="sr-list" data-myv="1">Jefes</button></div></div>`}
@@ -212,6 +225,7 @@ function wire(){const v=VIEW();if(!v)return;const q=s=>v.querySelector(s),on=(s,
   v.querySelectorAll("[data-boss]").forEach(b=>b.onclick=()=>{if(b.disabled)return;try{sfx.tap()}catch(_){}LR=+b.dataset.boss;introH.sr=false;UI="intro";render()});
   on("#sr-red",()=>{introH.sr=!introH.sr;render();const e=q("#sr-red");e&&e.focus()});
   on("#sr-go",()=>{start(LR,!!introH.sr);UI="fight";render();beginTurn()});
+  on("#sr-spar",()=>{try{sfx.tap()}catch(_){}LR=1;start(1,false,true);UI="fight";render();beginTurn()});
   on("#sr-rep",()=>{const f=F;if(f&&f.turns[f.i])play([f.turns[f.i].say])});
   on("#sr-see",()=>{const f=F;if(f&&f.phase==="listen"){f.phase="pick";render()}});
   v.querySelectorAll("[data-sr]").forEach(b=>b.onclick=()=>pickK(+b.dataset.sr));
@@ -219,12 +233,12 @@ function wire(){const v=VIEW();if(!v)return;const q=s=>v.querySelector(s),on=(s,
     play([w==="npc"?t.say:w==="you"?R.o.say:w==="right"?t.right.say:R.ans&&R.ans.say])});
   v.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>{const t=F&&F.turns[+b.dataset.ph];if(t)play([t.say,t.right.say])});
   on("#sr-next",()=>{nextTurn();render();beginTurn()});
-  on("#sr-again",()=>{const r=F?F.rank:LR,sr=F?F.sinRed:false;start(r,sr);UI="fight";render();beginTurn()});
+  on("#sr-again",()=>{const r=F?F.rank:LR,sr=F?F.sinRed:false,pr=F?F.practice:false;start(r,sr,pr);UI="fight";render();beginTurn()});
   on("#sr-list",()=>{stopSeq();UI="list";F=null;render()});
   /* focus the first actionable button */
   const f=F;let el=null;if(UI==="fight"&&f){el=f.phase==="listen"?q("#sr-see"):f.phase==="pick"?q(f.armed>=0?`[data-sr="${f.armed}"]`:"[data-sr]"):f.phase==="after"?q("#sr-next"):q("#sr-again")}
-  else if(UI==="intro")el=q("#sr-go");else el=q("[data-boss]:not([disabled])");
-  (el||q("button:not([disabled])"))&&(el||q("button:not([disabled])")).focus()}
+  else if(UI==="intro")el=q("#sr-go");else el=q("[data-boss]:not([disabled])")||q("#sr-spar");
+  el=el||q(".btn.gold:not([disabled])")||q("button:not([disabled]):not([data-back])");if(el&&el.focus)el.focus()}
 document.addEventListener("keydown",e=>{if(!document.getElementById("sr122")||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==="Escape"){e.preventDefault();backFrom();return}
   const k="abcd".indexOf((e.key||"").toLowerCase());if(k>=0&&UI==="fight"&&F&&F.phase==="pick"&&!e.repeat){e.preventDefault();pickK(k)}});
@@ -237,7 +251,8 @@ HZparcheMods.push({id:"boss",icon:"🎧",es:"Sin red",en:"Rank-up boss fights, a
   open:()=>open()});
 
 /* test hook: pure logic, no DOM needed */
-window.HZp122_boss_test={BOSS,RANKS,pool,build,status,need,target,
+window.HZp122_boss_test={BOSS,RANKS,pool,build,status,need,target,lockH,
+  spar:pattern=>{start(1,false,true);const f=F;f.turns.forEach((t,i)=>{f.phase="pick";const k=t.opts.findIndex(o=>!!o.ok===!!(pattern?pattern[i%pattern.length]:1));answer(k>=0?k:0);nextTurn()});const out={n:f.turns.length,won:f.won,practice:f.practice};F=null;return out},
   counts:()=>[1,2,3,4,5,6,7].map(r=>{const p=pool(r);return {rank:r,main:p.main.length,fill:p.fill.length,turns:build(r).length}}),
   sim:(rank,pattern,sinRed)=>{start(rank,sinRed);const f=F;f.turns.forEach((t,i)=>{f.phase="pick";const want=pattern?!!pattern[i%pattern.length]:true;
       const k=t.opts.findIndex(o=>!!o.ok===want);answer(k>=0?k:0);nextTurn()});const out={won:f.won,hits:f.hits,n:f.turns.length,care:f.care,log:f.log};F=null;return out},

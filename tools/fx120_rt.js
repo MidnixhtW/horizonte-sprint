@@ -35,14 +35,14 @@ function cardOf(k){return FS()[k]||null}
 (function seed121(){try{const C=FS(),mem=st.mem||{};for(const k in mem){const m=mem[k];if(C[k]||!m||!m.h||!m.t)continue;C[k]={D:5,S:Math.max(.05,.152*m.h),t:m.t,n:1,l:0,seed:1}}}catch(_){}})();
 /* recognizing a line and saying it are different memories: 🎙 answers get their own production card */
 const keyOf=id=>{id=String(id);if(id.startsWith("m:"))return id.slice(2);if(id.startsWith("p:"))return "p|"+id.slice(2);if(id.startsWith("l:"))return "l|"+id.slice(2,120);
-  let m=id.match(/^e117:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];m=id.match(/^(?:e108|ai118):([a-z]+):(\d+)/);if(m)return "b:"+m[1]+":"+m[2];m=id.match(/^dj:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];return /^(hk|dt|bc|sr|cp):/.test(id)?id.slice(0,120):null};
+  let m=id.match(/^e117:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];m=id.match(/^(?:e108|ai118):([a-z]+):(\d+)/);if(m)return "b:"+m[1]+":"+m[2];m=id.match(/^dj:([a-z]+):(\d+)/);if(m)return "pb:"+m[1]+":"+m[2];return /^(hk|dt|bc|sr|cp|cpa):/.test(id)?id.slice(0,120):null};   /* cpa: = La Campaña production (said aloud), its own card */
 window.HZfsrs120={R:Rof,review,ivl,card:k=>cardOf(k),Rnow:k=>{const c=cardOf(k);return c?Rof((Date.now()-c.t)/DAY,c.S):null},W,
   grade:(k,g)=>{FS()[k]=review(cardOf(k),g,Date.now());try{save()}catch(_){}return FS()[k]}};
 const hl=window.recallP;
 window.recallP=function(id){const c=cardOf(id);if(c)return Rof((Date.now()-c.t)/DAY,c.S);return hl?hl(id):null};
 /* ---------- 2. per-skill ability ---------- */
 const SK=["escuchar","leer","usar","decir"];
-const skillOf=(id,kind)=>{const p=String(id).slice(0,2);if(kind==="prod"||id.startsWith("e117:")||p==="p:")return "decir";if(kind==="audio"||p==="t:")return "escuchar";
+const skillOf=(id,kind)=>{const p=String(id).slice(0,2);if(kind==="prod"||String(id).startsWith("cpa:")||id.startsWith("e117:")||p==="p:")return "decir";if(kind==="audio"||p==="t:")return "escuchar";
   if(p==="s:"||p==="n:"||p==="f:"||id.startsWith("e108:")||id.startsWith("ai118:")||p==="c:")return "usar";return "leer"};
 const AB=()=>{const a=st.ab120=st.ab120||{};SK.forEach(k=>a[k]=a[k]||{th:-1,n:0,I:0});return a};
 function abUpd(sk,b,ok,w,g){const a=AB()[sk],p=g+(1-g)*sg(a.th-b),pk=sg(a.th-b),Kk=(.15+1.2/(1+.08*a.n))*w;a.th=clamp(a.th+Kk*((ok?1:0)-p),-3,6);a.n++;a.I+=pk*(1-pk)*w;return a}
@@ -77,9 +77,9 @@ window.HZtags120=tagsOf;
   /* s121 honest grades: a miss is Again; a right answer with help or the gloss on screen is Hard; a right answer from memory
      (cold, audio or said aloud) is Good. Easy is never given: a self-rated "I said it" used to be Easy, the biggest jump. */
   if(k){const g=!ok?1:(kind==="help"||kind==="recent")?2:3;const c0=cardOf(k);FS()[k]=fs=review(c0,g,now)}
-  /* chance tied to real recall: a right answer from memory can roll a care package (bad-luck protected) */
-  if(ok&&(kind==="cold"||kind==="prod"||kind==="audio")&&window.HZprd&&typeof openCare==="function"&&HZprd("recall121",.15)){
-    setTimeout(()=>{try{const r=openCare();save();toast("🎁 ¡Lo sacaste de memoria! Paquete: "+r.t);if(r.rare)confetti()}catch(_){}},600)}
+  /* chance tied to real recall: a right answer from memory can roll a few coins (bad-luck protected). s125: coins only, never items or looks */
+  if(ok&&(kind==="cold"||kind==="prod"||kind==="audio")&&window.HZprd&&HZprd("recall121",.15)){
+    setTimeout(()=>{try{const n=5;st.cash=(st.cash||0)+n;try{updHud()}catch(_){}save();toast("🪙 ¡Lo sacaste de memoria! +"+n+" monedas")}catch(_){}},600)}
   let b=0;try{const it=HZbr90.state().it[id];if(it)b=it.b}catch(_){}
   const w={cold:1,audio:1.1,prod:1.2,recent:.5,help:.35}[kind]??1,g=kind==="prod"?.05:1/Math.max(2,opts||3),sk=skillOf(String(id),kind);
   abUpd(sk,b,ok,w,g);const tags=tagsOf(String(id));kcUpd(tags,ok);

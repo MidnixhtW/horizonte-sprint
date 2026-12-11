@@ -6,6 +6,7 @@ if(s.includes('<script id="mi124">'))throw new Error('fx124camp already applied'
 const d=JSON.parse(fs.readFileSync('data/mi_espanol.json','utf8'));
 for(const k of ['phrases','days','trees','stories','rescue_kit','missions','weeks'])if(!d[k])throw new Error('fx124camp: data missing '+k);
 if(d.days.length!==30)throw new Error('fx124camp: want 30 days, got '+d.days.length);
+for(const x of d.days)if(!Array.isArray(x.say)||x.say.length>8||!Array.isArray(x.listen))throw new Error('fx124camp: day '+x.day+' needs say (≤8) and listen lists (s125)');
 const LS=String.fromCharCode(0x2028),PS=String.fromCharCode(0x2029);
 const js='window.HZmi124='+JSON.stringify(d).replace(/<\//g,'<\\/').split(LS).join('\\u2028').split(PS).join('\\u2029')+';';
 new Function(js);

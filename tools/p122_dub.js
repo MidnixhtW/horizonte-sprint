@@ -35,7 +35,7 @@ const djMemList=()=>djLines().filter(djReady);
 /* ---------- director's notes, keyed to features of the line ---------- */
 const NOTES=[
  [/s(?=[\s,.;:!?¿¡»]|$)/i,"Más costeño: suelta la s final, «do' arepa'».","More costeño: let the final s go soft, almost silent."],
- [/[aeiouáéíó]d[oa]s?\b/i,"Más costeño: la d entre vocales casi se cae, «pesca'o».","More costeño: the d between vowels nearly disappears."],
+ [/[aeiouáéíó]d[oa]s?\b/i,"Más costeño: la d entre vocales casi se cae, «pescao».","More costeño: the d between vowels nearly disappears."],
  [/\?/,"Sube la voz al final: es pregunta, con ganas.","Lift your voice at the end: it's a question."],
  [/por favor|gracias/i,"Con cariño: «por favor» bien suavecito, sin afán.","Warmly: say «por favor» soft and easy."],
  [/mi llave|\beche\b|ajá|pelao|vaina|bacano|qué nota/i,"Con sabor: dilo como de la casa, con confianza.","With flavour: say it like family, relaxed."],
@@ -147,7 +147,7 @@ function djEnd(){djCss();const r=RL;if(!r)return djHome();const d=DJ();
    <div class="pix" style="font-size:18px">🏆 Toma perfecta ×${p}</div><p style="margin:0" lang="es">${cheer}</p><div class="small muted hz-nogl">${cheerEn} ${n} takes${mem?", all from memory":""}.</div></div>
    <div class="win stack hz-nogl" style="text-align:left"><div class="lbl">🎞 El rollo · The reel</div>${r.res.map((o,k)=>`<div class="row" style="gap:8px;align-items:center"><span>${o.v===2?"✅":o.v===1?"🟡":"💭"}</span><span lang="es" style="flex:1">«${djE(o.line)}»</span><button class="btn sm" data-djp="${k}" aria-label="Oír">🔊</button></div>`).join("")}
    ${!mem?`<div class="small muted">🧠 Mañana estas líneas se pueden doblar de memoria. · Tomorrow these lines unlock for memory dubbing.</div>`:""}</div>
-   <div class="opts"><button class="opt" data-djk="0" id="djagain2"><span class="k">A</span><span>🎬 Otro rollo · Another reel</span></button><button class="opt" data-djk="1" id="djhome"><span class="k">B</span><span>◀ Cabina · Booth</span></button></div></div>`;
+   <div class="opts"><button class="opt" data-djk="0" id="djagain2"><span class="k">A</span><span>🎬 Otro rollo · Another reel</span></button><button class="opt" data-djk="1" id="djhome"><span class="k">B</span><span>🎙 Cabina · Booth</span></button></div></div>`;
   djWireX();view.querySelectorAll("[data-djp]").forEach(b=>b.onclick=()=>djPlay([r.res[+b.dataset.djp].line]));
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   on("djagain2",()=>{const m=r.mode==="mem"&&djMemList().length?"mem":"script";djStart(m)});

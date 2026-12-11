@@ -149,7 +149,7 @@ function css(){if(document.getElementById("hk122css"))return;document.head.inser
 @keyframes hkpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#hk-root .hk-pop{animation:none}}</style>`)}
 const hdr=(t)=>`<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${t}</h1><button class="btn sm" id="hk-back" data-back="1">◀ Volver</button></div>`;
-function focusFirst(){setTimeout(()=>{try{const v=document.getElementById("hk-root");if(!v)return;const b=v.querySelector(".opts .opt:not([disabled])")||v.querySelector("#hk-next")||v.querySelector("#hk-go")||v.querySelector("button");b&&b.focus({preventScroll:true})}catch(_){}},30)}
+function focusFirst(){setTimeout(()=>{try{const v=document.getElementById("hk-root");if(!v)return;const b=v.querySelector(".opts .opt:not([disabled])")||v.querySelector("#hk-next")||v.querySelector("#hk-go")||v.querySelector("button");b&&b.focus({preventScroll:true})}catch(_){}},120)}   /* s126: after the screen settles, so the panel never keeps focus */
 function stats(){const h=S(),nx=h.u<RULES.length?`<div class="small muted hz-nogl">Siguiente exploit: ${Math.min(NEED,h.r[RULES[h.u-1].id]||0)}/${NEED} usos de ${E(RULES[h.u-1].en)} → ${E(RULES[h.u-1].es)} · next exploit</div>`:`<div class="small muted">Todos los exploits abiertos · all exploits unlocked</div>`;
   return`<div class="small hz-nogl">🔓 ${h.u}/${RULES.length} exploits · Descifradas: <b>${decodedN()}</b> · Ya puedes leer ~<b>${fmt(reachN())}</b> palabras<div class="small muted">Words decoded · words you can now read (estimate)</div></div>${nx}`}
 function back(){try{if(G){G=null;openScreen(menu);return}if(typeof window.HZparcheHub==="function"){window.HZparcheHub();return}toWorld()}catch(_){try{toWorld()}catch(__){}}}
@@ -184,10 +184,10 @@ function round(){css();const rd=G.set[G.i],h=S();const n=`Ronda ${G.i+1}/${SET}$
 function playL(t){try{if(t&&VM()[t])window.HZplaySeq([t])}catch(_){}}
 function feedback(rd){const ok=rd.opts[G.picked]&&rd.opts[G.picked].ok,cor=rd.opts.find(o=>o.ok).t;let why="",ex="";
   if(rd.type==="fa")why=`<div class="hk-note hz-nogl">💡 ${E(rd.f.n)}</div>`;
-  else{const r=RBY[rd.w.rule];why=`<div class="hk-note">🔧 ${E(r.why)}<div class="small muted hz-nogl">${E(rd.w.en)} → ${E(rd.w.es)} · ${E(r.whyEn)}</div></div>`;
+  else{const r=RBY[rd.w.rule];why=`<div class="hk-note">🔧 ${E(r.why)}<div class="small muted hz-nogl">${E(rd.w.en)} → ${E(rd.w.es)} · ${E(r.whyEn)}</div>${rd.w.es==="reservación"?'<div class="small">💡 En Colombia se dice más «la reserva». <span class="muted hz-nogl">In Colombia people mostly say «la reserva».</span></div>':""}</div>`;
     const L=rd.type==="oido"?{line:rd.line,tok:low(cor)}:lineFor(rd.w.es);
     if(L){const hl=E(L.line).replace(new RegExp("(^|[^A-Za-záéíóúñüÁÉÍÓÚÑÜ])("+L.tok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![A-Za-záéíóúñüÁÉÍÓÚÑÜ])","i"),"$1<b>$2</b>");
-      ex=`<div class="row" style="gap:8px;align-items:flex-start">${VM()[L.line]?`<button class="btn sm" data-hkplay="${E(L.line)}" aria-label="Play">▶</button>`:""}<div class="hk-ln">En el juego: «${hl}»</div></div>`}
+      ex=`<div class="row" style="gap:8px;align-items:flex-start">${VM()[L.line]?`<button class="btn sm" data-hkplay="${E(L.line)}" aria-label="Play">▶</button>`:""}<div class="hk-ln hz-nogl">En el juego: «${hl}»</div></div>`}
     else{const it=itemFor(rd.w.es);if(it)ex=`<div class="small muted">📘 «${E(it)}»</div>`}}
   const top=ok?`<div class="hk-pop">HACK EXITOSO${G.combo>1?` · 🔥 Aciertos x${G.combo}`:""}</div>`:`<div class="hk-soft">Casi · era «${E(cor)}»</div>`;
   const un=G.lastUnl?`<div class="hk-note">🔓 <b>¡Nuevo exploit!</b> ${E(G.lastUnl.en)} → ${E(G.lastUnl.es)} <span class="small muted hz-nogl">(${E(G.lastUnl.w[0][0])} → ${E(G.lastUnl.w[0][1])})</span>${G.lastUnl.i===4?`<div class="small">🪤 Falsos amigos activados</div>`:""}</div>`:"";

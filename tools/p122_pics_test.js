@@ -42,4 +42,8 @@ assert(g.view.innerHTML.includes("data-back")||true);
 g.st.p122.pics.seen.perro="2026-12-01";T.PM.q=["perro"];T.PM.i=0;T.PM.got=null;T.PM.opts=T.optsFor("perro");T.pick(T.PM.opts.ans);assert.strictEqual(calls.ans.pop()[3],"cold");
 /* vizFind58 wrap */
 const vz=vizFind58("sombrero vueltiao");assert(vz.pic===P["sombrero vueltiao"]);const vt=vizFind58("un tinto");assert.strictEqual(vt.es,"Tinto");assert(vt.pic===P["tinto"]);assert.strictEqual(vizFind58("hola"),null);
+/* s126: the four misleading idiom pictures are unmapped; literal words and the buddy sentence still match */
+assert.strictEqual(T.keyFor("¡Mi llave!"),null);assert.strictEqual(T.keyFor("Te lo agradezco, mi llave."),null);
+assert.strictEqual(T.keyFor("No te enojes, solo te estoy mamando gallo."),null);assert.strictEqual(T.keyFor("¡Deja de mamar gallo!"),null);assert.strictEqual(T.keyFor("Es un mamador de gallo"),null);
+assert.strictEqual(T.keyFor("Perdí la llave de la casa"),"llave");assert.strictEqual(T.keyFor("El gallo canta"),"gallo");assert.strictEqual(T.keyFor("¡Eche, mi llave!"),"¡Eche, mi llave!");
 console.log("badge:",m.badge(),"| p122_pics_test ok");

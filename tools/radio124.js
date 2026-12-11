@@ -11,7 +11,7 @@ const silence=ms=>{const n=Math.round(ms/FMS),one=Buffer.alloc(FRAME);HDR.copy(o
 const frames=file=>{const b=fs.readFileSync(file);let i=0;if(b.slice(0,3).toString()==='ID3')i=10+((b[6]&127)<<21|(b[7]&127)<<14|(b[8]&127)<<7|(b[9]&127));
   while(i<b.length&&!(b[i]===0xFF&&(b[i+1]&0xE0)===0xE0))i++;const h=b.slice(i,i+4).toString('hex');
   if(!/^fffb90[c-f]/.test(h)&&!/^fffb92[c-f]/.test(h))throw new Error(file+': unexpected format '+h);return b.slice(i)};
-const WEEK={1:'Semana 1 - Oído y yo',2:'Semana 2 - Pregunta de vuelta',3:'Semana 3 - Ayer y mañana',4:'Semana 4 - Italia'};
+const WEEK={1:'Semana 1 - Oído y yo',2:'Semana 2 - Devuelve la pregunta',3:'Semana 3 - Ayer y mañana',4:'Semana 4 - Italia'};
 const items=Object.entries(M).map(([t,e])=>({t,...e})).sort((a,b)=>a.day-b.day||a.file.localeCompare(b.file));
 const all=[];const lists={};
 for(const w of [1,2,3,4]){const L=items.filter(x=>x.week===w);if(!L.length)continue;const parts=[silence(1000)];

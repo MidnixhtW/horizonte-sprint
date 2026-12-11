@@ -16,7 +16,7 @@ rep("const m = window.HZPS ? { A: ['✕', 'a']",
   "const m = window.HZDECK ? { A: ['A', 'a'], B: ['B', 'b'], X: ['X', 'x'], Y: ['Y', 'y'], LB: ['L1', 'sh'], RB: ['R1', 'sh'], LT: ['L2', 'sh'], RT: ['R2', 'sh'], Menu: ['☰', 'sh'], View: ['⧉', 'sh'], LS: ['L3', ''], RS: ['R3', ''], DP: ['✚', ''] } : window.HZPS ? { A: ['✕', 'a']");
 rep('<h3>Xbox controller</h3>', "<h3>${window.HZDECK ? 'Steam Deck' : window.HZPS ? 'PlayStation controller' : 'Xbox controller'}</h3>");
 rep("${row(GLY.LS + ' click', 'Show the English line (from ILR 1+)')}${row(GLY.LS + ' click', 'Run on or off')}",
-  "${row(GLY.LS + ' click', 'Run on or off (walking); English line (in dialogue, from ILR 1+)')}");
+  "${row(GLY.LS + ' click', 'Run on or off (walking); English line (in dialogue, from Etapa 3)')}");
 rep("${row(GLY.Menu, 'Run (bosses ask twice)')}${row(GLY.View, 'This help')}</table></div>`;",
   "${row(GLY.Menu, 'Run (bosses ask twice)')}${row(GLY.View, 'This help')}</table>" +
   "<h4>Las Tierras</h4><table>${row(GLY.Menu, 'Then pick ⚔ Las Tierras in the menu')}${row(GLY.DP + ' ' + GLY.A, 'Pick a place or a path')}${row(GLY.A + ' ' + GLY.B + ' ' + GLY.X + ' ' + GLY.Y, 'Answer 1, 2, 3, 4')}${row(GLY.LB, 'Hear it again')}${row(GLY.RB, 'Slower')}${row(GLY.LT, 'Tinto')}${row(GLY.Menu, 'Salir (flee)')}${row(GLY.B, 'Back to the map (outside a fight)')}</table>" +

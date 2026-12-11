@@ -14,7 +14,7 @@ window.HZnext=function(){
       try{navRefresh()}catch(_){}
       if(typeof navPath!=="undefined"&&navPath&&navPath.length){
         autoWalk=true;try{updHud()}catch(_){}
-        if(!was)try{toast("🧭 Te llevo: pulsa cualquier flecha para parar · Walking you there; press any arrow to stop")}catch(_){}
+        if(!was)try{toast("🧭 Te llevo: toca cualquier flecha para parar · Walking you there; press any arrow to stop")}catch(_){}
         autoStep()}}
   }catch(_){}
   return r};

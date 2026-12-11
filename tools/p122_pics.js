@@ -23,9 +23,12 @@ const S=()=>{st.p122=st.p122||{};const p=st.p122.pics=st.p122.pics||{};p.seen=p.
 let IDX=null;
 function idx(){const ks=keys();if(IDX&&IDX.n===ks.length)return IDX;
   IDX={n:ks.length,list:ks.map(k=>[k,NORM(k)]).sort((a,b)=>b[1].length-a[1].length),cache:new Map()};return IDX}
+/* s126: idioms never get the literal picture (no picture beats a wrong one): «mi llave» = buddy, not a door key;
+   «mamar gallo» = to tease, not a rooster. The «¡Eche, mi llave!» sentence picture still matches (longer keys win first). */
+const IDIOM={llave:/ mi llave /,gallo:/ mam[a-z]* (de )?gallo /};
 function keyFor(text){const I=idx(),n=" "+NORM(text)+" ";if(n.trim()==="")return null;
   if(I.cache.has(n))return I.cache.get(n);let hit=null;
-  for(const [k,nk] of I.list){if(n.indexOf(" "+nk+" ")>=0){hit=k;break}}
+  for(const [k,nk] of I.list){if(IDIOM[nk]&&IDIOM[nk].test(n))continue;if(n.indexOf(" "+nk+" ")>=0){hit=k;break}}
   if(I.cache.size>800)I.cache.clear();I.cache.set(n,hit);return hit}
 window.HZpicFor=function(text){const k=keyFor(text);return k?PICS()[k]:null};
 window.HZpicKey123=keyFor;

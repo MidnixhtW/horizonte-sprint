@@ -86,7 +86,7 @@ const DT_GL={ /* English gists for clue lines (shown small, under the Spanish) *
    t = prediction targets {line:{sit (one short English sub-line), miss:[two Spanish near-misses], why}} */
 const DT_FAM=[
  {id:"regala",pre:["Disculpe, ¿me trae la cuenta, por favor?","¡Qué bien! ¿Me vende una mojarra para el almuerzo?","Buenas tardes, padre. ¿Me da la bendición?"],es:"¿Me regala…?",pillar:"calle",L:1,re:/¿(?:[^¿?]*\s)?me (?:regala|da|trae|vende|repite|lleva|hace)\b[^?]*\?/i,hl:/¿?\b[Mm]e (?:regala|da|trae|vende|repite|lleva|hace)\b/g,
-  trick:"Ask the favor, not the order: <b>¿Me regala…?</b> literally means “will you gift me…?”, but on the coast it just means “can I get…?”. Same shape for any favor: <b>¿Me trae…? ¿Me repite…? ¿Me da…?</b>",
+  trick:"Ask the favor, not the order: <b>¿Me regala…?</b> literally means “will you gift me…?”, but in Colombia it just means “can I get…?”. Same shape for any favor: <b>¿Me trae…? ¿Me repite…? ¿Me da…?</b>",
   t:{"Buenas. ¿Me regala un tinto, por favor?":{sit:"Morning at the kiosco. Order a coffee like a local.",miss:["Buenas. ¿Te regalo un tinto, por favor?","Buenas. ¿Yo regalo un tinto, por favor?"],why:"«Te regalo» offers HIM a coffee. «¿Me regala…?» asks for one."},
      "Qué pena, no le entendí. ¿Me repite más despacio?":{sit:"Doña Bendición talks too fast. Ask her to say it again, slower.",miss:["Qué pena, no le entendí. ¿Le repito más despacio?","Qué pena, no le entendí. ¿Me repito más despacio?"],why:"«¿Le repito?» offers to repeat it yourself. «¿Me repite…?» asks her to."}}},
  {id:"provoca",es:"¿Le provoca…?",pillar:"calle",L:1,re:/provoca/i,hl:/\b(?:[Mm]e |[Tt]e |[Ll]es? |[Nn]os |[Qq]u[eé] (?:le |les )?)?provocan?\b/g,
@@ -95,8 +95,8 @@ const DT_FAM=[
      "¡Claro que me provoca! Avíseme cuando vaya y me apunto.":{sit:"A friend invites you fishing. You're totally up for it.",miss:["¡Claro que provoco! Avíseme cuando vaya y me apunto.","¡Claro que yo provoca! Avíseme cuando vaya y me apunto."],why:"The plan tempts YOU: «me provoca». «Provoco» means you're the one tempting."}}},
  {id:"queda",es:"¿Dónde queda…?",pillar:"reflejo",L:1,re:/d[oó]nde queda|\bqueda (?:cerc|cerqu|lej|ah[ií]|all[aá]|aqu[ií])/i,hl:/(?:[Dd][oó]nde )?queda(?: cerquita)?/g,
   trick:"Places don't just “are” — they <b>quedan</b>. <b>¿Dónde queda el baño?</b> = where is the bathroom (located)? The answer uses it too: <b>queda cerquita</b>.",
-  t:{"Listo, aquí tiene. ¿Y dónde queda el baño?":{sit:"You pay at the stall, then you really need the bathroom.",miss:["Listo, aquí tiene. ¿Y dónde es el baño?","Listo, aquí tiene. ¿Y qué queda el baño?"],why:"«¿Dónde es?» asks where an event happens. For a place: «¿dónde queda?»."},
-     "Sí, ¿dónde queda la playa?":{sit:"A guide pitches a tour. You only want to know where the beach is.",miss:["Sí, ¿dónde es la playa?","Sí, ¿cuándo queda la playa?"],why:"Location of a place = «¿dónde queda…?». «¿Cuándo?» is when."}}},
+  t:{"Listo, aquí tiene. ¿Y dónde queda el baño?":{sit:"You pay at the stall, then you really need the bathroom.",miss:["Listo, aquí tiene. ¿Y cuándo queda el baño?","Listo, aquí tiene. ¿Y qué queda el baño?"],why:"«¿Cuándo?» asks when, and «¿qué?» asks what. For where a place is: «¿dónde queda?» (Colombians also say «¿dónde es el baño?»)."},
+     "Sí, ¿dónde queda la playa?":{sit:"A guide pitches a tour. You only want to know where the beach is.",miss:["Sí, ¿cómo queda la playa?","Sí, ¿cuándo queda la playa?"],why:"Location of a place = «¿dónde queda…?». «¿Cómo?» is how, «¿cuándo?» is when."}}},
  {id:"pena",pre:["Qué pena con usted, señor, me equivoqué. ¿Me lleva a Manga? Le pago la diferencia.","¿Perdón? No entendí.","Disculpe, ¿cómo dice?"],es:"Qué pena…",pillar:"calle",L:1,re:/qu[eé] pena|^disculpe\b|^¿?perd[oó]n\b/i,hl:/[Qq]u[eé] pena(?: con usted)?|[Dd]isculpe|[Pp]erd[oó]n/g,
   trick:"Colombians rarely say “lo siento” for small slips. They say <b>Qué pena</b> (“how embarrassing”) — <b>Qué pena con usted</b> for extra polite. <b>Disculpe / Perdón</b> to get attention.",
   t:{"Uy, qué pena, se me olvidó la plata.":{sit:"You reach for your wallet at the stall... it isn't there. Apologize.",miss:["Uy, qué penas, se me olvidó la plata.","Uy, qué pan, se me olvidó la plata."],why:"It's a fixed phrase: «qué pena», always singular."},
@@ -132,7 +132,7 @@ const DT_FAM=[
   t:{"¡Todo bien, mi llave! ¿Y tú qué?":{sit:"A friend greets you with «¡Quiubo!». Answer like a local.",miss:["¡Todo bien, mi llavero! ¿Y tú qué?","¡Todo bien, su llave! ¿Y tú qué?"],why:"It's «mi llave» exactly. A «llavero» is a keychain."},
      "¡De una, mi llave! ¿A qué hora?":{sit:"Your cuñado invites you to the beach. You're in.",miss:["¡De dos, mi llave! ¿A qué hora?","¡De una, mi llavero! ¿A qué hora?"],why:"«¡De una!» = right away, count me in. «De dos» means nothing."}}}
 ];
-const DT_END=["Caso cerrado. El café sigue calientico.","El patrón confesó todo. Sin abogado.","Otro misterio resuelto. Sherlock, pero con guayabera.","Archivado. La calle ya no tiene secretos para usted.","Caso cerrado. Rina estaría orgullosa.","El sospechoso habló. En costeño, claro.","Misterio resuelto. Tómese un tintico, detective."];
+const DT_END=["Caso cerrado. El café sigue calientico.","La regla confesó todo. Sin abogado.","Otro misterio resuelto. Sherlock, pero con guayabera.","Archivado. La calle ya no tiene secretos para ti.","Caso cerrado. Rina estaría orgullosa.","El sospechoso habló. En costeño, claro.","Misterio resuelto. Tómate un tintico, detective."];
 const DT_ENDen=["Case closed. The coffee's still hot.","The pattern confessed everything.","Another mystery solved. Sherlock in a guayabera.","Filed. The street keeps no secrets from you.","Case closed. Rina would be proud.","The suspect talked. In Costeño, of course.","Mystery solved. Grab a coffee, detective."];
 
 /* ---------- helpers ---------- */
@@ -175,7 +175,7 @@ const css=`<style>.dt-hl{background:rgba(255,214,102,.28);color:inherit;border-b
 .dt-card{border:2px solid #ffd666;border-radius:8px;padding:10px 12px}.dt-file{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
 .dt-sit{font-size:15px;opacity:.85}</style>`;
 function head(title,back){return css+`<div class="stack e108" id="dt-root"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="dtBack" data-back="1" data-myv="1">◀ Volver</button></div>`}
-function focus1(sel){setTimeout(()=>{try{const b=view.querySelector(sel)||view.querySelector("#dt-root .opts .opt,#dt-root .btn.gold");if(b)b.focus()}catch(_){}},40)}
+function focus1(sel){setTimeout(()=>{try{const b=view.querySelector(sel)||view.querySelector("#dt-root .opts .opt,#dt-root .btn.gold");if(b)b.focus()}catch(_){}},120)}
 function goHub(){try{if(typeof window.HZparcheHub==="function")return window.HZparcheHub()}catch(_){}toWorld()}
 
 function board(){const d=S(),cs=cases(),due=coldDue();
@@ -210,9 +210,9 @@ function caseView(){const c=CUR;if(!c)return board();const no=String(c.no).padSt
     if(!S().hits[c.id]){S().hits[c.id]=1;sv();setTimeout(playClues,350)}
     focus1("#dtGo");return}
   if(PH==="predict"){const os=opts(c,line);
-    h+=`<div class="lbl">${MODE==="cold"?"¿Se acuerda del patrón?":"Nueva escena · ¿qué dice?"}</div><div class="dt-sit hz-nogl">🎬 ${E(T.sit)}</div>`;
+    h+=`<div class="lbl">${MODE==="cold"?"¿Te acuerdas de la regla?":"Nueva escena · ¿qué dice?"}</div><div class="dt-sit hz-nogl">🎬 ${E(T.sit)}</div>`;
     h+=`<div class="opts">`+os.map((o,i)=>`<button class="opt" data-o="${i}" data-myv="1"><span class="k">${"ABC"[i]}</span><span class="c108">${E(o.t)}</span></button>`).join("")+`</div>`;
-    if(MODE==="case")h+=`<button class="btn sm" id="dtRe" data-myv="1">◀ Ver la evidencia otra vez</button>`;
+    if(MODE==="case")h+=`<button class="btn sm" id="dtRe" data-myv="1">🔁 Ver la evidencia otra vez</button>`;
     h+=`</div></div>`;view.innerHTML=h;T0=Date.now();
     view.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pick(os[+b.dataset.o],os));
     const r=view.querySelector("#dtRe");if(r)r.onclick=()=>{PH="clues";caseView()};

@@ -16,7 +16,7 @@ const FN_F=["Yeimy","Edith","Yurleidis","Marlenis","Dayana","Yaneth","Leidy","Sh
 const FN_M=["Wilmer","Jhon Jairo","Wilfran","Duván","Anderson","Edwin","Jader","Eliécer","Rafael","Hernán","Yeison","Brayan","Ómar","Samir","Jaime","Cheo","Eder","Elkin","Fidel","Gustavo","Heriberto","Ismael","Kevin","Leonel","Nelson","Orlando","Pedro","Rubén","Yeferson","Aldemar"];
 const NK_M=["el Mono","el Flaco","el Gordo","el Pelao","el Negro","el Mello","el Cachaco","el Gato","el Pescao","el Tigre","el Chato"];
 const NK_F=["la Chula","la Flaca","la Negra","la Mona","la Gorda","la Pelá","la Chiqui","la Mami","la Reina","la Gata"];
-const BARRIOS=[["Getsemaní","#e9a23b"],["Manga","#5aa6c9"],["Bocagrande","#6fbf8f"],["La Boquilla","#d9774a"],["Torices","#b07ac9"],["El Pozón","#c9b24a"],["San Diego","#e27a8a"],["Crespo","#7fa6e0"],["Chambacú","#8fc46a"],["Olaya Herrera","#d98a5a"]];
+const BARRIOS=[["Getsemaní","#e9a23b"],["Manga","#5aa6c9"],["Bocagrande","#6fbf8f"],["La Boquilla","#d9774a"],["Torices","#b07ac9"],["El Pozón","#c9b24a"],["San Diego","#e27a8a"],["Crespo","#7fa6e0"],["Pie de la Popa","#8fc46a"],["Olaya Herrera","#d98a5a"]];
 /* ---------- data: personalities (o = openers: npc, en, best, alt, off, why) ---------- */
 const PERS={
  mamador:{m:"Mamador de gallo",f:"Mamadora de gallo",en:"Teaser",jobs:null,top:["junior","calor","musica","fiesta"],
@@ -29,7 +29,7 @@ const PERS={
  chismosa:{m:"Chismoso",f:"Chismosa",en:"Gossip",jobs:null,top:["chisme","familia","perro","fiesta"],
   pre:[["Psst, ven acá.","Psst, come here."],["Hablando bajito...","Whispering..."]],
   tag:[["Y de pasadita te cuento algo.","And by the way, let me tell you something."]],
-  frases:[["Pueblo chiquito, infierno grande.","Small town, big gossip."],["Ojos que no ven, boca que cuenta.","Eyes that don't see, a mouth that tells."]],catch:["Pero no digas que yo te dije.","¡Eso me lo contaron anoche!"],
+  frases:[["Pueblo chiquito, infierno grande.","Small town, big gossip."],["Ojos que no ven, corazón que no siente.","Out of sight, out of mind."]],catch:["Pero no digas que yo te dije.","¡Eso me lo contaron anoche!"],
   rx:{fit:[["Ay, sí, tú sí me entiendes, mi vale.","Oh yes, you really get me, my friend."],["Eso, eso, así me gusta.","That's it, I like that."]],off:[["Mmm, bueno, pero baja la voz, que nos oyen.","Mmm, ok, but lower your voice, they'll hear us."],["Ay, no entendí, pero sigo contándote.","Oh, I didn't get it, but I'll keep telling you."]]},
   o:[["Psst, ven acá. ¿Ya te contaron lo que pasó en {b}?","Psst, come here. Did they tell you what happened in {b}?","No, cuéntame, que yo no sé nada.","Ay, no, ¿qué pasó? Dime.","Yo tengo que irme a comprar mi pasaje.","A non sequitur kills the gossip: ask for more."],
      ["Qué bueno verte. Ven, que tengo un chisme calientico.","So good to see you. Come, I have a hot piece of gossip.","Ajá, cuéntame, que ya me dio curiosidad.","Ay, dime ya, que me muero de la intriga.","No me interesa su vida, señora.","Gossip is a gift: show interest."]]},
@@ -38,7 +38,7 @@ const PERS={
   tag:[["Y recuerda: lo bueno llega con calma.","And remember: good things come slowly."]],
   frases:[["Con calma y con sabor.","With calm and with flavor."],["El mar no tiene afán.","The sea is in no hurry."]],catch:["Así es la vida, mi llave.","Todo pasa, todo llega."],
   rx:{fit:[["Eso mismo pienso yo. Tienes buen oído.","That's just what I think. You have a good ear."],["Mira qué sabio, y tan joven.","Look how wise, and so young."]],off:[["Hmm, es una forma de verlo.","Hmm, that's one way to see it."],["La vida da muchas vueltas, ya lo entenderás.","Life makes many turns, you'll understand."]]},
-  o:[["Mire, mi llave: el que no madruga a la sombra, se achicharra al sol.","Look, buddy: who doesn't rise early to the shade, fries in the sun.","Qué verdad tan grande, eso lo voy a anotar.","Ajá, tiene razón. ¿Y eso quién lo dijo?","¿Cuánto cuesta un jugo de corozo?","Answer the thought before you change the subject."],
+  o:[["Mire, mi llave, como digo yo: el que no madruga a la sombra, se achicharra al sol.","Look, buddy, as I always say: who doesn't get to the shade early fries in the sun.","Qué verdad tan grande, eso lo voy a anotar.","Ajá, tiene razón. ¿Y eso quién lo dijo?","¿Cuánto cuesta un jugo de corozo?","Answer the thought before you change the subject."],
      ["La vida en {b} es como el mar: unos días suave, otros días bravo.","Life in {b} is like the sea: some days calm, some rough.","Cierto, y hoy parece que está suave, ¿no?","Uy, qué bonito dicho. Ahí uno aprende.","Jajaja, yo no entiendo, mejor me voy.","Walking off from a wise remark is rude: nod and add a thought."]]},
  enamoradizo:{m:"Enamoradizo",f:"Enamoradiza",en:"Hopeless romantic",jobs:null,top:["musica","fiesta","comida","familia"],
   pre:[["Ay, qué lindo día.","Aww, what a lovely day."],["Con el corazón contento...","With a happy heart..."]],
@@ -57,14 +57,14 @@ const PERS={
  rolo:{m:"Rolo turista",f:"Rola turista",en:"Bogotá tourist",jobs:["turista"],top:["direcc","precio","ahorita","calor"],
   pre:[["Con permiso.","Excuse me."],["Listo, perfecto.","Okay, perfect."]],
   tag:[["Muy amable, de verdad.","Very kind, truly."]],
-  frases:[["¿Cómo así?","How so? (Bogotá surprise)"],["Con mucho gusto.","With great pleasure."]],catch:["Listo, perfecto.","¿Cómo así?"],
+  frases:[["¡Uy, qué boleta!","Oh, how embarrassing! (Bogotá)"],["Con mucho gusto.","With great pleasure."]],catch:["Listo, perfecto.","¡Uy, qué boleta!"],
   rx:{fit:[["Perfecto, muchas gracias, qué amable.","Perfect, thank you, how kind."],["Listo, entendí, muy bien.","Okay, got it, very good."]],off:[["Mmm, no sé si entendí, pero gracias.","Mmm, not sure I got it, but thanks."],["¿Cómo así? Bueno, no importa.","How so? Well, never mind."]]},
   o:[["Buenas tardes. Disculpe, ¿usted sabe cómo llegar a la Torre del Reloj?","Good afternoon. Excuse me, do you know how to get to the Clock Tower?","Claro, siga derecho y ahí la ve, es imposible perderse.","Con gusto, camine por aquí hasta la plaza.","No sé, no hablo con extraños.","A courteous visitor gets a courteous answer."],
-     ["Hola, buenas. Qué ciudad tan hermosa, ¿cierto? ¿Usted vive acá?","Hello. What a beautiful city, right? Do you live here?","Sí, vivo aquí en {b}, y usted sea bienvenido.","Ajá, aquí nací y aquí me quedo.","Mejor hablemos otro día, que ahorita no tengo tiempo.","A friendly question deserves a friendly answer."]]},
+     ["Hola, buenas. Qué ciudad tan hermosa, ¿cierto? ¿Usted vive acá?","Hello. What a beautiful city, right? Do you live here?","Sí, vivo aquí en {b}. ¡Bienvenido!","Ajá, aquí nací y aquí me quedo.","Mejor hablemos otro día, que ahorita no tengo tiempo.","A friendly question deserves a friendly answer."]]},
  abuela:{m:"Abuelo dulce",f:"Abuela dulce",en:"Sweet grandma",jobs:["abuela"],top:["familia","comida","lluvia","perro"],
   pre:[["Ay, mi amor.","Oh, my dear."],["Dios te bendiga.","God bless you."]],
   tag:[["Y llévate esto, que no cuesta nada.","And take this, it costs nothing."]],
-  frases:[["Dios aprieta pero no ahorca.","God squeezes but doesn't strangle."],["En esta casa siempre hay un plato más.","In this house there is always one more plate."],["Más vale tarde que nunca.","Better late than never."]],catch:["Dios te bendiga, mi amor.","Come, que está calientico."],
+  frases:[["Dios aprieta pero no ahorca.","God tests you, but never past what you can bear."],["En esta casa siempre hay un plato más.","In this house there is always one more plate."],["Más vale tarde que nunca.","Better late than never."]],catch:["Dios te bendiga, mi amor.","Come, que está calientico."],
   rx:{fit:[["Ay, qué educación tan bonita, Dios te bendiga.","Oh, such lovely manners, God bless you."],["Eso es, mi amor, así se habla.","That's it, my dear, that's how you talk."]],off:[["Ay, mi amor, bueno, no pasa nada.","Oh, my dear, well, it's nothing."],["Jajaja, qué ocurrencias, pero te quiero igual.","Hahaha, such ideas, but I love you anyway."]]},
   o:[["Ay, mi amor, ven, siéntate un ratico. ¿Ya almorzaste?","Oh my dear, come, sit a while. Did you have lunch?","Todavía no, ¿qué hay de comer?","Sí, señora, ya almorcé, muchas gracias.","No pienso comer nada, déjeme en paz.","Warmth from a grandma is answered with warmth."],
      ["Que Dios te bendiga, mi amor. ¿Cómo amaneciste hoy?","God bless you, my love. How did you wake up today?","Bien, gracias a Dios, ¿y usted cómo amaneció?","Amanecí con mucha hambre, seño.","Mal, y no me pregunte más.","Asking back how they are is basic courtesy."]]}
@@ -77,13 +77,13 @@ const JOBS=[
  J("mototaxista","🛵","mototaxista","mototaxista",[20,55],"te lleva gratis","a free ride toward your goal"),
  J("lotero","🎟","lotero","lotera",[35,70],"te regala un billete del chance","hands you a free chance ticket"),
  J("pescador","🎣","pescador","pescadora",[22,70],"hace trueque de palabras de pescado","fish-word trade"),
- J("champetero","🎧","DJ champetero","DJ champetera",[18,45],"pone música y te da un bonus de XP","a party moment with an XP bonus"),
+ J("champetero","🎧","picotero","picotera",[18,45],"pone música y te da un bonus de XP","a party moment with an XP bonus"),
  J("raspao","🍧","vendedor de raspao","vendedora de raspao",[18,60],"te da un raspao con bonus de XP","a shaved ice with an XP buff"),
  J("abuela","👵","abuelo en la terraza","abuela en la terraza",[62,85],"te enseña una frase de la casa","teaches a house phrase",{fOnly:1}),
  J("estudiante","🎒","estudiante","estudiante",[16,24],"te da una pista de patrón (como en Detective)","a pattern hint, Detective style"),
  J("policia","👮","policía turístico","policía turística",[24,50],"te da direcciones y una mini lección de «usted»","directions and a mini «usted» lesson"),
  J("minutos","📱","vendedor de minutos","vendedora de minutos",[18,50],"te deja «llamar» a Emily","lets you «call» Emily for encouragement"),
- J("peluquero","💈","peluquero","peluquera",[22,60],"te cuenta un chisme y te da un gorro nuevo","a gossip plus a new hat"),
+ J("peluquero","💈","peluquero","peluquera",[22,60],"te cuenta un chisme y te regala algo pa' la cabeza","a gossip plus a new hat or cap"),
  J("tendero","🏪","tendero","tendera",[30,70],"te da la ñapa","gives you the ñapa (a little extra)"),
  J("cochero","🐴","cochero","cochera",[25,65],"te hace un paseo con dato de la ciudad","a carriage tour with a city fact"),
  J("guia","🏰","guía de la muralla","guía de la muralla",[20,55],"te cuenta la historia de la muralla","tells you the wall's history"),
@@ -109,11 +109,11 @@ const TOPICS={
   [["¿Viste el partido del Junior anoche? Lo' pelao' todavía están bravos.","Did you see the Junior game last night? The guys are still mad.","No lo vi completo, pero me dijeron que estuvo duro.","Sí lo vi, ¡qué sufrimiento, mi llave!","No me interesa el fútbol, qué aburrimiento."],
    ["Este domingo juega el Junior y yo ya tengo la camiseta lista. ¿Y tú, con quién vas?","This Sunday Junior plays and my shirt is ready. And you, who do you root for?","Voy con el Junior, claro, ¡ahora soy tiburón!","Con el Junior, mi llave, para no quedar mal.","Yo voy con el que gane, no me importa."]],
   [["Dicen que el técnico no sabe ni qué hacer. ¿Tú qué piensas?","They say the coach doesn't even know what to do. What do you think?","Yo creo que el equipo necesita un buen delantero.","Pues, a mí me parece que juegan bonito, pero les falta gol.","Yo pienso que hoy va a llover en Madrid."],
-   ["Mi hijo dice que el Junior le gana a {r} fácil. Yo no sé, ¿tú qué crees?","My son says Junior beats {r} easily. I don't know, what do you think?","Fácil no, pero el Junior juega mejor en casa.","Ajá, ojalá, pero ese partido va a estar cuadrado.","No sé quién es {r}, ni me interesa."]],
+   ["Mi hijo dice que el Junior le gana a {r} fácil. Yo no sé, ¿tú qué crees?","My son says Junior beats {r} easily. I don't know, what do you think?","Fácil no, pero el Junior juega mejor en casa.","Ajá, ojalá, pero ese partido va a estar parejo.","No sé quién es {r}, ni me interesa."]],
   [["Bueno, el domingo lo vemos juntos en la tienda, con una fría. ¿Te animas?","Well, Sunday we watch it together at the shop, with a cold drink. Are you in?","¡Claro, me animo! ¿A qué hora empieza?","Listo, ahí nos vemos, mi llave.","No, gracias, yo con ustedes no me siento."],
    ["Cuando juega el Junior, la calle se llena de gente con camiseta. ¿Tú tienes camiseta?","When Junior plays, the street fills with people in shirts. Do you have a shirt?","Todavía no, ¿dónde puedo comprar una buena?","Sí, me la regaló un amigo, mi vale.","No uso camisetas, eso es para niños."]]]},
  precio:{ic:"💸",es:"el precio de las cosas",w:"Prices are a chat, not a fight: haggle with a smile.",t:[
-  [["Mi llave, todo está carísimo: una bolsa de agua me cuesta {p} pesos.","Buddy, everything is so expensive: a bag of water costs me {p} pesos.","Uy, sí, todo está por las nubes, qué pena.","¿{p} pesos por una bolsa de agua? ¡No joda!","Eso es barato, qué exagerado usted."],
+  [["Mi llave, todo está carísimo: una bolsa de agua ya me cuesta dos mil pesos.","Buddy, everything is so expensive: a bag of water costs me two thousand pesos now.","Uy, sí, todo está por las nubes, qué pena.","¿Dos mil pesos por una bolsa de agua? ¡No joda!","Eso es barato, qué exagerado usted."],
    ["Ajá, ¿y tú cuánto pagaste por esa gorra? Se ve cara.","So how much did you pay for that cap? It looks pricey.","Pagué {p} pesos, pero creo que me engañaron.","Fue un regalo, mi llave, no pagué nada.","¿Usted siempre mira lo que pagan los demás?"]],
   [["Si compras dos, te hago el precio de {p} pesos. A la orden.","If you buy two, I'll give you the price of {p} pesos. At your service.","Listo, deme dos, por favor.","¿Me puede hacer un descuentico, mi vale?","Eso es una estafa, yo no compro nada aquí."],
    ["Para ti, que eres de la casa, te lo dejo en {p} pesos, y no se habla más.","For you, who are family, I'll leave it at {p} pesos, no more talk.","Gracias, qué amable, eso sí me conviene.","Ajá, trato hecho, usted sí es buena gente.","Le doy la mitad y se queda callado."]],
@@ -127,19 +127,19 @@ const TOPICS={
   [["Bueno, ya te conté demasiado. Esto queda entre tú y yo, ¿cierto?","Well, I told you too much. This stays between you and me, right?","Cierto, entre tú y yo, te lo prometo.","Descuida, que yo soy una tumba.","Ya se lo conté a tres personas, mi vale."],
    ["Si te enteras de algo nuevo, ven y me cuentas, ¿sí? Yo estoy aquí todos los días.","If you learn something new, come tell me, ok? I'm here every day.","Claro, apenas me entere, vengo y te cuento.","Listo, trato hecho, nos vemos por aquí.","Yo no vengo a chismear, yo vengo a trabajar."]]]},
  direcc:{ic:"🧭",es:"cómo llegar",w:"Giving directions kindly (and slowly) is a point of pride.",t:[
-  [["Si vas al mercado de Bazurto, coge un bus y bájate donde veas mucha gente, ¿me entiendes?","If you go to Bazurto market, take a bus and get off where you see lots of people, got it?","Entendí, un bus y bajarme donde haya mucha gente.","Más o menos, ¿puede repetirlo más despacio, por favor?","Yo no cojo buses, qué asco."],
+  [["Si vas al mercado de Bazurto, coge una buseta y bájate donde veas mucha gente, ¿me entiendes?","If you go to Bazurto market, take a minibus (buseta) and get off where you see lots of people, got it?","Entendí, una buseta y bajarme donde haya mucha gente.","Más o menos, ¿puede repetirlo más despacio, por favor?","Yo no cojo busetas, qué asco."],
    ["Si buscas la muralla, sigue derecho y dobla a la derecha en la plaza, ¿entendiste?","If you look for the wall, go straight and turn right at the plaza, understood?","Entendí: derecho y a la derecha en la plaza.","Más o menos, ¿me lo repite, por favor?","No, usted explica muy mal, mejor pregunto en otro lado."]],
   [["Y ojo con el sol, que a esta hora pica fuerte. Llévate una gorra.","And watch the sun, it stings at this hour. Take a cap.","Gracias por el consejo, ahora me compro una.","Ajá, ¿y dónde venden gorras por aquí?","¿Y a usted quién le pidió consejos?"],
    ["Si te pierdes, pregunta por el Parque de Bolívar, todos saben dónde queda.","If you get lost, ask for Parque de Bolívar, everyone knows it.","Perfecto, ya me lo anoté, muchas gracias.","Ajá, si me pierdo le pregunto a cualquiera.","Yo nunca me pierdo, no necesito ayuda."]],
   [["¿Quieres que te acompañe hasta la esquina? Me queda de paso.","Want me to walk you to the corner? It's on my way.","Sí, por favor, se lo agradezco mucho.","No se preocupe, ya sé el camino, gracias.","Mejor no, usted se ve sospechoso."],
-   ["Listo, entonces a la orden. Y si no encuentras, ¡me gritas! Yo ando por {b}.","Okay, at your service. And if you can't find it, shout! I'm around {b}.","Gracias, así lo hago, ¡hasta luego!","Qué amable, si me pierdo la busco.","¿Y usted por qué me sigue gritando?"]]]},
+   ["Listo, entonces a la orden. Y si no lo encuentras, ¡me pegas un grito! Yo ando por {b}.","Okay, at your service. And if you can't find it, give me a shout! I'm around {b}.","Gracias, así lo hago, ¡hasta luego!","Qué amable, si me pierdo la busco.","¿Y usted por qué me sigue gritando?"]]]},
  comida:{ic:"🥘",es:"la comida",w:"Accepting food warmly is accepting the person.",t:[
   [["Tengo hambre, mi llave. ¿Tú ya probaste {c}? Aquí lo hacen buenísimo.","I'm hungry, buddy. Have you tried {c}? They make it great here.","Todavía no, pero con ese entusiasmo, quiero probarlo.","Sí, ya lo probé y me encantó, qué rico.","Yo no como comida de la calle, qué asco."],
    ["Huele a fritanga desde aquí. ¿Te provoca {c}?","Smells like fried food from here. Do you feel like {c}?","Sí, me provoca, ¿cuánto cuesta?","Ajá, vamos, que ya se me hizo agua la boca.","No gracias, yo solo como en restaurantes caros."]],
-  [["¿Lo quieres con todo o sencillito? Aquí se lo ponemos como usted diga.","Do you want it with everything or plain? We make it however you say.","Con todo, por favor, que hoy tengo mucha hambre.","Sencillito, no más, que el calor me quita el apetito.","Prefiero un sándwich de microondas."],
+  [["¿Lo quiere con todo o sencillito? Aquí se lo ponemos como usted diga.","Do you want it with everything or plain? We make it however you say.","Con todo, por favor, que hoy tengo mucha hambre.","Sencillito, no más, que el calor me quita el apetito.","Prefiero un sándwich de microondas."],
    ["Ten cuidado, que viene calientico. ¿Le echamos ají o lo dejamos así?","Careful, it's hot. Add hot sauce or leave it as is?","Con ají, por favor, pero poquito.","Sin ají, gracias, que yo soy flojo con el picante.","Mejor deme la cuenta de una vez, qué demora."]],
   [["¿Y para tomar? Tenemos jugo de corozo, limonada y agua de panela.","And to drink? We have corozo juice, lemonade and panela water.","Un jugo de corozo, por favor, bien frío.","Una limonada, gracias, que el calor está fuerte.","¿Eso es todo lo que tienen? Qué pobreza."],
-   ["Aquí tienes. Que te aproveche, mi vale. Y si te gustó, vuelve.","Here you go. Enjoy, my friend. And if you liked it, come back.","Gracias, qué rico, seguro que vuelvo.","Qué buena pinta, buen provecho para todos.","Esto no se ve bueno, yo no lo pedí así."]]]},
+   ["Aquí tiene. ¡Buen provecho, mi vale! Y si le gustó, vuelva.","Here you go. Enjoy, my friend! And if you liked it, come back.","Gracias, qué rico, seguro que vuelvo.","Qué buena pinta, buen provecho para todos.","Esto no se ve bueno, yo no lo pedí así."]]]},
  musica:{ic:"🎶",es:"la música",w:"Music is love here: never call it noise.",t:[
   [["¿Escuchas eso? Es champeta, mi llave. Aquí se baila hasta en el bus.","Hear that? It's champeta, buddy. Here people dance even on the bus.","Sí, qué buen ritmo, me dan ganas de bailar.","Ajá, me encanta, ¿quién la canta?","Qué ruido tan feo, ¿pueden bajarle?"],
    ["Ahorita en la plaza van a tocar vallenato. ¿Tú qué música te gusta?","Soon in the plaza they play vallenato. What music do you like?","Me gusta de todo un poco, pero la champeta me encanta.","Me gusta el vallenato, es muy bonito.","La música de aquí no se entiende, me da dolor de cabeza."]],
@@ -150,10 +150,10 @@ const TOPICS={
  familia:{ic:"👨‍👩‍👧",es:"la familia",w:"Family talk is warm: answer with warmth and thanks.",t:[
   [["Mi mamá siempre dice que uno no puede salir sin almorzar. ¿Tú ya almorzaste?","My mom always says you can't go out without lunch. Did you have lunch?","Sí, ya almorcé, gracias, ¿y tú?","Todavía no, mi mamá también dice lo mismo.","Eso no es asunto suyo."],
    ["Hoy llegan mis primos de Sincelejo. La casa se va a llenar de gente.","Today my cousins arrive from Sincelejo. The house will fill with people.","¡Qué bueno! Ojalá la pasen muy bien.","Ajá, ¿y cuántos primos son?","Qué pereza, yo odio las visitas."]],
-  [["Mi abuela hace un sancocho que resucita muertos. ¿Tú tienes familia aquí?","My grandma makes a sancocho that raises the dead. Do you have family here?","Todavía no, pero ya me siento como en familia.","La familia de mi novia es de aquí, y me tratan muy bien.","No tengo familia, ni la necesito."],
+  [["Mi abuela hace un sancocho que levanta muertos. ¿Tú tienes familia aquí?","My grandma makes a sancocho that raises the dead. Do you have family here?","Todavía no, pero ya me siento como en familia.","La familia de mi novia es de aquí, y me tratan muy bien.","No tengo familia, ni la necesito."],
    ["En esta casa nadie se queda con hambre. Mis tías cocinan para un batallón.","In this house nobody goes hungry. My aunts cook for a battalion.","Qué bonito, así debería ser en todas partes.","Jajaja, ¿y quién lava los platos?","Qué exagerado, nadie come tanto."]],
   [["Cuando quieras, vienes a la casa. Mi familia te recibe con los brazos abiertos.","Whenever you want, come to the house. My family will welcome you with open arms.","Muchas gracias, será un honor visitarlos.","Qué amable, algún día voy con un postre.","No me gusta visitar casas ajenas."],
-   ["Dile a tu familia que mande saludos de mi parte. Dios los bendiga a todos.","Tell your family to send greetings from me. God bless them all.","Gracias, ellos también le mandan saludos.","Así lo haré, que Dios lo bendiga también.","Mi familia no necesita saludos suyos."]]]},
+   ["Me saludas a tu familia de mi parte. Dios los bendiga a todos.","Say hi to your family for me. God bless them all.","Gracias, ellos también le mandan saludos.","Así lo haré, que Dios lo bendiga también.","Mi familia no necesita saludos suyos."]]]},
  lluvia:{ic:"🌧",es:"la lluvia",w:"Sharing shelter and small talk about weather is how neighbors bond.",t:[
   [["Mira esas nubes tan negras. Hoy sí se nos viene el aguacero, mi llave.","Look at those black clouds. Today the downpour is coming, buddy.","Sí, ya huele a lluvia, mejor nos cubrimos.","Uy, y yo sin paraguas, qué pena.","La lluvia no existe en el Caribe."],
    ["Aquí llueve poquito, pero cuando llueve, ¡llueve con rabia!","Here it rains little, but when it rains, it rains furiously!","Jajaja, ya vi, parece que el cielo se rompió.","Cierto, ayer me agarró en plena calle.","¿Rabia? La lluvia no siente nada."]],
@@ -168,12 +168,12 @@ const TOPICS={
    ["Se pone nervioso con los truenos, por eso se debió asustar. ¡Pobrecito!","He gets nervous with thunder, so he must have gotten scared. Poor thing!","Pobrecito, seguro está escondido en algún lado.","Tranquilo, lo vamos a encontrar, ya verá.","Los perros no se asustan, eso es cuento."]],
   [["¡Mira, allá, detrás de la tienda! ¡Es Chispa! ¡Gracias a Dios!","Look, there behind the shop! It's Chispa! Thank God!","¡Qué alegría, qué bueno que apareció!","¡Eche, mi llave, lo encontramos!","Ese no es su perro, es otro, no se emocione."],
    ["Mira quién apareció solito, moviendo la cola. ¡Qué susto me dio!","Look who showed up on his own, wagging his tail. What a scare!","Qué alivio, me alegra mucho por usted.","Jajaja, los perros siempre vuelven, ¿cierto?","Pues qué lástima, yo quería la recompensa."]]]},
- fiesta:{ic:"🎉",es:"la fiesta de esta noche",w:"An invitation is a gift: accept it with enthusiasm.",t:[
+ fiesta:{ic:"🎉",es:"la fiesta del barrio",w:"An invitation is a gift: accept it with enthusiasm.",t:[
   [["Esta noche hay fiesta en {b}. Va a haber champeta, comida y toda la vaina.","Tonight there's a party in {b}. Champeta, food and the whole deal.","¡Qué bueno! ¿A qué hora empieza?","Ajá, cuenta conmigo, no me la pierdo.","No me gustan las fiestas, la gente grita mucho."],
    ["Mi vale, hoy cumple años mi tía y vamos a hacer un fiestón. ¿Te apuntas?","My friend, my aunt's birthday is today and we're throwing a big party. Want in?","Claro, me apunto, ¿qué llevo?","¡Feliz cumpleaños a su tía! Allá nos vemos.","¿Su tía? Yo ni la conozco, qué pereza."]],
   [["Tú no tienes que llevar nada, solo llega con ganas de bailar.","You don't have to bring anything, just come ready to dance.","Perfecto, entonces llego con muchas ganas.","Listo, pero igual llevo algo de tomar.","¿Y la comida la pago yo? Qué interesado."],
-   ["Va a venir hasta el DJ de la esquina con sus bafles. ¡Eso va a retumbar!","Even the DJ from the corner is coming with his speakers. It will thunder!","¡Qué bueno! Se va a escuchar en toda la ciudad.","Ajá, los vecinos se van a quejar, jajaja.","Qué escándalo, yo me quedo en casa durmiendo."]],
-  [["Entonces quedamos así: a las ocho, en la esquina de la tienda. ¿Listo?","Then it's settled: at eight, at the shop corner. Okay?","Listo, a las ocho, en la esquina de la tienda.","Ahí estaré, y llego puntual, que prometo.","¿A las ocho de la mañana? Yo no madrugo."],
+   ["Va a venir hasta el picó del barrio. ¡Eso va a retumbar!","Even the barrio's picó (the giant street sound system) is coming. It will thunder!","¡Qué bueno! Se va a escuchar en toda la ciudad.","Ajá, los vecinos se van a quejar, jajaja.","Qué escándalo, yo me quedo en casa durmiendo."]],
+  [["Entonces quedamos así: a las ocho, en la esquina de la tienda. ¿Listo?","Then it's settled: at eight, at the shop corner. Okay?","Listo, a las ocho, en la esquina de la tienda.","Ahí estaré, y llego puntual, lo prometo.","¿A las ocho de la mañana? Yo no madrugo."],
    ["¡Ey, y ponte lo más bonito que tengas, que hoy hay que lucirse!","Hey, and wear your nicest thing, tonight we show off!","Jajaja, tranquilo, que llego con mi mejor camisa.","Ajá, ya me estoy alistando, ¡nos vemos!","Yo voy así como estoy, y si no les gusta, mala suerte."]]]},
  ahorita:{ic:"⏰",es:"el «ahorita»",w:"«Ahorita» is vague on purpose: demanding an exact time is the rude move.",t:[
   [["Ahorita te atiendo, mi llave. Dame un momentico.","I'll help you ahorita, buddy. Give me a moment.","Listo, no hay problema, yo espero.","Con calma, no me afano.","¿Ahorita cuándo? Dígame una hora exacta."],
@@ -187,7 +187,7 @@ const TKEYS=Object.keys(TOPICS);
 const CLOSE=[
  ["Bueno, mi llave, me voy que se me hace tarde. ¡Nos vemos!","Well buddy, I'm off, it's getting late. See you!","Listo, nos vemos, que te vaya bien.","Cuídate mucho, y a la orden para lo que sea.","Adiós, y no vuelva a molestar."],
  ["Qué pena, pero tengo que irme. ¡Que Dios te acompañe!","Sorry, but I have to go. May God be with you!","Igualmente, que Dios te bendiga, hasta luego.","No te preocupes, aquí nos vemos otro día.","Bueno, chao, y gracias por nada."],
- ["Oye, me tocó ir a trabajar. ¡Ahorita nos vemos!","Hey, I have to go to work. See you ahorita!","Dale, ahorita nos vemos, mi llave.","Listo, mucho gusto, que le rinda el día.","Eso fue lo más aburrido del día."]];
+ ["Oye, me tocó ir a trabajar. ¡Ahorita nos vemos!","Hey, I have to go to work. See you ahorita!","Dale, ahorita nos vemos, mi llave.","Listo, mucho gusto, que le vaya bien.","Eso fue lo más aburrido del día."]];
 const CLOSE_W="A warm goodbye keeps the door open.";
 /* ---------- characters ---------- */
 const SKIN=["#f1c9a0","#d9a066","#b87a4b","#8d5a3a","#6b4129","#4a2c1a"],HAIRC=["#1a1410","#3b2415","#6b3f1d","#8a8a8a","#2b1b3a"],SHIRTS=["#e85d4a","#3b82c4","#f2c94c","#4caf7a","#9b59b6","#f28b30","#f4f1ea","#2d3a4a"];
@@ -245,12 +245,17 @@ function prog(R){const out=[];let s=null;try{s=window.HZparche122&&HZparche122.s
  if(bw)out.push([`Ya le ganaste a ${bw} jefe${bw>1?"s":""}, ¿cierto?`,`You've beaten ${bw} boss${bw>1?"es":""}, right?`]);
  if(!out.length)out.push(["Sigue practicando, que vas muy bien.","Keep practicing, you're doing great."]);return pick(R,out)}
 /* o.ret = {last:{topic,q}} makes the opener a return greeting that recalls the last chat and the player's progress */
+function campDue(R){try{if(R()>=.4)return null;const C=window.HZcampana124,d=window.HZmi124;if(!C||typeof C.due!=="function"||!d||!d.phrases)return null;
+  const ids=C.due(8)||[];if(!ids.length)return null;const id=ids[Math.floor(R()*ids.length)],p=d.phrases.find(x=>x.id===id);
+  if(!p||!p.es||String(p.es).indexOf("[")>=0)return null;return {id,es:p.es,en:p.en||""}}catch(_){return null}}
 function buildChat(c,o){o=o||{};const seed=o.seed!=null?o.seed:Math.floor(Math.random()*4294967296);const R=mb32(seed>>>0),P=PERS[c.pers];
  const sl={b:c.barrio,c:pick(R,FOODS),p:pick(R,PRICES),r:pick(R,RIVALS)};
  const topId=R()<0.7?pick(R,P.top):pick(R,TKEYS),T=TOPICS[topId],k=1+Math.floor(R()*3);const turns=[];
  if(o.ret){const last=o.ret.last,lt=last&&TOPICS[last.topic],pr=prog(R),gr=pick(R,[["¡Ajá, mi llave, volviste!","Hey buddy, you came back!"],["¡Eche, mira quién apareció!","Look who showed up!"],["¡Qué alegría verte otra vez!","So glad to see you again!"]]);
-  const lastTxt=lt?(last.q<0.34?`La otra vez hablamos de ${lt.es} y casi no nos entendimos, ¡hoy sí!`:`La otra vez hablamos de ${lt.es}.`):"";
-  const lastEn=lt?(last.q<0.34?`Last time we talked about ${lt.es} and barely understood each other, today we will!`:`Last time we talked about ${lt.es}.`):"";
+  let lastTxt=lt?(last.q<0.34?`La otra vez hablamos de ${lt.es} y casi no nos entendimos, ¡hoy sí!`:`La otra vez hablamos de ${lt.es}.`):"";
+  let lastEn=lt?(last.q<0.34?`Last time we talked about ${lt.es} and barely understood each other, today we will!`:`Last time we talked about ${lt.es}.`):"";
+  /* s126: sometimes the recall brings back a due La Campaña phrase (heard again = spaced input) */
+  {const cp=campDue(R);if(cp){lastTxt=`La otra vez te oí decir «${cp.es}». ¡Así se habla!`;lastEn=`Last time I heard you say «${cp.es}» (${cp.en}). That's how it's said!`}}
   const v=mkVariant(R,[`${gr[0]} ${lastTxt} ${pr[0]}`.replace(/\s+/g," ").trim(),`${gr[1]} ${lastEn} ${pr[1]}`.replace(/\s+/g," ").trim(),"Claro que me acuerdo, ¡qué bueno verte de nuevo!","Ajá, mi vale, ¿cómo has estado?","¿Nos conocemos? No tengo ni idea de quién es usted."],sl,"Remembering people is everything here: say you do.",P.rx);
   turns.push({topic:"vuelta",idx:0,variants:[v],br:0});
  }else{const ov=pick(R,P.o);turns.push({topic:"hola",idx:0,variants:[mkVariant(R,ov,sl,ov[5],P.rx)],br:0})}
@@ -266,8 +271,8 @@ const variantOf=(turn,prevK)=>turn.variants[(turn.br+(prevK==="best"?1:0))%turn.
 /* ---------- roles: functions that fire after any chat ---------- */
 const FRUTAS=[["el mango","mango"],["la patilla","watermelon (Caribbean word)"],["el mamoncillo","Spanish lime"],["el níspero","sapodilla"],["el tamarindo","tamarind"],["la guanábana","soursop"],["la papaya","papaya"],["el zapote","sapote"]];
 const PECES=[["el pargo","snapper"],["la mojarra","mojarra fish"],["el sábalo","tarpon"],["la lisa","mullet"],["el bocachico","bocachico"],["el róbalo","snook"],["el camarón","shrimp"],["la langosta","lobster"]];
-const EMILY=[["«Mi amor, cada palabra que aprendes me hace sonreír.»","«My love, every word you learn makes me smile.»"],["«Mi familia te va a querer, ya verás. Sigue así.»","«My family will love you, you'll see. Keep going.»"],["«Tú puedes, mi vida. Poquito a poquito se llega lejos.»","«You can do it, my life. Little by little you get far.»"],["«¡Qué orgullo! Ya hablas más costeño que yo.»","«So proud! You already talk more costeño than me.»"]];
-const PATRON=[["Pista de patrón: los verbos con «yo» suelen terminar en -o: hablo, como, vivo.","Pattern hint: «yo» verbs usually end in -o: hablo, como, vivo."],["Pista de patrón: «-ito/-ita» hace todo más chiquito y cariñoso: tintico, ratico.","Pattern hint: «-ito/-ita» makes things small and sweet: tintico, ratico."],["Pista de patrón: en la Costa la «s» al final casi no suena: «lo' pelao'».","Pattern hint: on the Coast final «s» barely sounds: «lo' pelao'»."],["Pista de patrón: «ahorita» + verbo = pronto, o algún día.","Pattern hint: «ahorita» + verb = soon, or someday."],["Pista de patrón: «qué» + adjetivo exclama: ¡qué calor! ¡qué rico!","Pattern hint: «qué» + adjective exclaims: ¡qué calor! ¡qué rico!"]];
+const EMILY=[["«Mi amor, cada palabra que aprendes me hace sonreír.»","«My love, every word you learn makes me smile.»"],["«Mi familia te va a querer, ya verás. Sigue así.»","«My family will love you, you'll see. Keep going.»"],["«Tú puedes, mi vida. Poco a poco se va lejos.»","«You can do it, my life. Little by little you get far.»"],["«¡Qué orgullo! Ya hablas más costeño que yo.»","«So proud! You already talk more costeño than me.»"]];
+const PATRON=[["Pista de patrón: los verbos con «yo» suelen terminar en -o: hablo, como, vivo.","Pattern hint: «yo» verbs usually end in -o: hablo, como, vivo."],["Pista de patrón: «-ito/-ico» hace todo más chiquito y cariñoso: poquito, tintico, ratico.","Pattern hint: «-ito/-ico» makes things small and sweet: poquito, tintico, ratico."],["Pista de patrón: en la Costa la «s» al final casi no suena: «lo' pelao'».","Pattern hint: on the Coast final «s» barely sounds: «lo' pelao'»."],["Pista de patrón: «ahorita» + verbo = pronto, o algún día.","Pattern hint: «ahorita» + verb = soon, or someday."],["Pista de patrón: «qué» + adjetivo exclama: ¡qué calor! ¡qué rico!","Pattern hint: «qué» + adjective exclaims: ¡qué calor! ¡qué rico!"]];
 const CHISMES=[["Dicen que el mejor mote de queso se hace en {b}.","They say the best mote de queso is made in {b}."],["Me contaron que hoy hay verbena cerca de la plaza.","I heard there's a street party near the plaza today."],["Dicen que alguien dejó una arepa dorada escondida por el barrio.","They say someone hid a golden arepa around the barrio."]];
 const HATS2=["gorra","sombrero vueltiao","pañuelo","visera"];
 const FACTS=[["La Torre del Reloj es la puerta de entrada al centro amurallado.","The Clock Tower is the gateway into the walled centre."],["Los coches de caballo pasean por el centro histórico, sobre todo al atardecer.","Horse carriages tour the historic centre, mostly at sunset."]];
@@ -276,10 +281,10 @@ const cashAdd=n=>{try{st.cash=(st.cash||0)+n}catch(_){}};const xp=n=>{try{gainXP
 function runFn(c,q,R){const G=gS(),big=q>=0.5,sl={b:c.barrio};let r;
  switch(c.job){
  case"mototaxista":{let did=false;try{if(!st.nav&&window.HZnext){HZnext();did=!!st.nav}else if(st.nav)did=true}catch(_){}try{if(typeof autoWalk!=="undefined"){autoWalk=true;did=true}}catch(_){}
-  r=did?["Súbete, mi llave: te llevo gratis hacia tu meta.","Hop on: I'll take you free toward your goal."]:["Mira: siga derecho, coja a la izquierda en la plaza y ya llegó. ¡Gratis!","Go straight, left at the plaza, you're there. Free!"];break}
+  r=did?["Súbete, mi llave: te llevo gratis hacia tu meta.","Hop on: I'll take you free toward your goal."]:["Mire: siga derecho, coja a la izquierda en la plaza y ya llegó. ¡Gratis!","Go straight, left at the plaza, you're there. Free!"];break}
  case"lotero":{let did=false;try{if(window.HZsuerte123&&HZsuerte123.freeTicket){HZsuerte123.freeTicket();did=true}}catch(_){}
-  r=did?["Te regalo un billetico del chance, sin costo.","I'm giving you a free chance ticket."]:["Te guardo un billetico del chance para cuando abra el puesto.","I'll keep a chance ticket for you for when the stall opens."];break}
- case"palenquera":{const f=pick(R,FRUTAS),n=big?10:6;cashAdd(n);r=[`Me compraste ${f[0]} y te sobra vuelto: +${n} 🪙. ${cap(f[0])} = ${f[1]}.`,`You bought ${f[1]} and got change back: +${n} coins.`];break}
+  r=did?["Te regalo un chance, sin costo.","I'm giving you a free chance ticket."]:["Te guardo un chance para cuando abra el puesto.","I'll keep a chance ticket for you for when the stall opens."];break}
+ case"palenquera":{const f=pick(R,FRUTAS),n=big?10:6;cashAdd(n);r=[`Me compraste ${f[0]} y te sobran las vueltas: +${n} 🪙. ${cap(f[0])} = ${f[1]}.`,`You bought ${f[1]} and got change back: +${n} coins.`];break}
  case"pescador":{const f=pick(R,PECES),n=big?5:3;cashAdd(n);r=[`Trueque: tú me das una palabra, yo te doy ${f[0]} (${f[1]}) y +${n} 🪙.`,`Trade: you give me a word, I give you ${f[1]} and +${n} coins.`];break}
  case"champetero":{const n=big?20:12;xp(n);r=[`¡Suena tu canción! Momento de fiesta: +${n} XP.`,`Your song plays! Party moment: +${n} XP.`];break}
  case"raspao":{const n=big?12:8;xp(n);G.buff={d:today(),t:"raspao"};r=[`Raspao de limón bien frío: +${n} XP y hoy rindes más (buff).`,`Ice-cold lemon shaved ice: +${n} XP and you do better today (buff).`];break}
@@ -290,11 +295,11 @@ function runFn(c,q,R){const G=gS(),big=q>=0.5,sl={b:c.barrio};let r;
  case"policia":r=big?["Con la policía se habla de «usted»: «Disculpe, agente, ¿cómo llego al Castillo?» Siga derecho dos cuadras y gire a la derecha.","With police use «usted»: «Excuse me, officer, how do I get to the Castle?» Go straight two blocks and turn right."]:["Con la policía se habla de «usted»: «Disculpe, agente, ¿dónde queda la plaza?»","With police use «usted»: «Excuse me, officer, where is the plaza?»"];break;
  case"minutos":{const e=pick(R,EMILY);r=["Marcas el número... Emily dice: "+e[0],"You dial... Emily says: "+e[1]];break}
  case"peluquero":{const ch=pick(R,CHISMES),h=pick(R,HATS2);G.hats=G.hats||[];const nw=!G.hats.includes(h);if(nw)G.hats.push(h);
-  r=[`Chisme: ${fill(ch[0],sl)} Y te regalo un gorro: ${h}${nw?" (nuevo)":""}.`,`Gossip: ${fill(ch[1],sl)} Plus a free hat: ${h}${nw?" (new)":""}.`];break}
+  r=[`Chisme: ${fill(ch[0],sl)} Y te regalo algo pa' la cabeza: ${h}${nw?" (nuevo)":""}.`,`Gossip: ${fill(ch[1],sl)} Plus a free hat: ${h}${nw?" (new)":""}.`];break}
  case"tendero":{const n=big?8:4;cashAdd(n);r=[`¡La ñapa! Te doy un poquito más: +${n} 🪙.`,`The ñapa! A little extra for you: +${n} coins.`];break}
  case"cochero":{const f=pick(R,FACTS);r=["Paseo en coche: "+f[0],"Carriage tour: "+f[1]];break}
  case"guia":r=pick(R,WALL);break;
- default:r=c.pers==="paisa"?["En Medellín «parce» es amigo; en la Costa decimos «mi llave».","In Medellín «parce» means buddy; on the Coast we say «mi llave»."]:["En Bogotá dicen «¿cómo así?»; en la Costa decimos «¿ajá?».","In Bogotá they say «¿cómo así?»; on the Coast we say «¿ajá?»."];
+ default:r=c.pers==="paisa"?["En Medellín «parce» es amigo; en la Costa decimos «mi llave».","In Medellín «parce» means buddy; on the Coast we say «mi llave»."]:["En Bogotá dicen «sumercé» y a los niños «chinos»; en la Costa decimos «mi amor» y «los pelaos».","In Bogotá they say «sumercé» and call kids «chinos»; on the Coast we say «mi amor» and «los pelaos»."];
  }
  const t=PERS[c.pers].tag[0],card=r.card||"";let es=t[0]+" "+r[0],en=t[1]+" "+r[1];
  if(c.pers==="chismosa"){let h=null;try{h=window.HZparche122&&HZparche122.suggest&&HZparche122.suggest()}catch(_){}
@@ -347,14 +352,14 @@ const hearts=n=>"♥".repeat(n)+"♡".repeat(5-n);
 function home(){css();SCR="home";CH=null;const L=metList(),G=gS(),ready=eligibleReturns().length;
  view.innerHTML=`<div class="stack e108 gn123" id="gn123">${head("🧑‍🤝‍🧑 Tu gente")}<div class="win stack hz-nogl">
   <p style="margin:0" lang="es">La gente del barrio: gente nueva cada vez, con su oficio, su manera de ser y su frase. Conócelos, que algunos vuelven.</p>
-  <div class="small muted">Always-new neighbours, procedural and offline. Some come back and remember you.</div>
+  <div class="small muted">New neighbours every time. Some come back and remember you.</div>
   ${legend}
   <button class="btn gold wide" data-gact="out" data-gk="0"><span class="k">A</span> 👋 Salir a la calle <span class="small">· Go out</span></button>
   ${ready?`<div class="small">👋 ${ready} amigo${ready>1?"s":""} te pueden saludar hoy.</div>`:""}
   <div class="lbl">Conocidos: ${L.length}${G.shinies?` · ✨ ${G.shinies}`:""}</div>
   ${L.length?`<div class="gngrid">${L.map(r=>{const c=genChar(r.seed);return `<button class="btn gnc" data-gact="card" data-s="${r.seed}">${portrait(c,56)}<span>${E(c.name)}</span><span class="small muted">${hearts(r.fr)}</span></button>`}).join("")}</div>`:`<p class="small muted">Todavía no conoces a nadie. · You haven't met anyone yet.</p>`}
   ${(G.frases||[]).length?`<div class="lbl">Frases de la casa</div>${G.frases.map(f=>`<div class="small">«${E(f[0])}» <span class="muted">· ${E(f[1])}</span></div>`).join("")}`:""}
-  ${(G.hats||[]).length?`<div class="small">🎩 Gorros: ${G.hats.map(E).join(", ")}</div>`:""}</div></div>`;
+  ${(G.hats||[]).length?`<div class="small">🎩 Sombreros y gorras: ${G.hats.map(E).join(", ")}</div>`:""}</div></div>`;
  wire();focus("[data-gact=out]")}
 function card(seed){css();SCR="card";const c=genChar(+seed),r=gS().met[c.id]||{fr:0,visits:0,chats:0},j=JBY[c.job];
  view.innerHTML=`<div class="stack e108 gn123" id="gn123">${head("🧑‍🤝‍🧑 "+E(c.name))}<div class="win stack hz-nogl">
@@ -389,7 +394,7 @@ function endView(top){const e=CH.end,r=CH.rec;
   ${e.newFrase?`<div class="gnbub">🏠 Frase de la casa: «${E(e.newFrase[0])}»<div class="small muted">${E(e.newFrase[1])}</div></div>`:""}
   ${e.gift?`<div class="small">🎁 ${E(e.gift.es)} <span class="muted">· ${E(e.gift.en)}</span></div>`:""}
   <div class="small muted">Cada charla suma, nunca resta. · Every chat adds, never subtracts.</div>
-  <div class="opts"><button class="opt" data-gact="out" data-gk="0"><span class="k">A</span><span>👋 Salir otra vez · Go out again</span></button><button class="opt" data-gact="home" data-gk="1"><span class="k">B</span><span>◀ Tu gente</span></button></div></div></div>`;
+  <div class="opts"><button class="opt" data-gact="out" data-gk="0"><span class="k">A</span><span>👋 Salir otra vez · Go out again</span></button><button class="opt" data-gact="home" data-gk="1"><span class="k">B</span><span>🧑‍🤝‍🧑 Tu gente</span></button></div></div></div>`;
  wire();focus("[data-gact=out]")}
 /* ---------- encounters ---------- */
 function newChar(){const G=gS();for(let i=0;i<20;i++){const s=Math.floor(Math.random()*4294967296),c=genChar(s);if(!G.met[c.id])return c}return genChar(Math.floor(Math.random()*4294967296))}
