@@ -2,8 +2,8 @@
    1. Static: every <script> parses; no name is declared twice at the top level of one script (shared-scope rule).
    2. Live, in headless Edge on a fresh profile at 1280x800 (never touches a real save):
       every HZ..ok flag is true, no uncaught exceptions, the menu fits 800 px with at most one gold button,
-      Trebuchet MS is the body font (the user's s107 style), a focus-visible ring exists, every screen open has a cause,
-      a voice line counts toward Spanish heard, and a Las Tierras miss gives the replay beat.
+      the embedded body font is in use (s134), a focus-visible ring exists, every screen open has a cause,
+      a voice line counts toward Spanish heard, and a Las Tierras miss gives the recast beat.
       Final audit: a miss is due for review, fleeing in the kill beat keeps the win, listen first hides the replies,
       decks hold each line once, no typing boxes.
    Exits 1 on any failure; must finish in under 2 minutes. */
@@ -41,7 +41,7 @@ const LIVE = `(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const R={
  document.querySelector('[data-rg="getse"]').dispatchEvent(new MouseEvent("click",{bubbles:true}));await sl(500);
  document.querySelector('[data-n="0"]').click();await sl(500);document.getElementById("tzOn").click();await sl(500);document.querySelector('[data-n="1"]').click();await sl(1200);const F=TZdebug.F;R.fight=!!(F&&F.q);
  if(F&&F.q){const q=F.q,w=q.opts.findIndex(o=>o!==q.ans&&o!==q.prec);document.querySelector('#tz-root .opt[data-k="'+w+'"]').click();await sl(600);
-  R.miss={mark:document.querySelectorAll("mark.tz72k.no").length,x:!!document.getElementById("tz72x"),next:(document.getElementById("tzNext")||{}).textContent};
+  R.miss={mark:document.querySelectorAll("mark.tz72k").length,x:!!document.getElementById("tz72x"),next:(document.getElementById("tzNext")||{}).textContent};
   R.rv=!!(Z.co&&Z.co.it[q.voice]&&Z.co.it[q.voice].due);R.coach={n:Z.co&&Z.co.n,sk:Z.co&&Z.co.sk,mood:TZdebug.mood73()};document.getElementById("tzNext").click();await sl(500);
   F.hp=1;const q2=F.q;document.querySelector('#tz-root .opt[data-k="'+q2.opts.indexOf(q2.ans)+'"]').click();await sl(150);const p0=Z.pesos;document.getElementById("tzBack").click();await sl(400);
   R.flee={title:(document.querySelector("#tz-root h1")||{}).textContent,pay:Z.pesos-p0,debrief:/escapó/.test(document.getElementById("tz-root").innerText)};
@@ -73,7 +73,7 @@ setTimeout(() => { fails.push('timed out'); done(1) }, 115000);
   const R = r.result && r.result.result && r.result.result.value;
   if (!R) { check('live checks ran', false, JSON.stringify(r.result).slice(0, 300)); return done(1) }
   check('all ' + flags.length + ' section flags true', !R.flags.length, R.flags.length ? R.flags.join(' ') : undefined);
-  check('Trebuchet MS body font', /Trebuchet/i.test(R.font), R.font.slice(0, 40));
+  check('embedded body font (s134: Atkinson behind the old family names)', /Atkinson|Chakra Petch|Rajdhani|Orbitron/i.test(R.font), R.font.slice(0, 40));
   check('focus-visible ring defined', R.focus);
   check('menu opens', !R.menuErr, R.menuErr);
   check("menu fits 800 px", R.menuH <= 802, R.menuH + " px at " + R.iw + "; view " + JSON.stringify(R.menuV) + " " + R.tall.join(" "));
@@ -83,7 +83,7 @@ setTimeout(() => { fails.push('timed out'); done(1) }, 115000);
   check('music duck exposed', R.duck === 'function');
   check('Las Tierras rumour on the map', R.rumour);
   check('Las Tierras fight starts', R.fight);
-  check('miss gives the replay beat', R.miss && R.miss.mark > 0 && R.miss.x && /Volver/.test(R.miss.next || ''), R.miss);
+  check('miss gives the recast beat (s129: soft hit, 🔁 replay, Seguir)', R.miss && R.miss.x && /Seguir/.test(R.miss.next || ''), R.miss);
   check('a miss is due for review', R.rv);
   check('flee during the kill beat keeps the win, with a debrief', R.flee && /Superado/.test(R.flee.title || '') && R.flee.pay > 0 && R.flee.debrief, R.flee);
   check('listen first hides the replies', R.rf && R.rf.btn && R.rf.opts === 0, R.rf);

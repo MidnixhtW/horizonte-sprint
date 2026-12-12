@@ -169,7 +169,7 @@ const isBack=b=>b.hasAttribute("data-back")||BACKRX.test(b.textContent||"")||/^(
 const isSound=b=>{const t=(b.textContent||"").trim();return /^🔊|^🔁|^▶?\s*🔊/.test(t)||/oír|escuchar otra vez|replay|play again|sound/i.test(b.getAttribute("aria-label")||"")||(t.length<=3&&/🔊|🎧/.test(t))};
 const isEmily=b=>/Hecho con Emily/i.test(b.textContent||"");
 const FWD=/^\s*(▶\s*)?(seguir|siguiente(?!\s*paso)|continuar|listo|next|continue|vamos|empezar|start|ok\b)/i;
-function cands(v){return [...v.querySelectorAll("button,[role=button],[role=tab],a[href]")].filter(b=>!b.disabled&&b.getAttribute("aria-disabled")!=="true"&&vis(b)&&!isBack(b)&&!isSound(b)&&!isEmily(b)&&!b.closest(".hz-help"))}
+function cands(v){return [...v.querySelectorAll("button,[role=button],[role=tab],a[href]")].filter(b=>!b.disabled&&b.getAttribute("aria-disabled")!=="true"&&vis(b)&&!isBack(b)&&!isSound(b)&&!isEmily(b)&&!b.hasAttribute("data-pd130b")&&!b.closest(".hz-help"))}
 function answered(b){return !!b&&(b.disabled||/\b(ok|no|hk-ok|hk-no)\b/.test(b.className))&&b.classList&&(b.classList.contains("opt")||b.classList.contains("hzi-opt"))}
 function datosTarget(v){const gs=[...v.querySelectorAll(".opts")].filter(g=>g.querySelector(".opt[data-cp=me]"));
   for(const g of gs){if(![...g.querySelectorAll(".opt")].some(b=>/✔/.test(b.textContent||"")))return optsIn(g)[0]||null}
