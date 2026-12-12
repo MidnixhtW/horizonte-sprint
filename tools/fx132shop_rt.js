@@ -29,6 +29,7 @@
       nor the one Tía Tachi's vitrina still needs.
    9. Window-shopping: «Nuevo» on items you haven't seen at that stall, «Catálogo: tienes X de Y», and one «Lo más pedido» line from fixed
       rules (low HP → food, a boss ahead → lock key, spare fish → sell, …). */
+/* s133: s132shExt("sellExtra") lets fx133up add «Cambalache» under Don Chepe's sell list. */
 (function(){
 "use strict";
 if(window.HZshop132)return;
@@ -42,6 +43,8 @@ const S132SH_ROD={canafibra:{win:150,zone:.03},canaespigon:{win:300,zone:.06}};
 
 /* ---------- helpers ---------- */
 const s132shEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+/* s133: extension points for later modules (fx133up «Cambalache»): window.HZshop132_ext[name](default, ...args) may return a new value */
+const s132shExt=(n,d,...a)=>{try{const H=window.HZshop132_ext;if(H&&typeof H[n]==="function"){const r=H[n](d,...a);if(r!==undefined&&r!==null)return r}}catch(e){console.warn("s132sh ext "+n,e)}return d};
 const s132shGl=en=>`<span class="hz-gl" data-l96="1">${s132shEsc(en)}</span>`;
 const s132shDay=()=>{try{if(typeof today==="function"){const d=today();if(d)return String(d)}}catch(_){}const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
 const s132shSeed=d=>{let h=7;for(const ch of String(d))h=(h*31+ch.charCodeAt(0))>>>0;return h};   /* the same hash dealCode() uses */
@@ -438,7 +441,7 @@ function s132shSellView(){const v=s132shView(),A=s132shFishApi();if(!v)return;if
       return `<button class="s132shcard" type="button" data-s132a="sellfish" data-s132v="${fid}" aria-label="${s132shEsc("Vender "+it.fes+" · $"+pr)}"><span class="s132shic" aria-hidden="true">${it.ic}</span><span class="s132shct"><b>${s132shEsc(it.es)}</b>${s132shGl(it.en)}`+
        `<span class="s132shpr">$${pr} cada uno</span><span class="s132shwhy">🧺 ${(F.bag[fid])|0} en la cesta · puedes vender ${n}${s132shGl((F.bag[fid]|0)+" in your basket · "+n+" to sell")}</span></span></button>`}).join("")}</div>`
      :`<div class="win small">No tienes pescados de sobra. Ve a pescar al espigón.${s132shGl("No spare fish. Go fishing at the jetty.")}</div>`)+
-    s132shHint([["DP","elige"],["A","vender"],["B","volver"]]));
+    s132shExt("sellExtra","")+s132shHint([["DP","elige"],["A","vender"],["B","volver"]]));
   s132shFocus(".s132shcard")}
 function s132shStallView(){const v=s132shView();if(!v)return;const k=S132SH.stall,V=S132SH_V[k];if(!V){S132SH.stall="nelly";return s132shStallView()}
   S132SH.v="stall";const s=s132shS(),o=s132shOfd(),lv=s132shLv(k);
@@ -761,7 +764,7 @@ try{s132shCss()}catch(_){}
 try{s132shInstall()}catch(e){console.warn("s132sh install",e)}
 try{setTimeout(()=>{try{s132shDaily()}catch(_){}},1500)}catch(_){}
 window.HZshop132={open:s132shOpenPicker,stall:s132shOpenStall,rincon:()=>s132shOpenStall("rincon"),state:()=>s132shS(),oferta:()=>s132shOfd(),sell:()=>{S132SH.stall="chepe";s132shOpen(s132shSellView)},items:()=>S132SH_ITEMS.map(it=>({id:it.id,st:it.st,es:it.es,en:it.en,pr:it.pr}))};
-window.HZshop132_test={S132SH,S132SH_ITEMS,S132SH_BY,S132SH_V,S132SH_FAM,S132SH_PAINT,S132SH_CHANCE,s132shS,s132shSeed,s132shPool,s132shPickOf,s132shOfd,s132shPrice,s132shIsDeal,s132shInStock,
+window.HZshop132_test={S132SH,s132shExt,S132SH_ITEMS,S132SH_BY,S132SH_V,S132SH_FAM,S132SH_PAINT,S132SH_CHANCE,s132shS,s132shSeed,s132shPool,s132shPickOf,s132shOfd,s132shPrice,s132shIsDeal,s132shInStock,
   s132shCheck,s132shWhy,s132shHave,s132shOwned,s132shGrant,s132shPay,s132shFrames,s132shFrame,s132shStartEx,s132shPick,s132shCancel,s132shExDone,s132shWish,s132shNum,s132shTalk,s132shTalkLines,
   s132shUse,s132shGive,s132shAct,s132shBack,s132shKey,s132shPad,s132shPicker,s132shStallView,s132shLookView,s132shExView,s132shRinconView,s132shGiftView,s132shPicoStart,s132shLegacy,s132shLegacyFix,
   s132shDaily,s132shBajoSkip,s132shFare,s132shEarn,s132shTermo,s132shTalkTick,s132shFishPar,s132shLamp,s132shPulse,s132shInstall,s132shDay,s132shLv,

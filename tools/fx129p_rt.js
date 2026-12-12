@@ -13,12 +13,15 @@
    4. El Pelao: free starter (first crew-screen visit or first recruit). 30 wins with him active → Leyenda del Barrio (glow-up).
    5. Barriodex: foes seen / recruited, temperaments found, «colores de feria» variants (~1 in 20 recruits, cosmetic only).
    Rules: no typing, no tiles, no mic, no device TTS (recorded clips via HZplaySeq only when VMAP has the line), no timers,
-   Spanish-only options, chance only on cosmetics. Every name starts with p129 / P129. Test hook: window.HZpandilla129_test. */
+   Spanish-only options, chance only on cosmetics. Every name starts with p129 / P129. Test hook: window.HZpandilla129_test.
+   s133: p129ext() lets fx133up «Rodaje» change perk amounts / text, count wins, price the tinto and add to the crew card. */
 (function(){
 "use strict";
 if(window.HZpandilla129)return;
 const P129={talk:null,rng:Math.random,back:null,banner:null};
 const P129_CONF=3,P129_MISS=2,P129_TINTO=5,P129_EVO=30,P129_VAR=20,P129_QN=4,P129_JOINXP=10,P129_COOL=30*60000;
+/* s133: extension points for later modules (fx133up «Rodaje»): window.HZpandilla129_ext[name](default, ...args) may return a new value */
+const p129ext=(n,d,...a)=>{try{const H=window.HZpandilla129_ext;if(H&&typeof H[n]==="function"){const r=H[n](d,...a);if(r!==undefined&&r!==null)return r}}catch(e){try{console.warn("fx129p ext "+n,e)}catch(_){}}return d};
 const p129esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const p129gl=en=>`<span class="hz-gl" data-l96="1">${p129esc(en)}</span>`;
 const p129day=()=>{try{return typeof today==="function"?today():new Date().toISOString().slice(0,10)}catch(_){return "d"}};
@@ -59,9 +62,9 @@ const P129_ART={"Chisme":"El","Bug de Red":"El","Insomnio":"El","Trancón":"El",
 function p129name(n){n=String(n||"");if(/^(El|La|Los|Las)\s/.test(n))return n;return (P129_ART[n]||"El")+" "+n}
 const p129tier=m=>m&&m.pelao?(m.ley?2:0):1;
 function p129fx(m){const fx={combo:0,refund:0,cash:0,heal:0,xp:0,conf:0,guard:false};if(!m||!P129_T[m.t])return fx;const T=P129_T[m.t],tr=p129tier(m);
-  fx[T.fx]+=T.amt[tr];if(m.t==="juicioso")fx.guard=true;if(m.pelao&&m.ley)fx.combo+=2;   /* the Leyenda also brings the barrio's swagger: +2 combo */
+  fx[T.fx]+=p129ext("amt",T.amt[tr],m,T.fx);if(m.t==="juicioso")fx.guard=true;if(m.pelao&&m.ley)fx.combo+=2;   /* the Leyenda also brings the barrio's swagger: +2 combo */
   fx.conf=Math.min(fx.conf,P129_CONF-2);return fx}
-function p129perk(m){const T=P129_T[m.t];if(!T)return ["",""];const d=T.d(T.amt[p129tier(m)]);if(m.pelao&&m.ley)return [d[0]+" · y +2 de combo",d[1]+" · and +2 combo"];return d}
+function p129perk(m){const T=P129_T[m.t];if(!T)return ["",""];const d=T.d(p129ext("amt",T.amt[p129tier(m)],m,T.fx));if(m.pelao&&m.ley)return [d[0]+" · y +2 de combo",d[1]+" · and +2 combo"];return p129ext("perk",d,m)}
 function p129mName(m){if(!m)return "";if(m.pelao)return m.ley?"Leyenda del Barrio":"El Pelao";const n=p129name(m.n);return m.v?n+" de feria":n}
 function p129mLook(m){if(m.pelao)return {seed:4242,col:m.ley?"#FFD23F":"#C8925A"};let seed=97;try{seed=typeof spSeed==="function"?spSeed(m.sp):m.sp*97+11}catch(_){}
   const S=p129sp()[m.sp];return {seed,col:m.v&&P129_FERIA[m.vc|0]?P129_FERIA[m.vc|0][0]:(S&&S.col)||"#7FB2FF"}}
@@ -122,7 +125,7 @@ function p129deco(){const b=p129bat(),v=p129viewEl();if(!b||!v||!v.querySelector
 function p129onAnswer(b,pre){if(!pre||b.lastOk||!b.p129m)return;const m=p129S().crew.find(x=>x.id===b.p129m),fx=p129fx(m);
   if(fx.refund&&st.hp<pre.hp&&st.hp>0){const back=Math.min(pre.hp-st.hp,fx.refund);st.hp+=back;b.p129ref=(b.p129ref||0)+back;p129save()}}
 function p129win(b){const s=p129S(),m=b&&b.p129m?s.crew.find(x=>x.id===b.p129m):null;if(!m)return null;const fx=p129fx(m),parts=[];
-  m.w=(m.w|0)+1;s.wins++;
+  m.w=(m.w|0)+1;s.wins++;p129ext("win",null,m,s);
   if(fx.cash){try{gainCash(fx.cash)}catch(_){st.cash=(st.cash|0)+fx.cash}parts.push("+$"+fx.cash)}
   if(fx.xp){try{gainXP(fx.xp)}catch(_){}parts.push("+"+fx.xp+" XP")}
   let evo=false;if(m.pelao&&!m.ley&&m.w>=P129_EVO){m.ley=1;m.n="Leyenda del Barrio";evo=true}
@@ -189,8 +192,8 @@ function p129report(q,ok,kind,ms){
   if(q.src==="cp")try{if(window.HZbus)window.HZbus.emit("p122",{mod:"campana",pillar:q.pillar||"oido",ok,ms:ms==null?null:ms,chunk:q.right||null,dialect:"costeno",said:false,kind});
     if(!ok&&window.HZcampana124&&window.HZcampana124.queue)window.HZcampana124.queue(q.pid)}catch(_){}
   p129save()}
-function p129tinto(){const T=P129.talk;if(!T||T.phase!=="ask"||T.pick!=null||T.tinto||T.conf>=P129_CONF)return false;if((st.cash|0)<P129_TINTO)return false;
-  st.cash=Math.max(0,(st.cash|0)-P129_TINTO);T.tinto=true;T.conf=Math.min(P129_CONF,T.conf+1);try{updHud()}catch(_){}p129save();try{sfx.ok(1)}catch(_){}
+function p129tinto(){const T=P129.talk;if(!T||T.phase!=="ask"||T.pick!=null||T.tinto||T.conf>=P129_CONF)return false;const tx=p129ext("tinto",{pr:P129_TINTO,add:1},T,false);if((st.cash|0)<tx.pr)return false;
+  p129ext("tinto",tx,T,true);st.cash=Math.max(0,(st.cash|0)-tx.pr);T.tinto=true;T.conf=Math.min(P129_CONF,T.conf+tx.add);try{updHud()}catch(_){}p129save();try{sfx.ok(1)}catch(_){}
   p129toast("☕ "+T.name+" se toma el tinto y se relaja. +1 confianza · It sips the coffee and calms down.");
   if(T.conf>=P129_CONF)p129resolve();else p129rerender();return true}
 /* after a result: full trust → joins; two misses → swipes pesos and runs; out of lines → leaves */
@@ -199,7 +202,7 @@ function p129next(){const T=P129.talk;if(!T)return;if(T.phase==="res"){if(T.conf
   p129finish(null)}
 function p129resolve(){const T=P129.talk;if(!T)return;const s=p129S();
   if(T.conf>=P129_CONF){T.phase="join";T.res=p129recruit(T.sp);try{gainXP(P129_JOINXP)}catch(_){}
-    const am=p129act();if(am&&am.id!==T.res.m.id){am.w=(am.w|0)+1;s.wins++;if(am.pelao&&!am.ley&&am.w>=P129_EVO){am.ley=1;am.n="Leyenda del Barrio";T.evo=am}}
+    const am=p129act();if(am&&am.id!==T.res.m.id){am.w=(am.w|0)+1;s.wins++;p129ext("win",null,am,s);if(am.pelao&&!am.ley&&am.w>=P129_EVO){am.ley=1;am.n="Leyenda del Barrio";T.evo=am}}
     p129save();try{sfx.rank()}catch(_){}try{confetti()}catch(_){}}
   else if(T.miss>=P129_MISS){T.phase="run";let lv=0;try{lv=T.b.wildLv|0}catch(_){}T.steal=p129steal(st.cash,T.sp,lv,T.guard);st.cash=Math.max(0,(st.cash|0)-T.steal);s.talks.run++;
     try{updHud()}catch(_){}p129save();try{sfx.no()}catch(_){}}
@@ -233,9 +236,9 @@ function p129talkView(){const T=P129.talk,v=p129viewEl();if(!v)return;if(!T){p12
     if(q.voiced)h+=`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="p129pl" type="button">🔊 Otra vez ${p129chip("X")}${p129gl("Play again")}</button>`+(shown?"":`<button class="btn sm" id="p129eye" type="button">👁 Ver texto ${p129chip("Y")}${p129gl("Show the words")}</button>`)+`</div>`;
     h+=`<div class="opts">${q.opts.map((o,i)=>{let c="";if(T.phase==="res"){if(o.ok)c=" ok";else if(i===T.pick)c=" no"}
       return `<button class="opt p129opt${c}" type="button" data-p129o="${i}" lang="es" ${T.phase==="res"?"disabled":""}><span class="k">${"ABC"[i]}</span><span class="c108">${o.ic?p129esc(o.ic)+" ":""}${p129esc(o.t)}</span></button>`}).join("")}</div>`;
-    if(T.phase==="ask"){const can=!T.tinto&&(st.cash|0)>=P129_TINTO;
+    if(T.phase==="ask"){const tx=p129ext("tinto",{pr:P129_TINTO,add:1},T,false),can=!T.tinto&&(st.cash|0)>=tx.pr;
       h+=p129hint([["DP","elige"],["A","contesta"]].concat(q.voiced?[["X","oír otra vez"]]:[],q.voiced&&!shown?[["Y","ver texto"]]:[],T.started?[]:[["B","volver a la pelea"]]));
-      h+=`<button class="btn wide" id="p129tinto" type="button" ${can?"":"disabled"}>☕ Ofrecer un tinto · $${P129_TINTO}${p129gl(T.tinto?"Already offered: +1 trust":"Offer it a coffee: +1 trust")}</button>`;
+      h+=`<button class="btn wide" id="p129tinto" type="button" ${can?"":"disabled"}>☕ Ofrecer un tinto · $${tx.pr}${p129gl(T.tinto?"Already offered":"Offer it a coffee: +"+tx.add+" trust")}</button>`;
       if(T.mamador&&T.start&&!T.started)h+=`<div class="small">😏 ${p129esc(p129mName(T.mamador))} le mamó gallo y ya va +${T.start} de confianza.${p129gl("Your teaser buddy cracked a joke: +"+T.start+" trust to start.")}</div>`}
     else{const o=q.opts[T.pick],ok=!!o.ok,rt=q.opts.find(x=>x.ok);
       h+=`<div class="why ${ok?"ok":"no"} p129res">`+(ok?`<b>✅ ¡Eso! La confianza sube.</b>${p129gl("Nice! Trust goes up.")}`:`<b>😬 Uy, eso no le gustó.</b>${p129gl("Oops, it didn't like that.")}`);
@@ -272,7 +275,7 @@ function p129talkView(){const T=P129.talk,v=p129viewEl();if(!v)return;if(!T){p12
 /* ---------- crew screen and Barriodex ---------- */
 function p129openCrew(back){P129.back=back||null;const s=p129S();if(!s.pelao){p129givePelao();P129.banner=1}openScreen(p129crewView)}
 function p129leave(){const f=P129.back;P129.back=null;P129.banner=null;if(f)f();else p129out()}
-function p129stH(on){return on?"✓ Va contigo"+p129gl("With you · press again to rest"):`<span class="p129kb">Toca</span>${p129chip("A")}<span class="p129pad">Pulsa</span> para que te acompañe`+p129gl("Press to bring along")}
+function p129stH(on){return on?"✓ Va contigo"+p129gl("With you · press again to rest"):`<span class="p129kb">Toca</span>${p129chip("A")}<span class="p129pad">Oprime</span> para que te acompañe`+p129gl("Press to bring along")}
 /* LB / RB: the pad layer switches [role=tab]; La Pandilla and the Barriodex are two tabs */
 function p129tabs(cur){return `<div class="p129tabs" role="tablist" aria-label="La Pandilla">${p129chip("LB")}<button class="p129tab${cur==="crew"?" on":""}" id="p129tabc" type="button" role="tab" aria-selected="${cur==="crew"}">🤝 Pandilla</button>`+
   `<button class="p129tab${cur==="dex"?" on":""}" id="p129tabd" type="button" role="tab" aria-selected="${cur==="dex"}">📖 Barriodex</button>${p129chip("RB")}</div>`}
@@ -295,7 +298,7 @@ function p129crewView(){const v=p129viewEl();if(!v)return;const s=p129S();
      <span class="p129ct"><b>${p129esc(p129mName(m))}</b>${m.v?" ✨":""}${m.ley?" 👑":""}
       <span class="p129tl">${T.ic||""} ${p129esc(T.es||"")}${p129gl(T.en||"")}</span>
       <span class="p129pk">${p129esc(pk[0])}${p129gl(pk[1])}</span>
-      ${m.pelao&&!m.ley?`<span class="p129evo"><span class="p129bar"><i style="width:${Math.min(100,Math.round((m.w|0)/P129_EVO*100))}%"></i></span>🏆 ${m.w|0}/${P129_EVO} victorias para volverse Leyenda${p129gl((m.w|0)+"/"+P129_EVO+" wins to become a Legend")}</span>`:`<span class="p129tl">🏆 ${m.w|0} victorias${p129gl((m.w|0)+" wins")}</span>`}
+      ${m.pelao&&!m.ley?`<span class="p129evo"><span class="p129bar"><i style="width:${Math.min(100,Math.round((m.w|0)/P129_EVO*100))}%"></i></span>🏆 ${m.w|0}/${P129_EVO} victorias para volverse Leyenda${p129gl((m.w|0)+"/"+P129_EVO+" wins to become a Legend")}</span>`:`<span class="p129tl">🏆 ${m.w|0} victorias${p129gl((m.w|0)+" wins")}</span>`}${p129ext("card","",m)}
       <span class="p129st">${p129stH(on)}</span></span></button>`});
   h+=`</div><button class="btn gold wide" id="p129dex" type="button">📖 Barriodex ${p129chip("RB")}${p129gl("Every foe, temperament and fair-colour variant")}</button></div>`;
   v.innerHTML=h;
@@ -378,7 +381,7 @@ try{p129install()}catch(e){console.warn("p129 install",e)}
 try{window.HZparcheMods=window.HZparcheMods||[];window.HZparcheMods.push({id:"pandilla",icon:"🤝",es:"La Pandilla",en:"Talk foes into your crew",rank:0,available:()=>true,
   badge:()=>{try{const s=p129S();return s.crew.length?s.crew.length+" en la pandilla":""}catch(_){return ""}},open:()=>p129openCrew(()=>{try{window.HZparche122?window.HZparche122():p129out()}catch(_){p129out()}})})}catch(_){}
 window.HZpandilla129={open:()=>p129openCrew(null),dex:()=>openScreen(p129dexView),talk:p129open,state:()=>p129S(),active:p129act};
-window.HZpandilla129_test={P129,p129S,p129fx,p129perk,p129recruit,p129givePelao,p129steal,p129pick,p129encPool,p129cpItem,p129talkable,p129start,p129onAnswer,p129win,
+window.HZpandilla129_test={P129,p129ext,p129S,p129fx,p129perk,p129recruit,p129givePelao,p129steal,p129pick,p129encPool,p129cpItem,p129talkable,p129start,p129onAnswer,p129win,
   p129open,p129pickOpt,p129tinto,p129next,p129resolve,p129backToFight,p129talkView,p129crewView,p129dexView,p129setAct,p129openCrew,p129deco,p129key,p129name,p129mName,
   consts:{P129_CONF,P129_MISS,P129_TINTO,P129_EVO,P129_VAR,P129_QN,P129_JOINXP},TEMPS:P129_T};
 })();

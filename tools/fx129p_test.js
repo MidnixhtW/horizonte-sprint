@@ -16,7 +16,9 @@ let page = fs.readFileSync(path.join(root, 'cur/emp.html'), 'utf8');
   if (a >= 0) { const b = page.indexOf('</script>', a); page = page.slice(0, a) + page.slice(b + '</script>\n'.length); page = page.replace('<meta name="fx129p" content="applied">\n', ''); } }
 let D108;
 {
-  for (const n of ['HZpandilla129', 'id="p129', 'p129css', 'data-p129', '"pandilla"']) assert(!page.includes(n), 'name already in the page: ' + n);
+  /* later steps (fx132spice / fx132shop / fx132pets / fx133up) read the HZpandilla129 API: leave them out of the name check */
+  const scan = ['fx132spice', 'fx132shop', 'fx132pets', 'fx133up'].reduce((s, id) => { const a = s.indexOf('<script id="' + id + '">'); if (a < 0) return s; const b = s.indexOf('</script>', a); return s.slice(0, a) + s.slice(b + 9); }, page);
+  for (const n of ['HZpandilla129', 'id="p129', 'p129css', 'data-p129', '"pandilla"']) assert(!scan.includes(n), 'name already in the page: ' + n);
   const out = step.patch(page, rt);
   assert(out.includes('<script id="fx129p">') && out.includes('<meta name="fx129p" content="applied">'), 'injected');
   assert(out.lastIndexOf('<script id="fx129p">') > out.lastIndexOf('<script id="fx128w">'), 'after fx128w');

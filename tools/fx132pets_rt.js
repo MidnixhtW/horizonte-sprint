@@ -17,6 +17,7 @@
       HZpesca129_test.F «par» setter (pelícano), HZbus "f129" (Ponche), a view MutationObserver (Canela; the #hub126 button),
       HZspice132.shop.breakOne / setWin / winMs (iguana, mariamulata), HZbarrio129_test.SECB / S (ñeque).
    Rules: no random rolls, no typing, no tiles, no mic, no device TTS (the loro only plays recorded clips), no timers, pesos only.
+   s133: s132ptExt() lets fx133up change the active value, Cariño points, the cut room, the cards, the fish rule, the gear price and add a tab.
    Names start with s132pt / S132PT. State: st.s132pets. API: window.HZpets132. Test hook: window.HZpets132_test. */
 (function(){
 "use strict";
@@ -24,6 +25,8 @@ if(window.HZpets132)return;
 const S132PT={v:"tab",tab:"pets",back:null,ex:null,focus:null,obs:null,talkT:null,seen:{},inst:false};
 const s132ptLogged={};
 const s132ptLog=(k,e)=>{if(s132ptLogged[k])return;s132ptLogged[k]=1;try{console.warn("fx132pets: "+k,e||"")}catch(_){}};
+/* s133: extension points for later modules (fx133up): window.HZpets132_ext[name](default, ...args) may return a new value */
+const s132ptExt=(n,d,...a)=>{try{const H=window.HZpets132_ext;if(H&&typeof H[n]==="function"){const r=H[n](d,...a);if(r!==undefined)return r}}catch(e){s132ptLog("ext:"+n,e)}return d};
 
 /* ---------- helpers ---------- */
 const s132ptEsc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -179,13 +182,13 @@ const s132ptCur=k=>{const b=s132ptBaseOf(k);return b?S132PT_BY[b]:null};
 const s132ptVal=(k,lv)=>{const c=s132ptCur(k);if(!c)return 0;lv=lv||s132ptLv(k);return c.V[Math.max(1,Math.min(5,lv))-1]};
 function s132ptText(k,lv){const c=s132ptCur(k);if(!c)return ["",""];lv=lv||s132ptLv(k);return S132PT_AB[c.ab](c.V[lv-1],lv)}
 /* the active pet's ability, or null */
-function s132ptAct(){const k=s132ptActive();if(!k)return null;const c=s132ptCur(k);if(!c)return null;const lv=s132ptLv(k);return {k,c,ab:c.ab,lv,v:c.V[lv-1]}}
+function s132ptAct(){const k=s132ptActive();if(!k)return null;const c=s132ptCur(k);if(!c)return null;const lv=s132ptLv(k);return {k,c,ab:c.ab,lv,v:s132ptExt("val",c.V[lv-1],k,c.ab,lv)}}
 const s132ptIs=ab=>{const a=s132ptAct();return a&&a.ab===ab?a:null};
 /* add Cariño points; toasts on a level up; returns the new level */
-function s132ptAdd(k,n,why){if(!k||!(n>0))return s132ptLv(k);const s=s132ptS(),l0=s132ptLv(k);s.car[k]=(s.car[k]|0)+n;const l1=s132ptLv(k);
+function s132ptAdd(k,n,why){if(!k||!(n>0))return s132ptLv(k);n=s132ptExt("pts",n,k,why);const s=s132ptS(),l0=s132ptLv(k);s.car[k]=(s.car[k]|0)+n;const l1=s132ptLv(k);
   if(l1>l0){s132ptSync();const P=s132ptPets(),nm=S132PT_BY[k]?S132PT_BY[k].es:(P&&P[k]?String(P[k].n).replace(/ ✨$/,""):k),t=s132ptText(k,l1);
     if(l1>=5)s132ptToast("✨ "+nm+" llegó a Cariño 5. ¡Ese animalito ya es de la familia! "+t[0]+" · "+nm+" reached Cariño 5. That little guy is family now! "+t[1]);
-    else s132ptToast("❤ "+nm+" sube a Cariño "+l1+"/5. "+t[0]+" · Cariño "+l1+"/5: "+t[1]);try{sfx.rank()}catch(_){}}
+    else s132ptToast("❤ "+nm+" sube a Cariño "+l1+"/5. "+t[0]+" · Cariño "+l1+"/5: "+t[1]);try{sfx.rank()}catch(_){}s132ptExt("lvup",null,k,l0,l1)}
   s132ptSave();return l1}
 
 /* ---------- PETS: add the new pets, Spanish names, the aisle order, legacy pets out of the aisle ---------- */
@@ -221,7 +224,7 @@ function s132ptB(b){if(!b)return null;if(!b.s132pt||typeof b.s132pt!=="object")b
 function s132ptWrong(q,b){if(!q||!Array.isArray(q.opts))return [];const rm=(b&&Array.isArray(b.removed))?b.removed:[];
   return q.opts.map((o,i)=>({o,i})).filter(x=>!x.o.ok&&rm.indexOf(x.i)<0).sort((a,c)=>s132ptHash(String(q.q)+"|"+a.o.t)-s132ptHash(String(q.q)+"|"+c.o.t)).map(x=>x.i)}
 /* remove up to n wrong options, always leaving at least one wrong option to choose against */
-function s132ptCut(b,q,n){const w=s132ptWrong(q,b);const k=Math.min(n,w.length-1);if(k<=0)return 0;if(!Array.isArray(b.removed))b.removed=[];for(let i=0;i<k;i++)b.removed.push(w[i]);return k}
+function s132ptCut(b,q,n){const w=s132ptWrong(q,b);const k=Math.min(n,w.length-1,s132ptExt("cutRoom",n,b,q));if(k<=0)return 0;if(!Array.isArray(b.removed))b.removed=[];for(let i=0;i<k;i++)b.removed.push(w[i]);return k}
 function s132ptHook(b,q){try{if(typeof LBY!=="undefined"&&q&&q.it&&LBY[q.it.lid]&&LBY[q.it.lid].mn){b.hook=true;return true}}catch(_){}return false}
 /* before the battle screen draws a new question: Xolo's comeback, the tití, carried Pista / Truco tiers, the robot's Truco */
 function s132ptPre(b){if(!b||b.phase!=="q"||b.mode==="medic"||!Array.isArray(b.queue))return;const q=b.queue[b.i];if(!q||q.recall)return;const B=s132ptB(b);if(B.done[b.i])return;B.done[b.i]=1;
@@ -316,13 +319,13 @@ const S132PT_IKEYS=["coffee","intel","hook","wingman"];
 const s132ptTier=k=>s132ptS().it[k]|0;
 const s132ptTierName=k=>{const t=s132ptTier(k);return t?S132PT_ITEMS[k].tiers[t-1].es:S132PT_ITEMS[k].base[0]};
 /* a spare fish: one you have two or more of (fx129s never sells the last of a kind Tachi's vitrina still needs) */
-function s132ptFish(){const F=window.HZpesca129_test;if(!F||!Array.isArray(F.FISH)||typeof F.sellableS!=="function")return null;
-  for(const f of F.FISH){let n=0;try{n=F.sellableS(f.id)|0}catch(_){}if(n>0)return f}return null}
+function s132ptFish(minT){const F=window.HZpesca129_test;if(!F||!Array.isArray(F.FISH)||typeof F.sellableS!=="function")return null;
+  for(const f of F.FISH){if((f.t|0)<(minT|0))continue;let n=0;try{n=F.sellableS(f.id)|0}catch(_){}if(n>0)return f}return null}
 function s132ptTakeFish(f){const F=window.HZpesca129_test;if(!F||!f||typeof F.S!=="function")return false;try{const s=F.S();if(!s||!s.bag||!((s.bag[f.id]|0)>1&&(F.sellableS(f.id)|0)>0))return false;s.bag[f.id]=(s.bag[f.id]|0)-1;s132ptSave();return true}catch(_){return false}}
 /* can this be bought right now? */
 function s132ptCheckUp(k){const I=S132PT_ITEMS[k];if(!I)return {ok:false,why:["No existe.","Not an item."]};const t=s132ptTier(k);if(t>=3)return {ok:false,max:true,why:["Ya está al máximo.","Already maxed."]};
   const T=I.tiers[t];if(s132ptCash()<T.pr)return {ok:false,why:["Te faltan $"+(T.pr-s132ptCash())+".","You need $"+(T.pr-s132ptCash())+" more."],T};
-  if(T.fish){const f=s132ptFish();if(!f)return {ok:false,why:["Falta un pescado repetido (pesca en el espigón).","Needs a spare fish (go fishing at the pier)."],T};return {ok:true,T,fish:f}}
+  if(T.fish){const f=s132ptFish(T.fishT|0);if(!f)return {ok:false,why:s132ptExt("fishWhy",["Falta un pescado repetido (pesca en el espigón).","Needs a spare fish (go fishing at the pier)."],T),T};return {ok:true,T,fish:f}}
   return {ok:true,T}}
 function s132ptDoUp(k){const c=s132ptCheckUp(k);if(!c.ok)return null;if(c.fish&&!s132ptTakeFish(c.fish))return null;
   try{st.cash=Math.max(0,s132ptCash()-c.T.pr)}catch(_){return null}const s=s132ptS();s.it[k]=(s.it[k]|0)+1;s.ups++;s132ptSave();s132ptHud();return {k,tier:s.it[k],pr:c.T.pr,fish:c.fish?c.fish.id:null}}
@@ -390,7 +393,8 @@ function s132ptTabs(cur){return `<div class="s132pttabs" role="tablist" aria-lab
   `<button class="s132pttab${k===cur?" on":""}" type="button" role="tab" aria-selected="${k===cur}" aria-label="${s132ptEsc(es+" · "+en)}" data-s132pt="tab" data-s132v="${k}" data-pd130b="1">${es}</button>`).join("")+`${s132ptChip("RB")}</div>`}
 const s132ptRoot=inner=>`<div class="stack s132pt hz-nogl" id="s132ptRoot">${inner}</div>`;
 const s132ptBar=(a,b)=>`<span class="s132ptbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,Math.round(a/Math.max(1,b)*100)))}%"></i></span>`;
-function s132ptPetCard(k){const P=s132ptPets(),c=s132ptCur(k),lv=s132ptLv(k),nx=s132ptNext(k),now=s132ptText(k,lv),on=s132ptActive()===k,ck=s132ptCheckTreat(k),pts=s132ptPts(k);
+function s132ptPetCard(k){return s132ptExt("petCard",s132ptPetCard0(k),k)}
+function s132ptPetCard0(k){const P=s132ptPets(),c=s132ptCur(k),lv=s132ptLv(k),nx=s132ptNext(k),now=s132ptText(k,lv),on=s132ptActive()===k,ck=s132ptCheckTreat(k),pts=s132ptPts(k);
   const nm=s132ptBaseName(k)+(lv>=5?" ✨":""),skin=!S132PT_BY[k]&&c;
   const nxt=nx?s132ptText(k,nx.lv):null;
   return `<div class="s132ptcard${on?" on":""}" data-s132k="${s132ptEsc(k)}"><div class="s132ptic" aria-hidden="true">${c?c.ic:"🐾"}</div><div class="s132ptct">`+
@@ -399,7 +403,7 @@ function s132ptPetCard(k){const P=s132ptPets(),c=s132ptCur(k),lv=s132ptLv(k),nx=
    `<div class="s132ptlv">❤ Cariño ${lv}/5 ${nx?s132ptBar(pts-nx.from,nx.at-nx.from)+` <span class="s132ptsm">${pts} / ${nx.at}</span>`:"· máximo"}</div>`+
    `<div><span class="s132ptk">Ahora:</span> ${s132ptEsc(now[0])}${s132ptGl("Now: "+now[1])}</div>`+
    (nxt?`<div class="s132ptnx"><span class="s132ptk">Cariño ${nx.lv}:</span> ${s132ptEsc(nxt[0])}${s132ptGl("Cariño "+nx.lv+": "+nxt[1])}</div>`:`<div class="s132ptnx">✨ Cariño máximo: lleva el ✨ en el nombre.${s132ptGl("Max Cariño: a ✨ next to its name.")}</div>`)+
-   `<div class="s132ptbtns">`+(ck.max?"":`<button class="btn gold" type="button" data-s132pt="treat" data-s132v="${s132ptEsc(k)}" aria-label="Galleta de cariño para ${s132ptEsc(nm)}, $${S132PT_TREATPR}" ${ck.ok?"":"disabled"}>🍪 Galleta de cariño · $${S132PT_TREATPR} · +${S132PT_TREAT} ${s132ptChip("A")}${s132ptGl("Cookie: +"+S132PT_TREAT+" Cariño")}</button>`)+
+   `<div class="s132ptbtns">`+(ck.max?"":`<button class="btn gold" type="button" data-s132pt="treat" data-s132v="${s132ptEsc(k)}" aria-label="Galleta de cariño para ${s132ptEsc(nm)}, $${S132PT_TREATPR}" ${ck.ok?"":"disabled"}>🍪 Galleta de cariño · $${S132PT_TREATPR} · +${s132ptExt("pts",S132PT_TREAT,k,"label")} ${s132ptChip("A")}${s132ptGl("Cookie: +"+s132ptExt("pts",S132PT_TREAT,k,"label")+" Cariño")}</button>`)+
    (on?"":`<button class="btn sm" type="button" data-s132pt="equip" data-s132v="${s132ptEsc(k)}" data-pd130b="1" aria-label="Llevar ${s132ptEsc(s132ptCon("a",nm))}">🐾 Llevar${s132ptGl("Bring along")}</button>`)+`</div>`+
    (!ck.ok&&!ck.max?`<div class="s132ptwhy">${s132ptEsc(ck.why[0])}${s132ptGl(ck.why[1])}</div>`:"")+`</div></div>`}
 function s132ptPetsTab(){const p=s132ptPetsSt(),P=s132ptPets(),own=p&&P?p.own.filter((k,i,a)=>P[k]&&a.indexOf(k)===i):[];const on=s132ptActive();
@@ -407,7 +411,8 @@ function s132ptPetsTab(){const p=s132ptPetsSt(),P=s132ptPets(),own=p&&P?p.own.fi
   let h=s132ptSay(S132PT_LU.pets)+`<div class="win small s132ptrule">Cariño 1–5: cada pelea juntos +${S132PT_FIGHT}, cada galleta +${S132PT_TREAT}. Nunca baja.${s132ptGl("Cariño 1-5: each fight together +1, each cookie +3. It never goes down.")}</div>`;
   if(!own.length)return h+s132ptSay(S132PT_LU.nopet)+`<button class="btn wide" type="button" data-s132pt="aisle" aria-label="Ir al pasillo de mascotas">🐾 Ir al pasillo de mascotas ${s132ptChip("A")}${s132ptGl("Go to the pet aisle")}</button>`;
   return h+`<div class="s132ptgrid">${own.map(s132ptPetCard).join("")}</div>`+`<button class="btn sm" type="button" data-s132pt="aisle" data-pd130b="1" aria-label="Ir al pasillo de mascotas">🐾 Pasillo de mascotas${s132ptGl("Pet aisle: buy a new pet")}</button>`}
-function s132ptItemCard(k){const I=S132PT_ITEMS[k],t=s132ptTier(k),c=s132ptCheckUp(k),T=t<3?I.tiers[t]:null,cur=t?I.tiers[t-1]:null,n=(st&&st.items?st.items[k]|0:0);
+function s132ptItemCard(k){return s132ptExt("itemCard",s132ptItemCard0(k),k)}
+function s132ptItemCard0(k){const I=S132PT_ITEMS[k],t=s132ptTier(k),c=s132ptCheckUp(k),T=t<3?I.tiers[t]:null,cur=t?I.tiers[t-1]:null,n=(st&&st.items?st.items[k]|0:0);
   return `<div class="s132ptcard" data-s132k="${k}"><div class="s132ptic" aria-hidden="true">${I.ic}</div><div class="s132ptct">`+
    `<b>${s132ptEsc(cur?cur.es:I.base[0])}</b> <span class="s132ptsm">x${n} · ${I.key} · nivel ${t}/3</span>`+
    `<div><span class="s132ptk">Ahora:</span> ${s132ptEsc(cur?cur.d[0]:I.base[1])}${s132ptGl("Now: "+(cur?cur.d[1]:I.base[2]))}</div>`+
@@ -418,7 +423,7 @@ function s132ptItemCard(k){const I=S132PT_ITEMS[k],t=s132ptTier(k),c=s132ptCheck
 function s132ptItemsTab(){return s132ptSay(S132PT_LU.items)+`<div class="s132ptgrid">${S132PT_IKEYS.map(s132ptItemCard).join("")}</div>`}
 function s132ptGearTab(){let rows="";try{const eq=(st.gear&&st.gear.eq)||{},SL={weapon:["Arma","Weapon"],armor:["Chaqueta","Armor"],charm:["Amuleto","Charm"]};
   rows=Object.keys(SL).map(sl=>{const k=eq[sl];if(!k||typeof GEAR==="undefined"||!GEAR[k])return `<div class="s132ptrow">${SL[sl][0]}: —${s132ptGl(SL[sl][1]+": none")}</div>`;
-    const lv=typeof gLv==="function"?gLv(k):1,nm=typeof gname==="function"?gname(k):GEAR[k].n,cost=lv<3&&typeof upCost==="function"?upCost(k):0;
+    const lv=typeof gLv==="function"?gLv(k):1,nm=typeof gname==="function"?gname(k):GEAR[k].n,cost=lv<3&&typeof upCost==="function"?s132ptExt("upCost",upCost(k),k):0;
     return `<div class="s132ptrow">${SL[sl][0]}: <b>${s132ptEsc(nm)}</b> · Mk ${["I","II","III"][lv-1]||"I"}${lv<3?` · Mk ${["II","III"][lv-1]}: $${cost}`:" · máximo"}${s132ptGl(SL[sl][1]+(lv<3?": next upgrade $"+cost:": maxed"))}</div>`}).join("")}catch(_){}
   return s132ptSay(S132PT_LU.gear)+`<div class="win small">${rows}</div><button class="btn wide" type="button" data-s132pt="gear" aria-label="Ir a Equipo y estilo">🧰 Ir a Equipo y estilo ${s132ptChip("A")}${s132ptGl("Open Gear and style: Mk II and Mk III upgrades")}</button>`}
 function s132ptExView(){const E=S132PT.ex;if(!E)return "";const fr=E.fr,done=E.pick!=null;const what=E.kind==="pet"?"🍪 Galleta de cariño "+s132ptCon("pa",s132ptBaseName(E.k)):"🔧 "+(E.ctx.T?E.ctx.T.es:"");
@@ -431,10 +436,10 @@ function s132ptExView(){const E=S132PT.ex;if(!E)return "";const fr=E.fr,done=E.p
   if(E.res){if(E.kind==="pet"){const r=E.res;h+=`<div class="win small">❤ Cariño ${r.lv1}/5${r.lv1>r.lv0?" · ¡subió!":""}${s132ptGl(r.lv1>r.lv0?"Cariño up!":"Cariño +"+S132PT_TREAT)}</div>`}
     else h+=`<div class="win small">✔ ${s132ptEsc(S132PT_ITEMS[E.k].tiers[E.res.tier-1].es)}: ${s132ptEsc(S132PT_ITEMS[E.k].tiers[E.res.tier-1].d[0])}${s132ptGl(S132PT_ITEMS[E.k].tiers[E.res.tier-1].d[1])}</div>`}
   return h+`<button class="btn wide gold" type="button" data-s132pt="done" aria-label="Listo">Listo ${s132ptChip("A")}${s132ptGl("Done")}</button>`}
-function s132ptRender(){const v=s132ptView();if(!v)return;let inner=s132ptHead();
+function s132ptRender(){const v=s132ptView();if(!v)return;let inner=s132ptExt("head",s132ptHead());
   if(S132PT.v==="ex"&&S132PT.ex)inner+=s132ptExView();
   else{S132PT.v="tab";const s=s132ptS(),hi=S132PT_LU.hi[s.visits%S132PT_LU.hi.length];inner+=s132ptSay(hi)+s132ptTabs(S132PT.tab)+
-    (S132PT.tab==="items"?s132ptItemsTab():S132PT.tab==="gear"?s132ptGearTab():s132ptPetsTab())+
+    (S132PT.tab==="items"?s132ptItemsTab():S132PT.tab==="gear"?s132ptGearTab():S132PT.tab==="pets"?s132ptPetsTab():(s132ptExt("tab",null,S132PT.tab)||s132ptPetsTab()))+
     s132ptHint([["DP","elige"],["A","compra"],["LB/RB","pestañas"],["B","volver"]])}
   v.innerHTML=s132ptRoot(inner);s132ptFocus()}
 function s132ptRerender(){try{if(s132ptOnScr())s132ptRender()}catch(e){s132ptLog("render",e)}}
@@ -539,10 +544,10 @@ try{s132ptInstall()}catch(e){s132ptLog("install",e)}
 /* ---------- API and test hook ---------- */
 window.HZpets132={open:(tab,back)=>s132ptOpenTaller(back||null,tab||"pets"),state:()=>s132ptS(),roster:()=>S132PT_ROSTER.map(c=>({id:c.id,es:c.es,en:c.en,ab:c.ab,V:c.V.slice(),hook:S132PT_HOOK[c.ab]})),
   ability:k=>{const c=s132ptCur(k);return c?{id:c.id,ab:c.ab,lv:s132ptLv(k),v:s132ptVal(k),text:s132ptText(k)}:null},level:s132ptLv,points:s132ptPts,base:s132ptBaseOf,tier:s132ptTier,tierName:s132ptTierName};
-window.HZpets132_test={S132PT,S132PT_ROSTER,S132PT_BY,S132PT_AB,S132PT_HOOK,S132PT_Q,S132PT_OVR,S132PT_TPL,S132PT_TH,S132PT_ITEMS,S132PT_MAND,S132PT_LU,S132PT_DIR,
+window.HZpets132_test={S132PT,S132PT_TABS,S132PT_ROSTER,S132PT_BY,S132PT_AB,S132PT_HOOK,S132PT_Q,S132PT_OVR,S132PT_TPL,S132PT_TH,S132PT_ITEMS,S132PT_MAND,S132PT_LU,S132PT_DIR,
   consts:{S132PT_FIGHT,S132PT_TREAT,S132PT_TREATPR,S132PT_OLD,S132PT_OLDMAX,S132PT_CAP,S132PT_SLOW},
   s132ptS,s132ptPts,s132ptLv,s132ptLvOf,s132ptNext,s132ptAdd,s132ptCur,s132ptVal,s132ptText,s132ptAct,s132ptBaseOf,s132ptSync,s132ptEnum,s132ptInstallPets,s132ptFxAdd,
   s132ptB,s132ptWrong,s132ptCut,s132ptPre,s132ptPost,s132ptStart,s132ptAnswer,s132ptEnd,s132ptWorld,s132ptSniff,s132ptDir,s132ptFishPar,s132ptTalkTick,s132ptGift,s132ptEcoLine,
   s132ptFish,s132ptCheckUp,s132ptDoUp,s132ptCheckTreat,s132ptDoTreat,s132ptItemFx,s132ptFrames,s132ptFrame,s132ptStartEx,s132ptPick,s132ptCancel,s132ptBack,
-  s132ptRender,s132ptOpenTaller,s132ptPetsTab,s132ptItemsTab,s132ptGearTab,s132ptExView,s132ptAisle,s132ptLocker,s132ptHub,s132ptClick,s132ptNum,s132ptList,s132ptTierName,s132ptLegacy};
+  s132ptRender,s132ptRerender,s132ptExt,s132ptOpenTaller,s132ptPetsTab,s132ptItemsTab,s132ptGearTab,s132ptExView,s132ptAisle,s132ptLocker,s132ptHub,s132ptClick,s132ptNum,s132ptList,s132ptTierName,s132ptLegacy};
 })();
