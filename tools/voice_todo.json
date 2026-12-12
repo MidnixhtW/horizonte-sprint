@@ -1,0 +1,210 @@
+{
+ "note": "Written by Phase 1 (s150). Each line below has a recorded clip keyed by the OLD text in VMAP. fx131rina and fx150text delete those VMAP entries, so the corrected text plays silent. No audio was generated. To finish: record new_text in voice_id with model eleven_v4, add it as a new VMAP entry (new_text -> clip), then delete the item here. The old clip files stay in audio/ untouched. Confirm the cast voice with the user before the batch (paid).",
+ "count": 12,
+ "lines": [
+  {
+   "n": 1,
+   "old_text": "Mucho gusto, señora Rina. Gracias por recibirme.",
+   "new_text": "Mucho gusto, señorita Rina. Gracias por recibirme.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "P1_ha.mp3",
+    "start": 9.51,
+    "end": 12.36
+   },
+   "used_in": "pgroups P1; the first scene of the game (Rina welcomes you at the door, correct-answer option)",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 2,
+   "old_text": "Muchas gracias, señora Rina. ¡Qué casa tan bonita!",
+   "new_text": "Muchas gracias, señorita Rina. ¡Qué casa tan bonita!",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "P4_ha.mp3",
+    "start": 12.56,
+    "end": 15.85
+   },
+   "used_in": "pgroups P4; base scene, answer to \"make yourself at home\"",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 3,
+   "old_text": "Mucho gusto, señora Rina. Soy el novio de Emily.",
+   "new_text": "Mucho gusto, señorita Rina. Soy el novio de Emily.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me10_h.mp3",
+    "start": 0,
+    "end": 3.14
+   },
+   "used_in": "vgroups V_me10; Campaña/memory scene, meeting Rina",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 4,
+   "old_text": "¡Muchas gracias, señora Rina! Muy amable.",
+   "new_text": "¡Muchas gracias, señorita Rina! Muy amable.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me10_h.mp3",
+    "start": 15.18,
+    "end": 17.83
+   },
+   "used_in": "vgroups V_me10; same scene, thanking Rina",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 5,
+   "old_text": "Es para la señora Rina.",
+   "new_text": "Es para la señorita Rina.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me14_h.mp3",
+    "start": 19.52,
+    "end": 20.76
+   },
+   "used_in": "vgroups V_me14; gift scene (\"Who is that gift for?\")",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 6,
+   "old_text": "Gracias, señora Rina. Me siento en casa.",
+   "new_text": "Gracias, señorita Rina. Me siento en casa.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me15_h.mp3",
+    "start": 9.92,
+    "end": 12.42
+   },
+   "used_in": "vgroups V_me15; \"welcome to the family\" scene",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 7,
+   "old_text": "La señora Rina está preparando sancocho para el domingo. Ve con hambre.",
+   "new_text": "La señorita Rina está preparando sancocho para el domingo. Ve con hambre.",
+   "speaker": "npc72 bank O: vendors/cousins (Fredo voice)",
+   "voice_id": "MFczlrjgpEos5t8Rwlto",
+   "voice_name": "manifest voice \"Cousins\"/Fredo; cast rule since s106: Iris My Love",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V72_O2.mp3",
+    "start": 29.74,
+    "end": 34.12
+   },
+   "used_in": "vgroups72 V72_O2; barrio bark (road72 bank O)",
+   "why": "señora Rina",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 8,
+   "old_text": "¡Hágale! Tú tocas la guitarra y yo canto.",
+   "new_text": "¡Dale! Tú tocas la guitarra y yo canto.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me15_h.mp3",
+    "start": 25.68,
+    "end": 28.26
+   },
+   "used_in": "vgroups V_me15; reply to Fredo (\"Shall we play something together tonight?\"), correct answer",
+   "why": "hágale is not Costeño; tú with Fredo",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 9,
+   "old_text": "Trabajo con computadoras y ayudo a la gente.",
+   "new_text": "Trabajo con computadores y ayudo a la gente.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me12_h.mp3",
+    "start": 6.11,
+    "end": 8.84
+   },
+   "used_in": "vgroups V_me12; \"¿Y qué haces en el trabajo?\" scene",
+   "why": "Colombia says computador",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 10,
+   "old_text": "Trabajo con computadoras y redes.",
+   "new_text": "Trabajo con computadores y redes.",
+   "speaker": "player (who: me)",
+   "voice_id": "Mj3DqkaO7pGoLz6e6049",
+   "voice_name": "Empa's Voice (player voice)",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_me12_h.mp3",
+    "start": 16.47,
+    "end": 18.72
+   },
+   "used_in": "vgroups V_me12; Air Force job talk scene",
+   "why": "Colombia says computador",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 11,
+   "old_text": "¡Qué bien habla mi yerno!",
+   "new_text": "¡Qué bien habla este muchacho!",
+   "speaker": "Rina (who: rina)",
+   "voice_id": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "manifest voice \"Rina\"; cast rule since s106: Iris My Love",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V72_N1.mp3",
+    "start": 6.69,
+    "end": 8.51
+   },
+   "used_in": "vgroups72 V72_N1; barrio bark fired by vendors who are not Rina, so \"mi yerno\" was wrong",
+   "why": "a vendor cannot call the player her son-in-law",
+   "status": "silent_until_rerecorded"
+  },
+  {
+   "n": 12,
+   "old_text": "Tari es el mayor. ¿Cuántos años crees que tiene?",
+   "new_text": "A ver, adivina: Tari es el mayor. ¿Cuántos años crees que tiene?",
+   "speaker": "Rina (who: rina)",
+   "voice_id": "lwdhRScZZDhJwqDafsVP",
+   "voice_name": "manifest voice \"Rina\"; cast rule since s106: Iris My Love",
+   "model": "eleven_v4",
+   "old_clip": {
+    "file": "V_boss_rina.mp3",
+    "start": 33.82,
+    "end": 36.73
+   },
+   "used_in": "vgroups V_boss_rina; Rina boss quiz about the brothers",
+   "why": "Rina knows Tari's age; it is now a guessing game",
+   "status": "silent_until_rerecorded"
+  }
+ ]
+}

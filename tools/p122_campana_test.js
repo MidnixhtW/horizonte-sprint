@@ -152,8 +152,8 @@ assert(escuchaYou>50,"player rows seen in Escucha: "+escuchaYou);
  assert.strictEqual(T.disp("Vivo en [ciudad]."),"Vivo en los Estados Unidos.");assert.strictEqual(T.disp("En [ciudad]. Mi mamá se llama [nombre]."),"En los Estados Unidos.");
  assert.strictEqual(T.disp("Mi mamá se llama [nombre]."),"","mom's name unknown: sentence dropped");assert(!T.NP(13).includes("p198"),"p198 hidden while the name is unknown");
  assert.strictEqual(T.disp("Sí, muchos. Mi santo patrón es [santo]."),"Sí, muchos.");assert.strictEqual(T.disp("Mi santo patrón es [santo]."),"Tengo un santo patrón.");
- assert.strictEqual(T.disp("Hola, señora Rina, habla [nombre]. ¿Cómo está?").replace(/señora/,"señora"),"Hola, señora Rina. ¿Cómo está?".replace("Hola","Hola"));
- assert.strictEqual(T.disp("Hello, Ms. Rina, it's [name]. How are you?"),"Hello, Ms Rina. How are you?");
+ assert.strictEqual(T.disp("Hola, señora Rina, habla [nombre]. ¿Cómo está?"),"Hola, señorita Rina. ¿Cómo está?");
+ assert.strictEqual(T.disp("Hello, Ms. Rina, it's [name]. How are you?"),"Hello, Miss Rina. How are you?");
  /* the «✏️ Mis datos» screen: choices only */
  G.mode="screen";T.CP.day=5;T.CP.scr="home";T.render();assert(/data-cp="datos"/.test(view.innerHTML),"Mis datos button in La Campaña");
  T.act("datos");let h=view.innerHTML;assert(/Mis datos/.test(h)&&/Florida/.test(h)&&/Georgia/.test(h)&&/Texas/.test(h)&&/Italia/.test(h)&&/otra ciudad/.test(h)&&/San Nicolás/.test(h)&&/Santa Paraskevi/.test(h),"city and saint choices");

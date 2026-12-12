@@ -36,7 +36,7 @@ body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document
    for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
   return false}}catch(_){}})();
 /* ---------- config ---------- */
-const RINA={es:"señora Rina",label:"Señora Rina",en:"Ms Rina"};   /* change here to «Ms Rina» etc.; Spanish lines that say «señora Rina» follow it */
+const RINA={es:"señorita Rina",label:"Señorita Rina",en:"Miss Rina"};   /* s150: Rina is «señorita», never «señora»; Spanish lines that still say «señora Rina» follow it */
 const NORM=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,;:«»"()]/g," ").replace(/\s+/g," ").trim();
 const TD=()=>{try{return today()}catch(_){return new Date().toISOString().slice(0,10)}};
 const DAYMS=864e5;
