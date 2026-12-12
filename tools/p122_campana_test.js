@@ -370,6 +370,15 @@ const lastAns=()=>calls.ans[calls.ans.length-1];
 {/* ⚡ Día mínimo with due items: up to 4 due, audio first */
  G.st={cash:0};DATE=d0;G.mode="screen";T.S().d0=addDays(d0,-1);T.S().days[1]={st:{},sown:[],done:addDays(d0,-1)};T.NP(1).forEach(id=>T.S().seen[id]=addDays(d0,-1));
  const due=T.dueIds(4);assert(due.length===4);T.CP.day=2;T.act("min");const K=T.CP.chk;assert(K.due&&K.q.length===4&&K.q.every(q=>due.includes(q.pid)),"due items first")}
+{/* s145: answered cards that are due come BEFORE never-answered ones; never-answered only fill in */
+ const old=G.HZfsrs120.Rnow,Q=T.S().queue||{};
+ const ids=Object.keys(T.S().seen);assert(ids.length>=8,"enough seen phrases for the order test");
+ const answered=ids.filter(id=>!Q[id]).slice(0,3),R={};ids.forEach(id=>R["cp:"+id]=answered.includes(id)?0.5:null);answered.forEach((id,i)=>R["cp:"+id]=0.3+i*0.1);
+ G.HZfsrs120.Rnow=k=>R[k]==null?null:R[k];
+ try{const d=T.dueIds(6);assert.deepStrictEqual(d.filter(id=>!Q[id]).slice(0,3),answered,"answered-due first, worst R first");
+  const firstNew=d.findIndex(id=>R["cp:"+id]==null),lastOld=d.map(id=>R["cp:"+id]!=null).lastIndexOf(true);assert(lastOld<firstNew||firstNew<0,"no never-answered phrase ahead of an answered one");
+  assert(d.some(id=>R["cp:"+id]==null),"never-answered phrases still fill the free slots");
+  const only=T.dueIds(2).filter(id=>!Q[id]);assert(only.every(id=>answered.includes(id)),"a short list is all answered cards, not first tests")}finally{G.HZfsrs120.Rnow=old}}
 /* s138: Escucha resumes where the player left off */
 {delete T.S().days[1];T.openStep(1,"escucha");assert.strictEqual(T.CP.i,0);T.act("next");T.act("next");T.act("next");assert.strictEqual(T.CP.i,3);assert.strictEqual(T.S().days[1].escI,3,"line saved in the campaign state");
  T.CP.scr="home";T.render();T.openStep(1,"escucha");assert.strictEqual(T.CP.i,3,"s138: Escucha resumes at line 4");

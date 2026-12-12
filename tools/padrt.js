@@ -15,6 +15,7 @@
 .hz-b.sh{border-radius:6px;background:#2B2F38}
 .hz-chips{position:fixed;inset:0;pointer-events:none;z-index:99990}
 .hz-chip{position:fixed;transform:translate(-35%,-45%);font-size:15px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.hz-chip.hud145{transform:translate(0,-50%)}
 .hz-legend{display:none;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink,#eee);max-width:190px}
 .hz-legend span{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
 body[data-input=pad] #dpad{display:none!important}
@@ -83,12 +84,19 @@ body[data-input=pad] .orbopt .orb{font-weight:700}
   const mount = () => document.body.appendChild(chips); if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   let chipKey = '';
   function drawChips(list) {
-    const pos = list.map(([el, g]) => { const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), g]; });
+    const pos = list.map(([el, g]) => { const r = el.getBoundingClientRect(), hud = !!(el.closest && el.closest('#world .hud')); /* s145: a HUD chip sits in its own slot inside the pill (fx145ui pads the pill), never over the label */ return hud ? [Math.round(r.left) + 4, Math.round(r.top + r.height / 2), g, 1] : [Math.round(r.left), Math.round(r.top), g]; });
     const key = pos.map(p => p.join(',')).join('|'); if (key === chipKey) return; chipKey = key;
-    chips.innerHTML = pos.map(([x, y, g]) => `<div class="hz-chip" style="left:${x}px;top:${y}px">${GLY[g]}</div>`).join('');
+    chips.innerHTML = pos.map(([x, y, g, h]) => `<div class="hz-chip${h ? ' hud145' : ''}" style="left:${x}px;top:${y}px">${GLY[g]}</div>`).join('');
   }
 
   /* ---------- helpers ---------- */
+  /* s145: a mashed second A / face button right after a new question renders can't answer blindly (150 ms) */
+  const OPT145 = '.opt,[data-sk],[data-co],[data-c48],[data-sr]'; let q145 = 0;
+  const fresh145 = () => performance.now() - q145 < 150;
+  window.PD145fresh = fresh145; window.PD145opt = OPT145;
+  /* menu quizzes: the pad answers with a synthetic el.click(); drop that click inside the window (real mouse clicks are trusted and pass) */
+  document.addEventListener('click', e => { if (!e.isTrusted && fresh145() && e.target && e.target.closest && e.target.closest(OPT145)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  try { new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && ((n.matches && n.matches(OPT145)) || (n.querySelector && n.querySelector(OPT145)))) { q145 = performance.now(); return; } }).observe(document.documentElement, { childList: true, subtree: true }); } catch (_) {}
   let focusEl = null, prev = {}, lastDir = null, repeatAt = 0, worldDir = null, focusQ = null, runArm = 0, scrollT = 0;
   const vis = el => { if (!el || !document.contains(el)) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) return false;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || el.disabled) return false;
@@ -125,8 +133,29 @@ body[data-input=pad] .orbopt .orb{font-weight:700}
   function back() { const b = backBtn(); if (b) { b.click(); return; } document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }
   function scroller() { for (let e = focusEl; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 4) return e; }
     const v = document.getElementById('view'); if (v && v.scrollHeight > v.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(v).overflowY)) return v; return document.scrollingElement; }
-  function tabs(step) { const t = [...document.querySelectorAll('[role=tab]')].filter(e => e.getClientRects().length && !e.disabled && !e.closest('.hz-help')); if (t.length < 2) return false;
-    let i = t.findIndex(e => e.getAttribute('aria-selected') === 'true' || e.classList.contains('on')); i = (Math.max(0, i) + step + t.length) % t.length; t[i].click(); setFocus(null); return true; }
+  /* s145: a long page without tabs (Más / Ajustes: 100+ stops) -- LB / RB jump to the first stop of the previous / next section heading */
+  function sections145(step) {
+    const v = document.getElementById('view'); if (!v || v.hidden || !v.getClientRects().length || v.querySelector('.gl48')) return false;
+    if (Math.max(document.documentElement.scrollHeight, v.scrollHeight) < innerHeight * 1.6) return false;
+    const hs = [...v.querySelectorAll('h1,h2,summary')].filter(h => h.getClientRects().length && !h.closest('.hz-help')); if (hs.length < 2) return false;
+    const Y = e => e.getBoundingClientRect().top, fx = e => { for (; e && e !== document.body; e = e.parentElement) if (/^(fixed|sticky)$/.test(getComputedStyle(e).position)) return true; return false; };
+    const ref = focusEl && document.contains(focusEl) && !fx(focusEl) ? focusEl : null;
+    const all = [...v.querySelectorAll('button,[role=button],a[href],summary,input[type=checkbox],select')].filter(e => !e.disabled && e.getClientRects().length && !e.closest('.hz-help,#dpad') && !isBack(e) && !fx(e)).sort((p, q) => Y(p) - Y(q) || p.getBoundingClientRect().left - q.getBoundingClientRect().left);
+    let i = -1; for (let k = 0; k < hs.length; k++) { if (Y(hs[k]) <= (ref ? Y(ref) + 4 : 80)) i = k; }
+    const firstIn = k => all.find(e => Y(e) >= Y(hs[k]) - 4);
+    let j = i + step; if (step < 0 && i >= 0 && ref && firstIn(i) && firstIn(i) !== ref) j = i;
+    j = Math.max(0, Math.min(hs.length - 1, j));
+    const el = firstIn(j); if (!el) return false;
+    const sc = scroller(), dy = Y(hs[j]) - 70; try { sc.scrollBy({ top: dy, behavior: 'instant' }); } catch (_) { sc.scrollBy(0, dy); }
+    setFocus(el); return true;
+  }
+  function tabs(step) { const t = [...document.querySelectorAll('[role=tab]')].filter(e => e.getClientRects().length && !e.disabled && !e.closest('.hz-help')); if (t.length < 2) return sections145(step);
+    let i = t.findIndex(e => e.getAttribute('aria-selected') === 'true' || e.classList.contains('on')); i = (Math.max(0, i) + step + t.length) % t.length; t[i].click(); setFocus(null);
+    /* s145: the tab scrolls to its section (data-sec); put the ring on that section's first stop, not on a floating button (the old auto-focus picked 🔊 Turn on sound) */
+    const sec145 = t[i].dataset && t[i].dataset.sec && document.getElementById(t[i].dataset.sec);
+    if (sec145) setTimeout(() => { try { const fx = e => { for (; e && e !== document.body; e = e.parentElement) if (/^(fixed|sticky)$/.test(getComputedStyle(e).position)) return true; return false; };
+      const el = [...sec145.querySelectorAll('button,[role=button],a[href],summary,input[type=checkbox],select')].find(e => !e.disabled && e.getClientRects().length && !isBack(e) && !fx(e) && e.getAttribute('role') !== 'tab'); if (el) { el.scrollIntoView({ block: 'nearest' }); if (vis(el)) setFocus(el); } } catch (_) {} }, 420);
+    return true; }
   const clickIf = el => { if (el && vis(el)) { el.click(); return true; } return false; };
   const item = k => clickIf(document.querySelector(`[data-it="${k}"]`));
   const warpBtn = () => [...document.querySelectorAll('button')].find(b => /^\s*Warp\b/i.test(b.textContent || '') && vis(b));
@@ -190,7 +219,7 @@ body[data-input=pad] .orbopt .orb{font-weight:700}
           const b = battle;
           if (b.phase === 'q') {
             const face = [0, 1, 2, 3].find(down);
-            if (face !== undefined) {
+            if (face !== undefined && !fresh145()) {
               if (face === 0 && focusEl && focusQ === curQ() && vis(focusEl)) { focusEl.click(); setFocus(null); focusQ = null; }
               else { const q = curQ(); if (q && q.opts && q.opts[face] && !(b.removed || []).includes(face)) answer(face); else if (q && q.recall) { const f = document.querySelector('#rcf button'); if (face === 0 && f) f.click(); } }
             }

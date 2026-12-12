@@ -21,7 +21,7 @@ H = r'''const SEEN68=new Set();
 const T72=window.TZ72||{BARK:{},PREC:[],RUM:[],FV:{}};const PRECM={};T72.PREC.forEach(p=>PRECM[p[0]]=p);let RU72=null;
 const spk72=t=>{try{return T72.FV[window.HZvfile72?HZvfile72(t):""]||""}catch(e){return""}};
 const dur72=t=>{try{return window.HZvdur72?HZvdur72(t):0}catch(e){return 0}};
-const play72=(t,rate)=>{if(!t||!window.HZplayLine)return 0;const r0=window.HZrate;if(rate)window.HZrate=()=>rate;let ok;try{ok=HZplayLine(t)}catch(e){}if(rate)setTimeout(()=>{window.HZrate=r0},300);return ok===false?0:dur72(t)/(rate||1)};
+const play72=(t,rate)=>{if(!t||!window.HZplayLine)return 0;window.hzrb145=window.hzrb145||function(ms){const S=window.__hzrb145||(window.__hzrb145={on:0});if(!S.on){S.r0=window.HZrate;S.on=1}clearTimeout(S.t);S.t=setTimeout(()=>{window.HZrate=S.r0;S.on=0},ms);return S};if(rate){window.hzrb145(300);window.HZrate=()=>rate}let ok;try{ok=HZplayLine(t)}catch(e){}return ok===false?0:dur72(t)/(rate||1)};
 const slow72=()=>+((window.HZrate?HZrate():1)*.88).toFixed(2);
 const kw72=t=>toks_(t).sort((a,b)=>b.length-a.length).slice(0,3);
 /* S2 fix: the sharper reply echoes the speaker, so one wrong option now echoes too; matching words alone is a coin flip.

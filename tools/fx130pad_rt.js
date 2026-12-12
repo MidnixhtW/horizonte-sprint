@@ -231,6 +231,18 @@ body[data-input=pad] #card116 .x116{font-size:12px}
       if (!p || !padOn() || PD130.hudOn || !t || t === p.focusEl || t === D.body) return true;
       if (!(t.matches && t.matches('button,[role=button],a[href],summary,select,input[type=checkbox]'))) return true;
       if (t.disabled || !t.isConnected || !t.getClientRects().length || t.closest('#dpad,.hz-help')) return true;
+      /* s145: a scene end card / the stop card focuses its own secondary button (Libreta, Dilo de memoria, a 🔊 replay) from code.
+         Never adopt that: the ring goes to the primary continue button (gold one, else the first plain one, else Volver al barrio),
+         also when the Libreta closes and the card draws again. A button the player moved to with the D-pad is p.focusEl and returns above. */
+      if (t.matches && t.matches('#lb108,#dl117,#nb48,[data-inf],#stop114 [data-k=hear]')) {
+        const root = t.closest('#view,#stop114');
+        if (root) {
+          const sec = e => e.matches('#lb108,#dl117,#nb48,[data-inf],[data-k=hear]');
+          const bs = [...root.querySelectorAll('button')].filter(e => e !== t && !e.disabled && !sec(e) && e.getClientRects().length);
+          const pri = bs.find(e => /gold/.test(e.className)) || bs.find(e => !p.isBack(e)) || bs.find(e => e.hasAttribute('data-back')) || bs[0];
+          if (pri) { if (!p.vis(pri)) pri.scrollIntoView({ block: 'nearest' }); if (p.vis(pri)) { p.setFocus(pri); return true; } return false; }
+        }
+      }
       /* a button the screen chose may sit below the fold at 1280x800: bring it into view first, or the pad layer drops it */
       if (!p.vis(t)) t.scrollIntoView({ block: 'nearest' });
       if (p.vis(t)) { p.setFocus(t); return true; }

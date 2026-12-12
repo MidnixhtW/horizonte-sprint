@@ -4,7 +4,7 @@
    Reflejo also counts every FSRS card whose stability reached 7 days.
    A rank needs: FP at its threshold, every pillar at half its share, 8+ answers from memory over 2+ days, and its «Sin red»
    boss beaten on a later day than the threshold was first reached. Ranks never drop. Content levels (old curFL) follow the rank,
-   and the rank never sits below the content level you already earned.
+   and the rank NEVER comes from the content level (s145): Brújula/old levels open content only.
    s126: shown FP and pillars never drop (each pillar keeps its best value, so a miss can't lower the number). Rank 1 is a Day 1–2
    goal: 50 FP, no pillar-balance check, 5 answers from memory on any day, and its boss may be won the same day. Campaign/module
    answers that count as owned also feed the "from memory" tally. The second 30-day plan (ARCS) is retired: the one plan is
@@ -80,7 +80,7 @@ function crit(r,pl,f){const t=RK[r][2],p=S(),first=r===1,nd=Object.keys(p.cd.day
 function state(){const p=S(),pl=pillars(),f=fp(pl);let r=p.rank;
   for(let n=r+1;n<RK.length;n++){const c=crit(n,pl,f);if(c[0].ok&&c[1].ok&&c[2].ok&&!p.th[n]){p.th[n]=td();try{save()}catch(_){}}   /* s122 fix 4: th is saved */
     const bossOK=c[3].ok||(!window.HZboss122&&p.th[n]&&p.th[n]<td());if(c[0].ok&&c[1].ok&&c[2].ok&&bossOK)r=n;else break}
-  const earned=r,floor=rankOfFL(baseFL());r=Math.max(r,floor,p.rank);
+  const earned=r;r=Math.max(r,p.rank);   /* s145: no level floor. The rank moves only on FP, pillar balance, memory answers and its boss; Brújula/old levels open content, never a rank */
   /* s122 fix 1+5: only the next rank can be "ready", and it stays ready until a win lands on a later day than its threshold */
   const ready=[];{const n=r+1;if(n<RK.length){const c=crit(n,pl,f);if(c[0].ok&&c[1].ok&&c[2].ok&&!c[3].ok)ready.push(n)}}
   return{earned,byFloor:r>Math.max(earned,p.rank),rank:r,fp:f,pillars:Object.fromEntries(PL.map(([k])=>[k,pl[k].v])),pl,bossReady:ready,bossWon:Object.assign({},p.boss),th:Object.assign({},p.th)}}

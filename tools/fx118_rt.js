@@ -43,7 +43,7 @@ function grantNow(k){if(!st.garage)st.garage={own:["walk"],on:"walk",tele:false}
 function anyEarlier(){try{const e=HZs108(),t=td();return Object.keys(e.done||{}).some(k=>e.done[k]&&e.done[k]!==t)}catch(_){return false}}
 /* s119: opening today's plan is the first step (endowed progress: a card that starts with real progress gets finished more often, Nunes & Drèze 2006) */
 function missions(){const d=D(),R=acc()>=.9?4:3,late=anyEarlier();
-  const m=[{id:"open",es:"🧭 Abriste el plan de hoy",en:"You opened today's plan",n:A().brief===td()?1:0,of:1},{id:"rc",es:"💭 Recuerdos con la gente del barrio",en:"Memories from people in the barrio",n:Math.min(d.rc,R),of:R}];
+  const m=[{id:"open",es:"🧭 Abriste el plan de hoy",en:"You opened today's plan",n:A().brief===td()?1:0,of:1},{id:"rc",es:"💭 Recuerda frases con la gente del barrio",en:"Recall phrases with the barrio folks",n:Math.min(d.rc,R),of:R}];
   if(late){m.push({id:"visit",es:"🔁 Vuelve a un lugar (sin traducción antes de elegir)",en:"Go back to a place you've finished",n:d.visit?1:0,of:1});
            m.push({id:"prod",es:"🎙 Di 2 frases de memoria",en:"Say 2 lines from memory (🎙 at a place you revisit)",n:Math.min(d.prod,2),of:2})}
   else{m.push({id:"first",es:"🧭 Termina una meta del mapa",en:"Finish one map goal",n:d.first?1:0,of:1});
@@ -105,12 +105,12 @@ const nVeh=()=>{try{return st.garage.own.length}catch(_){return 0}};
 const left=()=>missions().reduce((s,m)=>s+Math.max(0,m.of-m.n),0);
 const RULES=[
  {id:"msg",pri:100,cd:0,when:n=>MSG===n.id,t:()=>phase().p==="peak"?["¡Oye! Tengo un reto para ti. 🔥","Hey! I've got a challenge for you. Talk to me (A)."]:["¡Oye! Tengo un recuerdo para ti. 💭","Hey! I've got a memory for you. Talk to me (A)."]},
- {id:"veh",pri:90,cd:6e5,when:()=>ev119.veh>=0&&nVeh()>ev119.veh,t:()=>["¡Qué nave! Te la ganaste hablando.","Nice ride! You earned it by talking."]},
+ {id:"veh",pri:90,cd:6e5,when:()=>ev119.veh>=0&&nVeh()>ev119.veh,t:()=>["¡Qué belleza! Eso te lo ganaste hablando.","Nice ride! You earned it by talking."]},
  {id:"cold",pri:80,cd:9e4,when:()=>Date.now()-lastCold<120000,t:()=>["¡Te acordaste! Así se aprende.","You remembered! That's how it sticks."]},
- {id:"find",pri:70,cd:3e5,when:()=>ev119.finds>=0&&nFinds()>ev119.finds,t:()=>["¿Encontraste algo? ¡Qué ojo tienes!","Found something? You've got a good eye!"]},
+ {id:"find",pri:70,cd:3e5,when:()=>ev119.finds>=0&&nFinds()>ev119.finds,t:()=>["¿Encontraste algo? ¡Qué buen ojo tienes!","Found something? You've got a good eye!"]},
  {id:"place",pri:60,cd:3e5,when:()=>ev119.done>=0&&nDone()>ev119.done,t:()=>["Me dijeron que ya pasaste por allá. ¡Bien!","I heard you already went there. Nice!"]},
  {id:"dilo",pri:57,cd:3e5,when:()=>A().speak&&Date.now()-A().speak<36e5&&anyEarlier(),t:()=>["Cuando vuelvas a un lugar, prueba el 🎙: dilo de memoria.","When you revisit a place, try the 🎙: say it from memory."]},
- {id:"one",pri:55,cd:2e5,when:()=>left()===1,t:()=>["¡Te falta solo una misión hoy!","Only one mission left today!"]},
+ {id:"one",pri:55,cd:2e5,when:()=>left()===1,t:()=>["¡Solo te falta una misión hoy!","Only one mission left today!"]},
  {id:"camp",pri:65,cd:3e5,when:()=>cpDue().some(id=>cpPh(id)),t:()=>{const P=cpPh(cpDue().find(id=>cpPh(id)));return ["¿Te acuerdas? «"+cpClean(P.es)+"»",P.en+" (from La Campaña)"]}},
  {id:"relax",pri:50,cd:2e5,when:()=>phase().p==="relax",t:()=>["Tranquilo, que no hay afán. Respira y escucha.","Easy, no rush. Breathe and listen."]},
  {id:"done",pri:40,cd:6e5,when:()=>allDone(),t:()=>["¡Misiones de hoy listas! Lo que sigue es pura ganancia.","Today's missions done! Anything more is a bonus."]},
@@ -138,7 +138,7 @@ function barks(){if(Date.now()-lastBark<25000)return;const n=NPCS.find(n=>n&&n.x
 /* s122 Dre: advisor #2, «¿Te acuerdas de El kiosco…? Vendedor… te dijo» → «¿Te acuerdas del kiosco…? El vendedor… te dijo» */
 const RCDE={kiosco:"del kiosco de arepas",casa:"del almuerzo en casa de Rina",bendicion:"de la bendición de la mesa",bazurto:"de los mangos en Bazurto",bovedas:"del regalo en Las Bóvedas",plaza:"de la limonada en Santo Domingo",lancha:"de la lancha a las islas",regalo:"de los regalos para la señora Rina"};
 const rcDe=c=>RCDE[c.key]||("de "+String(c.E.title||"")).replace(/^de El /,"del ").replace(/^de (La|Los|Las) /,(m,a)=>"de "+a.toLowerCase()+" ");
-const rcWho=w=>{w=String(w||"");if(/^(El|La|Los|Las|Tía|Tío|Emily|Baye|Fredo|Tari|Rina)\b/.test(w))return w;if(/^Señora /.test(w))return "La s"+w.slice(1);if(/^(Vendedor|Policía|Mesero|Lanchero|Señor)/.test(w))return "El "+w[0].toLowerCase()+w.slice(1);if(/^(Vendedora|Artesana|Mesera)/.test(w))return "La "+w[0].toLowerCase()+w.slice(1);return w};
+const rcWho=w=>{w=String(w||"");if(/^(El|La|Los|Las|Tía|Tío|Emily|Baye|Fredo|Tari|Rina)\b/.test(w))return w;if(/^Señor(a|ita) /.test(w))return "La s"+w.slice(1);if(/^(Vendedor|Policía|Mesero|Lanchero|Señor)/.test(w))return "El "+w[0].toLowerCase()+w.slice(1);if(/^(Vendedora|Artesana|Mesera)/.test(w))return "La "+w[0].toLowerCase()+w.slice(1);return w};
 let RC=null;
 function openRecall(n){const c=pickRecall();if(!c)return false;RC={c,n,phase:"q",pick:null,t:Date.now(),peak:phase().p==="peak"};
   if(c.cp){RC.peak=false;RC.voiced=cpVoiced(c.cp.es);RC.opts=cpOpts(c.cp);openScreen(renderCp);if(RC.voiced)setTimeout(()=>{try{HZplaySeq([c.cp.es])}catch(_){}},300);return true}
@@ -231,7 +231,7 @@ function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),
      <div class="small">Repaso cuando tu memoria baja de <b>${Math.round((K.due||.8)*100)}%</b> · punto justo <b>${Math.round((K.zpd||.55)*100)}%</b> · una pelea cada <b>${K.enc||12}</b> pasos · pendientes: ${B.backlog}</div>
      ${kc?`<div class="small">Para reforzar · to strengthen: ${kc}</div>`:""}${dec?`<div class="lbl" style="margin-top:6px">Decisiones · decisions</div>${dec}`:""}</div>`}catch(e){return ""}})()}
   <div class="win stack hz-nogl"><div class="lbl">Cómo decide el Director · how it decides</div><div class="small">Lee tu Brújula y tu Libreta. Elige recuerdos con más o menos 70% de probabilidad de que los sepas: más difíciles cuando vas bien, más fáciles después de fallar. La persona con 💭 tiene uno para ti. · It reads your coach and your Libreta and picks memories you have about a 70% chance of knowing: harder when you're on a roll, easier after misses. The person with 💭 has one for you.</div>
-   <div class="small muted">Sellos de recuerdo: ${a.stamps} · de memoria (frío): ${a.cold} · dichas en voz alta: ${a.prod}</div></div>
+   <div class="small muted">Sellos de recuerdo: ${a.stamps} · de memoria (en frío): ${a.cold} · dichas en voz alta: ${a.prod}</div></div>
   ${MSG?`<button class="btn gold wide" id="dg118">💭 Llévame al recuerdo · Take me to the memory</button>`:""}</div>`;
   document.getElementById("dx118").onclick=()=>toWorld();const g=document.getElementById("dg118");if(g)g.onclick=()=>{toWorld();try{setNav({npc:MSG},(NPCS.find(n=>n.id===MSG)||{}).n)}catch(_){}};
   setTimeout(()=>{try{const f=g||view.querySelector(".ai118 .btn.gold,.ai118 .btn:not([data-back])")||document.getElementById("dx118");f.focus()}catch(_){}},80)}
@@ -248,11 +248,11 @@ function brief(){const a=A(),t=td();if(a.brief===t)return false;a.brief=t;save()
   /* one 30-day spine: with La Campaña present, Emily names today's campaign day and its first step */
   try{if(window.HZcampana124&&HZcampana124.today){const T=HZcampana124.today();if(T){const sp=T.step;
     dialog([{who:"Emily",t:"¡Día "+T.day+" de 30, mi amor! "+(sp?"Hoy en La Campaña empiezas por: "+sp.ic+" "+sp.es+".":"Hoy ya hiciste tu día de La Campaña.")+" (Day "+T.day+" of 30. "+(sp?"In the campaign you start with "+sp.en.toLowerCase()+".":"You already did today's campaign day.")+" Open 🗺 for the plan.)"}]);return true}}}catch(e){}
-  dialog([{who:"Emily",t:"¡Día "+d+" de 30, mi amor! Hoy: "+ms.map(m=>m.es.replace(/^\S+\s/,"").toLowerCase()).join(" · ")+". (Day "+d+" of 30. Today: "+ms.map(m=>m.en.split(" (")[0].toLowerCase()).join(" · ")+". Tap 🧭 for the plan.)"}]);return true}
+  dialog([{who:"Emily",t:"¡Día "+d+" de 30, mi amor! Hoy: "+ms.map(m=>m.es.replace(/^\S+\s/,"").replace(/\s*\(.*$/,"").toLowerCase()).join(" · ")+". (Day "+d+" of 30. Today: "+ms.map(m=>m.en.split(" (")[0].toLowerCase()).join(" · ")+". Tap 🧭 for the plan.)"}]);return true}
 function milestones(){const a=A(),d=dayN();for(const m of [7,14,21,30]){if(d>=m&&!a.mile.includes(m)){a.mile.push(m);save();
   const rk=rkName(rankNow());dialog([{who:"Emily",t:m===30?"¡Treinta días, mi amor! Hoy eres «"+rk+"». "+a.cold+" recuerdos de memoria y "+a.prod+" frases dichas en voz alta. ¡Mi familia lo va a notar! (Thirty days! Your Parche rank today: "+rk+". "+a.cold+" cold recalls and "+a.prod+" lines said aloud.)":"¡Día "+m+"! Ya van "+a.stamps+" sellos de recuerdo y eres «"+rk+"». (Day "+m+"! "+a.stamps+" memory stamps so far; your rank: "+rk+".)"}]);try{confetti()}catch(_){}return true}}return false}
 function vehicles(){const a=A(),rk=rankNow();const k=a.vw.find(k=>rk>=REQ[k]);if(!k)return false;a.vw=a.vw.filter(x=>x!==k);grantNow(k);
-  dialog([{who:"Emily",t:"¡Te lo ganaste con tu español! Ya eres «"+rkName(REQ[k])+"»: "+VEH[k].n+" es tuyo. (You earned it with your Spanish! You reached the rank "+rkName(REQ[k])+": the "+VEH[k].n+" is yours.) 🛹 "+VEH[k].d}]);try{confetti();sfx.rank()}catch(_){}return true}
+  dialog([{who:"Emily",t:"¡Te lo ganaste con tu español! Ya eres «"+rkName(REQ[k])+"»: ya puedes usar «"+VEH[k].n+"». (You earned it with your Spanish! You reached the rank "+rkName(REQ[k])+": the "+VEH[k].n+" is yours.) 🛹 "+VEH[k].d}]);try{confetti();sfx.rank()}catch(_){}return true}
 /* ---------- s120 the brain: a utility AI over the algorithms in fx120 ----------
    Every tick it (a) sets the knobs the lesson, review and encounter systems read (HZK120), from your backlog, accuracy and the
    pacing phase, and (b) scores a few repair actions with multiplied considerations plus Dave Mark's compensation factor,

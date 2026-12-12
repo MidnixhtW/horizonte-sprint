@@ -27,7 +27,8 @@ window.HZsyn98=()=>Object.keys(SYN98).filter(syn98);
 const need98=()=>syn98("luz")?2:3;
 /* 1. parry by ear */
 
-function slow98(t){const r0=window.HZrate;window.HZrate=function(){return +(.75*(r0?r0.apply(this,arguments):1)).toFixed(2)};try{playLine(t)}finally{setTimeout(()=>{window.HZrate=r0},1500)}}
+window.hzrb145=window.hzrb145||function(ms){const S=window.__hzrb145||(window.__hzrb145={on:0});if(!S.on){S.r0=window.HZrate;S.on=1}clearTimeout(S.t);S.t=setTimeout(()=>{window.HZrate=S.r0;S.on=0},ms);return S};
+function slow98(t){const S=window.hzrb145(1500),r0=S.r0;window.HZrate=function(){return +(.75*(r0?r0.apply(this,arguments):1)).toFixed(2)};try{playLine(t)}catch(e){}}
 function sparks98(el){if(RM98()||!el)return;const R=el.getBoundingClientRect(),cx=R.left+R.width*.62,cy=R.top+R.height*.45;
   for(let i=0;i<14;i++){const d=document.createElement("i");d.className="sp98";const a=Math.random()*Math.PI*2,v=40+Math.random()*70;d.style.left=cx+"px";d.style.top=cy+"px";d.style.setProperty("--dx",Math.cos(a)*v+"px");d.style.setProperty("--dy",Math.sin(a)*v+"px");document.body.appendChild(d);setTimeout(()=>d.remove(),600)}}
 function hit98(){const w=document.querySelector(".wrap");if(w){w.classList.add("hs98");setTimeout(()=>{w.classList.remove("hs98");if(!RM98()){w.classList.remove("shake");void w.offsetWidth;w.classList.add("shake")}sparks98(view.querySelector(".arena"))},45)}}
@@ -62,7 +63,7 @@ function bar98(){const b=typeof battle!=="undefined"?battle:null;if(!b||!b.activ
   const g=q("a98go");if(g)g.onclick=()=>{b.A98=null;renderBattle()};
   if(A.pick==null){const f=d.querySelector("[data-a98]");if(f&&!d.contains(document.activeElement))setTimeout(()=>f.focus(),20)}}
 {const _rb98=renderBattle;renderBattle=function(){const r=_rb98.apply(this,arguments);try{bar98()}catch(e){console.warn(e)}return r}}
-{const _a98=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;if(b&&b.A98)return;let pre=null;
+{const _a98=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;if(b&&b.A98){/* s145: face buttons pick the matching attack-panel reply (A=1st, B=2nd, X=3rd); a face with no reply gives a soft tick */const x=b.A98.pick==null?document.querySelector('[data-a98="'+k+'"]'):null;if(x)x.click();else if(b.A98.pick==null&&window.sfx&&sfx.no)sfx.no();return}let pre=null;
   try{if(b&&b.phase==="q"&&b.mode!=="medic")pre={i:b.i,combo:b.combo||0}}catch(e){}
   const r=_a98.apply(this,arguments);
   try{if(pre&&b.pick===k&&b.lastOk)onRight98(b,false)}catch(e){console.warn(e)}return r}}

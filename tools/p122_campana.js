@@ -279,12 +279,13 @@ function own(id){const c=S();if(ph(id)&&!c.own[id])c.own[id]=TD()}
 function logPick(n,e){const R=DR(n);if(!R.log.some(x=>x.s===e.s&&x.id===e.id))R.log.push(e);if(!e.ok)queueMiss(e)}
 function queueMiss(e){const c=S();if(e.pid&&ph(e.pid)){if(!c.queue[e.pid])c.queue[e.pid]=TD();return}
   if(e.t&&e.qi!=null&&!c.tq.some(x=>x.t===e.t&&x.qi===e.qi))c.tq.push({t:e.t,qi:e.qi,d:TD()})}
-/* due: queued misses first (queued before today), then FSRS-due phrases (R<0.9), worst first */
+/* due: queued misses first (queued before today), then answered phrases with FSRS R<0.9 (worst first), then never-answered ones fill in */
 function dueIds(lim){const c=S(),t=TD(),F=window.HZfsrs120;
-  const r=id=>{try{const v=F&&F.Rnow("cp:"+id);return v==null?0:v}catch(_){return 0}};
+  const r=id=>{try{const v=F&&F.Rnow("cp:"+id);return v==null?null:v}catch(_){return null}};   /* s145: null = never answered (no FSRS card) */
   const q=Object.keys(c.queue).filter(id=>ph(id)&&c.queue[id]<t).sort((a,b)=>c.queue[a]<c.queue[b]?-1:1);
   const ids=Object.keys(c.seen).filter(id=>ph(id)&&c.seen[id]<t&&q.indexOf(id)<0);
-  return q.concat(ids.map(id=>[r(id),id]).filter(x=>x[0]<.9).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).slice(0,lim||20)}
+  const rs=ids.map(id=>[r(id),id]),old=rs.filter(x=>x[0]!=null&&x[0]<.9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),nw=rs.filter(x=>x[0]==null).map(x=>x[1]);
+  return q.concat(old,nw).slice(0,lim||20)}   /* answered-and-due first, never-answered only fill what is left */
 /* Repaso plan: up to 2 queued tree turns (family question, audio first) + due phrases, 6 in all */
 function repasoPlan(n){const c=S(),t=TD();if(n!==curDay())return [];
   const tq=c.tq.filter(x=>x.d<t&&treeBy(x.t)&&treeBy(x.t).questions[x.qi]).slice(0,2).map(x=>({tree:x}));
@@ -592,9 +593,9 @@ function renderEscucha(){const n=CP.day,L=CP.list,i=CP.i,l=L[i];
   if(hear){seen(l.pid,n);try{save()}catch(_){}}
   const youRow=`<div class="cpSay cpSoft">${face("you",36)}<div class="stack" style="gap:4px;flex:1"><div class="lbl">Tú dirías:</div><span class="q108" lang="es">«${E(disp(l.es))}»</span>
     ${CP.gloss?`<div class="small muted hz-nogl">${E(disp(l.en))}</div>`:""}<div class="small muted">(pronto lo dirás tú) <span class="hz-nogl">· soon you'll say it</span></div></div></div>`;
-  const hearRow=()=>`<div class="cpSay cpSoft"><div class="stack" style="gap:4px;flex:1"><div class="lbl">🎧 ${l.note?"Lo vas a oír en la mesa":"Para reconocer, todavía no para decir"}</div>
+  const hearRow=()=>`<div class="cpSay cpSoft"><div class="stack" style="gap:4px;flex:1"><div class="lbl">🎧 ${l.note?(has(l.es)?"Lo vas a oír en la mesa":"Léela"):"Para reconocer, todavía no para decir"}</div>
     <div class="row" style="gap:8px;align-items:center"><span class="q108" lang="es">«${E(disp(l.es))}»</span>${spk(l.es)}${pic(l.es,40)}</div>
-    ${CP.gloss?`<div class="small muted hz-nogl">${E(disp(l.en))}</div>`:""}<div class="small muted hz-nogl">${l.note?"You'll hear this at the table.":"Recognize it for now; no need to say it yet."}</div></div></div>`;
+    ${CP.gloss?`<div class="small muted hz-nogl">${E(disp(l.en))}</div>`:""}<div class="small muted hz-nogl">${l.note?(has(l.es)?"You'll hear this at the table.":"Read this one; no recording yet."):"Recognize it for now; no need to say it yet."}</div></div></div>`;
   view.innerHTML=head(`🎧 Escucha · <span class="small">${pos}/${fam.length}</span>`)+`<div class="win stack hz-nogl">
    <div class="small muted">${silent(n)?"Solo escucha. Todavía no hablas: tu oído primero. · Just listen; your ear comes first.":"Escucha la conversación de hoy. <span class='p130kb'>Toca</span><span class='p130pd'>Pulsa A en</span> 👆 si no entiendes. · Listen to today's talk; tap 👆 for a gloss."}</div>
    ${you?youRow:hear?hearRow():l.nar?`<div class="nar108 small">(${E(l.nar)})</div>`:sayLine(l.who,l.es,l.en,{gloss:CP.gloss})}

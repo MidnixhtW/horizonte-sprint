@@ -208,7 +208,7 @@ addEventListener("keydown",e=>{try{if(e.key!=="Enter"&&e.key!==" ")return;const 
   e.preventDefault();e.stopImmediatePropagation();a.click()}catch(_){}},true);
 /* the Menu gets a row for the hubs that used to be chip-only */
 function hubRow(){try{const v=VIEW(),top=v&&v.querySelector("#todayTop");if(!top||$("hub126"))return;
-  const H=[["🗺","Tu campaña","Your campaign",()=>{if(window.HZcampana124)HZcampana124();else{const c=$("cp124chip");c&&c.click()}},()=>!!(window.HZcampana124||$("cp124chip"))],
+  const H=[["🗺","La Campaña","Your 30 days",()=>{if(window.HZcampana124)HZcampana124();else{const c=$("cp124chip");c&&c.click()}},()=>!!(window.HZcampana124||$("cp124chip"))],
     ["🎖","El Parche","Rank and games",()=>{const c=$("p122chip");c&&c.click()},()=>!!$("p122chip")],
     ["🎲","La suerte","Luck games",()=>{const c=$("suChip");c&&c.click()},()=>!!$("suChip")],
     ["🧑‍🤝‍🧑","La gente","People",()=>{const c=$("gn123chip");c&&c.click()},()=>!!$("gn123chip")],

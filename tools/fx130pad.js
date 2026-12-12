@@ -23,7 +23,7 @@ const P = [
     "const isBack = e => !(e.matches && e.matches('.opt,[data-next],[role=tab],#exitBtn,#tzMap,[data-sk],[data-co],[data-c48]')) && (BACKRX.test(btxt77(e)) || (window.PD130BK && PD130BK.test(btxt77(e))) || !!(e.hasAttribute && e.hasAttribute('data-back'))) || /close|back/i.test(e.getAttribute('aria-label') || '');"],
   ['firstFocus real buttons first',
     'function firstFocus(all) { const list = all.filter(e => !isBack(e)); if (!list.length) return all[0];',
-    'function firstFocus(all) { const l0130 = all.filter(e => !isBack(e)), l1130 = l0130.filter(e => !(e.dataset && e.dataset.pd130b)), list = l1130.length ? l1130 : l0130; /* s141: a scene end card with only Libreta left lands on Volver al barrio */ const bk141 = l1130.length || !all.some(e => e.id === \'lb108\') ? null : [...document.querySelectorAll(\'#view [data-back]\')].find(vis); if (bk141) return bk141; if (!list.length) return all[0];'],
+    'function firstFocus(all) { const l0130 = all.filter(e => !isBack(e) && (e.id !== \'sound64\' || all.length < 2)), l1130 = l0130.filter(e => !(e.dataset && e.dataset.pd130b)), list = l1130.length ? l1130 : l0130; /* s141: a scene end card with only Libreta left lands on Volver al barrio */ const bk141 = l1130.length || !all.some(e => e.id === \'lb108\') ? null : [...document.querySelectorAll(\'#view [data-back]\')].find(vis); if (bk141) return bk141; if (!list.length) return all[0];'],
   ['firstFocus Spanish continue',
     "list.find(e => /^\\s*(next|continue|ok|got it|fight|start|claim|collect|finish)\\b/i.test(e.textContent || ''))",
     "list.find(e => /^\\s*[▶►]?\\s*(next|continue|ok|got it|fight|start|claim|collect|finish|seguir|continuar|siguiente|listo|vamos|empezar)\\b/i.test(e.textContent || ''))"],
