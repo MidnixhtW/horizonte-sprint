@@ -512,7 +512,8 @@ function renderHome(){stopRadio();const n=CP.day,r=dayRec(n),w=weekOf(n),W=WK[w]
 /* ---------- opening a step ---------- */
 function openStep(n,s){stopRadio();startCourse();CP.day=n;CP.step=s;CP.i=0;CP.got=null;CP.rev=false;CP.eye=false;CP.res=null;CP.rate=null;CP.played=false;CP.chk=null;CP.t0=Date.now();CP.tally={ok:0,n:0};
   CP.showEn=false;CP.mq=null;
-  if(s==="escucha"){const all=escuchaLines(n),conv=all.filter(x=>x.who!=="hear"),cut=escCap(conv,8);CP.list=conv.slice(0,cut);CP.more=conv.slice(cut);CP.hearIds=all.filter(x=>x.who==="hear").map(x=>x.pid);CP.hearSt=0;CP.moreAsk=0;CP.escNo=0;CP.ph="line";CP.gloss=false}
+  if(s==="escucha"){const all=escuchaLines(n),conv=all.filter(x=>x.who!=="hear"),cut=escCap(conv,8);CP.list=conv.slice(0,cut);CP.more=conv.slice(cut);CP.hearIds=all.filter(x=>x.who==="hear").map(x=>x.pid);CP.hearSt=0;CP.moreAsk=0;CP.escNo=0;CP.ph="line";CP.gloss=false;
+    try{const R0=DR(n);if(!R0.st[s]&&R0.escI>0&&R0.escI<CP.list.length)CP.i=R0.escI}catch(_){}}   /* s138: leave halfway, come back to the same line */
   if(s==="repaso"){CP.ph="chk";CP.chk=buildRepaso(n)}
   if(s==="oido"){CP.ph="chk";CP.chk={q:oidoItems(n).slice(),i:0,got:null,t0:Date.now()}}
   if(s==="frases"){CP.ph="cards";CP.bs=batches(n);CP.bi=0;if(!CP.bs.length)CP.bs=[[]]}
@@ -523,7 +524,7 @@ function openStep(n,s){stopRadio();startCourse();CP.day=n;CP.step=s;CP.i=0;CP.go
   CP.scr="step";render()}
 /* s125: every finished step emits HZbus "camp125" and refreshes the HUD Día chip at once */
 function emit125(day,step,done){try{if(window.HZbus)HZbus.emit("camp125",{day,step,done:!!done})}catch(_){}try{chipUpd()}catch(_){}}
-function finishStep(){const n=CP.day,s=CP.step,R=DR(n);if(!R.st[s])R.st[s]=TD();try{save()}catch(_){}try{sfx.ok(1)}catch(_){}
+function finishStep(){const n=CP.day,s=CP.step,R=DR(n);if(!R.st[s])R.st[s]=TD();if(s==="escucha")delete R.escI;try{save()}catch(_){}try{sfx.ok(1)}catch(_){}
   emit125(n,s,core(n).every(x=>R.st[x]));
   if((!R.done||R.min)&&core(n).every(x=>R.st[x])){
     if(!R.st.tarjeta&&!R.offered&&s!=="tarjeta"){R.offered=TD();try{save()}catch(_){}CP.scr="offer";return render()}   /* the Tarjeta is offered before the recap */
@@ -913,7 +914,7 @@ function act(a,v){try{sfx.tap()}catch(_){}
   case "me":{const [k,i]=String(v).split("|"),L=k==="city"?CITIES:k==="saint"?SAINTS:SIBS,o=L[+i];if(o){const m=ME();m[k]=m[k]===o.es?"":o.es;try{save()}catch(_){}}return render()}
   case "say":return play([v]);
   case "sayall":{const so=storyObj(CP.sto.ids[CP.sto.k]);return so&&play(so[CP.sto.ver].es)}
-  case "next":if(CP.step==="escucha"){CP.i++;CP.played=false;CP.gloss=false;return render()}if((CP.step==="frases"||CP.step==="repaso"||CP.step==="oido"||(CP.step==="minimo"&&CP.ph==="chk"))){const K=CP.chk;K.i++;K.got=null;K.rate=null;K.played=false;K.eye=false;CP.showEn=false;K.t0=Date.now();return render()}return nextTurn();
+  case "next":if(CP.step==="escucha"){CP.i++;CP.played=false;CP.gloss=false;try{DR(CP.day).escI=CP.i;save()}catch(_){}return render()}if((CP.step==="frases"||CP.step==="repaso"||CP.step==="oido"||(CP.step==="minimo"&&CP.ph==="chk"))){const K=CP.chk;K.i++;K.got=null;K.rate=null;K.played=false;K.eye=false;CP.showEn=false;K.t0=Date.now();return render()}return nextTurn();
   case "gloss":CP.gloss=!CP.gloss;return render();
   case "got":return act("next");
   case "nogot":{if(CP.step!=="escucha")return;const l=CP.list[CP.i];if(CP.gloss)return act("next");CP.gloss=true;if(l){CP.escNo=(CP.escNo||0)+1;if(l.pid){const c=S();if(!c.queue[l.pid])c.queue[l.pid]=TD();try{save()}catch(_){}}}return render()}

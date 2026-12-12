@@ -100,7 +100,7 @@ const S132_LINES=[
  {id:"l4",sp:"labia",es:"A los mayores se les saluda primero.",en:"Greet the elders first.",tags:["familia","start"]},
  {id:"l5",sp:"labia",es:"Un «con mucho gusto» abre más puertas que un «sí».",en:"A 'con mucho gusto' (gladly / you're welcome) beats a plain 'sí'.",tags:["any"]},
  {id:"l6",sp:"labia",es:"En la mesa, primero se dan las gracias.",en:"At the table, you give thanks first.",tags:["comida","fe"]},
- {id:"l7",sp:"labia",es:"Al de la tienda, «veci»; en la calle, «señor». Siempre amable.",en:"The corner-shop owner is 'veci'; in the street, 'señor'. Always kind.",tags:["street","comida"]},
+ {id:"l7",sp:"labia",es:"A la de la tienda, «seño»; en la calle, «señor». Siempre amable.",en:"The corner-shop owner is 'seño'; in the street, 'señor'. Always kind.",tags:["street","comida"]},
  {id:"l8",sp:"labia",es:"Lee el tono antes que las palabras.",en:"Read the tone before the words.",tags:["miss","any"]},
  {id:"l9",sp:"labia",es:"Tía Tachi habla rapidito. Tú, con calma y de usted.",en:"Aunt Tachi talks fast. You: calm, and usted.",tags:["tachi"]},
  {id:"l10",sp:"labia",es:"Si no entiendes, pide: «¿Me repite, por favor?».",en:"If you don't get it, ask: 'Could you repeat that, please?'",tags:["miss"]},

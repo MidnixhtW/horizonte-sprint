@@ -92,7 +92,7 @@ function rideRender98(){const R=R98;if(!R)return toWorld();const lan=R.from.k===
   document.getElementById("r98back").onclick=()=>{R98=null;toWorld()};
   view.querySelectorAll("[data-to98]").forEach(b=>b.onclick=()=>{R.to=ST98.find(x=>x.id===b.dataset.to98);st.r98=(st.r98||0)+1;R.o=opts98(R.to.n,st.r98);try{playLine(A[0])}catch(e){}rideRender98();const f=view.querySelector("[data-o98]");if(f)f.focus()});
   view.querySelectorAll("[data-o98]").forEach(b=>b.onclick=()=>{if(R.pick!=null)return;R.pick=+b.dataset.o98;const ok=R.o[R.pick].ok;try{const g=R.o.find(o=>o.ok);playLine(g.t)}catch(e){}if(ok){gainXP(15);sfx.ok&&sfx.ok(1)}else{sfx.no&&sfx.no()}save();rideRender98();const go=document.getElementById("r98go");if(go)go.focus()});
-  const go=document.getElementById("r98go");if(go)go.onclick=()=>arrive98(R.to,R.o[R.pick].ok)}
+  const go=document.getElementById("r98go");if(go)go.onclick=()=>(window.arrive98||arrive98)(R.to,R.o[R.pick].ok)}
 function arrive98(to,fast){const p=spot98(to.x,to.y+1)||[to.x,to.y+1];P.x=p[0];P.y=p[1];P.dir="down";P.moving=false;st.pos={x:P.x,y:P.y,dir:P.dir};try{placePet()}catch(e){}R98=null;save();toWorld();
   setTimeout(()=>{if(fast){popText("¡Llegaste volando!","#FFC93C")}toast((to.k==="lan"?"⛵ ":"🚌 ")+to.n+(fast?" · llegada rápida":""))},200)}
 {const _tk98=talkTo;talkTo=function(n){if(n&&/^st98_/.test(n.id||"")){try{sfx.talk&&sfx.talk()}catch(e){}dialog([{who:n.n,t:n.lines[0]}],()=>ride98(n));return}return _tk98.apply(this,arguments)}}
@@ -102,6 +102,8 @@ function arrive98(to,fast){const p=spot98(to.x,to.y+1)||[to.x,to.y+1];P.x=p[0];P
 document.head.insertAdjacentHTML("beforeend",'<style>.bt.atk98on>*:not(.atk98):not(.arena):not(.row):not(.rc98){display:none!important}.atk98{border:1px solid #FF8A3D}.a98o{text-align:left;white-space:normal;justify-content:flex-start}.a98o.good{border-color:var(--good,#4AD991);box-shadow:0 0 0 1px var(--good,#4AD991) inset}.a98o.bad{border-color:var(--bad,#FF6B6B);box-shadow:0 0 0 1px var(--bad,#FF6B6B) inset}.a98wave{font-size:20px;letter-spacing:4px;color:#FFC93C}.rc98{color:#FF8A3D;font-weight:700;margin:2px 0}.rc98 small{color:var(--muted,#bbb);font-weight:400;margin-left:6px}.arena.r98{box-shadow:0 0 0 2px #FF8A3D inset,0 0 26px rgba(255,138,61,.45)}.wrap.hs98 *{animation-play-state:paused!important;transition:none!important}.sp98{position:fixed;width:4px;height:4px;background:#FFE08A;box-shadow:0 0 6px #FFC93C;pointer-events:none;z-index:99;animation:sp98 .55s ease-out forwards}@keyframes sp98{to{transform:translate(var(--dx),var(--dy));opacity:0}}@media (prefers-reduced-motion: reduce){.arena.r98{box-shadow:0 0 0 2px #FF8A3D inset}}</style>');
 window.HZride98=id=>ride98({id:id||(ST98[0]&&ST98[0].id)});window.HZst98=()=>ST98.map(x=>x.id+" "+x.k+" "+x.n+" "+x.x+","+x.y);
 window.HZbat98=()=>{try{wildEncounter()}catch(e){console.warn(e)}};
+/* s135: later scripts (fx132shop fare and bus pass, fx134gear mototaxi) are outside this closure and read these two as globals */
+window.arrive98=arrive98;window.ST98=ST98;
 window.HZ98ok=true;
 `;
 rep('window.HZ97ok=true;\n\n})();\n</script>', 'window.HZ97ok=true;\n' + CORE + '\n})();\n</script>');

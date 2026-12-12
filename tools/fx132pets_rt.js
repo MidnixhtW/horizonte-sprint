@@ -265,7 +265,7 @@ function s132ptEcoLine(q){if(!window.HZplaySeq)return null;const vm=s132ptVm(),c
   try{if(q.it){c.push(q.it.a,q.it.es,q.it.say)}}catch(_){}c.push(q.q);for(const t of c){const k=t==null?"":String(t).trim();if(k&&vm[k])return k}return null}
 /* a fight ends: +1 Cariño for the pet that came along, the sloth's first fight of the day, the crab's boss bonus */
 function s132ptEnd(pre){if(!pre||!pre.b)return;const b=pre.b;if(b.active)return;const s=s132ptS(),a=s132ptAct(),td=s132ptDay();
-  if(a){s132ptAdd(a.k,S132PT_FIGHT,"fight")}
+  if(a&&!(b.s132&&b.s132.auto)){s132ptAdd(a.k,S132PT_FIGHT,"fight")}   /* s135: Pa' fuera (no answers given) earns no Cariño */
   if(a&&a.ab==="siesta"&&s.day.siesta!==td){s.day.siesta=td;s132ptPay(a.v,b);s132ptToast("🦥 "+a.c.nom+" se despertó pa' la primera pelea del día: +$"+a.v+". · First fight of the day: +$"+a.v+".")}
   if(a&&a.ab==="jefe"&&pre.mode==="boss"&&(+b.foeHP||0)<=0){s132ptPay(a.v,b);s132ptToast("🦀 "+a.c.nom+" celebra: ¡le ganaste al jefe! +$"+a.v+". · You beat the boss: +$"+a.v+".")}
   s132ptSave()}
@@ -358,14 +358,14 @@ const S132PT_LU={
 const S132PT_DONE_RX=/^(?:Mi |Es pa'|Se llama|Listo, maestro|Sí, maestro)/;
 function s132ptFrames(kind,ctx){const out=[],add=(fid,line,en,right,wrong)=>out.push({fid,line,en,right,opts:[{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false})))});
   if(kind==="pet"){const nom=ctx.nom||"mi mascota";
-    add("pt_name","¡Ay, qué animalito tan bonito! ¿Cómo se llama?","Wow, what a lovely little animal! What's its name?","Se llama "+nom+".",["Me llamo "+nom+".","Tiene hambre."]);
-    add("pt_treat","¿Y esta galleta es pa' usted o pa'l animalito?","And is this cookie for you or for the little animal?","Es pa' "+nom+", maestro.",["Es pa' mí, que tengo hambre.","Es pa'l carro."]);
-    add("pt_price","Son "+s132ptNum(ctx.pr)+" pesitos, mijo.","That's "+ctx.pr+" pesos, son.","Listo, maestro, aquí tiene.",["Toma, viejo.","¿"+s132ptNum(ctx.pr).replace(/^./,c=>c.toUpperCase())+" qué?"])}
+    add("pt_name","¡Ay, qué animalito tan bonito! ¿Cómo se llama?","Wow, what a lovely little animal! What's its name?","Se llama "+nom+".",["Me llamo "+nom+".","Es un animal muy bueno."]);
+    add("pt_treat","¿Y esta galleta es pa' usted o pa'l animalito?","And is this cookie for you or for the little animal?","Es pa' "+nom+", maestro.",["Es pa' mí, maestro, que tengo hambre.","Es pa' la vecina, maestro."]);
+    add("pt_price","Son "+s132ptNum(ctx.pr)+" pesitos, mijo.","That's "+ctx.pr+" pesos, son.","Listo, maestro, aquí tiene.",["Listo, maestro, ¿y eso por qué tan caro?","Listo, maestro, mañana le pago."])}
   else{const I=S132PT_ITEMS[ctx.k];
-    add("it_what","¿Y qué es lo que le vamos a mejorar?","And what are we upgrading for you?","Mi "+I.say+", por favor.",["Mi mamá, por favor.","Dame eso ya."]);
-    add("it_ready","Déjemelo aquí y en un ratico se lo tengo listo.","Leave it here and I'll have it ready in a little while.","Listo, maestro, aquí lo espero.",["Listo, te espero, viejo.","Sí, ya lo tengo listo yo."]);
-    add("it_price","Eso le sale en "+s132ptNum(ctx.pr)+". Barato, ¿oyó?","That comes to "+ctx.pr+". A bargain, hear?","Sí, maestro, aquí tiene.",["Ahí tienes, mi llave.","¿Barato? Entonces regálemelo."]);
-    if(ctx.fish)add("it_fish","Y el pescaito pa'l almuerzo, ¿me lo trajo?","And the little fish for lunch, did you bring it?","Sí, maestro, aquí está "+ctx.fish.es+".",["Sí, ya me lo comí.","No, el pescado me trajo a mí."])}
+    add("it_what","¿Y qué es lo que le vamos a mejorar?","And what are we upgrading for you?","Mi "+I.say+", por favor.",["Mi cuaderno, por favor.","Mi paraguas, por favor."]);
+    add("it_ready","Déjemelo aquí y en un ratico se lo tengo listo.","Leave it here and I'll have it ready in a little while.","Listo, maestro, aquí lo espero.",["Listo, maestro, ya me voy pa' la casa.","Listo, maestro, ¿y me lo lleva usted?"]);
+    add("it_price","Eso le sale en "+s132ptNum(ctx.pr)+". Barato, ¿oyó?","That comes to "+ctx.pr+". A bargain, hear?","Sí, maestro, aquí tiene.",["Sí, maestro, pero eso es mucha plata.","Sí, maestro, mañana le pago."]);
+    if(ctx.fish)add("it_fish","Y el pescaito pa'l almuerzo, ¿me lo trajo?","And the little fish for lunch, did you bring it?","Sí, maestro, aquí está "+ctx.fish.es+".",["Sí, maestro, ya me lo comí.","No, maestro, el pescado se me escapó."])}
   return out}
 function s132ptPerm(fid,arr){const n=s132ptS().n;return arr.map(o=>[s132ptHash(fid+":"+o.t+":"+n),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 /* never the same frame twice in a row per kind; frames you missed come back first; then a fixed rotation */
@@ -375,8 +375,8 @@ function s132ptFrame(kind,ctx){const s=s132ptS(),F=s132ptFrames(kind,ctx);if(!F.
 function s132ptStartEx(kind,k){let ctx;if(kind==="pet"){const c=s132ptCheckTreat(k);if(!c.ok)return false;const cur=S132PT_BY[k];ctx={k,nom:cur?cur.nom:s132ptBaseName(k),pr:S132PT_TREATPR}}
   else{const c=s132ptCheckUp(k);if(!c.ok)return false;ctx={k,pr:c.T.pr,fish:c.fish||null,T:c.T}}
   const fr=s132ptFrame(kind,ctx);if(!fr)return false;S132PT.ex={kind,k,fr,pick:null,res:null,t0:Date.now(),ctx};S132PT.v="ex";s132ptOpen(s132ptRender);return true}
-function s132ptReport(fr,ok,ms){try{if(window.HZbr90&&HZbr90.ans)HZbr90.ans("s132pt:"+fr.fid,2,ok,"cold",fr.opts.length)}catch(_){}
-  try{if(window.HZbus&&HZbus.emit)HZbus.emit("p122",{mod:"taller",pillar:"calle",ok,ms:ms==null?null:ms,chunk:fr.right,dialect:"costeno",said:false,kind:"cold"})}catch(_){}}
+function s132ptReport(fr,ok,ms){try{if(window.HZbr90&&HZbr90.ans)HZbr90.ans("s132pt:"+fr.fid,2,ok,"recent",fr.opts.length)}catch(_){}
+  try{if(window.HZbus&&HZbus.emit)HZbus.emit("p122",{mod:"taller",pillar:"calle",ok,ms:ms==null?null:ms,chunk:fr.right,dialect:"costeno",said:false,kind:"recent"})}catch(_){}}
 /* a pick: right or wrong, the purchase completes; a miss shows the recast */
 function s132ptPick(i){const E=S132PT.ex;if(!E||E.pick!=null||!E.fr.opts[i])return null;const s=s132ptS(),ok=!!E.fr.opts[i].ok;E.pick=i;
   s132ptReport(E.fr,ok,E.t0?Date.now()-E.t0:null);s.fr.last[E.kind]=E.fr.fid;if(!ok)s.fr.miss[E.fr.fid]=(s.fr.miss[E.fr.fid]|0)+1;else if(s.fr.miss[E.fr.fid])s.fr.miss[E.fr.fid]--;

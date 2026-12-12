@@ -251,3 +251,20 @@ body[data-input=pad] #card116 .x116{font-size:12px}
   window.PD130.decorate = decorate; window.PD130.hudList = hudList; window.PD130.hudEnter = hudEnter; window.PD130.hudExit = hudExit;
   window.PD130.state = () => ({ hudOn: PD130.hudOn, view: Object.assign({}, vs), fsTries: PD130.fsTries, fullscreen: !!D.fullscreenElement, swapped: D.querySelectorAll('.pt130').length, ring: D.querySelectorAll('[data-pd130b]').length, err: window.PD130err || null });
 })();
+/* s138: every new quiz round (scene bosses, #sr122 conversation bosses, tz quiz) puts the pad ring on its first option; before, it stayed on last round's spot */
+(function () {
+  if (typeof window === 'undefined' || window.PD130rd138) return; window.PD130rd138 = 1;
+  let sig138 = '', q138 = 0;
+  const SEL138 = 'button[data-co],button[data-c48],button[data-sr],button[data-sk]';
+  function chk138() {
+    q138 = 0;
+    try {
+      const p = window.PD130pad, v = document.getElementById('view'); if (!p || p.inputMode !== 'pad' || !v || v.hidden) return;
+      const o = [...v.querySelectorAll(SEL138)].filter(b => b.getClientRects().length && !b.disabled);
+      const s = o.map(b => (b.textContent || '').slice(0, 40)).join('|'); if (s === sig138) return; sig138 = s;
+      if (!o.length || v.querySelector('button.ok,button.no,button.ok78,button.no78')) return;
+      p.setFocus(o[0]);
+    } catch (_) {}
+  }
+  try { new MutationObserver(() => { if (!q138) q138 = setTimeout(chk138, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();

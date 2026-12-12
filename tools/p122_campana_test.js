@@ -370,5 +370,9 @@ const lastAns=()=>calls.ans[calls.ans.length-1];
 {/* ⚡ Día mínimo with due items: up to 4 due, audio first */
  G.st={cash:0};DATE=d0;G.mode="screen";T.S().d0=addDays(d0,-1);T.S().days[1]={st:{},sown:[],done:addDays(d0,-1)};T.NP(1).forEach(id=>T.S().seen[id]=addDays(d0,-1));
  const due=T.dueIds(4);assert(due.length===4);T.CP.day=2;T.act("min");const K=T.CP.chk;assert(K.due&&K.q.length===4&&K.q.every(q=>due.includes(q.pid)),"due items first")}
+/* s138: Escucha resumes where the player left off */
+{delete T.S().days[1];T.openStep(1,"escucha");assert.strictEqual(T.CP.i,0);T.act("next");T.act("next");T.act("next");assert.strictEqual(T.CP.i,3);assert.strictEqual(T.S().days[1].escI,3,"line saved in the campaign state");
+ T.CP.scr="home";T.render();T.openStep(1,"escucha");assert.strictEqual(T.CP.i,3,"s138: Escucha resumes at line 4");
+ T.S().days[1].st.escucha="x";T.openStep(1,"escucha");assert.strictEqual(T.CP.i,0,"a finished Escucha restarts at 1");delete T.S().days[1].st.escucha;delete T.S().days[1].escI}
 console.log(`p122_campana ok: 30 days walked, ${screens} screens, ${A.length} answers, ${optCount} Spanish options, ${picOpts} picture options, steps ${JSON.stringify(stepsSeen)}`);
 setTimeout(()=>process.exit(0),10);

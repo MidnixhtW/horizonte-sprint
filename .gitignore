@@ -6,3 +6,4 @@ cur/*.html.*
 # local editor and preview config
 .claude/# published books (syllabus reference only, not used by the build)
 books/
+.arena-lite/

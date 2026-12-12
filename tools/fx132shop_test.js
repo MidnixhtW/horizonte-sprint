@@ -194,7 +194,7 @@ const same = (a, b, m) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b
   T.s132shStartEx('coffee'); const fr = T.S132SH.ex.fr, wrong = fr.opts.findIndex(o => !o.ok), pr = T.s132shPrice('coffee'), c1 = ctx.st.cash;
   assert.strictEqual(T.s132shPick(wrong), false);
   assert.strictEqual(ctx.st.cash, c1 - pr, 'paid'); assert.strictEqual(ctx.st.items.coffee, 1, 'a miss still completes the purchase');
-  const br = log.br[log.br.length - 1]; assert.strictEqual(br[0], 's132:' + fr.fid); assert.strictEqual(br[2], false); assert.strictEqual(br[3], 'cold');
+  const br = log.br[log.br.length - 1]; assert.strictEqual(br[0], 's132:' + fr.fid); assert.strictEqual(br[2], false); assert.strictEqual(br[3], 'recent');
   const bus = log.bus[log.bus.length - 1]; assert.strictEqual(bus[0], 'p122'); assert.strictEqual(bus[1].mod, 'tienda'); assert.strictEqual(bus[1].ok, false);
   assert(/Así se dice:/.test(view.html) && view.html.includes(fr.right) && /Tenga\./.test(view.html), 'gentle recast');
   assert(/data-s132a="exdone" data-back="1"/.test(view.html), 'Seguir doubles as back after paying');
@@ -275,9 +275,10 @@ const same = (a, b, m) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b
   F.par = { win: 2200, zone: .5, slack: Infinity }; assert.strictEqual(F.par.slack, Infinity); F.par = null; assert.strictEqual(F.par, null);
   assert.strictEqual(ctx.HZpesca129_test.paramsS({ t: 1 }).slack, 2, 'exported paramsS too');
   /* bus fare */
-  run(ctx, 'st.cash=20'); run(ctx, 'arrive98({},true)'); assert.strictEqual(ctx.st.cash, 12, '$8 without the pass'); assert.strictEqual(log.arrive, 1);
-  run(ctx, 'st.cash=5'); run(ctx, 'arrive98({},true)'); assert.strictEqual(ctx.st.cash, 5, 'never below what you carry');
-  T.s132shS().own.push('buseta'); run(ctx, 'st.cash=20'); run(ctx, 'arrive98({},true)'); assert.strictEqual(ctx.st.cash, 20, 'free with the pass');
+  run(ctx, 'st.cash=20'); run(ctx, 'arrive98({k:"bus"},true)'); assert.strictEqual(ctx.st.cash, 12, '$8 without the pass'); assert.strictEqual(log.arrive, 1);
+  run(ctx, 'st.cash=20'); run(ctx, 'arrive98({k:"lan"},true)'); assert.strictEqual(ctx.st.cash, 20, 'boats are free'); run(ctx, 'arrive98({k:"bus",nofare:1},true)'); assert.strictEqual(ctx.st.cash, 20, 'mototaxi is free');
+  run(ctx, 'st.cash=5'); run(ctx, 'arrive98({k:"bus"},true)'); assert.strictEqual(ctx.st.cash, 5, 'never below what you carry');
+  T.s132shS().own.push('buseta'); run(ctx, 'st.cash=20'); run(ctx, 'arrive98({k:"bus"},true)'); assert.strictEqual(ctx.st.cash, 20, 'free with the pass');
   /* crab trap: from the next day, one a day */
   run(ctx, 'st.cash=500'); T.s132shPay('nasa'); assert.strictEqual(T.s132shDaily(), null, 'not the day you buy it');
   run(ctx, '__DAY="2026-12-12"'); assert.strictEqual(T.s132shDaily(), true); same(log.gives[0], ['cangrejo', 1]); assert.strictEqual(T.s132shDaily(), null, 'once a day');

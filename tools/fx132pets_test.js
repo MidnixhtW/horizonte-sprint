@@ -459,7 +459,7 @@ const wrong = c => { c.run('answer(1)'); c.run('nextQ()'); };
     if (/Rina/.test(t)) ok(/Señorita Rina/.test(t), 'Señorita Rina: ' + t);
     if (who === 'lucho' || who === 'right') ok(!/\b(tú|tienes|quieres|toma|dame|te espero|oíste)\b/i.test(t), 'usted with Lucho: ' + t);
   }
-  ok(lines.filter(x => x[0] === 'wrong').some(x => /Toma, viejo|Dame eso ya|te espero, viejo|Ahí tienes, mi llave/.test(x[1])), 'wrong replies include register misses (tú with an elder)');
+  ok(lines.filter(x => x[0] === 'wrong').every(x => /maestro|Mi (cuaderno|paraguas)|Me llamo|Es un animal/.test(x[1])), 's135: wrong replies carry the same honorific as the right ones (no cue)');
   console.log('spanish ok:', lines.length, 'lines checked');
 }
 

@@ -29,7 +29,8 @@
       nor the one Tía Tachi's vitrina still needs.
    9. Window-shopping: «Nuevo» on items you haven't seen at that stall, «Catálogo: tienes X de Y», and one «Lo más pedido» line from fixed
       rules (low HP → food, a boss ahead → lock key, spare fish → sell, …). */
-/* s133: s132shExt("sellExtra") lets fx133up add «Cambalache» under Don Chepe's sell list. */
+/* s133: s132shExt("sellExtra") lets fx133up add «Cambalache» under Don Chepe's sell list.
+   s134: s132shExt("frames" / "cardExtra" / "rinconExtra") let fx134gear add Don Ruperto's exchange frames, price tags and «Mis cacharros». */
 (function(){
 "use strict";
 if(window.HZshop132)return;
@@ -38,6 +39,8 @@ const S132SH_STALLS=["nelly","chepe","yeison","dionisia"];
 const S132SH_PAINT={tricolor:["#FCD116","tricolor","tricolour"],neon:["#2EE6D6","neón","neon"],cumbia:["#FF4F6E","cumbia","cumbia"],oro:["#E9B23C","dorado","gold"]};
 const S132SH_PBASE=["tricolor","neon","cumbia"];   /* «Pintura de picó» sells these three; «Pintura dorada» adds oro */
 const S132SH_CNT=["bajo","termo","bollo","sardina","llave","tintoc","cocada"];   /* counters kept in st.s132shop */
+/* Cliente fijo thresholds per stall: Don Ruperto sells 11 one-time items, so his level 3 is at 10 buys (the others stay 5 / 15) */
+const S132SH_TH=k=>k==="ruperto"?[5,10]:[5,15];
 const S132SH_TINTO=5,S132SH_DEAL=.25,S132SH_FARE=8,S132SH_WIN2=600,S132SH_CAVA=2;
 const S132SH_ROD={canafibra:{win:150,zone:.03},canaespigon:{win:300,zone:.06}};
 
@@ -83,7 +86,7 @@ const S132SH_V={
   hi:[["¡Ajá, mijo! ¿Qué le provoca hoy?","Well hey, son! What are you in the mood for today?"],["Entre, entre, que afuera está haciendo un calor que no se aguanta.","Come in, come in, it's unbearably hot out there."]],
   of:["Hoy le tengo algo bien barato, mire.","I've got something really cheap for you today, look."],
   ok:["¡Ay, qué bien habla, mijo! Tenga.","Oh, you speak so well, son! Here you go."],
-  re:r=>["Ajá, mijo, se dice: «"+r+"». Tenga.","There you go, son: that's how you say it. Here you go."],
+  re:r=>["Ajá, mijo, se dice: «"+r+"». Tenga.","Easy, son: that's how you say it. Here you go."],
   talk:[["Esa estampita de San Charbel me la trajo una vecina libanesa. Él me cuida la tienda.","A Lebanese neighbour brought me that St. Charbel card. He looks after my shop."],
    ["Aquí todo el barrio me debe, mijo. Yo fío, pero apunto todo en mi cuaderno.","The whole barrio owes me here, son. I sell on credit, but I write it all down in my notebook."],
    ["¿Usted ya probó el bollo limpio con queso costeño? Eso es desayuno de rey.","Have you tried a plain corn roll with costeño cheese? That's a breakfast for a king."],
@@ -126,7 +129,7 @@ const S132SH_V={
   hi:[["¡Ay, mi amor! ¿Qué le vendo hoy? Todo está fresquecito.","Oh, love! What can I sell you today? It's all nice and fresh."],["Venga, mijo, acérquese, que la ponchera está llenita.","Come, dear, come closer, the basin is full."]],
   of:["Mire, mi amor: hoy le tengo una oferta, ¿oyó?","Look, love: I've got a deal for you today, hear?"],
   ok:["¡Eso, mi amor! Usted habla bonito. Tenga.","That's it, love! You speak so nicely. Here you go."],
-  re:r=>["Ajá, mijo, se dice: «"+r+"». Tenga, mi amor.","There you go, dear, that's how you say it. Here you go, love."],
+  re:r=>["Ajá, mijo, se dice: «"+r+"». Tenga, mi amor.","Like this, dear: that's how you say it. Here you go, love."],
   talk:[["Yo vengo de San Basilio de Palenque. Allá también hablamos palenquero, mi amor.","I'm from San Basilio de Palenque. Back there we also speak Palenquero, love."],
    ["Esta ponchera la cargo en la cabeza desde que era una pelaíta.","I've carried this basin on my head since I was a little girl."],
    ["El mango biche se come con sal y limón. Así es que sabe.","Green mango is eaten with salt and lime. That's how it tastes right."],
@@ -177,13 +180,13 @@ const S132SH_ITEMS=[
  {id:"gafas",st:"yeison",ic:"🕶️",es:"Gafas de Bocagrande",en:"Beach shades",d:["Pinta pa' la cabeza. Algunos días sí hay, otros no.","A head look. Some days they're in, some days they aren't."],pr:70,stock:"daily",k:"look",look:"nvg",fit:"las",fan:["Pa' la playa de Bocagrande.","For Bocagrande beach."]},
  {id:"pintura",st:"yeison",ic:"🎨",es:"Pintura de picó",en:"Picó paint",d:["Pinta el borde y el nombre de tu compa de La Pandilla. Tres colores: tricolor, neón y cumbia. Solo de adorno.","Recolours your Pandilla partner's outline and name chip. Three colours. Cosmetic only."],pr:60,stock:"always",k:"paint",fan:["Así pintan los picós de verdad.","That's how real picós get painted."]},
  {id:"hamaca",st:"yeison",ic:"🛏️",es:"Hamaca sanjacintera",en:"San Jacinto hammock",d:["Decoración en Tu rincón. Una vez al día, descansas y quedas con la vida llena.","Decor in Your corner. Once a day, rest in it for full HP."],pr:120,stock:"always",one:true,k:"perm",fan:["Tejida a mano en San Jacinto.","Hand-woven in San Jacinto."]},
- {id:"calco",st:"yeison",ic:"🏷️",es:"Calcomanía «El Gran Getsemaní»",en:"«El Gran Getsemaní» picó sticker",d:["Decoración. Con 3 completas la colección.","Decor. 3 of them complete the set."],pr:40,stock:"always",cl:2,k:"calco",cap:3,fan:["Yeison las colecciona.","Yeison collects them."]},
+ {id:"calco",st:"yeison",ic:"🏷️",es:"Calcomanía «El Gran Getsemaní»",en:"«El Gran Getsemaní» picó sticker",d:["Decoración. Con 3 queda completa la colección.","Decor. 3 of them complete the set."],pr:40,stock:"always",cl:2,k:"calco",cap:3,fan:["Yeison las colecciona.","Yeison collects them."]},
  {id:"panoleta",st:"yeison",ic:"🧣",es:"Pañoleta de La Pandilla",en:"Crew bandana",d:["Toda tu pandilla lleva pañoleta. Solo de adorno.","Your whole crew wears a bandana. Cosmetic only."],pr:200,stock:"always",one:true,cl:3,k:"perm",fan:["Pa' que se sepa quién es tu gente.","So everyone knows who your people are."]},
  {id:"pico",st:"yeison",ic:"🔊",es:"Picó propio «El Pelao Sound»",en:"Your own sound system",d:["Una meta grande. En Tu rincón, una vez al día: champeta y la gente gritando. Tu compa Vacilón: +1 de combo.","A big goal. In Your corner, once a day: champeta and a cheering crowd. A Vacilón partner gets +1 combo."],pr:2400,stock:"always",one:true,k:"goal",fan:["El sueño de Yeison.","Yeison's dream."]},
  /* ---- s132b: 20 more ---- */
  {id:"llave",st:"nelly",ic:"🗝️",es:"Llave de candado",en:"Padlock key",d:["Al empezar una pelea o una charla con un jefe, rompe uno de sus candados. Una por jefe. Máximo 3.","At the start of a boss fight or boss talk, breaks one of its locks. One per boss. Max 3."],pr:40,stock:"always",k:"llave",cap:3,spice:1,ask:"una llave de candado",fan:["Seño Nelly dice que abre hasta el corazón de un jefe.","Seño Nelly says it opens even a boss's heart."]},
  {id:"tintoc",st:"nelly",ic:"☕",es:"Tinto cargado",en:"Strong coffee",d:["En tu próxima pelea, la movida con estilo dura 600 ms en vez de 400. Si las tienes apagadas, no se gasta. Máximo 3.","Next fight, the stylish-move ring stays open 600 ms instead of 400. Not used up while stylish moves are off. Max 3."],pr:15,stock:"always",k:"tintoc",cap:3,spice:1,ask:"un tinto cargado",fan:["Bien cargado, como lo toma Don Chepe.","Extra strong, the way Don Chepe drinks it."]},
- {id:"cafe",st:"nelly",ic:"🫘",es:"Libra de café de Colombia",en:"Pound of Colombian coffee",d:["Regalo pa' la familia. Pa' mandárselo a Baye al Líbano.","A gift for the family. To send to Baye in Lebanon."],pr:30,stock:"always",k:"gift",cap:9,likes:["baye"],ask:"una libra de café",fan:["A Baye le encanta con cardamomo.","Baye loves it with cardamom."]},
+ {id:"cafe",st:"nelly",ic:"🫘",es:"Libra de café de Colombia",en:"Pound of Colombian coffee",d:["Regalo pa' la familia. Un café de la tierra pa' Baye.","A gift for the family. A coffee from home for Baye."],pr:30,stock:"always",k:"gift",cap:9,likes:["baye"],ask:"una libra de café",fan:["A Baye le encanta con cardamomo.","Baye loves it with cardamom."]},
  {id:"rosario",st:"nelly",ic:"📿",es:"Rosario de la Virgen de la Candelaria",en:"Our Lady of Candelaria rosary",d:["Regalo pa' la familia. La Virgen de la Candelaria es la patrona de Cartagena.","A gift for the family. Our Lady of Candelaria is Cartagena's patroness."],pr:30,stock:"always",k:"gift",cap:9,likes:["rina","tachi"],ask:"un rosario",fan:["Bendecido allá arriba, en La Popa.","Blessed up at La Popa."]},
  {id:"canafibra",st:"chepe",ic:"🎣",es:"Caña de fibra",en:"Fibreglass rod",d:["Para siempre: cuando pica, tienes 150 ms más y la zona verde es un poco más ancha.","Permanent: 150 ms more when a fish bites and a slightly wider green zone."],pr:90,stock:"always",one:true,k:"perm",fresh:"pescar",fan:["Más firme que la caña de bambú de Tía Tachi.","Sturdier than Aunt Tachi's bamboo rod."]},
  {id:"canaespigon",st:"chepe",ic:"🎣",es:"Caña del espigón",en:"Jetty rod",d:["Para siempre, en vez de la caña de fibra: 300 ms más cuando pica y la zona verde más ancha.","Permanent, replaces the fibreglass rod: 300 ms more when a fish bites and a wider green zone."],pr:180,stock:"always",one:true,need:"canafibra",k:"perm",fresh:"pescar",fan:["La que usan los duros del espigón.","The one the jetty pros use."]},
@@ -194,7 +197,7 @@ const S132SH_ITEMS=[
  {id:"gorra",st:"yeison",ic:"🧢",es:"Gorra del barrio",en:"Barrio cap",d:["Pinta pa' la cabeza. Orgullo del barrio.","A head look. Barrio pride."],pr:60,stock:"always",k:"look",look:"ball",fit:"la",fan:["Con la visera pa' atrás, como Yeison.","Peak to the back, like Yeison."]},
  {id:"vestido",st:"yeison",ic:"🤵",es:"Vestido de paño",en:"Wool suit",d:["Pinta. Pa' una boda o pa' visitar a la familia bien elegante.","Outfit. For a wedding or a smart family visit."],pr:150,stock:"always",k:"look",look:"blues",fit:"lo",fan:["Con este calor, solo pa' ratos.","In this heat, just for a little while."]},
  {id:"pintura2",st:"yeison",ic:"🖌️",es:"Pintura dorada «La Heroica»",en:"«La Heroica» gold paint",d:["Un color más pa' tu compa de La Pandilla: dorado. Solo de adorno.","One more colour for your Pandilla partner: gold. Cosmetic only."],pr:90,stock:"always",one:true,cl:2,k:"paint2",fan:["Brilla como las murallas al atardecer.","It shines like the city walls at sunset."]},
- {id:"calco2",st:"yeison",ic:"🧜🏽‍♀️",es:"Calcomanía «La Sirena del Caribe»",en:"«La Sirena del Caribe» picó sticker",d:["Decoración. Con 3 completas la colección.","Decor. 3 of them complete the set."],pr:40,stock:"always",cl:2,k:"calco",cap:3,set:["¡Completaste La Sirena del Caribe! Tu rincón ya parece un picó de verdad, mi llave.","You completed La Sirena del Caribe! Your corner looks like a real picó now, buddy."],fan:["El picó más bonito de la costa, según Yeison.","The prettiest picó on the coast, says Yeison."]},
+ {id:"calco2",st:"yeison",ic:"🧜🏽‍♀️",es:"Calcomanía «La Sirena del Caribe»",en:"«La Sirena del Caribe» picó sticker",d:["Decoración. Con 3 queda completa la colección.","Decor. 3 of them complete the set."],pr:40,stock:"always",cl:2,k:"calco",cap:3,set:["¡Completaste La Sirena del Caribe! Tu rincón ya parece un picó de verdad, mi llave.","You completed La Sirena del Caribe! Your corner looks like a real picó now, buddy."],fan:["El picó más bonito de la costa, según Yeison.","The prettiest picó on the coast, says Yeison."]},
  {id:"mangobiche",st:"dionisia",ic:"🥭",es:"Mango biche con sal y limón",en:"Green mango with salt and lime",d:["Cura el 25% de tu vida. Fuera de la pelea, desde Tu rincón.","Heals 25% of your max HP. Outside fights, from Your corner."],pr:12,stock:"always",k:"food",heal:.25,cap:9,ask:"un mango biche",fan:["Ácido y saladito, como le gusta a Cartagena.","Sour and salty, the way Cartagena likes it."]},
  {id:"vasofruta",st:"dionisia",ic:"🍉",es:"Vaso de frutas",en:"Fruit cup",d:["Patilla, piña y papaya. Cura el 50% de tu vida. Fuera de la pelea, desde Tu rincón.","Watermelon, pineapple and papaya. Heals 50% of your max HP. Outside fights, from Your corner."],pr:22,stock:"always",k:"food",heal:.5,cap:9,ask:"un vaso de frutas",fan:["Picadita ahí mismo, delante de usted.","Cut right there in front of you."]},
  {id:"tamarindo",st:"dionisia",ic:"🟤",es:"Bolitas de tamarindo",en:"Tamarind sweets",d:["Cura el 20% de tu vida. Fuera de la pelea, desde Tu rincón. Algunos días sí hay, otros no.","Heals 20% of your max HP. Outside fights, from Your corner. Some days they're in, some days they aren't."],pr:10,stock:"daily",k:"food",heal:.2,cap:9,ask:"unas bolitas de tamarindo",fan:["Dulces y ácidas a la vez.","Sweet and sour at once."]},
@@ -218,9 +221,9 @@ function s132shS(){if(typeof st==="undefined"||!st)return null;let s=st.s132shop
   /* «Nuevo»: what you have already seen. An old save has seen the first 30 (so the 20 new ones show «Nuevo»); a fresh save starts with
      everything open seen. Locked items count as unseen until they unlock. */
   if(!s.seen||typeof s.seen!=="object"){s.seen={};const old=s.n>0||Object.keys(s.vis).length>0;
-    S132SH_ITEMS.forEach(it=>{const n=s.buy[it.st]|0,lv=n>=15?3:n>=5?2:1;if((!it.cl||lv>=it.cl)&&(!old||!it.nu))s.seen[it.id]=1})}
+    S132SH_ITEMS.forEach(it=>{const n=s.buy[it.st]|0,lv=n>=S132SH_TH(it.st)[1]?3:n>=S132SH_TH(it.st)[0]?2:1;if((!it.cl||lv>=it.cl)&&(!old||!it.nu))s.seen[it.id]=1})}
   return s}
-const s132shLv=stall=>{const s=s132shS(),n=s?s.buy[stall]|0:0;return n>=15?3:n>=5?2:1};
+const s132shLv=stall=>{const s=s132shS(),n=s?s.buy[stall]|0:0;return n>=S132SH_TH(stall)[1]?3:n>=S132SH_TH(stall)[0]?2:1};
 function s132shLookOwned(k){try{return !!(st.look&&Array.isArray(st.look.own)&&st.look.own.includes(k))}catch(_){return false}}
 function s132shOwned(id,s){s=s||s132shS();const it=S132SH_BY[id];if(!s||!it)return false;
   if(it.k==="look")return s.own.includes(id)||s132shLookOwned(it.look);
@@ -264,7 +267,7 @@ function s132shCheck(id){const it=S132SH_BY[id],s=s132shS();if(!it||!s)return {o
   const pr=s132shPrice(id);if(s132shCash()<pr)return {ok:false,why:"cash",pr,need:pr-s132shCash()};
   return {ok:true,pr}}
 function s132shWhy(it,c){if(c.ok)return null;const u=it.unit||["",""];
-  if(c.why==="lock")return ["Cliente fijo: "+(c.lv===3?15:5)+" compras aquí",(c.lv===3?15:5)+" buys here unlock it"];
+  if(c.why==="lock")return ["Cliente fijo: "+S132SH_TH(it.st)[c.lv===3?1:0]+" compras aquí",S132SH_TH(it.st)[c.lv===3?1:0]+" buys here unlock it"];
   if(c.why==="need"){const n=S132SH_BY[c.need];return ["Primero: "+(n?n.es:c.need),"First: "+(n?n.en:c.need)]}
   if(c.why==="nohook")return ["Todavía no hay","Not available yet"];
   if(c.why==="out")return ["Hoy no hay. Vuelve pasado mañana.","Not in today. Back the day after tomorrow."];
@@ -320,32 +323,32 @@ function s132shSellPay(fid){const s=s132shS(),F=s132shFishSt();if(!s||!F||s132sh
 function s132shPerm(fid,arr){const s=s132shS(),n=s?s.n:0;return arr.map(o=>[s132shHash(fid+":"+o.t+":"+n),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function s132shGiftTo(it){const s=s132shS(),L=it.likes||["tachi"];return L[(s?s.n:0)%L.length]}
 function s132shFrames(id,pr,deal){const it=S132SH_BY[id],out=[];if(!it)return out;const W=s132shNum(pr),add=(fid,line,en,right,wrong)=>out.push({fid,line,en,right,opts:[{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false})))});
-  if(it.likes){const w=s132shGiftTo(it),P=S132SH_FAM[w];add("gift","¿Es pa' regalar?","Is it a gift?","Sí, es para "+P.said+".",["No, es pa' botarlo."])}
+  if(it.likes){const w=s132shGiftTo(it),P=S132SH_FAM[w];add("gift","¿Es pa' regalar?","Is it a gift?","Sí, es para "+P.said+".",["No, es pa' mí, nada más.","Sí, es pa' mi jefe."])}
   if(it.st==="nelly"){
-    if(it.ask)add("n_ask","¿Qué le provoca, mijo?","What would you like, son?","Regáleme "+it.ask+", por favor.",["Dame "+it.ask+", ya.","Me provoca dormir."]);
+    if(it.ask)add("n_ask","¿Qué le provoca, mijo?","What would you like, son?","Regáleme "+it.ask+", por favor.",["Dame "+it.ask+", ya.","Regáleme otra cosa, por favor."]);
     add("n_price","Son "+W+".","That's "+pr+".","Listo, aquí tiene.",["¿"+s132shCap1(W)+" qué?","No, gracias, chao."]);
-    add("n_bag","¿Se lo empaco o se lo lleva así?","Shall I bag it or will you carry it as is?","Así está bien, gracias.",["Sí, empácame a mí."]);
-    if(deal)add("n_napa","Y le doy su ñapa, ¿oyó?","And here's a little extra for you, hear?","¡Ay, gracias, seño Nelly!",["¿Qué es ñapa? No quiero."])}
+    add("n_bag","¿Se lo empaco o se lo lleva así?","Shall I bag it or will you carry it as is?","Así está bien, gracias.",["Sí, deme la bolsa, pero mañana le pago."]);
+    if(deal)add("n_napa","Y le doy su ñapa, ¿oyó?","And here's a little extra for you, hear?","¡Ay, gracias, seño Nelly!",["¿Qué es ñapa, seño Nelly? No quiero."])}
   if(it.st==="chepe"){
-    if(it.fresh==="pescar")add("c_fresh","¿Pa' qué la quiere, pa' pescar o pa' comer?","What do you want it for, fishing or eating?","Pa' pescar, en el espigón.",["Pa' bailar."]);
-    if(it.fresh==="comer")add("c_fresh2","¿Se la come aquí o pa' llevar?","Eating it here or taking it away?","Aquí mismo, que tengo hambre.",["Pa' pescar, en el espigón.","Pa' bailar."]);
-    if(deal)add("c_haggle","Eso vale "+s132shNum(it.pr)+", pero a usted se lo dejo en "+W+".","That's "+it.pr+", but for you I'll let it go for "+pr+".","Listo, se lo compro.",["¿Y más caro no tiene?"]);
-    if(pr<50)add("c_change","¿Tiene sencillo?","Do you have small change?","No, solo tengo un billete de cincuenta.",["Tengo sueño."]);
-    add("c_price","Eso le sale en "+W+", ¿le sirve?","That comes to "+pr+", does that work for you?","Sí, me sirve. Aquí tiene.",["Sí, sírvame un jugo.","No, gracias, chao."])}
+    if(it.fresh==="pescar")add("c_fresh","¿Pa' qué la quiere, pa' pescar o pa' comer?","What do you want it for, fishing or eating?","Pa' pescar, en el espigón.",["Pa' comer, en el espigón."]);
+    if(it.fresh==="comer")add("c_fresh2","¿Se la come aquí o pa' llevar?","Eating it here or taking it away?","Aquí mismo, que tengo hambre.",["Pa' pescar, en el espigón."]);
+    if(deal)add("c_haggle","Eso vale "+s132shNum(it.pr)+", pero a usted se lo dejo en "+W+".","That's "+it.pr+", but for you I'll let it go for "+pr+".","Listo, se lo compro.",["No, muy caro, chao."]);
+    if(pr<50)add("c_change","¿Tiene sencillo?","Do you have small change?","No, solo tengo un billete de cincuenta.",["No, ¿qué es sencillo?"]);
+    add("c_price","Eso le sale en "+W+", ¿le sirve?","That comes to "+pr+", does that work for you?","Sí, me sirve. Aquí tiene.",["No me sirve, mañana vuelvo.","No, gracias, chao."])}
   if(it.st==="yeison"){
     add("y_greet","¿Qué más, mi llave?","What's up, buddy?","Todo bien, ¿y tú qué más?",["Muy bien, ¿y usted, señor?"]);
-    if(it.fit)add(it.fit==="las"?"y_fit2":"y_fit","¿Te "+it.fit+" vas a medir?","Gonna try "+(it.fit==="las"?"them":"it")+" on?","Sí, de una.",["No, me queda chiquito el kiosco."]);
+    if(it.fit)add(it.fit==="las"?"y_fit2":"y_fit","¿Te "+it.fit+" vas a medir?","Gonna try "+(it.fit==="las"?"them":"it")+" on?","Sí, de una.",["No sé, ¿me lo mide usted, señor?"]);
     add("y_price","Te sale en "+W+", mi llave.","That's "+pr+" for you, buddy.","Listo, toma.",["Tome, señor, con mucho gusto."])}
   if(it.st==="dionisia"){
-    if(it.ask)add("d_ask","¿Qué le provoca, mi amor? Todo está fresquecito.","What would you like, love? It's all nice and fresh.","Regáleme "+it.ask+", por favor.",["Dame "+it.ask+", rápido.","Me provoca una siesta."]);
+    if(it.ask)add("d_ask","¿Qué le provoca, mi amor? Todo está fresquecito.","What would you like, love? It's all nice and fresh.","Regáleme "+it.ask+", por favor.",["Dame "+it.ask+", rápido.","Regáleme otra cosa, por favor."]);
     add("d_palenque","Yo soy de San Basilio de Palenque, mi amor. ¿Usted ha ido?","I'm from San Basilio de Palenque, love. Have you been?","Todavía no, pero quiero ir.",["Sí, mañana voy."]);
-    if(deal)add("d_napa","Por ser usted, mi amor, se lo dejo en "+W+".","Because it's you, love, I'll let you have it for "+pr+".","¡Ay, gracias, seño Dionisia!",["¿Y por qué tan caro?"]);
-    add("d_price","Son "+W+", mijo. Que Dios me lo bendiga.","That's "+pr+", dear. God bless you.","Gracias, seño. Aquí tiene.",["¿"+s132shCap1(W)+" qué?","No, gracias, chao."])}
-  return out}
+    if(deal)add("d_napa","Por ser usted, mi amor, se lo dejo en "+W+".","Because it's you, love, I'll let you have it for "+pr+".","¡Ay, gracias, seño Dionisia!",["¿Y por qué tan caro, seño Dionisia?"]);
+    add("d_price","Son "+W+", mijo. Que Dios me lo bendiga.","That's "+pr+", dear. God bless you.","Gracias, seño. Aquí tiene.",["¿"+s132shCap1(W)+" qué, seño?","No, gracias, seño, chao."])}
+  return s132shExt("frames",out,it,pr,deal,W)}
 /* selling to Don Chepe: the same kind of exchange (his offer is the real fixed price) */
 function s132shSellFrames(fid,pr){const it=s132shSellIt(fid),out=[];if(!it)return out;const W=s132shNum(pr),add=(fid2,line,en,right,wrong)=>out.push({fid:fid2,line,en,right,opts:[{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false})))});
-  add("s_offer","Por "+it.fes+" le doy "+W+". ¿Trato hecho?","For the "+it.en+" I'll give you "+pr+". Deal?","Trato hecho, Don Chepe.",["Sí, véndame otro.","¿"+s132shCap1(W)+" qué?"]);
-  add("s_fresh","¿Y eso lo sacó usted mismo, pelao?","Did you catch that yourself, kid?","Sí, yo mismo, en el espigón.",["Sí, me lo comí ayer."]);
+  add("s_offer","Por "+it.fes+" le doy "+W+". ¿Trato hecho?","For the "+it.en+" I'll give you "+pr+". Deal?","Trato hecho, Don Chepe.",["Sí, Don Chepe, véndame otro.","¿"+s132shCap1(W)+" qué, Don Chepe?"]);
+  add("s_fresh","¿Y eso lo sacó usted mismo, pelao?","Did you catch that yourself, kid?","Sí, yo mismo, en el espigón.",["No, me lo regaló un amigo."]);
   return out}
 /* never the same frame twice in a row per stall (key); frames you missed come back first; then a fixed rotation */
 function s132shRotPick(key,F){const s=s132shS();if(!F||!F.length||!s)return null;
@@ -363,8 +366,8 @@ function s132shStartSell(fid){if(s132shSellable(fid)<1)return false;const fr=s13
   S132SH.ex={id:fid,sell:true,fr,key:S132SH_SELLK,pick:null,res:null,t0:Date.now(),from:"sell"};s132shOpen(s132shExView);
   setTimeout(()=>{if(S132SH.ex&&S132SH.ex.fr===fr&&S132SH.ex.pick==null)s132shPlay(fr.line)},250);return true}
 const s132shExIt=E=>E?(E.sell?s132shSellIt(E.id):S132SH_BY[E.id]):null;
-function s132shReport(fr,ok,ms){try{if(window.HZbr90&&HZbr90.ans)HZbr90.ans("s132:"+fr.fid,2,ok,"cold",fr.opts.length)}catch(_){}
-  try{if(window.HZbus)HZbus.emit("p122",{mod:"tienda",pillar:"calle",ok,ms:ms==null?null:ms,chunk:fr.right,dialect:"costeno",said:false,kind:"cold"})}catch(_){}}
+function s132shReport(fr,ok,ms){try{if(window.HZbr90&&HZbr90.ans)HZbr90.ans("s132:"+fr.fid,2,ok,"recent",fr.opts.length)}catch(_){}
+  try{if(window.HZbus)HZbus.emit("p122",{mod:"tienda",pillar:"calle",ok,ms:ms==null?null:ms,chunk:fr.right,dialect:"costeno",said:false,kind:"recent"})}catch(_){}}
 function s132shPick(i){const E=S132SH.ex;if(!E||E.pick!=null||!E.fr.opts[i])return null;const it=s132shExIt(E),s=s132shS();const ok=!!E.fr.opts[i].ok;
   E.pick=i;s132shReport(E.fr,ok,E.t0?Date.now()-E.t0:null);
   s.fr.last[E.key||it.st]=E.fr.fid;if(!ok)s.fr.miss[E.fr.fid]=(s.fr.miss[E.fr.fid]|0)+1;else if(s.fr.miss[E.fr.fid])s.fr.miss[E.fr.fid]--;
@@ -391,7 +394,7 @@ function s132shRerender(){try{if(!s132shOnScr())return;({picker:s132shPicker,sta
 
 function s132shPicker(){const v=s132shView();if(!v)return;S132SH.v="picker";s132shDaily();
   const row=(a,val,ic,es,en)=>`<button class="btn wide s132shpick" type="button" data-s132a="${a}" data-s132v="${val}">${ic} ${s132shEsc(es)}${s132shGl(en)}</button>`;
-  v.innerHTML=s132shRoot(s132shHead("🛒 La Tienda","Four stalls in Cartagena")+s132shWishH()+
+  v.innerHTML=s132shRoot(s132shHead("🛒 La Tienda","The stalls of Cartagena")+s132shWishH()+
     `<div class="win small">¿Pa' dónde vas? Cada puesto tiene su gente y su oferta del día.${s132shGl("Where to? Each stall has its own vendor and a deal of the day.")}</div>`+
     S132SH_STALLS.map(k=>{const V=S132SH_V[k];return row("stall",k,V.ic,V.es,V.sub[1])}).join("")+
     row("tab","rincon","🏠","Tu rincón","Your corner: use, give, wear, rest")+
@@ -402,7 +405,7 @@ function s132shPicker(){const v=s132shView();if(!v)return;S132SH.v="picker";s132
 function s132shCard(it){const c=s132shCheck(it.id),deal=s132shIsDeal(it.id),pr=s132shPrice(it.id),why=s132shWhy(it,c),s=s132shS(),wish=s&&s.wish===it.id;
   const lock=c.why==="lock",nu=(S132SH.nu[it.st]||[]).includes(it.id);return `<button class="s132shcard${c.ok?"":" off"}${deal?" deal":""}${wish?" wish":""}" type="button" data-s132a="card" data-s132v="${it.id}" data-s132i="${it.id}" aria-disabled="${!c.ok}" aria-label="${s132shEsc((nu?"Nuevo: ":"")+(lock?"Bloqueado: ":"")+it.es+" · $"+pr+(why?" · "+why[0]:""))}">`+
    `<span class="s132shic" aria-hidden="true">${lock?"🔒":it.ic}</span><span class="s132shct">${nu?`<span class="s132shnew">✨ Nuevo<span class="hz-gl" data-l96="1">New</span></span>`:""}<b>${s132shEsc(it.es)}</b>${s132shGl(it.en)}`+
-   `<span class="s132shpr">${deal?`<s>$${it.pr}</s> $${pr} ⭐`:"$"+pr}${wish?" · 📌":""}</span>`+(why&&why[0]?`<span class="s132shwhy">${s132shEsc(why[0])}${s132shGl(why[1])}</span>`:"")+`</span></button>`}
+   `<span class="s132shpr">${deal?`<s>$${it.pr}</s> $${pr} ⭐`:"$"+pr}${wish?" · 📌":""}</span>`+(why&&why[0]?`<span class="s132shwhy">${s132shEsc(why[0])}${s132shGl(why[1])}</span>`:"")+s132shExt("cardExtra","",it,c)+`</span></button>`}
 function s132shOfertaH(stall){const o=s132shOfd(),id=o.pick[stall],it=id&&S132SH_BY[id];if(!it)return "";
   if(o.bought.includes(stall))return `<div class="win s132shof done">⭐ Ya te llevaste la oferta de hoy. Mañana trae otra cosa.${s132shGl("You took today's deal. Tomorrow brings something else.")}</div>`;
   return `<div class="win s132shof"><span class="s132shoft">⭐ Oferta del día · 25% menos${s132shGl("Deal of the day · 25% off")}</span>`+
@@ -450,7 +453,7 @@ function s132shStallView(){const v=s132shView();if(!v)return;const k=S132SH.stal
   const items=S132SH_ITEMS.filter(it=>it.st===k);
   v.innerHTML=s132shRoot(s132shHead(V.ic+" "+s132shEsc(V.es),V.en)+s132shTabs(k)+s132shWishH()+
     `<div class="win s132shsay"><b>${s132shEsc(V.who)}:</b> <span lang="es">«${s132shEsc(greet[0])}»</span>${s132shGl(greet[1])}`+
-     `<span class="s132shlv">Cliente fijo: nivel ${lv} de 3${lv<3?` · ${s.buy[k]|0}/${lv===1?5:15} compras`:""}${s132shGl("Regular level "+lv+" of 3")}</span></div>`+
+     `<span class="s132shlv">Cliente fijo: nivel ${lv} de 3${lv<3?` · ${s.buy[k]|0}/${S132SH_TH(k)[lv===1?0:1]} compras`:""}${s132shGl("Regular level "+lv+" of 3")}</span></div>`+
     s132shOfertaH(k)+s132shTipH(k)+s132shCatH(k)+
     `<div class="s132shgrid">${items.map(s132shCard).join("")}</div>`+s132shSellBtnH(k)+
     `<button class="btn wide" type="button" data-s132a="talk" data-padx="1" data-pd130b="1">💬 Charlar con ${s132shEsc(V.who)}${s132shGl("Chat")}</button>`+
@@ -535,7 +538,7 @@ function s132shRinconView(){const v=s132shView(),s=s132shS();if(!v||!s)return;S1
   ["nylon","canaespigon","nasa","cava","buseta","linterna"].concat(s.own.includes("canaespigon")?[]:["canafibra"]).forEach(id=>{if(s.own.includes(id)){const it=S132SH_BY[id];cnt.push(`${it.ic} ${s132shEsc(it.es)}${s132shGl(it.en)}`)}});
   if(dec.length||cnt.length||s.own.includes("pico"))h+=`<div class="win stack"><div class="lbl">🪑 Lo tuyo${s132shGl("Your things")}</div>${dec.concat(cnt).map(x=>`<div class="small">${x}</div>`).join("")}`+
     (s.own.includes("pico")?btn("pico","1",s.day.pico===td?"🔊 El picó ya sonó hoy":"🔊 Prender el picó «El Pelao Sound»",s.day.pico===td?"Played today · again tomorrow":"Once a day: listen to the crowd",s.day.pico===td):"")+`</div>`;
-  h+=s132shHint([["DP","elige"],["A","usar"],["LB/RB","puestos"],["B","volver"]]);
+  h+=s132shExt("rinconExtra","")+s132shHint([["DP","elige"],["A","usar"],["LB/RB","puestos"],["B","volver"]]);
   v.innerHTML=s132shRoot(h);s132shFocus('.s132sh .btn.wide:not([disabled])')}
 const S132SH_EAT={panela:"Tomarme un agua de panela",mojarra:"Comerme la mojarra frita",mangobiche:"Comerme un mango biche",vasofruta:"Comerme el vaso de frutas",tamarindo:"Comerme unas bolitas de tamarindo"};
 function s132shGiftView(){const v=s132shView(),G=S132SH.gift,it=G&&S132SH_BY[G.id];if(!v||!it)return s132shRinconView();S132SH.v="gift";
@@ -549,7 +552,7 @@ function s132shGiftView(){const v=s132shView(),G=S132SH.gift,it=G&&S132SH_BY[G.i
     S132SH_FAMO.map(w=>{const P=S132SH_FAM[w];return `<button class="btn wide" type="button" data-s132a="giveto" data-s132v="${w}">${P.ic} ${s132shEsc(P.es)}${s132shGl(P.en)}</button>`}).join("")+
     s132shHint([["DP","elige"],["A","regalar"],["B","volver"]])}
   v.innerHTML=s132shRoot(h);s132shFocus(G.res?'[data-s132a="giftdone"]':'[data-s132a="giveto"]')}
-const S132SH_CROWD=[["¡Súbele, que esa es la que me gusta!","Turn it up, that's the one I like!"],["¡Eche, El Pelao Sound sí suena bacano!","Wow, El Pelao Sound really sounds great!"],
+const S132SH_CROWD=[["¡Súbale, que esa es la que me gusta!","Turn it up, that's the one I like!"],["¡Eche, El Pelao Sound sí suena bacano!","Wow, El Pelao Sound really sounds great!"],
   ["¡Ajá, a bailar todo el mundo, que esto se prendió!","Come on, everybody dance, this party's lit!"]];
 function s132shPicoStart(){const s=s132shS();if(!s||!s.own.includes("pico")||s.day.pico===s132shDay())return false;s.day.pico=s132shDay();s132shSave();S132SH.pico={i:0};s132shOpen(s132shPicoView);return true}
 function s132shPicoView(){const v=s132shView(),P=S132SH.pico;if(!v||!P)return s132shRinconView();S132SH.v="pico";const L=S132SH_CROWD[P.i],last=P.i>=S132SH_CROWD.length-1;
@@ -673,7 +676,7 @@ function s132shInstall(){
   if(typeof dealCode==="function"&&!dealCode.__s132sh){const f=dealCode;dealCode=function(){if(S132SH.retire)return "";return f.apply(this,arguments)};dealCode.__s132sh=1}
   if(typeof gainCash==="function"&&!gainCash.__s132sh){const f=gainCash;gainCash=function(n){const c0=s132shCash();const r=f.apply(this,arguments);try{s132shEarn(s132shCash()-c0)}catch(_){}return r};gainCash.__s132sh=1}
   if(typeof wildEncounter==="function"&&!wildEncounter.__s132sh){const f=wildEncounter;wildEncounter=function(){try{if(s132shBajoSkip())return}catch(_){}return f.apply(this,arguments)};wildEncounter.__s132sh=1}
-  if(typeof arrive98==="function"&&!arrive98.__s132sh){const f=arrive98;arrive98=function(){const r=f.apply(this,arguments);try{s132shFare()}catch(_){}return r};arrive98.__s132sh=1}
+  if(typeof arrive98==="function"&&!arrive98.__s132sh){const f=arrive98;arrive98=function(to){const r=f.apply(this,arguments);try{if(to&&to.k==="bus"&&!to.nofare)s132shFare()}catch(_){}return r};arrive98.__s132sh=1}
   if(typeof toWorld==="function"&&!toWorld.__s132sh){const f=toWorld;toWorld=function(){S132SH.legacy=false;S132SH.v=null;const r=f.apply(this,arguments);try{s132shDaily()}catch(_){}return r};toWorld.__s132sh=1}
   if(typeof startBattle==="function"&&!startBattle.__s132sh){const f=startBattle;startBattle=function(){const r=f.apply(this,arguments);try{s132shPicoCombo()}catch(_){}try{s132shSpiceStart()}catch(e){console.warn("s132sh spice",e)}return r};startBattle.__s132sh=1}
   if(typeof renderBattle==="function"&&!renderBattle.__s132sh){const f=renderBattle;renderBattle=function(){const r=f.apply(this,arguments);try{s132shPulse()}catch(_){}return r};renderBattle.__s132sh=1}
