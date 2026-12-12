@@ -15,11 +15,12 @@ let s = fs.readFileSync(F, 'utf8');
 if (s.includes('br90-applied')) throw new Error('br90 already applied');
 function rep(a, b, n = 1) { const c = s.split(a).length - 1; if (c !== n) throw new Error('br90: expected ' + n + ' of ' + a.slice(0, 70) + ', found ' + c); s = s.split(a).join(b); }
 
+// s147: a Tierras answer counts as heard (by ear) only when «Primero escucha» hid the options text; otherwise it is helped (Hard, never owned)
 // --- hooks: every answer in every mode reaches the coach ---
 rep('function record(id,ok){', 'function record(id,ok){try{window.HZbr90&&HZbr90.ans("m:"+id,HZbr90.lvOf(id),ok)}catch(_){}');
 rep('st.rub.e.push({l:S.lv,k:0,ok:o[1]===2?1:0,u:1,ms:0});', 'st.rub.e.push({l:S.lv,k:0,ok:o[1]===2?1:0,u:1,ms:0});try{window.HZbr90&&HZbr90.ans("s:"+tn[0],S.lv||1,o[1]===2,"cold",C.opts.length)}catch(_){}');
 rep('C.picked=+b.dataset.co;if(C.opts[C.picked].ok)C.right++;', 'C.picked=+b.dataset.co;if(C.opts[C.picked].ok)C.right++;try{window.HZbr90&&HZbr90.ans("c:"+q[0],S.lv||1,!!C.opts[C.picked].ok,"cold",C.opts.length)}catch(_){}');
-rep('if(!q.eco73){elo73(q.voice,ok);', 'if(!q.eco73){elo73(q.voice,ok);try{window.HZbr90&&HZbr90.ans("t:"+q.voice,q.lv||(window.HZFL?HZFL():1),ok,"audio",(q.opts&&q.opts.length)||3)}catch(_){}');
+rep('if(!q.eco73){elo73(q.voice,ok);', 'if(!q.eco73){elo73(q.voice,ok);try{window.HZbr90&&HZbr90.ans("t:"+q.voice,q.lv||(window.HZFL?HZFL():1),ok,(typeof hid72==="function"&&hid72(f,q))?"audio":"help",(q.opts&&q.opts.length)||3)}catch(_){}');
 
 // --- placement test out of the route ---
 rep('N({k:"pt",id:"pt",lv,t:"Prueba de nivel · Placement test",sub:"Finds where you start",done:()=>!!(st.prog.asked||st.prog.placed),go:()=>openScreen(placementIntro)});', '');

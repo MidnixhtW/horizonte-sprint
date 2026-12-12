@@ -454,6 +454,11 @@ function s133Ext(name,o){const H=window[name]&&typeof window[name]==="object"?wi
 function s133Install(){if(S133.inst)return;S133.inst=true;s133S();
   if(!s133Prices())s133Log("HZpets132_test missing: taller prices unchanged");
   try{const R=s133PT();if(R&&Array.isArray(R.S132PT_TABS)&&!R.S132PT_TABS.some(t=>t[0]==="obra"))R.S132PT_TABS.push(["obra","🏗 El local","The workshop"])}catch(_){}
+  /* s147: El taller opens on the first tab with something in it. 🐾 Mascotas is a dead end until you own a pet, so with no pet it opens on 🧰 Objetos; a tab you pick yourself is kept as before */
+  try{const R=s133PT(),P=R&&R.S132PT;if(P&&!P.__tab147){let v=null;const pets=()=>{try{return((st.pets&&st.pets.own)||[]).length>0}catch(_){return false}};
+    let ut=false;document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest('[data-s132pt="tab"]')){ut=true;setTimeout(()=>{ut=false},0)}}catch(_){}},true);
+    /* the menu button and the shop link ask for "pets" by default; with no pet that is ignored unless you are already inside El taller (or you clicked the tab yourself) */
+    Object.defineProperty(P,"tab",{configurable:true,enumerable:true,get(){return v||(pets()?"pets":"items")},set(x){if(x==="pets"&&!pets()&&!ut&&!document.querySelector(".s132pttabs")){v=null;return}v=!x||x===(pets()?"pets":"items")?null:x}});P.__tab147=1}}catch(_){}
   s133Ext("HZpets132_ext",{val:(v,k)=>s133Val(v,k),pts:(n,k,why)=>s133Pts(n,k,why),lvup:(d,k,l0,l1)=>{s133LvUp(d,k,l0,l1);return d},cutRoom:(n,b,q)=>Math.min(n,s133Room(b,q)),
     petCard:(h,k)=>s133PetCard(h,k),itemCard:(h,k)=>s133ItemCard(h,k),fishWhy:(d,T)=>s133FishWhy(d,T),upCost:(c,k)=>s133UpCost(k,c),tab:(d,t)=>t==="obra"?s133ObraTab():d,head:h=>s133Head132(h)});
   s133Ext("HZpandilla129_ext",{amt:(d,m)=>s133RodAmt(d,m),perk:(d,m)=>s133RodPerk(d,m),win:(d,m,s)=>{s133RodWin(d,m,s);return d},tinto:(tx,T,c)=>s133RodTinto(tx,T,c),card:(h,m)=>s133RodCard(h,m)});

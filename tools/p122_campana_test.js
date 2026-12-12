@@ -126,6 +126,13 @@ assert.strictEqual(T.locOf(5,"arbol").b||T.locOf(5,"arbol").npc,T.locOf(5,"arbol
 const fin=T.finaleTurns(30);assert(fin.some(t=>/Salud/.test(t.es))&&fin.some(t=>/cuídamela/.test(t.es))&&fin[fin.length-1].kind==="bye"&&/Baye, gracias por todo/.test(fin[fin.length-1].right.es));
 assert.strictEqual(T.caller(2),"rina");assert.strictEqual(T.caller(16),"baye");assert(["tachi","cousins","rina"].includes(T.caller(10)));
 assert(T.callTurns(3).length===3&&T.callTurns(10).length===4&&T.callTurns(17).length===5&&T.callTurns(26).length===6,"calls grow each week");
+/* s147: from day 15 the phone goes round the family; the hello is asked once; the finale rotates */
+{let greet=0,who={},ids={},tot=0;for(let n=15;n<=30;n++){const ts=T.callTurns(n);ts.forEach(t=>{T.S().ok[t.id]=(T.S().ok[t.id]||0)+1});assert.strictEqual(ts.length,n>=22?6:5,"call length day "+n);ts.forEach(t=>{tot++;who[t.who]=1;ids[t.id]=1;if(t.t==="t11"&&t.qi===0)greet++;assert(t.call)})}
+ assert(Object.keys(who).length>=3,"calls use 3+ family speakers: "+Object.keys(who));assert(Object.keys(ids).length>=30,"calls use 30+ distinct lines, got "+Object.keys(ids).length);assert(greet<=2,"hello asked at most twice: "+greet)}
+{const f28=T.finaleTurns(28),f29=T.finaleTurns(29),f30=T.finaleTurns(30);assert(f28.some(t=>t.kind==="cb"&&/Tari/.test(t.nar||t.es)),"day 28 uses the Tari rescue curveball");
+ assert(!f29.some(t=>/Salud/.test(t.es))&&f28.some(t=>/Salud/.test(t.es))&&f30.some(t=>/Salud/.test(t.es)),"toast only on days 28 and 30");
+ [f28,f29,f30].forEach(f=>assert(f.some(t=>t.t==="t09"||t.t==="t12"),"an extra t09/t12 question joins the finale"));assert.strictEqual(f30[f30.length-1].kind,"bye")}
+{const cp=require("fs").readFileSync(__dirname+"/p122_campana.js","utf8");assert(!/Pulsa A/.test(cp)&&/Lee y escucha":"Lee"/.test(cp)&&/Leída · done reading/.test(cp),"story step says Lee when no clip exists")}
 
 /* batches: 5-6 phrases (the odd short tail aside), each with its own 2-3 item check; the day's total is unchanged */
 for(let n=1;n<=30;n++){const st0=frasesStats[n],tot=T.NP(n).length;assert(st0,"frases played day "+n);

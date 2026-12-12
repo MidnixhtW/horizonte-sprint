@@ -81,7 +81,7 @@ function hud(){
   for(let k=0;k<3;k++)B.toggle('ob96-'+k,s===k);
   B.toggle('ob96-new',s<3);
   const o=document.getElementById('obj72');
-  if(o&&s===0&&!o.querySelector('.h96')){const h=document.createElement('span');h.className='h96';h.textContent='Toca aquí o pulsa X para empezar · Tap here or press X to start';o.querySelector('.t72')?.appendChild(h)}
+  if(o&&s===0&&!o.querySelector('.h96')){const h=document.createElement('span');h.className='h96';h.textContent='Toca aquí o presiona X para empezar · Tap here or press X to start';o.querySelector('.t72')?.appendChild(h)}
   if(o&&s>0)o.querySelector('.h96')?.remove();
 }
 const css=document.createElement('style');

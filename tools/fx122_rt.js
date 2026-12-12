@@ -33,7 +33,7 @@ const ARCS=[["La calle","The street",["¿Cuánto vale?","una luca","la plata","�
  ["El barrio","The barrio",["mi llave","Chévere","Bacano","¿Sí o qué?","Ahorita","¡Qué nota!","usted / tú"]],
  ["La costa","The coast",["¡Eche!","Ajá","Pelao","¡Ey, mi vale!","lo' pelao'","Vaina"]],
  ["Mamando gallo","Banter",["Mamar gallo","Estar amañado","Camellar","¿Qué plan?"]]];
-const COAST=/\b(eche|ajá|aja|mi llave|pelao|vale|vaina|ahorita|ombe|cuadro)\b|\w'(\s|$)/i;
+const COAST=/\b(eche|ajá|aja|mi llave|pelao|mi vale|vaina|ahorita|ombe)\b|\w'(\s|$)/i;   /* s147: «vale» (¿Cuánto vale?) and «cuadro» (Botero) were false hits; only «mi vale» is coast */
 const POL=/\b(usted|regala|regáleme|qué pena|por favor|le provoca|a la orden|siéntese|con permiso|disculpe)\b/i;
 function S(){st.p122=st.p122||{};const p=st.p122;p.pl=p.pl||{};PL.forEach(([k])=>{p.pl[k]=p.pl[k]||{n:0,ok:0,own:{},h:[]}});
   p.cd=p.cd||{n:0,days:{}};p.best=p.best||{};p.th=p.th||{};p.boss=p.boss||{};p.rank=p.rank||0;p.d0=p.d0||td();return p}
@@ -43,7 +43,7 @@ const ymd=t=>{try{if(typeof iso==="function")return iso(new Date(t))}catch(_){}c
 function planted(){const p=S(),t=td(),ids={};try{const sn=p.sn||{};Object.keys(sn).forEach(k=>{if(sn[k]&&ymd(sn[k])===t)ids[k]=1})}catch(_){}
   if(p.pt&&p.pt.d===t)Object.keys(p.pt.ids||{}).forEach(k=>{ids[k]=1});return Object.keys(ids).length}
 function note(k,id,ok,owned){const P=S().pl[k];if(ok&&!owned&&id){const p=S();if(!p.pt||p.pt.d!==td())p.pt={d:td(),ids:{}};p.pt.ids[id]=1}P.n++;if(ok)P.ok++;P.h.push(ok?1:0);if(P.h.length>60)P.h.shift();if(ok&&owned&&id&&!P.own[id])P.own[id]=td()}
-function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj|cp):/.test(String(e.id)))return;   /* s122 fix 2: module answers count once, through their p122 events */
+function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj|cpa?):/.test(String(e.id)))return;   /* s122 fix 2: module answers count once, through their p122 events */
   const id=String(e.id),k=e.kind||"cold",ok=!!e.ok,old=age(id)>12e5,mem=old&&(k==="cold"||k==="audio"||k==="prod");
   const txt=id.replace(/^[a-z0-9]+[:|]/i,"");
   if(k==="audio")note("oido",id,ok,ok);
@@ -54,9 +54,9 @@ function onAns(e){if(!e||!e.id)return;if(/^(hk|dt|sr|bc|dj|cp):/.test(String(e.i
   if(ok&&mem){const c=S().cd;c.n++;c.days[td()]=1}
   save();tick()}
 function onP(e){if(!e||!e.pillar||!S().pl[e.pillar])return;const id=(e.mod||"m")+"|"+(e.chunk||e.id||""),sn=S().sn||(S().sn={}),seen=sn[id];if(!seen)sn[id]=Date.now();const later=!!seen&&Date.now()-seen>12e5;
-  const help=e.kind==="help"||e.kind==="recent",own=!!e.ok&&!help&&(e.said||(e.pillar==="oido"&&(!e.kind||e.kind==="audio"))||later);   /* s128: helped or just-shown answers never own; Oído owns on first sight only when heard without text */note(e.pillar,id,!!e.ok,own);   /* s122 fix 3: ritmo no longer owned on first sight */
+  const prior=!!seen&&ymd(seen)<td(),help=e.kind==="help"||e.kind==="recent",own=!!e.ok&&!help&&(e.said?prior:((e.pillar==="oido"&&(!e.kind||e.kind==="audio"))||later));   /* s147: a self-rated say-aloud owns only on a later day than the first sight */   /* s128: helped or just-shown answers never own; Oído owns on first sight only when heard without text */note(e.pillar,id,!!e.ok,own);   /* s122 fix 3: ritmo no longer owned on first sight */
   if(own&&(later||e.said)){const c=S().cd;c.n++;c.days[td()]=1}   /* s126: a module answer from memory counts toward "answers from memory" */
-  if(e.dialect&&e.pillar!=="ritmo"&&e.ok&&COAST.test(String(e.chunk||"")))note("ritmo",id+"#d",true,later||!!e.said||e.pillar==="oido");save();tick()}
+  if(e.dialect&&e.pillar!=="ritmo"&&e.ok&&COAST.test(String(e.chunk||"")))note("ritmo",id+"#d",true,later||(!!e.said&&prior)||e.pillar==="oido");save();tick()}
 function onBoss(e){if(!e||!e.rank||e.practice)return;if(e.won){const p=S(),b=p.boss,r=e.rank;if(!b[r]||!(p.th[r]&&bossDayOK(r,b[r],p.th[r])))b[r]=td();save();tick()}}
 /* rank 1 may be won the same day its threshold is reached (Day 1–2 goal); higher ranks need a later day */
 const bossDayOK=(r,won,th)=>!!(won&&th&&(r===1?won>=th:won>th));   /* s122 fix 1: a later win replaces a same-day one */

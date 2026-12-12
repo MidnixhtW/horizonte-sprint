@@ -201,6 +201,8 @@ body[data-input=pad] #card116 .x116{font-size:12px}
       const e = all[i]; if (typeof e.onclick !== 'function' || e.hasAttribute('data-pd130b') || e.hasAttribute('role') || e.hasAttribute('tabindex')) continue;
       if (e.matches(NOTRING) || e.closest(NOTRING)) continue;
       if (e.querySelector('button,[role=button],a[href]')) continue;
+      /* s147: a clickable box with nothing in it (no words, no picture) is not a stop; it drew an empty gold hairline box */
+      if (!(e.textContent || '').trim() && !e.querySelector('img,svg,canvas,i,picture') && getComputedStyle(e).backgroundImage === 'none') continue;
       const r = e.getBoundingClientRect(); if (r.width * r.height > vw * .6) continue;   /* backdrops */
       e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('data-pd130b', '1');
     }

@@ -166,7 +166,7 @@ function finish(){const f=F,b=S(),r=f.rank,n=f.turns.length;const won=n>0&&f.hit
   /* s126: the sin-red bonus is a coin roll only (chance rewards pay coins, never looks or items) */
   f.care=null;if(won&&f.sinRed){try{if(window.HZprd&&HZprd("boss122",.5)){const s0=ST();if(s0){s0.cash=Math.max(0,(s0.cash||0)+BONUS);f.care={coins:BONUS};try{updHud()}catch(_){}}}}catch(_){}}
   sv();emit("p122boss",{rank:r,won});
-  try{if(won){sfx.rank();confetti()}if(f.care)toast("🪙 Bonus sin red: +$"+f.care.coins)}catch(_){}}
+  try{if(won){sfx.rank();confetti()}if(f.care)toast("🪙 Bonus sin red: +"+f.care.coins+" monedas")}catch(_){}}
 const BONUS=25;
 
 /* ---------- UI ---------- */
@@ -178,7 +178,7 @@ function css(){if(document.getElementById("sr122css"))return;const s=document.cr
 function hdr(title,back){if(F&&F.practice&&UI==="fight")title="🥊 Práctica · "+title;return `<div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${title}</h1><button class="btn sm" id="sr-back" data-back="1" aria-label="${back?"Volver a "+back:"Volver"} · Back">◀ ${back||"Volver"}</button></div>`}
 function lineH(t){return `<span lang="es" class="sr-line">«${H(t)}»</span>`}
 function optH(o,k,audio,armed){const key=`<span class="k">${"ABCD"[k]}</span>`;
-  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?`▶ <span class="p130kb">Toca otra vez para decirla</span><span class="p130pd">Pulsa A otra vez para decirla</span>`:`Respuesta ${k+1}`}</span></button>`;
+  if(audio)return `<button class="opt${armed?" sr-arm":""}" data-sr="${k}" data-myv="1">${key}<span class="c108">📞 ${armed?`▶ <span class="p130kb">Toca otra vez para decirla</span><span class="p130pd">Presiona A otra vez para decirla</span>`:`Respuesta ${k+1}`}</span></button>`;
   return `<button class="opt" data-sr="${k}" data-myv="1">${key}<span class="c108">${o.say?`<span class="i108">🗣️</span><span lang="es">«${H(o.say)}»</span>`:`<span class="i108">${H(o.ic||"👉")}</span><span lang="es">${H(o.act)}</span>`}</span></button>`}
 function youH(o){return o.say?lineH(o.say):`<span>${H(o.ic||"👉")} <span lang="es">${H(o.act)}</span></span>`}
 function enH(t,f){return t&&!(f&&f.sinRed)?`<div class="small muted hz-nogl">${H(t)}</div>`:""}
@@ -199,7 +199,7 @@ function introH(){const B=BOSS[LR],on=!!introH.sr;if(!introH.pre||introH.pre.r!=
    <div style="font-size:40px">${B.ic}</div><div class="pix sr-big">${H(B.es)}</div>
    <div>❤️ ${n} turnos · gana con ${need(n)} · sube a <b>${H(RANKS[LR])}</b></div>
    <div lang="es">${H(B.fun)}</div><div class="small muted hz-nogl">${H(B.funEn)}</div>
-   <div class="small">🔇 El texto no se ve. Escucha, <span class="p130kb">toca</span><span class="p130pd">pulsa A en</span> 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
+   <div class="small">🔇 El texto no se ve. Escucha, <span class="p130kb">toca</span><span class="p130pd">presiona A en</span> 👁 Ver opciones cuando quieras y responde.${B.audio?" Las respuestas también son solo audio.":""}</div>
    <div class="small muted hz-nogl">Text is hidden. Listen, open the options whenever you're ready, and answer. No timer.</div>
    <button class="btn sm" id="sr-red" aria-pressed="${on}">${on?"✅":"⬜"} Modo sin red total</button>
    <div class="small muted hz-nogl">Optional: no English even after you answer. Win for a chance at +$${BONUS} coins.</div>
@@ -221,7 +221,7 @@ function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e10
   return `<div class="stack e108" id="sr122">${hdr(B.ic+" "+H(B.es),"Jefes")}<div class="win stack">${hpH(f)}${body}</div></div>`}
 function endH(){const f=F,n=f.turns.length,B=f.B;const miss=f.log.filter(x=>!x.ok);
   const rows=miss.map(x=>{const t=f.turns[x.i];return `<div class="small" style="margin-top:6px"><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-ph="${x.i}" data-myv="1" aria-label="Oír">🔊</button></div>Mejor: ${youH(t.right)}${enH(t.en,f)}</div>`}).join("");
-  const care=f.care?`<div>🪙 ¡Bonus sin red! +$${f.care.coins}</div>`:"";
+  const care=f.care?`<div>🪙 ¡Bonus sin red! +${f.care.coins} monedas</div>`:"";
   return `<div class="stack e108" id="sr122">${hdr(B.ic+" "+H(B.es),"Jefes")}<div class="win stack" style="text-align:center">
    <div class="pix sr-big">${f.practice?"🥊 ¡Buen calentamiento!":f.won?"🏆 ¡Ganaste!":"🤝 Vuelve cuando quieras"}</div>
    <div>✔ ${f.hits} de ${n} · necesitabas ${need(n)}</div>

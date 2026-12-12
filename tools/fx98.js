@@ -63,7 +63,7 @@ function bar98(){const b=typeof battle!=="undefined"?battle:null;if(!b||!b.activ
   const g=q("a98go");if(g)g.onclick=()=>{b.A98=null;renderBattle()};
   if(A.pick==null){const f=d.querySelector("[data-a98]");if(f&&!d.contains(document.activeElement))setTimeout(()=>f.focus(),20)}}
 {const _rb98=renderBattle;renderBattle=function(){const r=_rb98.apply(this,arguments);try{bar98()}catch(e){console.warn(e)}return r}}
-{const _a98=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;if(b&&b.A98){/* s145: face buttons pick the matching attack-panel reply (A=1st, B=2nd, X=3rd); a face with no reply gives a soft tick */const x=b.A98.pick==null?document.querySelector('[data-a98="'+k+'"]'):null;if(x)x.click();else if(b.A98.pick==null&&window.sfx&&sfx.no)sfx.no();return}let pre=null;
+{const _a98=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;if(b&&b.A98){/* s145: face buttons pick the matching attack-panel reply (A=1st, B=2nd, X=3rd); a face with no reply gives a soft tick */const x=b.A98.pick==null?document.querySelector('[data-a98="'+k+'"]'):null;if(x)x.click();else if(b.A98.pick!=null){if(k===0){const g=document.getElementById("a98go");if(g)g.click()}}else if(window.sfx&&sfx.no)sfx.no();return}let pre=null;
   try{if(b&&b.phase==="q"&&b.mode!=="medic")pre={i:b.i,combo:b.combo||0}}catch(e){}
   const r=_a98.apply(this,arguments);
   try{if(pre&&b.pick===k&&b.lastOk)onRight98(b,false)}catch(e){console.warn(e)}return r}}

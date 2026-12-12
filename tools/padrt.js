@@ -14,7 +14,7 @@
 .hz-b.a{background:#107C10}.hz-b.b{background:#C42B1C}.hz-b.x{background:#0067C0}.hz-b.y{background:#D4A800;color:#111}
 .hz-b.sh{border-radius:6px;background:#2B2F38}
 .hz-chips{position:fixed;inset:0;pointer-events:none;z-index:99990}
-.hz-chip{position:fixed;transform:translate(-35%,-45%);font-size:15px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.hz-chip{position:fixed;transform:translate(-62%,-62%);font-size:15px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 .hz-chip.hud145{transform:translate(0,-50%)}
 .hz-legend{display:none;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink,#eee);max-width:190px}
 .hz-legend span{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}

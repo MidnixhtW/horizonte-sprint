@@ -155,7 +155,7 @@ function scratchView(){const c=SC,n=c.rev.filter(Boolean).length;
   if(c.step==="meaning")return scMeaningView();
   if(c.step==="done")return scDoneView();
   const cells=c.cells.map((x,i)=>`<button class="btn su123-cell${c.rev[i]?" on":""}" data-c="${i}" ${c.rev[i]?"":`aria-label="Raspar ${i+1}"`}>${c.rev[i]?`<span class="su123-e">${x.e}</span><span>${x.w}</span>`:"⬜ raspa"}</button>`).join("");
-  suFrame("🪙 Raspa y gana",`<div class="lbl">Raspa la tarjeta</div><div class="su123-grid">${cells}</div><div class="small muted"><span class="p130kb">Un toque raspa toda la tarjeta.</span><span class="p130pd">Pulsa A en una casilla: raspa toda la tarjeta.</span> One press scratches the whole card.</div>`,scratchHome);
+  suFrame("🪙 Raspa y gana",`<div class="lbl">Raspa la tarjeta</div><div class="su123-grid">${cells}</div><div class="small muted"><span class="p130kb">Un toque raspa toda la tarjeta.</span><span class="p130pd">Presiona A en una casilla: raspa toda la tarjeta.</span> One press scratches the whole card.</div>`,scratchHome);
   const all=view.querySelectorAll?view.querySelectorAll("[data-c]"):[];
   [].forEach.call(all,b=>b.onclick=()=>scScratch(+b.dataset.c));
   const next=c.rev.indexOf(0),f=view.querySelector&&view.querySelector('[data-c="'+next+'"]');if(f&&f.focus)f.focus()}

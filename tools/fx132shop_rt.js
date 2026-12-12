@@ -389,7 +389,10 @@ const s132shHead=(t,en,backId)=>`<div class="row s132shtop"><h1 class="pix" styl
 function s132shTabs(cur){return `<div class="s132shtabs" role="tablist" aria-label="Puestos · stalls">${s132shChip("LB")}`+
   S132SH_STALLS.concat(["rincon"]).map(k=>{const V=S132SH_V[k],on=k===cur;return `<button class="s132shtab${on?" on":""}" type="button" role="tab" aria-selected="${on}" data-s132a="tab" data-s132v="${k}">${V?V.ic+" "+s132shEsc(V.tab):"🏠 Tu rincón"}</button>`}).join("")+`${s132shChip("RB")}</div>`}
 function s132shRoot(inner){return `<div class="stack s132sh hz-nogl" id="s132shRoot">${inner}</div>`}
-function s132shFocus(sel){const v=s132shView();setTimeout(()=>{try{const e=v&&v.querySelector&&(v.querySelector(sel)||v.querySelector(".s132shcard,.s132shopt,.s132shpick")||v.querySelector("[data-s132a]"));if(e&&e.focus)e.focus({preventScroll:false})}catch(_){}},40)}
+/* s147: fx126 re-focuses the first control of a freshly drawn screen (the stall tab) at +40, +220 and +640 ms, which threw the ring off the card you just bought. A second try at +700 ms puts it back, unless you already moved it to something other than a tab. */
+function s132shFocus(sel){const v=s132shView();const go=late=>{try{const e=v&&v.querySelector&&(v.querySelector(sel)||v.querySelector(".s132shcard,.s132shopt,.s132shpick")||v.querySelector("[data-s132a]"));
+  if(late){const a=document.activeElement;if(a&&a!==document.body&&a!==v&&!(a.classList&&a.classList.contains("s132shtab")))return}
+  if(e&&e.focus)e.focus({preventScroll:false})}catch(_){}};setTimeout(()=>go(false),40);setTimeout(()=>go(true),700)}
 function s132shRerender(){try{if(!s132shOnScr())return;({picker:s132shPicker,stall:s132shStallView,look:s132shLookView,ex:s132shExView,rincon:s132shRinconView,gift:s132shGiftView,pico:s132shPicoView,sell:s132shSellView})[S132SH.v]()}catch(e){console.warn("s132sh",e)}}
 
 function s132shPicker(){const v=s132shView();if(!v)return;S132SH.v="picker";s132shDaily();
