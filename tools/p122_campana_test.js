@@ -12,7 +12,7 @@ process.chdir(path.join(__dirname,".."));
 const data=JSON.parse(fs.readFileSync("data/mi_espanol.json","utf8"));
 const src=fs.readFileSync(path.join(__dirname,"p122_campana.js"),"utf8");
 const G=globalThis;
-const calls={ans:[],bus:[],say:[],nav:[],dlg:[],xp:0,toast:[]};
+const calls={ans:[],ansD:[],bus:[],say:[],nav:[],dlg:[],xp:0,toast:[]};
 let DATE="2026-12-10";const addDays=(d,k)=>new Date(Date.parse(d)+k*864e5).toISOString().slice(0,10);
 /* some recorded lines: every 3rd phrase and every tree question (like audio/v124 will add) */
 const VM={};data.phrases.forEach((p,i)=>{if(i%3===0)VM[p.es]=["x",0,1.2]});data.trees.forEach(t=>t.questions.forEach(q=>VM[q.es]=["x",0,1.5]));
@@ -27,7 +27,7 @@ const navT=g=>g&&(g.b||g.npc)?{x:1,y:1,name:g.b||g.npc}:null;
 Object.assign(G,{window:G,st:{cash:0},save(){},today:()=>DATE,esc:s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),
   toast:t=>calls.toast.push(t),confetti(){},gainXP:n=>calls.xp+=n,sfx:{ok(){},tap(){},rank(){}},openScreen(f){G.mode="screen";f()},toWorld(){G.mode="world"},mode:"world",view,
   updHud(){},HZvm88:VM,HZplaySeq:l=>{calls.say.push(l);return true},HZpicFor:t=>/tinto|café|arepa|mango/i.test(t)?"data:image/png;base64,AA"+t.length:null,
-  HZbr90:{ans:(...a)=>calls.ans.push(a)},HZbus:{emit:(e,p)=>calls.bus.push([e,p]),on(){}},HZfsrs120:{Rnow:()=>0.5},HZsuerte123:{freeTicket(){calls.ticket=(calls.ticket||0)+1}},
+  HZbr90:{ans:(...a)=>{calls.ans.push(a);calls.ansD.push(DATE)}},HZbus:{emit:(e,p)=>calls.bus.push([e,p]),on(){}},HZfsrs120:{Rnow:()=>0.5},HZsuerte123:{freeTicket(){calls.ticket=(calls.ticket||0)+1}},
   PIXART:{p_boone:"data:x",p_lee:"data:x",p_okafor:"data:x",bg_family:"data:x"},
   HZstep:()=>({k:"orig",es:"Original",en:"orig"}),HZnext:()=>{calls.origNext=(calls.origNext||0)+1},
   navTarget:navT,setNav(go,label){G.st.nav=Object.assign({},go,{label});calls.nav.push(G.st.nav)},clearNav(){G.st.nav=null},
@@ -57,8 +57,10 @@ const ansPos=[0,0,0];
 const isChk=()=>{const C=T.CP;return (C.step==="frases"||C.step==="repaso"||C.step==="oido")&&C.ph==="chk"};
 const correctIdx=()=>{const C=T.CP;if(isChk())return C.chk.q[C.chk.i].ans;return C.turns[C.i].opts.findIndex(o=>o.ok)};
 const DR_done=n=>!!(T.S().days[n]&&T.S().days[n].done);
-let miss=0,frasesStats=[],escuchaYou=0,misQ=0;const turnOpts=[],order={};
-function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${s} opened`);assert.strictEqual(C.step,s);let guard=0;
+const gate={};let sit1=0,sit2=0;let miss=0,frasesStats=[],escuchaYou=0,misQ=0;const turnOpts=[],order={};
+function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${s} opened`);assert.strictEqual(C.step,s);
+  if(s==="arbol"&&C.turns&&n>=4){const ts=C.turns;gate[n]={tot:ts.length,on:ts.filter(t=>!t.noSay).length,old:ts.filter(t=>t.kind==="ab"||!T.laterDay(t.right.es,n)).length}}   /* 2.5: share of tree turns that carry the say-aloud gate, now vs the old day-only rule */
+ let guard=0;
   while(C.scr==="step"||C.scr==="story"){assert(guard++<300,"loop "+n+" "+s);
     if(s==="escucha"){const l=C.list[C.i],h=view.innerHTML,fam=C.list.filter(x=>x.who!=="you").length;
       if(!l){if(/data-cp="escmore"/.test(h))assert(fam<=8,"s128: the optional round comes after 8 family lines");else assert(/Para reconocer/.test(h),"s128: listen-only lines on one card screen");T.act("next");continue}
@@ -87,6 +89,7 @@ function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${
 const d0=DATE;const stepsSeen={};let offers=0,skippedCard=0,tarjetas=0;
 for(let n=1;n<=30;n++){DATE=addDays(d0,n-1);
   assert.strictEqual(T.curDay(),n,"today is day "+n);
+  if(n===1){assert.strictEqual(T.partOf(1),1);sit1=T.NP(1).length+T.LP(1).length}
   const steps=T.stepsFor(n);steps.forEach(s=>stepsSeen[s]=(stepsSeen[s]||0)+1);order[n]=steps.slice();
   if(n>=2)assert.strictEqual(steps[0],"repaso","day "+n+" starts with 🔁 Repaso (something is due)");else assert(!steps.includes("repaso"));
   if(n<=3)assert(steps.indexOf("frases")<steps.indexOf("escucha"),"days 1-3: cards before Escucha");else assert(steps.indexOf("escucha")<steps.indexOf("frases"));
@@ -98,7 +101,7 @@ for(let n=1;n<=30;n++){DATE=addDays(d0,n-1);
   G.mode="world";T.CP.scr="home";
   const sp=G.HZstep();assert.strictEqual(sp.k,"cp124","HZstep follows the campaign on day "+n);assert(sp.es.includes("Día "+n));
   const today=G.HZcampana124.today();assert(today.day===n&&today.phrases.length===T.NP(n).length&&today.tree&&(today.step||DR_done(n)));
-  for(const s of steps){
+  let steps2=steps;for(let pass=1;;pass++){for(const s of steps2){
     if(T.CP.scr==="recap")break;
     const nav0=calls.nav.length;
     const loc=T.locOf(n,s);
@@ -112,10 +115,28 @@ for(let n=1;n<=30;n++){DATE=addDays(d0,n-1);
       if(n%2===0){T.act("offerno");assert.strictEqual(T.CP.scr,"recap");skippedCard++}}
     if(s==="tarjeta")tarjetas++;
     if(T.CP.scr==="between")assert(/data-cp="go"|data-cp="home"/.test(view.innerHTML))}
+  if(n===1&&pass===1){   /* 2.1: Day 1 Parte 1 is done; Parte 2 waits for the next launch and Day 2 stays locked */
+    assert.strictEqual(T.partOf(1),3,"Parte 2 waits");assert(!T.S().days[1].done,"day 1 is not done after Parte 1");assert.strictEqual(T.stepsFor(1).length,0,"no steps offered in the same session");
+    assert(/Parte 1/.test(view.innerHTML)&&/próxima vez que abras el juego/.test(view.innerHTML)&&/Part 2/.test(view.innerHTML),"recap says Parte 2 comes next time");assert(!/data-cp="day"/.test(view.innerHTML),"no Día 2 button in the recap");
+    G.mode="world";assert.strictEqual(T.pending(),null,"Parte 2 not pending in the same session");assert.strictEqual(G.HZstep().k,"orig","the spine falls back after Parte 1");
+    T.CP.day=1;T.CP.scr="home";T.render();assert(/Día 1 · Parte 1 ✓/.test(view.innerHTML)&&/Parte 2/.test(view.innerHTML)&&/Day 1 · Part 2/.test(view.innerHTML)&&!/data-cp="open"/.test(view.innerHTML)&&!/data-cp="min"/.test(view.innerHTML)&&!/presión|prisa|ya casi se acaba|perder/i.test(view.innerHTML),"waiting card: bilingual, friendly, nothing to start");
+    T.act("open","frases");assert.strictEqual(T.CP.scr,"home","a step can't be forced open");T.act("min");assert.strictEqual(T.CP.scr,"home");T.act("day","2");assert.strictEqual(T.CP.day,1,"Día 2 locked behind Parte 2");
+    assert.strictEqual(T.curDay(),1);DATE=addDays(d0,3);assert.strictEqual(T.curDay(),1,"even three days later Día 2 waits for Parte 2");DATE=addDays(d0,1);
+    T.newSession();   /* the next launch */
+    assert.strictEqual(T.partOf(1),2,"Parte 2 opens in a new session");assert.strictEqual(G.HZstep().k,"cp124");assert(/Día 1 · Parte 2/.test(G.HZstep().es),"the spine names Parte 2");
+    sit2=T.NP(1).length+T.LP(1).length;T.act("day","2");assert.strictEqual(T.CP.day,1,"Día 2 still locked while Parte 2 is open");
+    steps2=T.stepsFor(1);assert.strictEqual(steps2[0],"repaso","Parte 2 starts with a Repaso of Parte 1");assert(steps2.includes("frases")&&steps2.includes("escucha")&&steps2.includes("arbol")&&!steps2.includes("oido"),"Parte 2 steps "+steps2);
+    T.CP.scr="home";T.render();assert(/Día 1 · Parte 2/.test(view.innerHTML)&&/Day 1 · Part 2/.test(view.innerHTML)&&/segunda y última parte/.test(view.innerHTML));
+    continue}
+  break}
   if(T.CP.scr!=="recap"){/* optional steps may remain; core must be done */assert(T.S().days[n].done,"day "+n+" done")}
   assert(T.S().days[n].done,"day "+n+" complete");assert(/sembradas/.test(view.innerHTML)||T.CP.scr==="recap"||true);
   T.CP.scr="recap";T.render();assert(/sembradas hoy/.test(view.innerHTML)&&/tuyas/.test(view.innerHTML));
+  DATE=addDays(d0,n-1);   /* day 1 Parte 2 was played on calendar day 2: back to day n for the same-day fallback check */
   if(n<30){G.mode="world";assert.strictEqual(G.HZstep().k,"orig","after the day, HZstep falls back");const c0=calls.origNext||0;G.HZnext();assert.strictEqual(calls.origNext,c0+1,"HZnext falls back")}}
+/* 2.4 / 2.5 measurements are taken from the 30-day walk above, before later blocks add answers */
+const mainAns=calls.ans.slice(),mainD=calls.ansD.slice();
+if(process.env.GATE_TABLE)console.log(JSON.stringify(gate));
 assert(stepsSeen.finale===3&&stepsSeen.llamada===28&&stepsSeen.historia===25&&stepsSeen.repaso===29&&stepsSeen.oido===7,JSON.stringify(stepsSeen));
 assert(/Lo lograste/.test((T.CP.day=30,T.CP.scr="recap",T.render(),view.innerHTML)),"day 30 finale card");
 
@@ -139,7 +160,12 @@ for(let n=1;n<=30;n++){const st0=frasesStats[n],tot=T.NP(n).length;assert(st0,"f
   assert.strictEqual(st0.cards.reduce((a,b)=>a+b,0),tot,"day "+n+": batches add up to the day's phrases");
   assert.strictEqual(st0.cards.length,Math.max(1,Math.ceil(tot/6)),"day "+n+": batch count");
   assert(tot<=8,"at most 8 phrases to say, day "+n);st0.cards.forEach(c=>assert(c>=3&&c<=6,"batch of "+c+" on day "+n));st0.checks.forEach(c=>assert(c>=2&&c<=3,"check of "+c+" items on day "+n))}
-assert(T.NP(1).length===8&&T.batches(1).length===2&&T.LP(1).length===13,"day 1: 8 to say in 2 batches, 13 to recognize");
+assert(T.NP(1).length===8&&T.batches(1).length===2&&T.LP(1).length===13,"day 1 (both parts): 8 to say in 2 batches, 13 to recognize");
+/* 2.1: no phrase dropped, no sitting over 11 new phrases */
+assert(sit1===11&&sit2===10&&sit1+sit2===data.days[0].new_phrases.length,"Parte 1 "+sit1+" + Parte 2 "+sit2+" = day 1's "+data.days[0].new_phrases.length);
+for(let n=2;n<=30;n++){const r=data.days[n-1];assert(r.new_phrases.length>0)}
+assert.strictEqual(T.D1P1.length,sit1);{const S1=new Set(T.D1P1),all=new Set(data.days[0].new_phrases);T.D1P1.forEach(x=>assert(all.has(x),"Parte 1 id belongs to day 1: "+x));}
+{let tot=0,exp=0;const byId={};data.phrases.forEach(p=>byId[p.id]=p);for(let n=1;n<=30;n++){tot+=T.NP(n).length+T.LP(n).length;exp+=data.days[n-1].new_phrases.filter(id=>!T.blank(byId[id].es)).length}assert.strictEqual(tot,exp,"30-day phrase total unchanged: "+tot)}
 assert(frasesStats[1].checks.length===2,"each batch has its own check");
 /* the Tarjeta is offered before the recap; "Más tarde" skips it, "Sí" opens it */
 assert(offers>=29&&skippedCard>=14&&tarjetas>=14,"offers "+offers+" skipped "+skippedCard+" cards "+tarjetas);
@@ -354,14 +380,20 @@ const lastAns=()=>calls.ans[calls.ans.length-1];
  while(!K3.q[K3.i].rv){if(K3.got!=null)T.act("next");else T.act("pick",K3.q[K3.i].ans)}assert(/Otra oportunidad/.test(view.innerHTML));T.act("pick",K3.q[K3.i].ans);assert.strictEqual(lastAns()[3],"recent");
  G.mode="world"}
 {/* ⚡ Día mínimo: no due items → 4 of the day's say phrases (cue/sit), then one Árbol turn; the day counts, tagged min; new phrases stay unseen */
- G.st={cash:0};DATE=d0;G.mode="screen";T.CP.day=1;T.CP.scr="home";T.render();assert(/⚡ Día mínimo \(3 min\)/.test(view.innerHTML)&&/busy-day version/.test(view.innerHTML),"Día mínimo button on the day screen");
- const b0=calls.bus.length;T.act("min");const K=T.CP.chk;assert.strictEqual(T.CP.step,"minimo");assert(K.q.length===4&&!K.due,"4 items from the day");
- K.q.forEach(q=>{assert(T.NP(1).includes(q.pid),"day's say phrase");assert(q.mode==="cue"||q.mode==="sit"||q.mode==="pic"&&false,"cue or sit: "+q.mode);assert(!q.hide,"no audio-first")});
- assert(/Día mínimo/.test(view.innerHTML)&&/El día cuenta igual/.test(view.innerHTML));
- let g=0,missed=0;while(T.CP.scr==="step"&&g++<40){const C=T.CP;
+ const driveMin=()=>{let g=0,missed=0;while(T.CP.scr==="step"&&g++<40){const C=T.CP;
    if(C.ph==="chk"){const Q=C.chk;if(Q.got==null){checkOpts();T.act("pick",missed++===0?(Q.q[Q.i].ans+1)%3:Q.q[Q.i].ans)}else T.act("next");continue}
    if(C.got==null){if(/data-cp="reveal"/.test(view.innerHTML)){T.act("reveal");continue}assert(/🌳 Árbol/.test(view.innerHTML),"one tree turn");checkOpts();T.act("pick",correctIdx());continue}
-   if(/data-cp="rate"/.test(view.innerHTML))T.act("rate",2);else T.act("next")}
+   if(/data-cp="rate"/.test(view.innerHTML))T.act("rate",2);else T.act("next")}};
+ /* 2.1: a Día mínimo on Parte 1 finishes Parte 1 only: Parte 2 still waits and Día 2 stays locked */
+ {G.st={cash:0};DATE=d0;G.mode="screen";T.CP.day=1;T.CP.scr="home";T.render();T.act("min");assert.strictEqual(T.CP.chk.q.length,4);driveMin();
+  const R1=T.S().days[1];assert(R1.p1&&!R1.done&&R1.min===true,"min on Parte 1: Parte 1 done, day not done");assert.strictEqual(T.playMax(),1,"Día 2 still locked");assert.strictEqual(T.partOf(1),3);
+  assert(/Parte 1/.test(view.innerHTML)&&/próxima vez que abras el juego/.test(view.innerHTML),"min recap names Parte 2")}
+ /* the rest of this block plays the Día mínimo on Parte 2 (the second sitting) so the day completes */
+ G.st={cash:0};DATE=d0;G.st.p122={campana:{d0:d0,days:{1:{st:{},sown:[],log:[],res:0,p1:d0,p1s:"an earlier launch"}}}};G.mode="screen";T.CP.day=1;T.CP.scr="home";T.render();assert.strictEqual(T.partOf(1),2);assert(/⚡ Día mínimo \(3 min\)/.test(view.innerHTML)&&/busy-day version/.test(view.innerHTML),"Día mínimo button on the day screen");
+ const b0=calls.bus.length;T.act("min");const K=T.CP.chk;assert.strictEqual(T.CP.step,"minimo");assert(K.q.length===Math.min(4,T.NP(1).length)&&!K.due,"up to 4 items from the day's sitting");
+ K.q.forEach(q=>{assert(T.NP(1).includes(q.pid),"day's say phrase");assert(q.mode==="cue"||q.mode==="sit"||q.mode==="pic"&&false,"cue or sit: "+q.mode);assert(!q.hide,"no audio-first")});
+ assert(/Día mínimo/.test(view.innerHTML)&&/El día cuenta igual/.test(view.innerHTML));
+ driveMin();
  assert.strictEqual(T.CP.turns.length,1,"one Árbol turn");
  const R=T.S().days[1];assert(R.done&&R.min===true&&R.st.minimo,"day done and tagged min");assert.strictEqual(T.CP.scr,"recap");
  const h=view.innerHTML;assert(/Día mínimo ✓/.test(h)&&/El día completo sigue abierto cuando quieras/.test(h),"Informe: Día mínimo ✓ and the full day stays open");
@@ -390,5 +422,24 @@ const lastAns=()=>calls.ans[calls.ans.length-1];
 {delete T.S().days[1];T.openStep(1,"escucha");assert.strictEqual(T.CP.i,0);T.act("next");T.act("next");T.act("next");assert.strictEqual(T.CP.i,3);assert.strictEqual(T.S().days[1].escI,3,"line saved in the campaign state");
  T.CP.scr="home";T.render();T.openStep(1,"escucha");assert.strictEqual(T.CP.i,3,"s138: Escucha resumes at line 4");
  T.S().days[1].st.escucha="x";T.openStep(1,"escucha");assert.strictEqual(T.CP.i,0,"a finished Escucha restarts at 1");delete T.S().days[1].st.escucha;delete T.S().days[1].escI}
+/* 2.4: the first right answer is Hard ("recent", FSRS S about 1.4 d), only a later right answer on a later day is Good ("cold", S about 3.7 d) */
+{const fx=fs.readFileSync(path.join(__dirname,"fx120_rt.js"),"utf8");const W=JSON.parse(fx.match(/const W=(\[[^\]]+\])/)[1]);
+ assert(/g=!ok\?1:\(kind==="help"\|\|kind==="recent"\)\?2:3/.test(fx),"fx120 still maps recent -> Hard (2), cold -> Good (3)");
+ const gOf=(ok,kind)=>!ok?1:(kind==="help"||kind==="recent")?2:3,S1=k=>W[gOf(true,k)-1];   /* the first review of a card has S = W[g-1] */
+ assert(Math.abs(S1("recent")-1.4003)<1e-6&&Math.abs(S1("cold")-3.7145)<1e-6,"real numbers: Hard 1.4 d, Good 3.7 d");
+ G.st={cash:0};DATE=addDays(d0,4);const c=T.S(),id="p012";c.seen[id]=d0;
+ assert.strictEqual(T.kindOf(id),"recent","day 5, seen on day 1, never answered right: Hard");assert(Math.abs(S1(T.kindOf(id))-1.4003)<1e-6&&S1(T.kindOf(id))<2,"due S 1.4 d, not 3.7 d");
+ c.ok[id]=1;assert.strictEqual(T.kindOf(id),"cold","a second right answer on a later day is Good");
+ c.seen[id]=DATE;assert.strictEqual(T.kindOf(id),"recent","seen today: Hard");delete c.seen[id];assert.strictEqual(T.kindOf(id),"recent","never seen: Hard");
+ /* in the whole 30-day walk: the first right answer on any id is never "cold", and the ids callers pass match c.ok's keys */
+ const firstRight={};let hard=0,cold=0,first5=0;mainAns.forEach((a,i)=>{const [aid,L,ok,kind]=a;if(!ok||/^cpa:|^cp:o:/.test(aid))return;   /* ear drills (Oído) have no phrase memory and stay as they were */const k=String(aid);
+   if(!firstRight[k]){firstRight[k]=1;assert.notStrictEqual(kind,"cold","first right answer of "+k+" is never cold");if(kind==="recent"){hard++;if(Date.parse(mainD[i])>=Date.parse(d0)+4*864e5)first5++}}else if(kind==="cold")cold++});
+ assert(hard>200&&cold>50&&first5>0,"hard "+hard+" cold "+cold+" first-right Hard from day 5 on "+first5)}
+/* 2.5: share of Árbol turns that carry the say-aloud gate, new rule vs the old day-only rule */
+{const rows=[4,5,8,15,17,20,22,25,28,30].map(n=>{const g=gate[n];return n+": "+g.old+"/"+g.tot+" -> "+g.on+"/"+g.tot});
+ for(let n=4;n<=30;n++){assert(gate[n],"gate day "+n);assert(gate[n].on<=gate[n].old,"the new rule never adds a say gate, day "+n)}
+ assert([4,5,8,15,17].every(n=>gate[n].on<gate[n].old),"days 4, 5, 8, 15, 17: fewer say gates "+rows.join(" | "));
+ {let o=0,n=0;for(let d=20;d<=30;d++){o+=gate[d].tot;n+=gate[d].on}assert(n/o>=0.85,"day 20+: the say gate stays on for nearly every turn ("+n+"/"+o+")")}
+ assert(process.env.GATE_TABLE?console.log(rows.join("\n"))||true:true)}
 console.log(`p122_campana ok: 30 days walked, ${screens} screens, ${A.length} answers, ${optCount} Spanish options, ${picOpts} picture options, steps ${JSON.stringify(stepsSeen)}`);
 setTimeout(()=>process.exit(0),10);

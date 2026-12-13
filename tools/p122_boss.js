@@ -34,7 +34,7 @@ const BOSS=[null,
  {r:2,ic:"🥭",es:"Bazurto sin subtítulos",en:"Bazurto, no subtitles",d:["bazurto"],k:/^(c_bazurto|ct_palenquera|ct_pescador|ct_coco|ct_sombrerero)$/,t:/mangos?\b|mi amor|mi vida|cada uno|pesca|fruta|dulcecit/i,
   fun:"El mercado grita. Las vendedoras te dicen «mi amor» y no esperan.",funEn:"The market shouts. Vendors call you «mi amor» and don't wait."},
  {r:3,ic:"🍲",es:"El almuerzo de Rina",en:"Rina's lunch",d:["casa","bendicion","regalo"],k:/^(c_almuerzo|f_mesa)$/,t:null,
-  fun:"La señora Rina te sirve el plato más grande. Ella te está midiendo.",funEn:"Ms. Rina serves you the biggest plate. She's sizing you up."},
+  fun:"La señorita Rina te sirve el plato más grande. Ella te está midiendo.",funEn:"Ms. Rina serves you the biggest plate. She's sizing you up."},
  {r:4,ic:"🍽️",es:"El sancocho del domingo",en:"Sunday sancocho",d:["casa","plaza"],k:/^(f_mesa|f_sobremesa|familia|c_almuerzo|f_qurbono)$/,t:/(^|[^a-záéíóúüñ])(Rina|Baye|mijo)(?![a-záéíóúüñ])/i,
   fun:"Toda la familia en una mesa, todos hablando a la vez.",funEn:"The whole family at one table, everyone talking at once."},
  {r:5,ic:"🁫",es:"Dominó en la terraza con Baye",en:"Dominoes on the porch with Baye",d:["lancha"],k:/^(comoasi|fin)$/,t:/(^|[^a-záéíóúüñ])(eche|ajá|mi llave|pelaos?|Jairo)(?![a-záéíóúüñ])/i,
@@ -64,7 +64,7 @@ const POLITE=new RegExp("(?:^|[^"+LT+"])(?:usted|ustedes|señor|señora|seño|po
 function S(){const s=ST();if(!s)return {won:{},tries:{},best:{},xp:{}};s.p122=s.p122||{};const b=s.p122.bossx=s.p122.bossx||{};
   /* s122 fix 11: stats live in st.p122.bossx; migrate the old object entries out of st.p122.boss (the core's rank→date map) */
   const o=s.p122.boss;if(o&&typeof o==="object")["won","tries","best","xp"].forEach(k=>{if(o[k]&&typeof o[k]==="object"){b[k]=Object.assign({},o[k],b[k]||{});delete o[k]}});
-  b.won=b.won||{};b.tries=b.tries||{};b.best=b.best||{};b.xp=b.xp||{};return b}
+  b.won=b.won||{};b.tries=b.tries||{};b.best=b.best||{};b.xp=b.xp||{};b.miss=b.miss||{};return b}
 function core(){try{if(window.HZparche122&&typeof HZparche122.state==="function")return HZparche122.state()||null}catch(_){}return null}
 function readyList(){const c=core();return c&&Array.isArray(c.bossReady)?c.bossReady.map(Number):[1]}
 function wonMap(){const c=core();return Object.assign({},S().won,(c&&c.bossWon)||{})}
@@ -88,6 +88,35 @@ function narEn(n){const W=(D()||{}).words||{};return String(n||"").replace(/\{([
 function replyBank(){const out=[];const DD=D();if(DD&&DD.enc)Object.keys(DD.enc).forEach(key=>DD.enc[key].beats.forEach((b,i)=>(b.ch||[]).forEach(c=>{if(c.ok&&c.say&&has(c.say))out.push({say:tx(c.say),src:"e."+key,q:tx(b.say)})})));
   scnRounds().forEach(r=>out.push({say:r.ok,src:"s."+r.k,q:r.say}));const seen=new Set();return out.filter(o=>!seen.has(o.say)&&seen.add(o.say))}
 
+/* p2 2.3: La Campaña family trees (window.HZmi124.trees) as boss turns for ranks 3-7. The NPC question must have a clip; the player's
+   replies are phrasebook lines with no clip, so these turns show the reply options as text (t.txt), even in the audio boss. A tree
+   enters a rank only when the Campaña has taught it by that rank's matching day (TREES), so the boss tests what the course met. */
+const MI=()=>window.HZmi124||null;
+const TDAY={t01:1,t06:4,t10:8,t12:21,t11:23},MATCH_DAY={3:8,4:14,5:21,6:23,7:30};   /* the Campaña day each boss matches; tree days as in data/mi_espanol.json */
+const TREES={};[3,4,5,6,7].forEach(r=>TREES[r]=Object.keys(TDAY).filter(id=>TDAY[id]<=MATCH_DAY[r]));
+const WHO={rina:"Rina",baye:"Baye",tachi:"Tachi",cousins:"Los primos",tari:"Tari",fredo:"Fredo",emily:"Emily"};
+const fixR=s=>String(s==null?"":s).replace(/se[ñn]ora(\s+Rina)/g,"señorita$1").replace(/Ms\.\s+Rina/g,"Miss Rina");   /* «señorita Rina» / Miss Rina, never señora / Ms. */
+const okA=a=>a&&a.es&&!/[\[(]/.test(a.es);
+function treeById(id){const M=MI();return M&&M.trees&&M.trees.find(x=>x.id===id)||null}
+function treeTurns(rank,ord){const out=[];(TREES[rank]||[]).forEach(id=>{const T=treeById(id);if(!T)return;
+  T.questions.forEach((q,i)=>{const say=tx(fixR(q.es));if(!say||/^\(/.test(say)||!has(say))return;const as=(q.answers||[]).filter(okA);if(!as.length)return;
+    const a=shuf(as)[0],rs=tx(fixR(a.es));
+    out.push({id:"t."+id+"."+i,src:"t."+id,tree:id,wk:q.who,who:WHO[q.who]||q.who,say,en:fixR(q.en||""),opts:[{say:rs,act:null,ic:"👉",en:fixR(a.en||""),ok:true,re:null,why:""}],why:"",next:null,nextEn:"",ord:ord*100+i,txt:!has(rs)})})});
+  return out}
+/* every other tree reply, borrowed as a distractor for tree turns only (they have no clips, so never for an audio-only turn) */
+/* words the Campaña has met by day D: phrasebook lines taught up to D, plus the questions and replies of trees up to D */
+const nrmW=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ]+/g," ").trim().split(" ").filter(Boolean);
+const KNOWN={};function known(D){if(KNOWN[D])return KNOWN[D];const M=MI(),w=new Set();if(!M)return KNOWN[D]=w;
+  (M.phrases||[]).forEach(p=>{if(p.day<=D)nrmW(p.es).forEach(x=>w.add(x))});
+  (M.trees||[]).forEach(T=>{if(T.day<=D)T.questions.forEach(q=>{nrmW(q.es).forEach(x=>w.add(x));(q.answers||[]).forEach(a=>nrmW(a.es).forEach(x=>w.add(x)))})});return KNOWN[D]=w}
+const covOf=(t,D)=>{const K=known(D),ws=nrmW(t.say).concat(nrmW(((t.opts.find(o=>o.ok&&o.say)||{}).say)||""));return ws.length?ws.filter(x=>K.has(x)).length/ws.length:1};
+let TB=null;
+function treeBank(){if(TB)return TB;TB=[];const M=MI();((M&&M.trees)||[]).forEach(T=>T.questions.forEach(q=>(q.answers||[]).filter(okA).forEach(a=>TB.push({say:tx(fixR(a.es)),src:"t."+T.id,q:tx(fixR(q.es)),treeOnly:true}))));return TB}
+const TUW=/(^|[^a-záéíóúüñ])(tú|contigo|vos|tutéame)(?![a-záéíóúüñ])/i,USW=/(^|[^a-záéíóúüñ])(usted|señora|señorita|señor|doña|don)(?![a-záéíóúüñ])/i;
+const regOK=(wk,line)=>/^(rina|baye|tachi)$/.test(wk||"")?!TUW.test(line):/^(cousins|tari|fredo|emily)$/.test(wk||"")?!USW.test(line):true;
+let TEN=null;function treeEn(say){if(!TEN){TEN={};const M=MI();((M&&M.trees)||[]).forEach(T=>T.questions.forEach(q=>(q.answers||[]).forEach(a=>{TEN[tx(fixR(a.es))]=fixR(a.en||"")})))}return TEN[say]||""}
+const wc=x=>String(x||"").trim().split(/\s+/).filter(Boolean).length;
+
 /* a turn: {id, src, who, say, en, opts:[{say|act, ic, en, ok, re}], why, next, nextEn, ord} */
 function turnsFromEnc(key,ord){const DD=D();const E=DD&&DD.enc&&DD.enc[key];if(!E)return [];const out=[];
   E.beats.forEach((b,i)=>{if(!b.say||!has(b.say))return;
@@ -105,6 +134,9 @@ function pool(rank){const B=BOSS[rank];if(!B)return {main:[],fill:[]};const main
   B.d.forEach(k=>add(turnsFromEnc(k,ord++)));
   const R=scnRounds(),keys=[];R.forEach(x=>{if(!keys.includes(x.k))keys.push(x.k)});
   keys.forEach(k=>{const rs=R.filter(x=>x.k===k);const sel=rs.filter(x=>B.k.test(k)||(B.t&&(B.t.test(x.say)||(!B.npcOnly&&(B.t.test(x.ok)||B.t.test(x.who))))));if(sel.length)add(sel.map(x=>turnFromScn(x,ord)),false);ord++});
+  if(TREES[rank])add(treeTurns(rank,ord++),false);   /* p2 2.3: what the Campaña taught */
+  /* ranks 3-7: a scene line whose words the matching Campaña day has not met yet waits in the harder fill (when enough turns remain) */
+  if(MATCH_DAY[rank]){const keep=main.filter(t=>covOf(t,MATCH_DAY[rank])>=.7);if(keep.length>=target(rank)+2){main.filter(t=>keep.indexOf(t)<0).forEach(t=>{t.hard=true;fill.push(t)});main.length=0;keep.forEach(t=>main.push(t))}}
   /* thin content: reuse finished places at harder settings (finished encounters first, then any voiced scene) */
   let done={};try{done=(window.HZs108&&HZs108().done)||{}}catch(_){}
   const DD=D();if(DD&&DD.enc){const ek=Object.keys(DD.enc);ek.filter(k=>done[k]).concat(ek.filter(k=>!done[k])).forEach(k=>add(turnsFromEnc(k,ord++),true))}
@@ -125,13 +157,26 @@ function dress(t,rank,B,bank){const audio=!!B.audio,hard=t.hard||audio;const n=h
   const ws=t=>new Set((t.toLowerCase().match(/[a-záéíóúüñ]{4,}/g)||[]));const nw=ws(t.say),lap=c=>[...ws(c)].filter(w=>nw.has(w)).length;
   const inv=INV.test(t.say);
   /* s126: early bosses never borrow long, advanced lines (no C1 «Por un lado…; por otro lado…» in a rank-1 fight) */
-  const maxW=rank<=2?8:rank<=4?12:99,lvlOK=x=>(x.split(/\s+/).length<=maxW)&&(rank>4||!/;|por un lado|por otro lado|sin embargo|aunque|hubiera|hubiese|extrañaría/i.test(x));
-  const cand=shuf(bank.filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))&&lvlOK(b.say)));
-  while(list.length<n&&cand.length){const c=cand.pop();used.add(c.say);list.push({say:c.say,act:null,en:eng(c.say),ok:false,re:null,why:""})}
-  return Object.assign({},t,{opts:shuf(list),right})}
+  const rw=wc(right.say||""),maxW=Math.max(rank<=2?8:rank<=4?12:99,rw+2),lvlOK=x=>(x.split(/\s+/).length<=maxW)&&(rank>4||!/;|por un lado|por otro lado|sin embargo|aunque|hubiera|hubiese|extrañaría/i.test(x));
+  const rc=x=>Math.abs(wc(x.say)-rw)<=2?0:Math.abs(wc(x.say)-rw)<=4?1:2;   /* p2 2.2: similar length first, so length never gives the answer away */
+  const src=(t.tree?treeBank().concat(bank):bank).filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))&&lvlOK(b.say)&&(!t.tree||regOK(t.wk,b.say)));
+  const cand=shuf(src).sort((a,b)=>rc(b)-rc(a));   /* pop() takes the closest length first; ties stay shuffled */
+  const mk=c=>({say:c.say,act:null,en:eng(c.say)||(c.treeOnly?treeEn(c.say):""),ok:false,re:null,why:""});
+  while(list.length<n&&cand.length){const c=cand.pop();used.add(c.say);list.push(mk(c))}
+  /* an authored wrong line much shorter than the right one is swapped for a borrowed line of similar length */
+  if(right.say&&rw>=3){const lw=o=>wc(o.say||o.act),tell=()=>rw>=Math.max(0,...list.filter(o=>o!==right).map(lw))+3;
+    for(let g=0;g<n&&tell();g++){let j=cand.length-1;while(j>=0&&Math.abs(wc(cand[j].say)-rw)>2)j--;if(j<0)break;
+      const w0=list.filter(o=>o!==right&&!o.ok).sort((x,y)=>lw(x)-lw(y))[0];if(!w0)break;const c=cand.splice(j,1)[0];used.add(c.say);list[list.indexOf(w0)]=mk(c)}}
+  return Object.assign({},t,{opts:shuf(list),right,txt:!!t.txt||(!!t.tree&&!has(right.say))})}
+/* p2 2.2: lines missed before come first, then lines never met, then the rest by falling memory (FSRS retrievability via HZfsrs120.Rnow, the same
+   "sr:<rank>:<id>" key HZbr90.ans receives; fx120's keyOf keeps "sr:" ids unchanged). A same-day retry has R near 1 for everything, so a boss-owned miss mark (st.p122.bossx.miss) puts missed lines first too. */
+const bkey=(rank,t)=>"sr:"+rank+":"+t.id;
+const ord2=(a,rank)=>{const F=window.HZfsrs120,M=S().miss||{};
+  const r=t=>{const k=bkey(rank,t);let v=0.9;try{if(F&&F.Rnow){const x=F.Rnow(k);if(x!=null)v=x}}catch(e){}return M[k]?v-1:v};
+  return a.map(t=>[t,r(t)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0])};
 function build(rank){const B=BOSS[rank];if(!B)return [];const P=pool(rank),N=target(rank),bank=replyBank();
-  let pick=shuf(P.main).slice(0,N);if(pick.length<N)pick=pick.concat(shuf(P.fill).slice(0,N-pick.length));
-  if(B.mix){const m=shuf(P.main).slice(0,Math.ceil(N/2));pick=m.concat(shuf(P.fill).slice(0,N-m.length))}
+  let pick=ord2(shuf(P.main),rank).slice(0,N);if(pick.length<N)pick=pick.concat(ord2(shuf(P.fill),rank).slice(0,N-pick.length));
+  if(B.mix){const m=ord2(shuf(P.main),rank).slice(0,Math.ceil(N/2));pick=m.concat(ord2(shuf(P.fill),rank).slice(0,N-m.length))}
   pick.sort((a,b)=>a.ord-b.ord);return pick.map(t=>dress(t,rank,B,bank)).filter(Boolean)}
 
 /* ---------- audio: one cancellable sequence of recorded clips ---------- */
@@ -150,6 +195,7 @@ function answer(k){const f=F;if(!f||f.phase!=="pick")return null;const t=f.turns
   const ok=!!o.ok,ms=Math.max(0,Date.now()-f.t0);f.phase="after";f.pick=k;if(ok)f.hits++;
   f.log.push({i:f.i,k,ok});
   try{window.HZbr90&&HZbr90.ans("sr:"+f.rank+":"+t.id,L(f.rank),ok,"audio",t.opts.length)}catch(_){}
+  try{const b=S(),mk=bkey(f.rank,t);if(ok)delete b.miss[mk];else b.miss[mk]=1}catch(_){}
   const chunk=t.right.say||t.right.act||null;
   emit("p122",{mod:"boss",pillar:"oido",ok,ms,chunk,dialect:"costeno",said:false});
   if(POLITE.test(t.say)||POLITE.test(t.right.say||""))emit("p122",{mod:"boss",pillar:"calle",ok,ms,chunk,dialect:"costeno",said:false});
@@ -209,12 +255,12 @@ function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e10
   if(f.phase==="listen"||f.phase==="pick"){
     body=`<div class="small">🗣️ ${H(t.who||"…")}</div><div class="sr-hid">🔇 ${B.audio?"📞 Al teléfono":"Texto oculto"}</div>
      <div class="sr-row"><button class="btn sm" id="sr-rep" data-myv="1" data-padx="1">🔊 otra vez<span class="p130g hz-b x" aria-hidden="true">X</span></button>${f.phase==="listen"?`<button class="btn gold" id="sr-see" data-myv="1">👁 Ver opciones</button>`:""}</div>
-     ${f.phase==="pick"?`<div class="opts">${t.opts.map((o,k)=>optH(o,k,B.audio,f.armed===k)).join("")}</div>`:""}`}
+     ${f.phase==="pick"?`<div class="opts">${t.opts.map((o,k)=>optH(o,k,B.audio&&!t.txt,f.armed===k)).join("")}</div>`:""}`}
   else{const R=f.res,o=R.o;
     body=`<div class="${R.ok?"sr-ok":"sr-no"}">${R.ok?"✔ ¡Eso!":"✖ Casi. Sigue la charla."}</div>
      <div><span class="small">🗣️ ${H(t.who||"")} dijo:</span><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-pl="npc" data-myv="1" data-padx="1" aria-label="Oír">🔊<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>${enH(t.en,f)}</div>
-     <div><span class="small">Tú:</span><div class="sr-row">${youH(o)}${o.say?`<button class="btn sm" data-pl="you" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(o.en,f)}</div>
-     ${!R.ok?`<div><span class="small">Lo mejor:</span><div class="sr-row">${youH(t.right)}${t.right.say?`<button class="btn sm" data-pl="right" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(t.right.en,f)}</div>`:""}
+     <div><span class="small">Tú:</span><div class="sr-row">${youH(o)}${o.say&&has(o.say)?`<button class="btn sm" data-pl="you" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(o.en,f)}</div>
+     ${!R.ok?`<div><span class="small">Lo mejor:</span><div class="sr-row">${youH(t.right)}${t.right.say&&has(t.right.say)?`<button class="btn sm" data-pl="right" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(t.right.en,f)}</div>`:""}
      ${R.ans?`<div><span class="small">${R.ok?"Te responde:":"Así te respondería:"}</span><div class="sr-row">${lineH(R.ans.say)}<button class="btn sm" data-pl="ans" data-myv="1" aria-label="Oír">🔊</button></div>${enH(R.ans.en,f)}</div>`:""}
      ${R.why?enH("💡 "+R.why,f):""}
      <button class="btn gold wide" id="sr-next" data-myv="1">${f.i+1>=f.turns.length?"Ver resultado ▶":"Siguiente ▶"}</button>`}
@@ -234,7 +280,7 @@ function backFrom(){stopSeq();if(UI==="list"){F=null;try{if(window.HZparche122&&
   UI="list";F=null;render()}
 function beginTurn(){const f=F;if(!f||f.phase!=="listen")return;f.t0=Date.now();const t=f.turns[f.i];if(!t)return;play([t.say],.25)}
 function pickK(k){const f=F;if(!f||f.phase!=="pick"||!f.turns[f.i].opts[k])return;
-  if(f.B.audio){const o=f.turns[f.i].opts[k];if(f.armed!==k||Date.now()-f.armT<350){if(f.armed===k)return;f.armed=k;f.armT=Date.now();play([o.say]);render();return}}
+  if(f.B.audio&&!f.turns[f.i].txt){const o=f.turns[f.i].opts[k];if(f.armed!==k||Date.now()-f.armT<350){if(f.armed===k)return;f.armed=k;f.armT=Date.now();play([o.say]);render();return}}
   const R=answer(k);if(!R)return;try{R.ok?sfx.ok(1):sfx.tap()}catch(_){}
   play([R.o.say,R.ans&&R.ans.say].filter(Boolean),.15);render()}
 function wire(){const v=VIEW();if(!v)return;const q=s=>v.querySelector(s),on=(s,fn)=>{const e=q(s);if(e)e.onclick=fn};
@@ -272,6 +318,7 @@ window.HZp122_boss_test={BOSS,RANKS,pool,build,status,need,target,lockH,
   spar:pattern=>{start(1,false,true);const f=F;f.turns.forEach((t,i)=>{f.phase="pick";const k=t.opts.findIndex(o=>!!o.ok===!!(pattern?pattern[i%pattern.length]:1));answer(k>=0?k:0);nextTurn()});const out={n:f.turns.length,won:f.won,practice:f.practice};F=null;return out},
   counts:()=>[1,2,3,4,5,6,7].map(r=>{const p=pool(r);return {rank:r,main:p.main.length,fill:p.fill.length,turns:build(r).length}}),
   sim:(rank,pattern,sinRed)=>{start(rank,sinRed);const f=F;f.turns.forEach((t,i)=>{f.phase="pick";const want=pattern?!!pattern[i%pattern.length]:true;
-      const k=t.opts.findIndex(o=>!!o.ok===want);answer(k>=0?k:0);nextTurn()});const out={won:f.won,hits:f.hits,n:f.turns.length,care:f.care,log:f.log};F=null;return out},
-  reset:()=>{SC=null}};
+      const k=t.opts.findIndex(o=>!!o.ok===want);answer(k>=0?k:0);nextTurn()});const out={won:f.won,hits:f.hits,n:f.turns.length,care:f.care,log:f.log,ids:f.turns.map(t=>t.id)};F=null;return out},
+  dressMain:rank=>{const B=BOSS[rank],bank=replyBank();return pool(rank).main.map(t=>dress(t,rank,B,bank)).filter(Boolean)},
+  ord2,bkey,treeTurns,TREES,MATCH_DAY,wc,fixR,reset:()=>{SC=null;TB=null;TEN=null}};
 })();

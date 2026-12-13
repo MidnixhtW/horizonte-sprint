@@ -141,8 +141,17 @@ const treeBy=id=>(D()&&D().trees||[]).find(t=>t.id===id)||null;
 /* a day's phrases without the ones that have nothing neutral to say while their slot is empty («Mi mamá se llama …»).
    s125: NP = the day's phrases to SAY (days[].say, at most 8); LP = the rest, listen/recognize-only (Escucha + Repaso, never production). */
 const okP=id=>ph(id)&&!blank(ph(id).es);
-const NP=n=>{const r=dayRec(n);return r?(r.say||r.new_phrases||[]).filter(okP):[]};
-const LP=n=>{const r=dayRec(n);if(!r)return [];const s=r.say||r.new_phrases||[];return (r.listen||(r.new_phrases||[]).filter(id=>s.indexOf(id)<0)).filter(okP)};
+/* s152 (2.1): Day 1 is two sittings. Parte 1 = 11 new phrases (the «repeat / slower» family + hello), Parte 2 = the other 10. Nothing is dropped.
+   Parte 2 opens only in a LATER session (SESS152 changes with every page load), first thing, before Day 2; Day 2 stays locked behind it.
+   partOf(1): 1 = Parte 1 · 2 = Parte 2 open · 3 = Parte 2 waits for the next launch · 0 = both done (whole day) · and 0 for every other day. */
+const D1P1=["p001","p002","p003","p004","p005","p006","p008","p009","p010","p011","p012"];
+let SESS152=String(Date.now());
+function partOf(n){if(n!==1)return 0;const R=DR(1);if(R.done)return 0;if(!R.p1)return 1;return R.p1s===SESS152?3:2}
+const inPart=(n,id)=>{const p=partOf(n);return p===0||(p===1?D1P1.indexOf(id)>=0:D1P1.indexOf(id)<0)};
+const dayTag=n=>{const p=partOf(n);return p?" · Parte "+(p===1?1:2):""};
+const dayTagEn=n=>{const p=partOf(n);return p?" · Part "+(p===1?1:2):""};
+const NP=n=>{const r=dayRec(n);return r?(r.say||r.new_phrases||[]).filter(okP).filter(id=>inPart(n,id)):[]};
+const LP=n=>{const r=dayRec(n);if(!r)return [];const s=r.say||r.new_phrases||[];return (r.listen||(r.new_phrases||[]).filter(id=>s.indexOf(id)<0)).filter(okP).filter(id=>inPart(n,id))};
 const isSay=id=>{const p=ph(id),r=p&&dayRec(p.day);return !!(r&&(r.say||r.new_phrases||[]).indexOf(id)>=0)};
 /* teach in batches of 5-6, each with its own short check; the day's total stays the same */
 function batches(n){const a=NP(n),k=Math.max(1,Math.ceil(a.length/6)),base=Math.floor(a.length/k),extra=a.length%k,out=[];let p=0;
@@ -194,7 +203,16 @@ function distract(right,tid,n,qi){n=n||2;const bad=new Set(right.map(NORM)),t=ti
   const a1=uq(sh(same)).slice(0,n);if(a1.length>=n)return a1;
   a1.forEach(x=>bad.add(NORM(x.es)));return a1.concat(uq(sh(allAns().filter(a=>a.t!==tid))).slice(0,n-a1.length))}
 /* a reply whose phrase is taught on a later day is input only: pick it, but no «Dilo en voz alta» yet */
-const later=(es,n)=>{const id=pidOf(es),p=id&&ph(id);return !!(p&&p.day>n)};
+const laterDay152=(es,n)=>{const id=pidOf(es),p=id&&ph(id);return !!(p&&p.day>n)};
+/* s152 (2.5): HZcampana124.words() is an ARRAY of the Spanish texts of the phrases met so far (not a word map), so the known words are built from it.
+   A reply with under 80% known words is input only: no «Dilo en voz alta» gate. */
+let KW152=null,KWN152=-1;
+const WORDRE152=/[a-záéíóúüñ]+/g;
+function knownWords152(){const c=S(),k=Object.keys(c.seen),sig=k.length;if(KW152&&KWN152===sig)return KW152;
+  const w=window.HZcampana124&&window.HZcampana124.words&&window.HZcampana124.words();if(!w)return null;
+  KW152=new Set();w.forEach(t=>((disp(t)||"").toLowerCase().match(WORDRE152)||[]).forEach(x=>KW152.add(x)));KWN152=sig;return KW152}
+const later=(es,n)=>{if(laterDay152(es,n))return true;const W=knownWords152();if(!W)return false;
+  const w=(clean(es).toLowerCase().match(WORDRE152)||[]);return w.length>0&&w.filter(x=>W.has(x)).length/w.length<0.8};
 function mkOpts(ok,wrong){return sh([Object.assign({ok:true},ok),...wrong.map(w=>Object.assign({ok:false},w))])}
 
 function qTurn(q,n,tag){const a=q.answers[(n+(q._i||0))%q.answers.length];const right={es:clean(a.es),en:a.en,st:stage(a.es)};
@@ -257,10 +275,10 @@ const STEP={
  tarjeta:{ic:"💌",es:"Tarjeta de Emily",en:"Emily's practice card",opt:true},minimo:{ic:"⚡",es:"Día mínimo",en:"Busy-day version",opt:true},mision:{ic:"🎯",es:"Misión real",en:"Real-world mission",opt:true}};
 /* s125 order: 🔁 Repaso first (from day 2, only when something is due); days 1-3 teach the cards BEFORE Escucha so the listening is
    understood (still no production on those days); 👂 Oído y yo right after Escucha in week 1. */
-function stepsFor(n){const r=dayRec(n);if(!r)return [];const a=[];
-  if(n>=2&&(stepDone(n,"repaso")||repasoPlan(n).length))a.push("repaso");
+function stepsFor(n){const r=dayRec(n);if(!r)return [];const a=[],pt=partOf(n);if(pt===3)return [];   /* Parte 2 waits for the next launch: nothing to do yet */
+  if((n>=2||pt===2)&&(stepDone(n,"repaso")||repasoPlan(n).length))a.push("repaso");
   if(n<=3)a.push("frases","escucha");else a.push("escucha","frases");
-  if(weekOf(n)===1&&oidoItems(n).length)a.splice(a.indexOf("escucha")+1,0,"oido");
+  if(weekOf(n)===1&&pt!==2&&oidoItems(n).length)a.splice(a.indexOf("escucha")+1,0,"oido");
   a.push("arbol");if(storiesOf(n).length)a.push("historia");if(n>=3)a.push("llamada");if(n>=28)a.push("finale");
   a.push("tarjeta");if(r.mission_due)a.push("mision");return a}
 const core=n=>stepsFor(n).filter(s=>!STEP[s].opt);
@@ -281,7 +299,9 @@ function locOK(l){if(!l)return null;try{if(typeof navTarget==="function"&&!navTa
 function report(id,L,ok,kind,nOpt,pillar,chunk,ms,said){
   try{if(window.HZbr90)HZbr90.ans(/^cpa:/.test(id)?id:"cp:"+id,L,ok,kind,nOpt)}catch(_){}
   try{if(window.HZbus)HZbus.emit("p122",{mod:"campana",pillar,ok,ms:ms==null?null:ms,chunk:chunk||null,dialect:"costeno",said:!!said,kind})}catch(_){}}
-const kindOf=id=>{const c=S(),s=c.seen[id];return s&&s<TD()?"cold":"recent"};
+/* s152 (2.4): a right answer is "cold" (FSRS Good) only when the phrase was already answered right once AND was first seen on an earlier day.
+   The first right pick (same day or not) is "recent" = Hard (S about 1.4 d, not 3.7 d). c.ok[id] is keyed by the same id the callers pass (q.pid / t.id). */
+const kindOf=id=>{const c=S(),s=c.seen[id];return s&&s<TD()&&c.ok[id]>0?"cold":"recent"};
 function seen(id,n){const c=S();if(!c.seen[id]){c.seen[id]=TD();if(ph(id)&&n){const R=DR(n);if(R.sown.indexOf(id)<0)R.sown.push(id)}}}
 function own(id){const c=S();if(ph(id)&&!c.own[id])c.own[id]=TD()}
 /* the day's log feeds 📋 Informe del día; a miss is queued so it comes back in tomorrow's 🔁 Repaso */
@@ -503,8 +523,14 @@ function sayLine(who,es,en,opt){opt=opt||{};const hide=opt.hide;
 /* ---------- home: the day screen ---------- */
 function renderHome(){stopRadio();const n=CP.day,r=dayRec(n),w=weekOf(n),W=WK[w];
   if(!r){view.innerHTML=head("🗺 La Campaña")+`<div class="win stack hz-nogl"><p>Falta el curso (window.HZmi124). <span class="muted">Course data missing.</span></p></div></div>`;return wire()}
-  const t=treeOf(n),nx=nextStep(n),pm=playMax(),R=DR(n);
-  let h=head(`🗺 La Campaña · Día ${n} <span class="small">de 30</span>`)+`<div class="win stack hz-nogl">${art(n)}
+  const t=treeOf(n),nx=nextStep(n),pm=playMax(),R=DR(n),pt=partOf(n);
+  const tools=`<div class="win stack"><div class="lbl">Tu campaña</div><div class="row" style="flex-wrap:wrap;gap:6px">
+    <button class="btn" data-cp="map">🗺 Mapa de Charla</button><button class="btn" data-cp="bank">📖 Historias</button><button class="btn" data-cp="kit">🛟 Kit de rescate</button><button class="btn" data-cp="radio">📻 Radio Familia</button><button class="btn" data-cp="datos">✏️ Mis datos</button></div></div>`;
+  if(pt===3){const n2=NP(1).length+LP(1).length;
+    view.innerHTML=head(`🗺 La Campaña · Día 1 · Parte 1 ✓`)+`<div class="win stack hz-nogl">${art(n)}<div class="pix" style="font-size:15px">✅ Parte 1 lista <span class="small">· Part 1 done</span></div>
+     <div class="small" lang="es">La Parte 2 son ${n2} frases más y se abre la próxima vez que abras el juego, antes del Día 2. Sin afán: por hoy ya hiciste lo tuyo.</div>
+     <div class="small muted">Día 1 · Parte 2 <span>· Day 1 · Part 2</span>: ${n2} more phrases. It opens the next time you launch the game, before Day 2. No rush; you've done your part for now.</div></div>${tools}</div>`;return wire()}
+  let h=head(`🗺 La Campaña · Día ${n} <span class="small">de 30</span>${dayTag(n)}`)+`<div class="win stack hz-nogl">${art(n)}${pt?`<div class="small" lang="es">Día 1 · Parte ${pt===1?1:2} · ${NP(1).length+LP(1).length} frases nuevas. ${pt===1?"La Parte 2 sigue la próxima vez que abras el juego.":"Esta es la segunda y última parte del Día 1."} <span class="muted">· Day 1 · Part ${pt===1?1:2}${pt===1?": Part 2 comes the next time you open the game.":": the second and last part of Day 1."}</span></div>`:""}
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div><div class="pix" style="font-size:14px">Semana ${w}: «${E(W.es)}»</div><div class="small muted">${E(W.en)} · ${E(W.set)} <span>· ${E(W.sen)}</span></div></div>
     <div class="row" style="gap:6px">${n>1?`<button class="btn sm" data-cp="day" data-v="${n-1}" data-padlb="1">◀ Día ${n-1}<span class="p130g hz-b sh" aria-hidden="true">LB</span></button>`:""}${n<30?`<button class="btn sm" data-cp="day" data-v="${n+1}" data-padrb="1" ${n>=pm?"disabled":""}>Día ${n+1} ▶<span class="p130g hz-b sh" aria-hidden="true">RB</span></button>`:""}</div></div>
    <div class="small">🌳 ${E(t?t.title:"")} ${R.done?(R.min?`<span class="muted">· ⚡ Día mínimo ✓ · el día completo sigue abierto <span class="hz-nogl">(full day still open)</span></span>`:`<span class="muted">· ✅ completado</span>`):""}${n>calDay()?` <span class="muted">· ${n-calDay()===1?"vas un día adelantado · one day ahead":"vas "+(n-calDay())+" días adelantado · "+(n-calDay())+" days ahead"}</span>`:""}</div></div>
@@ -541,12 +567,12 @@ function finishStep(){const n=CP.day,s=CP.step,R=DR(n);if(!R.st[s])R.st[s]=TD();
     return dayDone(n)}
   const nx=nextStep(n);CP.scr="between";CP.nx=nx;render()}
 function renderBetween(){const n=CP.day,nx=CP.nx,l=nx&&locOK(locOf(n,nx));
-  view.innerHTML=head(`${STEP[CP.step].ic} ¡Listo! · Día ${n}`)+`<div class="win stack hz-nogl" style="text-align:center"><div class="pix" style="font-size:15px">✅ ${E(STEP[CP.step].es)}</div>
+  view.innerHTML=head(`${STEP[CP.step].ic} ¡Listo! · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl" style="text-align:center"><div class="pix" style="font-size:15px">✅ ${E(STEP[CP.step].es)}</div>
    ${nx?`<div class="small">Siguiente: ${STEP[nx].ic} ${E(STEP[nx].es)}${l?" · 📍 "+E(l.place):""} <span class="muted">· Next: ${E(STEP[nx].en)}</span></div>
     <button class="btn gold wide" data-cp="go" data-nopadx="1" data-v="${nx}">${l?"🧭 Vamos (X)":"▶ Seguir"}</button><button class="btn wide" data-cp="open" data-v="${nx}">▶ Hacerlo aquí mismo · do it right here</button>`:`<button class="btn gold wide" data-cp="home">🗺 Volver al día</button>`}</div></div>`;wire()}
 
 function renderOffer(){const n=CP.day;
-  view.innerHTML=head(`💌 Día ${n} · casi listo`)+`<div class="win stack hz-nogl" style="text-align:center"><div class="cpSay" style="justify-content:center">${face("emily",64)}</div>
+  view.innerHTML=head(`💌 Día ${n}${dayTag(n)} · casi listo`)+`<div class="win stack hz-nogl" style="text-align:center"><div class="cpSay" style="justify-content:center">${face("emily",64)}</div>
    <div class="pix" style="font-size:15px">💌 ¿Practicas con Emily?</div>
    <div class="small muted">Diez minutos con la Emily de verdad, con la tarjeta de hoy. Es opcional. · Ten minutes with the real Emily and today's card. Optional.</div>
    <div class="row" style="gap:6px;justify-content:center"><button class="btn gold" data-cp="offeryes">Sí</button><button class="btn" data-cp="offerno">Más tarde<span class="p130g hz-b b" aria-hidden="true">B</span></button></div></div></div>`;wire()}
@@ -564,7 +590,7 @@ function go(n,s){const l=locOK(locOf(n,s));
   if(!l||typeof setNav!=="function"){return openScreenSafe(()=>openStep(n,s))}
   try{if(typeof mode!=="undefined"&&mode!=="world"&&typeof toWorld==="function")toWorld()}catch(_){}
   try{setNav(Object.assign({},l.b?{b:l.b}:{npc:l.npc},{cp124:s,cpd:n}),l.place)}catch(_){return openScreenSafe(()=>openStep(n,s))}
-  try{toast("🗺 Día "+n+": "+STEP[s].ic+" "+STEP[s].es+" · 📍 "+l.place)}catch(_){}
+  try{toast("🗺 Día "+n+dayTag(n)+": "+STEP[s].ic+" "+STEP[s].es+" · 📍 "+l.place)}catch(_){}
   return true}
 function openScreenSafe(f){try{if(typeof openScreen==="function")return openScreen(f)}catch(_){}return f()}
 
@@ -582,9 +608,9 @@ function arrive(s,n){n=n||curDay();const l=locOf(n,s);let k=l&&l.b==="ct_casa"?"
 /* ---------- 🎧 Escucha ---------- */
 /* the day's talk, then (s125) the day's listen-only phrases: recognize them, no production */
 function escuchaLines(n){const t=treeOf(n);if(!t)return [];const out=[];
-  t.questions.forEach(q=>{if(isNar(q.es))out.push({who:q.who,nar:stage(q.es)});else out.push({who:q.who,es:q.es,en:q.en});
+  if(partOf(n)!==2)t.questions.forEach(q=>{if(isNar(q.es))out.push({who:q.who,nar:stage(q.es)});else out.push({who:q.who,es:q.es,en:q.en});
     const a=q.answers[0];if(a)out.push({who:"you",es:clean(a.es),en:a.en})});
-  t.curveballs.forEach(c=>{if(!isNar(c.es))out.push({who:c.who,es:c.es,en:c.en})});
+  if(partOf(n)!==2)t.curveballs.forEach(c=>{if(!isNar(c.es))out.push({who:c.who,es:c.es,en:c.en})});
   LP(n).forEach(id=>{const p=ph(id);out.push({who:"hear",es:p.es,en:p.en,pid:id,note:p.stage===1})});return out}
 /* s128: Escucha plays 8 family lines (plus your replies); the rest is an optional second round. Each line gets a verb: 👍 Lo cogí / 🤔 No lo cogí. */
 function escCap(L,max){let f=0;for(let i=0;i<L.length;i++){if(L[i].who!=="you"){if(f===max)return i;f++}}return L.length}
@@ -617,7 +643,7 @@ function renderEscucha(){const n=CP.day,L=CP.list,i=CP.i,l=L[i];
 function renderFrases(){const n=CP.day,c=S();if(!CP.bs){CP.bs=batches(n);CP.bi=0}const ids=batchIds(),nb=CP.bs.length;
   if(CP.ph==="cards"){ids.forEach(id=>seen(id,n));try{save()}catch(_){}
     const fade=id=>!enOn()&&(weekOf(n)>=2||!!c.own[id]);
-    view.innerHTML=head(`🎯 Frases nuevas · Día ${n}${nb>1?` · <span class="small">tanda ${CP.bi+1} de ${nb}</span>`:""}`)+`<div class="win stack hz-nogl"><div class="small">Tus movimientos nuevos${nb>1?" ("+ids.length+", y luego un repaso corto)":""}. Elige una carta para oírla. <span class="muted">Your new moves; pick a card to hear it.</span></div>
+    view.innerHTML=head(`🎯 Frases nuevas · Día ${n}${dayTag(n)}${nb>1?` · <span class="small">tanda ${CP.bi+1} de ${nb}</span>`:""}`)+`<div class="win stack hz-nogl"><div class="small">Tus movimientos nuevos${nb>1?" ("+ids.length+", y luego un repaso corto)":""}. Elige una carta para oírla. <span class="muted">Your new moves; pick a card to hear it.</span></div>
      <div class="cpCards">${ids.map(id=>{const p=ph(id);if(!p)return "";return `<button class="cpCard" data-cp="card" data-v="${id}">${pic(p.es,40)}<div class="es" lang="es">${E(disp(p.es))} ${has(p.es)?"🔊":""}</div><div class="en">${fade(id)?"👆":E(disp(p.en))}${c.own[id]?" · ⭐":""}</div></button>`}).join("")}</div>
      <div class="row" style="gap:6px;flex-wrap:wrap">${ids.some(fade)||CP.showEn?enBtn():""}</div>
      <button class="btn gold wide" data-cp="chk">¿Lo reconoces? ▶ <span class="small">· quick check</span></button></div></div>`;return wire()}
@@ -687,7 +713,7 @@ function rateChk(v){const K=CP.chk,q=K&&K.q[K.i];if(!q||K.got==null||K.rate!=nul
 /* ---------- 🌳 Árbol / 📞 Llamada / 🥂 finale: turns ---------- */
 function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)return s==="minimo"?minDone(n):finishStep();
   const call=s==="llamada",fin=s==="finale",cw=call?caller(n):null;
-  if(call&&CP.ph==="ring"){view.innerHTML=head(`📞 Llamada · Día ${n}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}<div class="cpSay" style="justify-content:center">${face(cw,64)}</div>
+  if(call&&CP.ph==="ring"){view.innerHTML=head(`📞 Llamada · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}<div class="cpSay" style="justify-content:center">${face(cw,64)}</div>
     <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye calls before you meet in Florence.":"Baye calls from Lebanon; the family passes the phone around."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
     <button class="btn gold wide" data-cp="answer">📞 Contestar</button></div></div>`;return wire()}
   const title=call?`📞 ${E(whoName(cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
@@ -757,7 +783,7 @@ function nextStory(){const H=CP.sto;if(H.k+1<H.ids.length){H.k++;if(H.vers&&H.ve
 const cardTxt=x=>disp(x).replace(/\bs(0[1-9]|10)\b/g,id=>{const so=storyObj(id);return so?"«"+so.title.replace(/\s*\([^)]*\)/g,"")+"»":"tu historia"}).replace(/\(day-7( versions?)?\)/g,"(versión corta)").replace(/day-25 versions?/g,"full versions").replace(/day-7 versions?/g,"short versions");
 function renderTarjeta(){const n=CP.day,r=dayRec(n),t=treeOf(n),ids=NP(n).slice(0,5);
   /* s125: nothing is pre-focused on «Hecho»: the neutral «Luego» gets the focus ring */
-  view.innerHTML=head(`💌 Tarjeta de Emily · Día ${n}`)+`<div class="win stack hz-nogl"><div class="cpSay">${face("emily",56)}<div class="stack" style="gap:4px"><div class="lbl">10 minutos con la Emily de verdad</div><div class="small muted">Ten minutes with Emily in real life. Show her this card.</div></div></div>
+  view.innerHTML=head(`💌 Tarjeta de Emily · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl"><div class="cpSay">${face("emily",56)}<div class="stack" style="gap:4px"><div class="lbl">10 minutos con la Emily de verdad</div><div class="small muted">Ten minutes with Emily in real life. Show her this card.</div></div></div>
    <div><div class="lbl">🌳 Árbol</div><div>${E(t?t.title:"")}</div></div>
    <div><div class="lbl">🎯 Cinco frases</div>${ids.map(id=>{const p=ph(id);return p?`<div><b lang="es">${E(disp(p.es))}</b> <span class="small muted">${E(disp(p.en))}</span></div>`:""}).join("")}</div>
    <div><div class="lbl">🎭 Su papel · her role</div><div class="small">${E(cardTxt(r.emily_card||""))}</div></div>
@@ -787,14 +813,17 @@ function misAnswer(v){const Q=CP.mq,c=S(),w=weekOf(CP.day);if(!Q)return;const a=
   Q.k++;try{save()}catch(_){}if(Q.k>=3){CP.mq=null;return finishStep()}render()}
 
 /* ---------- 📋 Informe del día (the day's after-action review) ---------- */
-function dayDone(n){const R=DR(n),first=!R.done;R.done=TD();const c=S();
-  if(R.min&&core(n).every(x=>R.st[x])){R.min=false;R.full=TD()}   /* s129: the full day played after a ⚡ Día mínimo upgrades it */
-  const xp=first?40:10,coins=first?20:0;if(first){try{gainXP(xp)}catch(_){}if(coins){st.cash=(st.cash||0)+coins;try{updHud()}catch(_){}}try{window.HZsuerte123&&HZsuerte123.freeTicket()}catch(_){}try{confetti()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}
-  R.rec={met:R.min?0:NP(n).length+LP(n).length,min:!!R.min,owned:Object.keys(c.own).length,xp,coins,sown:R.sown.length,first};
-  try{save()}catch(_){}try{window.HZbus&&HZbus.emit("cp124day",{day:n,first})}catch(_){}emit125(n,"day",true);CP.scr="recap";render()}
-function renderRecap(){const n=CP.day,R=DR(n),r=R.rec||{met:NP(n).length+LP(n).length,owned:Object.keys(S().own).length,xp:0,coins:0,sown:R.sown.length};
+function dayDone(n){const R=DR(n),pt=partOf(n);if(pt===3){CP.scr="recap";return render()}   /* Parte 2 not open yet: nothing to finish, just the report */
+  const p1=pt===1,first=!R.done;if(!p1)R.done=TD();const c=S();
+  if(!p1&&R.min&&core(n).every(x=>R.st[x])){R.min=false;R.full=TD()}   /* s129: the full day played after a ⚡ Día mínimo upgrades it */
+  const xp=p1?20:first?(n===1?20:40):10,coins=p1?10:first?(n===1?10:20):0;   /* Day 1 pays half in each part */
+  if(first||p1){try{gainXP(xp)}catch(_){}if(coins){st.cash=(st.cash||0)+coins;try{updHud()}catch(_){}}if(!p1){try{window.HZsuerte123&&HZsuerte123.freeTicket()}catch(_){}try{confetti()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}}
+  R.rec={met:R.min?0:NP(n).length+LP(n).length,min:!!R.min,owned:Object.keys(c.own).length,xp,coins,sown:R.sown.length,first:first&&!p1};
+  if(p1){R.p1=TD();R.p1s=SESS152;R.st1=R.st;R.st={};R.offered=0}   /* Parte 1 done: Parte 2 starts with a clean step list in the next session */
+  try{save()}catch(_){}if(!p1)try{window.HZbus&&HZbus.emit("cp124day",{day:n,first})}catch(_){}emit125(n,p1?"part1":"day",!p1);CP.scr="recap";render()}
+function renderRecap(){const n=CP.day,R=DR(n),pt=partOf(n),r=R.rec||{met:NP(n).length+LP(n).length,owned:Object.keys(S().own).length,xp:0,coins:0,sown:R.sown.length};
   const fin=n===30,wk=((D()&&D().weeks)||[])[weekOf(n)-1]||{},log=R.log||[],ok=log.filter(x=>x.ok).length,miss=log.filter(x=>!x.ok).slice(0,8),res=R.res||0;
-  view.innerHTML=head(`📋 Informe del día ${n} · ${fin?"¡Lo lograste!":"¡Listo!"}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}
+  view.innerHTML=head(`📋 Informe del día ${n}${R.p1&&!R.done?" · Parte 1":R.p1&&n===1?" · Parte 2":""} · ${fin?"¡Lo lograste!":"¡Listo!"}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}
    ${fin?`<div class="pix" style="font-size:16px">🥂 ¡Por la familia!</div><div class="small">Treinta días. Hablaste con Rina, Tachi, los primos y Baye. Ahora, a la mesa de verdad. <span class="muted">Thirty days; now the real table.</span></div>${promise()}`:""}
    ${R.min?`<div class="pix cpMin" style="font-size:15px">⚡ Día mínimo ✓</div><div class="small" lang="es">El día completo sigue abierto cuando quieras. <span class="muted">The full day is still open whenever you want.</span></div>`:""}
    <div><div class="cpBig pix">🌱 ${r.sown}</div><div class="small">sembradas hoy · planted today</div></div>
@@ -804,8 +833,9 @@ function renderRecap(){const n=CP.day,R=DR(n),r=R.rec||{met:NP(n).length+LP(n).l
     <div><div class="lbl">✅ Resultado</div><div class="small">${log.length?`${ok} de ${log.length} bien a la primera. <span class="muted">${ok} of ${log.length} right on the first try.</span>`:"Hoy fue de oír. · Today was for listening."}</div>
      <div class="small">${res?`🛟 Pediste ayuda ${res} ${res===1?"vez":"veces"}: ¡bien hecho! Pedir ayuda también es hablar. <span class="muted">Asking for help is a skill, not a miss.</span>`:"🛟 Hoy no usaste el kit. Úsalo sin miedo: también es hablar. <span class=\"muted\">The rescue kit is a skill; use it freely.</span>"}</div></div>
     ${miss.length?`<div><div class="lbl">🔊 Para oír otra vez</div>${miss.map(x=>`<div class="cpMiss small"><div lang="es">${x.pk?`<s>${E(disp(x.pk))}</s> → `:""}<b>«${E(disp(x.es))}»</b> ${spk(x.es)}</div>${x.fam?`<div class="muted" lang="es">${x.who?E(whoName(x.who))+": ":""}«${E(disp(x.fam))}» ${spk(x.fam)}</div>`:""}</div>`).join("")}</div>`:""}
+    ${pt===3?`<div class="small" lang="es">🗺 La Parte 2 se abre la próxima vez que abras el juego, antes del Día 2. Sin afán. <span class="muted">· Part 2 opens the next time you launch the game, before Day 2. No rush.</span></div>`:""}
     <div class="small">🔁 ${miss.length?"Vuelven mañana en Repaso.":"Lo de hoy vuelve en Repaso cuando toque."} <span class="muted">${miss.length?"They come back tomorrow in Repaso.":"Today's lines come back in Repaso when they're due."}</span></div>
-    ${n<30?`<button class="btn gold wide" data-cp="day" data-v="${n+1}">🗺 Día ${n+1} ▶</button>`:""}${R.min?`<button class="btn wide" data-cp="home">🗺 Día completo <span class="small">· full day</span></button>`:""}<button class="btn wide" data-cp="world">🌴 Al barrio · back to the map</button></div></div>`;wire()}
+    ${n<30&&pt!==3?`<button class="btn gold wide" data-cp="day" data-v="${n+1}">🗺 Día ${n+1} ▶</button>`:""}${R.min?`<button class="btn wide" data-cp="home">🗺 Día completo <span class="small">· full day</span></button>`:""}<button class="btn wide" data-cp="world">🌴 Al barrio · back to the map</button></div></div>`;wire()}
 
 /* ---------- 🎖 Revista antes del viaje: an opt-in readiness check from day 21. Never forced, gates nothing. ---------- */
 /* Four stations, audio first, Spanish-only options, no timer. A station reads GO when ≥80% is right on the first try AND every line's
@@ -913,8 +943,8 @@ function act(a,v){try{sfx.tap()}catch(_){}
   case "home":CP.scr="home";return render();
   case "world":return toWorldSafe();
   case "day":{const n=Math.max(1,Math.min(playMax(),+v||1));CP.day=n;CP.scr="home";return render()}
-  case "open":return openStep(CP.day,v);
-  case "min":return openMin(CP.day);
+  case "open":if(partOf(CP.day)===3)return;return openStep(CP.day,v);
+  case "min":if(partOf(CP.day)===3)return;return openMin(CP.day);
   case "go":return go(CP.day,v);
   case "recap":{const R=DR(CP.day);if((!R.done||R.min)&&core(CP.day).every(x=>R.st[x]))return dayDone(CP.day);CP.scr="recap";return render()}
   case "offeryes":return openStep(CP.day,"tarjeta");
@@ -983,13 +1013,13 @@ hookX();try{setTimeout(hookX,0);setTimeout(hookX,1500)}catch(_){}
 function open(n){startCourse();CP.day=n||curDay();CP.scr="home";openScreenSafe(render)}
 function chipUpd(){hudSync();hookX();try{if(typeof document==="undefined"||!document.getElementById)return;const h=document.getElementById("hCash");let c=document.getElementById("cp124chip");
   if(!c&&h&&document.createElement){css();c=document.createElement("button");c.id="cp124chip";c.type="button";c.className="chip gold pri125";c.title="La Campaña · tus 30 días";c.onclick=()=>open();h.insertAdjacentElement("beforebegin",c)}
-  if(c&&D()){const n=curDay(),R=DR(n),T=core(n),k=Math.min(T.length,T.filter(s=>stepDone(n,s)).length+1);c.textContent="🗺 Día "+n+(R.done?" ✓":" · paso "+k+"/"+T.length)}}catch(_){}}
+  if(c&&D()){const n=curDay(),R=DR(n),T=core(n),k=Math.min(T.length,T.filter(s=>stepDone(n,s)).length+1);c.textContent="🗺 Día "+n+dayTag(n)+(R.done?" ✓":partOf(n)===3?" · lista ✓":" · paso "+k+"/"+T.length)}}catch(_){}}
 try{if(typeof setInterval==="function")setInterval(chipUpd,3000)}catch(_){}
 
 /* ---------- the spine: HZstep / HZnext follow today's day ---------- */
-function pending(){if(!D())return null;const n=curDay();if(DR(n).done)return null;const s=nextStep(n);return s?{n,s}:null}
+function pending(){if(!D())return null;const n=curDay();if(DR(n).done||partOf(n)===3)return null;const s=nextStep(n);return s?{n,s}:null}
 try{const st0=window.HZstep;window.HZstep=function(){try{const p=pending();if(p){const l=locOK(locOf(p.n,p.s)),S0=STEP[p.s];
-    return {k:"cp124",es:`🗺 Día ${p.n}: ${S0.ic} ${S0.es}${l?" · "+l.place:tripOf(p.n)?" · "+tripOf(p.n):""}`,en:S0.en+(l?" · walk there":"")}}}catch(_){}
+    return {k:"cp124",es:`🗺 Día ${p.n}${dayTag(p.n)}: ${S0.ic} ${S0.es}${l?" · "+l.place:tripOf(p.n)?" · "+tripOf(p.n):""}`,en:S0.en+(l?" · walk there":"")}}}catch(_){}
   return st0?st0.apply(this,arguments):{k:"?",es:"Siguiente paso",en:"Next step"}};
   const nx0=window.HZnext;window.HZnext=function(){try{const p=pending();if(p){go(p.n,p.s);return}}catch(_){}return nx0&&nx0.apply(this,arguments)}}catch(_){}
 /* arrival: talking to the person or entering the place you were sent to opens the step */
@@ -1017,9 +1047,10 @@ window.HZcampana124.open=open;
 /* ---------- register: first in the El Parche list ---------- */
 window.HZparcheMods=window.HZparcheMods||[];
 window.HZparcheMods.unshift({id:"campana",icon:"🗺",es:"La Campaña",en:"Your 30 days",rank:0,available:()=>!!D(),
-  badge:()=>{if(!D())return "";const n=curDay();return "Día "+n+(DR(n).done?" ✅":"")},open:()=>open()});
+  badge:()=>{if(!D())return "";const n=curDay();return "Día "+n+dayTag(n)+(DR(n).done?" ✅":partOf(n)===3?" ✓":"")},open:()=>open()});
 window.HZp122_campana_test={CP,S,act,open,openStep,render,stepsFor,core,treeTurns,callTurns,finaleTurns,escuchaLines,buildCheck,storiesOf,treeOf,curDay,playMax,calDay,
   pending,go,arrive,mapPins,mastery,radioLines,radioTick,stopRadio,locOf,caller,WHO,RINA,hookArrivals,chipUpd,
+  partOf,kindOf,later,laterDay:laterDay152,D1P1,newSession(){SESS152+="n";return SESS152},
   tripOf,batches,NP,fillText,disp,blank,ME,calDay,hudSync,renderOffer,
   LP,isSay,dueIds,repasoPlan,buildRepaso,oidoItems,mkQ,cueFor,distract,storySched,revistaBuild,openRevista,emit125,rateChk,DR,goBtn,goX,hookX};
 })();
