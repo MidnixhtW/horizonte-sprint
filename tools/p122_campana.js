@@ -1034,7 +1034,7 @@ try{setTimeout(hookArrivals,0);setTimeout(hookArrivals,1500)}catch(_){}
 window.HZcampana124=function(n){return open(n)};
 window.HZcampana124.today=function(){const n=curDay(),r=dayRec(n),t=treeOf(n);if(!r)return null;
   const T=core(n),dn=T.filter(s=>stepDone(n,s)).length;
-  return {day:n,done:!!DR(n).done,k:Math.min(T.length,dn+1),total:T.length,week:weekOf(n),name:WK[weekOf(n)].es,setting:WK[weekOf(n)].set,tree:t?{id:t.id,title:t.title}:null,
+  return {day:n,done:!!DR(n).done,part:partOf(n),k:Math.min(T.length,dn+1),total:T.length,week:weekOf(n),name:WK[weekOf(n)].es,setting:WK[weekOf(n)].set,tree:t?{id:t.id,title:t.title}:null,
     step:(()=>{const x=nextStep(n);return x?{k:x,ic:STEP[x].ic,es:STEP[x].es,en:STEP[x].en}:null})(),
     phrases:NP(n).map(ph).filter(Boolean).map(p=>({id:p.id,es:disp(p.es),en:disp(p.en),reg:p.reg,who:p.who})),
     listen:LP(n).map(ph).filter(Boolean).map(p=>({id:p.id,es:disp(p.es),en:disp(p.en)})),due:dueIds(6).length,next:nextStep(n)}};

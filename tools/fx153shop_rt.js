@@ -79,7 +79,7 @@ const S153_REQ={
   ["alegria","las alegrías","the alegrías","A mí me encantan las alegrías, mijo. ¿Me traes unas de donde Seño Dionisia?","I love alegrías, honey. Will you bring me some from Seño Dionisia's?"],
   ["rosario","el rosario","the rosary","Mijo, ¿me traes un rosario de la Candelaria? Seño Nelly los vende.","Honey, will you bring me a Candelaria rosary? Seño Nelly sells them."]],
  emily:[["manilla","la manilla","the bracelet","Mi amor, ¿me compras una manilla de chaquiras donde Yeison? Las de la Torre del Reloj son las más lindas.","Love, will you buy me a beaded bracelet at Yeison's? The Clock Tower ones are the prettiest."],
-  ["alegria","las alegrías","the alegrías","Amor, me provocan unas alegrías. ¿Me traes de donde Seño Dionisia?","Babe, I'm craving alegrías. Will you bring me some from Seño Dionisia's?"],
+  ["alegria","las alegrías","the alegrías","Amor, me provocan unas alegrías. ¿Me traes unas de donde Seño Dionisia?","Babe, I'm craving alegrías. Will you bring me some from Seño Dionisia's?"],
   ["mangobiche","el mango biche","the green mango","Mi amor, tráeme un mango biche con sal y limón de donde Seño Dionisia, porfa.","Love, bring me a green mango with salt and lime from Seño Dionisia's, please."]],
  tari:[["avioncito","el llavero","the keychain","Cuñao, ¿me consigues un llavero de avioncito donde Yeison? Pa' las llaves del carro.","Bro-in-law, can you get me a little plane keychain at Yeison's? For my car keys."],
   ["balon","el balón","the ball","Cuñao, se nos pinchó el balón. ¿Me traes uno de donde Yeison?","Bro-in-law, our ball got a puncture. Will you bring me one from Yeison's?"],
@@ -115,10 +115,10 @@ const S153_NUMEN="The price, in Spanish. Say it back to check it.";
 const S153_LV={
  nelly:[[2,"n_fiao","¿Me paga ahora o se lo apunto en el cuaderno?","Paying now, or shall I write it in my notebook?","Ahora mismo, seño Nelly. Aquí tiene.",["Apúntamelo, Nelly, que mañana te pago.","Sí, el cuaderno está muy bonito."]],
   [3,"n_familia","¿Y cómo está la señorita Rina? Salúdemela, ¿oyó?","And how's Miss Rina? Say hi to her for me, okay?","Bien, gracias. Yo se la saludo.",["Sí, seño, yo me saludo.","Bien, ¿y tú qué más, Nelly?"]]],
- chepe:[[2,"c_tachi","¿Y Tachi qué? ¿Sigue pescando en el espigón?","And Tachi? Still fishing at the jetty?","Sí, Don Chepe. Ella le manda saludos.",["Sí, pelao, ella te manda saludos.","Sí, Don Chepe. Ella es un pescado."]],
+ chepe:[[2,"c_tachi","¿Y Tachi qué? ¿Sigue pescando en el espigón?","And Tachi? Still fishing at the jetty?","Sí, don Chepe. Ella le manda saludos.",["Sí, pelao, ella te manda saludos.","Sí, Don Chepe. Ella es un pescado."]],
   [3,"c_madrugar","Mañana el pargo llega a las cinco. ¿Usted madruga?","Tomorrow the snapper comes in at five. Do you get up early?","Si usted me espera, yo madrugo.",["Sí, yo madrugo a las cinco de la tarde."]]],
  yeison:[[2,"y_pico","¿Viste mi bafle nuevo? Ya casi completo el picó.","Did you see my new speaker? My picó is almost complete.","¡Qué nota, mi llave! Te quedó bacano.",["Sí, señor. Su bafle está muy bonito."]],
-  [3,"y_fiesta","El sábado hay verbena en el barrio. ¿Te vienes?","There's a street party in the barrio on Saturday. You coming?","¡De una! ¿A qué hora?",["Sí, ¿y usted me recoge, señor?","No, el sábado es martes."]]],
+  [3,"y_fiesta","El sábado hay verbena en el barrio. ¿Vas a ir?","There's a street party in the barrio on Saturday. You coming?","¡De una! ¿A qué hora?",["Sí, ¿y usted me recoge, señor?","No, el sábado es martes."]]],
  dionisia:[[2,"d_dulce","¿Usted es de dulce o de salado, mijo?","Are you a sweet or a salty person, dear?","De dulce, seño. Me encantan las cocadas.",["De salado, seño. Me encantan las cocadas."]],
   [3,"d_novia","Mi amor, ¿y usted ya tiene novia aquí en Cartagena?","Love, do you have a girlfriend here in Cartagena?","Sí, seño. Se llama Emily.",["Sí, seño. Se llama Cartagena.","Sí, mi amor. Se llama Emily."]]]};
 
@@ -136,7 +136,7 @@ const S153_BIG=[
  ["baye",{id:"big_radio",st:"nelly",ic:"📻",es:"Radio de pilas",en:"Battery radio",pr:700,ask:"un radio de pilas",
    d:["Un regalo grande pa' Baye. Se lo mandas al Líbano desde Tu rincón.","A big gift for Baye. You send it to him in Lebanon from Your corner."]}],
  ["tachi",{id:"big_atarraya",st:"chepe",ic:"🕸️",es:"Atarraya nueva",en:"New cast net",pr:800,
-   d:["Un regalo grande pa' Tía Tachi. Se lo das en Tu rincón.","A big gift for Aunt Tachi. You give it to her from Your corner."]}],
+   d:["Un regalo grande pa' tía Tachi. Se lo das en Tu rincón.","A big gift for Aunt Tachi. You give it to her from Your corner."]}],
  ["emily",{id:"big_mochila",st:"yeison",ic:"👜",es:"Mochila wayuu",en:"Wayuu bag",pr:1000,fit:"la",
    d:["Un regalo grande pa' Emily. Se lo das en Tu rincón.","A big gift for Emily. You give it to her from Your corner."]}],
  ["tari",{id:"big_reloj",st:"yeison",ic:"⌚",es:"Reloj de aviador",en:"Pilot's watch",pr:600,fit:"lo",
@@ -146,14 +146,14 @@ const S153_BIG=[
 const S153_BIGCONF=6;
 /* their question: [line, English] · Rina and Baye answer the package you sent */
 const S153_BIGQ={rina:["¡Mijo, me llegó un paquete de Cartagena! ¿Y esto?","Son, a package from Cartagena just arrived! What's this?"],
- baye:["Mijo, me llegó un paquete de Cartagena. ¿Es tuyo?","Son, a package from Cartagena arrived. Is it from you?"],tachi:["¿Y ese paquete, mijo?","And that package, honey?"],
+ baye:["Mijo, me llegó un paquete de Cartagena. ¿Lo mandaste tú?","Son, a package from Cartagena arrived. Is it from you?"],tachi:["¿Y ese paquete, mijo?","And that package, honey?"],
  emily:["¿Y ese paquete, mi amor?","And that package, love?"],tari:["¿Y ese paquete, cuñao?","And that package, bro-in-law?"],fredo:["¿Y ese paquete, cuñao?","And that package, bro-in-law?"]};
 /* who you name in the reply: usted forms for elders */
 const S153_BIGTO={rina:"la señorita Rina",baye:"Baye",tachi:"tía Tachi",emily:"Emily",tari:"Tari",fredo:"Fredo"};
 const S153_BIGTHX={rina:["¡Ay, mijo! La Virgen de la Candelaria aquí en mi casa de Florida. Dios te lo pague, de verdad.","Oh, son! Our Lady of Candelaria here in my house in Florida. God bless you for it, truly."],
  baye:["¡Un radio, mijo! Ahora oigo las noticias en el patio, como en Cartagena.","A radio, son! Now I can listen to the news in the yard, like in Cartagena."],
  tachi:["¡Una atarraya nueva! Ay, mijo, con esto saco más pescado que Chepe.","A new cast net! Oh, honey, with this I'll catch more fish than Chepe."],
- emily:["¡Mi amor, una mochila wayuu! Está lindísima. Me la pongo mañana mismo.","Love, a Wayuu bag! It's gorgeous. I'm wearing it tomorrow."],
+ emily:["¡Mi amor, una mochila wayuu! Está lindísima. La estreno mañana mismo.","Love, a Wayuu bag! It's gorgeous. I'm using it tomorrow."],
  tari:["¡Uy, cuñao, un reloj de aviador! Bacanísimo.","Whoa, bro-in-law, a pilot's watch! So cool."],
  fredo:["¡Qué nota, cuñao! Con estos guayos meto tres goles el sábado.","Awesome, bro-in-law! With these boots I'll score three goals on Saturday."]};
 
@@ -202,8 +202,9 @@ function s153Ready(){try{const ob=st.ob96,stg=ob&&ob.s!=null?ob.s|0:3,sh=s153Sh(
 function s153Opts(fid,right,wrong){const n=(s153S()||{}).done|0;
   return [{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false}))).map(o=>[s153Hash(fid+":"+o.t+":"+n),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function s153AskFr(m){const r=s153Req(m);if(!r)return null;const ud=!!S153_UD[m.w],far=s153Far(m.w),nm=S153_NM[m.w],fid=ud?"e_acepta_ud":"e_acepta_tu";
-  const right=far?"¡Claro que sí! Yo se lo mando.":ud?"¡Claro que sí! Ya se lo traigo.":"¡De una! Ya te lo traigo.";
-  const wrong=far?["¡Claro! Yo te lo mando, "+nm+".","No, cómprelo usted."]:ud?["¡Claro! Ya te lo traigo, "+nm+".","No, hágalo usted."]:["¡Claro! Ya se lo traigo, "+nm+".","No, hazlo tú."];
+  const k=s153Clit(r[1]);   /* Dre s141 + advisor: «se las traigo» for «las alegrías» */
+  const right=far?"¡Claro que sí! Yo se "+k+" mando.":ud?"¡Claro que sí! Ya se "+k+" traigo.":"¡De una! Ya te "+k+" traigo.";
+  const wrong=far?["¡Claro! Yo te "+k+" mando, "+nm+".","No, cómprelo usted."]:ud?["¡Claro! Ya te "+k+" traigo, "+nm+".","No, hágalo usted."]:["¡Claro! Ya se "+k+" traigo, "+nm+".","No, hazlo tú."];
   return {fid,line:r[3],en:r[4],right,opts:s153Opts(fid,right,wrong)}}
 /* «el rosario» → lo, «la estampita» → la, «las alegrías» → las */
 const s153Clit=thing=>{const a=String(thing).split(" ")[0];return a==="la"?"la":a==="las"?"las":a==="los"?"los":"lo"};

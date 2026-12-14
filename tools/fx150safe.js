@@ -13,7 +13,7 @@
    RELEASE is the one constant to bump each ship.
    Usage: node tools/fx150safe.js [page.html] */
 const fs = require('fs');
-const RELEASE = 's140';
+const RELEASE = 's141';
 
 /* nested defaults for old or partial saves: key -> object of defaults. Only fills what is missing (never overwrites). */
 const DEFAULTS = {
@@ -172,6 +172,11 @@ function patch(s) {
   const i = s.lastIndexOf('</body>'); if (i < 0) throw new Error('fx150safe: no </body>');
   s = s.slice(0, i) + '<script id="fx150rt">' + RT + '</script>\n' + s.slice(i);
   s = s.replace('<head>', () => '<head><script id="fx150head">' + HEAD + '</script><meta name="fx150safe" content="' + RELEASE + '">');
+  /* Dre s141: family scenes gave +4/+8 Confianza on EVERY replay (no daily cap), and Confianza milestones pay cash, so one lunch replayed
+     maxed trust to 100 and farmed ~2,000 coins on Day 1. Now each family scene counts once per day; replays stay free practice. */
+  const TA = 'gainTrust(r===n?8:4);return m';
+  if (s.length > 1e7 || s.includes(TA)) once(s, TA, 'family scene trust');   /* small test fixtures don't carry the base game */
+  if (s.includes(TA)) s = s.replace(TA, () => '{const dd=new Date().toDateString();if(!st.trustScn||st.trustScn.d!==dd)st.trustScn={d:dd,k:{}};if(!st.trustScn.k[k]){st.trustScn.k[k]=1;gainTrust(r===n?8:4)}}return m');
   return s;
 }
 module.exports = { patch, RELEASE, HEAD, RT, DEFAULTS };

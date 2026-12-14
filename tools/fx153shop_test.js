@@ -151,7 +151,7 @@ const c = makeCtx(); const { T, SH, view } = c;
   ok(view.html.includes('id="s153Root"') && view.html.includes('aria-label="Volver · back"') && view.html.includes('data-pd130b="1"'), 'pad: a back button');
   eq(fr.opts.length, 3, '3 replies'); const right = fr.opts.find(o => o.ok).t;
   const far = !!T.S153_FAR[m.w];
-  ok(far ? /se lo mando/.test(right) : ud ? /se lo traigo/.test(right) : /te lo traigo/.test(right), 'register of the right reply (' + m.w + ')');
+  ok(far ? /se l[oa]s? mando/.test(right) : ud ? /se l[oa]s? traigo/.test(right) : /te l[oa]s? traigo/.test(right), 'register of the right reply (' + m.w + ')');
   ok(fr.opts.every(o => !/[A-Za-z]+ing\b|\bthe\b/.test(o.t)), 'replies are Spanish only');
   T.s153Answer(fr.opts.findIndex(o => !o.ok));
   eq(T.s153M().st, 'pedido', 'accepted even after a miss');
@@ -330,7 +330,7 @@ const c = makeCtx(); const { T, SH, view } = c;
   for (const w of ['rina', 'baye']) {
     const g = makeCtx({ day: days(w) }); const T6 = g.T; eq(T6.s153M().w, w, 'a day for ' + w);
     T6.s153Start('ask', null); ok(g.view.html.includes(T6.S153_FAR[w][0]), w + ': the request is a message from far away');
-    const af = T6.S153.ex.fr; ok(/se lo mando/.test(af.opts.find(o => o.ok).t) && !/traigo/.test(af.opts.map(o => o.t).join(' ')), w + ': you send it, never «traigo»');
+    const af = T6.S153.ex.fr; ok(/se l[oa]s? mando/.test(af.opts.find(o => o.ok).t) && !/traigo/.test(af.opts.map(o => o.t).join(' ')), w + ': you send it, never «traigo»');
     T6.s153Answer(0); T6.s153Back(); const r = T6.s153Req(T6.s153M()); g.run('st.s132shop.bag.' + r[0] + '=1');
     g.ctx.HZshop132.rincon(); ok(g.view.html.includes('Mándaselo'), w + ': the button says send');
     T6.s153Start('give', null); const gf = T6.S153.ex.fr; ok(gf.fid === 'e_manda_ud' && /mando/.test(gf.right) && !/trajiste/.test(gf.line), w + ': delivery by post: ' + gf.right);

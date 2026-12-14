@@ -128,7 +128,7 @@ css();
 
 /* ================= 1 + 2: the spine ================= */
 function today(){try{return window.HZcampana124&&HZcampana124.today&&HZcampana124.today()}catch(_){return null}}
-function chipText(t){return "🗺 Día "+t.day+(t.done?" ✓":" · paso "+t.k+"/"+t.total)}
+function chipText(t){return "🗺 Día "+t.day+(t.done?" ✓":(t.part===3||!t.total)?" · lista ✓":" · paso "+t.k+"/"+t.total)}   /* Dre s141: Day 1 Part 1 done read «paso 0/0» */
 function rankName(){try{const P=window.HZparche122&&HZparche122.state&&HZparche122.state();if(P&&HZparche122.RK)return HZparche122.RK[P.rank][0]}catch(_){}
   try{const e=$("hLv");if(e)return (e.textContent||"").replace(/[^\p{L}\s]/gu,"").trim()}catch(_){}return ""}
 function spine(){try{const c=$("cp124chip"),t=today();if(c&&t){const s=chipText(t);if(c.textContent.trim()!==s)c.textContent=s}
