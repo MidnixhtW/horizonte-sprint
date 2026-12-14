@@ -827,7 +827,7 @@
   {
    "id": "p053",
    "en": "Hi, Ms. Rina, how are you?",
-   "es": "Hola, señora Rina, ¿cómo está?",
+   "es": "Hola, señorita Rina, ¿cómo está?",
    "lit": "Hello, lady Rina, how are-you?",
    "fn": "respect",
    "who": "rina",
@@ -992,7 +992,7 @@
   {
    "id": "p065",
    "en": "Should I call you Rina or Ms. Rina?",
-   "es": "¿Le digo Rina o señora Rina?",
+   "es": "¿Le digo Rina o señorita Rina?",
    "lit": "To-you I-say Rina or lady Rina?",
    "fn": "respect",
    "who": "rina",
@@ -1033,7 +1033,7 @@
   {
    "id": "p068",
    "en": "How have you been, Ms. Rina?",
-   "es": "¿Y cómo ha estado, señora Rina?",
+   "es": "¿Y cómo ha estado, señorita Rina?",
    "lit": "And how have-you been, lady Rina?",
    "fn": "respect",
    "who": "rina",
@@ -1647,7 +1647,7 @@
   {
    "id": "p114",
    "en": "And how are you, Ms. Rina?",
-   "es": "¿Y usted, señora Rina, cómo está?",
+   "es": "¿Y usted, señorita Rina, cómo está?",
    "lit": "And you, lady Rina, how are-you?",
    "fn": "ask-back",
    "who": "rina",
@@ -1874,7 +1874,7 @@
   {
    "id": "p131",
    "en": "This came out delicious, Ms. Rina.",
-   "es": "Esto le quedó delicioso, señora Rina.",
+   "es": "Esto le quedó delicioso, señorita Rina.",
    "lit": "This to-you it-turned-out delicious",
    "fn": "food",
    "who": "rina",
@@ -3548,7 +3548,7 @@
   {
    "id": "p257",
    "en": "The first time I met Ms. Rina, I was nervous.",
-   "es": "La primera vez que vi a la señora Rina, estaba nervioso.",
+   "es": "La primera vez que vi a la señorita Rina, estaba nervioso.",
    "lit": "The first time that I-saw to the lady Rina, I-was nervous",
    "fn": "past",
    "who": "any",
@@ -4667,7 +4667,7 @@
   {
    "id": "p341",
    "en": "Okay, I'll let you go, Ms. Rina.",
-   "es": "Bueno, la dejo, señora Rina.",
+   "es": "Bueno, la dejo, señorita Rina.",
    "lit": "Good, you I-leave, lady Rina",
    "fn": "goodbye",
    "who": "rina",
@@ -5970,7 +5970,7 @@
   {
    "id": "p439",
    "en": "Hello, Ms. Rina, it's [name]. How are you?",
-   "es": "Aló, señora Rina, habla [nombre]. ¿Cómo está?",
+   "es": "Aló, señorita Rina, habla [nombre]. ¿Cómo está?",
    "lit": "Hello, lady Rina, speaks [name]. How are-you?",
    "fn": "greet",
    "who": "rina",
@@ -6870,7 +6870,7 @@
     "level": "A1",
     "es": [
      "Estoy aprendiendo español por la familia de Emily.",
-     "Quiero hablar con la señora Rina.",
+     "Quiero hablar con la señorita Rina.",
      "Quiero entender a todos en la mesa.",
      "Es difícil, pero me gusta.",
      "Practico todos los días."
@@ -6911,7 +6911,7 @@
      "Siempre tengo hambre, jaja.",
      "Me encantan los patacones.",
      "Quiero probar la arepa de huevo.",
-     "La comida de la señora Rina es deliciosa."
+     "La comida de la señorita Rina es deliciosa."
     ],
     "en": [
      "I love food.",
@@ -6927,7 +6927,7 @@
      "Yo soy de buen comer, la verdad.",
      "En Estados Unidos como mucha hamburguesa, pero la comida colombiana es otro nivel.",
      "Me encantan los patacones, y quiero probar la arepa de huevo de Cartagena.",
-     "A la señora Rina todo le queda delicioso.",
+     "A la señorita Rina todo le queda delicioso.",
      "Y en Italia, la pasta... ¡qué locura!"
     ],
     "en": [
@@ -7080,7 +7080,7 @@
      "en": "Oh, honey, you made it! How are you?",
      "answers": [
       {
-       "es": "Bien, gracias a Dios. ¿Y usted, señora Rina?",
+       "es": "Bien, gracias a Dios. ¿Y usted, señorita Rina?",
        "en": "Good, thank God. And you, Ms. Rina?"
       },
       {
@@ -7391,7 +7391,7 @@
      "es": "¿Y eso no es peligroso?",
      "en": "Isn't that dangerous?",
      "move": {
-      "es": "Tranquila, señora Rina, todo bien. Me cuido.",
+      "es": "Tranquila, señorita Rina, todo bien. Me cuido.",
       "en": "Don't worry, Ms. Rina, all good. I take care of myself."
      }
     },
@@ -7692,7 +7692,7 @@
      "en": "Did you like it?",
      "answers": [
       {
-       "es": "Le quedó delicioso, señora Rina.",
+       "es": "Le quedó delicioso, señorita Rina.",
        "en": "It came out delicious, Ms. Rina."
       }
      ]
@@ -8393,7 +8393,7 @@
      "en": "Hello? Who's this?",
      "answers": [
       {
-       "es": "Hola, señora Rina, habla [nombre].",
+       "es": "Hola, señorita Rina, habla [nombre].",
        "en": "Hi, Ms. Rina, it's [name]."
       }
      ]

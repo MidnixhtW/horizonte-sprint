@@ -66,6 +66,8 @@ const OV={
  "Hola, soy [nombre].":"Hola.","Hi, I'm [name].":"Hi.","Mucho gusto, soy [nombre].":"Mucho gusto.","Nice to meet you, I'm [name].":"Nice to meet you.",
  "Hola, señora Rina, habla [nombre].":"Hola, señora Rina.","Hi, Ms. Rina, it's [name].":"Hi, Ms. Rina.",
  "Aló, señora Rina, habla [nombre].":"Aló, señora Rina.","Hello, Ms. Rina, it's [name].":"Hello, Ms. Rina.",
+ /* s153: data/mi_espanol.json now says «señorita Rina» itself */
+ "Hola, señorita Rina, habla [nombre].":"Hola, señorita Rina.","Aló, señorita Rina, habla [nombre].":"Aló, señorita Rina.",
  "Conocí a Emily en [lugar].":"Conocí a Emily.","I met Emily [where].":"I met Emily.","Conocí a Emily en [lugar], hace [tiempo].":"Conocí a Emily.","I met Emily [where], [time] ago.":"I met Emily.",
  "La conocí en [lugar]...":"La conocí...","I met her [where]...":"I met her...",
  "Llevamos [tiempo].":"Llevamos un buen tiempo.","It's been [time].":"It's been a good while.",

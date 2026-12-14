@@ -30,7 +30,8 @@
    9. Window-shopping: «Nuevo» on items you haven't seen at that stall, «Catálogo: tienes X de Y», and one «Lo más pedido» line from fixed
       rules (low HP → food, a boss ahead → lock key, spare fish → sell, …). */
 /* s133: s132shExt("sellExtra") lets fx133up add «Cambalache» under Don Chepe's sell list.
-   s134: s132shExt("frames" / "cardExtra" / "rinconExtra") let fx134gear add Don Ruperto's exchange frames, price tags and «Mis cacharros». */
+   s134: s132shExt("frames" / "cardExtra" / "rinconExtra") let fx134gear add Don Ruperto's exchange frames, price tags and «Mis cacharros».
+   s153: s132shExt("pickerExtra" / "stallExtra" / "paid") let fx153shop add family Mandados, la ñapa and Seño Nelly's cuaderno. */
 (function(){
 "use strict";
 if(window.HZshop132)return;
@@ -302,7 +303,7 @@ function s132shGrant(id){const it=S132SH_BY[id],s=s132shS(),td=s132shDay(),out={
 function s132shPay(id){const c=s132shCheck(id);if(!c.ok)return null;const it=S132SH_BY[id],s=s132shS(),deal=s132shIsDeal(id),lv0=s132shLv(it.st);
   try{st.cash=Math.max(0,s132shCash()-c.pr)}catch(_){return null}
   if(deal)s.ofd.bought.push(it.st);s.buy[it.st]=(s.buy[it.st]|0)+1;s.n++;s.got[id]=(s.got[id]|0)+1;
-  const g=s132shGrant(id);const lv1=s132shLv(it.st);s132shSave();s132shHud();
+  const g=s132shGrant(id);s132shExt("paid",null,id,g,it);const lv1=s132shLv(it.st);s132shSave();s132shHud();
   return {id,pr:c.pr,deal,lvUp:lv1>lv0?lv1:0,g}}
 
 /* ---------- 💰 Vender: Don Chepe buys spare fish (fx129s state st.s129: bag / don) ---------- */
@@ -327,7 +328,7 @@ function s132shFrames(id,pr,deal){const it=S132SH_BY[id],out=[];if(!it)return ou
   if(it.st==="nelly"){
     if(it.ask)add("n_ask","¿Qué le provoca, mijo?","What would you like, son?","Regáleme "+it.ask+", por favor.",["Dame "+it.ask+", ya.","Regáleme otra cosa, por favor."]);
     add("n_price","Son "+W+".","That's "+pr+".","Listo, aquí tiene.",["¿"+s132shCap1(W)+" qué?","No, gracias, chao."]);
-    add("n_bag","¿Se lo empaco o se lo lleva así?","Shall I bag it or will you carry it as is?","Así está bien, gracias.",["Sí, deme la bolsa, pero mañana le pago."]);
+    add("n_bag","¿Se lo empaco o se lo lleva así?","Shall I bag it or will you carry it as is?","Así está bien, gracias.",["Así está bien, ¿oíste, Nelly?"]);
     if(deal)add("n_napa","Y le doy su ñapa, ¿oyó?","And here's a little extra for you, hear?","¡Ay, gracias, seño Nelly!",["¿Qué es ñapa, seño Nelly? No quiero."])}
   if(it.st==="chepe"){
     if(it.fresh==="pescar")add("c_fresh","¿Pa' qué la quiere, pa' pescar o pa' comer?","What do you want it for, fishing or eating?","Pa' pescar, en el espigón.",["Pa' comer, en el espigón."]);
@@ -397,7 +398,7 @@ function s132shRerender(){try{if(!s132shOnScr())return;({picker:s132shPicker,sta
 
 function s132shPicker(){const v=s132shView();if(!v)return;S132SH.v="picker";s132shDaily();
   const row=(a,val,ic,es,en)=>`<button class="btn wide s132shpick" type="button" data-s132a="${a}" data-s132v="${val}">${ic} ${s132shEsc(es)}${s132shGl(en)}</button>`;
-  v.innerHTML=s132shRoot(s132shHead("🛒 La Tienda","The stalls of Cartagena")+s132shWishH()+
+  v.innerHTML=s132shRoot(s132shHead("🛒 La Tienda","The stalls of Cartagena")+s132shWishH()+s132shExt("pickerExtra","")+
     `<div class="win small">¿Pa' dónde vas? Cada puesto tiene su gente y su oferta del día.${s132shGl("Where to? Each stall has its own vendor and a deal of the day.")}</div>`+
     S132SH_STALLS.map(k=>{const V=S132SH_V[k];return row("stall",k,V.ic,V.es,V.sub[1])}).join("")+
     row("tab","rincon","🏠","Tu rincón","Your corner: use, give, wear, rest")+
@@ -457,7 +458,7 @@ function s132shStallView(){const v=s132shView();if(!v)return;const k=S132SH.stal
   v.innerHTML=s132shRoot(s132shHead(V.ic+" "+s132shEsc(V.es),V.en)+s132shTabs(k)+s132shWishH()+
     `<div class="win s132shsay"><b>${s132shEsc(V.who)}:</b> <span lang="es">«${s132shEsc(greet[0])}»</span>${s132shGl(greet[1])}`+
      `<span class="s132shlv">Cliente fijo: nivel ${lv} de 3${lv<3?` · ${s.buy[k]|0}/${S132SH_TH(k)[lv===1?0:1]} compras`:""}${s132shGl("Regular level "+lv+" of 3")}</span></div>`+
-    s132shOfertaH(k)+s132shTipH(k)+s132shCatH(k)+
+    s132shOfertaH(k)+s132shTipH(k)+s132shExt("stallExtra","",k)+s132shCatH(k)+
     `<div class="s132shgrid">${items.map(s132shCard).join("")}</div>`+s132shSellBtnH(k)+
     `<button class="btn wide" type="button" data-s132a="talk" data-padx="1" data-pd130b="1">💬 Charlar con ${s132shEsc(V.who)}${s132shGl("Chat")}</button>`+
     s132shHint([["DP","elige"],["A","comprar"],["X","mirar de cerca"],["Y","lo quiero"],["LB/RB","otro puesto"],["LT/RT","página"],["B","volver"]])+
