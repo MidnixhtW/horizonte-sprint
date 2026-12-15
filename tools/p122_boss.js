@@ -210,7 +210,7 @@ function finish(){const f=F,b=S(),r=f.rank,n=f.turns.length;const won=n>0&&f.hit
   /* same progress win or lose: a small XP once a day per boss */
   f.xp=0;if(b.xp[r]!==day()){b.xp[r]=day();f.xp=20;try{gainXP(20)}catch(_){}}
   /* s126: the sin-red bonus is a coin roll only (chance rewards pay coins, never looks or items) */
-  f.care=null;if(won&&f.sinRed){try{if(window.HZprd&&HZprd("boss122",.5)){const s0=ST();if(s0){s0.cash=Math.max(0,(s0.cash||0)+BONUS);f.care={coins:BONUS};try{updHud()}catch(_){}}}}catch(_){}}
+  f.care=null;b.bn=b.bn||{};if(won&&f.sinRed&&b.bn[r]!==day()){b.bn[r]=day();try{if(window.HZprd&&HZprd("boss122",.5)){const s0=ST();if(s0){s0.cash=Math.max(0,(s0.cash||0)+BONUS);f.care={coins:BONUS};try{updHud()}catch(_){}}}}catch(_){}}
   sv();emit("p122boss",{rank:r,won});
   try{if(won){sfx.rank();confetti()}if(f.care)toast("🪙 Bonus sin red: +"+f.care.coins+" monedas")}catch(_){}}
 const BONUS=25;

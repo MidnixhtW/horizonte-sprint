@@ -29,7 +29,7 @@ body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document
    const sh=e=>e&&!e.disabled&&e.getClientRects().length;
    for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
   return false}}catch(_){}})();
-const KEYS="abcd",CH_COST=5,CH_MAX=3,CH_ONE=12,CH_JP=300,CH_P1=.18,CH_PJ=.01,SC_COST=5,SC_P=.22,DM_TIERS=[0,5,10,20],DM_TURNS=5,DM_WIN=3,DM_TILE=.5;
+const KEYS="abcd",CH_COST=5,CH_MAX=3,CH_ONE=12,CH_JP=300,CH_P1=.18,CH_PJ=.01,SC_COST=5,SC_P=.22,SC_MAX=3,DM_TIERS=[0,5,10,20],DM_TURNS=5,DM_WIN=3,DM_TILE=.5;
 const SU={on:false,back:null,opt:null,nopt:0,t0:0};
 /* ---------- plumbing ---------- */
 const S=()=>{st.p122=st.p122||{};const d=st.p122.suerte=st.p122.suerte||{};
@@ -139,16 +139,17 @@ function scGen(){const win=R("su_scr_win",SC_P);let cells,w=null,prize=null;
     prize=R("su_scr_big",.05)?"grande":R("su_scr_mid",.25)?"medio":"chico"}
   else cells=shuf(WORDS).slice(0,6);                     /* six different words: no pairs, so no near-misses */
   return{cells,win:!!win,word:w,prize,rev:[0,0,0,0,0,0],step:"scratch",opts:null}}
-function scBuy(){const d=S(),t=suToday();if(d.scDay!==t){d.scDay=t;d.scFree=false}
+function scBuy(){const d=S(),t=suToday();if(d.scDay!==t){d.scDay=t;d.scFree=false;d.scT=0}
+  if((d.scT|0)>=SC_MAX)return{err:"max"};   /* s154: 3 cards a day like El chance; each card is worth a little more than it costs, so no cap meant a coin printer */
   const free=!d.scFree,cost=free?0:SC_COST;if(cost>cash())return{err:"cash"};if(cost)suCash(-cost);else d.scFree=true;
-  d.scN++;d.scSpent+=cost;suSave();return{ok:true,cost,free}}
+  d.scT=(d.scT|0)+1;d.scN++;d.scSpent+=cost;suSave();return{ok:true,cost,free}}
 function scMeaning(card){const W=card.word,o=shuf([W,...shuf(WORDS.filter(x=>x!==W)).slice(0,2)]);return o}
 function scPay(card){const p=PRIZE[card.prize],d=S();suCash(p.c);d.scW++;d.scWon+=p.c;if(card.prize==="grande")d.scBig++;if(p.c>d.best)d.best=p.c;suSave();return p.c}
 let SC=null;
-function scratchHome(){const d=S(),t=suToday(),free=!(d.scDay===t&&d.scFree),can=free||cash()>=SC_COST;
+function scratchHome(){const d=S(),t=suToday(),free=!(d.scDay===t&&d.scFree),left=SC_MAX-(d.scDay===t?d.scT|0:0),can=left>0&&(free||cash()>=SC_COST);
   suFrame("🪙 Raspa y gana",`<div class="lbl">🪙 Raspa y gana</div><p>«Raspa la tarjeta: tres palabras iguales y ganas.»</p><div class="small muted">Scratch the card; three equal words win.</div>
-   <div class="small">${free?"Tu primera tarjeta de hoy es <b>gratis</b>.":"Otra tarjeta cuesta $"+SC_COST+"."}</div>
-   <button class="btn gold wide" id="suBuy"${can?"":" disabled"}>${can?(free?"🪙 Tarjeta gratis":"🪙 Tarjeta · $"+SC_COST):"Sin monedas por ahora"}</button>
+   <div class="small">${left<=0?"Ya raspaste las 3 tarjetas de hoy. Mañana hay más.":free?"Tu primera tarjeta de hoy es <b>gratis</b>.":"Tarjetas hoy: "+(SC_MAX-left)+"/"+SC_MAX+" · otra cuesta $"+SC_COST+"."}</div>
+   <button class="btn gold wide" id="suBuy"${can?"":" disabled"}>${can?(free?"🪙 Tarjeta gratis":"🪙 Tarjeta · $"+SC_COST):left<=0?"Ya raspaste las de hoy":"Sin monedas por ahora"}</button>
    <div class="small muted hz-nogl">Premios: $20 · $40 · $100. Promedio ${pct(SC_P)} de las tarjetas ganan.</div>`,suHome);
   const b=view.querySelector&&view.querySelector("#suBuy");if(b)b.onclick=()=>{const r=scBuy();if(!r.ok)return scratchHome();SC=scGen();scratchView()}}
 function scratchView(){const c=SC,n=c.rev.filter(Boolean).length;
@@ -339,6 +340,6 @@ window.HZsuerte123={freeTicket,surprise,open:()=>openScreen(suHome),tick:suTick}
 try{setInterval(suTick,60000)}catch(_){}
 try{setTimeout(chipSync,2000)}catch(_){}
 window.HZp122_suerte_test={freeTicket,numES,dg,S,chOptions,chVerify,chBuy,chCost,chPending,chSettle,scGen,scBuy,scPay,dmStart,dmReply,dmEnd,dmP,EVENTS,TAUNTS,WORDS,surPick,evPay,pregSteps,suTick,suCash,suAns,
-  surprise,events:()=>EVENTS,limits:{CH_COST,CH_MAX,CH_ONE,CH_JP,SC_COST,SC_P,DM_TIERS,DM_TURNS,DM_WIN},screens:{suHome,chanceScreen,scratchHome,dominoHome,recordsView},
+  surprise,events:()=>EVENTS,limits:{SC_MAX,CH_COST,CH_MAX,CH_ONE,CH_JP,SC_COST,SC_P,DM_TIERS,DM_TURNS,DM_WIN},screens:{suHome,chanceScreen,scratchHome,dominoHome,recordsView},
   reset:()=>{CH=SC=DM=SR=null},sr:()=>SR};
 })();

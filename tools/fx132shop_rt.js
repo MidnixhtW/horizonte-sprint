@@ -397,12 +397,12 @@ function s132shFocus(sel){const v=s132shView();const go=late=>{try{const e=v&&v.
 function s132shRerender(){try{if(!s132shOnScr())return;({picker:s132shPicker,stall:s132shStallView,look:s132shLookView,ex:s132shExView,rincon:s132shRinconView,gift:s132shGiftView,pico:s132shPicoView,sell:s132shSellView})[S132SH.v]()}catch(e){console.warn("s132sh",e)}}
 
 function s132shPicker(){const v=s132shView();if(!v)return;S132SH.v="picker";s132shDaily();
-  const row=(a,val,ic,es,en)=>`<button class="btn wide s132shpick" type="button" data-s132a="${a}" data-s132v="${val}">${ic} ${s132shEsc(es)}${s132shGl(en)}</button>`;
+  const row=(a,val,ic,es,en,ed)=>`<button class="btn wide s132shpick" type="button" data-s132a="${a}" data-s132v="${val}">${ic} ${s132shEsc(es)}${ed?`<span class="small" style="display:block;font-weight:400">${s132shEsc(ed)}</span>`:""}${s132shGl(en)}</button>`;
   v.innerHTML=s132shRoot(s132shHead("🛒 La Tienda","The stalls of Cartagena")+s132shWishH()+s132shExt("pickerExtra","")+
     `<div class="win small">¿Pa' dónde vas? Cada puesto tiene su gente y su oferta del día.${s132shGl("Where to? Each stall has its own vendor and a deal of the day.")}</div>`+
-    S132SH_STALLS.map(k=>{const V=S132SH_V[k];return row("stall",k,V.ic,V.es,V.sub[1])}).join("")+
-    row("tab","rincon","🏠","Tu rincón","Your corner: use, give, wear, rest")+
-    row("legacy","1","🧰","Equipo y estilo","Gear, pets, outfits, hats and style (the old shelves)").replace("<button ","<button data-pd130b=\"1\" ")+
+    S132SH_STALLS.map(k=>{const V=S132SH_V[k];return row("stall",k,V.ic,V.es,V.sub[1],V.sub[0])}).join("")+
+    row("tab","rincon","🏠","Tu rincón","Your corner: use, give, wear, rest","Usar, regalar, ponerte cosas y descansar")+
+    row("legacy","1","🧰","Equipo y estilo","Gear, pets, outfits, hats and style (the old shelves)","Equipo, mascotas, ropa y sombreros").replace("<button ","<button data-pd130b=\"1\" ")+
     s132shHint([["DP","elige"],["A","entra"],["B","volver"]]));
   s132shFocus(".s132shpick")}
 

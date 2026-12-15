@@ -65,9 +65,16 @@ window.addEventListener("keydown",e=>{try{
   if((dir[1]>0&&a===before[before.length-1])||(dir[1]<0&&a===after[0])){stop();fo126c(best126c(ns))}
 }catch(_){}},true);
 /* on a fresh map screen, focus the newest open region so A / Enter work straight away */
-let t126c=0;const auto126c=()=>{try{const ns=nodes126c();if(!ns.length)return;const a=document.activeElement,root=document.getElementById("tz-root");
+let t126c=0,t126cr=0;const auto126c=()=>{try{const ns=nodes126c();if(!ns.length)return;const a=document.activeElement,root=document.getElementById("tz-root");
   if(a&&a!==document.body&&root&&root.contains(a)&&a.id!=="tzBack")return;if(a&&a.closest&&a.closest(".overlay,#dlg"))return;fo126c(best126c(ns))}catch(_){}};
 const v126c=document.getElementById("view");if(v126c)new MutationObserver(()=>{clearTimeout(t126c);t126c=setTimeout(auto126c,180)}).observe(v126c,{childList:true});
+/* s154: a region screen (Las Tierras) used to open with the pad ring on «Mapa», so the first A press went straight back to the map.
+   Tag the back button like every other Volver (the pad layer then skips it) and put the ring on the first node that is open and not done. */
+const regTag126c=()=>{try{const bk=document.getElementById("tzBack");if(bk&&!bk.hasAttribute("data-back")){bk.setAttribute("data-back","1");if(!bk.getAttribute("aria-label"))bk.setAttribute("aria-label","Volver · Back")}}catch(_){}};
+const regFocus126c=()=>{try{const root=document.getElementById("tz-root");if(!root||!root.querySelector(".tz-path"))return;const a=document.activeElement;
+  if(a&&a!==document.body&&root.contains(a)&&a.id!=="tzBack"&&a!==root.querySelector(".tz-node"))return;if(a&&a.closest&&a.closest(".overlay,#dlg"))return;
+  const open=[...root.querySelectorAll(".tz-node:not([disabled])")];const el=open.slice(1).find(n=>!n.classList.contains("done"))||open[0];   /* node 0 is the Sitio de Gracia (never "done"): the next undone fight comes first */if(el)fo126c(el)}catch(_){}};
+if(v126c)new MutationObserver(()=>{regTag126c();clearTimeout(t126cr);t126cr=setTimeout(regFocus126c,60)}).observe(v126c,{childList:true});
 document.head.insertAdjacentHTML("beforeend",'<style id="fx126ccss">#tz-root .tz-map .rg:focus{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 2px #fff)}</style>');
 
 /* 3. the page is Spanish-first */

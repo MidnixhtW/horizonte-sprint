@@ -294,7 +294,7 @@ const CHISMES=[["Dicen que el mejor mote de queso se hace en {b}.","They say the
 const HATS2=["gorra","sombrero vueltiao","pañuelo","visera"];
 const FACTS=[["La Torre del Reloj es la puerta de entrada al centro amurallado.","The Clock Tower is the gateway into the walled centre."],["Los coches de caballo pasean por el centro histórico, sobre todo al atardecer.","Horse carriages tour the historic centre, mostly at sunset."]];
 const WALL=[["La muralla se construyó para defender la ciudad de los piratas.","The wall was built to defend the city from pirates."],["El Castillo de San Felipe es la fortaleza más grande de la ciudad.","San Felipe Castle is the city's biggest fortress."]];
-const cashAdd=n=>{try{st.cash=(st.cash||0)+n}catch(_){}};const xp=n=>{try{gainXP(n)}catch(_){}};
+const FN_MAX=6;const cashAdd=n=>{try{st.cash=(st.cash||0)+n}catch(_){}};const xp=n=>{try{gainXP(n)}catch(_){}};
 function runFn(c,q,R){const G=gS(),big=q>=0.5,sl={b:c.barrio};let r;
  switch(c.job){
  case"mototaxista":{let did=false;try{if(!st.nav&&window.HZnext){HZnext();did=!!st.nav}else if(st.nav)did=true}catch(_){}try{if(typeof autoWalk!=="undefined"){autoWalk=true;did=true}}catch(_){}
@@ -320,8 +320,8 @@ function runFn(c,q,R){const G=gS(),big=q>=0.5,sl={b:c.barrio};let r;
  }
  const t=PERS[c.pers].tag[0],card=r.card||"";let es=t[0]+" "+r[0],en=t[1]+" "+r[1];
  if(c.pers==="chismosa"){let h=null;try{h=window.HZparche122&&HZparche122.suggest&&HZparche122.suggest()}catch(_){}
-  const PN={oido:"el oído",reflejo:"los reflejos",flujo:"la soltura",ritmo:"el ritmo",calle:"la calle"};
-  if(h&&h.mod){es+=` Y ojo: me dijeron que practicando «${h.mod}» subes ${PN[h.pillar]||"tu nivel"}.`;en+=` Also: they told me practicing «${h.mod}» raises your ${h.pillar}.`}
+  const PN={oido:"el oído",reflejo:"los reflejos",flujo:"la soltura",ritmo:"el ritmo",calle:"la calle"},PN2={oido:"ear",reflejo:"reflexes",flujo:"flow",ritmo:"rhythm",calle:"street sense"};
+  if(h&&h.mod){es+=` Y ojo: me dijeron que practicando «${h.mod}» subes ${PN[h.pillar]||"tu nivel"}.`;en+=` Also: they told me practicing «${h.mod}» raises your ${PN2[h.pillar]||"level"}.`}
   else{const ch=pick(R,CHISMES);es+=" Y ojo: "+fill(ch[0],sl);en+=" Also: "+fill(ch[1],sl)}}
  return{es,en,card};
 }
@@ -352,7 +352,8 @@ function finish(){const G=gS(),c=CH.c,rec=CH.rec,day=today(),R=mb32((c.seed^CH.c
  rec.chats++;G.chats++;rec.last_={topic:CH.chat.topic,q};
  if(rec.fr>=3&&!rec.gift){rec.gift=true;const f=pick(R,PERS[c.pers].frases);rec.frase=f;newFrase=f;
   if(R()<0.5){const n=15+Math.floor(R()*26);cashAdd(n);gift={es:`Un regalito: +${n} 🪙`,en:`A small gift: +${n} coins`}}else{const n=20+Math.floor(R()*21);xp(n);gift={es:`Un regalito: +${n} XP`,en:`A small gift: +${n} XP`}}}
- let fn;if(rec.fnd===day)fn={es:"Hoy ya te ayudé con lo mío; vuelve mañana, mi llave.",en:"I already helped you today; come back tomorrow.",card:"",again:true};else{rec.fnd=day;fn=runFn(c,q,R)}
+ let fn;if(rec.fnd===day)fn={es:"Hoy ya te ayudé con lo mío; vuelve mañana, mi llave.",en:"I already helped you today; come back tomorrow.",card:"",again:true};else if((G.fnd===day?G.fnN|0:0)>=FN_MAX){fn={es:"Hoy ya te ayudó medio barrio, mi llave. Vuelve mañana y seguimos.",en:"Half the barrio already helped you today. Come back tomorrow.",card:"",again:true}}   /* s154: new random neighbours would pay XP and coins forever; 6 favours a day */
+ else{rec.fnd=day;if(G.fnd!==day){G.fnd=day;G.fnN=0}G.fnN=(G.fnN|0)+1;fn=runFn(c,q,R)}
  CH.end={q,best,frGain,gift,newFrase,fn};CH.phase="end";save();try{confetti()}catch(_){}chatView()}
 /* ---------- UI ---------- */
 function css(){try{if(document.getElementById("gn123css"))return;const s=document.createElement("style");s.id="gn123css";
@@ -408,7 +409,7 @@ function chatView(){css();SCR="chat";if(!CH)return home();const c=CH.c,T=CH.chat
 function endView(top){const e=CH.end,r=CH.rec;
  view.innerHTML=`<div class="stack e108 gn123" id="gn123">${head("🧑‍🤝‍🧑 ¡Buena charla!")}<div class="win stack hz-nogl">${top}
   <div class="lbl">Amistad ${hearts(r.fr)} ${e.frGain?"· +1":""}</div>
-  <div class="gnfn"><b>Función:</b> <span lang="es">${E(e.fn.es)}</span><div class="small muted">${E(e.fn.en)}</div>${e.fn.card?`<div>${e.fn.card}</div>`:""}</div>
+  <div class="gnfn"><b>Al despedirse:</b> <span lang="es">${E(e.fn.es)}</span><div class="small muted">${E(e.fn.en)}</div>${e.fn.card?`<div>${e.fn.card}</div>`:""}</div>
   ${e.newFrase?`<div class="gnbub">🏠 Frase de la casa: «${E(e.newFrase[0])}»<div class="small muted">${E(e.newFrase[1])}</div></div>`:""}
   ${e.gift?`<div class="small">🎁 ${E(e.gift.es)} <span class="muted">· ${E(e.gift.en)}</span></div>`:""}
   <div class="small muted">Cada charla suma, nunca resta. · Every chat adds, never subtracts.</div>

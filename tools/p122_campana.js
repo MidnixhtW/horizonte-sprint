@@ -98,7 +98,8 @@ function fillText(t){t=String(t||"");if(t.indexOf("[")<0)return t;
   return parts.join(" ")}
 const disp=t=>fillText(t).replace(/señora Rina/g,RINA.es).replace(/Ms\. Rina/g,RINA.en);
 const blank=t=>!disp(t).trim();
-const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let RS154=(Date.now()^0x9e3779b9)>>>0;const rnd154=()=>{RS154^=RS154<<13;RS154>>>=0;RS154^=RS154>>>17;RS154^=RS154<<5;RS154>>>=0;return RS154/4294967296};   /* s154: own tiny PRNG */
+const sh=a=>a.map(x=>[rnd154(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 const clean=es=>String(es||"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
 const stage=es=>(String(es||"").match(/\(([^)]*)\)/g)||[]).map(x=>x.slice(1,-1)).join(" · ");
@@ -716,9 +717,9 @@ function rateChk(v){const K=CP.chk,q=K&&K.q[K.i];if(!q||K.got==null||K.rate!=nul
 function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)return s==="minimo"?minDone(n):finishStep();
   const call=s==="llamada",fin=s==="finale",cw=call?caller(n):null;
   if(call&&CP.ph==="ring"){view.innerHTML=head(`📞 Llamada · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}<div class="cpSay" style="justify-content:center">${face(cw,64)}</div>
-    <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye calls before you meet in Florence.":"Baye calls from Lebanon; the family passes the phone around."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
+    <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye calls before you meet in Florence.":"Baye calls from Lebanon; the family joins the call."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
     <button class="btn gold wide" data-cp="answer">📞 Contestar</button></div></div>`;return wire()}
-  const title=call?`📞 ${E(whoName(cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
+  const title=call?`📞 ${E(whoName(t.who&&t.who!=="you"&&WHO[t.who]?t.who:cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
   const hide=call&&!CP.eye&&has(t.es)&&CP.got==null;
   let h=head(title)+`<div class="win stack hz-nogl">${fin&&CP.i===0?art(n):""}`;
   if(t.nar)h+=`<div class="nar108 small">(${E(t.nar)})${t.nen?` <span class="muted">${E(t.nen)}</span>`:""}</div>`;

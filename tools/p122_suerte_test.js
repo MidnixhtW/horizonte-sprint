@@ -55,6 +55,8 @@ for(let i=0;i<n;i++){const c=T.scGen(),cnt={};c.cells.forEach(x=>cnt[x.w]=(cnt[x
 console.log("scratch",win+"/"+n,"big",big);assert(win/n>.19&&win/n<.25,"scratch ~22%: "+win/n);assert(big>=win*.02&&big<=win*.09);
 /* scratch purchase: first free, then paid, never below zero */
 day="2031-01-01";st.cash=0;assert(T.scBuy().free);assert.strictEqual(T.scBuy().err,"cash");st.cash=5;assert(T.scBuy().cost===5&&st.cash===0);
+/* s154: scratch cards are capped at 3 a day (each card is worth more than its $5 on average) */
+st.cash=500;assert(T.scBuy().ok);assert.strictEqual(T.scBuy().err,"max");day="2031-01-02";assert(T.scBuy().ok);
 /* domino */
 /* s126: tiles never depend on the Spanish answer */
 function play(acc,tier){st.cash=100;const gm=T.dmStart(tier);assert(gm&&!gm.err);while(!gm.done){const x=gm.q[gm.t];T.dmReply(gm,Math.random()<acc?x.ok:(x.ok+1)%3)}const r=T.dmEnd(gm);assert(st.cash>=0);return r.win}

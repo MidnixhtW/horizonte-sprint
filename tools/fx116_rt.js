@@ -237,9 +237,10 @@ addEventListener("keyup",e=>{if(e.key==="Shift")shiftRun=false});
 addEventListener("blur",()=>{shiftRun=false});
 
 /* ---------------- overlays: Para divertirse hub and Tambores ---------------- */
-function overlay(id,html){close116();const o=document.createElement("div");o.className="o116";o.id=id;o.innerHTML=`<div class="p116" role="dialog" aria-modal="true">${html}</div>`;
+function inert116(on){try{document.querySelectorAll(".hud").forEach(h=>{if(on){h.setAttribute("inert","");h.dataset.i116="1"}else if(h.dataset.i116){h.removeAttribute("inert");delete h.dataset.i116}})}catch(_){}}
+function overlay(id,html){close116();inert116(true);const o=document.createElement("div");o.className="o116";o.id=id;o.innerHTML=`<div class="p116" role="dialog" aria-modal="true">${html}</div>`;
   o.addEventListener("pointerdown",e=>{if(e.target===o)close116()});document.body.appendChild(o);const b=o.querySelector("button");if(b)b.focus();return o}
-function close116(){stopLoop();SIM.on=false;document.querySelectorAll(".o116").forEach(o=>o.remove())}
+function close116(){stopLoop();SIM.on=false;inert116(false);document.querySelectorAll(".o116").forEach(o=>o.remove())}
 addEventListener("keydown",e=>{const o=document.querySelector(".o116");if(!o)return;
   if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close116();return}
   if(e.key==="Tab"||e.key==="Enter"||e.key===" ")return;
@@ -251,7 +252,7 @@ function hub(){const g=G();const list=CARDS.map((c,i)=>g.post.includes(i)?`<butt
   <div class="t116">📮 Postales ${g.post.length}/10 <small>· hidden postcards, look for a twinkle on the map</small></div><div class="pcs116">${list}</div><div id="pcv116"></div>
   <div class="t116">🎮 En el mapa <small>· on the map</small></div>
   <ul class="ks116"><li><b>Shift</b> o <b>RB</b>: correr · run</li><li><b>E</b> o <b>LB</b>: bailar · dance</li><li><b>J</b>: tambores · drums</li><li>⚽ Camina contra el balón en la cancha cerca del inicio. · Walk into the ball on the pitch near the start.</li><li>🕊️ Corre hacia las palomas. · Run at the pigeons.</li></ul>
-  <div class="row116"><button class="btn gold" data-a="jam">🥁 Tambores <small>· Drum jam</small></button><button class="btn" data-a="x">Cerrar <small>· Close</small></button></div>`).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  <div class="row116"><button class="btn gold" data-a="jam">🥁 Tambores <small>· Drum jam</small></button><button class="btn" data-a="x" data-back="1" aria-label="Cerrar · Close">Cerrar <small>· Close</small></button></div>`).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.a==="x")close116();else if(b.dataset.a==="jam")jam();else if(b.dataset.p!=null){const c=CARDS[+b.dataset.p];document.getElementById("pcv116").innerHTML=`<div class="es116">${esc116(c[1])}</div><div class="en116">${esc116(c[2])}</div>`}})}
 const PADS=[["🪘","Tambor alegre","A","alegre"],["🥁","Llamador","S","llamador"],["🎶","Maracas","D","maracas"],["👏","Palmas","F","palmas"]];
 function jam(){overlay("jam116",`<h2>🥁 Tambores <small>· Drum jam</small></h2>
@@ -259,8 +260,10 @@ function jam(){overlay("jam116",`<h2>🥁 Tambores <small>· Drum jam</small></h
   <div class="pads116">${PADS.map((p,i)=>`<button class="pad116" data-i="${i}"><span class="e">${p[0]}</span><span class="n">${p[1]}</span><span class="k">${p[2]}</span></button>`).join("")}</div>
   <div class="row116"><span class="lab116">Ritmo · backing:</span><button class="btn sm" data-r="off">Nada</button><button class="btn sm" data-r="cumbia">Cumbia</button><button class="btn sm" data-r="champeta">Champeta</button></div>
   <div class="row116"><button class="btn sm" data-a="sim">🔁 Repite el ritmo <small>· copy me</small></button><span id="sim116" class="lab116"></span></div>
-  <div class="row116"><button class="btn" data-a="hub">🎈 Volver</button><button class="btn" data-a="x">Cerrar <small>· Close</small></button></div>`).addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.i!=null){e.preventDefault();hit(+b.dataset.i)}else if(b.dataset.r){startLoop(b.dataset.r)}else if(b.dataset.a==="sim")simStart();else if(b.dataset.a==="hub")hub();else if(b.dataset.a==="x")close116()});
+  <div class="row116"><button class="btn" data-a="hub" aria-label="Volver · Back">🎈 Volver</button><button class="btn" data-a="x" data-back="1" aria-label="Cerrar · Close">Cerrar <small>· Close</small></button></div>`);
+  const jamAct116=(e,fromClick)=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.i!=null){e.preventDefault();hit(+b.dataset.i)}else if(b.dataset.r){startLoop(b.dataset.r)}else if(b.dataset.a==="sim")simStart();else if(b.dataset.a==="hub")hub();else if(b.dataset.a==="x")close116()};
+  const jo116=document.getElementById("jam116");jo116.addEventListener("pointerdown",e=>jamAct116(e));jo116.addEventListener("click",e=>{if(e.detail===0)jamAct116(e)});   /* s154: the pad A button and Enter send a click with detail 0 (a mouse or touch click is already handled on pointerdown) */
   jamPad()}
 function flash(i,cls){const b=document.querySelector(`#jam116 .pad116[data-i="${i}"]`);if(!b)return;b.classList.remove(cls||"on");void b.offsetWidth;b.classList.add(cls||"on")}
 function hit(i){DR[PADS[i][3]](0);flash(i);const g=G();g.jam++;saveSoon();if(SIM.on&&SIM.listen)simHit(i)}
@@ -297,19 +300,19 @@ if(document.readyState==="loading")addEventListener("DOMContentLoaded",boot);els
 
 const css=document.createElement("style");css.id="css116";css.textContent=`
 #card116{position:fixed;left:16px;bottom:96px;z-index:60;max-width:min(420px,calc(100vw - 32px));background:#2a1d14;color:#f5e6c8;border:3px solid #5a3d28;outline:1px solid #c9a24a;outline-offset:-6px;border-radius:var(--r-sm,4px);padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-size:15px;line-height:1.4}
-#card116 .t116{font-weight:700;margin-bottom:4px}#card116 .es116{font-weight:600}#card116 .en116{opacity:.75;font-size:13px;margin-top:2px}#card116 .x116{opacity:.5;font-size:11px;margin-top:8px}
+#card116 .t116{font-weight:700;margin-bottom:4px}#card116 .es116{font-weight:600}#card116 .en116{opacity:.75;font-size:13px;margin-top:2px}#card116 .x116{opacity:.75;font-size:12px;margin-top:8px}
 .o116{position:fixed;inset:0;z-index:70;background:rgba(10,6,4,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .o116 .p116{background:#2a1d14;color:#f5e6c8;border:3px solid #5a3d28;outline:1px solid #c9a24a;outline-offset:-6px;border-radius:var(--r-sm,4px);padding:20px 22px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .o116 h2{margin:0 0 10px;font-size:22px}.o116 h2 small,.o116 .t116 small,.o116 .btn small{opacity:.7;font-weight:400;font-size:.8em}
 .o116 .t116{font-weight:700;margin:14px 0 6px}.o116 .sub116,.o116 .lab116{opacity:.8;font-size:13px}
-.st116{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st116>div{background:#3a281b;border:1px solid #5a3d28;border-radius:var(--r-sm,4px);padding:8px 10px;font-size:14px}.st116 b{font-size:18px;color:#ffe08a}.st116 small{display:block;opacity:.6;font-size:11px}
+.st116{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st116>div{background:#3a281b;border:1px solid #5a3d28;border-radius:var(--r-sm,4px);padding:8px 10px;font-size:14px}.st116 b{font-size:18px;color:#ffe08a}.st116 small{display:block;opacity:.6;font-size:12px}
 .pcs116{display:flex;flex-wrap:wrap;gap:6px}.pc116.off{display:inline-flex;align-items:center;justify-content:center;width:40px;height:34px;background:#3a281b;border:1px dashed #5a3d28;border-radius:var(--r-sm,4px);opacity:.6}
 #pcv116{margin-top:8px}#pcv116 .es116{font-weight:600}#pcv116 .en116{opacity:.75;font-size:13px}
 .ks116{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
 .row116{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .pads116{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .pad116{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px;background:#5a3d28;color:#f5e6c8;border:2px solid #7a5638;border-bottom-width:5px;border-radius:var(--r-sm,4px);cursor:pointer;touch-action:manipulation;font:inherit}
-.pad116 .e{font-size:34px;line-height:1}.pad116 .n{font-weight:700;font-size:13px}.pad116 .k{font-size:11px;opacity:.6;border:1px solid #7a5638;border-radius:2px;padding:0 5px}
+.pad116 .e{font-size:34px;line-height:1}.pad116 .n{font-weight:700;font-size:13px}.pad116 .k{font-size:12px;opacity:.6;border:1px solid #7a5638;border-radius:2px;padding:0 5px}
 .pad116.on{animation:hit116 .18s ease-out}.pad116.cue{animation:cue116 .36s ease-out}
 @keyframes hit116{0%{transform:translateY(3px) scale(.96);background:#e9b23c;color:#2a1d14}100%{transform:none}}
 @keyframes cue116{0%{box-shadow:0 0 0 4px #9fd2ff;background:#3f6d8f}100%{box-shadow:none}}

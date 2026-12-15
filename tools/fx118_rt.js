@@ -68,9 +68,10 @@ let CPI=null;
 function cpPh(id){try{const d=window.HZmi124;if(!d||!d.phrases)return null;if(!CPI||CPI.__d!==d){CPI={__d:d};d.phrases.forEach(p=>{CPI[p.id]=p})}return CPI[id]||null}catch(_){return null}}
 const cpVoiced=t=>{try{const V=(typeof VMAP!=="undefined"&&VMAP)||window.HZvm88||{};return !!(t&&V[String(t).trim()])}catch(_){return false}};
 const cpClean=t=>String(t||"").replace(/\[[^\]]*\]/g,"…");
+let RS154=(Date.now()^0x2545f491)>>>0;const rnd154=()=>{RS154^=RS154<<13;RS154>>>=0;RS154^=RS154>>>17;RS154^=RS154<<5;RS154>>>=0;return RS154/4294967296};   /* s154: own tiny PRNG */
 function cpOpts(P){const d=window.HZmi124,pool=(d&&d.phrases||[]).filter(x=>x.id!==P.id&&x.es&&x.fn!==P.fn&&String(x.es).indexOf("[")<0);
-  const o=[{es:cpClean(P.es),ok:true}];for(let g=0;g<40&&o.length<3;g++){const x=pool[Math.floor(Math.random()*pool.length)];if(x&&!o.some(y=>y.es===x.es))o.push({es:x.es,ok:false})}
-  for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+  const o=[{es:cpClean(P.es),ok:true}];for(let g=0;g<40&&o.length<3;g++){const x=pool[Math.floor(rnd154()*pool.length)];if(x&&!o.some(y=>y.es===x.es))o.push({es:x.es,ok:false})}
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd154()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
 /* s119 pacing cycle (Left 4 Dead's Director: build up, peak, relax). Phase comes from your last Recuerdos:
    two misses in a row → relax (easy lines, calm barks, 90 s without a new 💭); three rights in a row → peak (one 🔥 Reto, the
    hardest due line); after a peak → relax 60 s; otherwise build (target follows recent accuracy). */
@@ -136,7 +137,7 @@ function barks(){if(Date.now()-lastBark<25000)return;const n=NPCS.find(n=>n&&n.x
 
 /* ---------- the Recuerdo screen ---------- */
 /* s122 Dre: advisor #2, «¿Te acuerdas de El kiosco…? Vendedor… te dijo» → «¿Te acuerdas del kiosco…? El vendedor… te dijo» */
-const RCDE={kiosco:"del kiosco de arepas",casa:"del almuerzo en casa de Rina",bendicion:"de la bendición de la mesa",bazurto:"de los mangos en Bazurto",bovedas:"del regalo en Las Bóvedas",plaza:"de la limonada en Santo Domingo",lancha:"de la lancha a las islas",regalo:"de los regalos para la señora Rina"};
+const RCDE={kiosco:"del kiosco de arepas",casa:"del almuerzo en casa de Rina",bendicion:"de la bendición de la mesa",bazurto:"de los mangos en Bazurto",bovedas:"del regalo en Las Bóvedas",plaza:"de la limonada en Santo Domingo",lancha:"de la lancha a las islas",regalo:"de los regalos para la señorita Rina"};
 const rcDe=c=>RCDE[c.key]||("de "+String(c.E.title||"")).replace(/^de El /,"del ").replace(/^de (La|Los|Las) /,(m,a)=>"de "+a.toLowerCase()+" ");
 const rcWho=w=>{w=String(w||"");if(/^(El|La|Los|Las|Tía|Tío|Emily|Baye|Fredo|Tari|Rina)\b/.test(w))return w;if(/^Señor(a|ita) /.test(w))return "La s"+w.slice(1);if(/^(Vendedor|Policía|Mesero|Lanchero|Señor)/.test(w))return "El "+w[0].toLowerCase()+w.slice(1);if(/^(Vendedora|Artesana|Mesera)/.test(w))return "La "+w[0].toLowerCase()+w.slice(1);return w};
 let RC=null;

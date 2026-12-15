@@ -372,7 +372,7 @@ const hintF=parts=>`<div class="f129hint f129pad" aria-hidden="true">${parts.map
 function shell(title,sub,body,backLbl){return `<div class="stack e108 f129 hz-nogl" id="f129root"><div class="row" style="justify-content:space-between;align-items:center">`+
   `<h1 class="pix" style="font-size:15px">${title}${sub?en(sub):""}</h1><button class="btn sm" id="f129bk" type="button" aria-label="${backLbl||"Volver · back"}">◀ Volver ${chipF("B")}</button></div>${body}</div>`}
 /* person page: the six people as tabs, so the pad's LB / RB (which press the next [role=tab]) switch person */
-function tabsF(cur){return `<div class="f129tabs" role="tablist" aria-label="Familia">${chipF("LB")}`+ORDER.map(w=>`<button type="button" class="f129tab${w===cur?" on":""}" role="tab" aria-selected="${w===cur}" data-f129t="${w}" aria-label="${escF(PPL[w].es)}">${PPL[w].emo}<span class="f129tn">${escF(PPL[w].es.replace(/^La señora /,""))}</span></button>`).join("")+`${chipF("RB")}</div>`}
+function tabsF(cur){return `<div class="f129tabs" role="tablist" aria-label="Familia">${chipF("LB")}`+ORDER.map(w=>`<button type="button" class="f129tab${w===cur?" on":""}" role="tab" aria-selected="${w===cur}" data-f129t="${w}" aria-label="${escF(PPL[w].es)}">${PPL[w].emo}<span class="f129tn">${escF(PPL[w].es.replace(/^La señorita /,""))}</span></button>`).join("")+`${chipF("RB")}</div>`}
 
 function listH(){const rows=ORDER.map(w=>{const P=PPL[w],r=rank(w),nw=newScenes(w).length;
     return `<button class="opt f129row" type="button" data-f129p="${w}">${face(w)}<span class="c108"><b>${escF(P.es)}</b> <span class="f129hearts" aria-label="Rango ${r} de ${MAXR}">${hearts(r)}</span>`+

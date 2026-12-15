@@ -47,7 +47,7 @@ rep('>LV1</span>', '>Rango 1</span>', 2);
 rep('popText("LEVEL UP! LV"+l1,', 'popText("¡RANGO "+l1+"!",');
 rep('toast("Level "+l1+" loot: "+r.t)', 'toast("Rango "+l1+": "+r.t)');
 rep('toast("¡Nivel "+lvAfter+"! 🎉")', 'toast("¡Rango "+lvAfter+"! 🎉")');
-rep('<div class="lbl">Level up</div>${insignia(r.s,72)}', '<div class="lbl">Nuevo rango · New rank</div>${insignia(r.s,72)}');
+rep('<div class="lbl">Level up</div>${insignia(r.s,72)}', '<div class="lbl">Subiste de nivel · XP level up</div>${insignia(r.s,72)}');
 rep('Nivel ${k+1} · ${h.toFixed(1)} h', 'Meta ${k+1} · ${h.toFixed(1)} h');
 
 // ---- 4 no chance rewards: the live openCare and supplyDrop (s45) already rotate, so nothing to patch here ----
