@@ -49,12 +49,15 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
     await world();   /* the player leaves that menu with Volver al barrio; the test goes straight to the map */
     /* a render-loop error (caught by the game, one console line per frame): counted once per message, toast, game still playable by pad */
     await sleep(4300);
+    for (let k = 0; k < 8 && await C.ev("typeof dlgOpen!==\"undefined\"&&!!dlgOpen"); k++) { await C.ev('__press(0,250)'); await sleep(500) }   /* s143: a barrio line stops the map loop, so close it first */
     const n0 = await C.ev('HZerr150.n');
     await C.ev('window.STEPANIM=()=>{throw new Error("probe render")}'); await sleep(900);
     const n1 = await C.ev('HZerr150.n');
     check('B5 a render error is counted once, not once per frame', n1 === n0 + 1, [n0, n1]);
     check('B5b and a toast says the map had trouble', (await toastText()).includes('mapa'), await toastText());
     const dlg0 = await C.ev("typeof dlgOpen!==\"undefined\"&&dlgOpen"); console.log("  info dlgOpen before Start:", dlg0);
+    /* s143: a barrio line can pop up during the wait in the world; a player closes it with A before pressing Start (Start never opens the menu over a line) */
+    for (let k = 0; k < 8 && await C.ev("typeof dlgOpen!==\"undefined\"&&!!dlgOpen"); k++) { await C.ev('__press(0,250)'); await sleep(500) }
     await C.ev('__press(9,250)'); await sleep(700);
     for (let k = 0; k < 3 && await C.ev('mode') === 'world'; k++) { await C.ev('__press(9,250)'); await sleep(700) }
     const fps = await C.ev('new Promise(r=>{let n=0;const t0=performance.now();(function f(){n++;if(performance.now()-t0<1000)requestAnimationFrame(f);else r(n)})()})'); console.log("  info rAF frames/s during the render error:", fps);   /* a player presses again if nothing happened */
@@ -119,6 +122,8 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
     await C.ev('openScreen(renderMenu)'); await sleep(900);
     await C.ev('document.getElementById("more48").click()'); await sleep(700);
     await C.ev('[...document.querySelectorAll("button")].find(b=>b.textContent.trim()==="Ajustes").click()'); await sleep(700);
+    /* s143: the ☰ menu is paged (fx157b); turn to the page that holds the restore row, as Right at the list edge would */
+    await C.ev('(()=>{const v=document.getElementById("view"),r=v&&v.__hz157r,h=r&&r.__hz157,b=document.getElementById("v150ask");if(h){let p=h.pageOf(b);if(p<0){const i=h.items.findIndex(it=>it.contains(b));p=h._p.findIndex(([s,e])=>i>=s&&i<e)}if(p>=0)h.go(p)}return 1})()'); await sleep(400);
     await C.ev('document.getElementById("v150ask").scrollIntoView({block:"center"})'); await sleep(400);
     const el = await C.ev('(()=>{const b=document.getElementById("v150ask"),r=b.getBoundingClientRect(),cs=getComputedStyle(b);const BACK=/^\\s*(back|leave|close|later|cancel|done|run|retreat|exit|quit|no thanks|skip|×|✕)\\b/i;const top=document.elementFromPoint(r.left+r.width/2,r.top+Math.min(r.height/2,20));return {btn:b.tagName==="BUTTON",enabled:!b.disabled,size:r.width>=4&&r.height>=4,shown:cs.display!=="none"&&cs.visibility!=="hidden",onTop:top===b||b.contains(top),back:BACK.test(b.textContent)||/close|back/i.test(b.getAttribute("aria-label")||"")}})()');
     check('D2 the Recuperar button is a pad target (visible, enabled, not Back-like)', el.btn && el.enabled && el.size && el.shown && el.onTop && !el.back, el);

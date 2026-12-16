@@ -34,7 +34,7 @@ async function launch(port) {
     const ready = opts.ready || '!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function")';
     let ok = false; for (let i = 0; i < 400 && !ok; i++) { await sleep(500); try { const r = await send('Runtime.evaluate', { expression: ready, returnByValue: true }); ok = !!(r.result && r.result.result && r.result.result.value) } catch (e) { } }
     C.loadMs = Date.now() - t0; if (!ok) throw new Error('page not ready after ' + C.loadMs + ' ms'); return C.loadMs };
-  C.close = () => { try { ws.close() } catch (e) { } try { ed.kill() } catch (e) { } };
+  C.close = () => { try { ws.close() } catch (e) { } try { ed.kill() } catch (e) { } /* remove the throwaway profile so test runs do not fill the disk */ const rm = n => setTimeout(() => { try { fs.rmSync(ud, { recursive: true, force: true }) } catch (e) { if (n) rm(n - 1) } }, 800); rm(5) };
   return C;
 }
 module.exports = { launch, sleep };

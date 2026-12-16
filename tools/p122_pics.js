@@ -85,7 +85,9 @@ function build(){const p=S(),t=TD();const all=keys();
   const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const out=[...sh(cold),...sh(rest)].slice(0,8);return sh(out)}
 function optsFor(k){const pool=(isSent(k)?sentKeys():wordKeys()).filter(x=>x!==k);
-  const d=pool.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1]);
+  /* s143 (fx156b audit): same word count first, so «tinto» never sits next to «mote de queso» and length never gives it away */
+  const nw=x=>String(x).trim().split(/\s+/).length,kw=nw(k);
+  const d=pool.map(x=>[(nw(x)===kw?0:1)+Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1]);
   const o=[k,...d].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return {o,ans:o.indexOf(k)}}
 
 /* ---------- rendering ---------- */

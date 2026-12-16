@@ -158,7 +158,7 @@ function dress(t,rank,B,bank){const audio=!!B.audio,hard=t.hard||audio;const n=h
   const inv=INV.test(t.say);
   /* s126: early bosses never borrow long, advanced lines (no C1 «Por un lado…; por otro lado…» in a rank-1 fight) */
   const rw=wc(right.say||""),maxW=Math.max(rank<=2?8:rank<=4?12:99,rw+2),lvlOK=x=>(x.split(/\s+/).length<=maxW)&&(rank>4||!/;|por un lado|por otro lado|sin embargo|aunque|hubiera|hubiese|extrañaría/i.test(x));
-  const rc=x=>Math.abs(wc(x.say)-rw)<=2?0:Math.abs(wc(x.say)-rw)<=4?1:2;   /* p2 2.2: similar length first, so length never gives the answer away */
+  const qfB=x=>/[¿?]/.test(x||""),rc=x=>(Math.abs(wc(x.say)-rw)<=2?0:Math.abs(wc(x.say)-rw)<=4?1:2)*2+(qfB(x.say)!==qfB(right.say)?1:0);   /* p2 2.2: similar length first, so length never gives the answer away; s143: then the same question form */
   const src=(t.tree?treeBank().concat(bank):bank).filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))&&lvlOK(b.say)&&(!t.tree||regOK(t.wk,b.say)));
   const cand=shuf(src).sort((a,b)=>rc(b)-rc(a));   /* pop() takes the closest length first; ties stay shuffled */
   const mk=c=>({say:c.say,act:null,en:eng(c.say)||(c.treeOnly?treeEn(c.say):""),ok:false,re:null,why:""});

@@ -144,6 +144,8 @@ const treeBy=id=>(D()&&D().trees||[]).find(t=>t.id===id)||null;
 /* a day's phrases without the ones that have nothing neutral to say while their slot is empty («Mi mamá se llama …»).
    s125: NP = the day's phrases to SAY (days[].say, at most 8); LP = the rest, listen/recognize-only (Escucha + Repaso, never production). */
 const okP=id=>ph(id)&&!blank(ph(id).es);
+/* s143 (fx156b audit): a wrong option may not be the answer with a few words more or less («¿Todo bien?» / «¿Todo bien, mi amor?», «Nos vemos.» / «¡Nos vemos en la Florida!»): both would be right */
+const nearP=(a,b)=>{const x=" "+NORM(disp(a))+" ",y=" "+NORM(disp(b))+" ";return x===y||(x.trim()!==""&&y.trim()!==""&&(x.includes(y)||y.includes(x)))};
 /* s152 (2.1): Day 1 is two sittings. Parte 1 = 11 new phrases (the «repeat / slower» family + hello), Parte 2 = the other 10. Nothing is dropped.
    Parte 2 opens only in a LATER session (SESS152 changes with every page load), first thing, before Day 2; Day 2 stays locked behind it.
    partOf(1): 1 = Parte 1 · 2 = Parte 2 open · 3 = Parte 2 waits for the next launch · 0 = both done (whole day) · and 0 for every other day. */
@@ -350,7 +352,7 @@ function cueFor(id){const d=D();if(!d)return null;if(!CUE||CUE.__d!==d){CUE={__d
 const picOf=x=>{try{return window.HZpicFor?window.HZpicFor(ph(x).es)||null:null}catch(_){return null}};
 /* o.audio: Repaso (audio first where a clip exists); o.pic: allow the picture mode (🎯 checks) */
 function mkQ(id,pool,o){o=o||{};const p=ph(id);if(!p)return null;
-  pool=sh(uniq(pool)).filter(x=>x!==id&&okP(x)&&NORM(ph(x).es)!==NORM(p.es));
+  pool=sh(uniq(pool)).filter(x=>x!==id&&okP(x)&&!nearP(ph(x).es,p.es));
   const base={id,L:Lph(p),say:!!o.say&&isSay(id),pid:id};
   if(o.pic&&picOf(id)){const pics=pool.filter(x=>picOf(x)&&picOf(x)!==picOf(id)).slice(0,2);
     if(pics.length===2){const ord=sh([id,...pics]);return Object.assign(base,{mode:"pic",o:ord.map(x=>({es:ph(x).es,en:ph(x).en})),ans:ord.indexOf(id)})}}
@@ -382,7 +384,7 @@ const SIT2={greet:["Llega alguien de la familia a la casa. ¿Qué le dices?","So
  emily:["Emily te mira con cariño y espera que le digas algo bonito.","Emily looks at you sweetly, waiting for something sweet."]};
 function sitAlt(p,was){const w=was&&was[0];return [SIT2[p.fn],SITPH[p.es],FNSIT[p.fn],SIT2.react,FNSIT.react].find(x=>x&&x[0]!==w)||FNSIT.react}
 function revengePh(q,K,n){const id=q.pid,p=ph(id),m=q.mode,used=new Set(q.o.map(o=>NORM(o.es)));used.add(NORM(p.es));
-  const all=uniq((K.pool||[]).concat(Object.keys(S().seen),NP(n),LP(n))).filter(x=>x!==id&&okP(x)&&NORM(ph(x).es)!==NORM(p.es));
+  const all=uniq((K.pool||[]).concat(Object.keys(S().seen),NP(n),LP(n))).filter(x=>x!==id&&okP(x)&&!nearP(ph(x).es,p.es));
   const one=L=>L.filter((x,i)=>L.findIndex(y=>NORM(ph(y).es)===NORM(ph(x).es))===i);
   const fresh=one(sh(all.filter(x=>!used.has(NORM(ph(x).es))))),stale=one(sh(all.filter(x=>used.has(NORM(ph(x).es)))));
   const two=L=>{const a=L.filter(x=>ph(x).fn!==p.fn);return (a.length>=2?a:L).slice(0,2)};
