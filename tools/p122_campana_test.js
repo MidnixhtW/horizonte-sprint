@@ -57,7 +57,7 @@ const ansPos=[0,0,0];
 const isChk=()=>{const C=T.CP;return (C.step==="frases"||C.step==="repaso"||C.step==="oido")&&C.ph==="chk"};
 const correctIdx=()=>{const C=T.CP;if(isChk())return C.chk.q[C.chk.i].ans;return C.turns[C.i].opts.findIndex(o=>o.ok)};
 const DR_done=n=>!!(T.S().days[n]&&T.S().days[n].done);
-const gate={};let sit1=0,sit2=0;let miss=0,frasesStats=[],escuchaYou=0,misQ=0;const turnOpts=[],order={};
+const gate={},giroSeen={},giroEndH={},teaseH={};let sit1=0,sit2=0;let miss=0,frasesStats=[],escuchaYou=0,misQ=0;const turnOpts=[],order={};
 function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${s} opened`);assert.strictEqual(C.step,s);
   if(s==="arbol"&&C.turns&&n>=4){const ts=C.turns;gate[n]={tot:ts.length,on:ts.filter(t=>!t.noSay).length,old:ts.filter(t=>t.kind==="ab"||!T.laterDay(t.right.es,n)).length}}   /* 2.5: share of tree turns that carry the say-aloud gate, now vs the old day-only rule */
  let guard=0;
@@ -76,6 +76,14 @@ function playStep(n,s){const C=T.CP;assert.strictEqual(C.scr,"step",`day ${n} ${
     if(s==="tarjeta"){T.act("done");continue}
     if(s==="mision"){if(C.mq){const v=(view.innerHTML.match(/data-cp="mq" data-v="([^"]+)"/g)||[]).map(x=>x.match(/data-v="([^"]+)"/)[1]);assert(v.length>=3,"mission question options");
         T.act("mq",C.mq.k===1?(v.find(x=>/^p:/.test(x))||v[0]):v[0]);misQ++;continue}T.act("mis","done");continue}
+    /* s162 🌀 Giro: intro → audio-first turns with no say gate → end card; day 16 loses the table on purpose */
+    if(/^g(barrio|mesa|ensayo)$/.test(s)){const h=view.innerHTML;
+      if(C.ph==="gintro"){assert(/Giro de la semana/.test(h)&&/data-cp="gstart"/.test(h)&&/this week's twist/.test(h),"giro intro day "+n);giroSeen[n]=C.g.k;
+        if(C.g.k==="mesa")assert(/❤❤❤/.test(h),"three hearts shown");T.act("gstart");continue}
+      if(C.ph==="gend"){assert(/data-cp="gdone"/.test(h),"giro end card");giroEndH[n]=h;T.act("gdone");continue}
+      if(C.got==null){assert(!/Dilo en voz alta/.test(h),"giro: no say gate");if(C.turns[C.i].aud)assert(/cpHide/.test(h)&&/Ver texto/.test(h),"giro: voiced turns are audio first");
+        checkOpts();const r=correctIdx();assert(r>=0);T.act("pick",n===16||(n!==17&&n%5===0&&C.i===0)?(r+1)%3:r);continue}
+      assert(!/data-cp="rate"/.test(h),"giro: no self-rating");if(n===16&&C.g.hp<=0)assert(/Se acabaron los ❤/.test(h),"out of hearts said");T.act("next");continue}
     /* arbol, llamada, finale */
     if(C.ph==="ring"){T.act("answer");continue}
     if(C.got==null){if(C.i===0&&!C.res)turnOpts.push([C.turns[C.i].t,C.turns[C.i].opts.map(o=>o.es)]);if(C.i===1&&!C.res){T.act("rescue");assert(C.res&&/🛟/.test(view.innerHTML),"rescue shown");continue}
@@ -96,7 +104,8 @@ for(let n=1;n<=30;n++){DATE=addDays(d0,n-1);
   assert.strictEqual(steps.includes("oido"),n<=7,"👂 Oído y yo in week 1 only, day "+n);
   assert(steps.includes("escucha")&&steps.includes("frases")&&steps.includes("arbol")&&steps.includes("tarjeta"));
   if(n>=3)assert(steps.includes("llamada"));if(n>=28)assert(steps.includes("finale"),"Italy finale day "+n);
-  if(data.days[n-1].mission_due)assert(steps.includes("mision"));
+  if(data.days[n-1].mission_due){assert(steps.includes("mision"));assert(steps.indexOf("mision")<steps.indexOf("tarjeta"),"s162: Misión real is the first optional step, day "+n)}
+  {const gs=steps.find(x=>/^g(barrio|mesa|ensayo)$/.test(x));assert.strictEqual(!!gs,n>=8&&n<=27,"s162: 🌀 Giro on days 8-27 only, day "+n);if(gs)assert.strictEqual(steps.indexOf(gs),steps.indexOf("arbol")+1,"giro right after the Árbol")}
   /* the spine: HZstep shows today's step; HZnext walks there or opens it */
   G.mode="world";T.CP.scr="home";
   const sp=G.HZstep();assert.strictEqual(sp.k,"cp124","HZstep follows the campaign on day "+n);assert(sp.es.includes("Día "+n));
@@ -132,6 +141,12 @@ for(let n=1;n<=30;n++){DATE=addDays(d0,n-1);
   if(T.CP.scr!=="recap"){/* optional steps may remain; core must be done */assert(T.S().days[n].done,"day "+n+" done")}
   assert(T.S().days[n].done,"day "+n+" complete");assert(/sembradas/.test(view.innerHTML)||T.CP.scr==="recap"||true);
   T.CP.scr="recap";T.render();assert(/sembradas hoy/.test(view.innerHTML)&&/tuyas/.test(view.innerHTML));
+  {const h=view.innerHTML;teaseH[n]=h;   /* s162 B3: tomorrow is seeded on the recap, above the rewards */
+   if(n<30){assert(new RegExp("Mañana: Día "+(n+1)).test(h),"recap teases day "+(n+1));
+     const WKset=T.tomorrow162(n).set[0];assert(h.indexOf(WKset)>=0,"teaser names tomorrow's set: "+WKset);
+     assert(h.indexOf("cpTease")<h.indexOf("🌱"),"teaser sits above the reward")}
+   else assert(/barrio sigue, sin reloj/i.test(h)&&/después del brindis/.test(h),"day 30: what comes after");
+   assert(!/perdiste|pierdes|olvidaste/i.test(h),"no loss words on the recap")}
   DATE=addDays(d0,n-1);   /* day 1 Parte 2 was played on calendar day 2: back to day n for the same-day fallback check */
   if(n<30){G.mode="world";assert.strictEqual(G.HZstep().k,"orig","after the day, HZstep falls back");const c0=calls.origNext||0;G.HZnext();assert.strictEqual(calls.origNext,c0+1,"HZnext falls back")}}
 /* 2.4 / 2.5 measurements are taken from the 30-day walk above, before later blocks add answers */
@@ -441,5 +456,62 @@ const lastAns=()=>calls.ans[calls.ans.length-1];
  assert([4,5,8,15,17].every(n=>gate[n].on<gate[n].old),"days 4, 5, 8, 15, 17: fewer say gates "+rows.join(" | "));
  {let o=0,n=0;for(let d=20;d<=30;d++){o+=gate[d].tot;n+=gate[d].on}assert(n/o>=0.85,"day 20+: the say gate stays on for nearly every turn ("+n+"/"+o+")")}
  assert(process.env.GATE_TABLE?console.log(rows.join("\n"))||true:true)}
+/* ---------- s162 checks (engagement audit package B: Ritmo de la Campaña) ---------- */
+{/* B1: days 8-27 differ: at least 4 distinct step sets; the giro rotates its kind each week and retires */
+ const sets=new Set();for(let n=8;n<=27;n++)sets.add(order[n].join(","));assert(sets.size>=4,"distinct step sets days 8-27: "+sets.size);
+ for(let n=8;n<=27;n++)assert.strictEqual(giroSeen[n],n<=14?"barrio":n<=21?"mesa":"ensayo","giro kind day "+n);
+ assert(!/Math\.random/.test(src),"no Math.random in La Campaña");
+ assert(/Esta vez ganó la mesa/.test(giroEndH[16])&&/data-cp="gagain"/.test(giroEndH[16])&&!/🏆/.test(giroEndH[16]),"day 16: the table wins; another round offered");
+ assert(/¡Ganaste la mesa!/.test(giroEndH[17])&&/🪙 \+15/.test(giroEndH[17]),"day 17: table won, +15 coins");
+ assert(/«[^»]+»: (¡listo!|todavía no)/.test(giroEndH[23]),"day 23: a Revista station verdict");
+ /* a ❤ is only an in-game stake: every giro answer is reported and a miss is queued like anywhere else */
+ const g16=mainAns.filter((a,i)=>mainD[i]===addDays(d0,15)).length;assert(g16>0);
+ /* another round rebuilds the table; coins are paid once a day */
+ G.st={cash:0};DATE=addDays(d0,16);G.mode="screen";T.S().d0=d0;for(let k=1;k<17;k++)T.S().days[k]={st:{},sown:[],done:addDays(d0,k-1)};
+ T.openStep(17,"gmesa");assert.strictEqual(T.CP.g.k,"mesa");const ids1=T.CP.turns.map(t=>t.id).join();T.act("gstart");
+ let g=0;while(T.CP.ph!=="gend"&&g++<20){if(T.CP.got==null){const r=T.CP.turns[T.CP.i].opts.findIndex(o=>o.ok);T.act("pick",(r+1)%3)}else T.act("next")}
+ assert(T.CP.g.hp===0&&/Esta vez ganó la mesa/.test(view.innerHTML),"three misses end the round early");const q0=Object.keys(T.S().queue).length+T.S().tq.length;assert(q0>0,"the misses are queued for Repaso");
+ T.act("gagain");assert(T.CP.g.hp===3&&T.CP.ph==="turn"&&T.CP.turns.length>=4,"another round: fresh hearts");
+ g=0;while(T.CP.ph!=="gend"&&g++<20){if(T.CP.got==null){T.act("pick",T.CP.turns[T.CP.i].opts.findIndex(o=>o.ok))}else T.act("next")}
+ const c1=G.st.cash;assert(/¡Ganaste la mesa!/.test(view.innerHTML)&&c1===15,"win pays 15 coins: "+c1);
+ T.openStep(17,"gmesa");T.act("gstart");g=0;while(T.CP.ph!=="gend"&&g++<20){if(T.CP.got==null){T.act("pick",T.CP.turns[T.CP.i].opts.findIndex(o=>o.ok))}else T.act("next")}
+ assert.strictEqual(G.st.cash,15,"a second win the same day pays nothing more");
+ /* week 2 with the barrio scenes present: a finished place, its «¡Volviste!» opener, its vendor lines audio first, the cousins cut in */
+ const say1="¡Arepa de huevo calientica! ¿Cuántas le doy?",say2="Ocho mil las dos. ¿Le pongo ají?",say3="Son ocho mil.",op="¡Volviste, mi llave! ¿Otra vez dos arepas?";
+ VM[say1]=VM[say2]=VM[op]=["x",0,1];
+ G.HZd108=()=>({enc:{kiosco:{title:"El kiosco de arepas",beats:[{who:"Vendedor de la playa",say:say1,ch:[{say:"Tres, por favor.",ok:0},{say:"Dos, por favor. ¿Cuánto es?",ok:1},{act:"Señalas",ok:0}]},
+   {who:"Vendedor de la playa",say:say2,ch:[{say:"Sí, pero poquito, por favor.",ok:1},{act:"no",ok:1}]},{who:"Vendedor de la playa",say:say3,ch:[{say:"Aquí tiene.",ok:1},{say:"No, gracias.",ok:0}]}]},
+   plaza:{title:"La plaza de Santo Domingo",beats:[{who:"El mesero",say:"¿Qué les traigo?",ch:[{say:"Dos limonadas de coco, por favor.",ok:1}]},{who:"El mesero",say:"¿Algo más?",ch:[{say:"No, gracias. La cuenta, por favor.",ok:1}]}]}}});
+ G.HZs108=()=>({done:{kiosco:addDays(d0,2)}});G.MEM112={kiosco:()=>({who:"Vendedor de la playa",say:op,en:"You're back!"})};
+ DATE=addDays(d0,8);T.CP.day=9;const pl=T.giroPlace(9);assert(pl&&pl.k==="kiosco"&&pl.b==="ct_kiosco"&&pl.rep,"week 2 revisits a finished place");
+ assert.deepStrictEqual(T.locOf(9,"gbarrio"),{b:"ct_kiosco",place:"El kiosco de arepas"},"the giro walks you to the place");
+ T.openStep(9,"gbarrio");let h=view.innerHTML;assert(/al kiosco de arepas/.test(h)&&/Tía Tachi y los primos/.test(h)&&h.indexOf(op)>=0&&/te reconocen/.test(h),"intro: place, cousins, opener");
+ assert(calls.say[calls.say.length-1][0]===op,"the opener plays");const TT=T.CP.turns;assert(TT.length===4&&TT.filter(t=>/^g162:kiosco:/.test(t.id)).length===3&&TT[2].nar&&/De repente/.test(TT[2].nar),"3 vendor lines + the cousins' question in third place");
+ TT.filter(t=>t.kind==="g").forEach(t=>{assert.strictEqual(t.opts.length,3);assert(t.opts.filter(o=>o.ok).length===1);t.opts.forEach(o=>assert(!/Señalas|^no$/.test(o.es),"spoken options only: "+o.es))});
+ assert(TT[1].opts.every(o=>o.ok||o.es!=="Sí, pero poquito, por favor."),"a right line is never a wrong option");
+ T.act("gstart");h=view.innerHTML;assert(/cpHide/.test(h)&&/Ver texto/.test(h)&&!/Dilo en voz alta/.test(h),"vendor line audio first");
+ const a0=calls.ans.length;T.act("pick",TT[0].opts.findIndex(o=>o.ok));assert.strictEqual(calls.ans[a0][0],"cp:g162:kiosco:0","beat answers reported");
+ delete G.HZd108;delete G.HZs108;delete G.MEM112;G.mode="world"}
+{/* B3: tomorrow's headline: week change, calls, new talk, new story silhouette */
+ assert(/Empieza la semana 2/.test(T.tomorrow162(7).lines[0][0]),"day 7 → week 2");assert(T.tomorrow162(14).lines.some(l=>/Baye te llama desde el Líbano/.test(l[0]))||T.tomorrow162(14).lines.some(l=>/semana 3/.test(l[0])),"day 14 → week 3 / Baye");
+ assert(T.tomorrow162(27).lines.some(l=>/brindis con Baye/.test(l[0])),"day 27 → the toast");assert.strictEqual(T.tomorrow162(30),null);
+ let sil=0;for(let n=1;n<30;n++){const t=T.tomorrow162(n);assert(t.lines.length>=1&&t.lines.length<=2);if(t.story)sil++}assert(sil>=5,"silhouette tiles for new stories: "+sil);
+ assert(/cpSil/.test(teaseH[8]||"")||Object.values(teaseH).some(h=>/cpSil/.test(h)),"a silhouette tile shows on some recap")}
+{/* B4: Misión real: Spanish first, two answers, focus on «Todavía no», a photo in the Álbum only for «Lo hice», XP once */
+ G.st={cash:0};DATE=addDays(d0,6);G.mode="screen";const xp0=calls.xp;T.openStep(7,"mision");let h=view.innerHTML;
+ assert(/Saluda de verdad, en español/.test(h)&&/data-v="done"/.test(h)&&/data-v="not" data-focus/.test(h)&&!/data-v="half"/.test(h),"Spanish-first mission, two answers, focus on not-yet");
+ T.act("mis","not");assert.strictEqual(calls.xp,xp0,"«Todavía no»: no XP");assert.strictEqual(G.HZcampana124.album().length,0,"no photo for «Todavía no»");assert(!T.S().days[7].st.mision,"step stays open");
+ T.openStep(7,"mision");T.act("mis","done");assert.strictEqual(G.HZcampana124.album().length,1,"one photo");assert(calls.xp-xp0===25,"25 XP");while(T.CP.mq)T.act("mq",(view.innerHTML.match(/data-cp="mq" data-v="([^"]+)"/)||[])[1]);
+ T.openStep(7,"mision");T.act("mis","done");assert.strictEqual(G.HZcampana124.album().length,1,"still one photo for the week");assert(calls.xp-xp0===25,"XP only the first time");
+ Object.values(T.MIS162).forEach(t=>assert(!/señora|parce|vosotros|\bvale\b|🎙/.test(t)));
+ /* the offer screen names the mission on its day */
+ G.st={cash:0};T.S().days[14]={st:{},sown:[]};T.CP.day=14;T.renderOffer();assert(/Misión real de la semana/.test(view.innerHTML),"offer screen offers the mission on day 14")}
+{/* B2 support: recent() lists the phrases met most recently, before today */
+ G.st={cash:0};DATE=addDays(d0,10);const c=T.S();T.NP(3).forEach(id=>c.seen[id]=addDays(d0,2));T.NP(5).forEach(id=>c.seen[id]=addDays(d0,4));T.NP(6).forEach(id=>c.seen[id]=DATE);
+ const r=G.HZcampana124.recent(3);assert(r.length===3&&r.every(x=>x.d===addDays(d0,4)&&x.es&&x.raw),"3 phrases from the last session: "+JSON.stringify(r.map(x=>x.d)));
+ assert(r[0].voiced||!r.some(x=>x.voiced),"voiced first")}
+{/* new text: no banned forms, no loss words, no 🎙 */
+ const i0=src.indexOf("---------- s162 🌀 Giro"),add=src.slice(i0,src.indexOf("/* ---------- steps ---------- */",i0))+src.slice(src.indexOf("const MIS162="),src.indexOf("function setMision"));
+ assert(i0>0&&add.length>3000&&!/señora|perdiste|pierdes|olvidaste|parce|vosotros|zumo|🎙/i.test(add),"s162 text clean")}
 console.log(`p122_campana ok: 30 days walked, ${screens} screens, ${A.length} answers, ${optCount} Spanish options, ${picOpts} picture options, steps ${JSON.stringify(stepsSeen)}`);
 setTimeout(()=>process.exit(0),10);

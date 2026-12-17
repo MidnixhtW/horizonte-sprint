@@ -207,7 +207,9 @@ window.HZaiFin118=(key,first,cold)=>{const d=D();if(first)d.first=1;if(cold)d.vi
 function week(){const a=A(),t=new Date(td()+"T12:00:00"),dow=(t.getDay()+6)%7,mon=new Date(t.getTime()-dow*864e5);let n=0;
   for(let i=0;i<7;i++){const dt=new Date(mon.getTime()+i*864e5).toISOString().slice(0,10),o=a.days[dt];if(o&&(o.rc||o.visit||o.first||o.prod))n++}return{n,of:5}}
 function albumAll(){const out={};try{const DD=HZd108();Object.keys(DD.enc).forEach(key=>{const ids=[];DD.enc[key].beats.forEach((b,i)=>{if(b.say&&!b.ch.every(x=>x.ok)&&b.ch.some(x=>x.ok))ids.push(key+":"+i)});if(ids.length)out[key]={t:DD.enc[key].title,ids}})}catch(_){}return out}
-window.HZalbum119=()=>{const a=A(),al=albumAll();return Object.keys(al).map(k=>({k,t:al[k].t,n:al[k].ids.filter(id=>a.alb&&a.alb[id]).length,of:al[k].ids.length}))};
+window.HZalbum119=()=>{const a=A(),al=albumAll();const rows=Object.keys(al).map(k=>({k,t:al[k].t,n:al[k].ids.filter(id=>a.alb&&a.alb[id]).length,of:al[k].ids.length}));
+  /* s162: a 🖼 photo for each week whose Misión real you did for real (La Campaña, «✅ Lo hice») */
+  try{(window.HZcampana124&&HZcampana124.album?HZcampana124.album():[]).forEach(p=>rows.push({k:"mis"+p.w,t:"🖼 "+p.es+" · "+p.d,n:1,of:1}))}catch(_){}return rows};
 /* ---------- the Director panel ---------- */
 function renderDir(){const d=dayN(),sc=score(),tg=target(d),a=A(),ms=missions(),t=td(),cd=camp();
   const ph=phase(),phl={build:["⬆️ Subiendo","building up"],peak:["🔥 Reto listo","challenge ready"],relax:["🌴 Suave","easing off"]}[ph.p]||["",""];
@@ -242,6 +244,47 @@ function chip(){try{let c=document.getElementById("ai118chip");const h=document.
   const ms=missions(),n=ms.filter(m=>m.n>=m.of).length;c.textContent=window.HZcampana124?"🧭 "+n+"/"+ms.length:"🧭 Día "+Math.min(30,dayN())+"/30 · "+n+"/"+ms.length}catch(e){}}
 /* s126: La Campaña moved on (step or day done): refresh the chip and pick a new messenger */
 try{const ref=()=>{try{MSG=null;chip()}catch(_){}};const hook=()=>{if(!window.HZbus||!HZbus.on)return setTimeout(hook,500);HZbus.on("camp125",ref);HZbus.on("cp124day",ref)};hook()}catch(_){}
+
+/* ---------- s162 «La última vez…»: a "previously on" card after 2+ days away ----------
+   st.ai118.lastSeen = the last calendar day the game was open (older saves fall back to the newest st.ai118.days key before today).
+   On the first calm moment of a day that comes 2 or more days after it, once per return and before Emily's brief (it IS today's brief):
+   three phrases met last time (their recorded clips play), today's La Campaña step and «🧭 Vamos (X)». Gain framing only, no loss
+   words. ◀ Luego (B) closes it. A 1-day gap shows nothing. */
+let RET0=null,RETcap=false,RETX=null;
+function seen162(){const a=A(),t=td();if(!RETcap){RETcap=true;let p=a.lastSeen||"";if(!p){const ks=Object.keys(a.days||{}).filter(k=>k<t).sort();p=ks[ks.length-1]||""}RET0=p&&p<t?p:null}
+  else if(a.lastSeen&&a.lastSeen<t)RET0=a.lastSeen;   /* the game stayed open past midnight: a 1-day gap, no card */
+  if(a.lastSeen!==t){a.lastSeen=t;try{save()}catch(_){}}}
+const gap162=()=>RET0?Math.round((Date.parse(td()+"T12:00:00")-Date.parse(RET0+"T12:00:00"))/864e5):0;
+/* it waits for 3 s of calm in the barrio (the boot chat and arrival screens come first), and a card pushed away by another screen
+   comes back at the next calm moment: it only counts as seen once the player closes it (◀ Luego or Vamos) */
+let CALM162=0;
+function ret162(){const a=A(),t=td(),due=!!RETX||!!(RET0&&a.ret162!==t&&gap162()>=2&&window.HZcampana124&&HZcampana124.recent);
+  if(!due)return false;if(!CALM162||Date.now()-CALM162<3000)return true;   /* hold the brief, milestones and the rest until the card has had its turn */
+  if(RETX){if(document.getElementById("ret162"))return false;hookX162();openScreen(renderRet162);return true}
+  const C=window.HZcampana124;
+  let ph=[],T=null;try{ph=C.recent(3)||[];T=C.today&&C.today()}catch(_){}if(!ph.length&&!(T&&T.step)){RET0=null;return false}
+  a.brief=t;save();RETX={ph,T,gap:gap162(),played:false};RET0=null;hookX162();openScreen(renderRet162);return true}
+function seenRet162(){const a=A();a.ret162=td();try{save()}catch(_){}}
+function goRet162(){const T=RETX&&RETX.T;RETX=null;seenRet162();try{toWorld()}catch(_){}
+  if(!(T&&T.step)){try{window.HZcampana124&&HZcampana124()}catch(_){}return}
+  try{if(window.HZnext)HZnext()}catch(_){}
+  /* like «Vamos (X)» in La Campaña: once the route is set, X on the map starts the walk */
+  setTimeout(()=>{try{if(typeof mode!=="undefined"&&mode==="world"&&st&&st.nav){const k=ty=>document.dispatchEvent(new KeyboardEvent(ty,{key:"x",code:"KeyX",bubbles:true}));k("keydown");setTimeout(()=>k("keyup"),60)}}catch(_){}},250)}
+function hookX162(){try{const x0=window.HZx;if(!x0||x0.__r162)return;const w=function(){if(document.getElementById("ret162")&&RETX){goRet162();return}return x0.apply(this,arguments)};w.__r162=1;window.HZx=w}catch(_){}}
+document.addEventListener("keydown",e=>{try{if(!RETX||!document.getElementById("ret162")||(e.key||"").toLowerCase()!=="x"||e.repeat)return;e.preventDefault();e.stopPropagation();goRet162()}catch(_){}},true);
+function renderRet162(){const R=RETX;if(!R)return toWorld();const T=R.T,sp=T&&T.step,anyV=R.ph.some(p=>p.voiced);
+  view.innerHTML=`<div class="stack e108 ai118" id="ret162"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">⏪ La última vez… <span class="small">· last time</span></h1><button class="btn sm" id="retx162" data-back aria-label="Luego · Back">◀ Luego</button></div>
+  <div class="win stack hz-nogl"><p style="margin:0"><b>Emily:</b> <span lang="es">¡Volviste, mi amor! Mira las frases de la última vez. Un repasito y se te quedan.</span><br><span class="small muted">You're back, love! Here are the phrases from last time. A quick review and they'll stick.</span></p>
+   ${R.ph.map(p=>`<div class="row" style="gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap"><span style="min-width:0"><span class="q108" lang="es">«${E(p.es)}»</span><br><span class="small muted">${E(p.en)}</span></span>${p.voiced?`<button class="btn sm" data-ret162="${E(p.raw)}" aria-label="Escuchar">🔊</button>`:""}</div>`).join("")}</div>
+  <div class="win stack hz-nogl">${sp?`<div>🗺 <b>Día ${T.day}${T.part?" · Parte "+(T.part===1?1:2):""}:</b> <span lang="es">te toca ${E(sp.ic)} ${E(sp.es)}.</span> <span class="small muted">· next up: ${E(sp.en)}</span></div>`:`<div>🗺 <b>Día ${T?T.day:1}:</b> <span lang="es">ya lo hiciste. Abre La Campaña cuando quieras.</span> <span class="small muted">· today's day is done; open the campaign any time.</span></div>`}
+   <button class="btn gold wide" id="retgo162">🧭 ${sp?"Vamos":"Abrir La Campaña"} (X)</button>${anyV?`<button class="btn wide" id="retall162">▶ Escuchar las tres <span class="small">· play all three</span></button>`:""}</div></div>`;
+  const pl=a=>{try{window.HZplaySeq&&HZplaySeq(a)}catch(_){}};
+  document.getElementById("retx162").onclick=()=>{RETX=null;seenRet162();toWorld()};document.getElementById("retgo162").onclick=goRet162;
+  const al=document.getElementById("retall162");if(al)al.onclick=()=>pl(R.ph.filter(p=>p.voiced).map(p=>p.raw));
+  view.querySelectorAll("[data-ret162]").forEach(b=>b.onclick=()=>pl([b.dataset.ret162]));
+  setTimeout(()=>{try{document.getElementById("retgo162").focus()}catch(_){}},80);
+  if(!R.played&&anyV){R.played=true;setTimeout(()=>pl(R.ph.filter(p=>p.voiced).map(p=>p.raw)),350)}}
+window.HZret162=()=>({last:RET0,gap:gap162(),shown:A().ret162||null,open:!!RETX});
 
 /* ---------- the loop ---------- */
 const calm=()=>typeof mode!=="undefined"&&mode==="world"&&!(typeof dlgOpen!=="undefined"&&dlgOpen)&&!document.getElementById("stop114")&&!document.querySelector(".overlay")&&view.hidden;
@@ -294,7 +337,7 @@ function brain(){knobs();if(Date.now()-lastAct<2e4)return false;const a=A(),cd=a
   for(const x of ACTS){if(Date.now()-(cd[x.id]||0)<x.cd)continue;let s=0;try{s=x.score()}catch(_){}if(s>bs){bs=s;best=x}}
   if(!best)return false;cd[best.id]=Date.now();lastAct=Date.now();try{best.run()}catch(_){}save();return best.id==="rest"}
 window.HZbrain120=()=>({knobs:window.HZK120,dec:A().dec||[],skills:window.HZskills120?HZskills120():[],kc:window.HZkc120?HZkc120().slice(0,5):[],backlog:backlog()});
-setInterval(()=>{try{chip();if(!calm())return;if(vehicles()||milestones()||brief())return;if(brain())return;chooseMessenger();barks()}catch(e){}},2000);
+setInterval(()=>{try{chip();seen162();if(!calm()){CALM162=0;return}if(!CALM162)CALM162=Date.now();if(ret162()||vehicles()||milestones()||brief())return;if(brain())return;chooseMessenger();barks()}catch(e){}},2000);
 document.head.insertAdjacentHTML("beforeend",`<style id="ai118css">#ai118chip{cursor:pointer;margin-right:6px;white-space:nowrap}.ai118 .opt .c108{display:flex;gap:.5em;align-items:baseline;text-align:left;min-width:0}</style>`);
 window.HZ118ok=true;
 })();

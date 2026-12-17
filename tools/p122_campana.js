@@ -12,7 +12,11 @@
    Production (say aloud + self-rate) has its own memory card «cpa:<id>»; «🟡 Más o menos» is a helped success (FSRS Hard), never a lapse.
    Events: HZbus "camp125" {day,step,done} when a step or day is done (the HUD chip updates at once).
    Inside: 🗺 Mapa de Charla, 📖 story bank, 🛟 rescue kit, 📻 Radio Familia.
-   Rules: no typing, no word tiles, no mic, no device TTS, no timers, no worse outcome for a miss, Spanish-only options.
+   s162 (engagement audit, package B): 🌀 Giro de la semana on days 8-27 (step keys gbarrio / gmesa / gensayo, one kind of fun per week),
+   «🔭 Mañana: …» on the day recap (shown before the reward toasts), 🎯 Misión real first among the optional steps with a Spanish-first
+   «⏳ Todavía no / ✅ Lo hice» report (✅ = a 🖼 photo in El Director's Álbum), and .recent() / .album() / .tomorrow() for El Director.
+   Rules: no typing, no word tiles, no mic, no device TTS, no timers, Spanish-only options. A miss may cost an in-game stake (a ❤ in
+   La mesa llena, a prize not won), never learning progress, earned items, rank or FP.
    Globals for other systems: HZcampana124() opens it; HZcampana124.today(), .due(lim) (queued misses first, then FSRS R<0.9, worst first),
    .queue(id) (bring a phrase back in tomorrow's Repaso), .words(), .met(id), .revista() (opens 🎖 Revista).
    Test hook: window.HZp122_campana_test. */
@@ -116,7 +120,7 @@ const WHO={
  tari:{es:"Tari",npc:null,pic:null,emo:"🎖"},
  you:{es:"Tú",npc:null,pic:null,emo:"🙂"}};
 const usted=w=>w==="rina"||w==="baye"||w==="tachi";
-function face(w,s){s=s||44;const p=WHO[w]||WHO.you;let src=null;try{src=p.pic&&window.PIXART&&window.PIXART[p.pic]}catch(_){}
+function face(w,s){s=s||44;const p=WHO[w]||(w&&w!=="you"?{emo:"🧑🏽",bg:"#5a4632"}:WHO.you);let src=null;   /* s162: a barrio speaker (vendor, waiter) gets a neutral face, not the player's */try{src=p.pic&&window.PIXART&&window.PIXART[p.pic]}catch(_){}
   if(src)return `<img class="cpFace" alt="" src="${src}" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
   const bg=p.bg?`background:${p.bg};`:"";
   if(p.emo2)return `<span class="cpFace cpEmo cpDuo" style="${bg}width:${s}px;height:${s}px"><span style="font-size:${Math.round(s*.46)}px">${p.emo}</span><span style="font-size:${Math.round(s*.46)}px;margin-left:-${Math.round(s*.12)}px">${p.emo2}</span></span>`;
@@ -272,11 +276,107 @@ function finaleTurns(n){const t11=treeBy("t11");if(!t11)return [];const out=[];
     right:{es:byeR.es,en:byeR.en,st:""},opts:mkOpts({es:byeR.es,en:byeR.en,st:""},wrong),id:byeR.id||"t11.bye",t:"t11",L:4});
   return out}
 
+/* ---------- s162 🌀 Giro de la semana (days 8-27): one step a day whose KIND of fun changes each week, then retires ----------
+   week 2 «De vuelta en el barrio»: you take Tía Tachi and the cousins to a barrio place (a finished e108 place first, with its
+     «¡Volviste!» opener); its vendor lines come audio first, and the cousins cut in with a question (the complication).
+   week 3 «La mesa llena»: a conversation boss. Five family turns from trees you've met, one curveball, audio first, three ❤.
+     A «casi» spends a ❤ (an in-game stake only: the miss is logged and queued for Repaso exactly like anywhere else); reach the end
+     with a ❤ left and you win the table (🏆, +15 coins once a day). Lose and you may play another round or move on: the step counts.
+   week 4 «Ensayo para Italia»: one 🎖 Revista station a day (saludo, brindis, rescate, oído de mesa), GO / TODAVÍA.
+   No new voice lines: family questions, e108 beats and Revista items are all recorded already. No chance. */
+const GST={gbarrio:"barrio",gmesa:"mesa",gensayo:"ensayo"};   /* the step key names the week's kind, so the day list reads differently each week */
+const GIRO={barrio:{es:"De vuelta en el barrio",en:"Back in the barrio"},mesa:{es:"La mesa llena",en:"The full table"},ensayo:{es:"Ensayo para Italia",en:"Rehearsal for Italy"}};
+function giroKind(n){if(n<8||n>27)return null;const w=weekOf(n);return w===2?"barrio":w===3?"mesa":w===4?"ensayo":null}
+const PLACE162=[["kiosco","ct_kiosco"],["bazurto","ct_bazurto"],["bovedas","ct_bovedas"],["plaza","ct_sdomingo"],["lancha","ct_muelle"]];
+/* short place names (the e108 titles are scene titles such as «Mangos en Bazurto»): [name, «a/al …», English] */
+const PLN162={kiosco:["El kiosco de arepas","al kiosco de arepas","to the arepa stand"],bazurto:["Bazurto","a Bazurto","to Bazurto"],bovedas:["Las Bóvedas","a Las Bóvedas","to Las Bóvedas"],plaza:["La plaza de Santo Domingo","a la plaza de Santo Domingo","to Santo Domingo square"],lancha:["El muelle","al muelle","to the pier"]};
+const d108g=()=>{try{return window.HZd108?window.HZd108():null}catch(_){return null}};
+const done108g=()=>{try{return (window.HZs108&&window.HZs108().done)||{}}catch(_){return {}}};
+const okBeat162=b=>!!(b&&b.say&&!b.has&&(b.ch||[]).some(c=>c.ok&&c.say));
+/* the place for a week-2 day: finished places first (a real revisit), rotating by day */
+function giroPlace(n){const D0=d108g();if(!D0||!D0.enc)return null;const dn=done108g();
+  const L=PLACE162.filter(([k])=>D0.enc[k]&&(D0.enc[k].beats||[]).filter(okBeat162).length>=2);if(!L.length)return null;
+  const fin=L.filter(([k])=>dn[k]),pool=fin.length?fin:L,x=pool[Math.max(0,n-8)%pool.length];
+  const nm=PLN162[x[0]]||[D0.enc[x[0]].title||x[0],"a "+(D0.enc[x[0]].title||x[0]),"there"];return {k:x[0],b:x[1],title:nm[0],to:nm[1],en:nm[2],rep:!!dn[x[0]]}}
+function beatTurn162(k,i,b,D0){const oks=b.ch.filter(c=>c.ok&&c.say),right={es:clean(oks[0].say),en:"",st:""},same=x=>oks.some(o=>NORM(clean(o.say))===NORM(x));
+  let wrong=b.ch.filter(c=>!c.ok&&c.say).map(c=>({es:clean(c.say),en:""})).filter(x=>!same(x.es));
+  if(wrong.length<2){const more=[];Object.keys(D0.enc).forEach(k2=>{if(k2!==k)(D0.enc[k2].beats||[]).forEach(b2=>(b2.ch||[]).forEach(c=>{if(c.ok&&c.say)more.push({es:clean(c.say),en:""})}))});
+    sh(more).forEach(x=>{if(wrong.length<2&&!same(x.es)&&!wrong.some(w=>NORM(w.es)===NORM(x.es)))wrong.push(x)})}
+  return {kind:"g",who:b.who||"",es:b.say,en:"",nar:"",right,opts:mkOpts(right,wrong.slice(0,2)),id:"g162:"+k+":"+i,t:null,L:2,g162:1}}
+/* family questions from trees already met, least answered first, one per speaker first */
+function famTurns162(n,whos,max,salt){const d=D(),c=S(),cand=[];if(!d)return [];
+  d.trees.forEach(t=>{if(t.day>n)return;t.questions.forEach((q,i)=>{if(isNar(q.es)||!WHO[q.who]||q.who==="you"||(whos&&whos.indexOf(q.who)<0))return;
+    const tu=qTurn(Object.assign({},q,{_t:t.id,_i:i}),n);cand.push({tu,seen:c.ok[tu.id]||0,v:has(q.es)?0:1,h:(i*7+t.day*13+n*11+(salt||0)*5)%17})})});
+  cand.sort((a,b)=>a.seen-b.seen||a.v-b.v||a.h-b.h);const out=[],spk={};
+  for(const k of cand){if(out.length>=max)break;if(spk[k.tu.who]||out.some(o=>o.id===k.tu.id))continue;spk[k.tu.who]=1;out.push(k.tu)}
+  for(const k of cand){if(out.length>=max)break;if(!out.some(o=>o.id===k.tu.id))out.push(k.tu)}
+  return out}
+function giroBuild(n,salt){const k=giroKind(n),G0={k,hp:3,max:3,ok:0,n:0,place:null,st:null,op:null,turns:[]};let T=[];
+  if(k==="barrio"){const D0=d108g(),plc=giroPlace(n);G0.place=plc;
+    if(plc){const E0=D0.enc[plc.k];E0.beats.forEach((b,i)=>{if(okBeat162(b)&&T.length<3)T.push(beatTurn162(plc.k,i,b,D0))});
+      try{if(plc.rep&&typeof MEM112!=="undefined"&&MEM112[plc.k]){const m=MEM112[plc.k](window.HZs108());if(m&&m.say)G0.op={who:m.who,say:m.say,en:m.en||""}}}catch(_){}}
+    const fam=famTurns162(n,["cousins","tachi"],T.length?1:3,salt);
+    fam.forEach(x=>{x.nar=`De repente, ${whoName(x.who).replace(/^Los /,"los ")} ${pl(x.who)?"te preguntan":"te pregunta"} algo.`;x.nen="Suddenly, they ask you something."});
+    T.splice(Math.min(2,T.length),0,...fam)}
+  else if(k==="mesa"){T=famTurns162(n,null,4,salt);const met=(D()?D().trees:[]).filter(t=>t.day<=n&&t.curveballs.length);
+    if(met.length){const t=met[(n+(salt||0))%met.length],j=(n+(salt||0))%t.curveballs.length;T.splice(Math.min(2,T.length),0,cbTurn(Object.assign({},t.curveballs[j],{_t:t.id}),n,j))}}
+  else if(k==="ensayo"){const V=revistaBuild();if(V&&V.st.length){const s0=V.st[Math.max(0,n-22)%V.st.length];G0.st={k:s0.k,es:s0.es,en:s0.en};T=s0.items.slice(0,5)}}
+  G0.turns=T.slice(0,5).map(x=>Object.assign(x,{g162:1,aud:has(x.es)}));return G0}
+const hearts162=G0=>"❤".repeat(Math.max(0,G0.hp))+"🤍".repeat(Math.max(0,G0.max-G0.hp));
+function giroIntro162(G0){const pl=G0.place;
+  if(G0.k==="barrio")return [`Tía Tachi y los primos quieren conocer el barrio, y hoy los llevas tú ${pl?E(pl.to):"a dar una vuelta"}. Ellos no saben qué decir: te toca a ti.`,
+    `Aunt Tachi and the cousins want to see the barrio, and today you take them ${pl?E(pl.en):"around"}. They don't know what to say, so it's on you.`];
+  if(G0.k==="mesa")return ["Hoy está toda la familia en la mesa y todos te hablan. Tienes tres ❤: cada «casi» te cuesta uno. Si llegas al final con uno, ganas la mesa.",
+    "The whole family is at the table and everyone talks to you. You have three ❤; each miss costs one. Reach the end with one left and you win the table."];
+  return [`Una estación de la Revista: «${E(G0.st?G0.st.es:"")}». Sin reloj y sin nota: solo para ver cómo vas antes del viaje.`,`One Revista station: “${E(G0.st?G0.st.en:"")}”. No timer, no grade: a quick check before the trip.`]}
+function renderGiroIntro(){const n=CP.day,G0=CP.g,M=GIRO[G0.k],it=giroIntro162(G0);
+  let h=head(`🌀 ${E(M.es)} · Día ${n}`)+`<div class="win stack hz-nogl">${G0.k==="ensayo"?art(n):""}<div class="lbl">🌀 Giro de la semana <span class="small muted">· this week's twist: ${E(M.en)}</span></div>
+   <div lang="es">${it[0]}</div><div class="small muted">${it[1]}</div>`;
+  if(G0.op)h+=`<div class="small muted">${G0.place?E(G0.place.title):""} · te reconocen · they remember you</div>`+sayLine(G0.op.who,G0.op.say,G0.op.en,{gloss:true});
+  if(G0.k==="mesa")h+=`<div class="pix" style="font-size:18px" aria-label="tres corazones">${hearts162(G0)}</div>`;
+  h+=`<div class="small muted">Escucha primero: el texto sale con 👁. · Listen first; 👁 shows the text.</div><button class="btn gold wide" data-cp="gstart">▶ ¡Vamos! <span class="small">· let's go</span></button></div></div>`;
+  view.innerHTML=h;wire();if(G0.op&&!G0.opP){G0.opP=1;play([G0.op.say])}}
+function giroEnd162(){CP.ph="gend";const n=CP.day,G0=CP.g,c=S(),R=DR(n);
+  if(G0.k==="mesa"&&G0.hp>0&&!G0.paid){G0.paid=1;c.trof162=(c.trof162||0)+1;if(!R.g162w){R.g162w=TD();G0.coins=15;st.cash=(st.cash||0)+15;try{updHud()}catch(_){}}try{save()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}
+  return render()}
+function renderGiroEnd(){const n=CP.day,G0=CP.g,M=GIRO[G0.k],c=S();
+  let h=head(`🌀 ${E(M.es)} · ✅`)+`<div class="win stack hz-nogl" style="text-align:center">`;
+  const tally=`<div class="small">${G0.ok} de ${G0.n} bien a la primera. <span class="muted">${G0.ok} of ${G0.n} right first time.</span></div>`;
+  if(G0.k==="mesa"){if(G0.hp>0)h+=`<div class="cpBig pix">🏆</div><div class="pix" style="font-size:16px">¡Ganaste la mesa!</div><div class="small">La familia aplaude. ${hearts162(G0)} <span class="muted">· The family applauds.</span></div>${tally}<div class="small muted">🏆 ×${c.trof162||1}${G0.coins?` · 🪙 +${G0.coins}`:""}</div>`;
+    else h+=`<div class="cpBig pix">🍽</div><div class="pix" style="font-size:16px">Esta vez ganó la mesa</div>${tally}<div class="small">Lo que se te escapó vuelve mañana en Repaso. ¿Otra ronda? <span class="muted">· What slipped by comes back tomorrow in Repaso. Another round?</span></div><button class="btn wide" data-cp="gagain">🔁 Otra ronda <span class="small">· another round</span></button>`}
+  else if(G0.k==="ensayo"){const go=G0.n>0&&G0.ok/G0.n>=.8;h+=`<div class="cpBig pix">${go?"✅":"⏳"}</div><div class="pix" style="font-size:16px">«${E(G0.st?G0.st.es:"")}»: ${go?"¡listo!":"todavía no"}</div>${tally}
+    <div class="small">${go?"Esta parte ya la tienes para Italia. <span class=\"muted\">· This part is ready for Italy.</span>":"Esas frases vuelven en Repaso. Mañana te toca otra estación. <span class=\"muted\">· Those lines come back in Repaso; tomorrow brings another station.</span>"}</div>`}
+  else h+=`<div class="cpBig pix">🏘</div><div class="pix" style="font-size:16px">¡Tía Tachi y los primos quedaron encantados!</div>${tally}<div class="small muted">${G0.place?E(G0.place.title)+" · ":""}Aunt Tachi and the cousins loved it.</div>`;
+  view.innerHTML=h+`<button class="btn gold wide" data-cp="gdone">Seguir ▶</button></div></div>`;wire()}
+
+/* ---------- s162 «Mañana: …»: tomorrow seeded on the day recap, before the reward lands ---------- */
+const ttlEs=t=>String(t||"").replace(/\s*\([^)]*\)\s*/g," ").trim(),ttlEn=t=>((String(t||"").match(/\(([^)]*)\)/)||[])[1]||ttlEs(t));
+function callLine162(m){const w=caller(m),wk=weekOf(m);
+  if(w==="baye")return wk>=4?["📞 Baye te llama antes de Florencia.","Baye calls before Florence."]:["📞 Baye te llama desde el Líbano.","Baye calls you from Lebanon."];
+  if(w==="rina")return wk>=2?[`📞 La ${RINA.es} te llama desde la Florida.`,`${RINA.en} calls you from Florida.`]:[`📞 La ${RINA.es} te llama.`,`${RINA.en} calls you.`];
+  if(w==="tachi")return ["📞 Tía Tachi te llama desde la Florida.","Aunt Tachi calls from Florida."];
+  return ["📞 Los primos te llaman desde la Florida.","The cousins call from Florida."]}
+function tomorrow162(n){const m=n+1,r=dayRec(m);if(n>=30||!r)return null;const w=weekOf(m),out=[];
+  if(w!==weekOf(n))out.push([`📅 Empieza la semana ${w}: «${WK[w].es}».`,`Week ${w} starts: “${WK[w].en}”.`]);
+  if(m===28)out.push(["🥂 El brindis con Baye en Florencia.","The toast with Baye in Florence."]);
+  const g=giroKind(m);if(g&&g!==giroKind(n))out.push([`🌀 Giro nuevo: «${GIRO[g].es}».`,`New twist: “${GIRO[g].en}”.`]);
+  const tn=r.tree!=="all"&&treeBy(r.tree);if(tn&&tn.day===m)out.push([`🌳 Charla nueva: «${ttlEs(tn.title)}».`,`New talk: “${ttlEn(tn.title)}”.`]);
+  if(m>=3&&(m===3||caller(m)!==caller(n)))out.push(callLine162(m));
+  if(!out.length){if(m>=3)out.push(callLine162(m));else{const t=treeOf(m);out.push([`🌳 Sigue la charla: «${ttlEs(t&&t.title)}».`,`The talk goes on: “${ttlEn(t&&t.title)}”.`])}}
+  let story=null;for(const id of storiesOf(m)){let before=false;for(let k=1;k<m&&!before;k++)before=storiesOf(k).indexOf(id)>=0;const so=storyObj(id);if(!before&&so){story={es:ttlEs(so.title),en:ttlEn(so.title)};break}}
+  return {m,lines:out.slice(0,2),set:[WK[w].set,WK[w].sen],story}}
+function teaser162(n){const R=DR(n);if(!R.done)return "";
+  if(n>=30)return `<div class="cpTease no76"><div class="small" lang="es"><b>🔭 Mañana:</b> el barrio sigue, sin reloj: tus rangos, los jefes Sin red y las casas que se abren después del brindis. <span class="muted">· Tomorrow the barrio keeps going, no clock: your ranks, the Sin red bosses and the houses that open after the toast.</span></div></div>`;
+  const T=tomorrow162(n);if(!T)return "";
+  return `<div class="cpTease no76"><div class="lbl">🔭 Mañana: Día ${T.m} <span class="small muted">· ${E(T.set[0])}</span></div>${T.lines.map(l=>`<div class="small" lang="es">${E(l[0])} <span class="muted">· ${E(l[1])}</span></div>`).join("")}
+   ${T.story?`<div class="cpSil"><span class="ic" aria-hidden="true"><span>📖</span></span><span class="small">Historia nueva: <b>«${E(T.story.es)}»</b> <span class="muted">· new story</span></span></div>`:""}</div>`}
+
 /* ---------- steps ---------- */
 const STEP={
  repaso:{ic:"🔁",es:"Repaso",en:"Review: what's due today"},oido:{ic:"👂",es:"Oído y yo",en:"Ear training"},
  escucha:{ic:"🎧",es:"Escucha",en:"Listen"},frases:{ic:"🎯",es:"Frases nuevas",en:"New phrases"},arbol:{ic:"🌳",es:"Árbol",en:"Conversation tree"},
  historia:{ic:"📖",es:"Tu historia",en:"Your story"},llamada:{ic:"📞",es:"Llamada",en:"Phone call"},finale:{ic:"🥂",es:"El brindis y la despedida",en:"The toast and the goodbye"},
+ gbarrio:{ic:"🌀",es:"De vuelta en el barrio",en:"Twist: back in the barrio"},gmesa:{ic:"🌀",es:"La mesa llena",en:"Twist: the full table"},gensayo:{ic:"🌀",es:"Ensayo para Italia",en:"Twist: rehearsal for Italy"},
  tarjeta:{ic:"💌",es:"Tarjeta de Emily",en:"Emily's practice card",opt:true},minimo:{ic:"⚡",es:"Día mínimo",en:"Busy-day version",opt:true},mision:{ic:"🎯",es:"Misión real",en:"Real-world mission",opt:true}};
 /* s125 order: 🔁 Repaso first (from day 2, only when something is due); days 1-3 teach the cards BEFORE Escucha so the listening is
    understood (still no production on those days); 👂 Oído y yo right after Escucha in week 1. */
@@ -284,8 +384,8 @@ function stepsFor(n){const r=dayRec(n);if(!r)return [];const a=[],pt=partOf(n);i
   if((n>=2||pt===2)&&(stepDone(n,"repaso")||repasoPlan(n).length))a.push("repaso");
   if(n<=3)a.push("frases","escucha");else a.push("escucha","frases");
   if(weekOf(n)===1&&pt!==2&&oidoItems(n).length)a.splice(a.indexOf("escucha")+1,0,"oido");
-  a.push("arbol");if(storiesOf(n).length)a.push("historia");if(n>=3)a.push("llamada");if(n>=28)a.push("finale");
-  a.push("tarjeta");if(r.mission_due)a.push("mision");return a}
+  a.push("arbol");if(giroKind(n))a.push("g"+giroKind(n));if(storiesOf(n).length)a.push("historia");if(n>=3)a.push("llamada");if(n>=28)a.push("finale");
+  if(r.mission_due)a.push("mision");a.push("tarjeta");return a}   /* s162: 🌀 Giro right after the Árbol (days 8-27); 🎯 Misión real is the first optional step on its day */
 const core=n=>stepsFor(n).filter(s=>!STEP[s].opt);
 const stepDone=(n,s)=>!!DR(n).st[s];
 const nextStep=n=>stepsFor(n).find(s=>!stepDone(n,s)&&!STEP[s].opt)||null;
@@ -296,6 +396,7 @@ function locOf(n,s){const w=weekOf(n),t=treeOf(n),mw=mainWho(t);
   if(w===4)return null;
   const who=x=>{if(x==="rina")return {b:"ct_casa",place:"🏠 Casa de la familia"};const p=WHO[x];return p&&p.npc&&x!=="baye"?{npc:p.npc,place:p.es}:null};
   if(s==="escucha"||s==="arbol")return who(mw);
+  if(GST[s]){const g=GST[s];if(g==="mesa")return who("rina");if(g==="barrio"){const pl=giroPlace(n);return pl&&pl.b?{b:pl.b,place:pl.title}:null}return null}
   if(s==="frases"||s==="tarjeta")return {npc:"boone",place:"Emily"};if(s==="historia")return {npc:"torres",place:"Fredo"};return null}
 function locOK(l){if(!l)return null;try{if(typeof navTarget==="function"&&!navTarget(l))return null}catch(_){}return l}
 
@@ -505,7 +606,10 @@ function css(){try{if(typeof document==="undefined"||!document.head||document.ge
 #cp124chip{font-weight:700}
 .cp124 .cpBig{font-size:34px;line-height:1.1}.cp124 .cpMiss{text-align:left;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04)}.cp124 .cpMiss s{opacity:.6}
 .cp124 .cpGo{color:#7bd389;font-weight:700}.cp124 .cpNot{color:#f4c542;font-weight:700}.cp124 .cpPromise{border-left:3px solid #f4c542;padding-left:10px}
-body.cp124on #hudNext,body.cp124on #obj72{display:none!important}`;document.head.appendChild(s)}catch(_){}}
+body.cp124on #hudNext,body.cp124on #obj72{display:none!important}
+.cp124 .cpTease{text-align:left;border-left:3px solid #f4c542;padding:4px 10px;background:rgba(244,197,66,.07);border-radius:6px;display:flex;flex-direction:column;gap:2px}
+.cp124 .cpSil{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.25);border:1px dashed rgba(244,197,66,.45);align-self:flex-start}
+.cp124 .cpSil .ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#c9a46a;font-size:20px}.cp124 .cpSil .ic>span{filter:brightness(0)}`;document.head.appendChild(s)}catch(_){}}
 
 /* ---------- render helpers ---------- */
 const enOn=()=>{if(CP.showEn)return true;try{return !!(document.body&&document.body.classList&&document.body.classList.contains("hz-showen"))}catch(_){return false}};
@@ -561,6 +665,7 @@ function openStep(n,s){stopRadio();startCourse();CP.day=n;CP.step=s;CP.i=0;CP.go
   if(s==="arbol"){CP.turns=treeTurns(n);CP.ph="turn"}
   if(s==="llamada"){CP.turns=callTurns(n);CP.ph="ring"}
   if(s==="finale"){CP.turns=finaleTurns(n);CP.ph="turn"}
+  if(GST[s]){CP.g=giroBuild(n);CP.turns=CP.g.turns;CP.ph="gintro"}
   if(s==="historia"){const sc=storySched(n);CP.sto={ids:sc.map(x=>x.id),vers:sc.map(x=>x.ver),k:0,ph:"read",i:0,ver:sc.length?sc[0].ver:verOf(n)}}
   CP.scr="step";render()}
 /* s125: every finished step emits HZbus "camp125" and refreshes the HUD Día chip at once */
@@ -580,7 +685,8 @@ function renderOffer(){const n=CP.day;
   view.innerHTML=head(`💌 Día ${n}${dayTag(n)} · casi listo`)+`<div class="win stack hz-nogl" style="text-align:center"><div class="cpSay" style="justify-content:center">${face("emily",64)}</div>
    <div class="pix" style="font-size:15px">💌 ¿Practicas con Emily?</div>
    <div class="small muted">Diez minutos con la Emily de verdad, con la tarjeta de hoy. Es opcional. · Ten minutes with the real Emily and today's card. Optional.</div>
-   <div class="row" style="gap:6px;justify-content:center"><button class="btn gold" data-cp="offeryes">Sí</button><button class="btn" data-cp="offerno">Más tarde<span class="p130g hz-b b" aria-hidden="true">B</span></button></div></div></div>`;wire()}
+   <div class="row" style="gap:6px;justify-content:center"><button class="btn gold" data-cp="offeryes">Sí</button><button class="btn" data-cp="offerno">Más tarde<span class="p130g hz-b b" aria-hidden="true">B</span></button></div>
+   ${stepsFor(n).indexOf("mision")>=0&&!stepDone(n,"mision")&&!((S().mis[weekOf(n)]||{}).r==="done")?`<button class="btn wide" data-cp="open" data-v="mision">🎯 Misión real de la semana <span class="small">· this week's real-world mission</span></button>`:""}</div></div>`;wire()}
 
 /* ---------- ✏️ Mis datos: pick, never type ---------- */
 function renderDatos(){const m=ME();
@@ -716,13 +822,13 @@ function rateChk(v){const K=CP.chk,q=K&&K.q[K.i];if(!q||K.got==null||K.rate!=nul
   K.i++;K.got=null;K.rate=null;K.played=false;K.eye=false;CP.showEn=false;K.t0=Date.now();render()}
 
 /* ---------- 🌳 Árbol / 📞 Llamada / 🥂 finale: turns ---------- */
-function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)return s==="minimo"?minDone(n):finishStep();
-  const call=s==="llamada",fin=s==="finale",cw=call?caller(n):null;
+function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)return s==="minimo"?minDone(n):GST[s]?giroEnd162():finishStep();
+  const call=s==="llamada",fin=s==="finale",cw=call?caller(n):null,gi=!!GST[s]&&CP.g;
   if(call&&CP.ph==="ring"){view.innerHTML=head(`📞 Llamada · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}<div class="cpSay" style="justify-content:center">${face(cw,64)}</div>
     <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye calls before you meet in Florence.":"Baye calls from Lebanon; the family joins the call."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
     <button class="btn gold wide" data-cp="answer">📞 Contestar</button></div></div>`;return wire()}
-  const title=call?`📞 ${E(whoName(t.who&&t.who!=="you"&&WHO[t.who]?t.who:cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
-  const hide=call&&!CP.eye&&has(t.es)&&CP.got==null;
+  const title=call?`📞 ${E(whoName(t.who&&t.who!=="you"&&WHO[t.who]?t.who:cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:gi?`🌀 ${E(GIRO[gi.k].es)} · <span class="small">${CP.i+1}/${T.length}</span>${gi.k==="mesa"?` · <span aria-label="corazones">${hearts162(gi)}</span>`:""}`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
+  const hide=(call||(gi&&t.aud))&&!CP.eye&&has(t.es)&&CP.got==null;
   let h=head(title)+`<div class="win stack hz-nogl">${fin&&CP.i===0?art(n):""}`;
   if(t.nar)h+=`<div class="nar108 small">(${E(t.nar)})${t.nen?` <span class="muted">${E(t.nen)}</span>`:""}</div>`;
   if(t.ask)h+=`<div class="lbl">↩ Ahora te toca: pregúntale algo a ${E(whoName(t.who))}. <span class="small muted">Your turn: ask something back.</span></div>`;
@@ -730,17 +836,18 @@ function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)retur
   if(t.es&&call&&!has(t.es))h+=`<div class="small muted">🔇 Sin audio todavía: aquí va el texto · no recording yet, so the text shows</div>`;
   if(CP.res)h+=`<div class="win stack" style="background:rgba(80,160,255,.08)"><div class="small">🛟 Tú: «${E(disp(CP.res.es))}»</div><div class="small">${E(whoName(t.who))} ${pl(t.who)?"lo repiten":"lo repite"} más despacio${CP.res.pic?(pl(t.who)?" y te lo muestran":" y te lo muestra"):""}. ¡Así se hace: pedir ayuda también es hablar! <span class="muted">They repeat it slower. Asking for help is speaking too.</span></div></div>`;
   if(CP.got==null){
-    const needSay=sayAloud(n)&&!t.noSay&&!CP.rev;
+    const needSay=sayAloud(n)&&!t.noSay&&!t.g162&&!CP.rev;   /* s162: the Giro is a listening round: no say gate */
     if(needSay)h+=`<div class="pix" style="font-size:15px">💭 Dilo en voz alta</div><div class="small muted">Say your answer out loud first; then see the options.</div><button class="btn gold wide" data-cp="reveal">👁 Ya lo dije · ver opciones</button>`;
     else h+=(silent(n)?`<div class="small muted">Escoge la respuesta que encaja. · Pick the reply that fits.</div>`:"")+opts(t.opts);
     h+=`<div class="row" style="gap:6px;flex-wrap:wrap">${t.es&&has(t.es)?`<button class="btn sm" data-cp="say" data-v="${E(t.es)}">🔁 Otra vez</button>`:""}${hide?`<button class="btn sm" data-cp="eye">👁 Ver texto</button>`:""}<button class="btn sm" data-cp="rescue">🛟 Rescate</button></div>`}
   else{const r=t.right;
     h+=`<div class="you108"><div class="row" style="gap:8px;align-items:center">${face("you",32)}<span class="q108" lang="es">«${E(disp(r.es))}»</span>${spk(r.es)}</div>${r.st?`<div class="small muted">(${E(r.st)})</div>`:""}<div class="small muted">${E(disp(r.en))}</div></div>`;
     h+=CP.got?`<div class="small">✔ ¡Eso! ${E(whoName(t.who))} ${pl(t.who)?"sonríen":"sonríe"}.</div>`:`<div class="small">Casi. ${E(whoName(t.who))} ${pl(t.who)?"te ayudan":"te ayuda"} con la frase y la charla sigue igual. <span class="muted">Close: they help you with the line; the talk goes on the same.</span></div>`;
+    if(gi&&gi.k==="mesa"&&!CP.got)h+=`<div class="small">💔 −1 ❤ · ${hearts162(gi)}${gi.hp<=0?` · Se acabaron los ❤: esta ronda la gana la mesa. <span class="muted">Out of ❤: the table takes this round.</span>`:""}</div>`;
     if(t.q)h+=`<div class="small muted hz-nogl">ℹ ${E(t.q)}</div>`;
     if(t.noSay&&sayAloud(n))h+=`<div class="small muted">Esta frase llega más adelante: por ahora solo reconócela. <span class="hz-nogl">· This line comes later; recognize it for now.</span></div>`;
     if(t.story&&storyObj(t.story))h+=`<div class="small muted">📖 Aquí cabe tu historia: «${E(storyObj(t.story).title.replace(/\s*\([^)]*\)/g,""))}». · Your story fits here.</div>`;
-    if(sayAloud(n)&&!t.noSay&&CP.rate==null)h+=rateRow();else h+=`<button class="btn gold wide" data-cp="next">Seguir ▶</button>`}
+    if(sayAloud(n)&&!t.noSay&&!t.g162&&CP.rate==null)h+=rateRow();else h+=`<button class="btn gold wide" data-cp="next">Seguir ▶</button>`}
   view.innerHTML=h+`</div></div>`;wire();
   if(CP.got==null&&!CP.res&&t.es&&!CP.played){CP.played=true;play([t.es])}}
 function pickTurn(i){const t=CP.turns[CP.i];if(!t||CP.got!=null)return;const o=t.opts[i];if(!o)return;const ok=!!o.ok,n=CP.day,p=ph(t.id);
@@ -750,11 +857,12 @@ function pickTurn(i){const t=CP.turns[CP.i];if(!t||CP.got!=null)return;const o=t
   report(t.id,t.L||weekOf(n),ok,kind,3,pillarOf(t,p),t.right.es,Date.now()-CP.t0,false);
   if(ok&&kind!=="recent"&&!nw)own(t.id);const c=S();c.ok[t.id]=(c.ok[t.id]||0)+(ok?1:0);
   if(t.t){const tr=c.tr[t.t]=c.tr[t.t]||{q:{},said:0,n:0};tr.n++;if(ok&&t.kind==="q")tr.q[t.qi]=1;if(ok&&t.kind==="ab")tr.ab=1}
+  if(GST[CP.step]&&CP.g){const G0=CP.g;G0.n++;if(ok)G0.ok++;else if(G0.k==="mesa")G0.hp=Math.max(0,G0.hp-1)}   /* s162: a ❤ is an in-game stake only; the miss is logged and queued as usual */
   CP.got=ok;CP.tally.n++;if(ok)CP.tally.ok++;try{ok?sfx.ok(1):sfx.tap()}catch(_){}try{gainXP(2)}catch(_){}   /* s128: same XP on a miss */try{save()}catch(_){}render()}
 function rateTurn(v){const t=CP.turns[CP.i];if(!t||CP.got==null||CP.rate!=null)return;v=+v;CP.rate=v;const c=S();
   report("cpa:"+t.id,t.L||weekOf(CP.day),v>=1,v===1?"help":"prod",1,"flujo",t.right.es,null,true);   /* its own production card; 🟡 = Hard */
   if(v===2){if(!minNew(ph(t.id)?t.id:null))own(t.id);if(t.t){const tr=c.tr[t.t]=c.tr[t.t]||{q:{},said:0,n:0};tr.said++}}try{save()}catch(_){}nextTurn()}
-function nextTurn(){CP.i++;CP.got=null;CP.rev=false;CP.eye=false;CP.res=null;CP.rate=null;CP.played=false;CP.t0=Date.now();render()}
+function nextTurn(){CP.i++;if(GST[CP.step]&&CP.g&&CP.g.k==="mesa"&&CP.g.hp<=0)CP.i=CP.turns.length;CP.got=null;CP.rev=false;CP.eye=false;CP.res=null;CP.rate=null;CP.played=false;CP.t0=Date.now();render()}
 function rescue(){const t=CP.turns[CP.i];const kit=(D()&&D().rescue_kit)||[];if(!kit.length)return;
   const reg=usted(t&&t.who)?"usted":"tú";const fit=kit.filter(r=>r.reg===reg||r.reg==="tú/usted");const r=fit[CP.rkit++%fit.length]||kit[0];
   const c=S();c.res++;DR(CP.day).res++;c.kit[r.id]=(c.kit[r.id]||0)+1;CP.res={es:r.es,id:r.id,pic:!!(t&&t.es&&pic(t.es))};CP.eye=true;CP.rev=CP.rev||false;
@@ -806,13 +914,21 @@ function renderMision(){const n=CP.day,w=weekOf(n),m=(D().missions||{})[w]||"",c
     const q=qs[Q.k];if(!q)return finishStep();
     view.innerHTML=head(`🎯 Misión real · ${Q.k+1}/3`)+`<div class="win stack hz-nogl"><div class="lbl">${q[0]}</div><div class="small muted">${q[1]}</div>
      <div class="opts">${q[2].map((o,i)=>`<button class="opt" data-cp="mq" data-v="${E(o[0])}"><span class="k">${"ABCDE"[i]}</span><span class="c108 mq" lang="es">${E(o[1])}</span></button>`).join("")}</div></div></div>`;return wire()}
-  view.innerHTML=head(`🎯 Misión real · Semana ${w}`)+`<div class="win stack hz-nogl"><div class="small">${E(cardTxt(m))}</div>
-   <div class="small muted">Sé honesto: esto es para ti, no para el juego. No pasa nada si todavía no. · Be honest; nothing bad happens if not yet.</div>
+  /* s162: Spanish first; two pad-only answers. «Lo hice» puts a 🖼 photo in the Álbum; «Todavía no» earns nothing and costs nothing. The focus starts on «Todavía no» so a stray A never claims it */
+  view.innerHTML=head(`🎯 Misión real · Semana ${w}`)+`<div class="win stack hz-nogl"><div lang="es">${E(MIS162[w]||"")}</div><div class="small muted">${E(cardTxt(m))}</div>
+   <div class="small" lang="es">Sé honesto: esto es para ti, no para el juego. «Todavía no» no te quita nada. <span class="muted">· Be honest; this is for you, not the game. «Not yet» costs nothing.</span></div>
    ${rec?`<div class="small">Último reporte: ${rec.r==="done"?"✅ Lo hice":rec.r==="half"?"🟡 A medias":"⏳ Todavía no"} (${E(rec.d)})</div>`:""}
-   <div class="rate"><button class="btn" data-cp="mis" data-v="done">✅ Lo hice</button><button class="btn" data-cp="mis" data-v="half">🟡 A medias</button><button class="btn" data-cp="mis" data-v="not">⏳ Todavía no</button></div></div></div>`;wire()}
-function setMision(v){const w=weekOf(CP.day),c=S();c.mis[w]={r:v,d:TD()};try{save()}catch(_){}
-  if(v==="done"){try{gainXP(25)}catch(_){}try{confetti()}catch(_){}}
-  if(v==="not"){CP.scr="home";return render()}CP.mq={k:0,pool:misPool(CP.day)};render()}
+   <div class="rate"><button class="btn" data-cp="mis" data-v="not" data-focus>⏳ Todavía no</button><button class="btn" data-cp="mis" data-v="done">✅ Lo hice</button></div>
+   <div class="small muted" lang="es">✅ Lo hice = una foto nueva en tu Álbum de recuerdos y tres preguntas rápidas. <span>· A new photo in your memory album, then three quick questions.</span></div></div></div>`;wire()}
+const MIS162={1:"Saluda de verdad, en español, a la señorita Rina o a Tía Tachi (en persona, por llamada o por mensaje): un saludo, una pregunta tratándola de usted y una pregunta de vuelta. Fíjate en lo que te contesta.",
+ 2:"Ten una charla de 3 minutos en español con alguien de la familia (por llamada o de visita). Devuelve la pregunta por lo menos tres veces. Cuenta tus rescates.",
+ 3:"En una llamada, cuéntale a Tía Tachi o a un primo una de tus historias («Cómo conocí a Emily» o «Por qué aprendo español») y contéstale una pregunta que te haga.",
+ 4:"En Italia: háblale a Baye en español (un saludo, las gracias y un brindis), y en una comida aguanta 10 minutos sin inglés. Emily lleva la cuenta."};
+function setMision(v){const w=weekOf(CP.day),c=S(),was=c.mis[w];c.mis[w]=Object.assign({},was&&was.aar?{aar:was.aar}:{},{r:v,d:TD()});
+  if(v==="done"){c.alb=c.alb||[];if(!c.alb.some(a=>a.w===w)){c.alb.push({w,d:TD()});try{toast("🖼 Foto nueva en tu Álbum de recuerdos · a new photo in your album")}catch(_){}}
+    if(!(was&&was.r==="done")){try{gainXP(25)}catch(_){}try{confetti()}catch(_){}}}
+  try{save()}catch(_){}
+  if(v==="not"){try{toast("⏳ Sin afán: la misión sigue aquí toda la semana · no rush, it stays open all week")}catch(_){}CP.scr="home";return render()}CP.mq={k:0,pool:misPool(CP.day)};render()}
 function misAnswer(v){const Q=CP.mq,c=S(),w=weekOf(CP.day);if(!Q)return;const a=c.mis[w].aar=c.mis[w].aar||{};v=String(v);
   if(Q.k===0)a.kit=v;if(Q.k===1){a.miss=v;if(v.indexOf("p:")===0){const id=v.slice(2);if(ph(id))c.queue[id]=TD()}}if(Q.k===2)a.und=v;
   Q.k++;try{save()}catch(_){}if(Q.k>=3){CP.mq=null;return finishStep()}render()}
@@ -822,19 +938,21 @@ function dayDone(n){const R=DR(n),pt=partOf(n);if(pt===3){CP.scr="recap";return 
   const p1=pt===1,first=!R.done;if(!p1)R.done=TD();const c=S();
   if(!p1&&R.min&&core(n).every(x=>R.st[x])){R.min=false;R.full=TD()}   /* s129: the full day played after a ⚡ Día mínimo upgrades it */
   const xp=p1?20:first?(n===1?20:40):10,coins=p1?10:first?(n===1?10:20):0;   /* Day 1 pays half in each part */
-  if(first||p1){try{gainXP(xp)}catch(_){}if(coins){st.cash=(st.cash||0)+coins;try{updHud()}catch(_){}}if(!p1){try{window.HZsuerte123&&HZsuerte123.freeTicket()}catch(_){}try{confetti()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}}
   R.rec={met:R.min?0:NP(n).length+LP(n).length,min:!!R.min,owned:Object.keys(c.own).length,xp,coins,sown:R.sown.length,first:first&&!p1};
   if(p1){R.p1=TD();R.p1s=SESS152;R.st1=R.st;R.st={};R.offered=0}   /* Parte 1 done: Parte 2 starts with a clean step list in the next session */
-  try{save()}catch(_){}if(!p1)try{window.HZbus&&HZbus.emit("cp124day",{day:n,first})}catch(_){}emit125(n,p1?"part1":"day",!p1);CP.scr="recap";render()}
+  try{save()}catch(_){}
+  /* s162: the recap (with «Mañana: …») is on screen before the reward toasts and confetti land */
+  CP.scr="recap";render();
+  if(first||p1){try{gainXP(xp)}catch(_){}if(coins){st.cash=(st.cash||0)+coins;try{updHud()}catch(_){}}if(!p1){try{window.HZsuerte123&&HZsuerte123.freeTicket()}catch(_){}try{confetti()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}try{save()}catch(_){}}
+  if(!p1)try{window.HZbus&&HZbus.emit("cp124day",{day:n,first})}catch(_){}emit125(n,p1?"part1":"day",!p1)}
 function renderRecap(){const n=CP.day,R=DR(n),pt=partOf(n),r=R.rec||{met:NP(n).length+LP(n).length,owned:Object.keys(S().own).length,xp:0,coins:0,sown:R.sown.length};
   const fin=n===30,wk=((D()&&D().weeks)||[])[weekOf(n)-1]||{},log=R.log||[],ok=log.filter(x=>x.ok).length,miss=log.filter(x=>!x.ok).slice(0,8),res=R.res||0;
-  view.innerHTML=head(`📋 Informe del día ${n}${R.p1&&!R.done?" · Parte 1":R.p1&&n===1?" · Parte 2":""} · ${fin?"¡Lo lograste!":"¡Listo!"}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}
-   ${fin?`<div class="pix" style="font-size:16px">🥂 ¡Por la familia!</div><div class="small">Treinta días. Hablaste con Rina, Tachi, los primos y Baye. Ahora, a la mesa de verdad. <span class="muted">Thirty days; now the real table.</span></div>${promise()}`:""}
+  view.innerHTML=head(`📋 Informe del día ${n}${R.p1&&!R.done?" · Parte 1":R.p1&&n===1?" · Parte 2":""} · ${fin?"¡Lo lograste!":"¡Listo!"}`)+`<div class="win stack hz-nogl" style="text-align:center">${teaser162(n)||art(n)}
+   ${fin?`<div class="pix" style="font-size:16px">🥂 ¡Por la familia!</div><div class="small">Treinta días. Hablaste con Rina, Tachi, los primos y Baye. Ahora, a la mesa de verdad. <span class="muted">Thirty days; now the real table.</span></div>`:""}
    ${R.min?`<div class="pix cpMin" style="font-size:15px">⚡ Día mínimo ✓</div><div class="small" lang="es">El día completo sigue abierto cuando quieras. <span class="muted">The full day is still open whenever you want.</span></div>`:""}
-   <div><div class="cpBig pix">🌱 ${r.sown}</div><div class="small">sembradas hoy · planted today</div></div>
-   <div class="small muted">⭐ ${r.owned} tuyas · owned${r.coins?` · 🪙 +${r.coins}`:""}${r.first?" · 🎟 boleto gratis":""}</div></div>
+   <div class="row" style="justify-content:center;align-items:center;gap:10px;flex-wrap:wrap"><div class="cpBig pix">🌱 ${r.sown}</div><div class="small" style="text-align:left">sembradas hoy · planted today<br><span class="muted">⭐ ${r.owned} tuyas · owned${r.coins?` · 🪙 +${r.coins}`:""}${r.first?" · 🎟 boleto gratis":""}</span></div></div></div>
    <div class="win stack hz-nogl">
-    ${wk.goal_es?`<div><div class="lbl">🎯 Objetivo</div><div class="small" lang="es">${E(wk.goal_es)}</div><div class="small muted">${E(wk.goal||"")}</div></div>`:""}
+    ${wk.goal_es?`<div class="no76"><div class="lbl">🎯 Objetivo</div><div class="small" lang="es">${E(wk.goal_es)}</div><div class="small muted">${E(wk.goal||"")}</div></div>`:""}
     <div><div class="lbl">✅ Resultado</div><div class="small">${log.length?`${ok} de ${log.length} bien a la primera. <span class="muted">${ok} of ${log.length} right on the first try.</span>`:"Hoy fue de oír. · Today was for listening."}</div>
      <div class="small">${res?`🛟 Pediste ayuda ${res} ${res===1?"vez":"veces"}: ¡bien hecho! Pedir ayuda también es hablar. <span class="muted">Asking for help is a skill, not a miss.</span>`:"🛟 Hoy no usaste el kit. Úsalo sin miedo: también es hablar. <span class=\"muted\">The rescue kit is a skill; use it freely.</span>"}</div></div>
     ${miss.length?`<div><div class="lbl">🔊 Para oír otra vez</div>${miss.map(x=>`<div class="cpMiss small"><div lang="es">${x.pk?`<s>${E(disp(x.pk))}</s> → `:""}<b>«${E(disp(x.es))}»</b> ${spk(x.es)}</div>${x.fam?`<div class="muted" lang="es">${x.who?E(whoName(x.who))+": ":""}«${E(disp(x.fam))}» ${spk(x.fam)}</div>`:""}</div>`).join("")}</div>`:""}
@@ -940,6 +1058,7 @@ function render(){css();if(CP.scr!=="radio")stopRadio();
   if(CP.scr==="map")return renderMap();if(CP.scr==="bank")return renderBank();if(CP.scr==="kit")return renderKit();if(CP.scr==="radio")return renderRadio();
   if(CP.scr==="story")return renderHistoria();if(CP.scr==="revista")return renderRevista();
   const s=CP.step;if(s==="escucha")return renderEscucha();if(s==="frases")return renderFrases();if(s==="repaso"||s==="oido")return renderChk();if(s==="minimo")return CP.ph==="chk"?renderChk():renderTurns();if(s==="historia")return renderHistoria();
+  if(GST[s])return CP.ph==="gintro"?renderGiroIntro():CP.ph==="gend"?renderGiroEnd():renderTurns();
   if(s==="tarjeta")return renderTarjeta();if(s==="mision")return renderMision();return renderTurns()}
 function toWorldSafe(){stopRadio();try{toWorld()}catch(_){}}
 function act(a,v){try{sfx.tap()}catch(_){}
@@ -986,6 +1105,9 @@ function act(a,v){try{sfx.tap()}catch(_){}
   case "rskip":{const R=CP.radio;if(RT){clearTimeout(RT);RT=null}R.i=(R.i+1)%Math.max(1,R.L.length);R.k=0;if(R.on)radioTick();return renderRadio()}
   case "story":CP.scr="story";CP.step=null;CP.sto={ids:[v],vers:[verOf(curDay())],k:0,ph:"read",i:0,ver:verOf(curDay())};return render();
   case "italia":return openStep(CP.day,nextStep(CP.day)||"arbol");
+  case "gstart":if(!CP.g||!CP.turns.length)return finishStep();CP.ph="turn";CP.i=0;CP.got=null;CP.played=false;CP.t0=Date.now();return render();
+  case "gagain":{const G1=giroBuild(CP.day,(CP.g&&CP.g.salt||0)+1);G1.salt=(CP.g&&CP.g.salt||0)+1;CP.g=G1;CP.turns=G1.turns;CP.ph="turn";CP.i=0;CP.got=null;CP.rev=false;CP.eye=false;CP.res=null;CP.rate=null;CP.played=false;CP.t0=Date.now();return render()}
+  case "gdone":return finishStep();
   }}
 function hudSync(){try{if(typeof document==="undefined"||!document.body||!document.body.classList)return;
   document.body.classList.toggle("cp124on",typeof mode!=="undefined"&&mode==="screen"&&!!(view&&view.querySelector&&view.querySelector("#cpRoot")))}catch(_){}}   /* no stray «Siguiente paso» while a campaign screen is open */
@@ -1048,6 +1170,14 @@ window.HZcampana124.revista=function(){startCourse();CP.day=curDay();openScreenS
 window.HZcampana124.words=function(){const c=S();return Object.keys(c.seen).filter(ph).map(id=>ph(id).es)};
 window.HZcampana124.met=id=>!!S().seen[id];
 window.HZcampana124.open=open;
+/* s162 for El Director's «La última vez…» card: the phrases met most recently (before today), voiced and say-phrases first */
+window.HZcampana124.recent=function(k){const c=S(),t=TD();
+  const L=Object.keys(c.seen).filter(id=>okP(id)&&c.seen[id]<t).map(id=>({id,d:c.seen[id],v:has(ph(id).es)?1:0,s:isSay(id)?1:0}))
+    .sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.v-a.v)||(b.s-a.s)||(a.id<b.id?-1:1));
+  return L.slice(0,k||3).map(x=>{const p=ph(x.id);return {id:x.id,es:disp(p.es),en:disp(p.en),raw:p.es,voiced:!!x.v,d:x.d}})};
+/* s162 🖼 Álbum: one photo per week whose Misión real was done for real */
+window.HZcampana124.album=function(){return (S().alb||[]).map(a=>({w:a.w,d:a.d,es:"Misión real · semana "+a.w,en:"Real-world mission · week "+a.w}))};
+window.HZcampana124.tomorrow=n=>tomorrow162(n||curDay());
 
 /* ---------- register: first in the El Parche list ---------- */
 window.HZparcheMods=window.HZparcheMods||[];
@@ -1057,5 +1187,6 @@ window.HZp122_campana_test={CP,S,act,open,openStep,render,stepsFor,core,treeTurn
   pending,go,arrive,mapPins,mastery,radioLines,radioTick,stopRadio,locOf,caller,WHO,RINA,hookArrivals,chipUpd,
   partOf,kindOf,later,laterDay:laterDay152,D1P1,newSession(){SESS152+="n";return SESS152},
   tripOf,batches,NP,fillText,disp,blank,ME,calDay,hudSync,renderOffer,
-  LP,isSay,dueIds,repasoPlan,buildRepaso,oidoItems,mkQ,cueFor,distract,storySched,revistaBuild,openRevista,emit125,rateChk,DR,goBtn,goX,hookX};
+  LP,isSay,dueIds,repasoPlan,buildRepaso,oidoItems,mkQ,cueFor,distract,storySched,revistaBuild,openRevista,emit125,rateChk,DR,goBtn,goX,hookX,
+  giroKind,giroBuild,giroPlace,tomorrow162,teaser162,MIS162,GIRO};
 })();
