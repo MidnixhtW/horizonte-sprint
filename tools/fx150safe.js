@@ -13,7 +13,7 @@
    RELEASE is the one constant to bump each ship.
    Usage: node tools/fx150safe.js [page.html] */
 const fs = require('fs');
-const RELEASE = 's145';
+const RELEASE = 's146';
 
 /* nested defaults for old or partial saves: key -> object of defaults. Only fills what is missing (never overwrites). */
 const DEFAULTS = {
