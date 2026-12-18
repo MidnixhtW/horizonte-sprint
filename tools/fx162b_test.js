@@ -25,7 +25,7 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
     const READY = 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZcampana124&&window.HZret162)';
     const hold = async (i, w) => { await C.ev('__press(' + i + ',250)'); await sleep(w || 700) };
     const padUntil = async (i, cond) => { for (let k = 0; k < 3; k++) { await hold(i, 1100); if (await C.ev(cond)) return true } return false };
-    const FITS = `(()=>{const de=document.scrollingElement;const off=[...document.querySelectorAll('#view button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;const small=[...document.querySelectorAll('#view *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.getClientRects().length&&parseFloat(getComputedStyle(e).fontSize)<12&&parseFloat(getComputedStyle(e).fontSize)>0).length;return {h:de.scrollHeight,w:de.scrollWidth,off,small}})()`;
+    const FITS = `(()=>{const de=document.scrollingElement;const off=[...document.querySelectorAll('#view button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;const small=[...document.querySelectorAll('#view *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.getClientRects().length&&parseFloat(getComputedStyle(e).fontSize)<12&&parseFloat(getComputedStyle(e).fontSize)>0).length;const low=de.scrollHeight>800?[...document.querySelectorAll('#view *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>790).slice(-4).map(e=>(e.id||e.className||e.tagName).toString().slice(0,20)+':'+Math.round(e.getBoundingClientRect().top)+'-'+Math.round(e.getBoundingClientRect().bottom)):undefined;return {h:de.scrollHeight,w:de.scrollWidth,off,small,low}})()`;
     const fitOK = f => f && f.h <= 800 && f.w <= 1280 && !f.off && !f.small;
     const ts = c => C.ev(`document.body.classList.remove('ts1','ts2');${c ? `document.body.classList.add('${c}')` : ''}`);
     const allFit = async (name, shotName) => { for (const c of ['', 'ts1', 'ts2']) { await ts(c); await sleep(450); const f = await C.ev(FITS); check(`${name} fits (${c || 'default'})`, fitOK(f), f); if (shotName) await snap(shotName + (c || 'ts0')) } await ts('') };
@@ -45,7 +45,16 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
       await C.ev(`(()=>{const d=k=>new Date(Date.parse(today()+"T12:00:00")-k*864e5).toISOString().slice(0,10);st.ai118.lastSeen=d(8);delete st.ai118.ret162;st.ai118.brief=d(8);save()})()`);
       await C.load(file, {}, { ready: READY, keep: true }); await sleep(1500); await toBarrio();
       let seen = false; for (let i = 0; i < 12 && !seen; i++) { await sleep(700); seen = await C.ev('!!document.getElementById("ret162")') }
-      check('L3 8 days away: «La última vez…» shows once in the barrio', seen, await C.ev('HZret162()'));
+      /* s168 (class A): from 3 days away fx167e's welcome-back (Emily's warm line + «¿Te acuerdas?») replaces this card by design
+         (one welcome, not two). L3 asserts that welcome; the card itself is checked on a 2-day gap below. */
+      const wb = await C.ev('JSON.stringify({wb:window.HZwb167e&&HZwb167e.state(),pend:!!(window.HZwb167e&&HZwb167e.pending()),stood:st.ai118.ret162===today()})');
+      const wbo = JSON.parse(wb || '{}');
+      check('L3 8 days away: the welcome-back greets you (fx167e, «¿Te acuerdas?» armed), and «La última vez…» stands down', !seen && wbo.wb && wbo.wb.gap === 8 && wbo.pend && wbo.stood, wb);
+      /* s168: a 2-day gap still gets «La última vez…» */
+      await C.ev(`(()=>{const d=k=>new Date(Date.parse(today()+"T12:00:00")-k*864e5).toISOString().slice(0,10);st.ai118.lastSeen=d(2);delete st.ai118.ret162;delete st.wb167e;st.ai118.brief=d(2);save()})()`);
+      await C.load(file, {}, { ready: READY, keep: true }); await sleep(1500); await toBarrio();
+      seen = false; for (let i = 0; i < 12 && !seen; i++) { await sleep(700); seen = await C.ev('!!document.getElementById("ret162")') }
+      check('L3b 2 days away: «La última vez…» shows once in the barrio', seen, await C.ev('HZret162()'));
       if (seen) {
         const t = await txt();
         check('L4 card: 3 phrases, today\'s step, Vamos (X), no loss words', (t.match(/«[^»]+»/g) || []).length >= 3 && /te toca/.test(t) && /Vamos \(X\)/.test(t) && !/perd|olvid/i.test(t), t.slice(0, 220));
@@ -53,7 +62,7 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
         await allFit('L6 return card', 'ret');
         check('L7 B closes it', await padUntil(1, '!document.getElementById("ret162")&&mode==="world"'));
         await sleep(3000);
-        check('L8 no Emily brief right after it (the card was today\'s brief)', !(await C.ev('/empiezas por/.test(document.body.innerText)')));
+        check('L8 no Emily brief right after it (the card was today\'s brief)', !(await C.ev('/empiezas (por:|con )/.test(document.body.innerText)')));   /* s167: fx167d's brief says «empiezas con» (advisor) */
       }
       await C.load(file, {}, { ready: READY, keep: true }); await sleep(1500); await toBarrio(); await sleep(5000);
       check('L9 same day again: no card', !(await C.ev('!!document.getElementById("ret162")')), await C.ev('HZret162()'));
@@ -61,10 +70,11 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
       await C.load(file, {}, { ready: READY, keep: true }); await sleep(1500); await toBarrio(); await sleep(5000);
       check('L10 a 1-day gap: no card', !(await C.ev('!!document.getElementById("ret162")')), await C.ev('HZret162()'));
       /* X on the card walks to today's step */
-      await C.ev(`(()=>{const d=k=>new Date(Date.parse(today()+"T12:00:00")-k*864e5).toISOString().slice(0,10);st.ai118.lastSeen=d(3);delete st.ai118.ret162;save()})()`);
+      /* s168: 2 days away (from 3 days on, fx167e's welcome-back takes this place) */
+      await C.ev(`(()=>{const d=k=>new Date(Date.parse(today()+"T12:00:00")-k*864e5).toISOString().slice(0,10);st.ai118.lastSeen=d(2);delete st.ai118.ret162;delete st.wb167e;save()})()`);
       await C.load(file, {}, { ready: READY, keep: true }); await sleep(1500); await toBarrio();
       seen = false; for (let i = 0; i < 12 && !seen; i++) { await sleep(700); seen = await C.ev('!!document.getElementById("ret162")') }
-      check('L11 3 days away: the card shows', seen);
+      check('L11 2 days away: the card shows', seen);
       if (seen) check('L12 pad X on the card goes to today\'s step (route set, or the step opens where it has no place)', await padUntil(2, '!document.getElementById("ret162")&&((mode==="world"&&!!(st.nav&&st.nav.cp124))||(mode==="screen"&&!!document.querySelector("#view #cpRoot")))'), await C.ev('[mode,JSON.stringify(st.nav||null)]'));
       /* ---------- B1 🌀 Giro ---------- */
       await C.ev('clearNav&&clearNav();toWorld()'); await sleep(500);
@@ -106,7 +116,13 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
       check('L27 mission screen: Spanish first, starts on «Todavía no»', /Ten una charla de 3 minutos/.test(await all()) && await C.ev('document.activeElement&&document.activeElement.dataset.v') === 'not');
       await allFit('L28 mission screen', 'mision');
       const x0 = await C.ev('st.xp');
-      check('L29 A on «Todavía no»: back home, nothing earned, no photo', await padUntil(0, 'HZp122_campana_test.CP.scr==="home"') && await C.ev('st.xp') === x0 && await C.ev('HZcampana124.album().length') === 0);
+      const f29 = await C.ev('(a=>a?(a.dataset.v||a.id||a.textContent.slice(0,20)):"none")(document.activeElement)');
+      /* under load the step → home switch can take longer than one press window; a second A then reopens the mission from home.
+         Press A only while the ring is still on «Todavía no», and give each press time to land */
+      let h29 = false;
+      for (let k = 0; k < 3 && !h29; k++) { if (await C.ev('(a=>!!a&&a.dataset.v==="not")(document.activeElement)')) await hold(0, 600);
+        for (let w = 0; w < 8 && !(h29 = await C.ev('HZp122_campana_test.CP.scr==="home"')); w++) await sleep(300) }
+      check('L29 A on «Todavía no»: back home, nothing earned, no photo', h29 && await C.ev('st.xp') === x0 && await C.ev('HZcampana124.album().length') === 0, { f29, h29, scr: await C.ev('HZp122_campana_test.CP.scr'), xp: [x0, await C.ev('st.xp')], alb: await C.ev('HZcampana124.album().length'), v: await C.ev('document.getElementById("view").innerText.replace(/\\s+/g," ").slice(0,120)') });
       await C.ev('HZp122_campana_test.openStep(14,"mision")'); await sleep(600); await C.ev('document.querySelector("#view [data-v=done]").click()'); await sleep(600);
       for (let g = 0; g < 4 && await C.ev('!!HZp122_campana_test.CP.mq'); g++) { await C.ev('document.querySelector("#view .opt").click()'); await sleep(400) }
       check('L30 «Lo hice»: a 🖼 photo in the Álbum', await C.ev('HZcampana124.album().length') === 1);

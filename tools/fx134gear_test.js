@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const root = path.join(__dirname, '..');
 const rt = fs.readFileSync(path.join(__dirname, 'fx134gear_rt.js'), 'utf8');
 const shRt = fs.readFileSync(path.join(__dirname, 'fx132shop_rt.js'), 'utf8');
-const pagePath = path.join(root, 'cur/emp.html');
+const pagePath = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'cur/emp.html');   /* s167: optional page argument */
 let checks = 0; const ok = (c, m) => { assert(c, m); checks++; };
 const eq = (a, b, m) => { assert.strictEqual(JSON.stringify(a), JSON.stringify(b), m); checks++; };
 
@@ -28,12 +28,26 @@ function swapBlock(s, id, file) {
     s = s.replace('<meta name="fx134gear" content="applied">\n', '');
     for (const [id, f] of [['fx129p', 'fx129p_rt.js'], ['fx132spice', 'fx132spice_rt.js'], ['fx132shop', 'fx132shop_rt.js'], ['fx132pets', 'fx132pets_rt.js'], ['fx133up', 'fx133up_rt.js']]) s = swapBlock(s, id, f);
     ok(!s.includes('<script id="fx134gear">'), 'stripped');
+    /* s167 (class A): fx134gear's anchors are dependency checks at its own place in build79. A later step that deliberately rewrote an
+       anchored line (fx163a: «no worse outcome» damage via HZdmg163a) makes the in-memory re-apply on the finished page fail although
+       the build is fine. For each such line: assert the rewritten form still has what fx134gear needs, then re-apply without it. */
+    const LATER167 = [['else if(b.atk){const dmg=Math.max(1,Math.round((b.atk+1-gf.def)', 'fx163a', ['else if(b.atk&&!b.safe){const dmg=', '(b.atk+1-gf.def)']]];
+    const held167 = [];
+    for (const [a, by, still] of LATER167) {
+      const i = ANCHORS.indexOf(a); if (i < 0 || s.includes(a)) continue;
+      for (const t of still) ok(s.split(t).length === 2, 'rewritten by ' + by + ' and still exactly once: ' + t);
+      held167.push([i, a]);
+    }
+    for (const [i] of held167.slice().reverse()) ANCHORS.splice(i, 1);
+    try {
     const out = patch(s, rt);
+    if (held167.length) console.log('s167: ' + held167.length + ' anchor(s) rewritten by a later step, checked in their new form');
     ok(out.includes('<script id="fx134gear">') && out.includes('<meta name="fx134gear" content="applied">'), 'injected');
     for (const id of ['fx129p', 'fx130pad', 'fx132spice', 'fx132shop', 'fx132pets', 'fx133up']) ok(out.lastIndexOf('<script id="fx134gear">') > out.lastIndexOf('<script id="' + id + '">'), 'after ' + id);
     assert.throws(() => patch(out, rt), /already applied/); checks++;
-    assert.throws(() => patch(s.replace('<script id="fx133up">', '<script id="fx133upX">'), rt), /anchor count 0/); checks++;
+    assert.throws(() => patch(s.replace('<script id="fx133up">', '<script id="fx133upX">'), rt), /anchor count 0 \(want 1\) for <script id="fx133up">/); checks++;   /* s167: the right anchor */
     assert.throws(() => patch(s, rt + '\nMath.random()'), /Math\.random/); checks++;
+    } finally { for (const [i, a] of held167) ANCHORS.splice(i, 0, a); }   /* s167 */
     console.log('patch ok:', ANCHORS.length, 'anchors, each exactly once; refuses twice, without fx133up, with Math.random');
     s = null;
   } else console.log('no cur/emp.html: anchor check skipped');

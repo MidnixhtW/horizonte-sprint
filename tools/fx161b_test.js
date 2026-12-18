@@ -54,7 +54,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await C.ev('drl=null;toWorld()'); await sleep(500);
       await C.ev(`startBattle({mode:"wild",title:"T",items:ITEMS.filter(i=>i.kind!=="r").slice(40,48),requeue:false,atk:6,foe:{n:"El Simulacro",seed:9177,col:"#DC2626",boss:false}})`); await sleep(2500);
       await C.ev(`(()=>{const q=battle.q||(battle.queue&&battle.queue[battle.i]);const opts=[...document.querySelectorAll('#view [data-k]')];const okk=q&&q.opts?q.opts.findIndex(o=>o.ok):-1;const b=opts.find(b=>+b.dataset.k!==okk)||opts[0];b.click()})()`); await sleep(2500);
-      const b = await C.ev(`(()=>{const w=document.querySelector('#view .expl');return {sub:w?w.querySelectorAll('.s161b').length:0,t:w&&w.innerText.slice(0,300)}})()`);
+      /* s165: fx164a replaced the battle's long .expl with a short Spanish «why» box whose English is an en154 sub-line */
+      const b = await C.ev(`(()=>{const w=document.querySelector('#view .expl')||document.querySelector('#view .why');return {sub:w?w.querySelectorAll('.s161b,.en154').length:0,t:w&&w.innerText.slice(0,300),es:!!w&&/^(No es esa|¡|Era|Bien|Eso)/.test(w.innerText.trim())}})()`);
       check('L4 battle answer box is Spanish first with English sub-lines', b.sub >= 1 && !/Why “/.test(b.t), b);
       await fits('L5 battle (wrong pick, explanation)');
       /* 4. HUD goal, closed building, Lock-in card */
@@ -64,7 +65,9 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L6 next goal and closed building line Spanish first (English gloss kept)', /^Te faltan 25 aciertos/.test(G[0][0]) && /^Cerrado por ahora\. Abre en el rango 5/.test(G[1]) && /^Closed for now/.test(G[2] || ''), G);
       await C.ev('openScreen(renderOrders)'); await sleep(2000);
       const mx = await C.ev(`(()=>{const c=document.getElementById('pdGo');const w=c&&c.closest('.win');if(!w)return '';const k=w.cloneNode(true);k.querySelectorAll('.en154,.hz-gl').forEach(e=>e.remove());return k.innerText.replace(/\\n+/g,' | ').slice(0,500)})()`);
-      check('L7 Lock-in plan card Spanish first (English only in sub-lines)', /Frases fijadas/.test(mx) && !/Green: locked|Lock in \d+ more|Power Drill: 15|misses|opens at|locked\b/.test(mx), mx);
+      /* s165: the fix plan (s164) cut the PFE Lock-in plan card from Mandados; it must stay gone, and no old Lock-in English is left on the page */
+      const mv = await C.ev(`(()=>{const v=document.getElementById('view').cloneNode(true);v.querySelectorAll('.en154,.hz-gl,[hidden],#o164').forEach(e=>e.remove());return v.innerText.replace(/\\n+/g,' | ').slice(0,800)})()`);
+      check('L7 Lock-in plan card is gone from Mandados (no old Lock-in English left)', !mx && !(await C.ev('!!document.getElementById("pdGo")&&document.getElementById("pdGo").getClientRects().length>0')) && !/Green: locked|Lock in \d+ more|Power Drill: 15/.test(mv), mv.slice(0, 200));
       check('L8 no page errors', !C.exc.length && !(await C.ev('window.HZ161berr||""')), C.exc.slice(0, 2));
     } finally { C.close() }
   }

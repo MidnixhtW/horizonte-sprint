@@ -27,12 +27,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const { launch } = require('./cdp150.js');
     const K = 'horizonteSprint1', READY = 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZfx161c)';
     const SEED = { [K]: JSON.stringify({ xp: 100, stars: {}, seen: { a: { r: 1 } }, savedAt: 1, intro: true, ftue: { done: true }, cash: 300 }) };
-    const C = await launch(9533);
+    const C = await launch(+(process.argv[3] || 9533));
     try {
       await C.load(file, SEED, { ready: READY }); await sleep(1200);
       const ts = async t => { await C.ev(`document.body.classList.remove('ts1','ts2');${t ? `document.body.classList.add('${t}')` : ''}`); await sleep(1500) };
       const fit = () => C.ev(`(()=>{const v=document.getElementById('view');const sc=[...v.querySelectorAll('*')].filter(e=>{if(!e.getClientRects().length)return false;const cs=getComputedStyle(e);return /(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2}).length;
-        const off=[...v.querySelectorAll('button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;return {h:document.scrollingElement.scrollHeight,w:document.scrollingElement.scrollWidth,sc,off}})()`);
+        const off=[...v.querySelectorAll('button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;const low=document.scrollingElement.scrollHeight>800?[...v.querySelectorAll('*')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>780&&e.children.length<3).slice(-6).map(e=>(e.id||e.className||e.tagName).toString().slice(0,18)+':'+Math.round(e.getBoundingClientRect().top)+'-'+Math.round(e.getBoundingClientRect().bottom)+':'+(e.innerText||'').slice(0,30)):undefined;return {h:document.scrollingElement.scrollHeight,w:document.scrollingElement.scrollWidth,sc,off,low,ph:typeof battle!=='undefined'&&battle?battle.phase:'-'}})()`);
       const good = m => m.h <= 800 && m.w <= 1280 && !m.sc && !m.off;
       const fits = async (n, L) => { for (const t of (L || ['', 'ts1', 'ts2'])) { await ts(t); const m = await fit(); check(`${n} fits ${t || 'default'} with no scroll`, good(m), m) } await ts('') };
       /* every item through makeQ */

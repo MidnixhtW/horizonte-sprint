@@ -24,7 +24,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
     const fits = () => C.ev(`(()=>{const de=document.scrollingElement;const off=[...document.querySelectorAll('#view button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;return {h:de.scrollHeight,w:de.scrollWidth,off}})()`);
     const fitOK = f => f.h <= 800 && f.w <= 1280 && !f.off;
     const ts = c => C.ev(`document.body.classList.remove('ts1','ts2');${c ? `document.body.classList.add('${c}')` : ''}`);
-    const playFight = async miss => { for (let i = 0; i < 40; i++) { const s = await C.ev('(()=>{const F=TZdebug.F;return !F?"end":F.locked?"locked":"q"})()'); if (s === 'end') return;
+    /* fx164a: a miss now costs vida and no longer hits the foe, so an all-miss fight ends in «Sin vida»; miss only the first two questions, then win */
+    const playFight = async miss0 => { for (let i = 0; i < 80; i++) { const miss = miss0 && i < 2; const s = await C.ev('(()=>{const F=TZdebug.F;return !F?"end":F.locked?"locked":"q"})()'); if (s === 'end') return;
       if (s === 'locked') await C.ev('(()=>{const b=document.querySelector("#tz-root [data-next]")||[...document.querySelectorAll("#tz-root button")].find(b=>/Seguir/.test(b.textContent));if(b)b.click()})()');
       else await C.ev(`(()=>{const q=TZdebug.F.q,i=q.opts.indexOf(q.ans),k=${miss ? '(i+1)%q.opts.length' : 'i'};const b=document.querySelector('#tz-root .opt[data-k="'+k+'"]');if(b)b.click()})()`); await sleep(500) } };
     try {

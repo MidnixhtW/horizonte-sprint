@@ -36,6 +36,9 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await C.load(file, {}, { ready: READY }); await sleep(1500);
       for (let i = 0; i < 8 && await C.ev('mode') !== 'world'; i++) await hold(0, 900);
       check('L1 the opening reaches the barrio', await C.ev('mode') === 'world');
+      /* s165: fx164c is honest about «from memory»: an item first seen < 20 min ago is «recent», whatever the caller says. Real cold recall
+         is an item met on an earlier day, so the test items get a first sight three days back (as a returning player's would). */
+      await C.ev('(()=>{if(!st.br90)HZbr90.ans("x:seed",1,true,"help",3);const M=st.br90;M.fs=M.fs||{};const t=Date.now()-3*864e5;["x:c1","x:c2","x:c3","x:c4","x:c5","x:c9","x:m1","x:r1","x:a1","x:h1","su:num:7"].forEach(id=>{M.fs[id]=t});save();return 1})()');
       await C.ev('HZparcheMods.find(m=>m.id==="campana").open();1'); await sleep(1200);
       const box0 = await C.ev('JSON.stringify([...document.querySelectorAll("#view button")].slice(0,6).map(b=>{const r=b.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)}))');
       await ans('x:c1', 'cold'); await sleep(250);

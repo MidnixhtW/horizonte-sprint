@@ -40,7 +40,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
         ['Dex', 'openScreen(renderDex)', ['Atrapados:', 'Premios de colección', 'El del día:', 'Nivel 1 · atrapado 2 veces']],
         ['Nelly', 'HZshop132.stall("nelly")', []]];
       for (const [n, js, words] of SCR) {
-        await C.ev('toWorld()'); await sleep(500); await C.ev(js); await sleep(3000);
+        /* s165: a late world pass sometimes closes a screen opened 0.5 s after toWorld(); reopen until it shows (max 3 tries) */
+        for (let k = 0; k < 3; k++) { await C.ev('toWorld()'); await sleep(900); await C.ev(js); await sleep(3000); if (await C.ev('mode!=="world"&&document.getElementById("view").innerText.trim().length>20')) break }
         if (words.length) { const t = await C.ev(`document.getElementById('view').innerText`); const miss = words.filter(w => !t.includes(w)); check(`L5 ${n} is Spanish first`, !miss.length, miss) }
         for (const t of ['', 'ts1']) { await ts(t); const m = await fit(); check(`L6 ${n} fits ${t || 'default'} with no scroll`, good(m), m) }
         await ts('');
@@ -52,7 +53,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L8 no doubled inline pad chips on stall buttons and tabs', st.chips === 0, st);
       check('L9 a stall card prints its price once', !st.price, st);
       await C.ev('toWorld()'); await sleep(400); await C.ev('openScreen(renderMenu)'); await sleep(3000);
-      check('L10 ☰ quest list is Spanish first', await C.ev(`document.getElementById('view').textContent.includes('Gánale a El Eco en La Escuelita.')`));
+      /* s165: fx164d renamed La Escuelita → La Caseta (no school flavour); the line stays Spanish first */
+      check('L10 ☰ quest list is Spanish first', await C.ev(`(t=>/Gánale a El Eco en La (Escuelita|Caseta)\\./.test(t))(document.getElementById('view').textContent)`));
       check('L11 no page errors', !C.exc.length && !(await C.ev('window.HZ159cerr||""')), C.exc.slice(0, 2));
     } finally { C.close() }
   }

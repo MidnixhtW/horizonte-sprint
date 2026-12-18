@@ -100,20 +100,32 @@ const K = 'horizonteSprint1';
 
     /* ===== bug: the pad walks the whole Status screen ===== */
     await C.load(file, { [K]: mkSave(), [K + '.bak']: mkSave({ xp: 9000 }), [K + '.bakday']: '2026-01-01' }, { ready: READY }); await sleep(1500);
-    await C.ev('toWorld()'); await sleep(500); await C.ev('openScreen(renderMenu)'); await sleep(900); await C.ev('document.getElementById("more48").click()'); await sleep(700);
-    await C.press(13); await sleep(200);
-    const foc = '(()=>{const a=document.activeElement;if(!a||a===document.body)return {id:"none",y:-1};const r=a.getBoundingClientRect();return {id:a.id||a.textContent.replace(/\\s+/g," ").slice(0,24),y:Math.round(r.top),h:Math.round(r.height)}})()';
-    const reached = new Set(), want = ['tipNext', 'bkp', 'v150ask', 'dirBtn', 'delSave', 'exitBtn']; let stall = 0, maxStall = 0, last = '', steps = 0, offscreen = 0;
-    for (; steps < 420 && want.some(w => !reached.has(w)); steps++) {
-      await C.press(13); await sleep(110); const f = await C.ev(foc), key = f.id + '@' + f.y;
-      if (f.id !== 'none') { reached.add(f.id); if (f.y < -2 || f.y > 800) offscreen++ }
-      if (key === last) { stall++; maxStall = Math.max(maxStall, stall) } else stall = 0; last = key;
-      if (stall >= 12) break }
-    check('B1 D-pad down passes «Otro» (tipNext) and reaches Backup, Recuperar copia, Dirigir, Empezar de nuevo and Salir', want.every(w => reached.has(w)), { steps, missing: want.filter(w => !reached.has(w)), last });
+    /* s165: the long Status screen is gone. Its controls now live in the ☰ menu's «Ajustes» and «Más» doors (fx164e1), each one screen
+       with at most one pager (LB / RB turn pages, no scrolling). The intent stays: the pad reaches every control and is never stuck. */
+    await C.ev('toWorld()'); await sleep(500); await C.ev('openScreen(renderMenu)'); await sleep(2500);
+    const foc = '(()=>{const a=document.activeElement;if(!a||a===document.body)return {id:"none",y:-1};const r=a.getBoundingClientRect();return {id:a.id||a.textContent.replace(/\\s+/g," ").slice(0,24),y:Math.round(r.top),h:Math.round(r.height),pane:(a.dataset&&a.dataset.pane164)||""}})()';
+    const reached = new Set(); let stall = 0, maxStall = 0, last = '', steps = 0, offscreen = 0, turns = 0;
+    /* steer the ring to the door with the D-pad (down/up first, then left/right) */
+    const toDoor = async p => { for (let i = 0; i < 14; i++) { const d = await C.ev(`(()=>{const a=document.activeElement,t=document.querySelector('[data-pane164="${p}"]');if(!a||!t)return -1;if(a===t)return 0;const r=a.getBoundingClientRect(),q=t.getBoundingClientRect();return q.top>r.bottom-4?13:q.bottom<r.top+4?12:q.left>r.left?15:14})()`);
+        if (d <= 0) break; await C.press(d); await sleep(180) }
+      for (let k = 0; k < 3 && await C.ev('HZmenu164.current()') !== p; k++) { await C.press(0); await sleep(1500) } return await C.ev('HZmenu164.current()') === p };
+    /* walk one pane: D-pad down through each page until the ring wraps, then RB to the next page */
+    const walk = async () => { const pages = await C.ev('(b=>{const m=b&&b.innerText.match(/(\\d+)\\s*\\/\\s*(\\d+)/);return m?+m[2]:1})(document.querySelector("#view .hz157bar"))');
+      for (let pg = 0; pg < pages; pg++) { const seenHere = new Set();
+        for (let i = 0; i < 40; i++, steps++) { await C.press(13); await sleep(150); const f = await C.ev(foc), key = f.id + '@' + f.y;
+          if (f.id !== 'none') { reached.add(f.id); if (f.y < -2 || f.y > 800) offscreen++ }
+          if (key === last) { stall++; maxStall = Math.max(maxStall, stall) } else stall = 0; last = key;
+          if (stall >= 12 || seenHere.has(key)) break; seenHere.add(key) }
+        if (pg < pages - 1) { await C.press(5); await sleep(400); turns++ } } return pages };
+    const ajOk = await toDoor('aj'); const ajPages = ajOk ? await walk() : 0;
+    for (let k = 0; k < 3 && await C.ev('HZmenu164.current()') !== 'top'; k++) { await C.press(1); await sleep(1300) }
+    const masOk = await toDoor('mas'); const masPages = masOk ? await walk() : 0;
+    const want = ['tipNext', 'bkp', 'v150ask', 'dirBtn', 'delSave', 'exitBtn'];
+    check('B1 the pad opens «Ajustes» and «Más» and reaches Backup, Recuperar copia, Dirigir, Empezar de nuevo, Salir and «Otro» (tipNext)', ajOk && masOk && want.every(w => reached.has(w)), { steps, ajPages, masPages, missing: want.filter(w => !reached.has(w)), last });
     check('B2 never stuck for more than 11 presses in a row', maxStall < 12, maxStall);
-    check('B3 the focused control is on screen as the page scrolls', offscreen === 0, offscreen);
-    check('B4 the page scrolled with focus (scrollY well past the first screen)', await C.ev('document.scrollingElement.scrollTop') > 2500, await C.ev('document.scrollingElement.scrollTop'));
-    check('B5 D-pad up walks back past the ghost too', await (async () => { let moved = false; for (let i = 0; i < 40; i++) { await C.press(12); await sleep(110) } const f = await C.ev(foc); moved = f.id !== 'exitBtn'; return moved })() === true);
+    check('B3 the focused control is always on screen', offscreen === 0, offscreen);
+    check('B4 no scrolling: the long panes page instead (one pager, RB turned it)', await C.ev('document.scrollingElement.scrollTop') === 0 && await C.ev('document.querySelectorAll("#view .hz157bar").length') <= 1 && (ajPages + masPages <= 2 || turns > 0), { top: await C.ev('document.scrollingElement.scrollTop'), turns, ajPages, masPages });
+    check('B5 D-pad up walks back too', await (async () => { const f0 = await C.ev(foc); for (let i = 0; i < 3; i++) { await C.press(12); await sleep(160) } const f = await C.ev(foc); return f.id !== 'none' && f.id + f.y !== f0.id + f0.y })() === true);
     check('Z no page exceptions in the whole run', C.exc.length === 0, C.exc.slice(0, 3));
   } finally { C.close(); if (tmp) try { fs.unlinkSync(tmp) } catch (e) { } }
   console.log('\n' + ok.length + ' ok, ' + fail.length + ' failed'); if (fail.length) { console.log(fail.join('\n')); process.exit(1) }

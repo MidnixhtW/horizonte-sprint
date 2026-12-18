@@ -63,7 +63,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await allFit('L6 Friends page');
       /* Conversación s1-s7 */
       const bad = [];
-      for (const k of ['s1', 's2', 's3', 's4', 's5', 's6', 's7']) { await C.ev(`toWorld();HZsit88("${k}")`); await sleep(900); const t = await txt(); if (!/ · /.test(t.slice(0, 400)) || /^[^·]*(You need|A blackout|You gave|You've had|Tachi's building|Baye wants|No hot water)/.test(t.slice(0, 300))) bad.push(k) }
+      /* s165: fx164d's one sub-line style keeps « · » in the DOM but hides it (Spanish line, English sub-line below), so read textContent */
+      for (const k of ['s1', 's2', 's3', 's4', 's5', 's6', 's7']) { await C.ev(`toWorld();HZsit88("${k}")`); await sleep(900); const t = await C.ev('(()=>{const v=document.getElementById("view").cloneNode(true);v.querySelectorAll("h1,.hz-gl,button").forEach(e=>e.remove());return v.textContent.replace(/\\s+/g," ").trim()})()'); if (!/ · /.test(t.slice(0, 400)) || /^[^·]*(You need|A blackout|You gave|You've had|Tachi's building|Baye wants|No hot water)/.test(t.slice(0, 300))) bad.push(k) }
       check('L7 Conversación s1-s7 intros are Spanish first', !bad.length, bad);
       /* scene question screen: Rina's call */
       await C.ev('toWorld();st.prog.taught=st.prog.taught||{};st.prog.taught.llamada=1;startScene("llamada")'); await sleep(1300);

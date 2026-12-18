@@ -21,7 +21,8 @@ const ALLOW = [
     why: 'lessons that say vosotros is Spain-only; the few wrong options that show it sit in quizzes whose correct answer is usted/ustedes' },
   { k: 'zumo', re: /Jugo, not zumo\. Zumo is Spain/, why: 'explains zumo is Spain' },
   { k: 'computadora', re: /Mexico la computadora/, why: 'explains Mexico says computadora, Colombia says computador' },
-  { k: 'parce', re: /pers==="paisa"|En Medellín «parce»|In Medellín «parce»|\["Ey, parce\."|¡Eso, parce!|¿Qué más, parce\?|no Paisa slang \(parce/,
+  /* s168: the Paisa visitor's own lines in fx167d's paisa167d table (advisor_167 row 4: he says it on purpose) */
+  { k: 'parce', re: /pers==="paisa"|En Medellín «parce»|In Medellín «parce»|\["Ey, parce\."|¡Eso, parce!|¿Qué más, parce\?|no Paisa slang \(parce|Tengo hambre, parce\. ¿Usted|"Parce, todo está carísimo:"|"¡Ey, parce, volvió!"|con este solazo, parce, hasta|PAISA167d\.forEach/,
     why: 'the labeled «Superpaisa de visita» visitor NPC speaks Paisa on purpose, and the game says parce is Medellín and the coast says «mi llave»; never a correct answer' },
 ];
 for (const a of ALLOW) if (a.k === 'senora-rina' || a.k === 'hagale' || a.todo || !a.why || !(a.re instanceof RegExp)) throw new Error('lint_banned: illegal allow entry ' + JSON.stringify(a));

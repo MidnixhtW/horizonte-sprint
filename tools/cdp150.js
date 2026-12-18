@@ -5,6 +5,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PAD = `window.__pb=Array.from({length:17},()=>({pressed:false,value:0}));window.__gp={id:'Xbox 360 Controller',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:window.__pb,timestamp:0};navigator.getGamepads=()=>[window.__gp];window.__press=async(i,ms=90)=>{__pb[i].pressed=true;__pb[i].value=1;await new Promise(r=>setTimeout(r,ms));__pb[i].pressed=false;__pb[i].value=0;await new Promise(r=>setTimeout(r,90))};`;
 async function launch(port) {
+  /* refuse a port that a stale browser still holds, so a test never attaches to someone else's page */
+  try { await fetch('http://127.0.0.1:' + port + '/json/version'); throw new Error('cdp150: port ' + port + ' is already in use by another browser; close it first') } catch (e) { if (/already in use/.test(e.message)) throw e }
   const ud = path.join(process.env.TEMP || os.tmpdir(), 'hz150' + Date.now() + '_' + port);
   const ed = spawn(EDGE, ['--headless=new', '--remote-debugging-port=' + port, '--autoplay-policy=no-user-gesture-required', '--user-data-dir=' + ud, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
   let tabs; for (let i = 0; i < 80; i++) { try { tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); if (tabs.length) break } catch (e) { } await sleep(250) }
@@ -34,7 +36,8 @@ async function launch(port) {
     const ready = opts.ready || '!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function")';
     let ok = false; for (let i = 0; i < 400 && !ok; i++) { await sleep(500); try { const r = await send('Runtime.evaluate', { expression: ready, returnByValue: true }); ok = !!(r.result && r.result.result && r.result.result.value) } catch (e) { } }
     C.loadMs = Date.now() - t0; if (!ok) throw new Error('page not ready after ' + C.loadMs + ' ms'); return C.loadMs };
-  C.close = () => { try { ws.close() } catch (e) { } try { ed.kill() } catch (e) { } /* remove the throwaway profile so test runs do not fill the disk */ const rm = n => setTimeout(() => { try { fs.rmSync(ud, { recursive: true, force: true }) } catch (e) { if (n) rm(n - 1) } }, 800); rm(5) };
+  /* close the whole browser: Browser.close over CDP, then kill the process tree (ed.kill() alone left Edge children holding the port) */
+  C.close = () => { try { ws.send(JSON.stringify({ id: ++id, method: 'Browser.close' })) } catch (e) { } try { ws.close() } catch (e) { } try { require('child_process').execSync('taskkill /PID ' + ed.pid + ' /T /F', { stdio: 'ignore' }) } catch (e) { } try { ed.kill() } catch (e) { } /* remove the throwaway profile so test runs do not fill the disk */ const rm = n => setTimeout(() => { try { fs.rmSync(ud, { recursive: true, force: true }) } catch (e) { if (n) rm(n - 1) } }, 800); rm(5) };
   return C;
 }
 module.exports = { launch, sleep };

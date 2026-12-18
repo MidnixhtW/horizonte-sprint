@@ -20,12 +20,12 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
   if (file) {
     const { launch, sleep } = require('./cdp150.js');
     const K = 'horizonteSprint1', READY = 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZ158b)';
-    const C = await launch(9502);
+    const C = await launch(+(process.argv[3] || 9502));
     try {
       await C.load(file, { [K]: JSON.stringify({ xp: 100, stars: {}, seen: { a: { r: 1 } }, savedAt: 1, intro: true, ftue: { done: true }, cash: 300 }) }, { ready: READY }); await sleep(1200);
       const calm = async () => { for (let i = 0; i < 8 && await C.ev('typeof dlgOpen!=="undefined"&&!!dlgOpen'); i++) { await C.ev('__press(0,250)'); await sleep(500) } };
       const meas = `(()=>{const de=document.scrollingElement;const sc=[...document.querySelectorAll('*')].filter(e=>{const cs=getComputedStyle(e);return /(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2&&e.getClientRects().length}).length;
-        const off=[...document.querySelectorAll('button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;return {h:de.scrollHeight,sc,off}})()`;
+        const off=[...document.querySelectorAll('button')].filter(e=>{if(!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&(r.bottom>801||r.right>1281)}).length;const v=document.getElementById('view');const low=de.scrollHeight>800&&v?[...v.querySelectorAll('.z158e1>*,.z158L>*,.z158R>*')].filter(e=>e.getClientRects().length).map(e=>(e.id||e.className||e.tagName).toString().slice(0,18)+':'+Math.round(e.getBoundingClientRect().top)+'-'+Math.round(e.getBoundingClientRect().bottom)+':'+(e.innerText||'').slice(0,30)):undefined;return {h:de.scrollHeight,sc,off,low}})()`;
       const fight = miss => `(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let g=0;g<60&&battle&&battle.active;g++){if(battle.phase==="result"){nextQ();await w(450);continue}
         const a98=[...document.querySelectorAll("#view button.a98o")];if(a98.length){(a98.find(b=>b.classList.contains("good"))||a98[0]).click();await w(450);const s=[...document.querySelectorAll("#view button")].find(b=>/^Seguir/.test(b.textContent));s&&s.click();await w(450);continue}
         if(battle.phase==="q"){const q=battle.queue[battle.i];const m=${miss ? 'battle.i%2===0' : 'false'};answer(q.opts.findIndex(o=>m?!o.ok:o.ok));await w(400);continue}
@@ -56,8 +56,9 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
       const dub = await C.ev(`(()=>{const b=document.querySelector('#view button[data-mod=dub]');return b?(b.disabled?b.textContent:'open'):'none'})()`);
       check('L8 Doblaje locked row says how it opens', dub === 'open' || /Termina un lugar/.test(dub), dub);
       /* L9 Sin red chips */
-      const sr = await C.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const b=[...document.querySelectorAll('#view button')].find(b=>/Sin red/.test(b.textContent));for(let a=b;a;a=a.parentElement)if(a.__hz157){const p=a.__hz157.pageOf(b);if(p>=0)a.__hz157.go(p)}b.click();await w(1200);document.getElementById('sr-spar').click();await w(1500);const s=document.getElementById('sr-see');s&&s.click();await w(1000);
-        const o=[...document.querySelectorAll('#view button[data-sr]')];return {input:document.body.dataset.input,n:o.length,vis:o.map(b=>getComputedStyle(b.querySelector('.k')).visibility),w:o.map(b=>Math.round(b.querySelector('.c108').getBoundingClientRect().width)),bar:(document.querySelector('#view .sr-hp i')||{style:{}}).style.width}})()`);
+      /* s165: fx164e1 opens Sin red at Parche rank 1 (Fix plan: advanced tiles by rank); this fresh save is rank 0, so lend it rank 1 for this check */
+      const sr = await C.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const S0=HZparche122.state;HZparche122.state=function(){const s=S0.apply(this,arguments);if(s&&s.rank<1)s.rank=1;return s};HZparcheHub();await w(1500);const b=[...document.querySelectorAll('#view button')].find(b=>/Sin red/.test(b.textContent));for(let a=b;a;a=a.parentElement)if(a.__hz157){const p=a.__hz157.pageOf(b);if(p>=0)a.__hz157.go(p)}b.click();await w(1200);document.getElementById('sr-spar').click();await w(1500);const s=document.getElementById('sr-see');s&&s.click();await w(1000);
+        HZparche122.state=S0;const o=[...document.querySelectorAll('#view button[data-sr]')];return {input:document.body.dataset.input,n:o.length,vis:o.map(b=>getComputedStyle(b.querySelector('.k')).visibility),w:o.map(b=>Math.round(b.querySelector('.c108').getBoundingClientRect().width)),bar:(document.querySelector('#view .sr-hp i')||{style:{}}).style.width}})()`);
       check('L9 Sin red: no face-button glyphs on the options with a pad, text keeps its width, boss bar full at the start', sr.n >= 2 && sr.vis.every(v => v === 'hidden') && sr.w.every(x => x > 300) && sr.bar === '100%', sr);
       const mic = await C.ev(`(()=>{let m=0;for(const s of document.scripts)for(const ch of s.textContent)if(ch.codePointAt(0)===0x1F399)m++;return m})()`);
       check('L10 no 🎙 left in the code but the emoji-picture key', mic === 1, mic);

@@ -31,9 +31,11 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L1 the opening reaches the barrio on A presses', await C.ev('mode') === 'world');
       /* hub */
       for (const t of ['', 'ts1', 'ts2']) { await size(t); await C.ev('toWorld();HZparcheHub();1'); await sleep(2400);
-        const m = await fit(), v = await C.ev(`(()=>{const all=[...document.querySelectorAll('#view .opts>button[data-mod]')];return {n:all.length,vis:all.filter(b=>b.getClientRects().length&&!b.closest('.hz157off')).length,bars:[...document.querySelectorAll('#view .hz157bar')].filter(b=>b.getClientRects().length).length}})()`);
+        /* s165: one pager is the rule now (fx164e1): locked advanced tiles (x164e1) are listed once by rank, so they are not counted;
+           every open module is on screen or on a page of the ONE visible pager (LB / RB), never behind a hidden bar */
+        const m = await fit(), v = await C.ev(`(()=>{const all=[...document.querySelectorAll('#view .opts>button[data-mod]')].filter(b=>!b.classList.contains('x164e1'));const pg=b=>b.classList.contains('hz157off')||!!b.closest('.hz157off');return {n:all.length,vis:all.filter(b=>b.getClientRects().length&&!pg(b)).length,paged:all.filter(pg).length,bars:[...document.querySelectorAll('#view .hz157bar')].filter(b=>b.getClientRects().length).length}})()`);
         check(`L2 Parche hub fits at ${t || 'default'}`, good(m), m);
-        if (t === 'ts2') check('L3 Larger text: every module shows at once, no pager', v.n > 6 && v.vis === v.n && !v.bars, v) }
+        if (t === 'ts2') check('L3 Larger text: every open module on screen or on a page of one visible pager, at least 3 per page', v.n > 3 && v.vis >= Math.min(3, v.n) && v.vis + v.paged === v.n && v.bars <= 1 && (v.paged === 0 || v.bars === 1), v) }
       /* pad: D-pad into the module grid, A opens a module */
       { await hold(13, 700); await hold(13, 700); await hold(13, 700); const f = await C.ev('(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.mod)||""');
         await hold(0, 1800); const root = await C.ev('(()=>{const s=document.querySelector("#view>.stack");return s?(s.id||s.className):""})()');

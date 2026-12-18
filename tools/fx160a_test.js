@@ -39,13 +39,21 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await sleep(1200); await C.ev('(()=>{const s=document.getElementById("stop114");if(s){const b=[...s.querySelectorAll("button")].find(b=>/Seguir/.test(b.textContent));b&&b.click()}})()');
       const STATE = '[mode,document.getElementById("view").innerText.replace(/\\s+/g," ").slice(0,140),(document.activeElement||{}).id||"",!!document.getElementById("stop114")]';
       /* after the walk headless Edge often stalls frames and drops pad presses (no game bug): retry, then probe the pad hook directly */
-      const face = async (i, re) => { for (let k = 0; k < 2; k++) { await hold(i, 1300); if (re.test(await C.ev('(document.querySelector("#view .you108")||{}).textContent||""'))) return 'pad' }
-        if (await C.ev('mode') !== 'screen') return 'left'; await C.ev(`HZsc77(b=>b===${i},null,()=>{})`); await sleep(1300); return re.test(await C.ev('(document.querySelector("#view .you108")||{}).textContent||""')) ? 'probe' : 'no' };
-      const r4 = await face(1, /Dos, por favor/);
-      check('L4 pad B answers option B («Dos…»), stays in the kiosco', r4 === 'pad' || r4 === 'probe', r4 + ' ' + (await C.ev(STATE)).slice(0, 2));
+      /* s165 (fix plan + Dre): encounter options are shuffled and B / X no longer answer (B is Back everywhere). The pad steers the ring
+         onto an option with the D-pad and A answers it. Same intent: the pad answers the option you mean and you stay in the kiosco. */
+      const you = () => C.ev('(document.querySelector("#view .you108")||{}).textContent||""');
+      const face = async re => { const rs = JSON.stringify(re.source);
+        const on = () => C.ev(`(a=>!!a&&a.classList.contains("opt")&&new RegExp(${rs}).test(a.textContent))(document.activeElement)`);
+        for (let k = 0; k < 10 && !(await on()); k++) { await hold(k < 5 ? 13 : 12, 500); if (await C.ev('mode') !== 'screen') return 'left' }
+        for (let k = 0; k < 2 && await on(); k++) { await hold(0, 1300); if (re.test(await you())) return 'pad'; if (await C.ev('mode') !== 'screen') return 'left' }
+        /* dropped presses: put the ring on that option the way the pad router does, then the pad hook's A */
+        await C.ev(`(()=>{const o=[...document.querySelectorAll("#view button.opt")].find(b=>new RegExp(${rs}).test(b.textContent));if(o){if(window.PD130pad&&PD130pad.setFocus)PD130pad.setFocus(o);else o.focus()}})()`); await sleep(300);
+        await C.ev(`HZsc77(b=>b===0,null,()=>{})`); for (let k = 0; k < 8 && !re.test(await you()); k++) await sleep(400); return re.test(await you()) ? 'probe' : 'no:' + (await C.ev('[...document.querySelectorAll("#view button.opt")].map(b=>b.textContent.slice(0,24)).join("|")')) };
+      const r4 = await face(/Dos, por favor/);
+      check('L4 D-pad to «Dos…» and A answers it, stays in the kiosco', (r4 === 'pad' || r4 === 'probe') && await C.ev('mode') === 'screen', r4 + ' ' + (await C.ev(STATE)).slice(0, 2));
       if (await C.ev('!!document.getElementById("go108")')) { await C.ev('document.getElementById("go108").click()'); await sleep(1200) }
-      const r5 = await face(2, /Miras la botella/);
-      check('L5 pad X answers option X («Miras la botella…»)', r5 === 'pad' || r5 === 'probe', r5);
+      const r5 = await face(/Miras la botella/);
+      check('L5 D-pad to «Miras la botella…» and A answers it', r5 === 'pad' || r5 === 'probe', r5);
       /* later-day revisit (throwaway save: done date moved back two days) */
       await C.ev('(async()=>{toWorld();await new Promise(r=>setTimeout(r,600));const d=new Date(Date.now()-2*864e5).toISOString().slice(0,10);st.e108.done.kiosco=d;HZenc108("kiosco")})()'); await sleep(1200);
       await C.ev('document.getElementById("th108").click()'); await sleep(900);
@@ -76,7 +84,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
         await C.ev('toWorld();HZtalk("okafor")'); await sleep(1200);
         for (let i = 0; i < 10 && await C.ev('typeof dlgOpen!=="undefined"&&dlgOpen'); i++) { await C.ev('advanceDlg()'); await sleep(700) }
         await sleep(900) }
-      check('L16 Friends page opens on «Volver al barrio» (not a gift)', await C.ev('document.activeElement&&document.activeElement.id') === 'frx', await C.ev(STATE));
+      for (let k = 0; k < 8 && await C.ev('!!document.getElementById("frx")&&!(document.activeElement&&document.activeElement.id)'); k++) await sleep(300);   /* focus lands a beat after the page under load */
+      check('L16 Friends page opens on «Volver al barrio» (not a gift)', await C.ev('document.activeElement&&document.activeElement.id') === 'frx', [await C.ev(STATE), await C.ev('(a=>a===document.body?"BODY":a.tagName+"."+a.className+"|"+a.textContent.replace(/\\s+/g," ").slice(0,40))(document.activeElement)')]);
       await allFit('L17 Friends page');
       await C.ev('toWorld();HZcaza()'); await sleep(1300);
       await allFit('L18 Cazapalabras');

@@ -52,7 +52,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L6 the pad reaches «Más detalles»', reached, await C.ev('document.activeElement&&(document.activeElement.id||document.activeElement.textContent.slice(0,30))'));
       if (!reached) await C.ev('document.getElementById("mdb162c").focus()');
       const SIELE = '(()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))continue;const t=(p.closest("div,span,p,b")||p).textContent;if(/SIELE/.test(n.textContent)&&!/no es el SIELE|not the SIELE/.test(t))out.push(t.slice(0,80))}return out})()';
-      check('L7 A opens «Más detalles»: Puntaje (the game\'s own scale), Etapa, Brújula, días del plan', await padUntil(0, '!!document.getElementById("mdk162c")') && await C.ev('(t=>/Puntaje Horizonte/.test(t)&&/no es el SIELE/.test(t)&&/Etapa 1 \\/ Etapa 3/.test(t)&&/Brújula/.test(t)&&/Días del plan/.test(t))(document.getElementById("view").innerText)'));
+      /* s165: the fix plan (s164) removed the second 0-1000 «Puntaje Horizonte»; the rank is the one score, so it must stay gone here too */
+      check('L7 A opens «Más detalles»: Etapa, Brújula, días del plan (no «Puntaje Horizonte»: one score only)', await padUntil(0, '!!document.getElementById("mdk162c")') && await C.ev('(t=>!/Puntaje Horizonte|\\/\\s*1000/.test(t)&&/rango/.test(t)&&/Etapa 1 \\/ Etapa 3/.test(t)&&/Brújula/.test(t)&&/Días del plan/.test(t))(document.getElementById("view").innerText)'));
       await allFit('L8 Más detalles');
       const s1 = await C.ev(SIELE);
       check('L9a «SIELE» never appears without «no es» / "not" (Más detalles)', !s1.length, s1);

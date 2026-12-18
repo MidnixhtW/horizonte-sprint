@@ -58,9 +58,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         for(let g=0;g<4;g++){const t=q('[data-t="1"]');if(!t||t.disabled){dm.push('off:'+(t&&t.textContent.trim()));break}const c0=st.cash;t.click();await w(250);if(st.cash<c0)drop++;
           for(let k=0;k<14;k++){const o=q('.opt'),ok=q('#suOk');if(!en&&[...document.querySelectorAll('#view .en154')].some(e=>/you hear|scared|clean you out|turtle|stare|taught|dishes|both ends|blocked|even know/.test(e.textContent)))en=1;
             if(ok&&/Otra partida/.test(ok.textContent)){dm.push(st.cash-c0);ok.click();await w(250);break}if(ok)ok.click();else if(o)o.click();await w(250)}}
-        return {drop,coins,dm,en,title,left:HZdmLeft160c()}})()`);
+        let win=10;try{win=Math.max.apply(null,DM_TIERS)}catch(e){}return {drop,coins,dm,en,title,win,left:HZdmLeft160c()}})()`);
       check('L7 El chance and Raspa y gana: 3 a day, every try free', luck.drop === 0 && luck.coins.length === 6 && luck.coins.slice(1, 3).every(x => /gratis/.test(x)) && luck.coins.slice(4).every(x => /gratis/.test(x)), luck.coins);
-      check('L8 Dominó con Baye: 3 prize games a day, a win pays $10, a loss costs nothing, then the prize is off', /Dominó con Baye/.test(luck.title) && luck.dm.length === 4 && luck.dm.slice(0, 3).every(d => d === 0 || d === 10) && /no le quedan/.test(luck.dm[3]) && luck.left === 0, luck);
+      /* s165: fx164f cut the ~10x earning inflation (DM_TIERS 10 -> 2): a win pays the capped tier, a loss still costs nothing */
+      check('L8 Dominó con Baye: 3 prize games a day, a win pays the capped prize, a loss costs nothing, then the prize is off', /Dominó con Baye/.test(luck.title) && luck.dm.length === 4 && luck.dm.slice(0, 3).every(d => d === 0 || (d > 0 && d <= luck.win && d === Math.max.apply(null, luck.dm.slice(0, 3)))) && /no le quedan/.test(luck.dm[3]) && luck.left === 0, luck);
       check('L9 Baye\'s taunts show an English sub-line', luck.en === 1);
       await C.ev('toWorld();HZsuerte123.open()'); await sleep(500);
       await C.ev(`[...document.querySelectorAll('#view button')].find(b=>/Dominó/.test(b.textContent)).click()`); await sleep(800);
