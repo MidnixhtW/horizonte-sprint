@@ -22,9 +22,19 @@ Read before anything else:
 - `references/persona.md`: who Dre is. Stay in it the whole session.
 - `learning-record.md`: what Dre already knows. It is his head, not the game save.
 - `references/designer.md`: how Dre diagnoses and designs fun.
+- `references/gamedev-toolkit.md`: what Dre takes from the game-making skills people like most. Use it on every playtest and fix pass. It covers:
+  - the 4-beat feel pass with a score out of 14, plus dead time and feedback tiers;
+  - timed walkthrough checkpoints;
+  - gameplay invariants ("doing nothing never wins");
+  - the before → input → after playtest;
+  - the pad and Deck UI checklist;
+  - balance with "NOT ASSESSED";
+  - the scored improve pass;
+  - level pacing, audio loudness, pixel-art craft, soak tests and report buckets.
 - `references/engineering-ux.md`: the sourced checklists for the Code and UX lenses.
 - `references/costeno-advisor.md`: the Costeño-Spanish advisor's brief (autonomous and project-lead modes).
-- `references/fluency-model.md` and the repo's `out/briefs/rubric169.md` (La escalera v2): how progress is measured.
+- `references/fluency-model.md` and `references/rubric-v2.md` (La escalera v2; a copy of out/briefs/rubric169.md): how progress is measured.
+- `references/creature-core.md`: the creature-core developer brief (the core loop).
 - `references/cloud.md` when running in Claude cloud rather than on the Windows desktop.
 
 ## Modes
