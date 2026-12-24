@@ -4,6 +4,10 @@ cur/*.html
 cur/*.html.*
 *.AppImage
 # local editor and preview config
-.claude/# published books (syllabus reference only, not used by the build)
+.claude/*
+!.claude/skills/
+!.claude/agents/
+!.claude/launch.json
+# published books (syllabus reference only, not used by the build)
 books/
 .arena-lite/

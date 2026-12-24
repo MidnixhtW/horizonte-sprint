@@ -2,7 +2,8 @@
    launch(port) -> C with C.load(file, seedObj, opts), C.ev(js), C.press(btn) (fake Xbox pad), C.exc / C.cons (exceptions, console errors since the last load), C.close() */
 const { spawn } = require('child_process'), os = require('os'), path = require('path'), fs = require('fs');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+/* HZ_BROWSER overrides the browser (Claude cloud: a Chromium path); Windows defaults to Edge, Linux to chromium */
+const EDGE = process.env.HZ_BROWSER || (process.platform === 'win32' ? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' : (['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].find(p => { try { return require('fs').existsSync(p) } catch (e) { return false } }) || 'chromium'));
 const PAD = `window.__pb=Array.from({length:17},()=>({pressed:false,value:0}));window.__gp={id:'Xbox 360 Controller',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:window.__pb,timestamp:0};navigator.getGamepads=()=>[window.__gp];window.__press=async(i,ms=90)=>{__pb[i].pressed=true;__pb[i].value=1;await new Promise(r=>setTimeout(r,ms));__pb[i].pressed=false;__pb[i].value=0;await new Promise(r=>setTimeout(r,90))};`;
 async function launch(port) {
   /* refuse a port that a stale browser still holds, so a test never attaches to someone else's page */
