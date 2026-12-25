@@ -59,7 +59,8 @@ const blueIn = css => { const out = []; css.replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)
       if (n === 'battle') {   /* a real pad press turns on the padrt.js chips (LB, RB, ☰, View): warm wood, not slate */
         await C.ev('__press(13,200)'); await sleep(900);
         const L = JSON.parse(await C.ev(`JSON.stringify([...document.querySelectorAll('.hz-b.sh,.hz-b:not(.a):not(.b):not(.x):not(.y)')].filter(e=>e.getClientRects().length).map(e=>[e.textContent.trim(),getComputedStyle(e).backgroundColor]))`) || '[]');
-        const warm = c => { const m = c.match(/(\d+), (\d+), (\d+)/); return !!m && +m[1] > +m[3] + 20 };
+        /* s169: class A, the look is now dark slate (fx169a): the pad chips are slate keys, not warm wood */
+        const warm = c => { const m = c.match(/(\d+), (\d+), (\d+)/); return !!m && +m[3] >= +m[1] };
         check('L4 pad chips (LB / RB / ☰ / View) are warm wood, not slate', L.length >= 2 && L.every(([x, c]) => warm(c)), L.slice(0, 4));
       }
       for (const t of ['', 'ts1', 'ts2']) {

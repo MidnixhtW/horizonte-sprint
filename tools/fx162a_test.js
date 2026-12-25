@@ -76,10 +76,13 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await C.ev('HZbus.emit("p122boss",{rank:1,won:true});1'); await sleep(900);
       check('L16 a second emit of the same boss win shows no banner', !(await C.ev('!!document.getElementById("fi162a")')));
       await C.ev('st.p122.rank=(st.p122.rank||0)+1;HZbus.emit("p122",{});1'); await sleep(900);
-      check('L17 a rank-up opens the banner («¡Subiste de rango!»)', /Subiste de rango/.test(await C.ev('(document.getElementById("fi162a")||{}).innerText||""')));
+      /* s172t: with La escalera v2 (fx169f) / rubric v3 (rb172a) the same banner opens for a boss Nivel and says «¡Subiste de nivel!» (no «rango» on screen) */
+      const V3 = await C.ev('!!(window.HZrub172||window.HZnv169f)'), UP = V3 ? /Subiste de nivel/ : /Subiste de rango/;
+      const t17 = await C.ev('(document.getElementById("fi162a")||{}).innerText||""');
+      check(V3 ? 'L17 (s172t) a boss-Nivel rise opens the banner («¡Subiste de nivel!», no «rango»)' : 'L17 a rank-up opens the banner («¡Subiste de rango!»)', UP.test(t17) && (!V3 || !/rango/i.test(t17)), t17.slice(0, 160));
       check('L18 pad B closes it too', await padUntil(1, '!document.getElementById("fi162a")'));
       await C.ev('st.p122.rank=(st.p122.rank||0)+1;HZbus.emit("p122boss",{rank:3,won:true});1'); await sleep(1200);
-      check('L19 boss win + rank-up together: one banner with both', await C.ev('document.querySelectorAll("#fi162a").length') === 1 && /Superaste/.test(await C.ev('document.getElementById("fi162a").innerText')) && /Subiste de rango/.test(await C.ev('document.getElementById("fi162a").innerText')));
+      check('L19 boss win + rank-up together: one banner with both', await C.ev('document.querySelectorAll("#fi162a").length') === 1 && /Superaste/.test(await C.ev('document.getElementById("fi162a").innerText')) && UP.test(await C.ev('document.getElementById("fi162a").innerText')));   /* s172t: UP = «Subiste de nivel» on v2 / v3 */
       await C.ev('document.getElementById("fi162aOk").click();1'); await sleep(400);
       check('L20 no page exceptions', !C.exc.length, C.exc.slice(0, 3));
       /* same day, new launch: the count goes on (it is today's count, kept outside the save) */

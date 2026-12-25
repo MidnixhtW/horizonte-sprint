@@ -3,7 +3,7 @@
    H  damage numbers (uneased boss 7 / KO on the 5th miss; eased 3 / KO on the 10th; Tierras 15 %), one shield pool (cap 45 %),
       no level-up heal in or out of a fight, no clinic heal, fixed counter, «−N», one bar, 2x2 answers >= 44 px in both phases,
       a miss panel of <= 30 words with «Casi» only for near misses, the voice bubble's English line, foe tag contrast, no scroll.
-   K  a knockout pays nothing (XP, pesos, items, looks), one gold button, «Informe de la pelea», no XP / pesos rows, the HUD matches
+   K  a knockout pays nothing (XP, pesos, items, looks; s172 with dz172a: pesos, items and looks are kept, XP is not), one gold button, «Informe de la pelea», no XP / pesos rows, the HUD matches
       st.hp, «Reintentar» starts at full HP, «Repetir los fallos» opens the calm review (no fight); a win pays the held XP.
    T  Las Tierras: a miss costs vida, breaks the combo, does not hit the foe, «✗ No es esa»; the intro is honest.
    G  gear: one price per slot, no item strictly better than another in its slot, Spanish text for every gear line.
@@ -109,8 +109,10 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
         const v=document.getElementById("view");const S1={xp:st.xp,cash:st.cash,items:JSON.stringify(st.items),look:JSON.stringify(st.look.own)};
         const gold=[...v.querySelectorAll(".btn.gold")].filter(b=>b.getClientRects().length).map(b=>b.id);const rows=[...v.querySelectorAll("table.br td:first-child")].map(t=>t.textContent.trim());
         return JSON.stringify({S0,S1,gold,rows,h1:(v.querySelector("h1")||{}).textContent,inf:(v.querySelector("#aar47>b")||{}).textContent,msg:(v.querySelector(".stack>p.muted")||{}).textContent,hp:st.hp+"/"+maxHP(),top:(document.getElementById("hzTopHp")||{}).textContent,wh:(document.getElementById("hzWH")||{}).textContent,go:(document.getElementById("aarGo47")||{}).textContent})})()`);
-      check('K1 a knockout pays nothing: XP, pesos, items and looks as before the fight', k.S1.xp === k.S0.xp && k.S1.cash === k.S0.cash && k.S1.items === k.S0.items && k.S1.look === k.S0.look, { S0: k.S0, S1: k.S1 });
-      check('K2 KO screen: one gold button («Reintentar»), «Informe de la pelea», no XP / Pesos rows, honest message', k.gold.length === 1 && k.gold[0] === 're163a' && /^Informe de la pelea/.test(k.inf || '') && !k.rows.includes('XP') && !k.rows.includes('Pesos') && /^Lo que aprendiste cuenta/.test(k.msg || '') && /sin vida/i.test(k.h1 || ''), k);
+      /* s172: the lead's dz172a decision («a miss never costs earned items» wins): a knockout keeps the fight's pesos, items and looks; the XP stays held back */
+      if (src.includes('<meta name="dz172a"')) check('K1 (s172) a knockout keeps the pesos, items and looks won in the fight; no XP for it', k.S1.xp === k.S0.xp && k.S1.cash >= k.S0.cash && k.S1.look === k.S0.look && Object.entries(JSON.parse(k.S0.items)).every(([i, n]) => (JSON.parse(k.S1.items)[i] | 0) >= n), { S0: k.S0, S1: k.S1 });
+      else check('K1 a knockout pays nothing: XP, pesos, items and looks as before the fight', k.S1.xp === k.S0.xp && k.S1.cash === k.S0.cash && k.S1.items === k.S0.items && k.S1.look === k.S0.look, { S0: k.S0, S1: k.S1 });
+      check('K2 KO screen: one gold button («Reintentar»), «Informe de la pelea», no XP / Pesos rows, honest message', k.gold.length === 1 && k.gold[0] === 're163a' && /^Informe de la pelea/.test(k.inf || '') && !k.rows.includes('XP') && !k.rows.includes('Pesos') && /^Lo que aprendiste cuenta/.test(k.msg || '') && (!src.includes('<meta name="dz172a"') || /los pesos que ganaste en la pelea son tuyos/.test(k.msg || '')) /* s172 */ && /sin vida/i.test(k.h1 || ''), k);
       check('K3 the world HUD matches st.hp after the knockout', k.top === k.hp && (k.wh || '').includes(k.hp), k);
       for (const c of ['', 'ts1', 'ts2']) { await ts(c); await sleep(600); const f = await J(`JSON.stringify((()=>{const de=document.scrollingElement;return {low:[...document.body.querySelectorAll('*')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>800).slice(0,4).map(e=>(e.id||e.className||e.tagName).toString().slice(0,24)+':'+Math.round(e.getBoundingClientRect().bottom)),h:de.scrollHeight,off:[...document.querySelectorAll('#view button')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>801).length}})())`);
         check(`K4 the knockout screen fits (${c || 'default'})`, f.off === 0 && f.h <= 800, f) }
@@ -134,7 +136,10 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
         const prices={};L.forEach(([,x])=>{(prices[x.slot]=prices[x.slot]||new Set()).add(x.price)});
         const noEs=L.filter(([,x])=>!HZgd164a(x.d)).map(([k])=>k);const ft=fxText({def:2,time:3,atk:.15});
         return {n:L.length,all:Object.keys(GEAR).length,bad:bad.slice(0,6),prices:Object.fromEntries(Object.entries(prices).map(([k,s])=>[k,[...s]])),noEs,ft,fte:HZfx164a(ft)}})())`);
-      check('G1 every gear item is remapped; one price per slot; none strictly better than another in its slot', g.n === g.all && g.bad.length === 0 && Object.values(g.prices).every(p => p.length === 1), g);
+      /* s169: fx169g brings back the s147 shop (the user: «Bring back the old Shop»), so gear keeps its s147 prices and stats (several prices per slot,
+         later gear is stronger); the honest text and the one shield rule stay. Without fx169g the sidegrade rule is still checked. */
+      if (src.includes('<meta name="fx169g"')) check('G1 (s169) every gear item still gets the fx164a text; s147 prices are back (more than one price per slot)', g.n === g.all && Object.values(g.prices).every(p => p.length > 1), g);
+      else check('G1 every gear item is remapped; one price per slot; none strictly better than another in its slot', g.n === g.all && g.bad.length === 0 && Object.values(g.prices).every(p => p.length === 1), g);
       check('G2 gear text is Spanish first: every line has a Spanish twin; the loadout line says «escudo»', g.noEs.length === 0 && /\+5 stamina/.test(g.ft) && /\+5 de aguante/.test(g.fte || '') && /aguante máx\. \d+ por pelea/.test(g.fte || ''), g);
       check('L9 no page errors', C.exc.length === 0, C.exc.slice(0, 3));
     } catch (e) { check('live run', false, String(e && e.stack || e).slice(0, 300)) }

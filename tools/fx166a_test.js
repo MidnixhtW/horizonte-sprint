@@ -75,9 +75,13 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
         const d = await J(`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));toWorld();await W(400);document.body.classList.remove("ts1","ts2");${c ? `document.body.classList.add("${c}");` : ''}
           HZdir118();await W(1800);const de=document.scrollingElement;const ai=document.querySelector("#view .ai118");const v=document.getElementById("view").innerText;
           const fold=!!ai.querySelector("details.d166a");const sm=ai.querySelector("details.d166a>summary");
-          const o={h:de.scrollHeight,fold,en:/Electric scooter/.test(ai.textContent),es:/Scooter eléctrico/.test(ai.textContent),sum:sm?sm.textContent.trim().slice(0,30):null,pager:!!ai.__hz157};
+          const o={h:de.scrollHeight,fold,en:/Electric scooter/.test(ai.textContent),es:/Scooter eléctrico/.test(ai.textContent),sum:sm?sm.textContent.trim().slice(0,30):null,pager:!!ai.__hz157,
+            /* s173: «Llévame al recuerdo» stays on screen (in the title row at Large / Larger text) and nothing spills sideways */
+            dg:(b=>b?{vis:b.getClientRects().length>0,r:Math.round(b.getBoundingClientRect().right),b:Math.round(b.getBoundingClientRect().bottom)}:null)(document.getElementById("dg118")),w:de.scrollWidth};
+          /* s173: on a spill, name the visible boxes (label, top, height) so the culprit shows in the log */
+          if(o.h>800)o.kids=[...ai.children].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return (e.innerText||"").slice(0,24).replace(/\\n/g," ")+"@"+Math.round(r.top)+"+"+Math.round(r.height)}).concat([...document.querySelectorAll(".hz157bar,.hz157")].filter(e=>e.getClientRects().length).map(e=>"bar@"+Math.round(e.getBoundingClientRect().top)+"+"+Math.round(e.getBoundingClientRect().height)));
           document.body.classList.remove("ts1","ts2");return JSON.stringify(o)})()`);
-        check(`D1 ${c || 'default'}: El Director's panel fits 800 px, Spanish vehicle names`, d.h <= 800 && !d.en && d.es, d);
+        check(`D1 ${c || 'default'}: El Director's panel fits 800 px, Spanish vehicle names`, d.h <= 800 && d.w <= 1280 && (!d.dg || (d.dg.vis && d.dg.r <= 1280 && d.dg.b <= 800)) && !d.en && d.es, d);
         if (!c) check('D2 default text: «Cómo decide el Director» folds into a pad-focusable ▶ line', d.fold && /Cómo decide|Cerebro/.test(d.sum || ''), d);
         await sleep(400);
       }

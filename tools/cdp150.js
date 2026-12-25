@@ -9,7 +9,7 @@ async function launch(port) {
   /* refuse a port that a stale browser still holds, so a test never attaches to someone else's page */
   try { await fetch('http://127.0.0.1:' + port + '/json/version'); throw new Error('cdp150: port ' + port + ' is already in use by another browser; close it first') } catch (e) { if (/already in use/.test(e.message)) throw e }
   const ud = path.join(process.env.TEMP || os.tmpdir(), 'hz150' + Date.now() + '_' + port);
-  const ed = spawn(EDGE, ['--headless=new', '--remote-debugging-port=' + port, '--autoplay-policy=no-user-gesture-required', '--user-data-dir=' + ud, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
+  const ed = spawn(EDGE, ['--headless=new', '--remote-debugging-port=' + port, '--autoplay-policy=no-user-gesture-required', '--disable-extensions', '--disable-component-extensions-with-background-pages', '--no-first-run', '--user-data-dir=' + ud, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
   let tabs; for (let i = 0; i < 80; i++) { try { tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); if (tabs.length) break } catch (e) { } await sleep(250) }
   const t = tabs.find(x => x.type === 'page'), ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const pend = {};
   const C = { ed, exc: [], cons: [], sleep, loadMs: 0 };

@@ -1,0 +1,545 @@
+{
+ "v": 1,
+ "_note": "tw172a (s172) surprises and twists on El monte de La Popa. Every new Spanish line is listed in out/ov169/tw172a_lines.md for the costeno-advisor. Seeded chance only; no timers. Night spirit = Caimancito (young Hombre Caimán, Caribbean legend; lead D1). Hooks cr170 only through window.HZcr170 + DOM (no anchors in cr170 code).",
+ "event_chance": 0.35,
+ "feria_chance": 0.0833,
+ "visit_chance": 0.4,
+ "branch_need": 6,
+ "feria_pay": 12,
+ "parche_pay": 10,
+ "rival2_after": 2,
+ "secret_species": [
+  {
+   "id": "caimancito",
+   "col": "#3f6b3a",
+   "add": {
+    "live": true,
+    "step": 8,
+    "phrase": "No des papaya, mijo.",
+    "en": "Don't make yourself an easy target, son.",
+    "skill": "shield",
+    "art": "caimancito",
+    "truco": [
+     "Coletazo",
+     "Tail slap: your next miss does no damage"
+    ],
+    "replies": [
+     [
+      "Tranquilo, que yo no doy papaya.",
+      "natural"
+     ],
+     [
+      "Comprendo, señor. Tendré mucho cuidado.",
+      "stiff"
+     ],
+     [
+      "¿Papaya? ¡Sí, regáleme una!",
+      "wrong"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hicotea",
+   "col": "#3f7d3a",
+   "add": {
+    "live": true,
+    "en": "My pleasure. You're not from here, right?",
+    "skill": "heal",
+    "art": "hicotea",
+    "truco": [
+     "Paso a paso",
+     "Step by step: heals 10 Vida (+2 per Nv)"
+    ],
+    "replies": [
+     [
+      "No, señora, soy de Estados Unidos.",
+      "natural"
+     ],
+     [
+      "Efectivamente, no soy originario de esta ciudad.",
+      "stiff"
+     ],
+     [
+      "¡Erda, mi llave! ¿Y tú qué?",
+      "wrong"
+     ]
+    ]
+   }
+  }
+ ],
+ "art": {
+  "hicotea": {
+   "px": [
+    "................",
+    "................",
+    "................",
+    "....kkkkkk......",
+    "..kkGgGgGgkk....",
+    ".kGgGgGgGgGgk...",
+    "kgGgGgGgGgGgGkkk",
+    "kGgGgGgGgGgGgkhe",
+    "kyyyyyyyyyyyykhh",
+    ".kkkkkkkkkkkkkhk",
+    "..kh.kh..kh.kh..",
+    "..kk.kk..kk.kk..",
+    "................",
+    "................",
+    "................",
+    "................"
+   ],
+   "pal": [
+    {
+     "k": "#07080b",
+     "G": "#3f7d3a",
+     "g": "#2d5a2a",
+     "y": "#d9b35a",
+     "h": "#7a8f4a",
+     "e": "#f6efd9"
+    },
+    {
+     "G": "#4f9a46",
+     "y": "#e8c86a"
+    },
+    {
+     "G": "#8a6a3a",
+     "g": "#6a4a2a"
+    }
+   ],
+   "crown": [
+    5,
+    1
+   ]
+  },
+  "caimancito": {
+   "px": [
+    "................",
+    "..........yy....",
+    ".........yyyy...",
+    "........yyyyyy..",
+    "........kkkkkk..",
+    ".......kGGeGGGkk",
+    "kk....kGGGGGGGGk",
+    "kGkkkkGGGGGGwGwk",
+    ".kGGGGGGGGGGGGkk",
+    "..kGgGgGgGgGGk..",
+    "...kbbbbbbbbk...",
+    "...kGk..kGk.....",
+    "...kk...kk......",
+    "................",
+    "................",
+    "................"
+   ],
+   "pal": [
+    {
+     "k": "#07080b",
+     "G": "#3f6b3a",
+     "g": "#2b4a28",
+     "e": "#ffd34d",
+     "w": "#f6efd9",
+     "y": "#d9b35a",
+     "b": "#c9b98a"
+    },
+    {
+     "G": "#2f5a3a",
+     "y": "#e0c070"
+    },
+    {
+     "G": "#1f3f2a",
+     "e": "#ff4a4a"
+    }
+   ],
+   "crown": [
+    10,
+    0
+   ]
+  }
+ },
+ "branches": {
+  "tucan": {
+   "type": "calle",
+   "forms": [
+    "Tucán Parrandero",
+    "Tucán del Picó"
+   ]
+  },
+  "cangrejo": {
+   "type": "casa",
+   "forms": [
+    "Cangrejo Casero",
+    "Cangrejo Abuelo"
+   ]
+  },
+  "titi": {
+   "type": "calle",
+   "forms": [
+    "Tití Callejero",
+    "Tití de la Esquina"
+   ]
+  },
+  "falso": {
+   "type": "millave",
+   "forms": [
+    "Amigo de Mentiritas",
+    "El Cuentero"
+   ]
+  },
+  "trancon": {
+   "type": "mercado",
+   "forms": [
+    "Trancón de Bazurto",
+    "El Gran Bazurto"
+   ]
+  },
+  "tilde": {
+   "type": "fe",
+   "forms": [
+    "Tilde Bendita",
+    "Tilde Santa"
+   ]
+  }
+ },
+ "rival2": {
+  "es": "El Pelao",
+  "en": "The barrio kid",
+  "team": [
+   [
+    "titi",
+    6,
+    2
+   ],
+   [
+    "trancon",
+    5,
+    1
+   ],
+   [
+    "falso",
+    5,
+    1
+   ]
+  ],
+  "ai": "best",
+  "intro": [
+   "¡Volví, gringo! Mira cómo creció mi Tití.",
+   "I'm back, gringo! Look how my Tití grew."
+  ],
+  "mid": [
+   "¡Uy, esa no te la esperabas!",
+   "Bet you didn't see that one coming!"
+  ],
+  "win": [
+   "¡Erda, otra vez! Bueno, desde hoy te echo una mano.",
+   "Dang, again! OK, from today I've got your back."
+  ],
+  "lose": [
+   "¡Te dije que la próxima te ganaba!",
+   "Told you I'd beat you next time!"
+  ]
+ },
+ "events": {
+  "aguacero": {
+   "tele": [
+    "Se oye un trueno a lo lejos… se está nublando.",
+    "Thunder far off… the sky is clouding over."
+   ],
+   "q": [
+    "¡Se vino el aguacero! ¿Qué haces?",
+    "The downpour is here! What do you do?"
+   ],
+   "opts": [
+    "¡Métete pa' dentro, rápido!",
+    "Qué sol tan bravo hace hoy.",
+    "Vamos a broncearnos a la playa."
+   ],
+   "win": [
+    "¡Se salvaron del aguacero!",
+    "You made it out of the downpour!"
+   ],
+   "fx": [
+    "+1 Escudo",
+    "+1 Shield"
+   ],
+   "miss": [
+    "¡Uy, quedaste ensopado!",
+    "Ugh, you got soaked!"
+   ]
+  },
+  "luz": {
+   "tele": [
+    "Las luces del barrio parpadean…",
+    "The barrio lights are flickering…"
+   ],
+   "q": [
+    "¡Erda, se fue la luz! ¿Y ahora?",
+    "Dang, the power's out! Now what?"
+   ],
+   "opts": [
+    "Tranquilo, que ya mismo vuelve.",
+    "Préndeme el aire, que hace calor.",
+    "Qué rico, se puso a llover."
+   ],
+   "win": [
+    "¡Volvió la luz y el rival quedó encandilado!",
+    "The power is back and the foe is dazzled!"
+   ],
+   "fx": [
+    "El rival pierde un cuarto de su vida",
+    "The foe loses a quarter of its Vida"
+   ],
+   "miss": [
+    "¡Sin luz no hay aire, mi llave!",
+    "No power, no AC, buddy!"
+   ]
+  },
+  "pico": {
+   "tele": [
+    "Se oye un bajo a lo lejos: ¡bum, bum, bum!",
+    "A bass line far off: boom, boom, boom!"
+   ],
+   "q": [
+    "¡Llegó el picó a la esquina! ¿Qué gritas?",
+    "The picó sound system just pulled up at the corner! What do you shout?"
+   ],
+   "opts": [
+    "¡Erda, qué bacano!",
+    "Buenas noches, señor juez.",
+    "¿Me regala una papaya?"
+   ],
+   "win": [
+    "¡Eso, a gozar!",
+    "That's it, let's party!"
+   ],
+   "fx": [
+    "Racha a tope: este golpe hace ×3",
+    "Streak full: this hit does ×3"
+   ],
+   "miss": [
+    "El picotero ni te miró.",
+    "The picó DJ didn't even look at you."
+   ]
+  },
+  "parche": {
+   "tele": [
+    "{X} mira pa'l monte y silba…",
+    "{X} looks to the bush and whistles…"
+   ],
+   "arrive": [
+    "¡{X} llamó a su parche! Llega {Y}.",
+    "{X} called its crew! {Y} shows up."
+   ],
+   "fx": [
+    "Gánales a los dos: +$10",
+    "Beat both: +$10"
+   ]
+  },
+  "precio": {
+   "tele": [
+    "Ocho mil las dos, mi amor.",
+    "Eight thousand for the two, dear."
+   ],
+   "who": [
+    "Seño Yolanda cuenta la plata",
+    "Seño Yolanda is counting the money"
+   ],
+   "q": [
+    "¡Ay, me equivoqué! No son ocho, son diez mil las dos.",
+    "Oops, my mistake! Not eight: it's ten thousand for the two."
+   ],
+   "opts": [
+    "Tome, diez mil.",
+    "Tome, ocho mil.",
+    "Tome, dos mil."
+   ],
+   "win": [
+    "¡Ajá! Usted sí está pilas.",
+    "Aha! You're on the ball."
+   ],
+   "fx": [
+    "Su criatura deja de estar firme y tu Racha sube 2",
+    "Her creature drops its guard; Streak +2"
+   ],
+   "miss": [
+    "¡Ey, mi amor, que son diez mil!",
+    "Hey dear, it's ten thousand!"
+   ]
+  }
+ },
+ "visitors": {
+  "paisa": {
+   "who": [
+    "Un turista paisa",
+    "A tourist from Medellín"
+   ],
+   "line": [
+    "¡Buenas! Vea, hágame un favorcito: ¿cómo llego a la Ciudad Amurallada?",
+    "Hi! Look, do me a little favour: how do I get to the Walled City?"
+   ],
+   "opts": [
+    "Siga derecho y voltee a la izquierda.",
+    "Son ocho mil las dos, mi amor.",
+    "Me voy a quedar dos semanas."
+   ],
+   "win": [
+    "¡Ay, tan querido! Mil gracias, pues.",
+    "Aw, how sweet of you! Thanks a lot."
+   ],
+   "miss": [
+    "¿Cómo así? No le entendí. Bueno, chao, pues.",
+    "What do you mean? I didn't get you. OK, bye."
+   ],
+   "pay": 15,
+   "retry": false
+  },
+  "cofre": {
+   "who": [
+    "Un cofre viejo con candado",
+    "An old chest with a padlock"
+   ],
+   "line": [
+    "Soy de maíz, me fríen en la playa y por dentro llevo un huevo. ¿Quién soy?",
+    "I'm made of corn, they fry me on the beach and I've got an egg inside. Who am I?"
+   ],
+   "opts": [
+    "La arepa de huevo",
+    "El sancocho",
+    "La cocada"
+   ],
+   "win": [
+    "¡Clic! El cofre se abrió.",
+    "Click! The chest opened."
+   ],
+   "miss": [
+    "El candado no se mueve.",
+    "The lock won't budge."
+   ],
+   "pay": 25,
+   "retry": true
+  },
+  "tintera": {
+   "who": [
+    "Una tintera con su termo",
+    "A coffee seller with her flask"
+   ],
+   "line": [
+    "¡Tinto, tinto! ¿Le sirvo uno?",
+    "Coffee, coffee! Shall I pour you one?"
+   ],
+   "opts": [
+    "Sí, regáleme uno, por favor.",
+    "¡Erda, me ganaste!",
+    "Pa' Bocagrande, por favor."
+   ],
+   "win": [
+    "Tome, mi amor. Este se lo regalo.",
+    "Here, dear. This one's on me."
+   ],
+   "miss": [
+    "Ay, no le entendí. ¡Tinto, tinto!",
+    "Oh, didn't catch that. Coffee, coffee!"
+   ],
+   "tinto": 1,
+   "retry": false
+  },
+  "eusebio": {
+   "who": [
+    "Don Eusebio, bajo el palo de mango",
+    "Don Eusebio, under the mango tree"
+   ],
+   "talk": [
+    [
+     "Ajá, ¿y tú qué haces por aquí tan solo?",
+     "So, what are you doing up here all alone?"
+    ],
+    [
+     "En este monte vive una que camina despacito y nunca tiene afán.",
+     "On this hill lives one who walks real slow and is never in a hurry."
+    ]
+   ],
+   "line": [
+    "A ver, adivina: lleva la casa encima y nunca tiene afán. ¿Quién es?",
+    "Guess: she carries her house on her back and is never in a hurry. Who is she?"
+   ],
+   "opts": [
+    "La hicotea",
+    "El tucán",
+    "El tití"
+   ],
+   "win": [
+    "¡Eso! Sigue el caminito de piedras y la encuentras.",
+    "That's it! Follow the little stone path and you'll find her."
+   ],
+   "miss": [
+    "Nombe, piénsalo otra vez. Camina despacito…",
+    "Nah, think again. She walks real slow…"
+   ],
+   "retry": true
+  }
+ },
+ "lines": {
+  "feria_in": [
+   "¡Uy, mira! Este viene con colores de feria.",
+   "Whoa, look! This one's in festival colours."
+  ],
+  "noche_in": [
+   "Un Caimancito sale del caño, con su sombrero vueltiao.",
+   "A little caiman climbs out of the canal, straw hat and all."
+  ],
+  "noche_win": [
+   "El Hombre Caimán te deja pasar: el caño te respeta.",
+   "The Caimán Man lets you through: the canal respects you."
+  ],
+  "noche_flee": [
+   "Se hundió en la ciénaga. Vuelve otra noche.",
+   "It sank back into the swamp. Come back another night."
+  ],
+  "hic_in": [
+   "¡Al final del caminito de piedras está la hicotea!",
+   "At the end of the stone path: the hicotea!"
+  ],
+  "pelao_serio": [
+   "¡Ahora sí me puse serio!",
+   "Now I'm getting serious!"
+  ],
+  "pelao_hint": [
+   "¡Esa no es, gringo!",
+   "Not that one, gringo!"
+  ],
+  "ally": [
+   "El Pelao te echa una mano: una pista por pelea.",
+   "El Pelao has your back: one hint per fight (X)."
+  ],
+  "tinto_gift": [
+   "Tinto gratis para tu próxima invitación",
+   "A free tinto for your next invite"
+  ],
+  "route_noche": [
+   "Seguir el chapoteo",
+   "Follow the splashing"
+  ],
+  "route_rival2": [
+   "El Pelao volvió",
+   "El Pelao is back, and his Tití grew"
+  ],
+  "route_hic": [
+   "Seguir el caminito de piedras",
+   "Follow the stone path"
+  ],
+  "branch_q": [
+   "¡{X} está creciendo! ¿Cómo crece?",
+   "{X} is growing! Which way?"
+  ],
+  "branch_why": [
+   "Tu llave les ha ganado a muchas criaturas de {T}: puede volverse de ese tipo.",
+   "Your partner has beaten many {T} creatures: it can turn into that type."
+  ],
+  "secrets": [
+   "Secretos del monte",
+   "Hill secrets"
+  ],
+  "miss_label": [
+   "Tocaba decir:",
+   "What you needed to say:"
+  ]
+ }
+}

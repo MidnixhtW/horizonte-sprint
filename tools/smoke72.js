@@ -54,7 +54,7 @@ const LIVE = `(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const R={
  R.screens=(window.HZscreens72||[]).filter(e=>!e.cause).length;R.nScreens=(window.HZscreens72||[]).length;
  return R})()`;
 const ud = path.join(process.env.TEMP || '.', 'hzsmoke' + Date.now());
-const ed = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9338', '--autoplay-policy=no-user-gesture-required', '--user-data-dir=' + ud, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
+const ed = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--disable-extensions', '--no-first-run', '--remote-debugging-port=9338', '--autoplay-policy=no-user-gesture-required', '--user-data-dir=' + ud, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const done = code => { try { ed.kill() } catch (e) { } const s = ((Date.now() - T0) / 1000).toFixed(1);
   /* s138: the 2-minute budget is for the logic, so it excludes the page's cold load (reported on its own line below and kept as the start-time number) */

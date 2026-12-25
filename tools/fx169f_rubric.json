@@ -1,0 +1,1036 @@
+{
+ "version": 2,
+ "kinds": {
+  "cold": {
+   "alias": [
+    "earned"
+   ],
+   "visto": true,
+   "proof": 1,
+   "entiende": 1,
+   "stage": true,
+   "minutes": true
+  },
+  "audio": {
+   "alias": [],
+   "visto": true,
+   "proof": 1,
+   "entiende": 1,
+   "stage": true,
+   "minutes": true
+  },
+  "prod": {
+   "alias": [],
+   "visto": true,
+   "proof": 1,
+   "entiende": 1,
+   "stage": true,
+   "minutes": true,
+   "only_proofs": [
+    "usas"
+   ]
+  },
+  "context": {
+   "alias": [],
+   "visto": true,
+   "proof": 0,
+   "entiende": 0.5,
+   "stage": false,
+   "minutes": true
+  },
+  "recent": {
+   "alias": [],
+   "visto": true,
+   "proof": 0,
+   "entiende": 0,
+   "stage": false,
+   "minutes": true
+  },
+  "help": {
+   "alias": [
+    "assisted"
+   ],
+   "visto": true,
+   "proof": 0,
+   "entiende": 0,
+   "stage": false,
+   "minutes": true
+  },
+  "luck": {
+   "alias": [],
+   "visto": true,
+   "proof": 0,
+   "entiende": 0,
+   "stage": false,
+   "minutes": false
+  }
+ },
+ "rules": {
+  "recent_first_seen_ms": 1200000,
+  "recent_last_asked_ms": 120000,
+  "two_option_count": 0.5,
+  "min_opts": 2,
+  "window": 40,
+  "minutes_gap_cap_s": 60,
+  "minutes_new_session_after_s": 300,
+  "minutes_new_session_credit_s": 20,
+  "minutes_level_span": 1,
+  "content_cap_share": 0.8,
+  "content_cap_min": 3,
+  "new_items_per_session": 7,
+  "pacing_low_cc": 0.55,
+  "pacing_high_cc": 0.85,
+  "pacing_window": 20,
+  "flow_169f": "campaign_first",
+  "input_gate": {
+   "usas": [
+    "escuchas",
+    "oyes"
+   ],
+   "fluyes": [
+    "escuchas",
+    "oyes"
+   ]
+  }
+ },
+ "proofs": [
+  {
+   "id": "escuchas",
+   "n": 1,
+   "es": "Escuchas",
+   "en": "You listen",
+   "es_line": "Escuchaste el español de este nivel",
+   "en_line": "You heard this level's Spanish",
+   "measure": "minutes+items"
+  },
+  {
+   "id": "reconoces",
+   "n": 2,
+   "es": "Reconoces",
+   "en": "You recognise",
+   "es_line": "Lo reconoces",
+   "en_line": "You recognise it",
+   "measure": "cc",
+   "kinds": [
+    "cold",
+    "audio"
+   ]
+  },
+  {
+   "id": "entiendes",
+   "n": 3,
+   "es": "Entiendes",
+   "en": "You understand",
+   "es_line": "Sus pasos tienen sentido",
+   "en_line": "Its steps make sense",
+   "measure": "steps_entiendes"
+  },
+  {
+   "id": "oyes",
+   "n": 4,
+   "es": "Oyes",
+   "en": "You hear",
+   "es_line": "Lo pescas de oído",
+   "en_line": "You catch it by ear",
+   "measure": "cc",
+   "kinds": [
+    "audio"
+   ]
+  },
+  {
+   "id": "recuerdas",
+   "n": 5,
+   "es": "Recuerdas",
+   "en": "You remember",
+   "es_line": "Sigue ahí días después",
+   "en_line": "Still there days later",
+   "measure": "stages"
+  },
+  {
+   "id": "usas",
+   "n": 6,
+   "es": "Usas",
+   "en": "You use it",
+   "es_line": "Lo eliges en escenas y charlas",
+   "en_line": "You choose it in scenes and talks",
+   "measure": "cc",
+   "kinds": [
+    "prod"
+   ]
+  },
+  {
+   "id": "fluyes",
+   "n": 7,
+   "es": "Fluyes",
+   "en": "You flow",
+   "es_line": "El entrenador dice que lo manejas",
+   "en_line": "The coach says you handle it",
+   "measure": "coach",
+   "min_days": 2,
+   "min_cold": 8
+  }
+ ],
+ "levels": [
+  {
+   "nivel": 1,
+   "steps": [
+    1,
+    4
+   ],
+   "band_es": "Primeros pasos",
+   "band_en": "First steps",
+   "_cefr": "Pre-A1",
+   "can_es": "Reconoces cosas, colores y números cuando Tari te los señala en el mercado.",
+   "can_en": "You recognise things, colours and numbers when Tari points them out at the market.",
+   "need": {
+    "escuchas": {
+     "min": 20,
+     "items": 15
+    },
+    "reconoces": {
+     "n": 10,
+     "cc": 0.6
+    },
+    "entiendes": {
+     "steps": 2
+    },
+    "oyes": {
+     "n": 6,
+     "cc": 0.5
+    },
+    "recuerdas": {
+     "s2": 6,
+     "s3": 0
+    },
+    "usas": {
+     "n": 5,
+     "cc": 0.5
+    },
+    "fluyes": {
+     "p": 0.7
+    }
+   }
+  },
+  {
+   "nivel": 2,
+   "steps": [
+    5,
+    8
+   ],
+   "band_es": "Primeros pasos",
+   "band_en": "First steps",
+   "_cefr": "A1.1",
+   "can_es": "Sabes quién es quién en la familia de Emily y dónde queda cada cosa en la casa.",
+   "can_en": "You know who is who in Emily's family and where things are in the house.",
+   "need": {
+    "escuchas": {
+     "min": 40,
+     "items": 40
+    },
+    "reconoces": {
+     "n": 20,
+     "cc": 0.65
+    },
+    "entiendes": {
+     "steps": 3
+    },
+    "oyes": {
+     "n": 12,
+     "cc": 0.55
+    },
+    "recuerdas": {
+     "s2": 12,
+     "s3": 3
+    },
+    "usas": {
+     "n": 10,
+     "cc": 0.55
+    },
+    "fluyes": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "nivel": 3,
+   "steps": [
+    9,
+    12
+   ],
+   "band_es": "Ya te defiendes",
+   "band_en": "You get by",
+   "_cefr": "A1.2",
+   "can_es": "Entiendes a Rina cuando dice qué hay de comer y qué tienes que comprar.",
+   "can_en": "You follow Rina when she says what's for lunch and what you need to buy.",
+   "need": {
+    "escuchas": {
+     "min": 45,
+     "items": 20
+    },
+    "reconoces": {
+     "n": 12,
+     "cc": 0.65
+    },
+    "entiendes": {
+     "steps": 2
+    },
+    "oyes": {
+     "n": 8,
+     "cc": 0.55
+    },
+    "recuerdas": {
+     "s2": 8,
+     "s3": 2
+    },
+    "usas": {
+     "n": 6,
+     "cc": 0.55
+    },
+    "fluyes": {
+     "p": 0.7
+    }
+   }
+  },
+  {
+   "nivel": 4,
+   "steps": [
+    13,
+    16
+   ],
+   "band_es": "Ya te defiendes",
+   "band_en": "You get by",
+   "_cefr": "A2.1",
+   "can_es": "Sigues los planes del día: qué va a hacer Baye mañana, a qué hora y si va a llover.",
+   "can_en": "You follow the day's plans: what Baye will do tomorrow, at what time, and if it will rain.",
+   "need": {
+    "escuchas": {
+     "min": 60,
+     "items": 45
+    },
+    "reconoces": {
+     "n": 24,
+     "cc": 0.7
+    },
+    "entiendes": {
+     "steps": 3
+    },
+    "oyes": {
+     "n": 15,
+     "cc": 0.6
+    },
+    "recuerdas": {
+     "s2": 15,
+     "s3": 5
+    },
+    "usas": {
+     "n": 12,
+     "cc": 0.6
+    },
+    "fluyes": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "nivel": 5,
+   "steps": [
+    17,
+    20
+   ],
+   "band_es": "Ya conversas",
+   "band_en": "You hold a conversation",
+   "_cefr": "A2.2",
+   "can_es": "En la terraza entiendes qué le gusta a Fredo, qué le duele a alguien y qué es mejor.",
+   "can_en": "On the terrace you understand what Fredo likes, what hurts, and what is better.",
+   "need": {
+    "escuchas": {
+     "min": 60,
+     "items": 25
+    },
+    "reconoces": {
+     "n": 15,
+     "cc": 0.7
+    },
+    "entiendes": {
+     "steps": 2
+    },
+    "oyes": {
+     "n": 10,
+     "cc": 0.6
+    },
+    "recuerdas": {
+     "s2": 10,
+     "s3": 3
+    },
+    "usas": {
+     "n": 8,
+     "cc": 0.6
+    },
+    "fluyes": {
+     "p": 0.7
+    }
+   }
+  },
+  {
+   "nivel": 6,
+   "steps": [
+    21,
+    24
+   ],
+   "band_es": "Ya conversas",
+   "band_en": "You hold a conversation",
+   "_cefr": "B1.1",
+   "can_es": "Sigues un cuento corto en pasado: qué hizo Tachi ayer y cómo era Cartagena antes.",
+   "can_en": "You follow a short story in the past: what Tachi did yesterday and what Cartagena used to be like.",
+   "need": {
+    "escuchas": {
+     "min": 90,
+     "items": 50
+    },
+    "reconoces": {
+     "n": 30,
+     "cc": 0.7
+    },
+    "entiendes": {
+     "steps": 3
+    },
+    "oyes": {
+     "n": 18,
+     "cc": 0.65
+    },
+    "recuerdas": {
+     "s2": 18,
+     "s3": 6
+    },
+    "usas": {
+     "n": 14,
+     "cc": 0.6
+    },
+    "fluyes": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "nivel": 7,
+   "steps": [
+    25,
+    28
+   ],
+   "band_es": "Hablas con soltura",
+   "band_en": "You speak with ease",
+   "_cefr": "B1.2",
+   "can_es": "Sigues un cuento con varias partes y respondes bien a un «¡ven, mira!» rápido.",
+   "can_en": "You follow a story with several parts and react well to a quick \"come, look!\".",
+   "need": {
+    "escuchas": {
+     "min": 90,
+     "items": 30
+    },
+    "reconoces": {
+     "n": 18,
+     "cc": 0.7
+    },
+    "entiendes": {
+     "steps": 2
+    },
+    "oyes": {
+     "n": 12,
+     "cc": 0.65
+    },
+    "recuerdas": {
+     "s2": 12,
+     "s3": 4
+    },
+    "usas": {
+     "n": 10,
+     "cc": 0.65
+    },
+    "fluyes": {
+     "p": 0.7
+    }
+   }
+  },
+  {
+   "nivel": 8,
+   "steps": [
+    29,
+    32
+   ],
+   "band_es": "Hablas con soltura",
+   "band_en": "You speak with ease",
+   "_cefr": "B2.1-low",
+   "can_es": "Cuentas tus propias historias eligiendo bien qué decir, y entiendes un «quiero que vengas».",
+   "can_en": "You tell your own stories by choosing what to say, and you get \"I want you to come\".",
+   "need": {
+    "escuchas": {
+     "min": 120,
+     "items": 55
+    },
+    "reconoces": {
+     "n": 35,
+     "cc": 0.75
+    },
+    "entiendes": {
+     "steps": 3
+    },
+    "oyes": {
+     "n": 20,
+     "cc": 0.7
+    },
+    "recuerdas": {
+     "s2": 20,
+     "s3": 8
+    },
+    "usas": {
+     "n": 16,
+     "cc": 0.65
+    },
+    "fluyes": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "nivel": 9,
+   "steps": [
+    33,
+    36
+   ],
+   "band_es": "Como en casa",
+   "band_en": "Right at home",
+   "_cefr": "B2.1",
+   "can_es": "En la mesa entiendes planes, «si tuviera…» y el «se me cayó» sin perderte.",
+   "can_en": "At the table you follow plans, \"if I had…\" and \"I dropped it\" without getting lost.",
+   "need": {
+    "escuchas": {
+     "min": 120,
+     "items": 35
+    },
+    "reconoces": {
+     "n": 20,
+     "cc": 0.75
+    },
+    "entiendes": {
+     "steps": 2
+    },
+    "oyes": {
+     "n": 14,
+     "cc": 0.7
+    },
+    "recuerdas": {
+     "s2": 14,
+     "s3": 5
+    },
+    "usas": {
+     "n": 12,
+     "cc": 0.7
+    },
+    "fluyes": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "nivel": 10,
+   "steps": [
+    37,
+    40
+   ],
+   "band_es": "Como en casa",
+   "band_en": "Right at home",
+   "_cefr": "B2.2",
+   "can_es": "Sigues a la familia a velocidad normal, con ajá, eche y dichos, y das tu opinión.",
+   "can_en": "You follow the family at normal speed, with ajá, eche and sayings, and give your opinion.",
+   "need": {
+    "escuchas": {
+     "min": 180,
+     "items": 60
+    },
+    "reconoces": {
+     "n": 40,
+     "cc": 0.75
+    },
+    "entiendes": {
+     "steps": 3
+    },
+    "oyes": {
+     "n": 24,
+     "cc": 0.7
+    },
+    "recuerdas": {
+     "s2": 24,
+     "s3": 10
+    },
+    "usas": {
+     "n": 18,
+     "cc": 0.7
+    },
+    "fluyes": {
+     "p": 0.8
+    }
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "n": 1,
+   "steps": [
+    1,
+    10
+   ],
+   "es": "El mundo que se ve",
+   "en": "The concrete, visual world",
+   "ends_es": "Cuentos con dibujos",
+   "ends_en": "Picture stories"
+  },
+  {
+   "n": 2,
+   "steps": [
+    11,
+    20
+   ],
+   "es": "El motor: los verbos",
+   "en": "The engine: verbs",
+   "ends_es": "Describir la escena",
+   "ends_en": "Describe a busy scene"
+  },
+  {
+   "n": 3,
+   "steps": [
+    21,
+    30
+   ],
+   "es": "El tiempo: pasado y cuentos",
+   "en": "Time: the past and stories",
+   "ends_es": "Tus propios cuentos",
+   "ends_en": "Your own stories"
+  },
+  {
+   "n": 4,
+   "steps": [
+    31,
+    40
+   ],
+   "es": "Opiniones y matices",
+   "en": "Opinions and nuance",
+   "ends_es": "A velocidad nativa",
+   "ends_en": "Native speed, real people"
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "nivel": 1,
+   "etapa": 1,
+   "es": "Colores y cosas",
+   "en": "Colors and things: el carro rojo, la casa blanca"
+  },
+  {
+   "n": 2,
+   "nivel": 1,
+   "etapa": 1,
+   "es": "Números y ¿cuántos hay?",
+   "en": "Numbers 1 to 20, plurals"
+  },
+  {
+   "n": 3,
+   "nivel": 1,
+   "etapa": 1,
+   "es": "Grande, pequeño y opuestos",
+   "en": "Sizes and opposites"
+  },
+  {
+   "n": 4,
+   "nivel": 1,
+   "etapa": 1,
+   "es": "Palabras gemelas",
+   "en": "Cognates: -tion is -ción, -ty is -dad"
+  },
+  {
+   "n": 5,
+   "nivel": 2,
+   "etapa": 1,
+   "es": "¿Dónde está? ¿Dónde queda?",
+   "en": "Where things are"
+  },
+  {
+   "n": 6,
+   "nivel": 2,
+   "etapa": 1,
+   "es": "Es y está",
+   "en": "What it is, where and how it is"
+  },
+  {
+   "n": 7,
+   "nivel": 2,
+   "etapa": 1,
+   "es": "La familia y la gente",
+   "en": "Family and people"
+  },
+  {
+   "n": 8,
+   "nivel": 2,
+   "etapa": 1,
+   "es": "El cuerpo y la ropa",
+   "en": "Body and clothes"
+  },
+  {
+   "n": 9,
+   "nivel": 3,
+   "etapa": 1,
+   "es": "Comer, tomar, tener, querer",
+   "en": "Food, drink and first verbs"
+  },
+  {
+   "n": 10,
+   "nivel": 3,
+   "etapa": 1,
+   "es": "Cuentos con dibujos",
+   "en": "Checkpoint: picture stories",
+   "checkpoint": true
+  },
+  {
+   "n": 11,
+   "nivel": 3,
+   "etapa": 2,
+   "es": "La forma base",
+   "en": "Infinitives: hablar, comer, vivir"
+  },
+  {
+   "n": 12,
+   "nivel": 3,
+   "etapa": 2,
+   "es": "Quiero, puedo, tengo que",
+   "en": "Power verbs plus a base verb"
+  },
+  {
+   "n": 13,
+   "nivel": 4,
+   "etapa": 2,
+   "es": "Yo, tú, ellos, nosotros",
+   "en": "Who does it: hablo, hablas, hablan, hablamos"
+  },
+  {
+   "n": 14,
+   "nivel": 4,
+   "etapa": 2,
+   "es": "Voy a...",
+   "en": "The instant future: ir a plus a verb"
+  },
+  {
+   "n": 15,
+   "nivel": 4,
+   "etapa": 2,
+   "es": "Hoy, mañana y el clima",
+   "en": "Time, days and weather"
+  },
+  {
+   "n": 16,
+   "nivel": 4,
+   "etapa": 2,
+   "es": "Tu día",
+   "en": "Daily routine"
+  },
+  {
+   "n": 17,
+   "nivel": 5,
+   "etapa": 2,
+   "es": "Me gusta, me encanta, me duele",
+   "en": "Likes and reactions"
+  },
+  {
+   "n": 18,
+   "nivel": 5,
+   "etapa": 2,
+   "es": "Verlo, hacerlo",
+   "en": "Pronouns stuck on the verb"
+  },
+  {
+   "n": 19,
+   "nivel": 5,
+   "etapa": 2,
+   "es": "Más que, mejor, peor",
+   "en": "Comparing"
+  },
+  {
+   "n": 20,
+   "nivel": 5,
+   "etapa": 2,
+   "es": "Describir la escena",
+   "en": "Checkpoint: describe a busy scene",
+   "checkpoint": true
+  },
+  {
+   "n": 21,
+   "nivel": 6,
+   "etapa": 3,
+   "es": "He comido",
+   "en": "The have done past"
+  },
+  {
+   "n": 22,
+   "nivel": 6,
+   "etapa": 3,
+   "es": "Ayer compré",
+   "en": "The completed past"
+  },
+  {
+   "n": 23,
+   "nivel": 6,
+   "etapa": 3,
+   "es": "Fui, tuve, hice, dije, pude",
+   "en": "The big five story verbs"
+  },
+  {
+   "n": 24,
+   "nivel": 6,
+   "etapa": 3,
+   "es": "Cuando era niño",
+   "en": "Background and used to"
+  },
+  {
+   "n": 25,
+   "nivel": 7,
+   "etapa": 3,
+   "es": "Caminaba cuando vi",
+   "en": "Mixing the two pasts"
+  },
+  {
+   "n": 26,
+   "nivel": 7,
+   "etapa": 3,
+   "es": "¡Mira! ¡Ven! ¡Dime!",
+   "en": "Commands"
+  },
+  {
+   "n": 27,
+   "nivel": 7,
+   "etapa": 3,
+   "es": "Se lo di",
+   "en": "Double pronouns"
+  },
+  {
+   "n": 28,
+   "nivel": 7,
+   "etapa": 3,
+   "es": "Entonces, por eso, aunque",
+   "en": "Conversation glue"
+  },
+  {
+   "n": 29,
+   "nivel": 8,
+   "etapa": 3,
+   "es": "La cosa que...",
+   "en": "Explaining around a word",
+   "judged_by": "prod"
+  },
+  {
+   "n": 30,
+   "nivel": 8,
+   "etapa": 3,
+   "es": "Tus propios cuentos",
+   "en": "Checkpoint: your own stories",
+   "checkpoint": true,
+   "judged_by": "prod"
+  },
+  {
+   "n": 31,
+   "nivel": 8,
+   "etapa": 4,
+   "es": "Quiero que vengas",
+   "en": "The mood switch"
+  },
+  {
+   "n": 32,
+   "nivel": 8,
+   "etapa": 4,
+   "es": "Es importante que, no creo que",
+   "en": "Advice and reactions"
+  },
+  {
+   "n": 33,
+   "nivel": 9,
+   "etapa": 4,
+   "es": "Hablaré, hablaría",
+   "en": "Future and would"
+  },
+  {
+   "n": 34,
+   "nivel": 9,
+   "etapa": 4,
+   "es": "Si tuviera...",
+   "en": "What if"
+  },
+  {
+   "n": 35,
+   "nivel": 9,
+   "etapa": 4,
+   "es": "Se me cayó",
+   "en": "The no blame se"
+  },
+  {
+   "n": 36,
+   "nivel": 9,
+   "etapa": 4,
+   "es": "Aquí se habla español",
+   "en": "The general se"
+  },
+  {
+   "n": 37,
+   "nivel": 10,
+   "etapa": 4,
+   "es": "O sea, pues, ajá, eche",
+   "en": "Fillers and coastal rhythm",
+   "input_from_nivel": 1
+  },
+  {
+   "n": 38,
+   "nivel": 10,
+   "etapa": 4,
+   "es": "Tener ganas, extrañar, dar papaya",
+   "en": "Idioms and everyday metaphors"
+  },
+  {
+   "n": 39,
+   "nivel": 10,
+   "etapa": 4,
+   "es": "Creo que, no estoy de acuerdo",
+   "en": "Opinions and debate",
+   "judged_by": "prod"
+  },
+  {
+   "n": 40,
+   "nivel": 10,
+   "etapa": 4,
+   "es": "A velocidad nativa",
+   "en": "Checkpoint: native speed, real people",
+   "checkpoint": true
+  }
+ ],
+ "marks": [
+  {
+   "id": "delante",
+   "rank": 0,
+   "glyph": "·",
+   "es": "Por delante",
+   "en": "Ahead of you"
+  },
+  {
+   "id": "visto",
+   "rank": 1,
+   "glyph": "eyes",
+   "es": "Visto",
+   "en": "Seen",
+   "rule": {
+    "any_answer_not_luck": 1,
+    "or_story_finished": true
+   }
+  },
+  {
+   "id": "entiendes",
+   "rank": 2,
+   "glyph": "✓",
+   "es": "Lo entiendes",
+   "en": "You understand it",
+   "rule": {
+    "weighted_right": 3,
+    "distinct_items": 2,
+    "cc_last": 10,
+    "cc": 0.5
+   },
+   "checkpoint_rule": {
+    "scene_cc": 0.6,
+    "etapa_steps_at_least_entiendes": 6
+   }
+  },
+  {
+   "id": "dominas",
+   "rank": 3,
+   "glyph": "★",
+   "es": "Lo dominas",
+   "en": "You own it",
+   "rule": {
+    "requires": "entiendes",
+    "items_stage_3": 3,
+    "weighted_right": 5,
+    "calendar_days": 2,
+    "small_step": "all_items_stage_3"
+   },
+   "checkpoint_rule": {
+    "requires": "entiendes",
+    "etapa_steps_dominas": 6
+   },
+   "fading": {
+    "p_below": 0.5,
+    "show_es": "Para repasar",
+    "show_en": "Time to review",
+    "keeps_mark": true
+   }
+  }
+ ],
+ "review": {
+  "stages": [
+   {
+    "stage": 0,
+    "next_days": 1
+   },
+   {
+    "stage": 1,
+    "next_days": 1
+   },
+   {
+    "stage": 2,
+    "next_days": 4
+   },
+   {
+    "stage": 3,
+    "next_days": 7
+   },
+   {
+    "stage": 4,
+    "next_days": 14
+   },
+   {
+    "stage": 5,
+    "next_days": 60
+   },
+   {
+    "stage": 6,
+    "next_days": 180
+   }
+  ],
+  "move_kinds": [
+   "cold",
+   "audio",
+   "prod"
+  ],
+  "move_after_share_of_interval": 0.8,
+  "stage2_min_hours": 20,
+  "stage2_new_calendar_day": true,
+  "miss": {
+   "stage": "keep",
+   "next_days": 1,
+   "half_life": "halve"
+  },
+  "half_life": {
+   "h0_days": 1,
+   "right_mult": 2.5,
+   "wrong_div": 2,
+   "min_days": 0.5,
+   "max_days": 365
+  },
+  "repaso": {
+   "max_items": 12,
+   "target_p_right": 0.8,
+   "order": "lowest_p_first"
+  }
+ },
+ "headline": {
+  "format": "Nivel {nivel}{letter} · {band_es}",
+  "letters": "ABCDEFG",
+  "second_number": false,
+  "streak": false,
+  "days_total": true
+ }
+}

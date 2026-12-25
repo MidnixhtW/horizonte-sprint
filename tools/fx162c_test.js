@@ -43,21 +43,40 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await sleep(800);
       const vis = await C.ev(`(${VIS}).join(' | ')`);
       const fpN = (vis.replace(/(desde|at) \d+ FP/g, '').match(/\d+\s*FP\b/g) || []).length, k1000 = (vis.match(/\/\s*1000/g) || []).length;
-      check('L3 menu page 1: one headline «🎖 rank · N FP», no other 0-1000 figure', fpN === 1 && !k1000 && await C.ev('!!document.querySelector("#hd162c")&&document.querySelector("#hd162c").getClientRects().length>0'), { fpN, k1000 });
+      /* «s169» fx169f: the headline is La escalera's «Nivel 3C · …» and FP is never shown; fx169c's hub hides #hd162c on the menu (its own Nivel meter replaces it) */
+      const hdVis = await C.ev('!!document.querySelector("#hd162c")&&document.querySelector("#hd162c").getClientRects().length>0'), has169c = await C.ev('!!document.getElementById("fx169c_rt")');
+      /* «s173» rubric v3 (rb172a, window.HZrub172): the headline reads «Nivel 3 · Ya te defiendes» with no A-G letter, so the letter is optional when v3 is on */
+      const v3 = await C.ev('!!window.HZrub172'), nvRe = v3 ? /Nivel \d+(?:[A-G★])?\b/ : /Nivel \d+[A-G★]/;
+      check('L3 menu page 1: one Nivel headline, no FP, no 0-1000 figure', fpN === 0 && !k1000 && nvRe.test(vis) && (has169c ? !hdVis : hdVis), { fpN, k1000, hdVis, has169c, v3, nv: (vis.match(/Nivel \d+\S*[^|]{0,30}/g) || []).slice(0, 4) });
       check('L4 Puntaje, «Etapa N / Etapa 3», 🧭 and días de plan are off the menu page', !/Etapa \d+ \/ Etapa \d+|Puntaje|\d+\/100|días de plan ·/.test(vis), vis.slice(0, 200));
       await allFit('L5 menu');
-      let reached = false;
-      for (const dir of [14, 12, 12, 14, 13, 12, 14, 12]) { if (await C.ev('document.activeElement&&document.activeElement.id') === 'mdb162c') { reached = true; break } await hold(dir, 600) }
-      if (!reached) reached = await C.ev('document.activeElement&&document.activeElement.id') === 'mdb162c';
-      check('L6 the pad reaches «Más detalles»', reached, await C.ev('document.activeElement&&(document.activeElement.id||document.activeElement.textContent.slice(0,30))'));
-      if (!reached) await C.ev('document.getElementById("mdb162c").focus()');
+      /* «s171» fx171a (class A): «Más detalles» is removed from the ☰ menu (fx169c's dashboard and La escalera carry the details; its
+         «Camino al brindis · Etapa 1 / Etapa 3» clashed with La escalera's four Etapas). HZdetalles162c now opens La escalera. */
+      const has171a = await C.ev('!!document.getElementById("fx171a_rt")');
       const SIELE = '(()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))continue;const t=(p.closest("div,span,p,b")||p).textContent;if(/SIELE/.test(n.textContent)&&!/no es el SIELE|not the SIELE/.test(t))out.push(t.slice(0,80))}return out})()';
-      /* s165: the fix plan (s164) removed the second 0-1000 «Puntaje Horizonte»; the rank is the one score, so it must stay gone here too */
-      check('L7 A opens «Más detalles»: Etapa, Brújula, días del plan (no «Puntaje Horizonte»: one score only)', await padUntil(0, '!!document.getElementById("mdk162c")') && await C.ev('(t=>!/Puntaje Horizonte|\\/\\s*1000/.test(t)&&/rango/.test(t)&&/Etapa 1 \\/ Etapa 3/.test(t)&&/Brújula/.test(t)&&/Días del plan/.test(t))(document.getElementById("view").innerText)'));
-      await allFit('L8 Más detalles');
-      const s1 = await C.ev(SIELE);
-      check('L9a «SIELE» never appears without «no es» / "not" (Más detalles)', !s1.length, s1);
-      check('L8b B goes back to the menu', await padUntil(1, '!!document.getElementById("hoyBox")'));
+      if (has171a) {
+        check('L6 «s171» the ☰ menu has no «Más detalles» door (the pad cannot land on it)', await C.ev('!document.getElementById("mdb162c")&&!/Más detalles/.test(document.getElementById("view").innerText)'));
+        await C.ev('HZdetalles162c()'); await sleep(1500);
+        check('L7 «s171» HZdetalles162c opens La escalera: no «Puntaje Horizonte», no 0-1000, no Brújula N/100 (one score only)', await C.ev('(t=>!!document.getElementById("esc169fGo")&&!/Puntaje Horizonte|\\/\\s*1000/.test(t)&&/La escalera/.test(t)&&!/\\d+\\s*\\/\\s*100\\b/.test(t))(document.getElementById("view").innerText)'));
+        await allFit('L8 La escalera (from HZdetalles162c)');
+        const s1 = await C.ev(SIELE);
+        check('L9a «SIELE» never appears without «no es» / "not" (La escalera)', !s1.length, s1);
+        await C.ev('openScreen(renderMenu)'); await sleep(1500);
+        check('L8b back on the menu', await C.ev('!!document.getElementById("hoyBox")'));
+      } else {
+        let reached = false;
+        for (const dir of [14, 12, 12, 14, 13, 12, 14, 12]) { if (await C.ev('document.activeElement&&document.activeElement.id') === 'mdb162c') { reached = true; break } await hold(dir, 600) }
+        if (!reached) reached = await C.ev('document.activeElement&&document.activeElement.id') === 'mdb162c';
+        check('L6 the pad reaches «Más detalles»', reached, await C.ev('document.activeElement&&(document.activeElement.id||document.activeElement.textContent.slice(0,30))'));
+        if (!reached) await C.ev('document.getElementById("mdb162c").focus()');
+        /* s165: the fix plan (s164) removed the second 0-1000 «Puntaje Horizonte»; the rank is the one score, so it must stay gone here too */
+        /* «s169» fx169f: it points at La escalera, not the rank; the Brújula N/100 score is gone (rubric v2: no second number) */
+        check('L7 A opens «Más detalles»: La escalera, Etapa, días del plan (no Brújula N/100, no «Puntaje Horizonte»: one score only)', await padUntil(0, '!!document.getElementById("mdk162c")') && await C.ev('(t=>!/Puntaje Horizonte|\\/\\s*1000/.test(t)&&/La escalera/.test(t)&&/Etapa 1 \\/ Etapa 3/.test(t)&&!/\\d+\\s*\\/\\s*100\\b/.test(t)&&/Días del plan/.test(t))(document.getElementById("view").innerText)'));
+        await allFit('L8 Más detalles');
+        const s1 = await C.ev(SIELE);
+        check('L9a «SIELE» never appears without «no es» / "not" (Más detalles)', !s1.length, s1);
+        check('L8b B goes back to the menu', await padUntil(1, '!!document.getElementById("hoyBox")'));
+      }
       await C.ev('(()=>{const t=document.getElementById("statsTog");if(t)t.click()})()'); await sleep(800);
       const siele = await C.ev(SIELE);
       check('L9 «SIELE» never appears without «no es» / "not" (menu + Estadísticas)', !siele.length, siele);

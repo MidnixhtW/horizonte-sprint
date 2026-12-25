@@ -29,12 +29,16 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       for (let i = 0; i < 8 && await C.ev('mode') !== 'world'; i++) await hold(0, 900);
       check('L1 the opening reaches the barrio', await C.ev('mode') === 'world');
       /* walk to the kiosco door on the D-pad */
-      let entered = false;
+      let entered = false, offers = 0;
       for (let n = 0; n < 160 && !entered; n++) {
-        const st = await C.ev(`(()=>{if(typeof dlgOpen!=="undefined"&&dlgOpen)return "dlg";const s=document.getElementById("stop114");if(s){const b=[...s.querySelectorAll("button")].find(b=>/Seguir/.test(b.textContent));b&&b.click();return "stop"}if(mode!=="world")return "screen";const p=findPath(38,48);if(!p||!p.length)return "none";const[x,y]=p[0];return String(x>P.x?15:x<P.x?14:y>P.y?13:12)})()`);
+        const st = await C.ev(`(()=>{if(typeof dlgOpen!=="undefined"&&dlgOpen)return "dlg";const s=document.getElementById("stop114");if(s){const b=[...s.querySelectorAll("button")].find(b=>/Seguir/.test(b.textContent));b&&b.click();return "stop"}if(mode!=="world"){const no=[...document.querySelectorAll("#view button")].find(b=>/Sigo con lo mío/.test(b.textContent));if(no&&!/kiosco/i.test(document.getElementById("view").innerText)){no.click();return "offer"}return "screen"}const p=findPath(38,48);if(!p||!p.length)return "none";const[x,y]=p[0];return String(x>P.x?15:x<P.x?14:y>P.y?13:12)})()`);
+        /* s172t: the faster opening (fx171a's scene card) now reaches the map before the base page's once-a-day 9 s story offer
+           (El Director: «¿Empezamos escuchando un cuento?» → «Un cuento para ti»), so it lands on the first walk: decline it
+           («Sigo con lo mío», the player's choice) and keep walking */
+        if (st === 'offer') { offers++; await sleep(800); continue }
         if (st === 'screen') { entered = true; break } if (st === 'none') break; if (st === 'dlg') { await hold(1, 500); continue } if (st === 'stop') { await sleep(500); continue }
-        await C.ev('__press(' + st + ',140)'); await sleep(140) }
-      check('L2 walking to the kiosco door opens the encounter', entered && /kiosco/i.test(await txt()));
+        await C.ev('__press(' + st + ',80) /* s173: 140 ms moved 2 tiles and overshot the path */'); await sleep(140) }
+      check('L2 walking to the kiosco door opens the encounter', entered && /kiosco/i.test(await txt()), { offers, pos: await C.ev('P.x+","+P.y'), v: (await txt()).slice(0, 120) });
       check('L3 the world objective card is hidden over the encounter', await C.ev('getComputedStyle(document.getElementById("obj72")).display') === 'none');
       await sleep(1200); await C.ev('(()=>{const s=document.getElementById("stop114");if(s){const b=[...s.querySelectorAll("button")].find(b=>/Seguir/.test(b.textContent));b&&b.click()}})()');
       const STATE = '[mode,document.getElementById("view").innerText.replace(/\\s+/g," ").slice(0,140),(document.activeElement||{}).id||"",!!document.getElementById("stop114")]';
@@ -77,7 +81,10 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L13 exam listening starts on «Escuchar»', await C.ev('document.activeElement&&document.activeElement.id') === 'exPlay');
       /* teach-first */
       await C.ev('toWorld();st.prog.taught.parents=0;startScene("parents")'); await sleep(1500);
-      check('L14 teach-first labels are Spanish', /Puedes contestar/.test(await txt()) && /dice:/.test(await txt()));
+      /* s172t: fx169d replaced the old «te enseña» teach-first walkthrough with stage 1 («Antes de la escena · frases nuevas», #ml169d)
+         on purpose; its labels must be Spanish first (Spanish heading and «Tú:», English only as the sub-line) */
+      if (await C.ev('!!document.getElementById("fx169d")')) { const t14 = await txt(); check('L14 (s172t) teach-first is stage 1 and its labels are Spanish first', await C.ev('!!document.getElementById("ml169d")') && /Antes de la escena/.test(t14) && /Tú:/.test(t14) && /A la escena|Más frases/.test(t14), t14.slice(0, 200)) }
+      else check('L14 teach-first labels are Spanish', /Puedes contestar/.test(await txt()) && /dice:/.test(await txt()));
       await allFit('L15 teach-first screen');
       /* Friends page (Baye) */
       for (let t = 0; t < 3 && !(await C.ev('!!document.getElementById("frx")')); t++) {   /* the first visit plays Baye's family talk; the Friends page comes after */

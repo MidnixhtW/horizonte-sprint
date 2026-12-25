@@ -83,8 +83,12 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
     check('L8 Las Tierras line has a shared FSRS card; coach73 mirrors it (no second model)', L8.card && L8.did && L8.xs === L8.S && L8.due, L8);
     const L9 = await C.ev(`(()=>{const M=HZbr90.state();for(let i=0;i<25;i++)HZbr90.ans("m:"+__ids[5+(i%3)],1,i%2===0,"cold",3);return {ths:M.ths,th:M.th,api:HZbr90.th()}})()`);
     check('L9 Brújula keeps a smoothed θ and HZbr90.th() reads it', typeof L9.ths === 'number' && L9.api === L9.ths, L9);
-    const L10 = await C.ev(`(()=>{const p=st.p122;__t.length=0;p.fp164=p.fp164==null?500:p.fp164;p.fpN164=null;HZfpAdj164({fp:p.fp164-40},p);HZfpAdj164({fp:p.fp164-80},p);return __t.filter(t=>/Tu Fluidez se ajustó/.test(t)).length})()`);
-    check('L10 FP going down shows one calm «Tu Fluidez se ajustó» a day', L10 === 1, L10);
+    /* s172t: fx169f (La escalera v2, window.HZnv169f) and rb172a (rubric v3, window.HZrub172) took FP off the screen on purpose: the
+       player sees only Nivel, so an FP drop must raise no toast at all; without them the old «Tu Fluidez se ajustó» once a day stands. */
+    const L10 = await C.ev(`(()=>{const p=st.p122;__t.length=0;p.fp164=p.fp164==null?500:p.fp164;p.fpN164=null;HZfpAdj164({fp:p.fp164-40},p);HZfpAdj164({fp:p.fp164-80},p);return JSON.stringify({n:__t.filter(t=>/Tu Fluidez se ajustó/.test(t)).length,fp:__t.filter(t=>/\\bFP\\b/.test(t)).length,v3:!!(window.HZrub172||window.HZnv169f)})})()`);
+    const L10o = typeof L10 === 'string' ? JSON.parse(L10) : L10;
+    if (L10o.v3) check('L10 (s172t, Nivel shown, FP hidden) FP going down raises no FP toast', L10o.n === 0 && L10o.fp === 0, L10o);
+    else check('L10 FP going down shows one calm «Tu Fluidez se ajustó» a day', L10o.n === 1, L10o);
     const L11 = await C.ev(`(()=>{__t.length=0;HZbossTry164(3);const a=HZbossCap164(3);HZbossTry164(3);const b=HZbossCap164(3),c=HZbossCap164(4);return {a,b,c,toast:__t.some(t=>/práctica/.test(t))}})()`);
     check('L11 rank boss: 2 rated tries a day, then Práctica', !L11.a && L11.b && !L11.c && L11.toast, L11);
     /* L12 gate */

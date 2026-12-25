@@ -81,7 +81,7 @@ const K = 'horizonteSprint1';
     /* ===== 2.7 COP, LB, Director ===== */
     await C.load(file, { [K]: mkSave() }, { ready: READY }); await sleep(1200); await C.ev('toWorld()'); await sleep(400);
     await C.ev('startScene("boss_0")'); await sleep(700); await C.ev('SCN.boss_0.done=function(){st.cash+=7;return "Listo."}');
-    for (let i = 0; i < 40 && !/Volver al barrio/.test(await C.ev('document.getElementById("view").innerText')); i++) { await C.ev('(()=>{const v=document.getElementById("view");const o=v.querySelector("button.opt:not([disabled])");if(o){o.click();return}const n=v.querySelector("#scn")||[...v.querySelectorAll("button")].find(b=>/Ahora t|Seguir|Terminar/.test(b.textContent));if(n)n.click()})()'); await sleep(400) }
+    for (let i = 0; i < 40 && !/Volver al barrio/.test(await C.ev('document.getElementById("view").innerText')); i++) { await C.ev('(()=>{const v=document.getElementById("view");const o=v.querySelector("button.opt:not([disabled])")||v.querySelector("#ml169go,#ml169next,[data-op169d]");if(o){o.click();return}const n=v.querySelector("#scn")||[...v.querySelectorAll("button")].find(b=>/Ahora t|Seguir|Terminar/.test(b.textContent));if(n)n.click()})()'); await sleep(400) }   /* s169: fx169d's stage 1-2 screens (#ml169go / #ml169next / [data-op169d]) come before the boss rounds */
     const sm = await C.ev('document.getElementById("view").innerText.split("\\n").join(" | ")');
     check('M1 scene result money says COP, not the coin sign', sm.includes('+7 COP') && !sm.includes('+$7'), sm.slice(0, 160));
     { const t = fs.readFileSync(file, 'utf8'); check('M2 Tierras intro says LB, no «L1 para oír otra vez»', t.includes('A B X Y para responder, LB para oír otra vez.') && !t.includes('L1 para oír otra vez')); }
@@ -90,7 +90,7 @@ const K = 'horizonteSprint1';
     check('M3 Director has no 🎙 row and no «en voz alta» / «dichas en voz alta» counter', !/🎙|en voz alta|dichas en voz/.test(dir), dir.length);
 
     /* ===== 2.7 pad: digit hidden on option chips ===== */
-    await C.ev('toWorld()'); await sleep(300); await C.ev('startScene("cafe")'); await sleep(800); await C.ev('[...document.querySelectorAll("#view button")].find(b=>/Ahora t/.test(b.textContent)).click()'); await sleep(600);
+    await C.ev('toWorld()'); await sleep(300); await C.ev('startScene("cafe")'); await sleep(800); for (let i = 0; i < 12 && !(await C.ev('!!document.querySelector("#view button.opt")')); i++) { await C.ev('(()=>{const b=document.querySelector("#view #ml169go,#view #ml169next,#view [data-op169d]")||[...document.querySelectorAll("#view button")].find(b=>/Ahora t/.test(b.textContent));if(b)b.click()})()'); await sleep(400) } await sleep(300);   /* s169: fx169d's stages 1-2 replace the «te enseña» screen (Ahora tú) before the scene */
     const chip = (m) => C.ev(`(()=>{document.body.dataset.input=${JSON.stringify(m)};const k=document.querySelector("#view button.opt>.k[data-n126]");if(!k)return "none";const cs=getComputedStyle(k),a=getComputedStyle(k,"::after");return JSON.stringify({fs:cs.fontSize,txt:k.textContent,after:a.content,afs:a.fontSize})})()`);
     const kb = await chip('kb'), pad = await chip('pad');
     check('P1 keyboard: the digit chip keeps its digit (font >= 12 px)', kb !== 'none' && parseFloat(JSON.parse(kb).fs) >= 12, kb);

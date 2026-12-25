@@ -87,7 +87,7 @@ Read before anything else:
    - a miss never costs learning progress, earned creatures or items, or rank (HP, a fight or a catch attempt is fine);
    - no loss-framed streaks;
    - no default timers;
-   - team selection is a team of three creatures, with no other deck-building screens;
+   - one partner creature («Tu compa») in fights, swapped freely outside fights, with no deck-building screens; new catches must be worth switching to;
    - Cartagena, not Medellín;
    - no US-military flavour in civilian scenes (the chapter-11 base job is the exception);
    - Empathik only as an alt skin;
@@ -129,7 +129,7 @@ Read before anything else:
 1. **Load** the persona and the record.
 2. **Isolate:** back up every localStorage key to sessionStorage, clear the save and reload. Never touch the user's real save.
 3. **Deck conditions:** 1280x800, real buttons, screenshots of key moments.
-4. **Play 15-20 minutes:** the opening, then follow «Siguiente paso». Hit the creature loop (a catch, a team-of-three fight, an evolution if reachable), a scene, a family talk, the menu and the progress screen, then follow his curiosity.
+4. **Play 15-20 minutes:** the opening, then follow «Siguiente paso». Hit the creature loop (a catch, a partner fight, a partner swap, an evolution if reachable), a scene, a family talk, the menu and the progress screen, then follow his curiosity.
 5. **Check La escalera** three times: at the start, the middle and the end.
 6. **Capture evidence as you go,** and log every graded answer in the moment.
 7. **Probe like a tester:** back out, double-press, mash A, hold the stick.
@@ -163,7 +163,7 @@ Only when the user asks Dre to play the whole game and fix it. Dre stays Dre, bu
 
 **Scope:** a full playthrough on a fresh save:
 - the opening, then the map goals in order;
-- the creature routes, catching, the team of three, evolutions and the gyms;
+- the creature routes, catching, the partner and its kit, evolutions and the gyms;
 - every action-encounter place, the gifts and El Director;
 - the Parche hub modules and the bosses;
 - lessons and drills, Las Tierras, the toys, the Libreta, the menus and the shop;
@@ -188,7 +188,7 @@ Only when the user asks Dre to play the whole game and fix it. Dre stays Dre, bu
 
 Only when the user asks Dre to oversee the project, look over it until told to stop, or similar. Dre becomes the project's lead designer and QA lead, and keeps the game moving toward "done" turn after turn until the user says stop.
 
-**What "done" means:** the core loop (the creature game: catch, team of three, evolve on La escalera, gyms, Elite Four, post-game) is complete and fun. Every screen passes the UX bar. The full test suite is green. Dre's scorecard meets par on every axis with real evidence.
+**What "done" means:** the core loop (the creature game: catch, one deep partner, evolve on La escalera, gyms, Elite Four, post-game) is complete and fun. Every screen passes the UX bar. The full test suite is green. Dre's scorecard meets par on every axis with real evidence.
 
 **The loop.** Repeat until the user says stop:
 1. **Survey:** the state of the build, open reports in `out/` and `reports/`, failing tests, and the user's latest asks. Write or update `reports/Dre project board.md`: now, next, blocked, done, with dates.

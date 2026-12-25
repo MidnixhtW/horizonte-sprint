@@ -55,9 +55,11 @@ const FW = /\b(the|and|you|your|is|are|to|of|it|in|on|with|for|I|I'm|my|we|they|
       for (let i = 0; i < 8 && await E('dlgOpen'); i++) { await E('advanceDlg();advanceDlg();true'); await sleep(250) }
       await E('try{if(typeof closeScreen==="function")closeScreen()}catch(e){};toWorld&&toWorld();true'); await sleep(600);
       /* ---- X: dialog + toast wrappers ---- */
-      await E('dialog([{who:"Profe Lucía",t:"¡Mijo, su celular está sonando! Es Señorita Rina. Conteste, pues. (Your phone is ringing! It\'s Señorita Rina. Answer it.)"}],()=>{});true'); await sleep(1500); await E('advanceDlg();true'); await sleep(200);
+      /* s172t: fx171b (Costeño advisor) changed the llamada invite to «Es la señorita Rina» and re-keyed fx164d's re-voiced line to it:
+         feed the line the game now shows (the old «Es Señorita Rina» text no longer exists in the page) */
+      await E('dialog([{who:"Profe Lucía",t:"¡Mijo, su celular está sonando! Es la señorita Rina. Conteste, pues. (Your phone is ringing! It\'s Señorita Rina. Answer it.)"}],()=>{});true'); await sleep(1500); await E('advanceDlg();true'); await sleep(200);
       const T2 = await J('JSON.stringify({t:document.getElementById("dlgTxt").textContent,en:(document.getElementById("dlgEn")||{}).textContent,who:document.getElementById("dlgWho").textContent})');
-      const voiced = await E('(()=>{const V=window.HZvm88||(typeof VMAP!=="undefined"?VMAP:{});return !!V["¡Mijo, su celular está sonando! Es Señorita Rina. Conteste, pues. (Your phone is ringing! It\'s Señorita Rina. Answer it.)"]})()');
+      const voiced = await E('(()=>{const V=window.HZvm88||(typeof VMAP!=="undefined"?VMAP:{});return !!V["¡Mijo, su celular está sonando! Es la señorita Rina. Conteste, pues. (Your phone is ringing! It\'s Señorita Rina. Answer it.)"]})()');
       check('X1 dialogue: names change; an unvoiced line gets «la señorita» and its English under it; a voiced line keeps its words',
         /^Doña Lucía/.test(T2.who) && (voiced ? /^¡Mijo, su celular está sonando!/.test(T2.t) : (/^¡Mijo, le está sonando el celular! Es la señorita Rina\. Conteste\.$/.test(T2.t) && /phone/.test(T2.en || ''))), { voiced, T2 });
       const T2b = await J('JSON.stringify((()=>{const l=HZ164d.dline({who:"Sargento Ríos",t:"Gracias, Señorita Rina. Te enseño una palabra (a word for you)."});l.gl=HZGL.line(l.t);return l})())');

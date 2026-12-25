@@ -1,0 +1,123 @@
+{
+  "version": 3,
+  "_note": "Rubric v3 (out/briefs/rubric172.md). Niveles are anchored to published can-do bands; _band and _scale are internal codes for the brief and must never be rendered. UI shows Nivel, the band name and the misiones only.",
+  "rules": {
+    "window": 12,
+    "two_option_count": 0.5,
+    "min_opts": 2,
+    "skills": {"oir": ["audio"], "ent": ["cold", "audio"], "resp": ["prod"]},
+    "never_counts": ["recent", "help", "context", "luck"],
+    "resp_needs_oir": true,
+    "resp_scale": 0.75,
+    "boss_niveles": [1, 2, 3, 4, 5, 6, 8, 10]
+  },
+  "skills_ui": {
+    "oir":  {"ic": "👂", "es": "De oído",    "en": "By ear"},
+    "ent":  {"ic": "👀", "es": "Lo reconoces", "en": "You recognise it"},
+    "resp": {"ic": "💬", "es": "Respondes",  "en": "You answer"}
+  },
+  "levels": [
+    {"nivel": 1, "band_es": "Primeros pasos", "band_en": "First steps", "_band": "Pre-A1", "_scale": "NL-NM", "steps": [1, 4],
+     "need": {"n": 4, "k": 2, "days": 2, "gap_h": 20, "cc": 0.5},
+     "mis": [
+      {"id": "1a", "skill": "oir", "steps": [1, 2], "t_es": "Colores y números al oído", "t_en": "Colours and numbers by ear",
+       "es": "Oyes a Tari decir un color o un número en el mercado y señalas el correcto.", "en": "You hear Tari say a colour or a number at the market and point to the right one."},
+      {"id": "1b", "skill": "ent", "steps": [3, 4], "t_es": "Letreros del mercado", "t_en": "Market signs",
+       "es": "Reconoces grande, pequeño y las palabras gemelas en los letreros de Bazurto.", "en": "You recognise big, small and look-alike words on the signs at Bazurto."},
+      {"id": "1c", "skill": "resp", "steps": [1, 2, 3, 4], "t_es": "Tu primer pedido", "t_en": "Your first order",
+       "es": "En el puesto eliges bien cómo pedir: «Dos mangos, por favor».", "en": "At the stall you pick the right way to ask: \"Two mangoes, please.\""}
+     ]},
+    {"nivel": 2, "band_es": "Primeros pasos", "band_en": "First steps", "_band": "A1 (low)", "_scale": "NM-NH", "steps": [5, 8],
+     "need": {"n": 4, "k": 2, "days": 2, "gap_h": 20, "cc": 0.5},
+     "mis": [
+      {"id": "2a", "skill": "oir", "steps": [5, 6], "t_es": "¿Dónde está?", "t_en": "Where is it?",
+       "es": "Cuando Rina pregunta «¿dónde está el control?», entiendes dónde queda.", "en": "When Rina asks \"where's the remote?\", you understand where it is."},
+      {"id": "2b", "skill": "ent", "steps": [7], "t_es": "Quién es quién", "t_en": "Who is who",
+       "es": "Sabes quién es quién en la casa: Rina, Baye, Fredo, Tari y Tachi.", "en": "You know who is who at home: Rina, Baye, Fredo, Tari and Tachi."},
+      {"id": "2c", "skill": "ent", "steps": [8], "t_es": "El cuerpo y la ropa", "t_en": "Body and clothes",
+       "es": "Entiendes «me duele la cabeza» y «ponte la camisa».", "en": "You understand \"my head hurts\" and \"put your shirt on\"."},
+      {"id": "2d", "skill": "resp", "steps": [5, 6, 7, 8], "t_es": "Saludas a la familia", "t_en": "You greet the family",
+       "es": "Saludas y presentas a la familia de Emily eligiendo bien qué decir.", "en": "You greet and introduce Emily's family by choosing what to say."}
+     ]},
+    {"nivel": 3, "band_es": "Ya te defiendes", "band_en": "You get by", "_band": "A1", "_scale": "NH", "steps": [9, 12],
+     "need": {"n": 5, "k": 3, "days": 2, "gap_h": 20, "cc": 0.5},
+     "mis": [
+      {"id": "3a", "skill": "oir", "steps": [9], "t_es": "¿Ya comiste?", "t_en": "Have you eaten?",
+       "es": "Entiendes cuando Rina te pregunta si ya comiste y qué quieres tomar.", "en": "You understand when Rina asks if you've eaten and what you want to drink."},
+      {"id": "3b", "skill": "ent", "steps": [11, 12], "t_es": "Tengo que, puedo", "t_en": "I have to, I can",
+       "es": "Entiendes «tengo que ir» y «¿puedes venir?» en un plan de la familia.", "en": "You understand \"I have to go\" and \"can you come?\" in a family plan."},
+      {"id": "3c", "skill": "resp", "steps": [9, 12], "t_es": "Pides en el kiosco", "t_en": "You order at the kiosk",
+       "es": "A «¿Qué vas a querer?» respondes bien y entiendes el precio.", "en": "You answer \"What will you have?\" well and understand the price."}
+     ]},
+    {"nivel": 4, "band_es": "Ya te defiendes", "band_en": "You get by", "_band": "A2 (low)", "_scale": "IL", "steps": [13, 16],
+     "need": {"n": 5, "k": 3, "days": 2, "gap_h": 20, "cc": 0.55},
+     "mis": [
+      {"id": "4a", "skill": "oir", "steps": [14, 15], "t_es": "Los planes de mañana", "t_en": "Tomorrow's plans",
+       "es": "Entiendes qué va a hacer Baye mañana, a qué hora y si va a llover.", "en": "You understand what Baye will do tomorrow, at what time, and if it will rain."},
+      {"id": "4b", "skill": "ent", "steps": [13, 16], "t_es": "El día de la casa", "t_en": "A day at home",
+       "es": "Sigues quién hace qué en el día de la familia.", "en": "You follow who does what in the family's day."},
+      {"id": "4c", "skill": "resp", "steps": [13, 14, 16], "t_es": "Cuentas tu día", "t_en": "You tell your day",
+       "es": "Cuentas tu día eligiendo bien qué decir.", "en": "You tell your day by choosing what to say."}
+     ]},
+    {"nivel": 5, "band_es": "Ya conversas", "band_en": "You hold a conversation", "_band": "A2", "_scale": "IL-IM", "steps": [17, 20],
+     "need": {"n": 6, "k": 3, "days": 2, "gap_h": 20, "cc": 0.55},
+     "mis": [
+      {"id": "5a", "skill": "oir", "steps": [17], "t_es": "Gustos y dolores", "t_en": "Likes and aches",
+       "es": "En la terraza entiendes qué le gusta a Fredo y qué le duele a alguien.", "en": "On the terrace you understand what Fredo likes and what hurts someone."},
+      {"id": "5b", "skill": "ent", "steps": [18, 19], "t_es": "Mejor y peor", "t_en": "Better and worse",
+       "es": "Entiendes «pásamelo» y quién juega mejor o peor al dominó.", "en": "You understand \"pass it to me\" and who plays dominoes better or worse."},
+      {"id": "5c", "skill": "resp", "steps": [17, 19], "t_es": "Dices qué te gusta", "t_en": "You say what you like",
+       "es": "Dices qué te gusta más eligiendo bien la respuesta.", "en": "You say what you like best by picking the right reply."}
+     ]},
+    {"nivel": 6, "band_es": "Ya conversas", "band_en": "You hold a conversation", "_band": "A2+", "_scale": "IM", "steps": [21, 24],
+     "need": {"n": 6, "k": 3, "days": 2, "gap_h": 44, "cc": 0.6},
+     "mis": [
+      {"id": "6a", "skill": "oir", "steps": [22, 23], "t_es": "Lo que hizo Tachi", "t_en": "What Tachi did",
+       "es": "Sigues lo que hizo Tachi ayer cuando te lo cuenta.", "en": "You follow what Tachi did yesterday when she tells you."},
+      {"id": "6b", "skill": "ent", "steps": [21, 24], "t_es": "Cartagena antes", "t_en": "Cartagena back then",
+       "es": "Entiendes cómo era Cartagena antes en los cuentos de Baye.", "en": "You understand what Cartagena used to be like in Baye's stories."},
+      {"id": "6c", "skill": "resp", "steps": [21, 22], "t_es": "Lo que hiciste ayer", "t_en": "What you did yesterday",
+       "es": "Cuentas qué hiciste ayer eligiendo bien qué decir.", "en": "You tell what you did yesterday by choosing what to say."}
+     ]},
+    {"nivel": 7, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "_band": "B1 (low)", "_scale": "IM-IH", "steps": [25, 28],
+     "need": {"n": 7, "k": 4, "days": 2, "gap_h": 44, "cc": 0.6},
+     "mis": [
+      {"id": "7a", "skill": "oir", "steps": [26], "t_es": "¡Ven, mira!", "t_en": "Come, look!",
+       "es": "Reaccionas bien a un «¡ven, mira!» o un «¡dime!» rápido.", "en": "You react well to a quick \"come, look!\" or \"tell me!\"."},
+      {"id": "7b", "skill": "ent", "steps": [25, 28], "t_es": "Un cuento con partes", "t_en": "A story in parts",
+       "es": "Sigues un cuento con varias partes: «entonces», «por eso», «aunque».", "en": "You follow a story in several parts: \"then\", \"that's why\", \"although\"."},
+      {"id": "7c", "skill": "resp", "steps": [26, 27], "t_es": "Dámelo, se lo di", "t_en": "Give it to me, I gave it",
+       "es": "Eliges bien cómo pedir y dar cosas: «dámelo», «se lo di».", "en": "You pick the right way to ask for and give things: \"give it to me\", \"I gave it to her\"."}
+     ]},
+    {"nivel": 8, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "_band": "B1", "_scale": "IH", "steps": [29, 32],
+     "need": {"n": 7, "k": 4, "days": 3, "gap_h": 44, "cc": 0.6},
+     "mis": [
+      {"id": "8a", "skill": "oir", "steps": [31], "t_es": "Quiero que vengas", "t_en": "I want you to come",
+       "es": "Entiendes «quiero que vengas» cuando Emily te invita.", "en": "You understand \"I want you to come\" when Emily invites you."},
+      {"id": "8b", "skill": "ent", "steps": [32], "t_es": "Consejos", "t_en": "Advice",
+       "es": "Entiendes un consejo: «es importante que…», «no creo que…».", "en": "You understand advice: \"it's important that…\", \"I don't think that…\"."},
+      {"id": "8c", "skill": "resp", "steps": [29], "t_es": "La cosa que…", "t_en": "The thing that…",
+       "es": "Explicas algo sin saber la palabra: «la cosa que…».", "en": "You explain something without knowing the word: \"the thing that…\"."}
+     ]},
+    {"nivel": 9, "band_es": "Como en casa", "band_en": "Right at home", "_band": "B1+ (low)", "_scale": "IH-AL", "steps": [33, 36],
+     "need": {"n": 8, "k": 4, "days": 3, "gap_h": 68, "cc": 0.65},
+     "mis": [
+      {"id": "9a", "skill": "oir", "steps": [33, 34], "t_es": "Si tuviera…", "t_en": "If I had…",
+       "es": "En la mesa entiendes planes y un «si tuviera…».", "en": "At the table you understand plans and an \"if I had…\"."},
+      {"id": "9b", "skill": "ent", "steps": [35, 36], "t_es": "Se me cayó", "t_en": "I dropped it",
+       "es": "Entiendes «se me cayó» y «aquí se vende…».", "en": "You understand \"I dropped it\" and \"… sold here\"."},
+      {"id": "9c", "skill": "resp", "steps": [33, 34], "t_es": "Qué harías tú", "t_en": "What you would do",
+       "es": "Dices qué harías tú eligiendo bien la respuesta.", "en": "You say what you would do by picking the right reply."}
+     ]},
+    {"nivel": 10, "band_es": "Como en casa", "band_en": "Right at home", "_band": "B1+", "_scale": "AL", "steps": [37, 40],
+     "need": {"n": 8, "k": 4, "days": 3, "gap_h": 68, "cc": 0.65},
+     "mis": [
+      {"id": "10a", "skill": "oir", "steps": [37], "t_es": "Ajá, eche, o sea", "t_en": "Ajá, eche, o sea",
+       "es": "Pescas el «ajá», el «eche» y el «o sea» en una charla normal.", "en": "You catch \"ajá\", \"eche\" and \"o sea\" in normal talk."},
+      {"id": "10b", "skill": "ent", "steps": [38], "t_es": "Dichos", "t_en": "Sayings",
+       "es": "Entiendes «no des papaya» y «tengo ganas de…».", "en": "You understand \"don't make yourself an easy target\" and \"I feel like…\"."},
+      {"id": "10c", "skill": "resp", "steps": [39], "t_es": "Tu opinión", "t_en": "Your opinion",
+       "es": "Das tu opinión en la mesa: «creo que…», «no estoy de acuerdo».", "en": "You give your opinion at the table: \"I think…\", \"I don't agree\"."}
+     ]}
+  ]
+}

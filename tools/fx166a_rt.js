@@ -32,7 +32,14 @@ function foldWin166a(w){if(!w||w.tagName==="DETAILS"||w.dataset.d166a)return fal
 function dir166a(v){const ai=v&&v.querySelector(".stack.ai118");if(!ai||!ai.querySelector("#dx118"))return;
   /* Spanish name for the one English vehicle label */
   try{const tw=document.createTreeWalker(ai,NodeFilter.SHOW_TEXT);let t;while((t=tw.nextNode()))if(t.nodeValue.indexOf("Electric scooter")>=0)t.nodeValue=t.nodeValue.replace("Electric scooter","Scooter eléctrico")}catch(_){}
-  const big=/\bts[12]\b/.test(document.body.className);if(big)return;
+  const big=/\bts[12]\b/.test(document.body.className);
+  /* s173: at Large / Larger text the full-width gold «💭 Llévame al recuerdo» under the paged panels pushed page 1 to ~808 px
+     (the tall «Hoy» list can't be split). It moves up into the title row beside «Volver», Spanish line + English sub-line, same handler. */
+  if(big){const g=ai.querySelector(":scope>#dg118"),hd=ai.querySelector(":scope>.row"),bk=hd&&hd.querySelector("#dx118");
+    if(g&&bk&&!g.dataset.d173){g.dataset.d173="1";g.classList.remove("wide");g.classList.add("sm");
+      g.innerHTML='💭 Llévame al recuerdo<span class="en154">Take me to the memory</span>';
+      hd.style.gap="8px";g.style.marginLeft="auto";bk.before(g);try{if(ai.__hz157)ai.__hz157.refresh()}catch(_){}}
+    return}
   const de=document.scrollingElement||document.documentElement;if(de.scrollHeight<=innerHeight+1)return;
   const wins=[...ai.querySelectorAll(":scope>.win")];const by=t=>wins.find(w=>{const l=w.querySelector(":scope>.lbl");return l&&l.textContent.indexOf(t)>=0});
   let k=0;for(const t of ["Cómo decide","Cerebro del Director","Vehículos de la familia"]){if(de.scrollHeight<=innerHeight+1)break;if(foldWin166a(by(t))){LOG166a.dir++;k++}}

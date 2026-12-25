@@ -1,0 +1,1048 @@
+{
+ "v": 1,
+ "_note": "cr170a phase 1 (s170). Brief: out/briefs/creature170.md. Only species with live:true appear in phase 1. Duendes keep their SPECIES name in sp (old sprite, RAR row, SKILL, fx126c twist). New Spanish lines (invite replies, El Pelao, Seño Yolanda) need the costeno-advisor before ship; lines with no recorded clip show as text only.",
+ "types": [
+  "respeto",
+  "millave",
+  "mercado",
+  "casa",
+  "fe",
+  "calle"
+ ],
+ "type_ui": {
+  "respeto": [
+   "Respeto",
+   "Respect"
+  ],
+  "millave": [
+   "Parche",
+   "Crew"
+  ],
+  "mercado": [
+   "Mercado",
+   "Market"
+  ],
+  "casa": [
+   "Casa",
+   "Home"
+  ],
+  "fe": [
+   "Fe",
+   "Faith"
+  ],
+  "calle": [
+   "Calle",
+   "Street"
+  ]
+ },
+ "fit": {
+  "_rows": "attacker; cols in types order; h=0.5 1=1 2=2",
+  "respeto": "2h1121",
+  "millave": "h211h2",
+  "mercado": "112h12",
+  "casa": "h21211",
+  "fe": "11122h",
+  "calle": "112h12"
+ },
+ "fit_sentence": "Respeto fits Respeto and Fe and clashes with Parche; Parche fits Parche and Calle and clashes with Respeto and Fe; Mercado fits Mercado and Calle and clashes with Casa; Casa fits Casa and Parche and clashes with Respeto; Fe fits Fe and Casa and clashes with Calle; Calle fits Calle and Mercado and clashes with Casa.",
+ "catch_base": {
+  "C": 0.45,
+  "U": 0.35,
+  "R": 0.25,
+  "E": 0.15,
+  "L": 0.08
+ },
+ "reply_mult": {
+  "natural": 1.6,
+  "stiff": 1.2,
+  "wrong": 0.7
+ },
+ "species": [
+  {
+   "id": "tucan",
+   "fam": "animal",
+   "type": "casa",
+   "r": "C",
+   "step": 1,
+   "live": true,
+   "skill": "remove1",
+   "art": "tucan",
+   "forms": [
+    "Tucán",
+    "Tucán Pintao",
+    "Tucán Real"
+   ],
+   "truco": [
+    "Pico largo",
+    "Long beak: rules out a wrong answer (two at Nv 5)"
+   ],
+   "phrase": "¡Qué bonito! ¿Puedo ir con ustedes?",
+   "en": "How lovely! Can I come with you?",
+   "replies": [
+    [
+     "¡Claro, vente con nosotros!",
+     "natural"
+    ],
+    [
+     "Sí, usted puede acompañarnos.",
+     "stiff"
+    ],
+    [
+     "Buenas tardes, señor. ¿En qué le puedo servir?",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "racha",
+    "fx": "od",
+    "sig_n": [
+     "Vuelo alto",
+     "High flight: x2 damage and Racha fills up"
+    ]
+   }
+  },
+  {
+   "id": "cangrejo",
+   "fam": "animal",
+   "type": "mercado",
+   "r": "C",
+   "step": 2,
+   "live": true,
+   "skill": "shield",
+   "art": "cangrejo",
+   "forms": [
+    "Cangrejo",
+    "Cangrejo Azul",
+    "Cangrejo Rey"
+   ],
+   "truco": [
+    "Caparazón",
+    "Shell: your next miss does no damage"
+   ],
+   "phrase": "¡Arepa de huevo calientica! ¿Cuántas le doy?",
+   "en": "Hot egg arepas! How many do you want?",
+   "replies": [
+    [
+     "Regáleme dos, por favor.",
+     "natural"
+    ],
+    [
+     "Deseo adquirir dos arepas, por favor.",
+     "stiff"
+    ],
+    [
+     "¡Amén, hermano! Que Dios lo bendiga.",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "coraza",
+    "fx": "tan",
+    "sig_n": [
+     "Pinza",
+     "Pincer: x2 damage and the foe is enredado"
+    ]
+   }
+  },
+  {
+   "id": "titi",
+   "fam": "animal",
+   "type": "millave",
+   "r": "U",
+   "step": 7,
+   "live": true,
+   "skill": "heal",
+   "art": "titi",
+   "forms": [
+    "Tití",
+    "Tití Vacilón",
+    "Tití Mayor"
+   ],
+   "truco": [
+    "Mamar gallo",
+    "Joking around: heals 10 Vida (+2 per Nv)"
+   ],
+   "phrase": "¿Qué más, mi llave?",
+   "en": "What's up, buddy?",
+   "replies": [
+    [
+     "¡Todo bien! ¿Y tú qué?",
+     "natural"
+    ],
+    [
+     "Estoy bien, gracias. ¿Y usted cómo se encuentra?",
+     "stiff"
+    ],
+    [
+     "Buenas tardes, señor. Con mucho gusto.",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "picante",
+    "fx": "pic",
+    "sig_n": [
+     "Bulla",
+     "Racket: x2 damage and the foe is picado"
+    ]
+   }
+  },
+  {
+   "id": "falso",
+   "fam": "duende",
+   "type": "mercado",
+   "r": "U",
+   "step": 4,
+   "live": true,
+   "sp": "Falso Amigo",
+   "twist": "Falso Amigo",
+   "forms": [
+    "Falso Amigo",
+    "Amigo de Papel",
+    "El Impostor"
+   ],
+   "phrase": "¡Qué pena con usted!",
+   "en": "So sorry to bother you!",
+   "replies": [
+    [
+     "Tranquilo, no hay problema.",
+     "natural"
+    ],
+    [
+     "No se preocupe, señor. No existe ningún inconveniente.",
+     "stiff"
+    ],
+    [
+     "¡Ay, qué lástima!",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "pegajoso",
+    "fx": "tan",
+    "sig_n": [
+     "Doble sentido",
+     "Double meaning: x2 damage and the foe is enredado"
+    ]
+   },
+   "wrong_note": [
+    "Aquí \"qué pena\" es \"qué vergüenza / disculpe\", no \"qué lástima\".",
+    "Here \"qué pena\" means \"I'm embarrassed / excuse me\", not \"what a pity\"."
+   ],
+   "teach": "false friend: qué pena = sorry / embarrassed, not \"what a pity\""
+  },
+  {
+   "id": "tilde",
+   "fam": "duende",
+   "type": "respeto",
+   "r": "R",
+   "step": 5,
+   "live": true,
+   "sp": "Tilde Perdida",
+   "forms": [
+    "Tilde Perdida",
+    "Tilde Viajera",
+    "Tilde Mayor"
+   ],
+   "phrase": "¿Y de dónde es usted?",
+   "en": "And where are you from?",
+   "replies": [
+    [
+     "De Estados Unidos, ¿y usted?",
+     "natural"
+    ],
+    [
+     "Yo provengo de los Estados Unidos de América.",
+     "stiff"
+    ],
+    [
+     "De allá, mi llave. ¿Y tú qué?",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "terco",
+    "fx": "pierce",
+    "sig_n": [
+     "Tilde exacta",
+     "Exact accent: x2 damage, breaks through firme"
+    ]
+   }
+  },
+  {
+   "id": "trancon",
+   "fam": "duende",
+   "type": "calle",
+   "r": "C",
+   "step": 5,
+   "live": true,
+   "sp": "Trancón",
+   "twist": "Trancón",
+   "forms": [
+    "Trancón",
+    "Trancón de Hora Pico",
+    "El Gran Trancón"
+   ],
+   "phrase": "¿Para dónde lo llevo, mi amigo?",
+   "en": "Where can I take you, my friend?",
+   "replies": [
+    [
+     "Pa' Bocagrande, por favor.",
+     "natural"
+    ],
+    [
+     "Necesito que me transporte a Bocagrande, por favor.",
+     "stiff"
+    ],
+    [
+     "Ay, mijo, siéntate y come algo.",
+     "wrong"
+    ]
+   ],
+   "kit": {
+    "trait": "curita",
+    "fx": "heal",
+    "sig_n": [
+     "Pitazo",
+     "Honk: x2 damage and heals 6 Vida"
+    ]
+   }
+  },
+  {
+   "id": "hicotea",
+   "fam": "animal",
+   "type": "respeto",
+   "r": "U",
+   "step": 6,
+   "live": false,
+   "forms": [
+    "Hicotea",
+    "Hicotea Sabia",
+    "Hicotea Abuela"
+   ],
+   "phrase": "Con mucho gusto. Usted no es de aquí, ¿cierto?"
+  },
+  {
+   "id": "duda",
+   "fam": "duende",
+   "type": "casa",
+   "r": "U",
+   "step": 7,
+   "live": false,
+   "sp": "La Duda",
+   "forms": [
+    "La Duda",
+    "La Duda Grande",
+    "Las Mil Dudas"
+   ],
+   "phrase": "¿Cuántos hermanos tienes?"
+  },
+  {
+   "id": "iguana",
+   "fam": "animal",
+   "type": "calle",
+   "r": "C",
+   "step": 8,
+   "live": false,
+   "forms": [
+    "Iguana",
+    "Iguana Playera",
+    "Iguana Reina"
+   ],
+   "phrase": "¿Y tú no tienes calor con esa camisa?"
+  },
+  {
+   "id": "pelicano",
+   "fam": "animal",
+   "type": "mercado",
+   "r": "C",
+   "step": 9,
+   "live": false,
+   "forms": [
+    "Pelícano",
+    "Pelícano Muellero",
+    "Pelícano Capitán"
+   ],
+   "phrase": "¿Me regala un tinto, por favor?"
+  },
+  {
+   "id": "quiero",
+   "fam": "palabra",
+   "type": "casa",
+   "r": "U",
+   "step": 12,
+   "live": false,
+   "forms": [
+    "Quiero",
+    "Quiero-Quiero",
+    "Gran Querer"
+   ],
+   "phrase": "Quiero comer"
+  },
+  {
+   "id": "spanglish",
+   "fam": "duende",
+   "type": "fe",
+   "r": "R",
+   "step": 13,
+   "live": false,
+   "sp": "Duende Spanglish",
+   "forms": [
+    "Duende Spanglish",
+    "Spanglish Total",
+    "El Bilingüe"
+   ],
+   "phrase": "¿Habla español, hermano?"
+  },
+  {
+   "id": "voya",
+   "fam": "palabra",
+   "type": "calle",
+   "r": "U",
+   "step": 14,
+   "live": false,
+   "forms": [
+    "Voy-a",
+    "Voy-a-Ir",
+    "Ya Voy"
+   ],
+   "phrase": "Me voy a quedar dos semanas."
+  },
+  {
+   "id": "manati",
+   "fam": "animal",
+   "type": "fe",
+   "r": "R",
+   "step": 16,
+   "live": false,
+   "forms": [
+    "Manatí",
+    "Manatí Manso",
+    "Manatí del Canal"
+   ],
+   "phrase": "Bien, gracias a Dios.",
+   "needs_clip": true
+  },
+  {
+   "id": "megusta",
+   "fam": "palabra",
+   "type": "casa",
+   "r": "U",
+   "step": 17,
+   "live": false,
+   "forms": [
+    "Me-gusta",
+    "Me-encanta",
+    "Me-fascina"
+   ],
+   "phrase": "¿Te gustó el sancocho?"
+  },
+  {
+   "id": "murcielago",
+   "fam": "duende",
+   "type": "casa",
+   "r": "U",
+   "step": 22,
+   "live": false,
+   "sp": "Murciélago Mañana",
+   "forms": [
+    "Murciélago Mañana",
+    "Murciélago Ayer",
+    "Murciélago de Antaño"
+   ],
+   "phrase": "¿Y qué comieron?"
+  },
+  {
+   "id": "chisme",
+   "fam": "duende",
+   "type": "millave",
+   "r": "C",
+   "step": 23,
+   "live": false,
+   "sp": "Chisme",
+   "forms": [
+    "Chisme",
+    "Chismoso",
+    "Radio Bemba"
+   ],
+   "phrase": "Baye dijo que vendría."
+  },
+  {
+   "id": "caimancito",
+   "fam": "espiritu",
+   "type": "calle",
+   "r": "E",
+   "step": 28,
+   "live": false,
+   "forms": [
+    "Caimancito",
+    "Hombre Caimán",
+    "El Caimán de Plato"
+   ],
+   "phrase": "¿Cómo así que no conoces el Castillo de San Felipe?"
+  },
+  {
+   "id": "hidra",
+   "fam": "duende",
+   "type": "respeto",
+   "r": "E",
+   "step": 31,
+   "live": false,
+   "sp": "Hidra del Subjuntivo",
+   "forms": [
+    "Hidra del Subjuntivo",
+    "Hidra de Dos Cabezas",
+    "Hidra Real"
+   ],
+   "phrase": "Necesito que firme aquí, por favor."
+  },
+  {
+   "id": "seme",
+   "fam": "palabra",
+   "type": "millave",
+   "r": "R",
+   "step": 35,
+   "live": false,
+   "forms": [
+    "Se-me",
+    "Se-me-cayó",
+    "Se-me-fue"
+   ],
+   "phrase": "Uy, qué pena, se me olvidó la plata."
+  },
+  {
+   "id": "mohancito",
+   "fam": "espiritu",
+   "type": "millave",
+   "r": "E",
+   "step": 37,
+   "live": false,
+   "forms": [
+    "Mohancito",
+    "El Mohán",
+    "Mohán del Río"
+   ],
+   "phrase": "¡Eche! ¿Tú bailas champeta o qué?"
+  },
+  {
+   "id": "dorado",
+   "fam": "duende",
+   "type": "millave",
+   "r": "L",
+   "step": 37,
+   "live": false,
+   "sp": "Duende Dorado",
+   "forms": [
+    "Duende Dorado",
+    "Dorado Bacano",
+    "Dorado de La Heroica"
+   ],
+   "phrase": "Erda, cuñao, ya hablas más costeño que yo."
+  },
+  {
+   "id": "retono",
+   "fam": "espiritu",
+   "type": "respeto",
+   "r": "E",
+   "step": 38,
+   "live": false,
+   "forms": [
+    "Retoño",
+    "Madremonte",
+    "Madre de los Montes"
+   ],
+   "phrase": "No dé papaya, mijo.",
+   "needs_clip": true
+  },
+  {
+   "id": "lloron",
+   "fam": "espiritu",
+   "type": "fe",
+   "r": "L",
+   "step": 38,
+   "live": false,
+   "forms": [
+    "Llorón",
+    "La Llorona",
+    "La Llorona del Canal"
+   ],
+   "phrase": "Ay, cómo te extraño, mijo.",
+   "needs_clip": true
+  },
+  {
+   "id": "bugred",
+   "fam": "duende",
+   "type": "calle",
+   "r": "C",
+   "step": 13,
+   "live": false,
+   "catch": false,
+   "sp": "Bug de Red",
+   "forms": [
+    "Bug de Red"
+   ]
+  },
+  {
+   "id": "insomnio",
+   "fam": "duende",
+   "type": "casa",
+   "r": "C",
+   "step": 16,
+   "live": false,
+   "catch": false,
+   "sp": "Insomnio",
+   "forms": [
+    "Insomnio"
+   ]
+  },
+  {
+   "id": "excusa",
+   "fam": "duende",
+   "type": "millave",
+   "r": "U",
+   "step": 22,
+   "live": false,
+   "catch": false,
+   "sp": "Excusa",
+   "forms": [
+    "Excusa"
+   ]
+  },
+  {
+   "id": "neblina",
+   "fam": "duende",
+   "type": "fe",
+   "r": "R",
+   "step": 28,
+   "live": false,
+   "catch": false,
+   "sp": "Neblina",
+   "forms": [
+    "Neblina"
+   ]
+  }
+ ],
+ "starters": [
+  "tucan",
+  "cangrejo",
+  "titi"
+ ],
+ "routes": {
+  "monte_popa": {
+   "es": "El monte de La Popa",
+   "en": "La Popa's hillside",
+   "steps": [
+    1,
+    8
+   ],
+   "lv": [
+    2,
+    5
+   ],
+   "fights": 5,
+   "table": [
+    {
+     "sp": "tucan",
+     "w": 30,
+     "lv": [
+      2,
+      3
+     ]
+    },
+    {
+     "sp": "cangrejo",
+     "w": 30,
+     "lv": [
+      2,
+      4
+     ]
+    },
+    {
+     "sp": "titi",
+     "w": 15,
+     "lv": [
+      3,
+      4
+     ]
+    },
+    {
+     "sp": "falso",
+     "w": 12,
+     "lv": [
+      3,
+      5
+     ]
+    },
+    {
+     "sp": "trancon",
+     "w": 10,
+     "lv": [
+      3,
+      5
+     ]
+    },
+    {
+     "sp": "tilde",
+     "w": 3,
+     "lv": [
+      4,
+      5
+     ],
+     "rare": 1
+    }
+   ],
+   "boss": "rival1",
+   "leader": "yolanda"
+  }
+ },
+ "trainers": {
+  "rival1": {
+   "es": "El Pelao",
+   "en": "The barrio kid",
+   "team": [
+    [
+     "titi",
+     4
+    ],
+    [
+     "trancon",
+     4
+    ]
+   ],
+   "ai": "best",
+   "intro": [
+    "¡Ey, gringo! ¿Peleamos o qué?",
+    "Hey, gringo! Wanna fight or what?"
+   ],
+   "win": [
+    "¡Erda, me ganaste!",
+    "Dang, you beat me!"
+   ],
+   "lose": [
+    "La próxima te gano yo.",
+    "Next time I'll beat you."
+   ]
+  },
+  "yolanda": {
+   "es": "Seño Yolanda",
+   "en": "Miss Yolanda",
+   "place": "Mercado de Bazurto",
+   "type": "mercado",
+   "boss": "p122:1",
+   "team": [
+    [
+     "cangrejo",
+     5,
+     2
+    ],
+    [
+     "trancon",
+     5,
+     1
+    ],
+    [
+     "falso",
+     6,
+     1
+    ]
+   ],
+   "clips": "A2",
+   "ai": "best",
+   "signature": "Trancón",
+   "intro": [
+    "¡A la orden, mi amor! ¿Qué va a llevar?",
+    "At your service, dear! What will you take?"
+   ],
+   "mid": [
+    "Ocho mil las dos. ¿Le pongo ají?",
+    "Eight thousand for two. Shall I add hot sauce?"
+   ],
+   "win": [
+    "¡Ajá! Usted sí sabe.",
+    "Well! You really know your stuff."
+   ],
+   "lose": [
+    "¡Tinto, tinto! ¿Le sirvo uno?",
+    "Coffee, coffee! Shall I pour you one?"
+   ]
+  }
+ },
+ "combos": [
+  {
+   "id": "cadena",
+   "es": "Cadena",
+   "en": "Chain",
+   "when": "3 right in a row by 3 different teammates",
+   "do": "overdrive_full",
+   "live": false,
+   "note": "s172: one partner, no in-fight swaps"
+  },
+  {
+   "id": "parche",
+   "es": "Mismo parche",
+   "en": "Same crew",
+   "when": "2 right in a row by same-type teammates",
+   "do": "escudo+1",
+   "live": false,
+   "note": "s172: one partner, no in-fight swaps"
+  },
+  {
+   "id": "picardia",
+   "es": "Picardía",
+   "when": "animal right -> relevo to duende",
+   "do": "cancel_foe_truco",
+   "live": false
+  },
+  {
+   "id": "leyenda",
+   "es": "Leyenda",
+   "when": "duende right -> relevo to espiritu",
+   "do": "next_hit_x2",
+   "live": false
+  },
+  {
+   "id": "bendicion",
+   "es": "Bendición",
+   "when": "fe right -> relevo to casa",
+   "do": "heal_8",
+   "live": false
+  },
+  {
+   "id": "fusion",
+   "es": "Fusión",
+   "when": "palabra + partner on team",
+   "do": "combined_move_x2_once",
+   "live": false
+  }
+ ],
+ "fusions": [
+  {
+   "a": "quiero",
+   "b": "pelicano",
+   "es": "Quiero un tinto",
+   "step": 12
+  },
+  {
+   "a": "voya",
+   "b": "trancon",
+   "es": "Voy pa'l centro",
+   "step": 14
+  },
+  {
+   "a": "megusta",
+   "b": "tucan",
+   "es": "Me gusta el rojo",
+   "step": 17
+  },
+  {
+   "a": "seme",
+   "b": "tilde",
+   "es": "Se me perdió la tilde",
+   "step": 35
+  }
+ ],
+ "v170": {
+  "_note": "lines with no clip in the voice map: the code plays audio/v170/<file> when it exists, else shows the text. List: out/ov169/cr170a_voice.md",
+  "¡Ey, gringo! ¿Peleamos o qué?": "pelao_intro.mp3",
+  "¡Erda, me ganaste!": "pelao_win.mp3",
+  "La próxima te gano yo.": "pelao_lose.mp3",
+  "¡Ajá! Usted sí sabe.": "yolanda_win.mp3",
+  "¡Se vino contigo!": "bark_caught.mp3",
+  "¡Mira cómo creció!": "bark_evo.mp3",
+  "¡Claro, vente con nosotros!": "re_tucan.mp3",
+  "Regáleme dos, por favor.": "re_cangrejo.mp3",
+  "¡Todo bien! ¿Y tú qué?": "re_titi.mp3",
+  "Tranquilo, no hay problema.": "re_falso.mp3",
+  "De Estados Unidos, ¿y usted?": "re_tilde.mp3",
+  "Pa' Bocagrande, por favor.": "re_trancon.mp3",
+  "¡Qué pena con usted!": "falso_line.mp3"
+ },
+ "ui": {
+  "frase": [
+   "Frase",
+   "Say it"
+  ],
+  "truco": [
+   "Truco",
+   "Trick"
+  ],
+  "relevo": [
+   "Relevo",
+   "Swap (outside fights now)"
+  ],
+  "invitar": [
+   "Invitar",
+   "Invite"
+  ],
+  "fit2": [
+   "¡Le cayó bien!",
+   "It landed well"
+  ],
+  "fith": [
+   "Uy, le cayó mal.",
+   "That fell flat"
+  ],
+  "caught": [
+   "¡{X} se vino contigo!",
+   "{X} came with you!"
+  ],
+  "stay": [
+   "Se soltó, pero sigue aquí.",
+   "It broke free, but it's still here."
+  ],
+  "flee": [
+   "{X} se fue pa'l monte.",
+   "{X} ran back into the bush."
+  ],
+  "evo": [
+   "¡{X} creció! Ahora es {Y}.",
+   "{X} grew up! Now it's {Y}."
+  ],
+  "repaso": [
+   "Para repasar",
+   "Time to review"
+  ],
+  "afilado": [
+   "Afilado: un truco más hoy",
+   "Sharp: one more trick today"
+  ],
+  "team": [
+   "Tu llave",
+   "Your buddy"
+  ],
+  "starter": [
+   "¿Con quién arrancas?",
+   "Who do you start with?"
+  ],
+  "corral": [
+   "El corral",
+   "Your other creatures"
+  ],
+  "firma": [
+   "Firma",
+   "Signature move"
+  ],
+  "listen": [
+   "Escuchar otra vez",
+   "Hear it again"
+  ]
+ },
+ "_kit_note": "s172 one partner: each creature has a kit. trait = passive (racha, coraza, picante, pegajoso, terco, curita); fx = what its Firma does (od, tan, pic, pierce, heal). Firma opens at form 2 (x2 damage, once a fight); form 3 makes it Súper (x2.5, twice a fight). tier_pow: damage by rarity (C < U < R < E < L).",
+ "tier_pow": {
+  "C": 1,
+  "U": 1.1,
+  "R": 1.2,
+  "E": 1.3,
+  "L": 1.4
+ },
+ "type_move": {
+  "casa": [
+   "Cariño",
+   "Warmth"
+  ],
+  "mercado": [
+   "Regateo",
+   "Haggle"
+  ],
+  "calle": [
+   "Echar cuento",
+   "Street talk"
+  ],
+  "respeto": [
+   "Buenos modales",
+   "Good manners"
+  ],
+  "millave": [
+   "Mamadera de gallo",
+   "Banter"
+  ],
+  "fe": [
+   "Bendición",
+   "Blessing"
+  ]
+ },
+ "traits": {
+  "racha": [
+   "Bullicioso",
+   "Loud: Racha +1 extra per right answer"
+  ],
+  "coraza": [
+   "Cáscara dura",
+   "Hard shell: blocks the first miss of a fight"
+  ],
+  "picante": [
+   "Avispado",
+   "Quick: a right answer leaves the foe picado (+3 on your next 2 hits)"
+  ],
+  "pegajoso": [
+   "Enredador",
+   "Tangler: a right answer leaves the foe enredado (its next hit halved)"
+  ],
+  "terco": [
+   "Acento firme",
+   "Firm accent: ignores the foe digging in (firme)"
+  ],
+  "curita": [
+   "Paciencia",
+   "Patience: heals 2 Vida every 2nd right answer in a row"
+  ]
+ },
+ "fx_ui": {
+  "od": "fills Racha",
+  "tan": "enredado for 3 turns",
+  "pic": "picado for 3 turns",
+  "pierce": "breaks through firme",
+  "heal": "heals 6 Vida"
+ },
+ "kit_default": {
+  "casa": {
+   "trait": "racha",
+   "fx": "od",
+   "sig_n": [
+    "Abrazo",
+    "Hug: x2 damage, Racha fills"
+   ]
+  },
+  "mercado": {
+   "trait": "coraza",
+   "fx": "tan",
+   "sig_n": [
+    "Ñapa",
+    "Extra: x2 damage, enredado"
+   ]
+  },
+  "calle": {
+   "trait": "curita",
+   "fx": "heal",
+   "sig_n": [
+    "Pitazo",
+    "Honk: x2 damage, heals 6"
+   ]
+  },
+  "respeto": {
+   "trait": "terco",
+   "fx": "pierce",
+   "sig_n": [
+    "Con permiso",
+    "Excuse me: x2 damage, breaks firme"
+   ]
+  },
+  "millave": {
+   "trait": "picante",
+   "fx": "pic",
+   "sig_n": [
+    "Vacile",
+    "Teasing: x2 damage, picado"
+   ]
+  },
+  "fe": {
+   "trait": "pegajoso",
+   "fx": "heal",
+   "sig_n": [
+    "Bendición",
+    "Blessing: x2 damage, heals 6"
+   ]
+  }
+ },
+ "_label_note": "s172: the partner is «Tu llave» (Your buddy); the social type id millave is labelled «Parche» (Crew). Ids unchanged for saves."
+}

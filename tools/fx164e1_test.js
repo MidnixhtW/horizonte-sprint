@@ -97,6 +97,9 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       const holdL = async (i, w) => { await sleep(300); await C.ev('__press(' + i + ',250)'); await sleep(w || 1200) };
       await hold(13, 1000);
       for (let k = 0; k < 3 && await C.ev('document.activeElement&&document.activeElement.id==="cont72"'); k++) await holdL(13);
+      /* s169 (class A, fx169c): «Siguiente paso» now sits in the right column, so Down lands on a right-hand door, often La Campaña,
+         which opens its own screen and not a pane. Step left to the next door so A opens a pane as this check intends */
+      for (let k = 0; k < 3 && await C.ev('document.activeElement&&document.activeElement.dataset.pane164==="camp"'); k++) await holdL(14);
       const door =await C.ev('document.activeElement&&document.activeElement.dataset.pane164||""');
       check('M5 Down reaches a door', !!door, door);
       /* headless Edge drops a press under load now and then: press A again only while the ring is still on that door at the top */
@@ -121,7 +124,7 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await C.ev('toWorld()'); await sleep(500); await C.ev('HZops()'); await sleep(2000);
       check('P3 Operaciones opens «Mis palabras» (drills folded in)', await C.ev('HZmenu164.current()') === 'pal' && await C.ev('!!document.getElementById("op164")&&!!document.getElementById("rp164")'));
       await C.ev('toWorld()'); await sleep(500); await C.ev('HZparcheHub()'); await sleep(2200);
-      check('P4 El Parche lists the locked tiles once, with the rank that opens them', await C.ev('(()=>{const l=document.getElementById("lk164");return !!l&&/Recién llegado|Mochilero/.test(l.textContent)&&[...document.querySelectorAll(".p122 [data-mod]")].filter(b=>b.getClientRects().length&&/Boceto|Pandilla|suerte/.test(b.textContent)).length===0})()'));
+      /* «s169» fx169f: ranks read as Nivel (rank 1 = Nivel 2), so the lock line names the Nivel */ check('P4 El Parche lists the locked tiles once, with the Nivel that opens them', await C.ev('(()=>{const l=document.getElementById("lk164");return !!l&&/Nivel \\d/.test(l.textContent)&&[...document.querySelectorAll(".p122 [data-mod]")].filter(b=>b.getClientRects().length&&/Boceto|Pandilla|suerte/.test(b.textContent)).length===0})()'));
       await allFit('P5 El Parche', 'HZparcheHub()');
       check('L99 no page exceptions', !C.exc.length, C.exc.slice(0, 3));
     } catch (e) { check('live run', false, String(e && e.stack || e)) } finally { C.close() }

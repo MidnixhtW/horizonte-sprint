@@ -49,17 +49,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await fits('L6 La gente chat');
       /* luck games: chance never sold */
       const luck = await C.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const q=s=>document.querySelector('#view '+s);let drop=0,coins=[],dm=[],en=0;
-        const home=async n=>{toWorld();await w(200);HZsuerte123.open();await w(400);[...document.querySelectorAll('#view button')].find(b=>new RegExp(n).test(b.textContent)).click();await w(400)};
+        /* s173: find the menu button by label and report a missing one instead of throwing (dz172a removed «Raspa y gana») */
+        const home=async n=>{toWorld();await w(200);HZsuerte123.open();await w(400);const b=[...document.querySelectorAll('#view button')].find(b=>new RegExp(n).test(b.textContent));if(b){b.click();await w(400)}return !!b};
+        let menu='';{toWorld();await w(200);HZsuerte123.open();await w(400);menu=document.getElementById('view').innerText}
+        const raspa=/Raspa y gana/.test(menu);
         await home('El chance');for(let g=0;g<3;g++){const c0=st.cash;const b=q('#suBuy');if(!b||b.disabled)break;coins.push(b.textContent.trim());b.click();await w(250);
           for(let k=0;k<8;k++){const o=q('.opt'),ok=q('#suOk');if(ok&&/Seguir/.test(ok.textContent)){ok.click();await w(250);break}if(st.cash<c0)drop++;if(ok)ok.click();else if(o)o.click();await w(250)}}
-        await home('Raspa');for(let g=0;g<3;g++){const c0=st.cash;const b=q('#suBuy');if(!b||b.disabled)break;coins.push(b.textContent.trim());b.click();await w(250);if(st.cash<c0)drop++;
-          for(let k=0;k<8;k++){const c=q('[data-c]'),o=q('.opt'),ok=q('#suOk');if(ok){ok.click();await w(250);break}if(c&&!/on/.test(c.className))c.click();else if(o)o.click();await w(250)}}
-        await home('Dominó');const title=document.querySelector('#view h1').textContent;
+        const hasDm=await home('Dominó');if(!hasDm)return {drop,coins,dm,en,title:'',win:0,left:-1,raspa,noDomino:1};const title=document.querySelector('#view h1').textContent;
         for(let g=0;g<4;g++){const t=q('[data-t="1"]');if(!t||t.disabled){dm.push('off:'+(t&&t.textContent.trim()));break}const c0=st.cash;t.click();await w(250);if(st.cash<c0)drop++;
           for(let k=0;k<14;k++){const o=q('.opt'),ok=q('#suOk');if(!en&&[...document.querySelectorAll('#view .en154')].some(e=>/you hear|scared|clean you out|turtle|stare|taught|dishes|both ends|blocked|even know/.test(e.textContent)))en=1;
             if(ok&&/Otra partida/.test(ok.textContent)){dm.push(st.cash-c0);ok.click();await w(250);break}if(ok)ok.click();else if(o)o.click();await w(250)}}
-        let win=10;try{win=Math.max.apply(null,DM_TIERS)}catch(e){}return {drop,coins,dm,en,title,win,left:HZdmLeft160c()}})()`);
-      check('L7 El chance and Raspa y gana: 3 a day, every try free', luck.drop === 0 && luck.coins.length === 6 && luck.coins.slice(1, 3).every(x => /gratis/.test(x)) && luck.coins.slice(4).every(x => /gratis/.test(x)), luck.coins);
+        let win=10;try{win=Math.max.apply(null,DM_TIERS)}catch(e){}return {drop,coins,dm,en,title,win,left:HZdmLeft160c(),raspa}})()`);
+      /* s173: the lead removed «Raspa y gana» (dz172a); El chance alone: 3 a day, the extras free, and no Raspa entry in the menu */
+      check('L7 El chance: 3 a day, every try free; no «Raspa y gana» in the luck menu', luck.drop === 0 && luck.coins.length === 3 && luck.coins.slice(1, 3).every(x => /gratis/.test(x)) && !luck.raspa, luck);
       /* s165: fx164f cut the ~10x earning inflation (DM_TIERS 10 -> 2): a win pays the capped tier, a loss still costs nothing */
       check('L8 Dominó con Baye: 3 prize games a day, a win pays the capped prize, a loss costs nothing, then the prize is off', /Dominó con Baye/.test(luck.title) && luck.dm.length === 4 && luck.dm.slice(0, 3).every(d => d === 0 || (d > 0 && d <= luck.win && d === Math.max.apply(null, luck.dm.slice(0, 3)))) && /no le quedan/.test(luck.dm[3]) && luck.left === 0, luck);
       check('L9 Baye\'s taunts show an English sub-line', luck.en === 1);

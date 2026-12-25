@@ -68,6 +68,11 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L7 Conversación s1-s7 intros are Spanish first', !bad.length, bad);
       /* scene question screen: Rina's call */
       await C.ev('toWorld();st.prog.taught=st.prog.taught||{};st.prog.taught.llamada=1;startScene("llamada")'); await sleep(1300);
+      /* s172t: fx169d's stage 1 («Antes de la escena · frases nuevas», #ml169d) now comes before round 1 of a fresh scene on purpose;
+         it must be there and lead on to the question screen with «💬 A la escena» (#ml169go, one page per 3 new lines) */
+      const st1 = await C.ev('!!document.getElementById("ml169d")');
+      for (let i = 0; i < 4 && await C.ev('!!document.getElementById("ml169go")'); i++) { await C.ev('document.getElementById("ml169go").click()'); await sleep(900) }
+      if (await C.ev('!!document.getElementById("fx169d")')) check('L8a (s172t) a fresh scene opens on stage 1 (frases nuevas) first', st1);
       const q1 = await txt();
       check('L8 scene question: «¿Qué le contestas?» and «1 de 3»', /¿Qué le contestas\?/.test(q1) && /1 de 3/.test(q1) && !/ of 3/.test(q1));
       await allFit('L9 Rina\'s call Q1');

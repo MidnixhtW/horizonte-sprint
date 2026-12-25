@@ -38,7 +38,7 @@ const code = RT.split('\n').filter(l => !/^\s*(\/\*|\*)/.test(l)).join('\n');
     try {
       await C.load(file, {}, { ready: READY }); await sleep(1500);
       await settle(); await sleep(3500); await settle(); await C.ev('try{clearNav()}catch(_){}');
-      check('L1 the opening reaches the barrio', await C.ev('mode') === 'world');
+      check('L1 the opening reaches the barrio', await C.ev('mode') === 'world', await C.ev('JSON.stringify({mode,dlg:!!dlgOpen,stop:!!document.getElementById("stop114"),v:document.getElementById("view").innerText.replace(/\\s+/g," ").slice(0,200),d:((document.getElementById("dlgTxt")||{}).textContent||"").slice(0,120)})'));
       /* the people */
       const ppl = JSON.parse(await C.ev(`JSON.stringify(HZanchor164e2.list.map(a=>{const n=NPCS.find(o=>o.id===a.npc);if(!n)return [a.id,0];const t=MAP[n.y][n.x];let door=false;for(const[dx,dy]of[[0,0],[0,1],[0,-1],[1,0],[-1,0]]){if(MAP[n.y+dy]&&MAP[n.y+dy][n.x+dx]==="D")door=true}return [a.id,1,t,door,!!findPath(n.x,n.y),n.x,n.y]}))`));
       check('L2 five people on the map, on walkable tiles, never on or beside a door, each reachable from the barrio', ppl.length === 5 && ppl.every(p => p[1] && !/[#BW=D]/.test(p[2]) && !p[3] && p[4]), ppl);

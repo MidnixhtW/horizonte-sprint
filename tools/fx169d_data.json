@@ -1,0 +1,2657 @@
+{
+ "¿Me regala un tinto, por favor?": {
+  "en": "Can I get a coffee, please?",
+  "lit": "me gift-you a coffee, for favor?",
+  "tip": "«¿Me regala…?» is how Colombians order every day, and it doesn't mean free.",
+  "v": [
+   [
+    "regala",
+    "a"
+   ]
+  ]
+ },
+ "Sin azúcar, gracias.": {
+  "en": "No sugar, thanks.",
+  "lit": "without sugar, thanks.",
+  "tip": "Sin plus a noun works for anything: sin azúcar, sin hielo, sin leche.",
+  "v": []
+ },
+ "Para llevar, por favor.": {
+  "en": "To go, please.",
+  "lit": "for to-carry, for favor.",
+  "tip": "«Para llevar» is the set phrase for takeout.",
+  "v": [
+   [
+    "llevar",
+    "ar"
+   ]
+  ]
+ },
+ "¿Cuánto le debo?": {
+  "en": "How much do I owe you?",
+  "lit": "how-much to-you I-owe?",
+  "tip": "«¿Cuánto le debo?» is a polite, natural way to ask for the total.",
+  "v": [
+   [
+    "debo",
+    "o"
+   ]
+  ]
+ },
+ "Mucho gusto, señorita Rina. Gracias por recibirme.": {
+  "en": "Nice to meet you, Miss Rina. Thanks for having me.",
+  "lit": "much pleasure, miss Rina. thanks for receiving-me.",
+  "tip": "Use señorita, use usted, and thank her for having you: respect comes first.",
+  "v": []
+ },
+ "Igualmente, señor. Es un placer conocerlo.": {
+  "en": "Likewise, sir. It's a pleasure to meet you.",
+  "lit": "likewise, sir. it-is a pleasure to-know-you.",
+  "tip": "Keep usted all the way through, so it's «conocerlo», not «conocerte».",
+  "v": [
+   [
+    "Es",
+    "Es"
+   ]
+  ]
+ },
+ "¡Está delicioso, señorita Rina! Muchas gracias.": {
+  "en": "It's delicious, Miss Rina! Thank you so much.",
+  "lit": "it-is delicious, miss Rina! many thanks.",
+  "tip": "How this plate tastes right now takes estar: «está delicioso».",
+  "v": [
+   [
+    "Está",
+    "á"
+   ]
+  ]
+ },
+ "Muchas gracias por todo. Que estén muy bien.": {
+  "en": "Thank you so much for everything. Take care, all of you.",
+  "lit": "many thanks for everything. that you-all-be very well.",
+  "tip": "«Que estén bien» wishes everyone at the table well at once.",
+  "v": [
+   [
+    "estén",
+    "én"
+   ]
+  ]
+ },
+ "Mucho gusto, profe. Soy el novio de Emily.": {
+  "en": "Nice to meet you, teacher. I'm Emily's boyfriend.",
+  "lit": "much pleasure, teach. I-am the boyfriend of Emily.",
+  "tip": "Greet with «mucho gusto», then use ser to say who you are.",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ]
+  ]
+ },
+ "Soy de Estados Unidos, pero ahora vivo aquí.": {
+  "en": "I'm from the United States, but I live here now.",
+  "lit": "I-am from States United, but now I-live here.",
+  "tip": "«Ser de» tells where you're from.",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ],
+   [
+    "vivo",
+    "o"
+   ]
+  ]
+ },
+ "Muy bien, gracias. ¿Y usted?": {
+  "en": "Very well, thanks. And you?",
+  "lit": "very well, thanks. and you?",
+  "tip": "Say how you are, then hand the usted right back to her.",
+  "v": []
+ },
+ "Me parece muy bonito.": {
+  "en": "I think it's really beautiful.",
+  "lit": "to-me it-seems very pretty.",
+  "tip": "«Me parece» plus an adjective is an easy way to give your opinion.",
+  "v": [
+   [
+    "parece",
+    "e"
+   ]
+  ]
+ },
+ "Está en la cafetería con su mamá.": {
+  "en": "She's at the café with her mom.",
+  "lit": "she-is in the café with her mom.",
+  "tip": "Use estar en for where someone is.",
+  "v": [
+   [
+    "Está",
+    "á"
+   ]
+  ]
+ },
+ "Es muy alegre y trabajadora.": {
+  "en": "She's very cheerful and hardworking.",
+  "lit": "she-is very cheerful and hardworking.",
+  "tip": "Ser describes what someone is like.",
+  "v": [
+   [
+    "Es",
+    "Es"
+   ]
+  ]
+ },
+ "Sí, me gusta mucho. ¿Y a ti?": {
+  "en": "Yeah, I really like it. You?",
+  "lit": "yes, to-me it-pleases much. and to you?",
+  "tip": "«Me gusta» for one thing, then «¿y a ti?» to ask back.",
+  "v": [
+   [
+    "gusta",
+    "a"
+   ]
+  ]
+ },
+ "Tengo dos hermanas y un hermano.": {
+  "en": "I have two sisters and a brother.",
+  "lit": "I-have two sisters and a brother.",
+  "tip": "Tener is for family, and «un» goes before a masculine noun.",
+  "v": [
+   [
+    "Tengo",
+    "o"
+   ]
+  ]
+ },
+ "¡A mí también me encantan!": {
+  "en": "I love them too!",
+  "lit": "to me also to-me they-enchant!",
+  "tip": "Encantar agrees with what you love, and «también» agrees with what they said.",
+  "v": [
+   [
+    "encantan",
+    "an"
+   ]
+  ]
+ },
+ "Buenos días. Necesito un certificado de residencia, por favor.": {
+  "en": "Good morning. I need a residence certificate, please.",
+  "lit": "good days. I-need a certificate of residence, for favor.",
+  "tip": "«Necesito» plus the thing you need, said politely, gets things done at any office.",
+  "v": [
+   [
+    "Necesito",
+    "o"
+   ]
+  ]
+ },
+ "Vivo en el barrio Manga, cerca de la iglesia.": {
+  "en": "I live in Manga, near the church.",
+  "lit": "I-live in the neighborhood Manga, near of the church.",
+  "tip": "«Vivo en…» tells where you live.",
+  "v": [
+   [
+    "Vivo",
+    "o"
+   ]
+  ]
+ },
+ "Perfecto. ¿A qué hora abren?": {
+  "en": "Perfect. What time do you open?",
+  "lit": "perfect. at what hour you-all-open?",
+  "tip": "«¿A qué hora…?» plus a verb asks when something happens.",
+  "v": [
+   [
+    "abren",
+    "en"
+   ]
+  ]
+ },
+ "Fui a las Islas del Rosario con Emily y su familia.": {
+  "en": "I went to the Rosario Islands with Emily and her family.",
+  "lit": "I-went to the Islands of-the Rosario with Emily and her family.",
+  "tip": "Use the preterite «fui» for one finished trip.",
+  "v": [
+   [
+    "Fui",
+    "Fui"
+   ]
+  ]
+ },
+ "Comimos trucha y patacones.": {
+  "en": "We had trout and patacones.",
+  "lit": "we-ate trout and patacones.",
+  "tip": "«Comimos» means we ate, and it's done.",
+  "v": [
+   [
+    "Comimos",
+    "imos"
+   ]
+  ]
+ },
+ "Sí, me encantó. Subimos a la piedra.": {
+  "en": "Yeah, I loved it. We climbed the rock.",
+  "lit": "yes, to-me it-enchanted. we-climbed to the rock.",
+  "tip": "Finished events take the preterite: encantó, subimos.",
+  "v": [
+   [
+    "encantó",
+    "ó"
+   ],
+   [
+    "Subimos",
+    "imos"
+   ]
+  ]
+ },
+ "¡Todo bien, mi llave! ¿Y tú qué?": {
+  "en": "All good, buddy! What about you?",
+  "lit": "all good, my key! and you what?",
+  "tip": "With friends in Cartagena, «mi llave» and tú fit right in.",
+  "v": []
+ },
+ "¡De una, mi llave! ¿A qué hora?": {
+  "en": "I'm in, buddy! What time?",
+  "lit": "of one, my key! at what hour?",
+  "tip": "«¡De una!» means count me in.",
+  "v": []
+ },
+ "Tranquilo, yo invito.": {
+  "en": "Don't worry, it's on me.",
+  "lit": "calm, I invite.",
+  "tip": "«Yo invito» means it's on me.",
+  "v": [
+   [
+    "invito",
+    "o"
+   ]
+  ]
+ },
+ "Sí, estoy listo. Dale.": {
+  "en": "Yeah, I'm ready. Let's go.",
+  "lit": "yes, I-am ready. give-it.",
+  "tip": "«Estar listo» is being ready, and «dale» means let's go.",
+  "v": [
+   [
+    "estoy",
+    "oy"
+   ]
+  ]
+ },
+ "Listo, lo repito más suave.": {
+  "en": "OK, I'll do it again softer.",
+  "lit": "ready, it I-repeat more soft.",
+  "tip": "The object pronoun goes before the verb: «lo repito».",
+  "v": [
+   [
+    "repito",
+    "o"
+   ]
+  ]
+ },
+ "Me gusta, pero la voz está muy baja.": {
+  "en": "I like it, but the vocals are too low.",
+  "lit": "to-me it-pleases, but the voice is very low.",
+  "tip": "Use estar for how something sounds right now.",
+  "v": [
+   [
+    "gusta",
+    "a"
+   ],
+   [
+    "está",
+    "á"
+   ]
+  ]
+ },
+ "Gracias, padre. Que Dios lo bendiga.": {
+  "en": "Thank you, Father. God bless you.",
+  "lit": "thanks, father. that God you bless.",
+  "tip": "«Que Dios lo bendiga» returns the blessing, with usted for the priest.",
+  "v": [
+   [
+    "bendiga",
+    "a"
+   ]
+  ]
+ },
+ "Con mucho gusto, padre.": {
+  "en": "I'd be glad to, Father.",
+  "lit": "with much pleasure, father.",
+  "tip": "«Con mucho gusto» accepts an invitation warmly.",
+  "v": []
+ },
+ "Sí, padre, si Dios quiere.": {
+  "en": "Yes, Father, God willing.",
+  "lit": "yes, father, if God wants.",
+  "tip": "«Si Dios quiere» means God willing, and you'll hear it all the time.",
+  "v": [
+   [
+    "quiere",
+    "e"
+   ]
+  ]
+ },
+ "Claro. ¿Quiere que firme también la copia?": {
+  "en": "Sure. Do you want me to sign the copy too?",
+  "lit": "clear. you-want that I-sign also the copy?",
+  "tip": "«Querer que» takes the subjunctive: «¿quiere que firme?».",
+  "v": [
+   [
+    "Quiere",
+    "e"
+   ],
+   [
+    "firme",
+    "e"
+   ]
+  ]
+ },
+ "Ojalá que sí. Gracias por su ayuda.": {
+  "en": "I hope so. Thanks for your help.",
+  "lit": "hopefully that yes. thanks for your help.",
+  "tip": "Thank officials with «gracias por» and keep usted: «su ayuda».",
+  "v": []
+ },
+ "Entendido, la traigo sin falta.": {
+  "en": "Got it, I'll bring it for sure.",
+  "lit": "understood, it I-bring without fail.",
+  "tip": "The plain present works for a promise: «la traigo».",
+  "v": [
+   [
+    "traigo",
+    "o"
+   ]
+  ]
+ },
+ "Me duele la cabeza desde ayer.": {
+  "en": "I've had a headache since yesterday.",
+  "lit": "to-me it-hurts the head since yesterday.",
+  "tip": "«Me duele» plus la and the body part tells what hurts.",
+  "v": [
+   [
+    "duele",
+    "e"
+   ]
+  ]
+ },
+ "Creo que sí. Tengo escalofríos.": {
+  "en": "I think so. I've got chills.",
+  "lit": "I-believe that yes. I-have chills.",
+  "tip": "Tener is for symptoms, and «sí» with an accent means yes.",
+  "v": [
+   [
+    "Creo",
+    "o"
+   ],
+   [
+    "Tengo",
+    "o"
+   ]
+  ]
+ },
+ "Listo. ¿La tomo con comida?": {
+  "en": "OK. Do I take it with food?",
+  "lit": "ready. it I-take with food?",
+  "tip": "The pronoun matches the noun: la pastilla, so «la tomo».",
+  "v": [
+   [
+    "tomo",
+    "o"
+   ]
+  ]
+ },
+ "Vengo a visitar a la familia de mi novia.": {
+  "en": "I'm here to visit my girlfriend's family.",
+  "lit": "I-come to visit to the family of my girlfriend.",
+  "tip": "«Venir a» plus an infinitive, and a personal «a» before people.",
+  "v": [
+   [
+    "Vengo",
+    "o"
+   ],
+   [
+    "visitar",
+    "ar"
+   ]
+  ]
+ },
+ "Me voy a quedar dos semanas.": {
+  "en": "I'm staying for two weeks.",
+  "lit": "myself I-go to stay two weeks.",
+  "tip": "Quedarse keeps one pronoun, before «voy» or stuck onto «quedar».",
+  "v": [
+   [
+    "voy",
+    "oy"
+   ],
+   [
+    "quedar",
+    "ar"
+   ]
+  ]
+ },
+ "En la casa de la familia de mi novia, en Manga.": {
+  "en": "At my girlfriend's family's house, in Manga.",
+  "lit": "in the house of the family of my girlfriend, in Manga.",
+  "tip": "Use en for where you're staying.",
+  "v": []
+ },
+ "A Manga, por favor. Aquí tiene la dirección.": {
+  "en": "To Manga, please. Here's the address.",
+  "lit": "to Manga, for favor. here you-have the address.",
+  "tip": "Use «a» for the destination, and usted with the driver.",
+  "v": [
+   [
+    "tiene",
+    "e"
+   ]
+  ]
+ },
+ "Sí, es mi primera vez. ¡Qué ciudad tan bonita!": {
+  "en": "Yes, it's my first time. What a beautiful city!",
+  "lit": "yes, it-is my first time. what city so pretty!",
+  "tip": "Watch the agreement: primera vez, ciudad bonita.",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Listo, aquí tiene. Quédese con el cambio.": {
+  "en": "OK, here you go. Keep the change.",
+  "lit": "ready, here you-have. stay-yourself with the change.",
+  "tip": "«Quédese con el cambio» is an usted command: keep the change.",
+  "v": [
+   [
+    "tiene",
+    "e"
+   ]
+  ]
+ },
+ "¡Qué alegría conocerlos! Me han hablado mucho de ustedes.": {
+  "en": "So happy to meet you all! I've heard so much about you.",
+  "lit": "what joy to-know-you-all! to-me they-have spoken much of you-all.",
+  "tip": "Talking to the whole family, use ustedes and «conocerlos».",
+  "v": [
+   [
+    "han",
+    "an"
+   ]
+  ]
+ },
+ "¡Salud! Gracias por recibirme como uno más de la familia.": {
+  "en": "Cheers! Thanks for welcoming me like one of the family.",
+  "lit": "health! thanks for receiving-me like one more of the family.",
+  "tip": "«Gracias por» plus an infinitive, with the pronoun attached: «recibirme».",
+  "v": []
+ },
+ "Si Dios quiere, el próximo año. ¡Ya están todos invitados!": {
+  "en": "God willing, next year. You're all invited already!",
+  "lit": "if God wants, the next year. already you-all-are all invited!",
+  "tip": "«Si Dios quiere», then estar for being invited: «están invitados».",
+  "v": [
+   [
+    "quiere",
+    "e"
+   ],
+   [
+    "están",
+    "án"
+   ]
+  ]
+ },
+ "¡Mucho gusto, doña Carmen! Qué alegría conocerla.": {
+  "en": "So nice to meet you, Doña Carmen! What a joy to meet you.",
+  "lit": "much pleasure, doña Carmen! what joy to-know-her.",
+  "tip": "Doña plus her first name, with usted, is the warm way to greet an older woman.",
+  "v": []
+ },
+ "Soy militar. Trabajo en la Fuerza Aérea.": {
+  "en": "I'm in the military. I work in the Air Force.",
+  "lit": "I-am military. I-work in the Force Air.",
+  "tip": "«¿A qué se dedica?» asks your job. Answer with «soy…» or «trabajo en…».",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ],
+   [
+    "Trabajo",
+    "o"
+   ]
+  ]
+ },
+ "¡Me encanta! La gente es muy amable.": {
+  "en": "I love it! The people are so nice.",
+  "lit": "to-me it-enchants! the people is very kind.",
+  "tip": "Encantar agrees with the thing you love: «me encanta la ciudad».",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ],
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Bueno, solo un poquito, gracias.": {
+  "en": "Well, just a little, thanks.",
+  "lit": "good, only a little-bit, thanks.",
+  "tip": "Accepting «un poquito» more is the polite move at a Colombian table.",
+  "v": []
+ },
+ "Muchas gracias, doña Carmen. Me siento como en familia.": {
+  "en": "Thank you so much, Doña Carmen. I feel like family.",
+  "lit": "many thanks, doña Carmen. myself I-feel like in family.",
+  "tip": "«Está en su casa» is a warm welcome. Thank her and show you feel at home.",
+  "v": [
+   [
+    "siento",
+    "o"
+   ]
+  ]
+ },
+ "Y con tu espíritu.": {
+  "en": "And with your spirit.",
+  "lit": "and with your spirit.",
+  "tip": "Mass responses are fixed phrases, so learn them once and join in every Sunday.",
+  "v": []
+ },
+ "Te alabamos, Señor.": {
+  "en": "Praise to you, Lord.",
+  "lit": "you we-praise, Lord.",
+  "tip": "After the readings you hear «Palabra de Dios», and you answer «Te alabamos, Señor».",
+  "v": [
+   [
+    "alabamos",
+    "amos"
+   ]
+  ]
+ },
+ "Gloria a ti, Señor Jesús.": {
+  "en": "Glory to you, Lord Jesus.",
+  "lit": "glory to you, Lord Jesus.",
+  "tip": "Listen for «del Señor» after the Gospel, and «de Dios» after the other readings.",
+  "v": []
+ },
+ "Y contigo también.": {
+  "en": "And also with you.",
+  "lit": "and with-you also.",
+  "tip": "At the sign of peace, a handshake and «la paz» to the people around you is enough.",
+  "v": []
+ },
+ "Amén.": {
+  "en": "Amen.",
+  "lit": "amen.",
+  "tip": "«Amén» means «I believe it», and it's all you say at Communion.",
+  "v": []
+ },
+ "Demos gracias a Dios.": {
+  "en": "Thanks be to God.",
+  "lit": "let-us-give thanks to God.",
+  "tip": "«Demos gracias a Dios» is the fixed reply when the priest sends everyone out in peace.",
+  "v": [
+   [
+    "Demos",
+    "emos"
+   ]
+  ]
+ },
+ "Sí, para mí una posta negra, por favor.": {
+  "en": "Yes, I'll have the posta negra, please.",
+  "lit": "yes, for me a posta negra, for favor.",
+  "tip": "«Para mí…» is the easy way to order your own dish.",
+  "v": []
+ },
+ "Un jugo de mora en agua, por favor.": {
+  "en": "A blackberry juice made with water, please.",
+  "lit": "a juice of blackberry in water, for favor.",
+  "tip": "Colombian juice comes «en agua» or «en leche». Mora is Andean blackberry.",
+  "v": []
+ },
+ "Sí, todo está muy rico, gracias.": {
+  "en": "Yes, everything's delicious, thanks.",
+  "lit": "yes, all is very rich, thanks.",
+  "tip": "«Rico» about food means delicious, and estar is for how it tastes.",
+  "v": [
+   [
+    "está",
+    "á"
+   ]
+  ]
+ },
+ "Disculpe, ¿me trae la cuenta, por favor?": {
+  "en": "Excuse me, could you bring me the check, please?",
+  "lit": "excuse, me you-bring the bill, for favor?",
+  "tip": "The waiter usually waits for you to ask, so ask for «la cuenta» yourself.",
+  "v": [
+   [
+    "Disculpe",
+    "e"
+   ],
+   [
+    "trae",
+    "e"
+   ]
+  ]
+ },
+ "Sí, claro. Muchas gracias por todo.": {
+  "en": "Yes, of course. Thanks so much for everything.",
+  "lit": "yes, clear. many thanks for everything.",
+  "tip": "The voluntary service charge, usually 10%, is the tip, and you can say yes or no.",
+  "v": []
+ },
+ "Sí, señorita Rina, con él habla. ¿Cómo está?": {
+  "en": "Yes, Miss Rina, speaking. How are you?",
+  "lit": "yes, miss Rina, with him you-speak. how you-are?",
+  "tip": "«Con él habla» is how Colombians say «speaking» on the phone.",
+  "v": [
+   [
+    "habla",
+    "a"
+   ],
+   [
+    "está",
+    "á"
+   ]
+  ]
+ },
+ "¿Me escucha ahora? ¿Mejor?": {
+  "en": "Can you hear me now? Better?",
+  "lit": "me you-hear now? better?",
+  "tip": "«¿Me escucha?» checks the line, and keeps usted.",
+  "v": [
+   [
+    "escucha",
+    "a"
+   ]
+  ]
+ },
+ "¡Qué bien! Claro que vamos. ¿A qué hora?": {
+  "en": "Great! Of course we'll come. What time?",
+  "lit": "what good! clear that we-go. at what hour?",
+  "tip": "«Claro que vamos» accepts warmly, and «¿A qué hora?» asks when it starts.",
+  "v": [
+   [
+    "vamos",
+    "amos"
+   ]
+  ]
+ },
+ "Claro, yo le digo. Con mucho gusto.": {
+  "en": "Sure, I'll tell her. Happy to.",
+  "lit": "clear, I to-her say. with much pleasure.",
+  "tip": "«Yo le digo» means I'll tell her, short and natural.",
+  "v": [
+   [
+    "digo",
+    "o"
+   ]
+  ]
+ },
+ "Igualmente, señorita Rina. Chao, que esté muy bien.": {
+  "en": "You too, Miss Rina. Bye, take care.",
+  "lit": "likewise, miss Rina. bye, that you-be very well.",
+  "tip": "Colombian goodbyes stretch out, so echo her good wishes back with usted.",
+  "v": [
+   [
+    "esté",
+    "é"
+   ]
+  ]
+ },
+ "Perdón, ¿me lo repites más despacio?": {
+  "en": "Sorry, can you say that again slower?",
+  "lit": "pardon, to-me it you-repeat more slowly?",
+  "tip": "«¿Me lo repites más despacio?» is your best friend on the coast. Use it freely.",
+  "v": [
+   [
+    "repites",
+    "es"
+   ]
+  ]
+ },
+ "¿Qué significa «pelaos»?": {
+  "en": "What does «pelaos» mean?",
+  "lit": "what means «pelaos»?",
+  "tip": "«¿Qué significa…?» asks what one word means.",
+  "v": [
+   [
+    "significa",
+    "a"
+   ]
+  ]
+ },
+ "¡Ah, ya entendí! Sí, vamos.": {
+  "en": "Oh, now I get it! Yeah, let's go.",
+  "lit": "ah, already I-understood! yes, let's-go.",
+  "tip": "«¡Ya entendí!» shows the repair worked, then you answer the plan.",
+  "v": [
+   [
+    "entendí",
+    "í"
+   ],
+   [
+    "vamos",
+    "amos"
+   ]
+  ]
+ },
+ "¿Cómo se dice «fork» en español?": {
+  "en": "How do you say «fork» in Spanish?",
+  "lit": "how itself says «fork» in Spanish?",
+  "tip": "«¿Cómo se dice…?» fills any gap. A fork is un tenedor.",
+  "v": [
+   [
+    "dice",
+    "e"
+   ]
+  ]
+ },
+ "No, todavía no. ¿Me lo recomiendas?": {
+  "en": "No, not yet. Do you recommend it?",
+  "lit": "no, still no. to-me it you-recommend?",
+  "tip": "«¿Me lo recomiendas?» asks your cousin if it's worth it, with tú because he's family.",
+  "v": [
+   [
+    "recomiendas",
+    "as"
+   ]
+  ]
+ },
+ "¿A cómo están los mangos, seño?": {
+  "en": "How much are the mangoes, ma'am?",
+  "lit": "at how are the mangoes, ma'am?",
+  "tip": "«¿A cómo están…?» asks the going price at a market.",
+  "v": [
+   [
+    "están",
+    "án"
+   ]
+  ]
+ },
+ "¿Cuánto es lo menos si le llevo cinco?": {
+  "en": "What's your best price if I take five?",
+  "lit": "how-much is the least if from-you I-take five?",
+  "tip": "Buying more is the friendly way to ask for a discount.",
+  "v": [
+   [
+    "es",
+    "es"
+   ],
+   [
+    "llevo",
+    "o"
+   ]
+  ]
+ },
+ "¡Listo, trato hecho! Aquí tiene.": {
+  "en": "OK, deal! Here you go.",
+  "lit": "ready, deal done! here you-have.",
+  "tip": "«¡Trato hecho!» closes the deal, and exact change makes you a favorite.",
+  "v": [
+   [
+    "tiene",
+    "e"
+   ]
+  ]
+ },
+ "Sí, ¿a qué hora sale la lancha?": {
+  "en": "Yes, what time does the boat leave?",
+  "lit": "yes, at what hour leaves the boat?",
+  "tip": "«¿A qué hora sale…?» works for buses, flights and boats.",
+  "v": [
+   [
+    "sale",
+    "e"
+   ]
+  ]
+ },
+ "¿El almuerzo está incluido?": {
+  "en": "Is lunch included?",
+  "lit": "the lunch is included?",
+  "tip": "Ask what's included before you pay. Some island tours include lunch and some don't.",
+  "v": [
+   [
+    "está",
+    "á"
+   ]
+  ]
+ },
+ "¡Qué rico! Entonces quiero dos puestos, por favor.": {
+  "en": "Sounds great! Then I'd like two seats, please.",
+  "lit": "what rich! then I-want two seats, for favor.",
+  "tip": "Un puesto is a seat on a boat, bus or plane.",
+  "v": [
+   [
+    "quiero",
+    "o"
+   ]
+  ]
+ },
+ "Muchas gracias, señorita Rina. ¡Qué casa tan bonita!": {
+  "en": "Thank you so much, Miss Rina. What a beautiful house!",
+  "lit": "many thanks, miss Rina. what house so pretty!",
+  "tip": "Señorita plus her name, then a compliment on the house.",
+  "v": []
+ },
+ "¡Me encanta! Nunca había probado algo tan rico.": {
+  "en": "I love it! I'd never tried anything so good.",
+  "lit": "to-me it-enchants! never I-had tried something so rich.",
+  "tip": "«Nunca había probado…» means I had never tried…",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ],
+   [
+    "había",
+    "ía"
+   ]
+  ]
+ },
+ "Sí, tengo mucho calor, pero estoy feliz.": {
+  "en": "Yes, I'm really hot, but I'm happy.",
+  "lit": "yes, I-have much heat, but I-am happy.",
+  "tip": "Say «tengo calor» for the heat. Never «estoy caliente» at the family table.",
+  "v": [
+   [
+    "tengo",
+    "o"
+   ],
+   [
+    "estoy",
+    "oy"
+   ]
+  ]
+ },
+ "¡De una! Pero ojo, que yo aprendí con Tío Jairo.": {
+  "en": "You're on! But watch out, I learned from Uncle Jairo.",
+  "lit": "of one! but eye, that I learned with Uncle Jairo.",
+  "tip": "«¡De una!» means let's do it. Dominoes after lunch is a coastal ritual.",
+  "v": [
+   [
+    "aprendí",
+    "í"
+   ]
+  ]
+ },
+ "¡Claro que sí! Me encanta acompañarte.": {
+  "en": "Of course! I love going with you.",
+  "lit": "clear that yes! to-me it-enchants to-accompany-you.",
+  "tip": "«Me encanta» plus an infinitive, with the pronoun attached: «acompañarte».",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ]
+  ]
+ },
+ "¡Qué bonito! En la Liturgia ortodoxa también cantamos el Trisagio.": {
+  "en": "How beautiful! We sing the Trisagion in the Orthodox Liturgy too.",
+  "lit": "what pretty! in the Liturgy Orthodox also we-sing the Trisagion.",
+  "tip": "Holy God, Holy Mighty, Holy Immortal: both traditions sing it, and shared roots make easy talk.",
+  "v": [
+   [
+    "cantamos",
+    "amos"
+   ]
+  ]
+ },
+ "Hoy no, señor, pero gracias. Me alegra mucho rezar con ustedes.": {
+  "en": "Not today, sir, but thank you. I'm really glad to pray with you all.",
+  "lit": "today no, sir, but thanks. to-me it-gladdens much to-pray with you-all.",
+  "tip": "A warm, simple answer is all the Spanish needs. The rest is between you and your priest.",
+  "v": [
+   [
+    "alegra",
+    "a"
+   ],
+   [
+    "rezar",
+    "ar"
+   ]
+  ]
+ },
+ "Sí, abuna. Mucho gusto. ¿Me da su bendición?": {
+  "en": "Yes, Abuna. Nice to meet you. Would you give me your blessing?",
+  "lit": "yes, abuna. much pleasure. to-me you-give your blessing?",
+  "tip": "«Abuna» is how Lebanese families address their priest, and asking a blessing is welcome.",
+  "v": [
+   [
+    "da",
+    "a"
+   ]
+  ]
+ },
+ "Con gusto. Oh Cristo Dios, bendice la comida y la bebida de tus siervos, porque Tú eres santo. Amén.": {
+  "en": "Gladly. O Christ God, bless the food and drink of your servants, for you are holy. Amen.",
+  "lit": "with pleasure. oh Christ God, bless the food and the drink of your servants, because You are holy. amen.",
+  "tip": "This is the Orthodox blessing before meals. The full ending adds «ahora y siempre y por los siglos de los siglos».",
+  "v": [
+   [
+    "bendice",
+    "e"
+   ],
+   [
+    "eres",
+    "es"
+   ]
+  ]
+ },
+ "En la tradición ortodoxa nos santiguamos de derecha a izquierda. Es la misma fe en la Trinidad.": {
+  "en": "In the Orthodox tradition we cross ourselves right to left. It's the same faith in the Trinity.",
+  "lit": "in the tradition Orthodox ourselves we-cross from right to left. it-is the same faith in the Trinity.",
+  "tip": "Santiguarse and persignarse both mean to cross yourself. A curious question deserves a friendly answer.",
+  "v": [
+   [
+    "santiguamos",
+    "amos"
+   ],
+   [
+    "Es",
+    "Es"
+   ]
+  ]
+ },
+ "¡Está buenísimo! Se nota que es receta de familia.": {
+  "en": "It's so good! You can tell it's a family recipe.",
+  "lit": "it-is very-good! itself it-notes that it-is recipe of family.",
+  "tip": "Praise a family recipe and you win over the cook and the grandmother at once.",
+  "v": [
+   [
+    "Está",
+    "á"
+   ],
+   [
+    "nota",
+    "a"
+   ],
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Tu abuela tenía razón. Gracias por recibirme en su mesa.": {
+  "en": "Your grandmother was right. Thank you for having me at your table.",
+  "lit": "your grandmother had reason. thanks for receiving-me at your table.",
+  "tip": "«Tener razón» means to be right. Habibi is the Arabic love word Lebanese families still use.",
+  "v": [
+   [
+    "tenía",
+    "ía"
+   ]
+  ]
+ },
+ "¡Cristo ha resucitado! Y se responde: ¡En verdad ha resucitado!": {
+  "en": "Christ is risen! And the reply is: Truly he is risen!",
+  "lit": "Christ has risen! and itself it-answers: in truth he-has risen!",
+  "tip": "Lebanese Christians share «Al-Masih qam! Haqqan qam!», the same news in another language.",
+  "v": [
+   [
+    "ha",
+    "a"
+   ],
+   [
+    "responde",
+    "e"
+   ]
+  ]
+ },
+ "Sí, pero celebramos al mismo Cristo resucitado.": {
+  "en": "Yes, but we celebrate the same risen Christ.",
+  "lit": "yes, but we-celebrate to-the same Christ risen.",
+  "tip": "The two calendars differ most years, and naming what you share keeps the table peaceful.",
+  "v": [
+   [
+    "celebramos",
+    "amos"
+   ]
+  ]
+ },
+ "Compartimos mucho: la Eucaristía, la Madre de Dios y los primeros concilios. Las diferencias las hablamos con respeto.": {
+  "en": "We share a lot: the Eucharist, the Mother of God and the early councils. We talk about the differences with respect.",
+  "lit": "we-share much: the Eucharist, the Mother of God and the first councils. the differences them we-talk with respect.",
+  "tip": "Start with what you share, then name the differences calmly. It works at any table.",
+  "v": [
+   [
+    "Compartimos",
+    "imos"
+   ],
+   [
+    "hablamos",
+    "amos"
+   ]
+  ]
+ },
+ "Que Dios se hizo hombre para que nosotros participemos de su vida, por gracia.": {
+  "en": "That God became man so that we could share in his life, by grace.",
+  "lit": "that God himself made man for that we we-partake of his life, by grace.",
+  "tip": "San Atanasio said it first: God became man so we could share in the divine life.",
+  "v": [
+   [
+    "hizo",
+    "o"
+   ],
+   [
+    "participemos",
+    "emos"
+   ]
+  ]
+ },
+ "Claro. Una catecúmena se está preparando para entrar en la Iglesia ortodoxa.": {
+  "en": "Sure. A catechumen is getting ready to join the Orthodox Church.",
+  "lit": "clear. a catechumen herself is preparing for to-enter in the Church Orthodox.",
+  "tip": "«Prepararse para» plus an infinitive: simple words for a big step.",
+  "v": [
+   [
+    "está",
+    "á"
+   ],
+   [
+    "entrar",
+    "ar"
+   ]
+  ]
+ },
+ "Así es, señor. Gracias por recibirme con tanto cariño.": {
+  "en": "That's right, sir. Thank you for welcoming me so warmly.",
+  "lit": "thus it-is, sir. thanks for receiving-me with so-much affection.",
+  "tip": "«Así es» agrees warmly, and thanks is a good way to end.",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Sí, ¿a qué hora es la misa del domingo?": {
+  "en": "Yes, what time is Sunday Mass?",
+  "lit": "yes, at what hour is the mass of-the Sunday?",
+  "tip": "Events take ser for time and place: «la misa es a las diez».",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "¡Perfecto! Gracias por la recomendación.": {
+  "en": "Perfect! Thanks for the tip.",
+  "lit": "perfect! thanks for the recommendation.",
+  "tip": "«Gracias por» plus the thing you're thankful for.",
+  "v": []
+ },
+ "Para dos, por favor.": {
+  "en": "For two, please.",
+  "lit": "for two, for favor.",
+  "tip": "Para plus the number of people gets you a table.",
+  "v": []
+ },
+ "Dos limonadas de coco, por favor.": {
+  "en": "Two coconut lemonades, please.",
+  "lit": "two lemonades of coconut, for favor.",
+  "tip": "Number, drink, «por favor»: that's all it takes to answer «¿qué les provoca?».",
+  "v": []
+ },
+ "Sí, busco un regalo para la mamá de mi novia.": {
+  "en": "Yes, I'm looking for a gift for my girlfriend's mom.",
+  "lit": "yes, I-seek a gift for the mom of my girlfriend.",
+  "tip": "Buscar plus the thing, then para plus the person it's for.",
+  "v": [
+   [
+    "busco",
+    "o"
+   ]
+  ]
+ },
+ "Es preciosa. Me la llevo.": {
+  "en": "It's gorgeous. I'll take it.",
+  "lit": "it-is precious. myself it I-take.",
+  "tip": "«Me lo llevo» or «me la llevo» means I'll take it.",
+  "v": [
+   [
+    "Es",
+    "Es"
+   ],
+   [
+    "llevo",
+    "o"
+   ]
+  ]
+ },
+ "Sí, ¿dónde queda la Plaza de Santo Domingo?": {
+  "en": "Yes, where's Plaza de Santo Domingo?",
+  "lit": "yes, where remains the Plaza of Saint Dominic?",
+  "tip": "«¿Dónde queda…?» is the Colombian way to ask where a place is.",
+  "v": [
+   [
+    "queda",
+    "a"
+   ]
+  ]
+ },
+ "Derecho tres cuadras y a la izquierda. ¡Muchas gracias!": {
+  "en": "Straight three blocks and then left. Thanks so much!",
+  "lit": "straight three blocks and to the left. many thanks!",
+  "tip": "Repeat directions back. It catches mistakes before you walk the wrong way.",
+  "v": []
+ },
+ "¡De una! ¿A qué hora empieza?": {
+  "en": "I'm in! What time does it start?",
+  "lit": "of one! at what hour it-starts?",
+  "tip": "«¡De una!» means I'm in.",
+  "v": [
+   [
+    "empieza",
+    "a"
+   ]
+  ]
+ },
+ "Ajá, entonces llego a las diez.": {
+  "en": "Right, so I'll get there at ten.",
+  "lit": "aha, then I-arrive at the ten.",
+  "tip": "Costeño time: if it starts at nine, ten is on time.",
+  "v": [
+   [
+    "llego",
+    "o"
+   ]
+  ]
+ },
+ "¡Qué impresionante! ¿Cuándo lo construyeron?": {
+  "en": "That's impressive! When did they build it?",
+  "lit": "what impressive! when it they-built?",
+  "tip": "Pronoun before the verb, and the preterite for a finished event: «lo construyeron».",
+  "v": [
+   [
+    "construyeron",
+    "eron"
+   ]
+  ]
+ },
+ "Sí, pero me da un poco de miedo.": {
+  "en": "Yes, but it's a little scary.",
+  "lit": "yes, but to-me it-gives a little of fear.",
+  "tip": "«Me da miedo» means it scares me.",
+  "v": [
+   [
+    "da",
+    "a"
+   ]
+  ]
+ },
+ "Sí, señor. ¡Qué vista tan bonita!": {
+  "en": "Yes, sir. What a beautiful view!",
+  "lit": "yes, sir. what view so pretty!",
+  "tip": "«¡Qué + noun + tan + adjective!» is the classic compliment.",
+  "v": []
+ },
+ "Amén. Igualmente, señor.": {
+  "en": "Amen. You too, sir.",
+  "lit": "amen. likewise, sir.",
+  "tip": "Answer a blessing with amén, then return it.",
+  "v": []
+ },
+ "Dos, por favor. ¿Cuánto es?": {
+  "en": "Two, please. How much is it?",
+  "lit": "two, for favor. how-much it-is?",
+  "tip": "«¿Cuánto es?» works for any total.",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Sí, pero poquito, por favor.": {
+  "en": "Yes, but just a little, please.",
+  "lit": "yes, but little-bit, for favor.",
+  "tip": "Diminutives soften everything: poquito, ahorita, calientica.",
+  "v": []
+ },
+ "Sí, seño, deme un mango, por favor.": {
+  "en": "Yes, ma'am, I'll have a mango, please.",
+  "lit": "yes, ma'am, give-me a mango, for favor.",
+  "tip": "«Deme…, por favor» is how to order from any street vendor.",
+  "v": []
+ },
+ "Sí, uno pequeño, por favor. ¿Cuánto vale?": {
+  "en": "Yes, a small one, please. How much?",
+  "lit": "yes, one small, for favor. how-much it-costs?",
+  "tip": "«¿Cuánto vale?» is the everyday Colombian price question.",
+  "v": [
+   [
+    "vale",
+    "e"
+   ]
+  ]
+ },
+ "A Bazurto. ¿Cuánto me cobras?": {
+  "en": "To Bazurto. How much will you charge me?",
+  "lit": "to Bazurto. how-much me you-charge?",
+  "tip": "Agree on the price before you get on, and ask «¿Tienes casco?».",
+  "v": [
+   [
+    "cobras",
+    "as"
+   ]
+  ]
+ },
+ "Sí, por favor. Hace un calor tremendo.": {
+  "en": "Yes, please. It's crazy hot.",
+  "lit": "yes, for favor. it-makes a heat tremendous.",
+  "tip": "Weather uses hacer: hace calor, hace sol, hace brisa.",
+  "v": [
+   [
+    "Hace",
+    "e"
+   ]
+  ]
+ },
+ "Gracias, pero hoy vamos con la familia de mi novia.": {
+  "en": "Thanks, but today we're going with my girlfriend's family.",
+  "lit": "thanks, but today we-go with the family of my girlfriend.",
+  "tip": "A polite «gracias, pero…» works with every vendor and guide.",
+  "v": [
+   [
+    "vamos",
+    "amos"
+   ]
+  ]
+ },
+ "¡Me encanta! Los colores son increíbles.": {
+  "en": "I love it! The colors are amazing.",
+  "lit": "to-me it-enchants! the colors are incredible.",
+  "tip": "Getsemaní's murals tell the barrio's story, and a compliment opens the conversation.",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ],
+   [
+    "son",
+    "on"
+   ]
+  ]
+ },
+ "¡Qué bien! ¿Me vende una mojarra para el almuerzo?": {
+  "en": "Nice! Will you sell me a mojarra for lunch?",
+  "lit": "what good! to-me you-sell a mojarra for the lunch?",
+  "tip": "«¿Me vende…?» means will you sell me…? Fresh fish for Señorita Rina scores points.",
+  "v": [
+   [
+    "vende",
+    "e"
+   ]
+  ]
+ },
+ "Sí, me lo mido. ¿Tiene uno más pequeño?": {
+  "en": "Yes, I'll try it on. Do you have a smaller one?",
+  "lit": "yes, myself it I-measure. you-have one more small?",
+  "tip": "«Medirse» means to try on clothes, so «¿se lo mide?» asks if you want to try it.",
+  "v": [
+   [
+    "mido",
+    "o"
+   ],
+   [
+    "Tiene",
+    "e"
+   ]
+  ]
+ },
+ "Todavía no, pero quiero aprender.": {
+  "en": "Not yet, but I want to learn.",
+  "lit": "still no, but I-want to-learn.",
+  "tip": "Champeta grew from Afro-Colombian and African music, and wanting to learn gets you dancing.",
+  "v": [
+   [
+    "quiero",
+    "o"
+   ],
+   [
+    "aprender",
+    "er"
+   ]
+  ]
+ },
+ "Muy bien, gracias a Dios. ¿Y usted cómo está?": {
+  "en": "Very well, thank God. And how are you?",
+  "lit": "very well, thanks to God. and you how you-are?",
+  "tip": "Say «gracias a Dios» after good news, and always ask back.",
+  "v": [
+   [
+    "está",
+    "á"
+   ]
+  ]
+ },
+ "Buenas tardes, padre. ¿Me da la bendición?": {
+  "en": "Good afternoon, Father. Would you give me your blessing?",
+  "lit": "good afternoons, father. to-me you-give the blessing?",
+  "tip": "In Colombia people ask a priest, and their elders, for la bendición.",
+  "v": [
+   [
+    "da",
+    "a"
+   ]
+  ]
+ },
+ "No, padre. Soy ortodoxo, y la familia de mi novia es maronita.": {
+  "en": "No, Father. I'm Orthodox, and my girlfriend's family is Maronite.",
+  "lit": "no, father. I-am Orthodox, and the family of my girlfriend is Maronite.",
+  "tip": "Ser is for identity and belonging.",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ],
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "No lo sabía. Gracias por contarme su historia.": {
+  "en": "I didn't know that. Thank you for telling me his story.",
+  "lit": "not it I-knew. thanks for telling-me his story.",
+  "tip": "«No lo sabía» means I didn't know that.",
+  "v": [
+   [
+    "sabía",
+    "ía"
+   ]
+  ]
+ },
+ "¿Puedo acercarme a rezar un momento?": {
+  "en": "May I come closer to pray for a moment?",
+  "lit": "I-can to-approach-myself to pray a moment?",
+  "tip": "«¿Puedo…?» plus an infinitive asks permission politely.",
+  "v": [
+   [
+    "Puedo",
+    "o"
+   ],
+   [
+    "rezar",
+    "ar"
+   ]
+  ]
+ },
+ "Muchas gracias. Es un lugar muy tranquilo.": {
+  "en": "Thank you so much. It's a very peaceful place.",
+  "lit": "many thanks. it-is a place very calm.",
+  "tip": "Ser plus a noun says what a place is.",
+  "v": [
+   [
+    "Es",
+    "Es"
+   ]
+  ]
+ },
+ "Sí, abuna. Mucho gusto. Emily me ha contado mucho de usted.": {
+  "en": "Yes, Abuna. Nice to meet you. Emily has told me a lot about you.",
+  "lit": "yes, abuna. much pleasure. Emily to-me has told much of you.",
+  "tip": "Abuna, «our father», is how Maronites address their priest, even in Spanish.",
+  "v": [
+   [
+    "ha",
+    "a"
+   ]
+  ]
+ },
+ "Me encantaría escuchar eso algún domingo.": {
+  "en": "I'd love to hear that some Sunday.",
+  "lit": "to-me it-would-enchant to-hear that some Sunday.",
+  "tip": "«Me encantaría» plus an infinitive means I'd love to.",
+  "v": [
+   [
+    "encantaría",
+    "ía"
+   ],
+   [
+    "escuchar",
+    "ar"
+   ]
+  ]
+ },
+ "Gracias, abuna. Eso significa mucho para mí.": {
+  "en": "Thank you, Abuna. That means a lot to me.",
+  "lit": "thanks, abuna. that means much for me.",
+  "tip": "«Para mí», with the accent, means for me.",
+  "v": [
+   [
+    "significa",
+    "a"
+   ]
+  ]
+ },
+ "Sí, padre, un poco. Estoy aprendiendo por mi novia y su familia.": {
+  "en": "Yes, Father, a little. I'm learning for my girlfriend and her family.",
+  "lit": "yes, father, a little. I-am learning for my girlfriend and her family.",
+  "tip": "«Estoy aprendiendo» means I'm learning, right now.",
+  "v": [
+   [
+    "Estoy",
+    "oy"
+   ]
+  ]
+ },
+ "¡En verdad ha resucitado!": {
+  "en": "Truly he is risen!",
+  "lit": "in truth he-has risen!",
+  "tip": "The Paschal greeting and its answer are the same in every Orthodox church.",
+  "v": [
+   [
+    "ha",
+    "a"
+   ]
+  ]
+ },
+ "Sí, padre, se lo agradezco mucho.": {
+  "en": "Yes, Father, I really appreciate it.",
+  "lit": "yes, father, to-you it I-thank much.",
+  "tip": "«Se lo agradezco» is a formal way to say I really appreciate it.",
+  "v": [
+   [
+    "agradezco",
+    "o"
+   ]
+  ]
+ },
+ "¡Claro! ¿A qué hora empieza el desfile?": {
+  "en": "Of course! What time does the parade start?",
+  "lit": "clear! at what hour starts the parade?",
+  "tip": "«¿A qué hora empieza…?» asks when it starts, handy for the November independence parades.",
+  "v": [
+   [
+    "empieza",
+    "a"
+   ]
+  ]
+ },
+ "Listo, me pongo la camiseta amarilla.": {
+  "en": "OK, I'll wear the yellow shirt.",
+  "lit": "ready, myself I-put the shirt yellow.",
+  "tip": "Ponerse means to put on clothes: me pongo, te pones.",
+  "v": [
+   [
+    "pongo",
+    "o"
+   ]
+  ]
+ },
+ "Sí, señorita Rina. ¿Dónde pongo las velas?": {
+  "en": "Yes, Miss Rina. Where do I put the candles?",
+  "lit": "yes, miss Rina. where I-put the candles?",
+  "tip": "«¿Dónde pongo…?» asks where to put something, perfect for the Noche de Velitas on December 7.",
+  "v": [
+   [
+    "pongo",
+    "o"
+   ]
+  ]
+ },
+ "Perfecto. Las pongo frente a la casa.": {
+  "en": "Perfect. I'll put them in front of the house.",
+  "lit": "perfect. them I-put front to the house.",
+  "tip": "The object pronoun goes before the verb: «las pongo».",
+  "v": [
+   [
+    "pongo",
+    "o"
+   ]
+  ]
+ },
+ "¡Qué rico! ¿Llevo algo?": {
+  "en": "Yum! Should I bring anything?",
+  "lit": "what rich! I-bring something?",
+  "tip": "«¿Llevo algo?» means should I bring something? Always ask.",
+  "v": [
+   [
+    "Llevo",
+    "o"
+   ]
+  ]
+ },
+ "Dale, yo llevo las maracas.": {
+  "en": "Sure, I'll bring the maracas.",
+  "lit": "give-it, I bring the maracas.",
+  "tip": "«Dale» means OK, sure, and you'll hear it everywhere.",
+  "v": [
+   [
+    "llevo",
+    "o"
+   ]
+  ]
+ },
+ "¡Feliz Navidad! La pasé muy bien con ustedes.": {
+  "en": "Merry Christmas! I had a great time with you all.",
+  "lit": "happy Christmas! it I-passed very well with you-all.",
+  "tip": "«¿Cómo la pasaste?» asks how it was, so answer with «la pasé».",
+  "v": [
+   [
+    "pasé",
+    "é"
+   ]
+  ]
+ },
+ "Entonces voy a pedir doce deseos.": {
+  "en": "Then I'm going to make twelve wishes.",
+  "lit": "then I-go to ask twelve wishes.",
+  "tip": "«Ir a» plus an infinitive talks about plans.",
+  "v": [
+   [
+    "voy",
+    "oy"
+   ],
+   [
+    "pedir",
+    "ir"
+   ]
+  ]
+ },
+ "¡De una! ¿Nos vamos en bus?": {
+  "en": "I'm in! Are we going by bus?",
+  "lit": "of one! ourselves we-go in bus?",
+  "tip": "«¡De una!» says you're in, and «¿nos vamos en bus?» settles how you get there.",
+  "v": [
+   [
+    "vamos",
+    "amos"
+   ]
+  ]
+ },
+ "Jaja, gracias por avisarme.": {
+  "en": "Haha, thanks for the heads-up.",
+  "lit": "haha, thanks for warning-me.",
+  "tip": "«Gracias por avisarme» thanks someone for the heads-up, like before a Carnival maicena fight.",
+  "v": []
+ },
+ "¿Puedo acompañar a la familia a la celebración?": {
+  "en": "Can I go with the family to the celebration?",
+  "lit": "I-can to-accompany to the family to the celebration?",
+  "tip": "Put the personal «a» before people: «acompañar a la familia».",
+  "v": [
+   [
+    "Puedo",
+    "o"
+   ],
+   [
+    "acompañar",
+    "ar"
+   ]
+  ]
+ },
+ "Gracias, abuna. Nos vemos el domingo.": {
+  "en": "Thank you, Abuna. See you Sunday.",
+  "lit": "thanks, abuna. ourselves we-see the Sunday.",
+  "tip": "Days of the week take el, with no en: «el domingo».",
+  "v": [
+   [
+    "vemos",
+    "emos"
+   ]
+  ]
+ },
+ "Sí, padre. ¿Por qué son rojos?": {
+  "en": "Yes, Father. Why are they red?",
+  "lit": "yes, father. for what are red?",
+  "tip": "«¿Por qué?» asks why, and «porque» answers because.",
+  "v": [
+   [
+    "son",
+    "on"
+   ]
+  ]
+ },
+ "¡Qué bonito! ¿Puedo ir con ustedes?": {
+  "en": "How lovely! Can I go with you?",
+  "lit": "what pretty! I-can go with you-all?",
+  "tip": "«¿Puedo ir con ustedes?» politely asks to join the group.",
+  "v": [
+   [
+    "Puedo",
+    "o"
+   ],
+   [
+    "ir",
+    "ir"
+   ]
+  ]
+ },
+ "Tranquilo, llego a las cinco y media.": {
+  "en": "Don't worry, I'll be there at five thirty.",
+  "lit": "calm, I-arrive at the five and half.",
+  "tip": "The present tense works for a fixed plan: «llego a las cinco».",
+  "v": [
+   [
+    "llego",
+    "o"
+   ]
+  ]
+ },
+ "¿Qué hacía él aquí en Cartagena?": {
+  "en": "What did he do here in Cartagena?",
+  "lit": "what he-used-to-do he here in Cartagena?",
+  "tip": "The imperfect «hacía» is for what someone used to do.",
+  "v": [
+   [
+    "hacía",
+    "ía"
+   ]
+  ]
+ },
+ "Qué historia tan importante. Gracias por contármela.": {
+  "en": "What an important story. Thanks for telling me.",
+  "lit": "what story so important. thanks for telling-me-it.",
+  "tip": "Pronouns attach to infinitives: «contármela».",
+  "v": []
+ },
+ "Mucho gusto, señorita Rina. Soy el novio de Emily.": {
+  "en": "Nice to meet you, Miss Rina. I'm Emily's boyfriend.",
+  "lit": "much pleasure, miss Rina. I-am the boyfriend of Emily.",
+  "tip": "At a first meeting, say «mucho gusto» and use her title.",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ]
+  ]
+ },
+ "Un poco cansado, pero bien. ¿Y usted?": {
+  "en": "A little tired, but good. And you?",
+  "lit": "a little tired, but well. and you?",
+  "tip": "Answer first, then ask back: «¿y usted?».",
+  "v": []
+ },
+ "Soy de Estados Unidos.": {
+  "en": "I'm from the United States.",
+  "lit": "I-am from States United.",
+  "tip": "Say where you're from with «soy de…».",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ]
+  ]
+ },
+ "Un tinto, por favor. Gracias.": {
+  "en": "A coffee, please. Thanks.",
+  "lit": "a coffee, for favor. thanks.",
+  "tip": "Pick one and add «por favor».",
+  "v": []
+ },
+ "¡Muchas gracias, señorita Rina! Muy amable.": {
+  "en": "Thank you so much, Miss Rina! That's very kind.",
+  "lit": "many thanks, miss Rina! very kind.",
+  "tip": "«Muy amable» means very kind of you.",
+  "v": []
+ },
+ "Estoy muy bien, gracias. ¿Y usted?": {
+  "en": "I'm doing great, thanks. And you?",
+  "lit": "I-am very well, thanks. and you?",
+  "tip": "How you feel takes estar: «estoy bien».",
+  "v": [
+   [
+    "Estoy",
+    "oy"
+   ]
+  ]
+ },
+ "Soy tranquilo y un poco tímido.": {
+  "en": "I'm laid-back and a little shy.",
+  "lit": "I-am calm and a little shy.",
+  "tip": "What someone is like takes ser.",
+  "v": [
+   [
+    "Soy",
+    "oy"
+   ]
+  ]
+ },
+ "Está en la cocina con su mamá.": {
+  "en": "She's in the kitchen with her mom.",
+  "lit": "she-is in the kitchen with her mom.",
+  "tip": "Where something is takes estar.",
+  "v": [
+   [
+    "Está",
+    "á"
+   ]
+  ]
+ },
+ "Sí, hay una tienda en la esquina.": {
+  "en": "Yes, there's a store on the corner.",
+  "lit": "yes, there-is a store on the corner.",
+  "tip": "«Hay» means there is or there are.",
+  "v": [
+   [
+    "hay",
+    "hay"
+   ]
+  ]
+ },
+ "No soy de aquí. Estoy de visita con Emily.": {
+  "en": "I'm not from here. I'm visiting with Emily.",
+  "lit": "not I-am from here. I-am of visit with Emily.",
+  "tip": "Ser for where you're from, estar for visiting.",
+  "v": [
+   [
+    "soy",
+    "oy"
+   ],
+   [
+    "Estoy",
+    "oy"
+   ]
+  ]
+ },
+ "Sí, me encanta. ¡Me encanta el arroz con coco!": {
+  "en": "Yes, I love it. I love the coconut rice!",
+  "lit": "yes, to-me it-enchants. to-me it-enchants the rice with coconut!",
+  "tip": "«Me gusta» or «me encanta» plus the thing you like.",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ]
+  ]
+ },
+ "¡Sí, me gustan mucho!": {
+  "en": "Yes, I really like them!",
+  "lit": "yes, to-me they-please much!",
+  "tip": "For plural things, say «me gustan».",
+  "v": [
+   [
+    "gustan",
+    "an"
+   ]
+  ]
+ },
+ "A mí me gusta el vallenato.": {
+  "en": "I like vallenato.",
+  "lit": "to me to-me it-pleases the vallenato.",
+  "tip": "«A mí me gusta…» puts the focus on what you like.",
+  "v": [
+   [
+    "gusta",
+    "a"
+   ]
+  ]
+ },
+ "Sí, es muy linda y muy inteligente.": {
+  "en": "Yes, she's really pretty and really smart.",
+  "lit": "yes, she-is very pretty and very intelligent.",
+  "tip": "Adjectives match the person: linda for Emily.",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "No me gusta el calor del mediodía.": {
+  "en": "I don't like the midday heat.",
+  "lit": "not to-me it-pleases the heat of-the midday.",
+  "tip": "Put no right before «me gusta».",
+  "v": [
+   [
+    "gusta",
+    "a"
+   ]
+  ]
+ },
+ "Ayer trabajé y después fui al gimnasio.": {
+  "en": "Yesterday I worked and then went to the gym.",
+  "lit": "yesterday I-worked and after I-went to-the gym.",
+  "tip": "With ayer, use the preterite.",
+  "v": [
+   [
+    "trabajé",
+    "é"
+   ],
+   [
+    "fui",
+    "fui"
+   ]
+  ]
+ },
+ "Sí, comí arepas con queso.": {
+  "en": "Yeah, I had arepas with cheese.",
+  "lit": "yes, I-ate arepas with cheese.",
+  "tip": "For yo in the preterite, verbs end in -é or -í.",
+  "v": [
+   [
+    "comí",
+    "í"
+   ]
+  ]
+ },
+ "Sí, hablé con ella por la noche.": {
+  "en": "Yes, I talked to her last night.",
+  "lit": "yes, I-spoke with her for the night.",
+  "tip": "«Hablé» has the accent on the e, and that's what makes it past.",
+  "v": [
+   [
+    "hablé",
+    "é"
+   ]
+  ]
+ },
+ "Me dormí a las once.": {
+  "en": "I fell asleep at eleven.",
+  "lit": "myself I-slept at the eleven.",
+  "tip": "«Me dormí» means I fell asleep.",
+  "v": [
+   [
+    "dormí",
+    "í"
+   ]
+  ]
+ },
+ "Sí, lo vi y te contesté.": {
+  "en": "Yes, I saw it and wrote you back.",
+  "lit": "yes, it I-saw and to-you I-answered.",
+  "tip": "Ver in the preterite: vi, viste, vio.",
+  "v": [
+   [
+    "vi",
+    "vi"
+   ],
+   [
+    "contesté",
+    "é"
+   ]
+  ]
+ },
+ "Cuando era niño, vivía en una ciudad pequeña.": {
+  "en": "When I was a kid, I lived in a small town.",
+  "lit": "when I-was boy, I-lived in a city small.",
+  "tip": "For back then, use the imperfect.",
+  "v": [
+   [
+    "era",
+    "a"
+   ],
+   [
+    "vivía",
+    "ía"
+   ]
+  ]
+ },
+ "Jugaba béisbol con mis amigos.": {
+  "en": "I played baseball with my friends.",
+  "lit": "I-used-to-play baseball with my friends.",
+  "tip": "For used to, the endings are -aba and -ía.",
+  "v": [
+   [
+    "Jugaba",
+    "aba"
+   ]
+  ]
+ },
+ "Sí, trabajaba todos los días.": {
+  "en": "Yes, he worked every day.",
+  "lit": "yes, he-used-to-work all the days.",
+  "tip": "Past habits take the imperfect.",
+  "v": [
+   [
+    "trabajaba",
+    "aba"
+   ]
+  ]
+ },
+ "No, yo era muy hablador.": {
+  "en": "No, I was really chatty.",
+  "lit": "no, I was very talker.",
+  "tip": "How someone was takes «era».",
+  "v": [
+   [
+    "era",
+    "a"
+   ]
+  ]
+ },
+ "Me gustaba mucho la pizza.": {
+  "en": "I really liked pizza.",
+  "lit": "to-me it-used-to-please much the pizza.",
+  "tip": "«Me gustaba» means I used to like.",
+  "v": [
+   [
+    "gustaba",
+    "aba"
+   ]
+  ]
+ },
+ "Me levanto a las seis.": {
+  "en": "I get up at six.",
+  "lit": "myself I-raise at the six.",
+  "tip": "Daily routines take the present tense.",
+  "v": [
+   [
+    "levanto",
+    "o"
+   ]
+  ]
+ },
+ "Trabajo con computadores y ayudo a la gente.": {
+  "en": "I work with computers and help people.",
+  "lit": "I-work with computers and I-help to the people.",
+  "tip": "For yo in the present, verbs end in -o.",
+  "v": [
+   [
+    "Trabajo",
+    "o"
+   ],
+   [
+    "ayudo",
+    "o"
+   ]
+  ]
+ },
+ "No juego mucho, pero corro todos los días.": {
+  "en": "I don't play much, but I run every day.",
+  "lit": "not I-play much, but I-run all the days.",
+  "tip": "Jugar changes its stem: juego, juegas, juega.",
+  "v": [
+   [
+    "juego",
+    "o"
+   ],
+   [
+    "corro",
+    "o"
+   ]
+  ]
+ },
+ "Como huevos y tomo café.": {
+  "en": "I have eggs and coffee.",
+  "lit": "I-eat eggs and I-take coffee.",
+  "tip": "Comer becomes «como» for I eat.",
+  "v": [
+   [
+    "Como",
+    "o"
+   ],
+   [
+    "tomo",
+    "o"
+   ]
+  ]
+ },
+ "¡Claro! ¿A qué hora salimos?": {
+  "en": "Sure! What time do we leave?",
+  "lit": "clear! at what hour we-leave?",
+  "tip": "For nosotros, -ir verbs end in -imos: «salimos».",
+  "v": [
+   [
+    "salimos",
+    "imos"
+   ]
+  ]
+ },
+ "Trabajo con computadores y redes.": {
+  "en": "I work with computers and networks.",
+  "lit": "I-work with computers and networks.",
+  "tip": "«Trabajo con…» says what you work with.",
+  "v": [
+   [
+    "Trabajo",
+    "o"
+   ]
+  ]
+ },
+ "Empiezo a las siete de la mañana.": {
+  "en": "I start at seven in the morning.",
+  "lit": "I-start at the seven of the morning.",
+  "tip": "Empezar changes its stem: «empiezo».",
+  "v": [
+   [
+    "Empiezo",
+    "o"
+   ]
+  ]
+ },
+ "Primero reviso los cables y reinicio el sistema.": {
+  "en": "First I check the cables and reboot the system.",
+  "lit": "first I-check the cables and I-restart the system.",
+  "tip": "«Primero…, y…» puts steps in order.",
+  "v": [
+   [
+    "reviso",
+    "o"
+   ],
+   [
+    "reinicio",
+    "o"
+   ]
+  ]
+ },
+ "Sí, me gusta porque aprendo algo nuevo cada día.": {
+  "en": "Yes, I like it because I learn something new every day.",
+  "lit": "yes, to-me it-pleases because I-learn something new each day.",
+  "tip": "«Cada día» goes with the present tense.",
+  "v": [
+   [
+    "gusta",
+    "a"
+   ],
+   [
+    "aprendo",
+    "o"
+   ]
+  ]
+ },
+ "¡Claro, cuñado! Para eso estamos.": {
+  "en": "Of course, bro! That's what I'm here for.",
+  "lit": "clear, brother-in-law! for that we-are.",
+  "tip": "«Para eso estamos» means that's what we're here for.",
+  "v": [
+   [
+    "estamos",
+    "amos"
+   ]
+  ]
+ },
+ "¡Bien, mi llave! ¿Y tú qué?": {
+  "en": "Good, buddy! What about you?",
+  "lit": "well, my key! and you what?",
+  "tip": "Answer «¿qué más?» with «bien, mi llave», then throw it back with «¿y tú qué?».",
+  "v": []
+ },
+ "¡Sí, estuvo muy bacana!": {
+  "en": "Yeah, it was awesome!",
+  "lit": "yes, it-was very great!",
+  "tip": "Bacano or bacana means great.",
+  "v": [
+   [
+    "estuvo",
+    "o"
+   ]
+  ]
+ },
+ "¡Dale, toma!": {
+  "en": "Sure, here you go!",
+  "lit": "give-it, take!",
+  "tip": "«¡Dale!» means sure, go ahead.",
+  "v": [
+   [
+    "toma",
+    "a"
+   ]
+  ]
+ },
+ "¡Ajá! ¿Y ahora qué hacemos?": {
+  "en": "Right! So now what do we do?",
+  "lit": "aha! and now what we-do?",
+  "tip": "On the coast «¡ajá!» agrees with what you just heard, then «¿y ahora qué hacemos?» asks the plan.",
+  "v": [
+   [
+    "hacemos",
+    "emos"
+   ]
+  ]
+ },
+ "¡Erda! Gracias, mi llave.": {
+  "en": "Whoa! Thanks, buddy.",
+  "lit": "wow! thanks, my key.",
+  "tip": "«¡Erda!» means wow!",
+  "v": []
+ },
+ "La conocí en una fiesta de unos amigos.": {
+  "en": "I met her at a friends' party.",
+  "lit": "her I-met at a party of some friends.",
+  "tip": "One moment in the past takes the preterite: «la conocí».",
+  "v": [
+   [
+    "conocí",
+    "í"
+   ]
+  ]
+ },
+ "Era grande y había mucha música.": {
+  "en": "It was big and there was lots of music.",
+  "lit": "it-was big and there-was much music.",
+  "tip": "Setting the scene takes the imperfect.",
+  "v": [
+   [
+    "Era",
+    "a"
+   ],
+   [
+    "había",
+    "ía"
+   ]
+  ]
+ },
+ "Estaba bailando con sus amigas cuando la vi.": {
+  "en": "She was dancing with her friends when I saw her.",
+  "lit": "she-was dancing with her friends when her I-saw.",
+  "tip": "Was doing takes the imperfect, and the moment it happened takes the preterite.",
+  "v": [
+   [
+    "Estaba",
+    "aba"
+   ],
+   [
+    "vi",
+    "vi"
+   ]
+  ]
+ },
+ "Le dije: «¿Quieres bailar conmigo?»": {
+  "en": "I said to her, «Do you want to dance with me?»",
+  "lit": "to-her I-said: «you-want to-dance with-me?»",
+  "tip": "«Le dije» means I said to her.",
+  "v": [
+   [
+    "dije",
+    "e"
+   ],
+   [
+    "Quieres",
+    "es"
+   ],
+   [
+    "bailar",
+    "ar"
+   ]
+  ]
+ },
+ "Se rió y me dijo que sí.": {
+  "en": "She laughed and said yes.",
+  "lit": "herself she-laughed and to-me she-said that yes.",
+  "tip": "The events in a story take the preterite.",
+  "v": [
+   [
+    "rió",
+    "ió"
+   ],
+   [
+    "dijo",
+    "o"
+   ]
+  ]
+ },
+ "Mañana vamos a ir a la playa con Fredo.": {
+  "en": "Tomorrow we're going to the beach with Fredo.",
+  "lit": "tomorrow we-go to go to the beach with Fredo.",
+  "tip": "«Ir a» plus an infinitive talks about plans.",
+  "v": [
+   [
+    "vamos",
+    "amos"
+   ],
+   [
+    "ir",
+    "ir"
+   ]
+  ]
+ },
+ "Volveremos en diciembre, si Dios quiere.": {
+  "en": "We'll be back in December, God willing.",
+  "lit": "we-will-return in December, if God wants.",
+  "tip": "The future for nosotros ends in -emos.",
+  "v": [
+   [
+    "Volveremos",
+    "emos"
+   ],
+   [
+    "quiere",
+    "e"
+   ]
+  ]
+ },
+ "Sí, me encantaría vivir aquí.": {
+  "en": "Yes, I'd love to live here.",
+  "lit": "yes, to-me it-would-enchant to-live here.",
+  "tip": "For what if, the conditional ends in -ría.",
+  "v": [
+   [
+    "encantaría",
+    "ía"
+   ],
+   [
+    "vivir",
+    "ir"
+   ]
+  ]
+ },
+ "¡Claro! Con mucho gusto la ayudaría.": {
+  "en": "Of course! I'd be happy to help you.",
+  "lit": "clear! with much pleasure you I-would-help.",
+  "tip": "«La ayudaría» means I would help you, with usted for her.",
+  "v": [
+   [
+    "ayudaría",
+    "ía"
+   ]
+  ]
+ },
+ "Llamaré a mi mamá y le contaré todo.": {
+  "en": "I'll call my mom and tell her everything.",
+  "lit": "I-will-call to my mom and to-her I-will-tell all.",
+  "tip": "The future for yo ends in -é.",
+  "v": [
+   [
+    "Llamaré",
+    "é"
+   ],
+   [
+    "contaré",
+    "é"
+   ]
+  ]
+ },
+ "Espero que les caiga bien.": {
+  "en": "I hope they like me.",
+  "lit": "I-hope that to-them I-fall well.",
+  "tip": "«Espero que» takes the subjunctive.",
+  "v": [
+   [
+    "Espero",
+    "o"
+   ],
+   [
+    "caiga",
+    "a"
+   ]
+  ]
+ },
+ "¡Qué bueno! Ojalá que haga buen tiempo.": {
+  "en": "Great! Hopefully the weather's nice.",
+  "lit": "what good! hopefully that it-makes good weather.",
+  "tip": "«Ojalá» takes the subjunctive.",
+  "v": [
+   [
+    "haga",
+    "a"
+   ]
+  ]
+ },
+ "Te recomiendo que hagas el arroz con coco de tu mamá.": {
+  "en": "I'd say make your mom's coconut rice.",
+  "lit": "to-you I-recommend that you-make the rice with coconut of your mom.",
+  "tip": "«Recomendar que» takes the subjunctive.",
+  "v": [
+   [
+    "recomiendo",
+    "o"
+   ],
+   [
+    "hagas",
+    "as"
+   ]
+  ]
+ },
+ "Yo tampoco creo que llegue. Siempre llega tarde.": {
+  "en": "I don't think he'll make it either. He's always late.",
+  "lit": "I neither believe that he-arrives. always he-arrives late.",
+  "tip": "«No creo que» takes the subjunctive.",
+  "v": [
+   [
+    "creo",
+    "o"
+   ],
+   [
+    "llegue",
+    "e"
+   ],
+   [
+    "llega",
+    "a"
+   ]
+  ]
+ },
+ "Cuando lleguemos, quiero ver el mar.": {
+  "en": "When we get there, I want to see the ocean.",
+  "lit": "when we-arrive, I-want to-see the sea.",
+  "tip": "«Cuando» takes the subjunctive when it points to the future.",
+  "v": [
+   [
+    "lleguemos",
+    "emos"
+   ],
+   [
+    "quiero",
+    "o"
+   ],
+   [
+    "ver",
+    "er"
+   ]
+  ]
+ },
+ "Es para la señorita Rina.": {
+  "en": "It's for Miss Rina.",
+  "lit": "it-is for the miss Rina.",
+  "tip": "Use para for who something is for.",
+  "v": [
+   [
+    "Es",
+    "Es"
+   ]
+  ]
+ },
+ "No, todavía no se lo he dado.": {
+  "en": "No, I haven't given it to her yet.",
+  "lit": "no, still not to-her it I-have given.",
+  "tip": "Le becomes se before lo: «se lo he dado».",
+  "v": [
+   [
+    "he",
+    "e"
+   ]
+  ]
+ },
+ "Pagué cincuenta mil pesos por él.": {
+  "en": "I paid fifty thousand pesos for it.",
+  "lit": "I-paid fifty thousand pesos for it.",
+  "tip": "Use por for a price.",
+  "v": [
+   [
+    "Pagué",
+    "é"
+   ]
+  ]
+ },
+ "Sí, las compré esta mañana.": {
+  "en": "Yes, I bought them this morning.",
+  "lit": "yes, them I-bought this morning.",
+  "tip": "«Las compré» means I bought them, matching las flores.",
+  "v": [
+   [
+    "compré",
+    "é"
+   ]
+  ]
+ },
+ "Gracias a usted por recibirme.": {
+  "en": "Thank you for having me.",
+  "lit": "thanks to you for receiving-me.",
+  "tip": "«Gracias a usted» turns the thanks back to her.",
+  "v": []
+ },
+ "Sí, conozco a Fredo y a Tari.": {
+  "en": "Yes, I know Fredo and Tari.",
+  "lit": "yes, I-know to Fredo and to Tari.",
+  "tip": "«Conocer a» plus a person, with the personal «a».",
+  "v": [
+   [
+    "conozco",
+    "o"
+   ]
+  ]
+ },
+ "Creo que tiene veintitrés años.": {
+  "en": "I think he's twenty-three.",
+  "lit": "I-believe that he-has twenty-three years.",
+  "tip": "Age uses tener: «tiene veintitrés años».",
+  "v": [
+   [
+    "Creo",
+    "o"
+   ],
+   [
+    "tiene",
+    "e"
+   ]
+  ]
+ },
+ "¡La tía Tachi, claro!": {
+  "en": "Aunt Tachi, of course!",
+  "lit": "the aunt Tachi, clear!",
+  "tip": "Use la before tía when you talk about her.",
+  "v": []
+ },
+ "Sí, el sábado a las siete estoy aquí.": {
+  "en": "Yes, I'll be here Saturday at seven.",
+  "lit": "yes, the Saturday at the seven I-am here.",
+  "tip": "«El sábado, a las siete» gives the day and the time.",
+  "v": [
+   [
+    "estoy",
+    "oy"
+   ]
+  ]
+ },
+ "Gracias, señorita Rina. Me siento en casa.": {
+  "en": "Thank you, Miss Rina. I feel at home.",
+  "lit": "thanks, miss Rina. myself I-feel in home.",
+  "tip": "«Me siento en casa» means I feel at home.",
+  "v": [
+   [
+    "siento",
+    "o"
+   ]
+  ]
+ },
+ "Hago canciones con ritmos tranquilos.": {
+  "en": "I make songs with chill beats.",
+  "lit": "I-make songs with rhythms calm.",
+  "tip": "Hacer becomes «hago» for I make.",
+  "v": [
+   [
+    "Hago",
+    "o"
+   ]
+  ]
+ },
+ "Llevo varios años haciendo música.": {
+  "en": "I've been making music for several years.",
+  "lit": "I-carry several years making music.",
+  "tip": "«Llevo» plus a time plus an -ndo verb says how long you've been doing it.",
+  "v": [
+   [
+    "Llevo",
+    "o"
+   ]
+  ]
+ },
+ "¡Claro! Te enseño este fin de semana.": {
+  "en": "Sure! I'll show you this weekend.",
+  "lit": "clear! you I-teach this end of week.",
+  "tip": "«Te enseño» means I'll teach you.",
+  "v": [
+   [
+    "enseño",
+    "o"
+   ]
+  ]
+ },
+ "Me siento libre y feliz.": {
+  "en": "I feel free and happy.",
+  "lit": "myself I-feel free and happy.",
+  "tip": "«Me siento» plus how you feel.",
+  "v": [
+   [
+    "siento",
+    "o"
+   ]
+  ]
+ },
+ "¡Dale! Tú tocas la guitarra y yo canto.": {
+  "en": "Let's do it! You play guitar and I'll sing.",
+  "lit": "give-it! you play the guitar and I sing.",
+  "tip": "Use tocar for playing instruments.",
+  "v": [
+   [
+    "tocas",
+    "as"
+   ],
+   [
+    "canto",
+    "o"
+   ]
+  ]
+ },
+ "Sí, me gustaría ir con ustedes.": {
+  "en": "Yes, I'd like to go with you.",
+  "lit": "yes, to-me it-would-please to-go with you-all.",
+  "tip": "«Me gustaría» plus an infinitive means I'd like to.",
+  "v": [
+   [
+    "gustaría",
+    "ía"
+   ],
+   [
+    "ir",
+    "ir"
+   ]
+  ]
+ },
+ "Sí, voy a una iglesia ortodoxa.": {
+  "en": "Yes, I go to an Orthodox church.",
+  "lit": "yes, I-go to a church Orthodox.",
+  "tip": "«Ir a» plus a place says where you go.",
+  "v": [
+   [
+    "voy",
+    "oy"
+   ]
+  ]
+ },
+ "Con gusto. Bendice, Señor, estos alimentos.": {
+  "en": "Gladly. Bless this food, Lord.",
+  "lit": "with pleasure. bless, Lord, these foods.",
+  "tip": "«Bendice, Señor…» opens a simple grace before the meal.",
+  "v": [
+   [
+    "Bendice",
+    "e"
+   ]
+  ]
+ },
+ "Amén. Igualmente, tía.": {
+  "en": "Amen. You too, auntie.",
+  "lit": "amen. likewise, aunt.",
+  "tip": "Answer a blessing with «amén», then «igualmente».",
+  "v": []
+ },
+ "Para mí, la fe es paz y esperanza.": {
+  "en": "For me, faith is peace and hope.",
+  "lit": "for me, the faith is peace and hope.",
+  "tip": "«Para mí…» gives your personal view.",
+  "v": [
+   [
+    "es",
+    "es"
+   ]
+  ]
+ },
+ "Primero desayuné, luego trabajé y al final fui a correr.": {
+  "en": "First I had breakfast, then I worked, and at the end I went for a run.",
+  "lit": "first I-breakfasted, then I-worked and at-the end I-went to run.",
+  "tip": "«Primero, luego, al final» keeps your story in order.",
+  "v": [
+   [
+    "desayuné",
+    "é"
+   ],
+   [
+    "trabajé",
+    "é"
+   ],
+   [
+    "fui",
+    "fui"
+   ],
+   [
+    "correr",
+    "er"
+   ]
+  ]
+ },
+ "Porque estaba cansado, pero quería despejarme.": {
+  "en": "Because I was tired, but I wanted to clear my head.",
+  "lit": "because I-was tired, but I-wanted to-clear-myself.",
+  "tip": "«Porque…, pero…» gives a reason and a twist.",
+  "v": [
+   [
+    "estaba",
+    "aba"
+   ],
+   [
+    "quería",
+    "ía"
+   ]
+  ]
+ },
+ "Por un lado me encanta; por otro lado, extrañaría a mi familia.": {
+  "en": "On one hand I love it; on the other, I'd miss my family.",
+  "lit": "for one side to-me it-enchants; for other side, I-would-miss to my family.",
+  "tip": "«Por un lado…, por otro lado…» weighs both sides.",
+  "v": [
+   [
+    "encanta",
+    "a"
+   ],
+   [
+    "extrañaría",
+    "ía"
+   ]
+  ]
+ },
+ "Bueno, la verdad es que lo podemos pensar con calma.": {
+  "en": "Well, honestly, we can think it over calmly.",
+  "lit": "good, the truth is that it we-can think with calm.",
+  "tip": "«La verdad es que…» means honestly, or the truth is.",
+  "v": [
+   [
+    "es",
+    "es"
+   ],
+   [
+    "podemos",
+    "emos"
+   ],
+   [
+    "pensar",
+    "ar"
+   ]
+  ]
+ },
+ "A mí también. O sea, todavía me equivoco, pero cada día hablo mejor.": {
+  "en": "Me too. I mean, I still make mistakes, but I speak better every day.",
+  "lit": "to me also. or be, still myself I-mistake, but each day I-speak better.",
+  "tip": "«O sea…» means I mean…, and you'll hear it constantly.",
+  "v": [
+   [
+    "sea",
+    "a"
+   ],
+   [
+    "equivoco",
+    "o"
+   ],
+   [
+    "hablo",
+    "o"
+   ]
+  ]
+ },
+ "Se rio y me dijo que sí.": {
+  "en": "She laughed and said yes.",
+  "lit": "herself she-laughed and to-me she-said that yes.",
+  "tip": "The events in a story take the preterite.",
+  "v": [
+   [
+    "rio",
+    "io"
+   ],
+   [
+    "dijo",
+    "o"
+   ]
+  ]
+ }
+}

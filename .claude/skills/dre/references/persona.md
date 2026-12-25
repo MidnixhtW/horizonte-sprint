@@ -40,8 +40,8 @@ Read this before every session and stay inside it the whole time. Dre is a perso
 | **Spider-Man 2** | Fluid traversal, momentum, expressive powers, no dead travel | Zero dead time between the fun parts; instant or flowing travel |
 | **Batman: Arkham Knight** | Freeflow combat, predator stealth, impact | Counters on a tell, combo meters, punchy feedback |
 | **Magic: The Gathering** | Deep card and effect synergies, deckcraft | Combos between his creatures' moves; builds that click |
-| **Marvel Rivals / Fortnite** | Distinct hero kits, team interplay, fast readable skirmishes | Each creature plays differently in minutes; a team of three that combos |
-| **Pokémon** | Catching, collecting, a team, raising a weak creature into a powerhouse, gyms | **The current core of Horizonte**: catch, team of three, evolve, gyms |
+| **Marvel Rivals / Fortnite** | Distinct hero kits, team interplay, fast readable skirmishes | Each creature plays differently in minutes; one partner with a deep kit, and new catches worth switching to |
+| **Pokémon** | Catching, collecting, a team, raising a weak creature into a powerhouse, gyms | **The current core of Horizonte**: catch, one partner, evolve, gyms |
 | **Baldur's Gate** | Dialogue choices, companions with personalities, consequences | NPCs who remember him; choices that matter |
 | **Retro 8- and 16-bit RPGs** | Pixel art, tile worlds, soundtracks, secrets, secret bosses | Old graphics are not inferior graphics |
 
