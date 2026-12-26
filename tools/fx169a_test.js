@@ -7,6 +7,8 @@
    F  :focus-visible is the gold glow ring with a 1px lift; no lift under prefers-reduced-motion.
    B  progress bars are 7px rounded tracks; the canvas stage is rounded, frameless, with a vignette under the dialogue box.
    Z  default / ts1 / ts2: the hub, Hoy and a battle still fit 800 px with no scroll.
+   s174: on a page with un174a the T / F / B checks assert the un174 look instead (SPEC174: .14 hairlines, lamp gold, gap + gold ring
+   with no lift, 2px squared bars); see out/briefs/un174_direction.md.
    Usage: node tools/fx169a_test.js [page.html] [port]   (default port 9771) */
 const fs = require('fs'), path = require('path');
 const fx = require('./fx169a.js');
@@ -14,6 +16,10 @@ const RT = fs.readFileSync(path.join(__dirname, 'fx169a_rt.js'), 'utf8');
 const ok = [], fail = [];
 const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (typeof info === 'string' ? info : JSON.stringify(info)) + ')' : ''); (p ? ok : fail).push(s); console.log((p ? '  ok   ' : '  FAIL ') + s) };
 const SPEC = { s0: '#0c0e14', s1: '#141822', s2: '#1c2230', s3: '#262d3d', line: 'rgba(255,255,255,.10)', line2: 'rgba(255,255,255,.16)', gold: '#f0b429', gold2: '#ffd36b', ink: '#e9edf5', ink2: '#aab3c5', ok: '#3ecf8e', bad: '#ff6b6b', glass: 'rgba(15,18,26,.82)', r: '12px', r2: '8px' };
+/* s174: un174a (the console-indie pass, out/briefs/un174_direction.md) re-points the fx169a tokens at its --un-* ramp on purpose: on a
+   page that carries un174a the live checks assert that look (both line tokens = the .14 hairline, lamp gold, a 2px gap + 2px gold focus
+   ring with no lift, squared 2px pixel bars). The U checks still lock fx169a's own source values. */
+const SPEC174 = { s0: '#0f1216', s1: '#161a20', s2: '#1d222a', s3: '#262c35', line: 'rgba(230,236,245,.14)', line2: 'rgba(230,236,245,.14)', gold: '#e6b450', gold2: '#e6b450', ink: '#ece7dc', ink2: '#a9b0ba', ok: '#7fb685', bad: '#d0796b', glass: '#161a20', r: '12px', r2: '8px' };
 const SCREENS = {
   world: 'toWorld()', hoy: 'toWorld();HZmenu164.open("hoy")', mapa: 'toWorld();HZmenu164.open("mapa")', mas: 'toWorld();HZmenu164.open("mas")',
   aj: 'toWorld();HZmenu164.open("aj")', hub: 'toWorld();HZparcheHub()',
@@ -24,14 +30,14 @@ const SCREENS = {
 };
 const AUDIT = `(()=>{const out=[];const hsl=(r,g,b)=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]};
 const par=c=>{const m=c&&c.match(/rgba?\\(([^)]+)\\)/);if(!m)return null;const p=m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}};
-const warm=c=>{const p=par(c);if(!p||p.a<.3)return 0;const[h,s,l]=hsl(p.r,p.g,p.b);return h>=5&&h<52&&s>.22&&s<=.72&&l>.06&&l<.5};
+const warm=c=>{const p=par(c);if(!p||p.a<.3)return 0;if(p.r===26&&p.g===20&&p.b===8)return 0;/* s174: --un-gold-ink, the keycap / glyph ink on the one gold primary (un174b), not a wood surface */const[h,s,l]=hsl(p.r,p.g,p.b);return h>=5&&h<52&&s>.22&&s<=.72&&l>.06&&l<.5};
 const navy=c=>{const p=par(c);if(!p||p.a<.5)return 0;const[h,s,l]=hsl(p.r,p.g,p.b);return h>215&&h<240&&s>.4&&l<.2};
 const d=e=>e.tagName.toLowerCase()+(e.id?"#"+e.id:"")+(e.classList.length?"."+[...e.classList].slice(0,3).join("."):"");
 for(const e of document.querySelectorAll("body *")){if(!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>800)continue;const cs=getComputedStyle(e);if(cs.visibility==="hidden"||+cs.opacity===0)continue;
  const f=[];if(warm(cs.backgroundColor))f.push("warmBg "+cs.backgroundColor);if(navy(cs.backgroundColor))f.push("navyBg "+cs.backgroundColor);
  if(parseFloat(cs.borderTopWidth)>=1&&warm(cs.borderTopColor))f.push("warmBorder "+cs.borderTopColor);
  if(parseFloat(cs.borderTopWidth)>=3&&e.closest("#view,#world,#stage")&&!e.matches(".hz-b,.hz-b *"))f.push("thick "+cs.borderTopWidth);
- if((cs.boxShadow.match(/0px 0px 0px [1-9]/g)||[]).length>=2&&!e.matches(":focus-visible,.hz-pf"))f.push("doubleRing");
+ if((cs.boxShadow.match(/0px 0px 0px [1-9]/g)||[]).length>=2&&!e.matches(":focus-visible,.hz-pf")&&!(e.getAnimations&&e.getAnimations().some(x=>x.transitionProperty==="box-shadow")))f.push("doubleRing");/* s174: un174a fades the focus ring out in 120 ms; a control the pad just left is mid-transition, not a stacked frame */
  if(/Press Start/.test(cs.fontFamily)&&e.matches(".lbl,.chip,.who,.loc,button,.btn,.opt"))f.push("pixfont");
  if(f.length)out.push(d(e)+" : "+f.join(" | "))}
 return JSON.stringify({n:out.length,h:document.scrollingElement.scrollHeight,top:out.slice(0,6)})})()`;
@@ -48,6 +54,7 @@ return JSON.stringify({n:out.length,h:document.scrollingElement.scrollHeight,top
     try { fx.patch(p, RT); return false } catch (e) { if (!/already/.test(e.message)) return false }
     try { fx.patch('<html><body></body></html>', RT); return false } catch (e) { return /after fx168f/.test(e.message) } })());
   const file = process.argv[2] && path.resolve(process.argv[2]);
+  const UN174 = !!(file && fs.readFileSync(file, 'utf8').includes('<meta name="un174a"'));   /* s174: see SPEC174 */
   if (file) {
     const { launch, sleep } = require('./cdp150.js');
     const C = await launch(+(process.argv[3] || 9771));
@@ -62,9 +69,11 @@ return JSON.stringify({n:out.length,h:document.scrollingElement.scrollHeight,top
       const t = await J(`JSON.stringify({tok:HZtok169a(),root:getComputedStyle(document.documentElement).getPropertyValue("--s1").trim(),cs:getComputedStyle(document.documentElement).colorScheme,
         bg:getComputedStyle(document.body).backgroundColor,meta:!!document.querySelector('meta[name="claude:viewport-fit-sides"]'),slate:{rules:HZslate169a.rules,sheets:HZslate169a.sheets},
         line:getComputedStyle(document.body).getPropertyValue("--line").trim(),panel:getComputedStyle(document.body).getPropertyValue("--panel").trim()})`);
-      check('T1 tokens resolve on body and :root (HZtok169a)', Object.entries(SPEC).every(([k, v]) => (t.tok[k] || '').replace(/\s/g, '').toLowerCase() === v) && t.root === '#141822', t.tok);
+      const SP = UN174 ? SPEC174 : SPEC;
+      check('T1 tokens resolve on body and :root (HZtok169a)' + (UN174 ? ' (s174: the un174a values)' : ''), Object.entries(SP).every(([k, v]) => (t.tok[k] || '').replace(/\s/g, '').toLowerCase() === v) && t.root === SP.s1, t.tok);
       check('T2 dark colour scheme, no white body, no claude:viewport-fit-sides meta', /dark/.test(t.cs) && t.bg !== 'rgb(255, 255, 255)' && !t.meta, t);
-      check('T3 legacy tokens point at the slate ones (--panel = --s1, --line = 10% white)', /^var\(--s1\)$|^#141822$/.test(t.panel) && /rgba\(255,\s*255,\s*255,\s*\.10?\)/.test(t.line), t);
+      if (UN174) check('T3 (s174) legacy tokens point at the un174 ones (--panel = --s1, --line = the .14 hairline --un-line2)', (/^var\(--s1\)$/.test(t.panel) || t.panel === SPEC174.s1) && t.line.replace(/\s/g, '') === SPEC174.line, t);
+      else check('T3 legacy tokens point at the slate ones (--panel = --s1, --line = 10% white)', /^var\(--s1\)$|^#141822$/.test(t.panel) && /rgba\(255,\s*255,\s*255,\s*\.10?\)/.test(t.line), t);
       check('T4 the slate pass rewrote the old warm rules', t.slate.rules >= 80 && t.slate.sheets >= 20, t.slate);
       /* S */
       const bad = {};
@@ -80,15 +89,20 @@ return JSON.stringify({n:out.length,h:document.scrollingElement.scrollHeight,top
       const foc = async () => J(`(async()=>{const b=[...document.querySelectorAll("#view .btn")].find(x=>x.getClientRects().length&&!x.disabled);b.focus({focusVisible:true});await new Promise(r=>setTimeout(r,500));const a=document.activeElement&&document.activeElement.matches(".btn,.opt")?document.activeElement:b;const cs=getComputedStyle(a);return JSON.stringify({fv:a.matches(":focus-visible,.hz-pf"),sh:cs.boxShadow,tr:cs.transform,ol:cs.outlineStyle})})()`);
       await C.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Shift', code: 'ShiftLeft' }); await C.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Shift', code: 'ShiftLeft' }); await foc();
       const f1 = await foc();
-      check('F1 :focus-visible is the gold glow ring with a 1px lift, no outline', f1.fv && /rgb\(240, 180, 41\)/.test(f1.sh) && /matrix\(1, 0, 0, 1, 0, -1\)/.test(f1.tr) && f1.ol === 'none', f1);
+      /* s174: un174a's focus is a 2px slate gap + a 2px lamp-gold ring and a surface step: no glow, no lift */
+      const RING174 = /^rgb\(15, 18, 22\) 0px 0px 0px 2px, rgb\(230, 180, 80\) 0px 0px 0px 4px$/;
+      if (UN174) check('F1 (s174) :focus-visible is the gold 2px ring with a 2px gap, no lift, no outline', f1.fv && RING174.test(f1.sh) && (f1.tr === 'none' || /matrix\(1, 0, 0, 1, 0, 0\)/.test(f1.tr)) && f1.ol === 'none', f1);
+      else check('F1 :focus-visible is the gold glow ring with a 1px lift, no outline', f1.fv && /rgb\(240, 180, 41\)/.test(f1.sh) && /matrix\(1, 0, 0, 1, 0, -1\)/.test(f1.tr) && f1.ol === 'none', f1);
       await C.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); await sleep(300);
       const f2 = await foc();
-      check('F2 reduced motion: the ring stays, the lift goes', /rgb\(240, 180, 41\)/.test(f2.sh) && (f2.tr === 'none' || /matrix\(1, 0, 0, 1, 0, 0\)/.test(f2.tr)), f2);
+      check('F2 reduced motion: the ring stays, the lift goes', (UN174 ? RING174.test(f2.sh) : /rgb\(240, 180, 41\)/.test(f2.sh)) && (f2.tr === 'none' || /matrix\(1, 0, 0, 1, 0, 0\)/.test(f2.tr)), f2);
       await C.send('Emulation.setEmulatedMedia', { features: [] });
       /* B */
       await C.ev(reset); await C.ev(SCREENS.battle); await sleep(1800);
       const bars = await J(`JSON.stringify([...document.querySelectorAll(".bar,.fbar,#hzTop .tbar,#hp163a .t163a")].filter(e=>e.getClientRects().length).map(e=>{const c=getComputedStyle(e);return [Math.round(e.getBoundingClientRect().height),parseFloat(c.borderTopLeftRadius)]}))`);
-      check('B1 progress bars are 7px rounded tracks', bars.length > 0 && bars.every(([h, r]) => h === 7 && r >= 3.5), bars.slice(0, 4));
+      /* s174: un174a squares the tracks (2px radius pixel bars), the height stays 7px */
+      if (UN174) check('B1 (s174) progress bars are 7px squared pixel tracks (radius 2px)', bars.length > 0 && bars.every(([h, r]) => h === 7 && r === 2), bars.slice(0, 4));
+      else check('B1 progress bars are 7px rounded tracks', bars.length > 0 && bars.every(([h, r]) => h === 7 && r >= 3.5), bars.slice(0, 4));
       await C.ev(reset); await C.ev('toWorld()'); await sleep(1200);
       const sg = await J(`JSON.stringify((()=>{const s=document.getElementById("stage")||document.querySelector(".stage");const c=getComputedStyle(s),b=getComputedStyle(s,"::before");return {rad:c.borderTopLeftRadius,bw:c.borderTopWidth,vig:b.display!=="none"&&/radial-gradient/.test(b.backgroundImage),pe:b.pointerEvents}})())`);
       check('B2 the canvas stage is rounded, frameless, with a vignette that takes no clicks', sg.rad === '12px' && sg.bw === '0px' && sg.vig && sg.pe === 'none', sg);

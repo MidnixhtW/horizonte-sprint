@@ -57,7 +57,9 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
       check('L3b 2 days away: «La última vez…» shows once in the barrio', seen, await C.ev('HZret162()'));
       if (seen) {
         const t = await txt();
-        check('L4 card: 3 phrases, today\'s step, Vamos (X), no loss words', (t.match(/«[^»]+»/g) || []).length >= 3 && /te toca/.test(t) && /Vamos \(X\)/.test(t) && !/perd|olvid/i.test(t), t.slice(0, 220));
+        /* s174: un174b draws «(X)» as a keycap (brackets kept in hidden .kp174b spans), so innerText reads «Vamos X»; textContent keeps «Vamos (X)» and the keycap must be there */
+        const tc4 = await all(), kc4 = await C.ev('[...document.querySelectorAll("#retgo162 kbd.key174b")].map(k=>k.textContent).join("")');
+        check('L4 card: 3 phrases, today\'s step, Vamos (X), no loss words', (t.match(/«[^»]+»/g) || []).length >= 3 && /te toca/.test(t) && /Vamos \(X\)/.test(tc4) && kc4 === 'X' && !/perd|olvid/i.test(t), { t: t.slice(0, 220), kc4 });
         check('L5 the card starts on «Vamos (X)»', await C.ev('document.activeElement&&document.activeElement.id') === 'retgo162');
         await allFit('L6 return card', 'ret');
         check('L7 B closes it', await padUntil(1, '!document.getElementById("ret162")&&mode==="world"'));
@@ -96,7 +98,8 @@ const BAD = /(?<![\wáéíóúñ])(parce|vosotros|zumo)(?![\wáéíóúñ])|qué
         const c0 = await C.ev('st.cash');
         for (let g = 0; g < 14 && await C.ev(T + '.ph') === 'turn'; g++) { if (await C.ev(T + '.got==null')) await C.ev(`(()=>{const t=${T}.turns[${T}.i],r=t.opts.findIndex(o=>o.ok);document.querySelectorAll("#view .opt")[r].click()})()`); else await C.ev('document.querySelector("#view [data-cp=next]").click()'); await sleep(350) }
         const e = await txt(); check(`L20.${n} end card`, await C.ev(T + '.ph') === 'gend' && /Seguir/.test(e), e.slice(0, 160));
-        if (n === 16) check('L21 table won: 🏆 and +15 coins once', /Ganaste la mesa/.test(e) && /🪙 \+15/.test(e) && await C.ev('HZp122_campana_test.CP.g.coins===15&&!!HZp122_campana_test.DR(16).g162w'), [c0, await C.ev('st.cash')]);
+        /* s174: un174b draws 🪙 as a pixel coin icon (glyph kept in a hidden .kp174b span): read it from textContent and check the icon */
+        if (n === 16) check('L21 table won: 🏆 and +15 coins once', /Ganaste la mesa/.test(e) && /🪙\uFE0F?\s*\+15/u.test(await all()) && (await C.ev('!!document.querySelector("#view .ico174b[data-i=coin]")||/🪙\\s*\\+15/u.test(document.getElementById("view").innerText)')) && await C.ev('HZp122_campana_test.CP.g.coins===15&&!!HZp122_campana_test.DR(16).g162w'), [c0, await C.ev('st.cash')]);
         await allFit(`L22.${n} giro end`, 'gend' + n);
         await C.ev('document.querySelector("#view [data-cp=gdone]").click()'); await sleep(600);
         check(`L23.${n} the giro step is done`, await C.ev(`!!HZp122_campana_test.DR(${n}).st.${k}`));

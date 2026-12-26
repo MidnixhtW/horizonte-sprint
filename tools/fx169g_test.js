@@ -71,7 +71,7 @@ const BM147 = [["dcrateb",98],["dcrates",273],["dcrateg",585],["dcratep",1040],[
         const wins=[...v.querySelectorAll(".win")].filter(e=>e.getClientRects().length),stacked=wins.filter(e=>/0px -3px 0px 0px|0px 0px 0px 4px inset/.test(getComputedStyle(e).boxShadow)).length;
         const small=[...v.querySelectorAll("*")].filter(e=>e.getClientRects().length&&e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&/[A-Za-z0-9áéíóúñ]/.test(n.nodeValue))&&parseFloat(getComputedStyle(e).fontSize)<12).map(e=>e.textContent.trim().slice(0,20));
         const f=document.activeElement,ring=f&&v.contains(f)?getComputedStyle(f).boxShadow:"";
-        r({over:de.scrollHeight>innerHeight+1||v.getBoundingClientRect().bottom>innerHeight+1,cards:cards.length,wood,stacked,small:small.slice(0,4),ring:/240, 180, 41/.test(ring),bg:cards[0]?getComputedStyle(cards[0]).backgroundColor:""})},900))`;
+        r({over:de.scrollHeight>innerHeight+1||v.getBoundingClientRect().bottom>innerHeight+1,cards:cards.length,wood,stacked,small:small.slice(0,4),ring:/240, 180, 41|230, 180, 80/.test(ring)   /* s174: un174a's lamp gold #e6b450 */,bg:cards[0]?getComputedStyle(cards[0]).backgroundColor:""})},900))`;
       const screens = { picker: 'HZshop132.open()', nelly: 'HZshop132.stall("nelly")', equipo: 'shopTab="gear";HZshop132_test.s132shLegacy()', mascotas: 'shopTab="pet";HZshop132_test.s132shLegacy()' };
       const vbad = [];
       for (const ts of ['', 'ts1', 'ts2']) {

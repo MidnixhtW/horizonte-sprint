@@ -76,7 +76,9 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('P4 keys [ and ] switch the tab too', await C.ev('(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"]",bubbles:true}));const a=HZhub169c.tab();document.dispatchEvent(new KeyboardEvent("keydown",{key:"[",bubbles:true}));return a+"|"+HZhub169c.tab()})()') === 'test|learn');
       /* D-pad to a track: Left from the CTA lands in the left column; walk to Etapa 2 */
       await C.ev('(c=>{if(window.PD130pad&&PD130pad.setFocus)PD130pad.setFocus(c);else c.focus()})(document.querySelector("[data-et169c=\'0\']"))'); await sleep(400);
-      for (let k = 0; k < 3 && await act() === 'et0'; k++) await holdL(15);
+      /* s174 (fix186): a short tap, not a 250 ms hold: on a loaded machine the hold outlasts the pad's 380 ms repeat and the ring walks on
+         past Etapa 2 to the «Repasar fallos» tab (the s149 build does the same under 6x CPU throttle); the loop retries a tap no frame saw */
+      for (let k = 0; k < 4 && await act() === 'et0'; k++) { await sleep(300); await C.ev('__press(15,100)'); await sleep(1200) }
       const a2 = await act();
       check('P5 the D-pad moves right from Etapa 1 to Etapa 2 and the preview follows', a2 === 'et1' && await C.ev('HZhub169c.sel()') === 1 && /Etapa 2 · Pasos 11-20/.test(await C.ev('document.getElementById("pv169c").innerText')) && /^.\s*11\. La forma base/.test((await C.ev('document.querySelector("#pv169c .si169c").innerText')).replace(/\n/g, ' ')), a2);
       for (let k = 0; k < 3 && await act() === 'et1'; k++) await holdL(0);

@@ -27,7 +27,10 @@ const check = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name
   const s = fs.readFileSync(FILE, 'utf8');
   check('U2 the page carries fx167e once', s.split(MARK).length === 2 && s.split('<script id="fx167e_rt">').length === 2);
   check('U3 refuses a second run', (() => { try { patch(s, rt); return false } catch (e) { return /already applied/.test(e.message) } })());
-  check('U4 every new text is in the page once', EDITS.every(e => s.split(e[1]).length === 2), EDITS.filter(e => s.split(e[1]).length !== 2).map(e => e[1].slice(0, 60)));
+  /* s174: un174c's copy pass (data/un174c_copy.json) may rewrite a piece of a new text again (the preview round's practice note now leads in Spanish); then the text with those swaps applied counts */
+  const cp174 = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'un174c_copy.json'), 'utf8')).filter(e => e.where === 'src') } catch (e) { return [] } })();
+  const once174 = t => s.split(t).length === 2 || s.split(cp174.reduce((a, e) => a.split(e.old).join(e.new), t)).length === 2;
+  check('U4 every new text is in the page once', EDITS.every(e => once174(e[1])), EDITS.filter(e => !once174(e[1])).map(e => e[1].slice(0, 60)));
   check('U5 runtime names end in 167e', [...rt.matchAll(/\n(?:function|const|let) ([A-Za-z_$][\w$]*)/g)].every(m => /167e$/.test(m[1])), [...rt.matchAll(/\n(?:function|const|let) ([A-Za-z_$][\w$]*)/g)].map(m => m[1]).filter(n => !/167e$/.test(n)));
 }
 
@@ -53,7 +56,9 @@ const check = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name
     const pickTxt = await ev('document.getElementById("view").innerText');
     await ev('document.querySelector("#sr122 [data-sr]").click()'); await sleep(600);
     const afterTxt = await ev('document.getElementById("view").innerText');
-    const whoAfter = (afterTxt.match(/🗣️ (.+?) dijo:/) || [])[1] || '';
+    /* s174: un174b draws the 🗣️ as a pixel icon and keeps the glyph in a hidden .kp174b span, so innerText loses it; textContent keeps it */
+    const afterTc = await ev('document.getElementById("view").textContent');
+    const whoAfter = (afterTxt.match(/🗣️ (.+?) dijo:/) || afterTc.match(/🗣\uFE0F?\s*([^\n<]+?) dijo:/u) || [])[1] || '';
     /* B3: play on (first option each turn): a miss never shows the next turn's question as «Así te respondería» */
     const leaks = [], rec = [];
     { let lastAns = null; await ev('(()=>{const n=document.getElementById("sr-next");n&&n.click()})()'); await sleep(500);
@@ -86,8 +91,9 @@ const check = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name
     check('K4 the set ends with a preview of the next trick, and it never counts toward unlocking', k && k.pvRule === 'dad' && k.pv && k.pv[0] === k.pv[1], k && { pv: k.pv, rule: k.pvRule, sets: k.sets[0] });
     await ev('HZparcheMods.find(m=>m.id==="hack").open()'); await sleep(500); await ev('document.getElementById("hk-go").click()'); await sleep(700);
     for (let i = 0; i < 5; i++) { await ev('(()=>{const o=document.querySelector("#hk-root .opts .opt:not([disabled])");o&&o.click()})()'); await sleep(300); await ev('(()=>{const n=document.getElementById("hk-next");n&&n.click()})()'); await sleep(400) }
-    const pvT = await ev('(()=>({t:document.getElementById("view").innerText,sh:document.scrollingElement.scrollHeight}))()');
-    check('K5 the preview round reads «Adelanto» with the rule first, and fits 800 px', /Adelanto/.test(pvT.t) && /-ty → -dad/.test(pvT.t) && pvT.sh <= 800, pvT);
+    /* s174: un174b draws the → as a pixel icon (glyph kept in a hidden .kp174b span), so the rule is read from textContent; the practice-only note leads in Spanish */
+    const pvT = await ev('(()=>{const p=document.querySelector("#view .pv167e");const s=p&&p.querySelector(".small.muted");return {t:document.getElementById("view").innerText,rule:p?p.textContent:"",note:s?s.innerText:"",sh:document.scrollingElement.scrollHeight}})()');
+    check('K5 the preview round reads «Adelanto» with the rule first, and fits 800 px', /Adelanto/.test(pvT.t) && /-ty\s*→\s*-dad/.test(pvT.rule) && /^Solo práctica/.test(pvT.note) && pvT.sh <= 800, pvT);
     await toW();
 
     /* ---- F ---- */
@@ -119,8 +125,9 @@ const check = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name
     check('D1 Daily Op: Spanish label, Spanish-first prompt, no «no do-overs»', /Reto del día #/.test(d1) && !/Op del día/.test(d1) && !/do-overs/.test(d1) && /Si sales, sigues donde ibas/.test(d1) && !/^(What does|Say it in Spanish|How do you say)/.test(d1.split('\n')[2] || ''), d1.slice(0, 400));
     await ev('document.querySelector("[data-dk]").click()'); await sleep(500); await ev('document.getElementById("dopn").click()'); await sleep(500);
     await ev('document.querySelector("[data-dk]").click()'); await sleep(500);
-    const d2 = await ev('(()=>({i:dopRun.i,n:dopRun.res.length,t:document.getElementById("view").innerText}))()');
-    check('D2 feedback and buttons in Spanish', /¡Eso|Casi\./.test(d2.t) && /Siguiente ▶/.test(d2.t), d2.t.slice(0, 300));
+    /* s174: un174b draws the ▶ as a pixel icon (glyph kept in a hidden .kp174b span), so the button is read from textContent */
+    const d2 = await ev('(()=>({i:dopRun.i,n:dopRun.res.length,t:document.getElementById("view").innerText,btn:[...document.querySelectorAll("#view button")].map(b=>b.textContent.replace(/\\s+/g," ").trim()).filter(x=>/Siguiente/.test(x))}))()');
+    check('D2 feedback and buttons in Spanish', /¡Eso|Casi\.|Eso es\./.test(d2.t) && d2.btn.some(x => /^Siguiente ?▶/.test(x)), { t: d2.t.slice(0, 300), btn: d2.btn });
     await toW();
     await C.load(FILE, {}, { keep: true }); await sleep(3500); await toW();
     await ev('openScreen(renderDailyOp)'); await sleep(700);

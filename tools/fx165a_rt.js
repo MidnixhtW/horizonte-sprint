@@ -33,10 +33,15 @@ function fitAar165a(){const a=document.getElementById("aar47");if(!a||!a.getClie
 function fitBt165a(){const v=document.getElementById("view"),bt=v&&v.querySelector(":scope>.stack.bt");if(!bt)return;const s=sig165a()+":"+bt.children.length+":"+(bt.querySelector(":scope>.atk98")?1:0);
   if(bt.dataset.f165a===s)return;bt.dataset.f165a=s;bt.classList.remove("f165a1","f165a2","f165a3");
   if(!spill165a())return;bt.classList.add("f165a1");if(!spill165a())return;bt.classList.add("f165a2");if(!spill165a())return;bt.classList.add("f165a3")}
-let raf165a=0;function fit165a(){raf165a=0;try{fitAar165a()}catch(_){}try{fitBt165a()}catch(_){}}
+/* s174: an open menu pane whose pager was laid out before late inserts / font metrics settled (Ajustes: 4 pages, 1120 px, for up to a
+   second under load) re-lays its pager at once (same key keeps the page), once per content state, instead of waiting for fx164e1's 800 ms pass */
+function fitPane165a(){const p=pane165a(),b=p&&p.querySelector(":scope>.b164"),h=b&&b.__hz157;if(!h||h._inLayout||!spill165a())return;
+  const s=sig165a()+":"+h.pages+":"+b.childElementCount+":"+b.textContent.length;if(b.dataset.f165p===s)return;b.dataset.f165p=s;try{h.refresh()}catch(_){}}
+let raf165a=0;function fit165a(){raf165a=0;try{fitAar165a()}catch(_){}try{fitBt165a()}catch(_){}try{fitPane165a()}catch(_){}}
 function q165a(){if(!raf165a)raf165a=requestAnimationFrame(()=>setTimeout(fit165a,0))}
 function obs165a(){const v=document.getElementById("view");if(!v)return;new MutationObserver(q165a).observe(v,{childList:true,subtree:true});
-  new MutationObserver(q165a).observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",q165a)}
+  new MutationObserver(q165a).observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",q165a);
+  try{new ResizeObserver(q165a).observe(v)}catch(_){}}
 if(document.getElementById("view"))obs165a();else document.addEventListener("DOMContentLoaded",obs165a);
 window.HZfit165a=fit165a;
 window.HZ165aok=1;

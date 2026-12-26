@@ -32,7 +32,7 @@ const HELP = `window.__f={W:ms=>new Promise(r=>setTimeout(r,ms)),
    const s=getComputedStyle(el);if(s.visibility==="hidden"||+s.opacity<.05)continue;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>800||r.right<0||r.left>1280)continue;
    let sc=1,an=false;for(let e=el;e&&e!==document.documentElement;e=e.parentElement){if(e.getAnimations&&e.getAnimations().length)an=true;const t=getComputedStyle(e).transform;if(t&&t!=="none"){const m=t.match(/matrix\\(([^,]+),([^,]+)/);if(m)sc*=Math.hypot(+m[1],+m[2])}}
    let f=parseFloat(s.fontSize)*sc;if(el instanceof SVGElement&&el.ownerSVGElement){const sv=el.ownerSVGElement,vb=sv.viewBox&&sv.viewBox.baseVal;if(vb&&vb.width)f=parseFloat(s.fontSize)*sv.getBoundingClientRect().width/vb.width}
-   if(!an&&f<11.95&&!/em76|orb/.test(String(el.className&&el.className.baseVal!=null?el.className.baseVal:el.className)))out.push(f.toFixed(1)+" "+el.textContent.trim().slice(0,24))}return out.slice(0,6)},
+   if(!an&&f<11.95&&!(f===0&&el.classList.contains("nxt"))/* s174: with a pad un174b sets the dialogue ▼ text to 0px and draws an A keycap in ::after: not text on screen */&&!/em76|orb/.test(String(el.className&&el.className.baseVal!=null?el.className.baseVal:el.className)))out.push(f.toFixed(1)+" "+el.textContent.trim().slice(0,24))}return out.slice(0,6)},
  blue(root){const isB=c=>{const m=String(c).match(/rgba?\\(\\s*(\\d+)[ ,]+(\\d+)[ ,]+(\\d+)(?:[ ,/]+([\\d.]+))?/g);if(!m)return false;return m.some(x=>{const n=x.match(/[\\d.]+/g).map(Number);return n[3]!==0&&n[2]>=n[1]&&n[2]>n[0]+60&&n[2]>40})};   /* s169: class A, slate (fx169a, blue minus red 20-25) is the look now; only a saturated blue counts */
    const out=[];for(const el of (root||document.body).querySelectorAll("*")){if(!el.getClientRects().length)continue;const s=getComputedStyle(el);const tag=el.tagName.toLowerCase();
      if(isB(s.backgroundColor)||isB(s.backgroundImage)||(parseFloat(s.borderTopWidth)>0&&isB(s.borderTopColor))||(/^(rect|polygon|path|circle|text)$/.test(tag)&&(isB(s.fill)||isB(s.stroke)))||(tag==="stop"&&isB(s.stopColor)))out.push(tag+"."+String(el.className&&el.className.baseVal!=null?el.className.baseVal:el.className).slice(0,20))}return out}
@@ -44,7 +44,10 @@ const HELP = `window.__f={W:ms=>new Promise(r=>setTimeout(r,ms)),
   check('U4 new text avoids banned words, ILR and military flavour', ![fx.CSS, RT, fs.readFileSync(path.join(__dirname, 'fx164f.js'), 'utf8')].some(b => /(?<![\wáéíóúñ])(parce|vosotros|vale(?! (más|la pena))|zumo|ILR)(?![\wáéíóúñ])|qué más, pues|(señora|doña) Rina|Supply drop:/i.test(b.replace(/\/\*[\s\S]*?\*\//g, ''))));
   const file = process.argv[2] && path.resolve(process.argv[2]);
 /* s169: fx169g brings back the s147 shop and its pay (the user: «Bring back the old Shop»): on such a page E1 / E2 / E4 check the s147 values */
-const G169 = !!(file && fs.readFileSync(file, 'utf8').includes('<meta name="fx169g"'));
+const HT = file ? fs.readFileSync(file, 'utf8') : '';
+const G169 = HT.includes('<meta name="fx169g"');
+/* s174: un174a (out/briefs/un174_direction.md) puts both line tokens on the .14 cool-white hairline and the pager on the raised slate --un-s2 */
+const UN174 = HT.includes('<meta name="un174a"');
   if (file) {
     const { launch, sleep } = require('./cdp150.js');
     const C = await launch(+(process.argv[3] || 9667));
@@ -81,7 +84,7 @@ const G169 = !!(file && fs.readFileSync(file, 'utf8').includes('<meta name="fx16
         await __f.play(true);await W(1700);gainCash=g0;{const v=st.cash;delete st.cash;st.cash=v}
         /* s172t: a level-up inside the fight opens a care package («🎁 +$N», its own toast, E3); it is not fight pay: take it out */
         /* (measured exactly: the pesos openCare added to st.cash in the window; the care toast text can repeat in the log) */
-        const care=__c172.filter(x=>/@openCare/.test(x)).reduce((a,x)=>a+parseInt(x,10),0);const cf=st.cash-c0-care;await W(300);
+        const care=__c172.filter(x=>/@(openCare|supplyDrop)/.test(x)).reduce((a,x)=>a+parseInt(x,10),0);/* s174: a supply drop that lands during the fight (its own toast, on the street timer) is not fight pay either: measured the same way */const cf=st.cash-c0-care;await W(300);
         const row=[...document.querySelectorAll("#view table.br tr")].map(r=>r.innerText.replace(/\\s+/g," ")).find(t=>/Pesos/.test(t))||"";
         const n=+(row.match(/\\d+/)||[0])[0];
         /* s168: on a «Brisa» day (one day in three, by the date) the game adds +$N per right answer on purpose (fx().find, shown to the
@@ -113,7 +116,8 @@ const G169 = !!(file && fs.readFileSync(file, 'utf8').includes('<meta name="fx16
       check('D1 phrase entries in st.dex no longer count as «atrapados»; one real catch shows «(1 atrapado)»', d1.t0 === '' && /\(1 atrapado\)/.test(d1.t1), d1);
       /* ---- V: visuals ---- */
       const v0 = await J(`JSON.stringify({line:getComputedStyle(document.documentElement).getPropertyValue("--line").trim(),bline:getComputedStyle(document.body).getPropertyValue("--line").trim()})`);
-      check('V1 the navy --line is gone (s169 class A: the slate line, 10% white, fx169a)', /^rgba\(255,\s*255,\s*255,\s*\.10?\)$/i.test(v0.line) && /^rgba\(255,\s*255,\s*255,\s*\.10?\)$/i.test(v0.bline), v0);
+      const LN = UN174 ? /^rgba\(230,\s*236,\s*245,\s*\.14\)$/i : /^rgba\(255,\s*255,\s*255,\s*\.10?\)$/i;   /* s174: the un174 hairline */
+      check('V1 the navy --line is gone (s169 class A: the slate line, 10% white, fx169a; s174: the un174 .14 hairline)', LN.test(v0.line) && LN.test(v0.bline), v0);
       const hud = {};
       for (const c of ['', 'ts1', 'ts2']) { await ts(c); hud[c || 'def'] = await J(`(()=>{const f=id=>parseFloat(getComputedStyle(document.getElementById(id)).fontSize);const L=document.querySelector("#lvLegend span");return JSON.stringify({fp:f("p122chip"),loc:f("loc"),leg:L?parseFloat(getComputedStyle(L).fontSize):0,doc:document.scrollingElement.scrollHeight,small:__f.small()})})()`) }
       check('V2 map HUD chips, place tags and legend grow with ts1 / ts2; map still fits; nothing under 12 px', hud.ts1.fp > hud.def.fp && hud.ts2.fp > hud.ts1.fp && hud.ts2.loc > hud.def.loc && hud.ts2.leg > hud.def.leg && ['def', 'ts1', 'ts2'].every(k => hud[k].doc <= 800 && hud[k].small.length === 0), hud);
@@ -133,7 +137,7 @@ const G169 = !!(file && fs.readFileSync(file, 'utf8').includes('<meta name="fx16
           out[c||"def"]=o}
         document.body.classList.remove("ts1","ts2");return JSON.stringify(out)})()`);
       check('V3 dashboard tiles: Spanish label larger than the English line at all sizes; no inline Cinzel', ['def', 'ts1', 'ts2'].every(k => m[k].n > 0 && m[k].bad.length === 0 && !m[k].cinzel), m);
-      check('V4 menu: pager buttons flat wood (no gradient), no blue, nothing under 12 px, fits 800', ['def', 'ts1', 'ts2'].every(k => (m[k].pager === 'none' || /^none rgb\(28, 34, 48\)/.test(m[k].pager)   /* s169: class A, slate pager (fx169a) */) && m[k].blue.length === 0 && m[k].small.length === 0 && m[k].doc <= 800) && ['def', 'ts1', 'ts2'].some(k => m[k].pager !== 'none'), m);
+      check('V4 menu: pager buttons flat (no gradient; slate since s169), no blue, nothing under 12 px, fits 800', ['def', 'ts1', 'ts2'].every(k => (m[k].pager === 'none' || (UN174 ? /^none rgb\(29, 34, 42\)/ : /^none rgb\(28, 34, 48\)/).test(m[k].pager)   /* s169: class A, slate pager (fx169a); s174: flat --un-s2 slate (un174a) */) && m[k].blue.length === 0 && m[k].small.length === 0 && m[k].doc <= 800) && ['def', 'ts1', 'ts2'].some(k => m[k].pager !== 'none'), m);
       /* Tierras map */
       const tz = await J(`(async()=>{const W=__f.W;TZdebug.Z.intro=true;document.getElementById("tzMenuBtn").click();for(let i=0;i<20&&!document.querySelector("#tz-root svg.tz-map");i++)await W(400);await W(800);const out={};
         for(const c of ["","ts1","ts2"]){document.body.classList.remove("ts1","ts2");if(c)document.body.classList.add(c);await W(1400);const sv=document.querySelector("#tz-root svg.tz-map");

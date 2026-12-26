@@ -31,7 +31,10 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
   const file = process.argv[2] && path.resolve(process.argv[2]);
   if (file) {
     const html = fs.readFileSync(file, 'utf8');
-    check('P1 the Paisa visitor\'s three lines carry their new English (s168: he keeps «parce», advisor_167), «● REC» gone', fx.EDITS.every(([a]) => !html.includes(a)) && fx.EDITS.every(([, b]) => html.includes(b)) && !html.includes('<div class="dj122-rec">● REC</div>'));
+    /* s174: un174c's copy pass (data/un174c_copy.json) may rewrite one of these new lines again (the perfect-fight toast loses its «¡…!»); then its un174c form counts */
+    const cp174 = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'un174c_copy.json'), 'utf8')).filter(e => e.where === 'src') } catch (e) { return [] } })();
+    const has174 = b => html.includes(b) || cp174.some(e => e.old.includes(b) || b.includes(e.old) ? html.includes(e.new) && !html.includes(e.old) : false);
+    check('P1 the Paisa visitor\'s three lines carry their new English (s168: he keeps «parce», advisor_167), «● REC» gone', fx.EDITS.every(([a]) => !html.includes(a)) && fx.EDITS.every(([, b]) => has174(b)) && !html.includes('<div class="dj122-rec">● REC</div>'), fx.EDITS.filter(([, b]) => !has174(b)).map(([, b]) => b.slice(0, 60)));
     const { launch, sleep } = require('./cdp150.js');
     const C = await launch(+(process.argv[3] || 9721));
     const J = async js => { const r = await C.ev(js); try { return JSON.parse(r) } catch (e) { return r } };
@@ -75,7 +78,8 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
       const g = await J(`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));toWorld();await W(400);HZparcheMods.find(x=>x.id==="gente").open();await W(1200);
         [...document.querySelectorAll("#view button")].find(b=>/Salir a la calle/.test(b.textContent)).click();await W(1500);
         for(let i=0;i<8&&![...document.querySelectorAll("#view .lbl")].some(e=>/Amistad/.test(e.textContent));i++){const op=[...document.querySelectorAll("#view button.opt")].filter(b=>b.getClientRects().length)[0];if(op)op.click();await W(900);const s=[...document.querySelectorAll("#view button")].find(b=>/Seguir/.test(b.textContent));if(s){s.click();await W(1200)}}
-        const h=[...document.querySelectorAll("#view .lbl")].find(e=>/Amistad/.test(e.textContent));const hs=h?[...h.querySelectorAll(".em76")].filter(e=>/♥/.test(e.getAttribute("aria-label")||"")):[];
+        const h=[...document.querySelectorAll("#view .lbl")].find(e=>/Amistad/.test(e.textContent));/* s174: un174b draws the filled heart as a pixel icon (.ico174b[data-i=heart]) and keeps the old ♥ glyph in a hidden .kp174b span */
+        const hs=h?[...h.querySelectorAll(".em76,.ico174b[data-i=heart]")].filter(e=>!e.closest(".kp174b")&&(e.matches(".ico174b")||/♥/.test(e.getAttribute("aria-label")||""))):[];
         return JSON.stringify({lbl:h&&h.textContent,shown:hs.map(e=>Math.round(e.getBoundingClientRect().width))})})()`);
       check('G1 «Amistad» meter: the filled heart shows', g.lbl && /♥/.test(g.lbl) && g.shown.length >= 1 && g.shown.every(x => x > 4), g);
       /* D */

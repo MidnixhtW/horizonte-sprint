@@ -22,7 +22,8 @@ function pass165b(){var v=D.getElementById("view");if(!v)return;if(!A165b)A165b=
   var w=D.createTreeWalker(v,NodeFilter.SHOW_TEXT),n,todo=[];
   while((n=w.nextNode())){var v0=n.nodeValue;
     /* when fx159c got there first, the rename still doubles the place in the quest line and its sub-line */
-    if(/en el monte del potrero|in the tall grass of the tall grass/.test(v0)){var v1=tidyEn165b(tidyEs165b(v0));if(v1!==v0)n.nodeValue=v1;continue}
+    /* s174 (fix186): tidy, then look the tidied line up in the same pass (a second pass 260 ms later left the English showing on a slow machine) */
+    if(/en el monte del potrero|in the tall grass of the tall grass/.test(v0)){var v1=tidyEn165b(tidyEs165b(v0));if(v1!==v0)n.nodeValue=v1;v0=v1}
     var t=v0.replace(/\s+/g," ").trim();if(!t||t.length>400||!Object.prototype.hasOwnProperty.call(A165b,t))continue;var p=n.parentElement;if(!p||p.closest(SKIP165b))continue;todo.push([n,t,p])}
   todo.forEach(function(x){var n=x[0],t=x[1],p=x[2],r=A165b[t];n.nodeValue=n.nodeValue.replace(t,r[0]);
     var nx=n.nextSibling;
