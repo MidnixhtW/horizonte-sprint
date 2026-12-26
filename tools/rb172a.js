@@ -1,13 +1,5 @@
-/* rb172a (s172): La escalera v3, a rubric anchored to published can-do bands (out/briefs/rubric172.md).
-   Late step: runs after cr170b (and after tw172a; nothing here anchors on tw172a). Runtime: tools/rb172a_rt.js. Table: tools/rb172a_rubric.json
-   (injected as window.HZrubric172r before the runtime). One source of truth, window.HZrub172: every older entry point reads it.
-   Anchors (each must match exactly once, through rep()):
-   1  fx169f runtime: nivel169f() is wrapped by HZdec172r (v3 Nivel, misiones, next goal, boss); the answer logger feeds HZans172r;
-      the letter toast, the celebration card and La escalera (openEsc169f / openStep169f) hand over to the v3 versions.
-   2  fx169c (☰ menu): fn169c reads HZrub172.z (0-based mark / next: the off-by-one that showed «paso 2» while the map said «Peldaño 1»),
-      and its seven proof chips show the misiones.
-   3  Text: «siete pruebas» -> misiones; «Prueba de nivel» -> «Reto de nivel» (fx122 boss head, the boss toast, fx162a's banner).
-   Refuses to apply twice. Exports patch(s, rt, data).  Usage: node tools/rb172a.js [page.html]   (default cur/emp.html) */
+/* La escalera v3: misiones per Nivel feed the older entry points (fx169f Nivel, fx169c menu) through window.HZrub172.
+   Runtime: tools/rb172a_rt.js, table: tools/rb172a_rubric.json. Refuses to apply twice. Usage: node tools/rb172a.js [page.html] */
 const fs = require('fs');
 const path = require('path');
 const MARK = '<meta name="rb172a" content="applied">';
@@ -23,7 +15,7 @@ ${B} .esc172r .bt172r{flex:1;display:flex;gap:4px;height:12px}
 ${B} .esc172r .bt172r i{flex:1;border-radius:6px;background:var(--s3,#262d3d);border:1px solid var(--line,#3a4258)}
 ${B} .esc172r .bt172r i.on{background:var(--gold,#f0b429);border-color:var(--gold,#f0b429)}
 ${B} .esc172r .bt172r i.half{background:var(--gold-d,#8a6a1c);border-color:var(--gold,#f0b429)}
-${B} .esc172r .bo172r{font-size:14px;font-weight:700;color:var(--ink2,#9aa3b8);padding:4px 10px;border:1px dashed var(--line,#3a4258);border-radius:var(--r2,8px);text-align:center}
+${B} .esc172r .bo172r{font-size:14px;font-weight:700;color:var(--ink2,#9aa3b8);padding:4px 10px;border:1px solid var(--un-line,var(--line,#3a4258));border-radius:var(--r2,8px);text-align:center}
 ${B} .esc172r .bo172r.on{color:#141a2e;background:var(--gold,#f0b429);border:1px solid var(--gold,#f0b429)}
 ${B} .esc172r .bo172r.on .en154{color:#141a2e}
 ${B} .esc172r .ml172r{font-size:14px}
@@ -56,7 +48,7 @@ ${B} .esc172r .zt172r{flex:1;min-width:0;padding:6px;border-radius:6px;backgroun
 ${B} .esc172r .zt172r .zn172r{font-weight:700}
 ${B} .esc172r .zt172r.past{opacity:.8;color:var(--gold,#f0b429)}
 ${B} .esc172r .zt172r.now{flex:3;opacity:1;color:#141a2e;background:var(--gold,#f0b429);border-color:var(--gold,#f0b429);font-weight:700;font-size:13px}
-${B} .esc172r .zt172r.next{flex:2.4;opacity:.95;color:var(--ink,#e8ecf4);border-style:dashed;font-size:13px}
+${B} .esc172r .zt172r.next{flex:2.4;opacity:.95;color:var(--ink,#e8ecf4);font-size:13px}
 ${B} .esc172r .zt172r.sel{box-shadow:inset 0 0 0 2px var(--gold,#f0b429);opacity:1}
 ${B} .esc172r .sg172r{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 ${B} .esc172r .st169f{display:flex;gap:8px;align-items:center;padding:3px 6px;border-radius:var(--r2,8px)}

@@ -55,7 +55,7 @@ about-me|any|N|4|med|I'm basically a baby in Spanish.|En español soy como un be
 about-me|any|N|3|med|I live in [city].|Vivo en [ciudad].|I-live in [city]|
 about-me|any|N|4|low|I like to know how things work.|Me gusta saber cómo funcionan las cosas.|To-me pleases to-know how work the things|
 @4
-respect|rina|U|3|high|Hi, Ms. Rina, how are you?|Hola, señora Rina, ¿cómo está?|Hello, lady Rina, how are-you?|Usted + her name = respect. Warmth comes from your tone and the next line.
+respect|rina|U|3|high|Hi, Ms. Rina, how are you?|Hola, señorita Rina, ¿cómo está?|Hello, lady Rina, how are-you?|Usted + her name = respect. Warmth comes from your tone and the next line.
 respect|rina|U|3|high|So good to see you!|¡Qué gusto verla!|What pleasure to-see-you!|«-la» = usted for a woman. Warm, not stiff.
 respect|baye|U|3|high|So good to see you, Baye!|¡Qué gusto verlo, Baye!|What pleasure to-see-you, Baye!|«-lo» for a man.
 respect|rina|U|4|high|Thank you for having me.|Gracias por recibirme.|Thanks for receiving-me|
@@ -67,10 +67,10 @@ respect|rina|U|4|high|Can I help you with something?|¿Le ayudo con algo?|To-you
 respect|rina|U|4|med|Here, let me help you.|Déjeme y le ayudo.|Let-me and to-you I-help|Everyday Colombian construction.
 respect|any|N|4|high|Thank you for everything.|Gracias por todo.|Thanks for all|
 respect|rina|N|4|med|Where should I put this?|¿Dónde pongo esto?|Where I-put this?|
-respect|rina|U|5|med|Should I call you Rina or Ms. Rina?|¿Le digo Rina o señora Rina?|To-you I-say Rina or lady Rina?|Asks her preference. If she says «Rina, mijo», drop «señora» and keep usted until she says «tutéame».
+respect|rina|U|5|med|Should I call you Rina or Ms. Rina?|¿Le digo Rina o señorita Rina?|To-you I-say Rina or lady Rina?|Asks her preference. If she says «Rina, mijo», drop «señora» and keep usted until she says «tutéame».
 respect|any|U|4|high|With all due respect...|Con todo respeto...|With all respect...|
 respect|rina|T|1|high|(you'll hear) Sit down, honey, make yourself at home.|Siéntate, mijo, estás en tu casa.|Sit, my-son, you-are in your house|Listen-only. Rina will likely tú you and call you «mijo». That's affection, not a cue to tú her back.
-respect|rina|U|4|med|How have you been, Ms. Rina?|¿Y cómo ha estado, señora Rina?|And how have-you been, lady Rina?|
+respect|rina|U|4|med|How have you been, Ms. Rina?|¿Y cómo ha estado, señorita Rina?|And how have-you been, lady Rina?|
 @5
 emily|emily|T|2|high|I love you.|Te amo.|You I-love|
 emily|emily|T|2|high|Love you. (everyday)|Te quiero.|You I-want|Everyday warm. «Te amo» is the deep one. Both are right with her.
@@ -120,7 +120,7 @@ rescue|any|N|3|high|What does [word] mean?|¿Qué significa [palabra]?|What sign
 @8
 ask-back|any|T|2|high|What about you?|¿Y tú?|And you?|
 ask-back|any|U|2|high|And you? (respectful)|¿Y usted?|And you?|
-ask-back|rina|U|3|high|And how are you, Ms. Rina?|¿Y usted, señora Rina, cómo está?|And you, lady Rina, how are-you?|
+ask-back|rina|U|3|high|And how are you, Ms. Rina?|¿Y usted, señorita Rina, cómo está?|And you, lady Rina, how are-you?|
 ask-back|any|T|3|high|What do you think?|¿Qué piensas?|What you-think?|
 ask-back|any|U|3|high|What do you think? (respectful)|¿Usted qué opina?|You what opine?|Elders love being asked.
 ask-back|any|T|3|high|How was your day?|¿Cómo te fue hoy?|How to-you it-went today?|Colombians say «¿cómo te fue?», not «¿cómo fue tu día?».
@@ -138,7 +138,7 @@ ask-back|cousins|N|3|med|Right? / You know?|¿Sí o qué?|Yes or what?|Casual. W
 ask-back|any|N|3|high|Right?|¿Cierto?|Certain?|Colombian tag question; safe with everyone.
 @9
 food|any|N|3|high|It's delicious!|¡Está delicioso!|It-is delicious!|
-food|rina|U|4|high|This came out delicious, Ms. Rina.|Esto le quedó delicioso, señora Rina.|This to-you it-turned-out delicious|The best compliment to a cook: «le quedó».
+food|rina|U|4|high|This came out delicious, Ms. Rina.|Esto le quedó delicioso, señorita Rina.|This to-you it-turned-out delicious|The best compliment to a cook: «le quedó».
 food|any|N|3|high|Yes, please.|Sí, por favor.|Yes, for favor|
 food|any|N|3|high|No, thank you, I'm full.|No, gracias, estoy lleno.|No, thanks, I-am full|
 food|any|N|4|high|I'm stuffed, but it's so good.|Estoy lleno, pero está buenísimo.|I-am full, but it-is very-good|
@@ -265,13 +265,13 @@ past|any|N|4|high|We met [where/how].|Nos conocimos [dónde/cómo].|Each-other w
 past|any|N|4|med|I saw her and went, "whoa".|La vi y dije: «uy».|Her I-saw and I-said: whoa|
 past|any|N|4|med|We talked for hours.|Hablamos por horas.|We-talked for hours|
 past|any|N|4|med|At first I was nervous.|Al principio estaba nervioso.|At-the beginning I-was nervous|Imperfect for the background feeling.
-past|any|N|4|med|She laughed at my Spanish.|Se rió de mi español.|Herself she-laughed of my Spanish|
+past|any|N|4|med|She laughed at my Spanish.|Se rio de mi español.|Herself she-laughed of my Spanish|
 past|any|N|4|med|It was love, what can I say.|Fue amor, ¿qué te digo?|It-was love, what to-you I-say?|
 past|any|N|4|med|She told me about Cartagena.|Ella me habló de Cartagena.|She to-me spoke of Cartagena|
 past|any|N|4|med|Since then, always together.|Desde ahí, siempre juntos.|Since there, always together|
 emily|emily|T|4|med|Do you remember the first day?|¿Te acuerdas del primer día?|Yourself you-remember of-the first day?|
 emily|emily|T|4|med|You looked so pretty that day.|Ese día estabas lindísima.|That day you-were very-pretty|
-past|any|N|4|med|The first time I met Ms. Rina, I was nervous.|La primera vez que vi a la señora Rina, estaba nervioso.|The first time that I-saw to the lady Rina, I-was nervous|
+past|any|N|4|med|The first time I met Ms. Rina, I was nervous.|La primera vez que vi a la señorita Rina, estaba nervioso.|The first time that I-saw to the lady Rina, I-was nervous|
 past|any|N|4|low|I didn't know what to say.|No sabía qué decir.|Not I-knew what to-say|
 past|any|N|4|low|She cooked for me.|Me cocinó.|For-me she-cooked|
 past|any|N|4|low|I've never been to Cartagena.|Nunca he ido a Cartagena.|Never I-have gone to Cartagena|Only if true. Then add: «¡Pero quiero ir!».
@@ -313,7 +313,7 @@ faith|any|N|1|med|(you'll hear) the priest|el padre / el cura|the father / the p
 faith|rina|U|4|low|Pray for me.|Rece por mí.|Pray for me|«Reza por mí» with Emily.
 @19
 plans|any|N|4|high|I'm going to Italy in January.|En enero voy para Italia.|In January I-go for Italy|«Voy para» is how Colombians say it.
-plans|any|N|4|high|We're going to see Baye in Italy.|Vamos a ver a Baye en Italia.|We-go to see to Baye in Italy|
+plans|any|N|4|high|We're going to talk with Baye.|Vamos a hablar con Baye.|We-go to talk with Baye|
 plans|any|T|4|high|I'll call you later.|Te llamo más tarde.|You I-call more late|«La llamo» with Rina.
 plans|any|N|4|med|See you soon.|Nos vemos pronto.|Each-other we-see soon|
 plans|any|N|4|med|Should we do it this weekend?|¿Lo hacemos este fin de semana?|It we-do this end of week?|
@@ -360,7 +360,7 @@ greet|any|N|3|med|Hi, it's me.|Hola, soy yo.|Hello, am I|
 greet|rina|U|4|med|Can you talk right now?|¿Puede hablar ahorita?|You-can talk little-now?|
 greet|any|T|4|med|Hey, are you busy?|¿Estás ocupado?|You-are busy?|«Ocupada» to a woman.
 goodbye|any|T|3|med|Okay, I'll let you go.|Bueno, te dejo.|Good, you I-leave|Standard way to end a call.
-goodbye|rina|U|3|med|Okay, I'll let you go, Ms. Rina.|Bueno, la dejo, señora Rina.|Good, you I-leave, lady Rina|
+goodbye|rina|U|3|med|Okay, I'll let you go, Ms. Rina.|Bueno, la dejo, señorita Rina.|Good, you I-leave, lady Rina|
 goodbye|any|N|3|med|Talk soon.|Hablamos.|We-talk|Colombian call closer.
 rescue|any|N|4|med|Let's switch to video, I understand better.|Pasemos a videollamada, que entiendo mejor.|Let's-pass to videocall, that I-understand better|
 greet|any|T|4|med|Say hi to everyone for me.|Me saludas a todos.|For-me you-greet to all|
@@ -369,7 +369,7 @@ greet|rina|U|4|med|Say hi to everyone for me. (respectful)|Me saluda a todos, po
 plans|any|N|4|high|How was the flight?|¿Qué tal el vuelo?|What such the flight?|
 past|any|N|4|high|The flight was long, but good.|El vuelo fue largo, pero bien.|The flight was long, but well|
 plans|any|N|4|high|We're staying in Florence.|Nos quedamos en Florencia.|Ourselves we-stay in Florence|
-plans|baye|U|4|med|Had you been to Italy before?|¿Usted ya conocía Italia?|You already knew Italy?|«Conocer» a place = to have been there.
+plans|tachi|U|4|med|Had you been to Italy before?|¿Usted ya conocía Italia?|You already knew Italy?|«Conocer» a place = to have been there.
 plans|any|N|4|med|It's my first time in Italy.|Es mi primera vez en Italia.|It-is my first time in Italy|
 plans|any|N|4|med|I've got my passport.|Tengo el pasaporte.|I-have the passport|
 react|any|N|3|med|So beautiful!|¡Qué belleza!|What beauty!|
@@ -388,10 +388,10 @@ respect|baye|N|3|high|It's an honor.|Es un honor.|It-is an honor|
 respect|baye|U|4|high|Emily talks about you a lot.|Emily habla mucho de usted.|Emily speaks much of you|
 respect|baye|N|4|high|How was the trip?|¿Cómo estuvo el viaje?|How was the trip?|
 respect|baye|U|4|high|How are you, Baye?|¿Cómo está, Baye?|How are-you, Baye?|
-respect|baye|N|4|high|Thank you for the invitation.|Gracias por la invitación.|Thanks for the invitation|
-respect|baye|U|4|high|Whatever you say, Baye.|Lo que usted diga, Baye.|What you say, Baye|Respect with a smile. Your Italy motto.
+respect|baye|N|4|high|Thanks for the call.|Gracias por la llamada.|Thanks for the call|
+respect|baye|U|4|high|Whatever you say, Baye.|Lo que usted diga, Baye.|What you say, Baye|Respect with a smile. Your motto with him.
 respect|baye|U|4|high|I'll follow you.|Yo lo sigo.|I you follow|
-respect|baye|U|4|med|You're the boss here, lol.|Aquí manda usted, jaja.|Here commands you, haha|
+respect|baye|U|4|med|You're the boss, lol.|Usted es el que manda, jaja.|You are the-one that commands, haha|
 respect|baye|U|4|med|What do you recommend?|¿Qué me recomienda?|What to-me you-recommend?|
 respect|baye|N|4|med|My Spanish is basic, but I'm putting in the work.|Mi español es básico, pero le estoy poniendo ganas.|My Spanish is basic, but to-it I-am putting desire|«Ponerle ganas» = give it real effort. Fathers respect effort.
 respect|baye|U|5|high|Can I call you "tú"?|¿Puedo tutearlo?|Can-I tú-you?|Only if he seems to want closeness.
@@ -401,9 +401,9 @@ respect|baye|N|4|high|I love Emily very much.|Yo quiero mucho a Emily.|I love mu
 respect|baye|N|5|med|I'm serious about her.|Voy en serio con ella.|I-go in serious with her|
 respect|baye|U|4|med|You have a beautiful family.|Tiene una familia muy bonita.|You-have a family very pretty|
 @24
-food|baye|U|4|high|What are you getting?|¿Usted qué va a pedir?|You what go to order?|
+food|any|T|4|high|What are you getting?|¿Tú qué vas a pedir?|You what you-go to order?|
 food|any|N|4|high|I'll have the same.|Yo quiero lo mismo.|I want the same|
-food|baye|U|4|med|I'll order what you're having, Baye.|Pido lo mismo que usted, Baye.|I-order the same as you, Baye|
+food|any|U|4|med|I'll order what you're having.|Pido lo mismo que usted.|I-order the same as you|
 food|any|N|4|med|The pasta here is amazing.|La pasta aquí está buenísima.|The pasta here is very-good|
 food|any|N|4|med|Better than Olive Garden, lol.|Mejor que Olive Garden, jaja.|Better than Olive Garden, haha|
 food|baye|U|4|low|Do you cook Lebanese food?|¿Usted cocina comida libanesa?|You cook food Lebanese?|Baye is Lebanese, so «comida libanesa» is exactly right with him. Around Cartagena the same food is often called «comida árabe». Add «¿Quibbe?» to sound in the know.
@@ -412,7 +412,7 @@ food|any|N|4|med|I want to try arepa de huevo.|Quiero probar la arepa de huevo.|
 food|any|N|4|low|I love patacones.|Me encantan los patacones.|To-me enchant the patacones|Fried green plantain.
 food|any|N|4|low|Coconut rice, fried fish... a dream.|Arroz con coco, pescado frito... un sueño.|Rice with coconut, fish fried... a dream|You'll hear «pescao».
 food|any|N|4|med|The check, please.|La cuenta, por favor.|The bill, please|
-food|baye|U|4|med|Let me pay.|Déjeme pagar a mí.|Let-me pay to me|Offer once. If Baye insists, thank him: «Gracias, muy amable».
+food|any|U|4|med|Let me pay.|Déjeme pagar a mí.|Let-me pay to me|Offer once. If they insist, thank them: «Gracias, muy amable».
 food|any|N|4|med|Thanks for the meal.|Gracias por la comida.|Thanks for the food|
 food|any|N|4|med|Coffee?|¿Un tintico?|A little-tinto?|«Tinto» = black coffee in Colombia, not wine.
 food|any|N|4|low|Real coffee, not the American kind.|Café de verdad, no el gringo.|Coffee of truth, not the gringo|
@@ -435,9 +435,9 @@ opinion|any|U|5|low|Good question. Let me think.|Buena pregunta. Déjeme pensar.
 @26
 respect|baye|N|4|high|To the family!|¡Por la familia!|For the family!|
 respect|any|N|4|high|Cheers! To Emily!|¡Salud! ¡Por Emily!|Health! For Emily!|
-respect|baye|N|5|high|Thank you for having me. It means a lot to me.|Gracias por recibirme. Significa mucho para mí.|Thanks for receiving-me. It-means much for me|
+respect|baye|N|5|high|Thank you for the warmth. It means a lot to me.|Gracias por el cariño. Significa mucho para mí.|Thanks for the affection. It-means much for me|
 respect|baye|N|5|med|I'd like to make a toast.|Quiero hacer un brindis.|I-want to-make a toast|
-respect|baye|N|5|med|To many more trips together.|Por muchos viajes más juntos.|For many trips more together|
+respect|baye|N|5|med|To many more years as a family.|Por muchos años más en familia.|For many years more in family|
 respect|any|N|4|med|God bless this family.|Que Dios bendiga a esta familia.|That God bless to this family|
 respect|any|N|4|high|Thank you, really.|Gracias, de verdad.|Thanks, of truth|
 respect|baye|U|4|med|I really appreciate it.|Se lo agradezco mucho.|To-you it I-thank much|
@@ -465,7 +465,7 @@ rescue|any|N|3|high|Sorry? / Huh?|¿Cómo?|How?|Polite "huh?". A bare «¿Qué?�
 rescue|any|N|4|med|It's on the tip of my tongue.|La tengo en la punta de la lengua.|It I-have on the tip of the tongue|
 rescue|any|T|4|med|I'm listening, keep going.|Te escucho, sigue.|You I-listen, continue|
 @28
-greet|rina|U|4|high|Hello, Ms. Rina, it's [name]. How are you?|Aló, señora Rina, habla [nombre]. ¿Cómo está?|Hello, lady Rina, speaks [name]. How are-you?|«Habla X» = "X speaking".
+greet|rina|U|4|high|Hello, Ms. Rina, it's [name]. How are you?|Aló, señorita Rina, habla [nombre]. ¿Cómo está?|Hello, lady Rina, speaks [name]. How are-you?|«Habla X» = "X speaking".
 greet|baye|U|4|med|Hi, Baye, how are you? How's everything there?|Hola, Baye, ¿cómo está? ¿Cómo va todo por allá?|Hello, Baye, how are-you? How goes all over there?|
 plans|any|N|4|med|Emily's here with me.|Emily está aquí conmigo.|Emily is here with-me|
 plans|rina|U|4|med|We'll call you tomorrow.|Mañana la llamamos.|Tomorrow you we-call|«La» = usted (Rina).
@@ -516,7 +516,7 @@ faith|any|N|1|high|(you'll hear) God bless you, honey.|Dios me lo bendiga.|God t
 # s127: Maronite family (confirmed by the user 2026-12-10; appended so earlier ids never change)
 @17
 faith|any|N|4|high|My girlfriend's family is Maronite.|La familia de mi novia es maronita.|The family of my girlfriend is Maronite|Maronites are Eastern Catholics, mostly from Lebanon, in full communion with Rome, with their own Syriac liturgy.
-faith|baye|U|4|med|Do you go to the Maronite church there in Lebanon?|¿Usted va a la iglesia maronita allá en el Líbano?|You go to the church Maronite there in the Lebanon?|Say «el Líbano»: the article is the normal form.
+faith|baye|U|4|med|Do you go to the Maronite church?|¿Usted va a la iglesia maronita?|You go to the church Maronite?|The Maronite Church is the Lebanese Catholic church. Ask it, then just listen.
 faith|baye|U|4|med|Are you devoted to Saint Charbel?|¿Usted le tiene devoción a San Charbel?|You to-him have devotion to Saint Charbel?|San Charbel (Sharbel Makhlouf) is the Lebanese Maronite monk-saint, much loved in Lebanon and very popular in Colombia too. Ask it, then just listen.
 faith|any|N|1|med|(you'll hear) Saint Charbel, pray for us.|San Charbel, ruega por nosotros.|Saint Charbel, pray for us|Listen-only. A short prayer you may hear at home or at church. You don't need to say it yourself.
 @19

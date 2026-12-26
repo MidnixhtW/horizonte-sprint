@@ -8,7 +8,7 @@ const OK158a={
  "t01.3":["Bien. Mucho trabajo, pero bien."],
  "t01.cb1":["¡Jaja, poquito! Por eso vine."],
  "t02.0":["De pronto el otro año. ¡Quiero ir!"],
- "t02.3":["Con Emily y Tari. Vamos a ver a Baye."],
+ "t02.3":["Con Emily y Tari."],
  "t02.cb2":["En enero."],
  "t03.0":["No puedo contar mucho, pero me gusta."],
  "t03.3":["Estoy en la Fuerza Aérea."],

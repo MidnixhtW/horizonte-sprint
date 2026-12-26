@@ -1,5 +1,4 @@
-/* fx164a (s164 «Una sola vida»): one HP rule for every fight (barrio, wild, bosses, Las Tierras), from the s164 reviews
-   (Dre S8 HP 1-2 + bugs 2-4/8; Game and fun F2, F3, F10; UI F5, F6, F7, F9; Spanish learning F4, F9; algorithms F11).
+/* fx164a «Una sola vida»: one HP rule for every fight (barrio, wild, bosses, Las Tierras).
    Build-time edits (exact anchors, each must match once):
      1  hidden full heals go: the level-up heal in gainXP (HP no longer jumps mid-fight), the kiosco scene's done() heal, the lesson
         room's «HP restored» meal, the Café clinic's silent heal on render, the café tile's silent heal, startElite's automatic heal.
@@ -40,9 +39,9 @@ ${B} #view .s132v .s132vt{line-height:1.25}
 ${B} #view .s132v .s132vt>.en154{display:block;font-size:12px;line-height:1.2;margin:0}
 ${B}:not(#w164a) #view .bt .s132v{padding:2px 8px!important}
 ${B} #view>.stack.bt:has(>.why.no) .s132v,${B} #view>.stack.bt:has(>.why.no)>.twist-note{display:none!important}
-/* foe name and element tag on a dark plate (contrast over the arena art) */
+/* foe name on a dark plate (contrast over the arena art); the element reads as plain muted text */
 ${B} #view .bt .foe-spot .fname{background:rgba(28,18,10,.9);color:#fff3dc;padding:2px 8px;border-radius:4px}
-${B} #view .bt .foe-spot .fname .hz-el{background:#1c120a;padding:1px 6px;border-radius:3px}
+${B} #view .bt .foe-spot .fname .hz-el{background:#1c120a;border:0;border-radius:0;padding:0 2px;color:#aab3c5}
 /* Las Tierras: «Casi» only for a near miss */
 ${B} #tz-root .opt.no::after,${B} #tz-root .opt.hk-no::after{content:"✗ No es esa"}
 ${B} #tz-root .opt.no.near164a::after,${B} #tz-root .opt.hk-no.near164a::after{content:"✗ Casi"}
@@ -59,7 +58,7 @@ const BARK_ES = 'Aquí uno aprende equivocándose, mijo.', BARK_EN = 'Here you l
 const VOICE_ES = 'Respira. Equivocarse también enseña.', VOICE_EN = 'Breathe. Mistakes teach too.';
 const EDITS = [
   /* 1. hidden heals */
-  ['if(l1>l0){st.hp=Math.min(maxHP(),st.hp+(l1-l0)*3+5);', 'if(l1>l0){/* fx164a: no level-up heal */'],
+  ['if(l1>l0){st.hp=Math.min(maxHP(),st.hp+(l1-l0)*3+5);', 'if(l1>l0){'],
   ['done(right,n){st.hp=maxHP();if(right===n){st.items.coffee++;gainXP(15);', 'done(right,n){if(right===n){st.items.coffee++;gainXP(15);'],
   ['title="Room cleared";st.hp=maxHP();msg=Math.round(acc*100)+"% right on the first try. You grab a corrientazo after: HP restored."',
    'title="Room cleared";msg=Math.round(acc*100)+"% right on the first try. You grab a corrientazo after."'],

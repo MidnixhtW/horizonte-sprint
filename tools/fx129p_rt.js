@@ -1,27 +1,18 @@
-/* fx129p runtime (s129): 🤝 La Pandilla · talk foes into your crew. Loaded by tools/fx129p.js before </body>, right after fx128w.
-   1. ¿Hablamos? In a wild battle (not golden, not the suegra practice round) a «💬 ¿Hablamos?» button sits above the item bar.
-      The foe acts out a voiced barrio line (HZd108 encounter beats, plus one La Campaña family line through HZw128.item when
-      one is met and voiced). Audio first, 👁 shows the words. 3 Spanish-only options. A right answer fills its confianza (3);
-      full → it joins La Pandilla with a celebration. Two misses → it swipes a few pesos ($5-15, never below $0) and runs; the
-      battle ends. ACT «☕ Ofrecer un tinto» ($5, once per talk) gives +1 confianza. Every graded answer goes to the coach:
-      encounter beats as HZbr90.ans("e108:"+key+":"+i, 2, ok, kind, n) (the beat's own FSRS card «b:key:i», Calle evidence),
-      La Campaña lines as HZbr90.ans("cp:"+pid, L, ok, kind, n) plus HZbus "p122" {mod:"campana"} like fx128w.
-      kind: "audio" heard with words hidden, "cold" read (no clip), "help" after 👁.
-   2. Temperaments (seeded by recruit count + species + day, no chance): Vacilón +combo, Juicioso HP back on a miss and halves a
-      theft, Rebuscador +pesos on a win, Sereno heal at the start, Chismoso +XP on a win, Mamador de gallo +1 confianza in a talk.
-   3. One active partner (crew screen, not a deck): its perk applies in wild battles and it counts wins.
-   4. El Pelao: free starter (first crew-screen visit or first recruit). 30 wins with him active → Leyenda del Barrio (glow-up).
-   5. Barriodex: foes seen / recruited, temperaments found, «colores de feria» variants (~1 in 20 recruits, cosmetic only).
-   Rules: no typing, no tiles, no mic, no device TTS (recorded clips via HZplaySeq only when VMAP has the line), no timers,
-   Spanish-only options, chance only on cosmetics. Every name starts with p129 / P129. Test hook: window.HZpandilla129_test.
-   s133: p129ext() lets fx133up «Rodaje» change perk amounts / text, count wins, price the tinto and add to the crew card. */
+/* 🤝 La Pandilla: talk wild foes into your crew.
+   1  ¿Hablamos? in a wild fight: the foe acts out a voiced barrio line, 3 Spanish-only options; a right answer fills its confianza,
+      full confianza and it joins. «☕ Ofrecer un tinto» ($5, once per talk) adds one. Every graded answer goes to the coach.
+   2  Temperaments (seeded, no chance) give the active partner a perk in wild fights.
+   3  El Pelao: free starter; 30 wins with him active make him Leyenda del Barrio.
+   4  Barriodex: foes seen and recruited, temperaments found, cosmetic «colores de feria» variants.
+   No typing, no tiles, no mic, no device TTS, no timers. Names start with p129 / P129. API: window.HZpandilla129, window.HZpandilla129_test.
+   p129ext() lets later modules change perk amounts and text, count wins, price the tinto and add to the crew card. */
 (function(){
 "use strict";
 if(window.HZpandilla129)return;
 const P129={talk:null,rng:Math.random,back:null,banner:null};
 const P129_CONF=3,P129_MISS=2,P129_TINTO=5,P129_EVO=30,P129_VAR=20,P129_QN=4,P129_JOINXP=10,P129_COOL=30*60000;
-/* s133: extension points for later modules (fx133up «Rodaje»): window.HZpandilla129_ext[name](default, ...args) may return a new value */
-const p129ext=(n,d,...a)=>{try{const H=window.HZpandilla129_ext;if(H&&typeof H[n]==="function"){const r=H[n](d,...a);if(r!==undefined&&r!==null)return r}}catch(e){try{console.warn("fx129p ext "+n,e)}catch(_){}}return d};
+/* extension points: window.HZpandilla129_ext[name](default, ...args) may return a new value */
+const p129ext=(n,d,...a)=>{try{const H=window.HZpandilla129_ext;if(H&&typeof H[n]==="function"){const r=H[n](d,...a);if(r!==undefined&&r!==null)return r}}catch(e){try{console.warn("pandilla ext "+n,e)}catch(_){}}return d};
 const p129esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const p129gl=en=>`<span class="hz-gl" data-l96="1">${p129esc(en)}</span>`;
 const p129day=()=>{try{return typeof today==="function"?today():new Date().toISOString().slice(0,10)}catch(_){return "d"}};
@@ -47,13 +38,13 @@ function p129S(){const s=(st.p129&&typeof st.p129==="object")?st.p129:(st.p129={
   if(!Array.isArray(s.crew))s.crew=[];if(!("act" in s))s.act=null;["seen","rec","vars","temps","used"].forEach(k=>{if(!s[k]||typeof s[k]!=="object")s[k]={}});
   if(!s.talks)s.talks={ok:0,run:0};s.seq=s.seq|0;s.wins=s.wins|0;return s}
 
-/* ---------- temperaments: amt[tier] — tier 0 El Pelao, 1 a recruit, 2 Leyenda del Barrio ---------- */
+/* ---------- temperaments: amt[tier], tier 0 El Pelao, 1 a recruit, 2 Leyenda del Barrio ---------- */
 const P129_T={
   vacilon:{ic:"😄",es:"Vacilón",en:"Joker",fx:"combo",amt:[1,1,2],d:a=>[`Arranca la pelea con +${a} de combo`,`Starts wild fights with +${a} combo`]},
   juicioso:{ic:"🧐",es:"Juicioso",en:"Responsible",fx:"refund",amt:[1,2,4],d:a=>[`Si fallas, te devuelve ${a} de vida y te cuida la plata`,`When you miss, gives back ${a} HP and guards your pesos`]},
   bullero:{ic:"💰",es:"Rebuscador",en:"Hustler",fx:"cash",amt:[1,4,12],d:a=>[`+$${a} cuando ganas una pelea salvaje`,`+$${a} when you win a wild fight`]},
   sereno:{ic:"😌",es:"Sereno",en:"Calm",fx:"heal",amt:[2,4,8],d:a=>[`Te cura ${a} de vida al empezar la pelea`,`Heals ${a} HP as a fight starts`]},
-  chismoso:{ic:"👂",es:"Chismoso",en:"Gossip",fx:"xp",amt:[2,5,12],d:a=>[`+${a} XP cuando ganas una pelea salvaje`,`+${a} XP when you win a wild fight`]},
+  chismoso:{ic:"👂",es:"Chismoso",en:"Gossip",fx:"xp",amt:[2,5,12],d:a=>[`+${a} de progreso cuando ganas una pelea salvaje`,`+${a} progress when you win a wild fight`]},
   mamador:{ic:"😏",es:"Mamador de gallo",en:"Joker (teases with love)",fx:"conf",amt:[1,1,1],d:a=>[`En «¿Hablamos?» arranca con +${a} de confianza`,`In a talk, starts with +${a} trust`]}};
 const P129_TK=Object.keys(P129_T);
 const P129_FERIA=[["#FF4FD8","fucsia","fuchsia"],["#2EE6D6","turquesa","turquoise"],["#FFD23F","dorado","gold"],["#7CFF4F","verde biche","lime green"],["#FF7A1A","naranja mango","mango orange"]];
@@ -127,7 +118,7 @@ function p129onAnswer(b,pre){if(!pre||b.lastOk||!b.p129m)return;const m=p129S().
 function p129win(b){const s=p129S(),m=b&&b.p129m?s.crew.find(x=>x.id===b.p129m):null;if(!m)return null;const fx=p129fx(m),parts=[];
   m.w=(m.w|0)+1;s.wins++;p129ext("win",null,m,s);
   if(fx.cash){try{gainCash(fx.cash)}catch(_){st.cash=(st.cash|0)+fx.cash}parts.push("+$"+fx.cash)}
-  if(fx.xp){try{gainXP(fx.xp)}catch(_){}parts.push("+"+fx.xp+" XP")}
+  if(fx.xp){try{gainXP(fx.xp)}catch(_){}}
   let evo=false;if(m.pelao&&!m.ley&&m.w>=P129_EVO){m.ley=1;m.n="Leyenda del Barrio";evo=true}
   p129save();
   if(evo)setTimeout(()=>p129glow(m),600);
@@ -144,15 +135,15 @@ function p129glow(m){try{sfx.rank()}catch(_){}try{confetti()}catch(_){}const o=d
   const b=d.querySelector("#p129gok");if(b){b.onclick=()=>d.remove();setTimeout(()=>{try{b.focus()}catch(_){}},60)}}
 
 function p129install(){
-  if(typeof startBattle==="function"&&!startBattle.__p129){const f=startBattle;startBattle=function(cfg){const r=f.apply(this,arguments);try{p129start(cfg)}catch(e){console.warn("p129",e)}return r};startBattle.__p129=1}
-  if(typeof renderBattle==="function"&&!renderBattle.__p129){const f=renderBattle;renderBattle=function(){const r=f.apply(this,arguments);try{p129deco()}catch(e){console.warn("p129",e)}return r};renderBattle.__p129=1}
+  if(typeof startBattle==="function"&&!startBattle.__p129){const f=startBattle;startBattle=function(cfg){const r=f.apply(this,arguments);try{p129start(cfg)}catch(e){console.warn("pandilla",e)}return r};startBattle.__p129=1}
+  if(typeof renderBattle==="function"&&!renderBattle.__p129){const f=renderBattle;renderBattle=function(){const r=f.apply(this,arguments);try{p129deco()}catch(e){console.warn("pandilla",e)}return r};renderBattle.__p129=1}
   if(typeof answer==="function"&&!answer.__p129){const f=answer;answer=function(k){const b=p129bat();let pre=null;try{if(b&&b.phase==="q"&&p129wild(b))pre={hp:st.hp}}catch(_){}
-      const r=f.apply(this,arguments);try{if(pre&&b.phase!=="q")p129onAnswer(b,pre)}catch(e){console.warn("p129",e)}return r};answer.__p129=1}
+      const r=f.apply(this,arguments);try{if(pre&&b.phase!=="q")p129onAnswer(b,pre)}catch(e){console.warn("pandilla",e)}return r};answer.__p129=1}
   if(typeof endBattle==="function"&&!endBattle.__p129){const f=endBattle;endBattle=function(){const b=p129bat();let pre=null;
       try{if(b&&b.active&&p129wild(b))pre={ko:st.hp<=0}}catch(_){}
       const r=f.apply(this,arguments);
-      try{if(pre&&!pre.ko&&b.correct>=Math.ceil(b.queue.length/2))p129win(b)}catch(e){console.warn("p129",e)}return r};endBattle.__p129=1}
-  if(typeof renderMenu==="function"&&!renderMenu.__p129){const f=renderMenu;renderMenu=function(){const r=f.apply(this,arguments);try{p129menuBtn()}catch(e){}return r};renderMenu.__p129=1}
+      try{if(pre&&!pre.ko&&b.correct>=Math.ceil(b.queue.length/2))p129win(b)}catch(e){console.warn("pandilla",e)}return r};endBattle.__p129=1}
+  if(typeof renderMenu==="function"&&!renderMenu.__p129){const f=renderMenu;renderMenu=function(){const r=f.apply(this,arguments);try{p129menuBtn()}catch(_){}return r};renderMenu.__p129=1}
   try{addEventListener("keydown",p129key,true)}catch(_){}
   p129hookXY()}
 /* pad X / Y in screens go through window.HZx / HZy (the pad layer's menu branch calls them): on ¿Hablamos? X = 🔊 again (the recorded
@@ -254,10 +245,10 @@ function p129talkView(){const T=P129.talk,v=p129viewEl();if(!v)return;if(!T){p12
      <h2 class="pix" style="font-size:16px">🎉 ¡${f} se une a La Pandilla!</h2>${p129gl(T.name+" joins your crew!")}
      <div>Temperamento: <b>${Tm.ic} ${p129esc(Tm.es)}</b>${p129gl("Temperament: "+Tm.en)}</div>
      <div class="p129perk">${p129esc(pk[0])}${p129gl(pk[1])}</div>
-     ${fe?`<div class="p129feria">✨ ¡Colores de feria! Salió ${p129esc(fe[1])}.${p129gl("Fair colours! A rare "+fe[2]+" look. Just for show.")}</div>`:""}
-     <div class="small">Emily: «¡Eche, qué nota! Ya es de la pandilla.»${p129gl("Emily: «Wow, awesome! It's part of the crew now.»")}</div>
+     ${fe?`<div class="p129feria">✨ ¡Colores de feria! Salió ${p129esc(fe[1])}.${p129gl("Fair colours: a rare "+fe[2]+" look. Just for show.")}</div>`:""}
+     <div class="small">Emily: «¡Eche, qué nota! Ya es de la pandilla.»${p129gl("Emily: «Nice one. It's part of the crew now.»")}</div>
      ${T.res.pelao?`<div class="small">🧒 Y El Pelao del barrio también se te pegó.${p129gl("And El Pelao, the neighbourhood kid, tagged along too.")}</div>`:""}
-     <div class="small">+${P129_JOINXP} XP</div></div>
+     </div>
      <button class="btn gold wide" id="p129crewgo" type="button">🤝 Ver La Pandilla ${p129chip("A")}${p129gl("See your crew")}</button><button class="btn wide" id="p129next" type="button">▶ Seguir${p129gl("Continue")}</button>`}
   else if(T.phase==="run"){h+=`<div class="win stack" style="text-align:center;align-items:center"><canvas id="p129cv" class="p129big p129flee" width="96" height="96" aria-hidden="true"></canvas>`+
      (T.steal>0?`<h2 class="pix" style="font-size:15px">💸 ${f} te tumbó $${T.steal} y se voló.</h2>${p129gl(T.name+" swiped $"+T.steal+" and ran off.")}`:`<h2 class="pix" style="font-size:15px">💨 ${f} se voló.</h2>${p129gl(T.name+" ran off.")}`)+
@@ -376,7 +367,7 @@ body[data-input=pad] .p129opt .k{display:none}
 </style>`)}
 
 try{p129css()}catch(_){}
-try{p129install()}catch(e){console.warn("p129 install",e)}
+try{p129install()}catch(e){console.warn("pandilla install",e)}
 /* register in El Parche's «🎮 Después de tu día» list */
 try{window.HZparcheMods=window.HZparcheMods||[];window.HZparcheMods.push({id:"pandilla",icon:"🤝",es:"La Pandilla",en:"Talk foes into your crew",rank:0,available:()=>true,
   badge:()=>{try{const s=p129S();return s.crew.length?s.crew.length+" en la pandilla":""}catch(_){return ""}},open:()=>p129openCrew(()=>{try{window.HZparche122?window.HZparche122():p129out()}catch(_){p129out()}})})}catch(_){}

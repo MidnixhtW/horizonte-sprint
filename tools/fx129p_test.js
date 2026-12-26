@@ -12,12 +12,15 @@ const step = require('./fx129p.js');
 
 /* ---- 0. the build step on the real page ---- */
 let page = fs.readFileSync(path.join(root, 'cur/emp.html'), 'utf8');
+/* the name check looks only at what was in the page before the step: on a full build every later step lands after our block */
+const before129 = (() => { const a = page.indexOf('<script id="fx129p">'); return a >= 0 ? page.slice(0, a) : page })();
 { const a = page.indexOf('<script id="fx129p">');   /* a page that already has the step: test against it without our block */
   if (a >= 0) { const b = page.indexOf('</script>', a); page = page.slice(0, a) + page.slice(b + '</script>\n'.length); page = page.replace('<meta name="fx129p" content="applied">\n', ''); } }
 let D108;
 {
-  /* later steps (fx132spice / fx132shop / fx132pets / fx133up) read the HZpandilla129 API: leave them out of the name check */
-  const scan = ['fx132spice', 'fx132shop', 'fx132pets', 'fx133up'].reduce((s, id) => { const a = s.indexOf('<script id="' + id + '">'); if (a < 0) return s; const b = s.indexOf('</script>', a); return s.slice(0, a) + s.slice(b + 9); }, page);
+  /* later steps (fx132spice / fx132shop / fx132pets / fx133up / fx134gear / cr170a / fx176a ...) read the HZpandilla129 API:
+     they all sit after our block, so only the page before it is checked */
+  const scan = before129;
   for (const n of ['HZpandilla129', 'id="p129', 'p129css', 'data-p129', '"pandilla"']) assert(!scan.includes(n), 'name already in the page: ' + n);
   const out = step.patch(page, rt);
   assert(out.includes('<script id="fx129p">') && out.includes('<meta name="fx129p" content="applied">'), 'injected');

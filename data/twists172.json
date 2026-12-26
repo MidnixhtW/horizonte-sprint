@@ -1,6 +1,5 @@
 {
  "v": 1,
- "_note": "tw172a (s172) surprises and twists on El monte de La Popa. Every new Spanish line is listed in out/ov169/tw172a_lines.md for the costeno-advisor. Seeded chance only; no timers. Night spirit = Caimancito (young Hombre Caimán, Caribbean legend; lead D1). Hooks cr170 only through window.HZcr170 + DOM (no anchors in cr170 code).",
  "event_chance": 0.35,
  "feria_chance": 0.0833,
  "visit_chance": 0.4,

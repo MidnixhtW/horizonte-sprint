@@ -85,14 +85,14 @@ const stories = [
     ['I met Emily [where], [time] ago.', 'That day we talked for hours, and she told me about her family and Cartagena.', 'At first I was nervous, because I didn\'t know what to say.', 'She laughed at my jokes, even though they were bad, lol.', 'We\'ve been together since, and because of her I\'m here today, speaking Spanish with you.'],
     ['[lugar]', '[tiempo]']),
   S('s06', 'Por qué aprendo español (why I\'m learning)',
-    ['Estoy aprendiendo español por la familia de Emily.', 'Quiero hablar con la señora Rina.', 'Quiero entender a todos en la mesa.', 'Es difícil, pero me gusta.', 'Practico todos los días.'],
+    ['Estoy aprendiendo español por la familia de Emily.', 'Quiero hablar con la señorita Rina.', 'Quiero entender a todos en la mesa.', 'Es difícil, pero me gusta.', 'Practico todos los días.'],
     ['I\'m learning Spanish for Emily\'s family.', 'I want to talk with Ms. Rina.', 'I want to understand everyone at the table.', 'It\'s hard, but I like it.', 'I practice every day.'],
     ['Estoy aprendiendo español porque la familia de Emily es muy importante para mí.', 'Antes me quedaba callado en la mesa, porque no entendía nada.', 'Ahora entiendo más de lo que hablo, y cada día un poquito más.', 'Siendo realista, me falta mucho, pero lo estoy disfrutando.', 'Quiero hablar con ustedes, no solo sonreír.'],
     ['I\'m learning Spanish because Emily\'s family really matters to me.', 'Before, I\'d go quiet at the table, because I didn\'t understand anything.', 'Now I understand more than I speak, and a bit more every day.', 'Realistically, I have a long way to go, but I\'m enjoying it.', 'I want to talk with you, not just smile.']),
   S('s07', 'La comida que me encanta (food I love)',
-    ['Me encanta la comida.', 'Siempre tengo hambre, jaja.', 'Me encantan los patacones.', 'Quiero probar la arepa de huevo.', 'La comida de la señora Rina es deliciosa.'],
+    ['Me encanta la comida.', 'Siempre tengo hambre, jaja.', 'Me encantan los patacones.', 'Quiero probar la arepa de huevo.', 'La comida de la señorita Rina es deliciosa.'],
     ['I love food.', 'I\'m always hungry, lol.', 'I love patacones.', 'I want to try arepa de huevo.', 'Ms. Rina\'s food is delicious.'],
-    ['Yo soy de buen comer, la verdad.', 'En Estados Unidos como mucha hamburguesa, pero la comida colombiana es otro nivel.', 'Me encantan los patacones, y quiero probar la arepa de huevo de Cartagena.', 'A la señora Rina todo le queda delicioso.', 'Y en Italia, la pasta... ¡qué locura!'],
+    ['Yo soy de buen comer, la verdad.', 'En Estados Unidos como mucha hamburguesa, pero la comida colombiana es otro nivel.', 'Me encantan los patacones, y quiero probar la arepa de huevo de Cartagena.', 'A la señorita Rina todo le queda delicioso.', 'Y en Italia, la pasta... ¡qué locura!'],
     ['I\'m a big eater, honestly.', 'In the States I eat a lot of burgers, but Colombian food is another level.', 'I love patacones, and I want to try Cartagena\'s arepa de huevo.', 'Everything Ms. Rina makes comes out delicious.', 'And in Italy, the pasta... that\'s wild!']),
   S('s08', 'Mi familia (my family)',
     ['Mi familia vive en Estados Unidos.', 'Mi mamá se llama [nombre].', 'Tengo [número] hermanos.', 'Los quiero mucho.', 'Los extraño.'],
@@ -101,19 +101,19 @@ const stories = [
     ['My family lives in [city], in the States.', 'My mom\'s name is [name] and I have [number] siblings.', 'I don\'t see them much because of work, but we talk on the phone.', 'My family and Emily\'s are different, but both are really close.', 'I hope they meet someday.'],
     ['[ciudad]', '[nombre]', '[número]']),
   S('s09', 'Una historia chistosa (a funny story)',
-    ['Un día dije «realisticalmente».', 'Emily se rió mucho.', 'Esa palabra no existe, jaja.', 'Se dice «siendo realista».', 'Ahora lo digo bien.'],
+    ['Un día dije «realisticalmente».', 'Emily se rio mucho.', 'Esa palabra no existe, jaja.', 'Se dice «siendo realista».', 'Ahora lo digo bien.'],
     ['One day I said "realisticalmente".', 'Emily laughed a lot.', 'That word doesn\'t exist, lol.', 'You say "siendo realista".', 'Now I say it right.'],
-    ['Una vez, hablando con Emily, dije «realisticalmente», muy seguro de mí mismo.', 'Ella se rió tanto que no podía hablar.', 'Me explicó que esa palabra no existe y que se dice «siendo realista».', 'Desde ese día, cada vez que lo digo bien, ella me aplaude.', 'O sea, aprendo español a punta de osos, jaja.'],
+    ['Una vez, hablando con Emily, dije «realisticalmente», muy seguro de mí mismo.', 'Ella se rio tanto que no podía hablar.', 'Me explicó que esa palabra no existe y que se dice «siendo realista».', 'Desde ese día, cada vez que lo digo bien, ella me aplaude.', 'O sea, aprendo español a punta de osos, jaja.'],
     ['Once, talking with Emily, I said "realisticalmente", super confident.', 'She laughed so hard she couldn\'t talk.', 'She explained that word doesn\'t exist and you say "siendo realista".', 'Since that day, every time I say it right, she claps.', 'I mean, I\'m learning Spanish one embarrassing moment at a time, lol.']),
   S('s10', 'Planes y el viaje (plans and the trip)',
-    ['En enero voy para Italia.', 'Voy con Emily y Tari.', 'Vamos a ver a Baye.', 'Estoy un poco nervioso.', 'Pero estoy feliz.'],
-    ['In January I\'m going to Italy.', 'I\'m going with Emily and Tari.', 'We\'re going to see Baye.', 'I\'m a little nervous.', 'But I\'m happy.'],
-    ['En enero vamos para Florencia, en Italia: Emily, Tari y yo.', 'Allá vamos a ver a Baye, y por fin lo voy a conocer en persona.', 'Estoy un poco nervioso, pero también muy emocionado.', 'Allá yo sigo a Baye: lo que él diga.', 'Mi meta es hablar con él en español, aunque sea despacito.'],
-    ['In January we\'re going to Florence, in Italy: Emily, Tari and me.', 'We\'re seeing Baye there, and I\'ll finally meet him in person.', 'I\'m a little nervous, but also really excited.', 'Over there I follow Baye: whatever he says.', 'My goal is to talk with him in Spanish, even if it\'s slowly.'])
+    ['En enero voy para Italia.', 'Voy con Emily y Tari.', 'Vamos a conocer Florencia.', 'Estoy un poco nervioso.', 'Pero estoy feliz.'],
+    ['In January I\'m going to Italy.', 'I\'m going with Emily and Tari.', 'We\'re going to see Florence.', 'I\'m a little nervous.', 'But I\'m happy.'],
+    ['En enero vamos para Florencia, en Italia: Emily, Tari y yo.', 'En el viaje hablo con Baye por videollamada: por fin lo voy a conocer.', 'Estoy un poco nervioso, pero también muy emocionado.', 'Allá yo sigo a Emily y a Tari: lo que ellos digan.', 'Mi meta es hablar con Baye en español, aunque sea despacito.'],
+    ['In January we\'re going to Florence, in Italy: Emily, Tari and me.', 'On the trip I talk with Baye on a video call: I\'ll finally meet him.', 'I\'m a little nervous, but also really excited.', 'Over there I follow Emily and Tari: whatever they say.', 'My goal is to talk with Baye in Spanish, even if it\'s slowly.'])
 ];
 // notes on stories
 stories.find(s => s.id === 's09').note = '«Hacer el oso» = embarrass yourself; «a punta de osos» = by way of embarrassing moments. Very Colombian. The story is built from his real "realisticalmente" habit; adjust if it didn\'t happen this way.';
-stories.find(s => s.id === 's10').note = 'Assumes Italy is the first in-person meeting with Baye. Change sentence 2 if not.';
+stories.find(s => s.id === 's10').note = '«Por fin lo voy a conocer» = I\'ll finally meet him. «Lo que ellos digan» = whatever they say.';
 
 // ---------- conversation trees ----------
 const A = (es, en, story) => ({ es, en, ...(story ? { story } : {}) });
@@ -123,7 +123,7 @@ const R = (es, en) => ({ es, en });
 const trees = [
   { id: 't01', title: 'Saludo y ponerse al día (greeting and catch-up)', with: ['rina', 'cousins', 'tachi'], day: 1, zone_start: 'A', zone_day30: 'C',
     questions: [
-      Q('rina', '¡Ay, mijo, llegaste! ¿Cómo estás?', 'Oh, honey, you made it! How are you?', [A('Bien, gracias a Dios. ¿Y usted, señora Rina?', 'Good, thank God. And you, Ms. Rina?'), A('Cansado, pero feliz de verla.', 'Tired, but happy to see you.')]),
+      Q('rina', '¡Ay, mijo, llegaste! ¿Cómo estás?', 'Oh, honey, you made it! How are you?', [A('Bien, gracias a Dios. ¿Y usted, señorita Rina?', 'Good, thank God. And you, Ms. Rina?'), A('Cansado, pero feliz de verla.', 'Tired, but happy to see you.')]),
       Q('rina', '¿Cómo te fue en el viaje?', 'How was the trip?', [A('Me fue bien, gracias.', 'It went well, thanks.'), A('Largo, pero bien.', 'Long, but good.')]),
       Q('tachi', '¿Y cómo va todo? ¿El trabajo?', 'And how\'s everything? Work?', [A('Bien. Mucho trabajo, pero bien.', 'Good. A lot of work, but good.', 's02')]),
       Q('cousins', '¡Ajá! ¿Y entonces? ¿Qué más?', 'Ayy! So? What\'s up?', [A('¡Ajá! Todo bien, ¿y ustedes?', 'Ayy! All good, and you all?'), A('Aquí, en la lucha. ¿Y ustedes en qué andan?', 'Hanging in there. What are you all up to?')])],
@@ -136,9 +136,9 @@ const trees = [
   { id: 't02', title: 'El viaje (the trip)', with: ['rina', 'tachi', 'cousins'], day: 19, zone_start: 'A', zone_day30: 'B',
     questions: [
       Q('rina', '¿Cuándo te vas para Italia?', 'When are you leaving for Italy?', [A('En enero.', 'In January.')]),
-      Q('rina', '¿Con quién vas?', 'Who are you going with?', [A('Con Emily y Tari. Vamos a ver a Baye.', 'With Emily and Tari. We\'re going to see Baye.', 's10')]),
+      Q('rina', '¿Con quién vas?', 'Who are you going with?', [A('Con Emily y Tari.', 'With Emily and Tari.', 's10')]),
       Q('tachi', '¿Ya conocías Italia?', 'Have you been to Italy before?', [A('No, va a ser mi primera vez.', 'No, it\'ll be my first time.')]),
-      Q('cousins', '¿Y qué vas a hacer allá?', 'And what are you going to do there?', [A('Lo que diga Baye, jaja.', 'Whatever Baye says, lol.'), A('Comer pasta y conocer Florencia.', 'Eat pasta and see Florence.', 's07')])],
+      Q('cousins', '¿Y qué vas a hacer allá?', 'And what are you going to do there?', [A('Lo que diga Emily, jaja.', 'Whatever Emily says, lol.'), A('Comer pasta y conocer Florencia.', 'Eat pasta and see Florence.', 's07')])],
     ask_back: [R('¿Usted conoce Italia?', 'Have you been to Italy?'), R('¿Qué me recomienda?', 'What do you recommend?'), R('¿Usted ha viajado mucho?', 'Have you traveled a lot?')],
     curveballs: [
       C('rina', '¿Y ya tienes el pasaporte listo?', 'And is your passport ready?', 'Sí, ya lo tengo.', 'Yes, I\'ve got it.'),
@@ -154,7 +154,7 @@ const trees = [
     ask_back: [R('¿Y usted a qué se dedica?', 'And what do you do?'), R('¿Cómo va su trabajo?', 'How\'s your work going?'), R('¿Y Tari cómo va?', 'And how\'s Tari doing?')],
     curveballs: [
       C('rina', '¿Y te pueden mandar lejos?', 'Could they send you far away?', 'No sé todavía. Dios dirá.', 'I don\'t know yet. God will say.'),
-      C('rina', '¿Y eso no es peligroso?', 'Isn\'t that dangerous?', 'Tranquila, señora Rina, todo bien. Me cuido.', 'Don\'t worry, Ms. Rina, all good. I take care of myself.'),
+      C('rina', '¿Y eso no es peligroso?', 'Isn\'t that dangerous?', 'Tranquila, señorita Rina, todo bien. Me cuido.', 'Don\'t worry, Ms. Rina, all good. I take care of myself.'),
       C('rina', 'Mijo, tú que sabes de computadores, ¿me ayudas con el celular?', 'Honey, you know computers, can you help me with my phone?', '¡Claro! A ver, ¿qué le pasó?', 'Of course! Let\'s see, what happened to it?')],
     rescue: [R('Perdón, no le entendí.', 'Sorry, I didn\'t catch that.'), R('¿Qué significa [palabra]?', 'What does [word] mean?')] },
   { id: 't04', title: 'Emily', with: ['rina', 'tachi', 'cousins', 'baye'], day: 16, zone_start: 'A', zone_day30: 'B',
@@ -181,11 +181,11 @@ const trees = [
       C('rina', '¿Cuándo los traes para conocerlos?', 'When are you bringing them so we can meet them?', '¡Ojalá pronto!', 'Hopefully soon!'),
       C('tachi', '(A story full of relatives\' names you don\'t know.)', '', 'Espérese, ¿quién es él? ¿El tío de Emily?', 'Wait, who\'s he? Emily\'s uncle?')],
     rescue: [R('Un momentico, déjeme pensar.', 'One second, let me think.'), R('¿O sea que...?', 'So you mean...?')] },
-  { id: 't06', title: 'Comida y mesa (food and the table)', with: ['rina', 'tachi', 'cousins', 'baye'], day: 9, zone_start: 'C', zone_day30: 'C (edge of D)',
+  { id: 't06', title: 'Comida y mesa (food and the table)', with: ['rina', 'tachi', 'cousins'], day: 9, zone_start: 'C', zone_day30: 'C (edge of D)',
     questions: [
       Q('rina', '¿Ya comiste?', 'Did you eat yet?', [A('Todavía no.', 'Not yet.'), A('Sí, ya comí, gracias.', 'Yes, I ate, thanks.')]),
       Q('rina', '¿Quieres más?', 'Want more?', [A('Un poquito más, por favor.', 'A little more, please.'), A('No, gracias, estoy lleno.', 'No, thanks, I\'m full.')]),
-      Q('rina', '¿Te gustó?', 'Did you like it?', [A('Le quedó delicioso, señora Rina.', 'It came out delicious, Ms. Rina.')]),
+      Q('rina', '¿Te gustó?', 'Did you like it?', [A('Le quedó delicioso, señorita Rina.', 'It came out delicious, Ms. Rina.')]),
       Q('tachi', '¿Y allá qué comen?', 'And what do you eat over there?', [A('Mucha hamburguesa, jaja. Pero la comida colombiana es otro nivel.', 'Lots of burgers, lol. But Colombian food is another level.', 's07')])],
     ask_back: [R('¿Cómo se llama esto?', 'What\'s this called?'), R('¿Cómo lo prepara?', 'How do you make it?'), R('¿Cuál es su comida favorita de Cartagena?', 'What\'s your favorite food from Cartagena?')],
     curveballs: [
@@ -244,23 +244,23 @@ const trees = [
       C('tachi', '(Gossip about someone you don\'t know.)', '', 'Ajá... ¿y entonces?', 'Uh-huh... and then?'),
       C('cousins', '(A joke you don\'t get. Everyone laughs.)', '', 'Jaja... espérate, ¿cómo así?', 'Haha... wait, what do you mean?')],
     rescue: [R('Más o menos entendí.', 'I more or less got it.'), R('¿Cómo así?', 'What do you mean?')] },
-  { id: 't11', title: 'Momentos de respeto con Baye (meeting, toast, thanks, goodbye)', with: ['baye'], day: 23, zone_start: 'A', zone_day30: 'A, and C for the toast',
+  { id: 't11', title: 'Momentos de respeto con Baye, por videollamada (meeting, toast, thanks, goodbye)', with: ['baye'], day: 23, zone_start: 'A', zone_day30: 'A, and C for the toast',
     questions: [
       Q('baye', '¡Por fin! Mucho gusto. Emily me ha hablado mucho de ti.', 'Finally! Nice to meet you. Emily has told me a lot about you.', [A('Mucho gusto, Baye. Por fin lo conozco. Es un honor.', 'Nice to meet you, Baye. Finally I get to meet you. It\'s an honor.')]),
-      Q('baye', '¿Cómo estuvo el viaje?', 'How was the trip?', [A('Largo, pero bien. Gracias por la invitación.', 'Long, but good. Thank you for the invitation.')]),
-      Q('baye', '¿Qué quieres comer? Aquí hay de todo.', 'What do you want to eat? There\'s everything here.', [A('Lo que usted me recomiende.', 'Whatever you recommend.'), A('Pido lo mismo que usted.', 'I\'ll order what you\'re having.')]),
-      Q('baye', '¡Salud! ¿Quieres decir algo?', 'Cheers! Do you want to say something?', [A('Sí. Gracias por recibirme. ¡Por la familia!', 'Yes. Thank you for having me. To the family!')]),
+      Q('baye', '¿Cómo estuvo el viaje?', 'How was the trip?', [A('Largo, pero bien. Gracias por preguntar.', 'Long, but good. Thanks for asking.')]),
+      Q('baye', '¿Y qué van a comer hoy por allá?', 'And what are you all eating today over there?', [A('Todavía no sabemos. ¿Usted qué nos recomienda?', 'We don\'t know yet. What do you recommend?'), A('Una pasta, creo. ¿Y ustedes por allá?', 'Pasta, I think. And you all over there?')]),
+      Q('baye', '¡Salud! ¿Quieres decir algo?', 'Cheers! Do you want to say something?', [A('Sí. Gracias por el cariño. ¡Por la familia!', 'Yes. Thank you for the warmth. To the family!')]),
       Q('baye', 'Bueno, mijo, cuídamela.', 'Well, son, take care of her for me.', [A('Tranquilo, Baye, yo se la cuido. Gracias por todo.', 'Don\'t worry, Baye, I\'ll take care of her. Thank you for everything.')])],
-    ask_back: [R('¿Y usted cómo está?', 'And how are you?'), R('¿Cómo está todo en el Líbano?', 'How\'s everything in Lebanon?'), R('¿Qué me recomienda ver en Florencia?', 'What do you recommend I see in Florence?')],
+    ask_back: [R('¿Y usted cómo está?', 'And how are you?'), R('¿Y qué música le gusta?', 'And what music do you like?'), R('¿Usted qué me aconseja?', 'What advice would you give me?')],
     curveballs: [
       C('baye', 'Trátame de tú, hombre, que somos familia.', 'Call me tú, man, we\'re family.', '¡Listo, Baye! Gracias. ¿Cómo estás?', 'Okay, Baye! Thanks. How are you?'),
       C('baye', '¿Y cuáles son tus intenciones con mi hija?', 'And what are your intentions with my daughter?', 'Serias, Baye. Yo quiero mucho a Emily.', 'Serious ones, Baye. I love Emily very much.'),
-      C('baye', '(Baye talks fast with Tari about something.)', '', 'Ajá... (later, quietly) Tari, ¿qué dijo?', 'Uh-huh... (later, quietly) Tari, what did he say?')],
+      C('baye', '(On the video call, Baye talks fast with Tari.)', '', 'Ajá... (later, quietly) Tari, ¿qué dijo?', 'Uh-huh... (later, quietly) Tari, what did he say?')],
     rescue: [R('Perdón, Baye, ¿me repite? Todavía estoy aprendiendo.', 'Sorry, Baye, could you repeat that? I\'m still learning.'), R('Más despacito, por favor.', 'A bit slower, please.')],
     note: 'Usted plus warmth: his name, «qué gusto», «cuénteme», «lo que usted diga» with a smile. If Baye invites tú, accept it right away; refusing would feel cold.' },
   { id: 't12', title: 'Llamadas (phone calls)', with: ['rina', 'tachi', 'baye'], day: 21, zone_start: 'A', zone_day30: 'B',
     questions: [
-      Q('rina', '¿Aló? ¿Quién habla?', 'Hello? Who\'s this?', [A('Hola, señora Rina, habla [nombre].', 'Hi, Ms. Rina, it\'s [name].')]),
+      Q('rina', '¿Aló? ¿Quién habla?', 'Hello? Who\'s this?', [A('Hola, señorita Rina, habla [nombre].', 'Hi, Ms. Rina, it\'s [name].')]),
       Q('rina', '¡Ay, mijo! ¿Cómo estás? ¿Y Emily?', 'Oh, honey! How are you? And Emily?', [A('Bien, gracias a Dios. Emily está aquí conmigo.', 'Good, thank God. Emily\'s here with me.')]),
       Q('rina', '¿Cuándo vienen?', 'When are you coming?', [A('De pronto en [mes].', 'Maybe in [month].')]),
       Q('rina', 'Bueno, mijo, te dejo. Cuídate.', 'Okay, honey, I\'ll let you go. Take care.', [A('Igualmente. Que Dios la bendiga. ¡Chao!', 'You too. God bless you. Bye!')])],
@@ -298,7 +298,7 @@ const ear_drills = [
   D('e10', 'Diminutives', '«momentico», «ahorita», «poquito», «calientico», «despacito»', '-', 'a sec, in a bit, a little, nice and hot, slowly', '-ico after t, -ito elsewhere. Warmth, not smallness.', 'Spot them; use «momentico» and «poquito» yourself.'),
   D('e11', 'Coastal exclamations', '«¡Eche!», «¡Ombe!», «¡Ay, Dios mío!», «¡No joda!»', '-', 'whoa!, come on!, oh my God!, damn!', 'Surprise, protest, shock. «No joda» is hear-only around elders.', 'React to each with the right face; say only the first three.'),
   D('e12', 'Word-gluing at family speed', '«¿quiubo?», «pa\'na\'», «¿qué e\' lo que pasa?»', '¿qué hubo?, para nada, ¿qué es lo que pasa?', 'what\'s up?, not at all, what\'s going on?', 'Three or four words become one sound. Catch the stressed syllable.', 'Shadow one 10-second clip a day at full speed.'),
-  D('e13', '«Mijo / mija»', '«¡Ay, mijo!», «mija, ven»', 'mi hijo, mi hija', 'honey (son/daughter)', 'Rina and Baye will call you this. It means you\'re family.', 'Smile when you hear it. No answer needed.'),
+  D('e13', '«Mijo / mija»', '«¡Ay, mijo!», «mija, ven»', 'mi hijo, mi hija', 'honey (son/daughter)', 'Rina, Baye and Tachi may call you this. It means you\'re family.', 'Smile when you hear it. No answer needed.'),
   D('e14', '«Ahorita» timing', '«ahorita voy», «ahorita no»', '-', 'in a bit / later / not now', 'Can mean now, soon, or much later. Context and tone decide.', 'Ask «¿ahorita ya?» when timing matters.'),
   D('e15', 'Phone audio', 'cut syllables, no lips, «¿aló?»', '-', '-', 'Catch the nouns and the question word; let the rest go.', 'Listen to a voice note with eyes closed; write the 3 key words.'),
   D('e16', 'Many voices at the table', 'overlap, laughter, interruptions', '-', '-', 'Pick one speaker. Follow names, places and food words.', 'At a family meal, track one person for one minute, then switch.')
@@ -309,7 +309,7 @@ const weeks = [
   { n: 1, name: 'Oído y yo', en: 'Ear and me', days: [1, 7], goal: 'Hear Cartagena Spanish, say who you are, rescue yourself, greet with usted and warmth.', goal_es: 'Oír el español de Cartagena, decir quién eres, rescatarte y saludar con usted y cariño.' },
   { n: 2, name: 'Devuelve la pregunta', en: 'Ask it back', days: [8, 14], goal: 'Every answer ends with a question back. Food, opinions, music, family.', goal_es: 'Cada respuesta termina con una pregunta de vuelta. Comida, opiniones, música, familia.' },
   { n: 3, name: 'Ayer y mañana', en: 'Yesterday and tomorrow', days: [15, 21], goal: 'Past and future as chunks. Tell your stories. Faith at the table. Phone calls.', goal_es: 'Ayer y mañana en frases hechas. Tus historias. La fe en la mesa. Llamadas.' },
-  { n: 4, name: 'Italia', en: 'Italy', days: [22, 30], goal: 'Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full dinner.', goal_es: 'Conocer a Baye: usted y cariño, seguir su ritmo, brindar, dar las gracias y despedirte. Una cena completa.' }
+  { n: 4, name: 'Con Baye', en: 'With Baye', days: [22, 30], goal: 'Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full talk.', goal_es: 'Conocer a Baye: usted y cariño, seguir su ritmo, brindar, dar las gracias y despedirte. Una charla completa.' }
 ];
 const plan = [
   [1, 't01', null, 20, 'Rina at the door. Emily is Rina greeting you as you walk in. You: greet with usted, answer, ask back «¿Y usted?». Use one rescue line on purpose.'],
@@ -335,27 +335,28 @@ const plan = [
   [21, 't12', 's04:7', 30, 'Phone call, back to back (no faces). Emily is Rina calling. Handle a "bad signal" and a hand-off to Tachi.'],
   [22, 't02', 's02:25, s09:7', 32, 'Airport and Florence. Emily is Tari on the trip. Plans, times, «¡Qué frío!».'],
   [23, 't11', 's10:7', 32, 'Meeting Baye. Emily is Baye. Usted plus warmth: name, «mucho gusto, por fin lo conozco», thank him.'],
-  [24, 't11', 's07:25', 32, 'Restaurant with Baye. Emily is Baye ordering. Follow his lead: «¿Qué me recomienda?», «Pido lo mismo que usted».'],
-  [25, 't09', 's04:25, s03:25', 32, 'Table talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each.'],
+  [24, 't11', 's07:25', 32, 'Food talk on a video call. Emily is Baye: ask «¿Usted cocina comida libanesa?», then follow his lead: «Todavía no sabemos. ¿Usted qué nos recomienda?».'],
+  [25, 't09', 's04:25, s03:25', 32, 'Family talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each.'],
   [26, 't11', 's08:25', 32, 'The toast. Emily is Baye: «¿Quieres decir algo?». Give a 3-line toast. Accept tú if he offers it.'],
   [27, 't11', 's06:25', 35, 'Curveball day. Emily is Baye asking unexpected things. Use at least three rescue moves without English.'],
   [28, 't12', 's05:25', 35, 'Call with Baye. Emily is Baye on the phone from far away. Greeting, news, «la señal está mala», goodbye.'],
   [29, 't11', 's10:25', 35, 'Goodbyes. Emily is Baye, then Rina. Thanks, «yo se la cuido», blessings, «que descanse».'],
-  [30, 'all', 's09:25', 35, 'Full dinner, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?']
+  [30, 'all', 's09:25', 35, 'Full family talk, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?']
 ];
 const missions = {
   1: 'Greet Rina or Tachi in Spanish, for real (in person, on a call, or typed): hello, one usted question, one ask-back. Note what she said back.',
   2: 'Hold a real 3-minute exchange in Spanish with someone in the family (call or visit). Ask back at least three times. Count your rescues.',
   3: 'On a call, tell Tachi or a cousin one of your stories (s05 or s06) and answer one follow-up question.',
-  4: 'Italy: meet Baye in Spanish (greeting, thanks, one toast), and at one meal follow 10 minutes with no English. Emily keeps the checklist.'
+  4: 'On a video call: meet Baye in Spanish (greeting, thanks, one toast), then follow 10 minutes of family talk with no English. Emily keeps the checklist.'
 };
 // s125: at most 8 new phrases to SAY per day; the rest of the day is listen/recognize-only (Escucha, Repaso), never drilled for production.
 // Order: pinned lines, then the rescue kit, then high-frequency short chunks. Stage-1 (you'll hear) lines are never said.
-const SAYMAX = 8, SAYPIN = { 1: ['Con permiso.', '¿Y usted?'] };
+const SAYMAX = 8, SAYPIN = { 1: ['Con permiso.', '¿Y usted?'] }, SAYOUT = { 24: ['Pido lo mismo que usted.'] };   // SAYOUT: listen-only on that day
 const KITID = new Set(rescue_kit.map(r => r.phrase)), FQ = { high: 0, med: 1, low: 2 };
 const SAYC = {};
 function sayList(d) { if (SAYC[d]) return SAYC[d]; const pin = (SAYPIN[d] || []).map(byEs);
-  const pool = phrases.filter(p => p.day === d && p.stage > 1 && !pin.includes(p.id) && !/\[/.test(p.es));
+  const out = (SAYOUT[d] || []).map(byEs);
+  const pool = phrases.filter(p => p.day === d && p.stage > 1 && !pin.includes(p.id) && !out.includes(p.id) && !/\[/.test(p.es));
   const score = p => (KITID.has(p.id) ? 0 : 100) + FQ[p.freq] * 10 + p.stage + p.es.length / 100;
   const pick = new Set(pin.concat(pool.slice().sort((a, b) => score(a) - score(b)).map(p => p.id)).slice(0, SAYMAX));
   return SAYC[d] = phrases.filter(p => pick.has(p.id)).map(p => p.id); }
@@ -363,9 +364,9 @@ function sayList(d) { if (SAYC[d]) return SAYC[d]; const pin = (SAYPIN[d] || [])
 for (const t of trees) { const f = plan.find(r => r[1] === t.id); if (f && f[0] < t.day) t.day = f[0]; }
 const out = {
   title: 'Mi español',
-  version: 's125',
+  version: 1,
   promise: { es: 'En 30 días: saludas con respeto, cuentas tus historias, devuelves la pregunta y te rescatas sin pasarte al inglés. Una charla paciente de 3 a 5 minutos con la familia. La fluidez viene después, en la mesa de verdad.', en: 'In 30 days: greet with respect, tell your stories, ask back, and rescue yourself without switching to English. A patient 3-5 minute talk with the family. Fluency comes after, at the real table.' },
-  learner: 'Emily\'s boyfriend: Air Force, Orthodox, makes music, loves RPGs. Learning Costeño Spanish for Emily\'s Cartagena family (Rina, Tachi and the cousins in Florida; Baye in Italy, with Tari and Emily).',
+  learner: 'Emily\'s boyfriend: Air Force, Orthodox, makes music, loves RPGs. Learning Costeño Spanish for Emily\'s Cartagena family (Rina, Tachi and the cousins in Florida; Baye on video calls; a trip to Florence with Tari and Emily).',
   rules: {
     register: 'Tú with Emily, Tari, Fredo, cousins and peers. Usted plus warmth with Rina, Baye and Tachi until they invite tú. Rina and Baye will likely tú you and say «mijo»; that is affection and doesn\'t change your usted.',
     dialect: 'Cartagena (Costeño) Colombian Spanish. No vosotros (ustedes is the only plural you), no Spain words, no Paisa slang (parce, pues).',
@@ -396,7 +397,7 @@ fs.writeFileSync(path.join(OUT, 'data', 'mi_espanol.json'), JSON.stringify(out, 
 // ---------- plan markdown ----------
 const L = [];
 L.push('# Mi español: 30-day plan (s124)', '');
-L.push('A personal Costeño Spanish course for talking with Emily\'s family: Rina, Tachi and the cousins in Florida, and Baye in Italy with Tari and Emily. Data: `data/mi_espanol.json` (' + phrases.length + ' phrases, 10 stories in two versions, 12 conversation trees, a 20-line rescue kit, 16 ear drills). Method: `reports/Fast acquisition research (s124).md`.', '');
+L.push('A personal Costeño Spanish course for talking with Emily\'s family: Rina, Tachi and the cousins in Florida, Baye on video calls, and a trip to Florence with Tari and Emily. Data: `data/mi_espanol.json` (' + phrases.length + ' phrases, 10 stories in two versions, 12 conversation trees, a 20-line rescue kit, 16 ear drills). Method: `reports/Fast acquisition research (s124).md`.', '');
 L.push('> **What day 30 honestly looks like**', '>');
 L.push('> - About 35 hours of work in total. FSI puts real working Spanish at 600-750 class hours, so this is a strong start, not fluency.');
 L.push('> - You own about 200-250 of these ' + phrases.length + ' phrases (about 8 new ones to say each day; the rest you learn to recognize), and you tell your 10 stories slowly.');
@@ -456,7 +457,7 @@ L.push('| # | Spanish | English | When |', '|---|---|---|---|');
 for (const r of rescue_kit) L.push('| ' + r.id + ' | ' + r.es + ' | ' + r.en + ' | ' + r.when + ' |');
 L.push('', '## Usted plus warmth (the "sir/ma\'am" fix)', '');
 L.push('In your culture "sir" and "ma\'am" show respect but can feel distant. In Colombian Spanish, **usted** carries the respect by itself, so you can add warmth on top without losing it:');
-L.push('- Use their name: «señora Rina», «Baye». Never "señor".');
+L.push('- Use their name: «señorita Rina», «Baye». Never "señor".');
 L.push('- Warm openers: «¡Qué gusto verla!», «¿Y cómo ha estado?», «Cuénteme».');
 L.push('- Serve and offer: «¿Le ayudo con algo?», «Déjeme y le ayudo».');
 L.push('- Ask their opinion: «¿Usted qué opina?». Listen for «¡Bendición, mami!» from Emily and Fredo; ask Emily before you ask for a blessing yourself.');

@@ -35,13 +35,27 @@ const SIT3 = `const SIT3_166c={greet:["Te abren la puerta de la casa. ¿Qué dic
  food:["La señorita Rina está de visita y te pregunta si quieres más.","Miss Rina is visiting and asks if you want more."],
  plans:["Fredo y Tari arman plan pa'l sábado.","Fredo and Tari are making plans for Saturday."],
  past:["Tía Tachi te pregunta por tu semana.","Tía Tachi asks about your week."],
- feelings:["Baye te pregunta cómo vas.","Baye asks how you're doing."],
+ feelings:["Por videollamada, Baye te pregunta cómo vas.","On a video call, Baye asks how you're doing."],
  jokes:["Fredo te echa un chiste.","Fredo tells you a joke."],
  rescue:["En la tienda te hablan rapidísimo.","At the shop they talk to you really fast."],
  goodbye:["Se acaba la visita. ¿Qué dices?","The visit is over. What do you say?"],
  emily:["Emily te mira y sonríe.","Emily looks at you and smiles."]};
+/* a line said to or by Baye, or naming him, only ever gets a video-call moment: he is never at a house or a table */
+const BAYE_166c={_:["Estás en una videollamada con Baye. ¿Qué le dices?","You're on a video call with Baye. What do you say?"],
+ alt:["Baye te llama por video. ¿Qué le dices?","Baye video-calls you. What do you say?"],
+ alt2:["Emily te pasa el celular: es Baye, por videollamada.","Emily hands you the phone: it's Baye, on a video call."],
+ alt3:["En la videollamada, Baye se queda esperando tu respuesta.","On the video call, Baye waits for your answer."],
+ greet:["Baye te hace una videollamada. ¿Cómo lo saludas?","Baye video-calls you. How do you greet him?"],
+ respect:["Por videollamada, Emily te presenta a Baye. ¿Qué le dices?","On a video call, Emily introduces you to Baye. What do you say?"],
+ food:["Por videollamada, Baye te cuenta qué cocinó hoy.","On a video call, Baye tells you what he cooked today."],
+ faith:["Por videollamada, Baye te habla de su fe.","On a video call, Baye tells you about his faith."],
+ goodbye:["Se acaba la videollamada con Baye. ¿Qué le dices?","The video call with Baye is ending. What do you say?"]};
+const BAYEPH_166c={"Vamos a hablar con Baye.":["Emily te recuerda el plan de esta noche: hay videollamada con Baye.","Emily reminds you of tonight's plan: there's a video call with Baye."]};
+const isBaye166c=p=>!!p&&(p.who==="baye"||/\\bBaye\\b/.test(p.es||""));
 /* s166c: one check never shows the same situation twice: a repeat takes that function's next moment (SIT2, then SIT3_166c) */
 function sit166c(q){try{const seen=new Set();(q||[]).forEach(x=>{if(!x||!x.sit||!x.sit[0])return;
+  const pb=ph(x.pid);if(isBaye166c(pb)){const B=BAYE_166c,L=[BAYEPH_166c[pb.es],B[pb.fn],B._,B.alt,B.alt2,B.alt3].filter(Boolean);
+    x.sit=L.find(a=>!seen.has(a[0]))||L[0];seen.add(x.sit[0]);return}
   if(seen.has(x.sit[0])&&(x.mode==="sit"||!x.cue)){const p=ph(x.pid)||{},f=FNSIT[p.fn]?p.fn:"react";
     const alt=[SIT2[f],SIT3_166c[f],SITPH[p.es],FNSIT[f],SIT2.react,SIT3_166c.react,FNSIT.react].find(a=>a&&!seen.has(a[0]));if(alt)x.sit=alt}
   seen.add(x.sit[0])})}catch(_){}return q}

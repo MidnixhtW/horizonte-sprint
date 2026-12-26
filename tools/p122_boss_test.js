@@ -76,7 +76,11 @@ ok(poolTells/RUNS<=1,"main-pool length tells per run (ranks 1-3) <= 1, got "+(po
 /* A. the key HZbr90.ans gets survives fx120's keyOf unchanged, for every turn id of every rank */
 for(let r=1;r<=7;r++)T.pool(r).main.concat(T.pool(r).fill).forEach(t=>{const id=T.bkey(r,t);ok(id.length<=120&&keyOf(id)===id,"keyOf keeps "+id)});
 /* B. a turn answered wrong comes back in the rebuilt boss (rank 1 and rank 3), with the miss mark and with Rnow alone */
-for(const [rk,N] of [[1,6],[3,7]]){const P=T.pool(rk);ok(P.main.length>N,"rank "+rk+" main pool ("+P.main.length+") is larger than one fight ("+N+"), so the check is not trivial");
+/* rank 1 (the airport) has exactly one fight's worth of voiced arrival lines, so every rank-1 fight holds all of them and a missed line
+   comes back by construction; ranks 2 and 3 have more lines than one fight, and there the miss must be what brings the line back */
+for(const [rk,N] of [[1,6],[2,6],[3,7]]){const P=T.pool(rk);
+  if(rk===1){ok(P.main.length>=N,"rank 1 main pool ("+P.main.length+") fills one fight ("+N+")");if(P.main.length===N)console.log("rank 1: main pool = one fight ("+N+"), the miss check below is trivial there; ranks 2 and 3 carry it")}
+  else ok(P.main.length>N,"rank "+rk+" main pool ("+P.main.length+") is larger than one fight ("+N+"), so the check is not trivial");
   for(const mode of ["miss+Rnow","Rnow only"]){let miss=0,tot=0;
     for(let k=0;k<40;k++){reset2();const r0=T.sim(rk,[0,1,1,1,1,1,1,1]);const bad=r0.ids[0];
       ok(cards[keyOf("sr:"+rk+":"+bad)]&&G.HZfsrs120.Rnow("sr:"+rk+":"+bad)!=null,"Rnow finds the card after one boss answer ("+bad+")");
@@ -99,6 +103,26 @@ const MD=T.MATCH_DAY;
 const cover=(r,D,runs)=>{const K=known(D);let a=0,b=0;for(let k=0;k<runs;k++)T.build(r).forEach(t=>{[t.say,t.right.say||""].forEach(x=>norm(x).forEach(w=>{b++;if(K.has(w))a++}))});return a/b};
 if(MD){const tab={};for(let r=1;r<=7;r++){tab[r]={day:MD[r],share:+cover(r,MD[r],60).toFixed(3),day30:+cover(r,30,60).toFixed(3)}}console.table(tab);
   for(let r=3;r<=7;r++)ok(tab[r].share>=.8,"rank "+r+" boss: "+(100*tab[r].share).toFixed(0)+"% of main-turn words met by Campaña day "+MD[r]+" (need 80%)")}
+/* F. Baye is never placed: no in-person scene or encounter line of his joins any boss, and the bosses that name him are on a video call;
+   the end card shows no XP */
+{const by=/(^|[^a-záéíóúüñ])baye(?![a-záéíóúüñ])/i;for(let r=1;r<=7;r++){const P=T.pool(r);P.main.concat(P.fill).forEach(t=>ok(!(by.test(t.who||"")&&!t.tree),"rank "+r+": Baye scene line in a boss "+t.id));
+  const B=T.BOSS[r],txt=[B.es,B.en,B.fun,B.funEn].join(" ");if(/Baye/.test(txt))ok(/videollamada/.test(B.es+" "+B.fun)&&/video call/.test(B.en+" "+B.funEn)&&!/terraza|porch|terrace/i.test(txt),"rank "+r+" boss with Baye is a video call: "+B.es+" / "+B.fun)}
+ const MUTED=["Amor, el domingo vamos a la Qurbono con mis papás. ¿Vienes?","¿Qué quieres comer? Aquí hay de todo.","Este año tu Pascua y la de mis papás caen en fechas distintas.",
+  "¿Quieres una cerveza bien fría?","Cuando yo era joven, Cartagena era muy diferente.","Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?",
+  "Bienvenido. Siéntate, que el dominó no se juega solo.","¡Al-Masih qam! Así decimos en el Líbano. ¿Cómo lo dicen ustedes?"];
+ ok(MUTED.every(t=>T.MUTE.indexOf(t)>=0),"every in-person or wrong-voice clip is on the mute list");
+ MUTED.forEach(t=>ok(!VMAP[t],"in-person or wrong-voice clip muted until re-recorded: "+t));
+ for(let r=1;r<=7;r++){const P=T.pool(r);P.main.concat(P.fill).forEach(t=>ok(MUTED.indexOf(t.say)<0,"rank "+r+": a muted line joins a boss: "+t.say))}
+ /* nor as the reply shown after a miss (t.next), and Fredo's in-person «dominó con mi papá» invite joins no boss either */
+ {const bayeSay=new Set();Object.values(SCN).forEach(S=>S.rounds.forEach(x=>{if(by.test(x.who||""))bayeSay.add(x.say)}));
+  const FR="Ey, ¿después jugamos dominó con mi papá?";ok(bayeSay.size>0&&Object.values(SCN).some(S=>S.rounds.some(x=>x.say===FR)),"the stub SCN still has Baye rounds and Fredo's dominó line, so the next checks are not trivial");
+  for(let r=1;r<=7;r++){const P=T.pool(r);P.main.concat(P.fill).forEach(t=>{ok(t.say!==FR&&t.next!==FR,"rank "+r+": Fredo's dominó-with-dad line in a boss "+t.id);
+    ok(!t.next||!bayeSay.has(t.next),"rank "+r+": a Baye scene line as the reply after a miss "+t.id+" «"+t.next+"»")})}}
+ ok(!!VMAP["Este año tu Pascua y la de mi familia caen en fechas distintas."]&&!!VMAP["Prueba el quibbe, que es receta de mi abuela libanesa."],"the re-recorded Pascua line and the quibbe line keep their clips");
+ ok(/En la videollamada, Baye tira la ficha/.test(T.BOSS[5].fun)&&!/Por la videollamada/.test(T.BOSS[5].fun),"boss 5: «En la videollamada»");
+ {const bsrc=fs.readFileSync(process.env.BOSS_JS||path.join(__dirname,"p122_boss.js"),"utf8");ok(/", por teléfono,"/.test(bsrc)&&!/", al teléfono,"/.test(bsrc),"a Baye line on the phone reads «Baye, por teléfono, dijo:»")}
+ ok(!!VMAP["Amor, el domingo vamos a la Qurbono con mi mamá. ¿Vienes?"]&&!!VMAP["¡Salud! ¿Quieres decir algo?"],"the re-recorded Qurbono line and the video-call toast keep their clips");
+ const src=fs.readFileSync(process.env.BOSS_JS||path.join(__dirname,"p122_boss.js"),"utf8");ok(!/\bXP\b/.test(src.replace(/\/\*[\s\S]*?\*\//g,"").replace(/gainXP|\.xp\b|xp:|b\.xp|f\.xp/g,"")),"no visible XP text in the boss module")}
 console.log(fails?fails+" FAILED":"all checks passed","xp",xp);process.exitCode=fails?1:0;
 if(process.argv[2]==="dump")for(let r=1;r<=7;r++){const p=T.pool(r);console.log("== rank",r,T.BOSS[r].es);p.main.forEach(t=>console.log("  ",t.id,"|",t.say,"=>",t.opts.filter(o=>o.ok).map(o=>o.say||o.act).join(" / ")))}
 if(process.argv[2]==="turn"){const t=T.build(+process.argv[3]||5);console.log(JSON.stringify(t.slice(0,3),null,1))}

@@ -1,9 +1,11 @@
-/* un174b_rt (s150 un-AI pass, step b): one hand-made pixel icon set for the chrome, and pad prompts drawn as keycaps.
+/* Pixel icons for the chrome, and pad prompts drawn as keycaps.
    1  ICONS174b: 16x16 one-bit bitmaps ('#' = ink) turned into crisp SVG (shape-rendering crispEdges, fill currentColor), so every
       icon takes the text colour and sits on the text line. A walker swaps known chrome emoji and glyphs (MAP174b) for
       <i class="ico174b" data-i="key">, drops pure garnish (DROP174b) and leaves everything else alone. It only works inside chrome
       roots (#view screens, the world HUD, toasts, chips) and never inside content (quiz options and questions, Spanish lines,
-      picture cues, the dialogue box, the battle arena, scene art). Unknown emoji (creature and people pictures) stay as they are.
+      picture cues, the dialogue box, the battle arena, scene art). Unknown emoji (creature and people pictures) stay as they are,
+      except in headings, where they are garnish. MAPC174b holds emoji that are icons in chrome lines but item pictures on cards
+      (PICS174b), so they only change outside those. A run of hit pips (●●○○○) becomes the dots La escalera draws.
    2  Pad prompts as keycaps: every .hz-b glyph becomes a keycap (CSS), and button letters written in chrome text («(X)»,
       «· X», «Toca X», «A B X Y para responder», «◀ LB») are wrapped in <kbd class="key174b">. The text of the line does not
       change (hidden brackets keep textContent the same), so code that reads labels still finds them.
@@ -67,7 +69,17 @@
     view: ['................', '................', '.........######.', '.........#....#.', '.........#....#.', '.######..######.', '.#....#.........', '.#....#.........', '.#....#.........', '.######.........', '................', '................', '................', '................', '................', '................'],
     dpad: ['................', '......####......', '......#..#......', '......#..#......', '......#..#......', '.######..######.', '.#............#.', '.#............#.', '.######..######.', '......#..#......', '......#..#......', '......#..#......', '......####......', '................', '................', '................'],
     photo: ['................', '................', '.##############.', '.#............#.', '.#.........##.#.', '.#.........##.#.', '.#............#.', '.#.....#......#.', '.#....###.....#.', '.#...#####..#.#.', '.#..#######.###.', '.##############.', '................', '................', '................', '................'],
-    gift: ['................', '.....##..##.....', '....#..##..#....', '....#..##..#....', '.##############.', '.#......#.....#.', '.##############.', '..#.....#....#..', '..#.....#....#..', '..#.....#....#..', '..#.....#....#..', '..############..', '................', '................', '................', '................']
+    gift: ['................', '.....##..##.....', '....#..##..#....', '....#..##..#....', '.##############.', '.#......#.....#.', '.##############.', '..#.....#....#..', '..#.....#....#..', '..#.....#....#..', '..#.....#....#..', '..############..', '................', '................', '................', '................'],
+    palm: ['................', '..####....####..', '.#....#..#....#.', '......####......', '...##########...', '..#...####...#..', '.#.....##.....#.', '.......##.......', '.......##.......', '......##........', '......##........', '......##........', '.....##.........', '.....##.........', '..##########....', '................'],
+    cup: ['................', '....#..#..#.....', '...#..#..#......', '....#..#..#.....', '................', '.###########....', '.#.........####.', '.#.........#..#.', '.#.........#..#.', '.#.........####.', '..#.......#.....', '...#######......', '................', '.############...', '................', '................'],
+    bolt: ['................', '.........###....', '........###.....', '.......###......', '......###.......', '.....###........', '....########....', '.......####.....', '......###.......', '.....###........', '....###.........', '...##...........', '..#.............', '................', '................', '................'],
+    search: ['................', '....#####.......', '...#.....#......', '..#.......#.....', '..#.......#.....', '..#.......#.....', '..#.......#.....', '...#.....#......', '....######......', '.........###....', '..........###...', '...........###..', '............##..', '................', '................', '................'],
+    up: ['................', '................', '................', '................', '.......##.......', '......####......', '.....######.....', '....########....', '...##########...', '..############..', '................', '................', '................', '................', '................', '................'],
+    down: ['................', '................', '................', '................', '..############..', '...##########...', '....########....', '.....######.....', '......####......', '.......##.......', '................', '................', '................', '................', '................', '................'],
+    chest: ['................', '................', '.....######.....', '.....#....#.....', '.##############.', '.#............#.', '.#............#.', '.######..######.', '.#....#..#....#.', '.#....####....#.', '.#............#.', '.#............#.', '.##############.', '................', '................', '................'],
+    sprout: ['................', '................', '..###......###..', '.#####....#####.', '.######..######.', '..#####..#####..', '....###..###....', '......####......', '.......##.......', '.......##.......', '.......##.......', '....########....', '...##########...', '................', '................', '................'],
+    tree: ['................', '......####......', '....########....', '...##########...', '..############..', '..############..', '.##############.', '.##############.', '..############..', '...##########...', '.....######.....', '.......##.......', '.......##.......', '.......##.......', '.....######.....', '................'],
+    tag: ['................', '........#######.', '.......##.....#.', '......##..##..#.', '.....##...##..#.', '....##........#.', '...##........##.', '..##........##..', '.##........##...', '.#........##....', '.##......##.....', '..##....##......', '...##..##.......', '....####........', '................', '................']
   };
   /* emoji / glyph -> icon key; '' = drop (garnish). Variation selectors and ZWJ tails are stripped before the lookup. */
   const MAP174b = {
@@ -82,8 +94,15 @@
     '🎯': 'target', '💡': 'bulb', '🧠': 'bulb', '⚠': 'warn', '🐾': 'paw', '💾': 'save', '🔄': 'refresh', '🔁': 'refresh', '🔃': 'refresh',
     '🎵': 'note', '🎶': 'note', '📜': 'list', '📋': 'list', '📝': 'list', '🧾': 'list', '👀': 'eye', '👁': 'eye', '❓': 'question', '❔': 'question',
     '🔥': 'flame', '📈': 'chart', '📊': 'chart', '☀': 'sun', '✋': 'hand', '➕': 'plus', '☰': 'menu', '⧉': 'view', '✚': 'dpad', '🎬': 'play',
+    '👛': 'coin', '🌴': 'palm', '🧰': 'chest', '▲': 'up', '▼': 'down', '🔼': 'up', '🔽': 'down', '🏷': 'tag',
     '✨': '', '🎉': '', '🎊': '', '🚀': '', '💥': '', '🥳': '', '🎈': '', '💫': '', '🌈': ''
   };
+  /* emoji that are item pictures on shop and workshop cards (content) but icons in chrome lines such as the upgrade preview */
+  const MAPC174b = { '☕': 'cup', '⚡': 'bolt', '🔎': 'search', '🔍': 'search', '🐕': 'paw', '🐶': 'paw', '🌱': 'sprout', '🌳': 'tree', '🌲': 'tree' };
+  /* item pictures: on shop / workshop / crate cards, and next to the item's name in the shop's offer and tip lines */
+  const PICS174b = '.s132shic,.s132ptic,.cr172z-ic,.crart,.s132shof b,.s132shtip b';
+  /* headings carry their name: an emoji we have no icon for is garnish there (the same rule .emx147 applies to picture spans) */
+  const HEAD174b = 'h1,h2,h3,h4,.pix';
   /* door tiles in the menu: label -> icon */
   const TILE174b = { 'Hoy': 'cal', 'Mapa': 'map', 'Mis palabras': 'book', 'Mochila': 'bag', 'Álbum de Cartagena': 'photo', 'La Campaña': 'flag', 'Ajustes': 'gear', 'Más': 'list' };
   const SVG174b = {};
@@ -99,7 +118,8 @@
   const KEEP174b = '.opt,.opts,.q,[lang]:not(html),.pc76,.cue,.ln76,.arena,.scene-art,#dlg,.dlg,canvas,svg,script,style,textarea,input,select,.ico174b,.key174b,.kp174b,kbd,[contenteditable],.orb,.hz-pt,#sr164';
   const EMRX = /(?:\p{Extended_Pictographic}|[\u2190-\u21FF\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23FA])(?:\uFE0F|\uFE0E|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
   const norm = s => s.replace(/[\uFE0E\uFE0F]/g, '').replace(/\u200D.*$/u, '').trim();
-  const keyOf = s => { const n = norm(s); return Object.prototype.hasOwnProperty.call(MAP174b, n) ? MAP174b[n] : null };
+  const has174b = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const keyOf = (s, el) => { const n = norm(s); if (has174b(MAP174b, n)) return MAP174b[n]; if (el && el.closest && has174b(MAPC174b, n) && !el.closest(PICS174b)) return MAPC174b[n]; return null };
   const mkIco = (k, big) => { const i = document.createElement('i'); i.className = 'ico174b' + (big ? ' x2' : ''); i.setAttribute('data-i', k); i.setAttribute('aria-hidden', 'true'); i.innerHTML = svgOf(k); return i };
   /* tabs carry their name: any emoji in a tab label is garnish */
   const TABS174b = '[role=tab],.s132shtab,.tab169c,.seg>button';
@@ -112,12 +132,18 @@
   function doEm(el) {
     if (!el.isConnected || !inChrome(el.parentElement)) return;
     if (el.closest('.ico174b')) return;
-    let k = keyOf(el.getAttribute('aria-label') || el.textContent || '');
+    let k = keyOf(el.getAttribute('aria-label') || el.textContent || '', el);
     if (el.closest(TABS174b)) k = '';
     if (k === null) return;
-    /* fix186B: fx147 hides an emoji that sits in a control with its own words (.emx147); its pass can run after ours, so judge it here the same way */
+    /* an emoji in a control with its own words is hidden (.emx147); that pass can run after this one, so judge it here the same way */
     if (!el.hasAttribute('data-x147') && !el.classList.contains('emx147')) { const h = el.closest(CH147x); if (h && !el.closest(KEEP147x) && !KEEPG147x.test(el.textContent || '')) { const all = (h.textContent || '').replace(/\s+/g, '').length; let em = 0; h.querySelectorAll('.em76').forEach(x => { em += (x.textContent || '').replace(/\s+/g, '').length }); if (all - em >= 2) el.classList.add('emx147') } }
-    const cs = getComputedStyle(el); if (cs.display === 'none') return; /* hidden on purpose by an older step: leave hidden */
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none') {
+      /* hidden on purpose: leave it hidden, but a menu tile still gets its icon next to it (never inside the transparent .em76) */
+      const tile = el.closest('.btn.t164');
+      if (k && tile && !tileKey(tile) && !tile.querySelector('.ico174b')) { el.before(mkIco(k, true)); edits++ }
+      return;
+    }
     if (k === '') { el.classList.add('gone174b'); edits++; return }
     const big = el.getBoundingClientRect().height >= 26;
     const f = document.createDocumentFragment(); f.appendChild(mkIco(k, big)); f.appendChild(hidden(el.textContent || ''));
@@ -131,13 +157,18 @@
   const PADSENT = /^(?:A|B|X|Y) on\b|\b(?:A B X Y|LB\/RB|LT\/RT)\b|\b(?:A|B|X|Y|LB|RB) (?:para|cambia|borra|vuelve|te|volver|back|to|takes|opens|abre)\b|\b(?:Toca|Presiona|presiona|Mantén|mantén) (?:A|B|X|Y|LB|RB)\b/;
   const RX_FREE = new RegExp('(^|[\\s(·])(' + PADTOK + ')(?=[\\s,.;:·)]|$)', 'g');
   const RX_PAGER = /^\s*(LB|RB)\s*$/;
+  /* a run of hit pips (the menu's «Golpes» meter) is drawn as the same dots La escalera uses */
+  const RX_PIP = /[\u25CF\u25CB]{2,}/g;
   function textTask(n) {
     const v = n.nodeValue; if (!v || v.length > 600) return null;
     const p = n.parentElement; if (!p || !inChrome(p)) return null;
     const parts = []; /* [start, end, kind, key] */
     let m; EMRX.lastIndex = 0;
     const tab = !!p.closest(TABS174b) || /^\s*[◀←↩⬅◄]\uFE0F?\s*(?:Volver|Menú|Atrás|Salir)/.test(v); /* back arrows: the B keycap already says it */
-    while ((m = EMRX.exec(v))) { const k = tab ? '' : keyOf(m[0]); if (k !== null) { let e = m.index + m[0].length; if (k === '' && v[e] === ' ') e++; parts.push([m.index, e, 'ico', k]) } }
+    const head = !tab && !!p.closest(HEAD174b) && !p.closest(PICS174b) && v.replace(EMRX, '').replace(/[^\p{L}\p{N}]/gu, '').length >= 2;
+    RX_PIP.lastIndex = 0; while ((m = RX_PIP.exec(v))) parts.push([m.index, m.index + m[0].length, 'pip', m[0]]);
+    EMRX.lastIndex = 0;
+    while ((m = EMRX.exec(v))) { let k = tab ? '' : keyOf(m[0], p); if (k === null && head) k = ''; if (k !== null) { let e = m.index + m[0].length; if (k === '' && v[e] === ' ') e++; parts.push([m.index, e, 'ico', k]) } }
     RX_PAREN.lastIndex = 0; while ((m = RX_PAREN.exec(v))) parts.push([m.index, m.index + m[0].length, 'kp', m[1]]);
     if ((m = RX_DOT.exec(v))) parts.push([m.index, m.index + m[0].length, 'kd', m[1]]);
     RX_VERB.lastIndex = 0; while ((m = RX_VERB.exec(v))) parts.push([m.index + m[1].length, m.index + m[0].length, 'k', m[2]]);
@@ -156,6 +187,7 @@
       if (s > at) f.appendChild(document.createTextNode(v.slice(at, s)));
       const seg = v.slice(s, e);
       if (kind === 'ico') { if (k) { f.appendChild(mkIco(k, false)); f.appendChild(hidden(seg)) } else f.appendChild(hidden(seg)) }
+      else if (kind === 'pip') { const w = document.createElement('span'); w.className = 'pp174b'; w.setAttribute('aria-hidden', 'true'); for (const c of seg) { const i = document.createElement('i'); if (c === '\u25CF') i.className = 'on'; w.appendChild(i) } f.appendChild(w); f.appendChild(hidden(seg)) }
       else if (kind === 'kp') { f.appendChild(hidden('(')); f.appendChild(mkKey(k)); f.appendChild(hidden(')')) }
       else if (kind === 'kd') { f.appendChild(hidden(seg.slice(0, seg.length - k.length))); f.appendChild(mkKey(k)) }
       else f.appendChild(mkKey(k));
@@ -171,10 +203,13 @@
     if (k && b.children.length === 0 && t.length <= 2) { b.textContent = ''; b.appendChild(mkIco(k, false)); b.appendChild(hidden(t)); edits++ }
   }
   /* 3. menu door tiles */
+  function tileKey(b) {
+    const lab = (b.childNodes[0] && b.childNodes[0].nodeType === 3 ? b.childNodes[0].nodeValue : b.textContent).trim();
+    return TILE174b[lab] || Object.keys(TILE174b).filter(x => lab.indexOf(x) === 0).map(x => TILE174b[x])[0];
+  }
   function doTile(b) {
     if (b.querySelector(':scope > .ico174b')) return;
-    const lab = (b.childNodes[0] && b.childNodes[0].nodeType === 3 ? b.childNodes[0].nodeValue : b.textContent).trim();
-    const k = TILE174b[lab] || Object.keys(TILE174b).filter(x => lab.indexOf(x) === 0).map(x => TILE174b[x])[0];
+    const k = tileKey(b);
     if (!k) return;
     b.classList.add('tile174b'); b.insertBefore(mkIco(k, true), b.firstChild); edits++;
   }
@@ -186,7 +221,8 @@
       (r.matches('i.em76') ? [r] : [...r.querySelectorAll('i.em76')]).forEach(doEm);
       (r.matches('.hz-b') ? [r] : [...r.querySelectorAll('.hz-b')]).forEach(doHzb);
       (r.matches('.btn.t164') ? [r] : [...r.querySelectorAll('.btn.t164')]).forEach(doTile);
-      const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest(KEEP174b) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      /* text inside an .em76 picture span is doEm's: an icon drawn inside it would be invisible */
+      const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && (n.parentElement.closest(KEEP174b) || n.parentElement.closest('i.em76')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
       const todo = []; let n; while ((n = w.nextNode())) { const t = textTask(n); if (t) todo.push([n, t]) }
       for (const [tn, t] of todo) if (tn.isConnected) applyText(tn, t);
     }
@@ -220,6 +256,6 @@
     if (pend.size && !queued) { queued = true; requestAnimationFrame(flush) }
   });
   const start = () => { busy = true; try { pass(document.body) } finally { busy = false } mo.observe(document.body, { childList: true, subtree: true, characterData: true }) };
-  window.HZun174b = { icons: ICONS174b, map: MAP174b, tiles: TILE174b, svg: svgOf, pass: () => { busy = true; try { pass(document.body) } finally { mo.takeRecords(); busy = false } }, get edits() { return edits }, err: null, ROOT: ROOT174b, KEEP: KEEP174b };
+  window.HZun174b = { icons: ICONS174b, map: MAP174b, mapc: MAPC174b, pics: PICS174b, tiles: TILE174b, svg: svgOf, pass: () => { busy = true; try { pass(document.body) } finally { mo.takeRecords(); busy = false } }, get edits() { return edits }, err: null, ROOT: ROOT174b, KEEP: KEEP174b };
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

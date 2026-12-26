@@ -78,6 +78,8 @@ html body.ts2 ${R}[data-ph=ask] .crstrip.crbt{display:none}
 html body.ts2 ${R}[data-ph=ask] .crinfo .crln+.crln,html body.ts2 ${R}[data-ph=ask] .crinfo .crln+.crbar+.crln{display:none}
 html body.ts2 ${R}[data-ph=ask] .crarena.cr170b{padding:8px 24px}
 html body.ts2 ${R}[data-ph=ask] .crinfo{padding:8px 12px;gap:4px}
+/* ts2 route: the buddy column (card, kits, spawn line) is the tallest; tighter boxes keep it inside the stage */
+html body.ts2 ${R}[data-scr=route] .crrow2 .crbox{gap:8px;padding:12px 16px}
 /* s172 one partner: kits, the corral, the pre-fight pick */
 ${R} .crkits{display:flex;flex-direction:column;gap:4px;min-width:0}
 ${R} .crkit{font-size:14px;line-height:1.3;color:var(--ink)}

@@ -64,7 +64,7 @@ function patch(s, rt) {
   const rg = 'PPL[w].es.replace(/^La señora /,';
   if (s.split(rg).length - 1 === 1) s = s.replace(rg, 'PPL[w].es.replace(/^La señorita /,');
   const i = s.lastIndexOf('</body>'); if (i < 0) throw new Error('fx154b: no </body>');
-  const add = '<meta ' + MARK + ' content="s154"><script id="fx154b-rt">' + RT + '</script>';
+  const add = '<meta ' + MARK + ' content="applied"><script id="fx154b-rt">' + RT + '</script>';
   return { s: s.slice(0, i) + add + s.slice(i), unmapped, changed };
 }
 module.exports = { patch, R };

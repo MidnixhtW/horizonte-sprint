@@ -1,4 +1,4 @@
-/* fx169e runtime (s169 overhaul, package e: game feel and juice). See tools/fx169e.js.
+/* Game feel: sounds, pops, the flow meter, step celebrations and screen slides.
    One shared scope: every top-level name ends in 169e. No chance, no timers for the player, nothing leaves the page.
    1  SFX: the base game's `sfx` object (tone() square blips, gated by st.sound) is extended in place, not duplicated:
       tick (focus moved by D-pad / stick / arrows), confirm and back (a button pressed), ok = a soft chime that climbs a
@@ -8,8 +8,8 @@
    3  A wrong answer gives the picked choice a micro shake (transform only). Both are off under prefers-reduced-motion.
    4  Flow meter: right answers in a row on one screen heat the card's gold edge and show «Ritmo ×N». A miss only cools it.
    5  La escalera: when a step mark rises (👀 Visto, ✓ Lo entiendes, ★ Lo dominas) or the Nivel letter goes up (Nivel 1B → 1C),
-      a short celebration names the new mark. window.HZjuice169e.mark() lets the chunk loop (package d) do the same.
-   6  «Repetir fallos» at the end of a scene (the lines you missed, again, no extra pay). Fights already have fx164a's calm review.
+      a short celebration names the new mark. window.HZjuice169e.mark() lets the chunk loop do the same.
+   6  «Repetir fallos» at the end of a scene (the lines you missed, again, no extra pay). Fights already have their own calm review.
       The scene's end line drops «+N XP»; the pesos it paid float up.
    7  Screens slide in over 180 ms. */
 (function(){
@@ -122,7 +122,7 @@ function scnPost169e(s,again){if(!s||!s.rounds)return;S169e.sc=s;const r=s.round
   D169e.getElementById("rf169e").onclick=()=>{const S0=s.S,rs=miss.slice();rs.forEach(x=>{x.opts=null});
     const S1=Object.create(S0);S1.done=function(right,n){return right===n?"¡Ahora sí! Ya te salen todas. (Now you've got them all.)":"Vas mejor. Esas vuelven en el repaso. (Getting there. Those come back in review.)"};
     s.S=S1;s.rounds=rs;s.i=0;s.right=0;s.pick=null;s.phase="q";s._miss169e=[];s._fan169e=0;s._rep169e=(s._rep169e||0)+1;S169e.streak=0;again()}}
-/* fights already end with «Repetir los fallos con calma» (fx47 report + fx164a): nothing is added there */
+/* fights already end with «Repetir los fallos con calma»: nothing is added there */
 
 /* ---------------- 7  screen changes: slide in, reset the flow ---------------- */
 function onView169e(){const v=V169e();if(!v)return;const k=scrKey169e();if(Date.now()-S169e.lastAns>250)cashMark169e();
@@ -137,18 +137,22 @@ D169e.addEventListener("focusin",e=>{const t=e.target;if(!t||!t.closest||!t.clos
 D169e.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button,[role=button]");if(!b||b.disabled)return;const r=rectOf169e(b);if(r)S169e.lastClick=r;cashMark169e();
   const t0=Date.now(),back=b.hasAttribute("data-back")||/^(back|leave|close|volver|salir|cerrar)\b/i.test((b.textContent||"").trim());
   setTimeout(()=>{if(S169e.lastAns>=t0||S169e.lastWin>=t0)return;back?SND169e.back():SND169e.confirm()},0)},true);
-let pad169e=0;(function padLoop169e(){try{const ps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];let m=0;
-  ps.forEach(p=>{[12,13,14,15].forEach((i,j)=>{if(p.buttons[i]&&p.buttons[i].pressed)m|=1<<j});if(Math.abs(p.axes[0]||0)>.5||Math.abs(p.axes[1]||0)>.5)m|=16});
-  if(m&&m!==pad169e)navNow169e();pad169e=m}catch(_){}requestAnimationFrame(padLoop169e)})();
+/* the pad poll runs only while a pad is connected */
+let pad169e=0,pl169e=0;function padLoop169e(){let ps=[];try{ps=navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected!==false):[]}catch(_){}
+  if(!ps.length){pl169e=0;pad169e=0;return}
+  try{let m=0;ps.forEach(p=>{[12,13,14,15].forEach((i,j)=>{if(p.buttons[i]&&p.buttons[i].pressed)m|=1<<j});if(Math.abs(p.axes[0]||0)>.5||Math.abs(p.axes[1]||0)>.5)m|=16});
+  if(m&&m!==pad169e)navNow169e();pad169e=m}catch(_){}requestAnimationFrame(padLoop169e)}
+function padStart169e(){if(!pl169e){pl169e=1;requestAnimationFrame(padLoop169e)}}
+addEventListener("gamepadconnected",padStart169e);padStart169e();
 
 /* ---------------- boot ---------------- */
 function boot169e(){wrapSfx169e();
-  const prev=window.HZscnPost;window.HZscnPost=function(s,again){const r0=prev?prev.apply(this,arguments):undefined;try{scnPost169e(s,again)}catch(e){console.warn("169e",e)}return r0};
+  const prev=window.HZscnPost;window.HZscnPost=function(s,again){const r0=prev?prev.apply(this,arguments):undefined;try{scnPost169e(s,again)}catch(e){console.warn("juice",e)}return r0};
   const v=V169e();if(v)new MutationObserver(onView169e).observe(v,{childList:true});
   addEventListener("resize",()=>{try{heat169e()}catch(_){}});
   setTimeout(()=>{S169e.esc=escSnap169e()},1500)}
 window.HZjuice169e={snd:SND169e,state:S169e,pop:float169e,celebrate:celebrate169e,
-  /* package d's chunk loop: call mark(es, stage) when a chunk's mark rises (stage 0-3 = Por delante, Visto, Lo entiendes, Lo dominas) */
+  /* call mark(es, stage) when a chunk's mark rises (stage 0-3 = Por delante, Visto, Lo entiendes, Lo dominas) */
   mark(es,stage){const k=MK169e[Math.max(0,Math.min(3,+stage||0))];celebrate169e(k[0],String(es||""),k[1],(+stage||0)>=2)},
   esc:escSnap169e,check:escCheck169e};
 if(D169e.readyState==="loading")D169e.addEventListener("DOMContentLoaded",boot169e);else boot169e();

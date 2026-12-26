@@ -78,7 +78,7 @@ function parts164a(f){const es=[],en=[];if(f.atk){es.push("+"+pct(f.atk)+"% de d
   if(f.crit){es.push("zona de crítico más ancha");en.push("a wider critical zone")}
   const sh=(f.def|0)+(f.time|0)+Math.round((f.res||0)*10);if(sh){es.push("+"+sh+" de aguante en cada pelea");en.push("+"+sh+" stamina every fight")}
   if(f.block){es.push("+"+f.block+" golpe atajado por pelea");en.push("+"+f.block+" blocked hit per fight")}
-  if(f.xp){es.push("+"+pct(f.xp)+"% de XP");en.push("+"+pct(f.xp)+"% XP")}
+  if(f.xp){es.push("+"+pct(f.xp)+"% de progreso");en.push("+"+pct(f.xp)+"% progress")}
   if(f.cash){es.push("+"+pct(f.cash)+"% de pesos");en.push("+"+pct(f.cash)+"% pesos")}
   if(f.find){es.push("+$"+f.find+" por acierto");en.push("+$"+f.find+" per right answer")}
   if(f.cap){es.push("la red pide "+pct(f.cap)+"% menos de aciertos");en.push("+"+pct(f.cap)+"% capture chance")}
@@ -97,7 +97,7 @@ remap164a();
 window.HZgear164a={MAP:MAP164a,STY:STY164a,PRICE:PRICE164a,remap:remap164a};
 window.HZgd164a=function(t){t=String(t||"");const m=t.match(/^(.*?)( Upgrade: \+50% more\.)?$/);const es=GD164a[m[1]];return es?es+(m[2]?" Mejora: +50% más.":""):null};
 const FXR164a=[[/^\+(\d+)% damage$/,"+$1% de daño"],[/^wider crits$/,"zona de crítico más ancha"],[/^\+(\d+) stamina$/,"+$1 de aguante"],[/^stamina max (\d+) per fight$/,"aguante máx. $1 por pelea"],
-  [/^\+(\d+) blocked hits?$/,"+$1 golpe atajado"],[/^\+(\d+)% pesos$/,"+$1% de pesos"],[/^\+(\d+)% XP$/,"+$1% de XP"],[/^\+\$(\d+) per right answer$/,"+$$$1 por acierto"],
+  [/^\+(\d+) blocked hits?$/,"+$1 golpe atajado"],[/^\+(\d+)% pesos$/,"+$1% de pesos"],[/^\+(\d+)% XP$/,"+$1% de progreso"],[/^\+\$(\d+) per right answer$/,"+$$$1 por acierto"],
   [/^\+(\d+)% capture chance$/,"la red pide $1% menos de aciertos"]];
 window.HZfx164a=function(t){const ps=String(t||"").split(" · "),out=[];for(const p of ps){const r=FXR164a.find(x=>x[0].test(p));if(!r)return null;out.push(p.replace(r[0],r[1]))}return out.join(" · ")};
 if(typeof fxText==="function"){fxText=function(f){f=f||{};const t=[];if(f.atk)t.push("+"+pct(f.atk)+"% damage");if(f.crit)t.push("wider crits");

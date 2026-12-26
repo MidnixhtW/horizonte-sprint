@@ -119,18 +119,18 @@ const S133_EXTRA={pay:1,xp:1,od:1,heal:1};
 const s133S1=(n,a,b)=>n===1?a:b;
 const S133_U={
  escudo:v=>[v+" "+s133S1(v,"golpe atajado","golpes atajados"),v+" "+s133S1(v,"hit","hits")+" blocked"],pesos:v=>["+$"+v+" por acierto","+$"+v+" per right answer"],
- xp:v=>["+"+v+"% de XP","+"+v+"% XP"],golpe:v=>["+"+v+"% de daño","+"+v+"% damage"],plata:v=>["+"+v+"% de pesos","+"+v+"% pesos"],red:v=>["+"+v+"% con la red","+"+v+"% net chance"],
- truco:v=>["Truco en "+v+" "+s133S1(v,"pregunta","preguntas"),"Trick on "+v+" "+s133S1(v,"question","questions")],eco:v=>["+"+v+" XP al repetir","+"+v+" XP on the repeat"],
+ xp:v=>["+"+v+"% de progreso","+"+v+"% progress"],golpe:v=>["+"+v+"% de daño","+"+v+"% damage"],plata:v=>["+"+v+"% de pesos","+"+v+"% pesos"],red:v=>["+"+v+"% con la red","+"+v+"% net chance"],
+ truco:v=>["Truco en "+v+" "+s133S1(v,"pregunta","preguntas"),"Trick on "+v+" "+s133S1(v,"question","questions")],eco:v=>["+"+v+" de progreso al repetir","+"+v+" progress on the repeat"],
  tino:v=>["+"+v+" de zona crítica","+"+v+" critical zone"],candado:v=>["un candado cada "+v+" aciertos","a lock every "+v+" right answers"],
- calma:v=>["+"+v+" XP sin afán","+"+v+" XP when unhurried"],siesta:v=>["+$"+v+" en la primera pelea","+$"+v+" on the day's first fight"],
+ calma:v=>["+"+v+" de progreso sin afán","+"+v+" progress when unhurried"],siesta:v=>["+$"+v+" en la primera pelea","+$"+v+" on the day's first fight"],
  pista:v=>["quita una en "+v+" "+s133S1(v,"pregunta","preguntas"),"removes one on "+v+" "+s133S1(v,"question","questions")],mandado:v=>["mandado nivel "+v,"errand level "+v],
  pesca:v=>["+"+v+" de zona verde","+"+v+" green zone"],regalo:v=>["+"+v+" de confianza por regalo","+"+v+" trust per gift"],
  charla:v=>[v+" "+s133S1(v,"charla","charlas")+" con +1",v+" "+s133S1(v,"talk","talks")+" with +1"],olfato:v=>["olfatea a "+v+" pasos","sniffs "+v+" steps out"],
  tumbao:v=>["+"+v+" ms de tumbao","+"+v+" ms swagger ring"],racha:v=>["+$"+v+" cada 5 de racha","+$"+v+" every 5 in a row"],
  mordida:v=>["mordida cada "+v+" aciertos","a bite every "+v+" right answers"],jefe:v=>["+$"+v+" por jefe","+$"+v+" per boss"],
- repaso:v=>["+"+v+" XP en El Café","+"+v+" XP in El Café"],memoria:v=>["+$"+v+" de memoria","+$"+v+" from memory"]
+ repaso:v=>["+"+v+" de progreso en El Café","+"+v+" progress in El Café"],memoria:v=>["+$"+v+" de memoria","+$"+v+" from memory"]
 };
-const S133_XU={pay:n=>["+$"+n+" por acierto","+$"+n+" per right answer"],xp:n=>["+"+n+" XP por acierto","+"+n+" XP per right answer"],
+const S133_XU={pay:n=>["+$"+n+" por acierto","+$"+n+" per right answer"],xp:n=>["+"+n+" de progreso por acierto","+"+n+" progress per right answer"],
  od:n=>["+"+n+" "+s133S1(n,"carga","cargas")+" de tumbao por acierto","+"+n+" overdrive "+s133S1(n,"charge","charges")+" per right answer"],heal:n=>["+"+n+" de vida por acierto","+"+n+" HP per right answer"]};
 const s133Cur=k=>{try{const b=s133Base(k);const R=s133PT();return b&&R?R.S132PT_BY[b]:null}catch(_){return null}};
 const s133Set=k=>{const c=s133Cur(k);return c?S133_MANA[c.id]||null:null};
@@ -158,7 +158,7 @@ const s133SwapPr=k=>(s133Obra("meson")||!(s133S().swaps[k]|0))?0:S133_SWAP;
 function s133XPre(b){const a=s133Act();if(!a||!b)return null;const out=[];for(const p of s133Picks(a.k)){const m=p.m;if(!S133_EXTRA[m.op])continue;let on=false;try{on=S133_CTX[m.ctx].f(b)}catch(_){}if(on)out.push(m)}return out.length?{k:a.k,ms:out}:null}
 function s133XPay(b,x){if(!b||!x||b.lastOk!==true)return;for(const m of x.ms){
   if(m.op==="pay"){try{st.cash=(+st.cash||0)+m.n}catch(_){}b.cash=(b.cash||0)+m.n;s133Pop("🐾 "+m.es+": +$"+m.n,"var(--gold)")}
-  else if(m.op==="xp"){try{gainXP(m.n)}catch(_){}b.xp=(b.xp||0)+m.n;s133Pop("🐾 "+m.es+": +"+m.n+" XP","var(--good)")}
+  else if(m.op==="xp"){try{gainXP(m.n)}catch(_){}b.xp=(b.xp||0)+m.n;s133Pop("🐾 "+m.es+": más progreso","var(--good)")}
   else if(m.op==="od"){b.od=Math.min(s133OdMax(),(b.od||0)+m.n);s133Pop("🐾 "+m.es+": +"+m.n+" tumbao","var(--sky)")}
   else if(m.op==="heal"){try{st.hp=Math.min(s133MaxHP(),(+st.hp||0)+m.n)}catch(_){}s133Pop("🐾 "+m.es+": +"+m.n+" vida","var(--good)")}}s133Hud()}
 const s133Act=()=>{try{const p=st.pets;if(!p||!p.on)return null;return {k:p.on}}catch(_){return null}};
@@ -177,7 +177,7 @@ const S133_CAL={
  coffee:{ic:"☕",es:"Tinto",c:[["+5 de vida más","+5 more HP"],["+1 carga de tumbao","+1 overdrive charge"]]},
  intel:{ic:"🔎",es:"Pista",c:[["suena el audio de la pregunta (si está grabada)","plays the question's recorded clip (when there is one)"],["también muestra el Truco","also shows the memory trick"]]},
  hook:{ic:"💡",es:"Truco",c:[["suena el audio de la pregunta (si está grabada)","plays the question's recorded clip (when there is one)"],["el Truco se queda una pregunta más","the trick stays one more question"]]},
- wingman:{ic:"🐕",es:"Xolo",c:[["la pregunta vuelve con su audio primero","the question comes back with its clip first"],["si la aciertas cuando vuelve: +5 XP","get it right when it comes back: +5 XP"]]}
+ wingman:{ic:"🐕",es:"Xolo",c:[["la pregunta vuelve con su audio primero","the question comes back with its clip first"],["si la aciertas cuando vuelve: +5 de progreso","get it right when it comes back: +5 progress"]]}
 };
 const s133Callo=k=>{const n=s133S().callo[k]|0;return n>=S133_CALLO[1]?2:n>=S133_CALLO[0]?1:0};
 function s133CalloAdd(k){const s=s133S(),c0=s133Callo(k);s.callo[k]=(s.callo[k]|0)+(s133Obra("piso")?2:1);const c1=s133Callo(k);
@@ -411,7 +411,7 @@ function s133Key(e){try{if(!s133OnScr()||e.ctrlKey||e.altKey||e.metaKey)return;c
 /* ---------- gear Mk in «Equipo y estilo»: the table price, a preview, and our own buy (the base price list is left alone) ---------- */
 const s133Pct=v=>Math.round(+(v*100).toFixed(6))+"%",s133Int=v=>String(Math.round(+v.toFixed(6)));
 const S133_GFX={atk:["daño","damage",s133Pct],def:["defensa","defence",s133Int],crit:["crítico","critical",s133Pct],
- cash:["pesos","pesos",s133Pct],xp:["XP","XP",s133Pct],time:["tiempo","time",s133Int],find:["$ por acierto","$ per right answer",s133Int],
+ cash:["pesos","pesos",s133Pct],xp:["progreso","progress",s133Pct],time:["tiempo","time",s133Int],find:["$ por acierto","$ per right answer",s133Int],
  cap:["red","net",s133Pct],res:["aguante","resistance",s133Pct]};
 function s133GearPrev(k){try{const G=GEAR[k],lv=gLv(k);if(!G||lv>=3)return null;const e=Object.entries(G.fx||{}).find(([a])=>a==="block"||S133_GFX[a]);if(!e)return null;const [a,v]=e;
   if(a==="block")return [`ataja ${lv} ▶ ${lv+1}`,`blocks ${lv} ▶ ${lv+1}`];const U=S133_GFX[a],s0=1+.5*(lv-1),s1=1+.5*lv;return [`${U[0]} +${U[2](v*s0)} ▶ +${U[2](v*s1)}`,`${U[1]} +${U[2](v*s0)} ▶ +${U[2](v*s1)}`]}catch(_){return null}}
@@ -467,7 +467,7 @@ function s133Install(){if(S133.inst)return;S133.inst=true;s133S();
   if(typeof answer==="function"&&!answer.__s133){const f=answer;answer=function(k){const b=s133Bat();let pre=null;
       try{if(b&&b.phase==="q"&&Array.isArray(b.queue))pre={b,i:b.i,combo:b.combo|0,x:s133XPre(b),q:b.queue[b.i]}}catch(_){}
       const r=f.apply(this,arguments);try{if(pre&&b.phase!=="q"){s133XPay(b,pre.x);s133Keep(b,pre);
-        if(b.lastOk===true&&pre.q&&pre.q.s133xo===1){pre.q.s133xo=2;try{gainXP(5)}catch(_){}b.xp=(b.xp||0)+5;s133Pop("🐕 Xolo con callo: +5 XP","var(--good)")}}}catch(e){s133Log("answer",e)}return r};answer.__s133=1}else if(typeof answer!=="function")s133Log("answer missing");
+        if(b.lastOk===true&&pre.q&&pre.q.s133xo===1){pre.q.s133xo=2;try{gainXP(5)}catch(_){}b.xp=(b.xp||0)+5;s133Pop("🐕 Xolo con callo: más progreso","var(--good)")}}}catch(e){s133Log("answer",e)}return r};answer.__s133=1}else if(typeof answer!=="function")s133Log("answer missing");
   if(typeof useItem==="function"&&!useItem.__s133){const f=useItem;useItem=function(k){const b=s133Bat();let pre=null;
       try{pre={n:(st.items&&st.items[k])|0,qlen:b&&Array.isArray(b.queue)?b.queue.length:0}}catch(_){}
       const r=f.apply(this,arguments);try{if(pre&&b&&S133_CAL[k]&&((st.items[k]|0)<pre.n))s133ItemFx(k,b,pre)}catch(e){s133Log("useItem",e)}return r};useItem.__s133=1}else if(typeof useItem!=="function")s133Log("useItem missing");

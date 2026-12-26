@@ -1,6 +1,5 @@
 {
   "version": 3,
-  "_note": "Rubric v3 (out/briefs/rubric172.md). Niveles are anchored to published can-do bands; _band and _scale are internal codes for the brief and must never be rendered. UI shows Nivel, the band name and the misiones only.",
   "rules": {
     "window": 12,
     "two_option_count": 0.5,
@@ -17,7 +16,7 @@
     "resp": {"ic": "💬", "es": "Respondes",  "en": "You answer"}
   },
   "levels": [
-    {"nivel": 1, "band_es": "Primeros pasos", "band_en": "First steps", "_band": "Pre-A1", "_scale": "NL-NM", "steps": [1, 4],
+    {"nivel": 1, "band_es": "Primeros pasos", "band_en": "First steps", "steps": [1, 4],
      "need": {"n": 4, "k": 2, "days": 2, "gap_h": 20, "cc": 0.5},
      "mis": [
       {"id": "1a", "skill": "oir", "steps": [1, 2], "t_es": "Colores y números al oído", "t_en": "Colours and numbers by ear",
@@ -27,19 +26,19 @@
       {"id": "1c", "skill": "resp", "steps": [1, 2, 3, 4], "t_es": "Tu primer pedido", "t_en": "Your first order",
        "es": "En el puesto eliges bien cómo pedir: «Dos mangos, por favor».", "en": "At the stall you pick the right way to ask: \"Two mangoes, please.\""}
      ]},
-    {"nivel": 2, "band_es": "Primeros pasos", "band_en": "First steps", "_band": "A1 (low)", "_scale": "NM-NH", "steps": [5, 8],
+    {"nivel": 2, "band_es": "Primeros pasos", "band_en": "First steps", "steps": [5, 8],
      "need": {"n": 4, "k": 2, "days": 2, "gap_h": 20, "cc": 0.5},
      "mis": [
       {"id": "2a", "skill": "oir", "steps": [5, 6], "t_es": "¿Dónde está?", "t_en": "Where is it?",
        "es": "Cuando Rina pregunta «¿dónde está el control?», entiendes dónde queda.", "en": "When Rina asks \"where's the remote?\", you understand where it is."},
       {"id": "2b", "skill": "ent", "steps": [7], "t_es": "Quién es quién", "t_en": "Who is who",
-       "es": "Sabes quién es quién en la casa: Rina, Baye, Fredo, Tari y Tachi.", "en": "You know who is who at home: Rina, Baye, Fredo, Tari and Tachi."},
+       "es": "Sabes quién es quién en la familia: Rina, Baye, Fredo, Tari y Tachi.", "en": "You know who is who in the family: Rina, Baye, Fredo, Tari and Tachi."},
       {"id": "2c", "skill": "ent", "steps": [8], "t_es": "El cuerpo y la ropa", "t_en": "Body and clothes",
        "es": "Entiendes «me duele la cabeza» y «ponte la camisa».", "en": "You understand \"my head hurts\" and \"put your shirt on\"."},
       {"id": "2d", "skill": "resp", "steps": [5, 6, 7, 8], "t_es": "Saludas a la familia", "t_en": "You greet the family",
        "es": "Saludas y presentas a la familia de Emily eligiendo bien qué decir.", "en": "You greet and introduce Emily's family by choosing what to say."}
      ]},
-    {"nivel": 3, "band_es": "Ya te defiendes", "band_en": "You get by", "_band": "A1", "_scale": "NH", "steps": [9, 12],
+    {"nivel": 3, "band_es": "Ya te defiendes", "band_en": "You get by", "steps": [9, 12],
      "need": {"n": 5, "k": 3, "days": 2, "gap_h": 20, "cc": 0.5},
      "mis": [
       {"id": "3a", "skill": "oir", "steps": [9], "t_es": "¿Ya comiste?", "t_en": "Have you eaten?",
@@ -49,7 +48,7 @@
       {"id": "3c", "skill": "resp", "steps": [9, 12], "t_es": "Pides en el kiosco", "t_en": "You order at the kiosk",
        "es": "A «¿Qué vas a querer?» respondes bien y entiendes el precio.", "en": "You answer \"What will you have?\" well and understand the price."}
      ]},
-    {"nivel": 4, "band_es": "Ya te defiendes", "band_en": "You get by", "_band": "A2 (low)", "_scale": "IL", "steps": [13, 16],
+    {"nivel": 4, "band_es": "Ya te defiendes", "band_en": "You get by", "steps": [13, 16],
      "need": {"n": 5, "k": 3, "days": 2, "gap_h": 20, "cc": 0.55},
      "mis": [
       {"id": "4a", "skill": "oir", "steps": [14, 15], "t_es": "Los planes de mañana", "t_en": "Tomorrow's plans",
@@ -59,7 +58,7 @@
       {"id": "4c", "skill": "resp", "steps": [13, 14, 16], "t_es": "Cuentas tu día", "t_en": "You tell your day",
        "es": "Cuentas tu día eligiendo bien qué decir.", "en": "You tell your day by choosing what to say."}
      ]},
-    {"nivel": 5, "band_es": "Ya conversas", "band_en": "You hold a conversation", "_band": "A2", "_scale": "IL-IM", "steps": [17, 20],
+    {"nivel": 5, "band_es": "Ya conversas", "band_en": "You hold a conversation", "steps": [17, 20],
      "need": {"n": 6, "k": 3, "days": 2, "gap_h": 20, "cc": 0.55},
      "mis": [
       {"id": "5a", "skill": "oir", "steps": [17], "t_es": "Gustos y dolores", "t_en": "Likes and aches",
@@ -69,17 +68,17 @@
       {"id": "5c", "skill": "resp", "steps": [17, 19], "t_es": "Dices qué te gusta", "t_en": "You say what you like",
        "es": "Dices qué te gusta más eligiendo bien la respuesta.", "en": "You say what you like best by picking the right reply."}
      ]},
-    {"nivel": 6, "band_es": "Ya conversas", "band_en": "You hold a conversation", "_band": "A2+", "_scale": "IM", "steps": [21, 24],
+    {"nivel": 6, "band_es": "Ya conversas", "band_en": "You hold a conversation", "steps": [21, 24],
      "need": {"n": 6, "k": 3, "days": 2, "gap_h": 44, "cc": 0.6},
      "mis": [
       {"id": "6a", "skill": "oir", "steps": [22, 23], "t_es": "Lo que hizo Tachi", "t_en": "What Tachi did",
        "es": "Sigues lo que hizo Tachi ayer cuando te lo cuenta.", "en": "You follow what Tachi did yesterday when she tells you."},
       {"id": "6b", "skill": "ent", "steps": [21, 24], "t_es": "Cartagena antes", "t_en": "Cartagena back then",
-       "es": "Entiendes cómo era Cartagena antes en los cuentos de Baye.", "en": "You understand what Cartagena used to be like in Baye's stories."},
+       "es": "Entiendes los cuentos de la familia sobre cómo era Cartagena antes.", "en": "You understand the family's stories about what Cartagena used to be like."},
       {"id": "6c", "skill": "resp", "steps": [21, 22], "t_es": "Lo que hiciste ayer", "t_en": "What you did yesterday",
        "es": "Cuentas qué hiciste ayer eligiendo bien qué decir.", "en": "You tell what you did yesterday by choosing what to say."}
      ]},
-    {"nivel": 7, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "_band": "B1 (low)", "_scale": "IM-IH", "steps": [25, 28],
+    {"nivel": 7, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "steps": [25, 28],
      "need": {"n": 7, "k": 4, "days": 2, "gap_h": 44, "cc": 0.6},
      "mis": [
       {"id": "7a", "skill": "oir", "steps": [26], "t_es": "¡Ven, mira!", "t_en": "Come, look!",
@@ -89,7 +88,7 @@
       {"id": "7c", "skill": "resp", "steps": [26, 27], "t_es": "Dámelo, se lo di", "t_en": "Give it to me, I gave it",
        "es": "Eliges bien cómo pedir y dar cosas: «dámelo», «se lo di».", "en": "You pick the right way to ask for and give things: \"give it to me\", \"I gave it to her\"."}
      ]},
-    {"nivel": 8, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "_band": "B1", "_scale": "IH", "steps": [29, 32],
+    {"nivel": 8, "band_es": "Hablas con soltura", "band_en": "You speak with ease", "steps": [29, 32],
      "need": {"n": 7, "k": 4, "days": 3, "gap_h": 44, "cc": 0.6},
      "mis": [
       {"id": "8a", "skill": "oir", "steps": [31], "t_es": "Quiero que vengas", "t_en": "I want you to come",
@@ -99,7 +98,7 @@
       {"id": "8c", "skill": "resp", "steps": [29], "t_es": "La cosa que…", "t_en": "The thing that…",
        "es": "Explicas algo sin saber la palabra: «la cosa que…».", "en": "You explain something without knowing the word: \"the thing that…\"."}
      ]},
-    {"nivel": 9, "band_es": "Como en casa", "band_en": "Right at home", "_band": "B1+ (low)", "_scale": "IH-AL", "steps": [33, 36],
+    {"nivel": 9, "band_es": "Como en casa", "band_en": "Right at home", "steps": [33, 36],
      "need": {"n": 8, "k": 4, "days": 3, "gap_h": 68, "cc": 0.65},
      "mis": [
       {"id": "9a", "skill": "oir", "steps": [33, 34], "t_es": "Si tuviera…", "t_en": "If I had…",
@@ -109,7 +108,7 @@
       {"id": "9c", "skill": "resp", "steps": [33, 34], "t_es": "Qué harías tú", "t_en": "What you would do",
        "es": "Dices qué harías tú eligiendo bien la respuesta.", "en": "You say what you would do by picking the right reply."}
      ]},
-    {"nivel": 10, "band_es": "Como en casa", "band_en": "Right at home", "_band": "B1+", "_scale": "AL", "steps": [37, 40],
+    {"nivel": 10, "band_es": "Como en casa", "band_en": "Right at home", "steps": [37, 40],
      "need": {"n": 8, "k": 4, "days": 3, "gap_h": 68, "cc": 0.65},
      "mis": [
       {"id": "10a", "skill": "oir", "steps": [37], "t_es": "Ajá, eche, o sea", "t_en": "Ajá, eche, o sea",

@@ -50,7 +50,7 @@ rep('["secondwind","4 misses forgiven per battle","5 misses forgiven per battle"
 rep('${(b.swUsed||0)<modLv("secondwind")&&b.mode!=="medic"?"<br>2º ALIENTO x"+(modLv("secondwind")-(b.swUsed||0)):""}', '');
 /* drills: Scout Sense adds a combo step; every miss now keeps the combo; finisher every 5th */
 rep('lv=>"Scout misses keep your combo, and scouts pay +"+2*lv+" XP"',
-  'lv=>"Los scouts dan +"+2*lv+" XP y +1 combo · Scouts pay +"+2*lv+" XP and +1 combo"');
+  'lv=>"Los scouts suman 1 al combo, nivel "+lv+" · Scouts add +1 combo, level "+lv');
 rep('if(ok){drl.ok++;drl.combo=(drl.combo||0)+1;drl.best=Math.max(drl.best||0,drl.combo);',
   'if(ok){drl.ok++;drl.combo=(drl.combo||0)+1+(e.fresh&&ml("scoutluck")?1:0);drl.best=Math.max(drl.best||0,drl.combo);if(drl.combo%5===0&&window.HZfin128)HZfin128();');
 rep('else{sfx.no();if(!(e.fresh&&ml("scoutluck")))drl.combo=0;',

@@ -38,7 +38,11 @@ const BM147 = [["dcrateb",98],["dcrates",273],["dcrateg",585],["dcratep",1040],[
     /* ---------- P ---------- */
     check('P1 the built page carries fx169g once', n(fx.MARK) === 1 && n('<style id="fx169g">') === 1);
     check('P2 the s148 cuts are gone', !fx.EDITS.some(([a]) => html.includes(a)), fx.EDITS.filter(([a]) => html.includes(a)).map(x => x[0].slice(0, 60)));
-    check('P3 the s147 values are in', fx.EDITS.every(([, b]) => html.includes(b)));
+    /* zz180scrub strips JS comments from the shipped page, so compare the replacement the way the scrub leaves it; a replacement
+       that is only a comment (edit 0 deletes code) scrubs to '' and is covered by P2 (its anchor is gone) */
+    const { stripJS } = require('./zz180scrub.js');
+    const miss169 = fx.EDITS.map(([, b]) => b).filter(b => { if (html.includes(b)) return false; const t = stripJS(b).trim(); return !!t && !html.includes(t) });
+    check('P3 the s147 values are in', !miss169.length, miss169.map(b => b.slice(0, 60)));
     const { launch } = require('./cdp150.js');
     const C = await launch(+(process.argv[3] || 9831));
     const J = async js => { const r = await C.ev(js, 300000); try { return JSON.parse(r) } catch (e) { return r } };

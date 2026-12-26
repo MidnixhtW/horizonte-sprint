@@ -63,7 +63,7 @@ ${B} #cpRoot .cpCard .wh169d{display:block;font-size:14px;font-weight:700;color:
 ${B} #cpRoot .cpCard .ln169d{color:var(--ink,#e9edf5)}
 ${B} #cpRoot .cpCard .hl169d{background:none;color:var(--gold2,#ffd36b);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 ${B} #cpRoot .cpCard .yo169d{font-size:14px;color:var(--ink2,#aab3c5);text-align:left}
-/* La Campaña checks («¿Qué dirías?», Repaso, Oído): a big prompt and big answer buttons (Dre s171: the screen was a third used) */
+/* La Campaña checks («¿Qué dirías?», Repaso, Oído): a big prompt and big answer buttons that fill the screen */
 ${B} #view #cpRoot .opts .opt{min-height:64px!important;height:auto!important;font-size:19px}
 ${B} #view #cpRoot .win .lbl{font-size:21px!important;line-height:1.3}
 ${B} #view #cpRoot .q108{font-size:22px}

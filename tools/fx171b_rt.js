@@ -1,5 +1,5 @@
-/* fx171b runtime (s171 declutter pass, part b). Loaded by tools/fx171b.js at the end of <body>. One shared scope: names end in 171b.
-   1  ☰ menu: on the Aprender tab fx169c's lesson card (#lc169c) is hidden and its step is a sub-line of #cont72 («La escalera · Paso N: …»).
+/* Menu next-step card, slate map bubbles, one route goal. Names end in 171b.
+   1  ☰ menu: on the Aprender tab the lesson card (#lc169c) is hidden and its step is a sub-line of #cont72 («La escalera · Paso N: …»).
    2  HZbark171b / HZbub171b draw the map's speech bubbles in the dark-slate look (called from the base page's drawing code).
    3  route171b(): where X's route goes (HZflow164's next step → La Campaña's place). While it differs from the scene goal, HZgoal112 /
       HZgoal113 return nothing and HZgoalOff171b() hides the orange arrow; the route target gets a gold pin or a gold edge arrow, and
@@ -8,8 +8,8 @@
   'use strict';
   if (window.HZ171bok) return;
   const D = document, $i = id => D.getElementById(id);
-  const dbg171b = { merged: 0, bark: 0, bub: 0, pin: 0, edge: 0, off: 0, route: null };
-  window.HZ171b = dbg171b;
+  const stat171b = { merged: 0, bark: 0, bub: 0, pin: 0, edge: 0, off: 0, route: null };
+  window.HZ171b = stat171b;
   const E171b = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let tok171b = null;
   function tok() {
@@ -44,7 +44,8 @@
     if (name) { cx.fillStyle = tok().gold; cx.font = `700 ${f0}px ${FONT171b}`; yy += f0; cx.fillText(name, bx + w / 2, yy - Math.round(f0 * .15)); yy += gap }
     cx.fillStyle = INK171b; cx.font = `700 ${f1}px ${FONT171b}`; yy += f1; cx.fillText(es, bx + w / 2, yy - Math.round(f1 * .15));
     if (en) { yy += gap; cx.fillStyle = INK2171b; cx.font = `500 ${f2}px ${FONT171b}`; yy += f2; cx.fillText(en, bx + w / 2, yy - Math.round(f2 * .15)) }
-    dbg171b.bark++; dbg171b.lastBark = { name, es, f0: f0 / k, f1: f1 / k, f2: f2 / k };
+    stat171b.bark++; const lb = stat171b.lastBark;
+    if (!lb || lb.name !== name || lb.es !== es || lb.f1 !== f1 / k) stat171b.lastBark = { name, es, f0: f0 / k, f1: f1 / k, f2: f2 / k };
   };
   window.HZbub171b = function (cx, n, x, y, s, text) {
     const k = k171b(cx), f = Math.round(Math.max(14 * k, 4 * s));
@@ -54,7 +55,7 @@
     rr171b(cx, x - w / 2, y - h, w, h, Math.round(6 * k)); cx.fill(); cx.stroke();
     const tl = Math.round(5 * k); cx.beginPath(); cx.moveTo(x - tl, y - 1); cx.lineTo(x, y + tl); cx.lineTo(x + tl, y - 1); cx.closePath(); cx.fill();
     cx.fillStyle = INK171b; cx.fillText(text, x, y - h / 2 + 1); cx.restore();
-    dbg171b.bub++; dbg171b.lastBub = { text, f: f / k };
+    stat171b.bub++; const lu = stat171b.lastBub; if (!lu || lu.text !== text || lu.f !== f / k) stat171b.lastBub = { text, f: f / k };
   };
 
   /* ---------- 3: one goal, the route's ---------- */
@@ -71,11 +72,11 @@
       const place = String(l.place || '').replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]+/, '').trim();
       rt171b = l.npc ? { npc: l.npc, place } : { b: l.b, place };
     } catch (_) { rt171b = null }
-    dbg171b.route = rt171b; return rt171b;
+    stat171b.route = rt171b; return rt171b;
   }
   let g112raw171b = null;
   function off171b(g) { const r = route171b(); if (!r) return false; if (r.npc) return true; return !!(g && g.b && g.b !== r.b) }
-  window.HZgoalOff171b = function () { try { const g = g112raw171b ? g112raw171b() : null; const o = !!g && off171b(g); if (o) dbg171b.off++; return o } catch (_) { return false } };
+  window.HZgoalOff171b = function () { try { const g = g112raw171b ? g112raw171b() : null; const o = !!g && off171b(g); if (o) stat171b.off++; return o } catch (_) { return false } };
   function wrapGoal171b() {
     const g0 = window.HZgoal112; if (typeof g0 !== 'function' || g0.__171b) return;
     g112raw171b = g0;
@@ -97,18 +98,20 @@
       if (typeof mode !== 'undefined' && mode !== 'world') return;
       if (typeof st !== 'undefined' && st && st.nav) return;
       const r = route171b(); if (!r) return;
-      /* the route and the scene goal agree on a building: fx171a already pins it */
+      /* the route and the scene goal agree on a building: it is already pinned */
       if (r.b && g112raw171b) { const g = g112raw171b(); if (g && g.b === r.b) return }
       let wx, wy;
       if (r.npc) { const n = typeof NPCS !== 'undefined' && NPCS.find(q => q && q.id === r.npc); if (!n || n.x == null) return; wx = (n.x * T - camX + 8) * s; wy = (n.y * T - camY - 10) * s }
       else { const b = typeof BUILD !== 'undefined' && BUILD.find(q => q.id === r.b); if (!b) return; wx = (b.x * T - camX + b.w * T / 2) * s; wy = (b.y * T - camY) * s - 6 * s }
       const W = cx.canvas.width, H = cx.canvas.height, rad = Math.max(8, Math.min(14, Math.round(3.6 * s)));
       const bob = Math.sin(t / 220) * 1.5 * s;
-      if (wx > 0 && wx < W && wy > rad * 2 && wy < H) { pinAt171b(cx, wx, Math.max(rad + 6, wy - rad * 1.6 + bob), rad); dbg171b.pin++; return }
+      if (wx > 0 && wx < W && wy > rad * 2 && wy < H) { pinAt171b(cx, wx, Math.max(rad + 6, wy - rad * 1.6 + bob), rad); stat171b.pin++; return }
       const ang = Math.atan2(wy - H / 2, wx - W / 2), m = 14 * s;
       const ex = Math.max(m, Math.min(W - m, W / 2 + Math.cos(ang) * W)), ey = Math.max(m * 2, Math.min(H - m, H / 2 + Math.sin(ang) * H));
       const T0 = tok(); cx.save(); cx.translate(ex, ey); cx.rotate(ang); cx.fillStyle = T0.gold; cx.strokeStyle = T0.s0; cx.lineWidth = Math.max(1, s / 2);
-      /* a notched arrowhead: it reads as pointing at the target at any angle */ cx.beginPath(); cx.moveTo(11 * s, 0); cx.lineTo(-6 * s, -6.5 * s); cx.lineTo(-2 * s, 0); cx.lineTo(-6 * s, 6.5 * s); cx.closePath(); cx.fill(); cx.stroke(); cx.restore(); dbg171b.edge++; dbg171b.lastEdge = { ex: Math.round(ex), ey: Math.round(ey), wx: Math.round(wx), wy: Math.round(wy) };
+      /* a notched arrowhead: it reads as pointing at the target at any angle */ cx.beginPath(); cx.moveTo(11 * s, 0); cx.lineTo(-6 * s, -6.5 * s); cx.lineTo(-2 * s, 0); cx.lineTo(-6 * s, 6.5 * s); cx.closePath(); cx.fill(); cx.stroke(); cx.restore(); stat171b.edge++;
+      const le = stat171b.lastEdge, rx = Math.round(ex), ry = Math.round(ey), qx = Math.round(wx), qy = Math.round(wy);
+      if (!le || le.ex !== rx || le.ey !== ry || le.wx !== qx || le.wy !== qy) stat171b.lastEdge = { ex: rx, ey: ry, wx: qx, wy: qy };
     } catch (_) { }
   }
   function wrapMap171b() {
@@ -135,7 +138,7 @@
     const tab = (window.HZhub169c && HZhub169c.tab && HZhub169c.tab()) || lc.dataset.tab || 'learn';
     let sub = ct.querySelector('.lad171b');
     if (tab !== 'learn') { lc.classList.remove('mg171b'); if (sub) sub.remove(); return }
-    if (!lc.classList.contains('mg171b')) { lc.classList.add('mg171b'); dbg171b.merged++ }
+    if (!lc.classList.contains('mg171b')) { lc.classList.add('mg171b'); stat171b.merged++ }
     const ck = (lc.querySelector('.ck169c') || {}).textContent || '', cn = ((lc.querySelector('.cn169c') || {}).textContent || '').trim();
     const en = ((lc.querySelector(':scope .cx169c > .en154') || {}).textContent || '').trim();
     const m = ck.match(/Próximo paso · (\d+)/);
@@ -150,6 +153,10 @@
     if (sub.dataset.k !== key) { sub.dataset.k = key; sub.innerHTML = E171b(es) + (eng ? '<span class="en154"> · ' + E171b(eng) + '</span>' : '') }
     /* the hidden card's button never keeps the focus */
     const a = D.activeElement; if (a && a.id === 'ca169c') { try { if (window.PD130pad && PD130pad.setFocus) PD130pad.setFocus(ct); else ct.focus({ preventScroll: true }) } catch (_) { } }
+    /* openScreen's late hook focuses #view 60 ms after the screen opens and can take the ring from #cont72; for the first second
+       of a fresh menu the ring goes back to #cont72 (later clicks on the screen are left alone) */
+    if (!ct.dataset.t171b) ct.dataset.t171b = String(performance.now());
+    else if ((!a || a === D.body || a.id === 'view') && performance.now() - +ct.dataset.t171b < 1000) { try { if (window.PD130pad && PD130pad.setFocus) PD130pad.setFocus(ct); else ct.focus({ preventScroll: true }) } catch (_) { } }
   }
 
   /* A on an Etapa track puts the ring on the lesson card's button (fx169c); while that card is folded in, the ring goes to #cont72 */

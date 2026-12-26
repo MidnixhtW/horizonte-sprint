@@ -12,7 +12,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
   /* ---------- unit ---------- */
   check('U1 runtime parses, no chance, no network', (() => { try { new Function(RT); return !/Math\.random/.test(RT) && !/\bfetch\s*\(|XMLHttpRequest/.test(RT) } catch (e) { return false } })());
   check('U2 CSS: text ≥ 12 px, no transition:all', !/font-size:\s*(?:[0-9]|1[01])(?:\.\d+)?px/.test(fx.CSS) && !/transition:\s*all/.test(fx.CSS));
-  const allNew = fx.EDITS.map(e => e[1]).concat(fx.SENT.map(e => e[1])).join('\n') + RT;
+  /* the mute list names the old «cuñao» voice-map keys on purpose (they are deleted, never shown) */
+  const allNew = fx.EDITS.map(e => e[1]).concat(fx.SENT.map(e => e[1])).join('\n') + RT.replace(/const MUTEX164b=\[[\s\S]*?\];/, '');
   check('U3 no banned Costeño words, no señora/doña Rina, no «cuñao» or «¡Eche!» to Tachi in new text', !/\b(parce|vosotros|zumo)\b|¿qué más, pues\?|(señora|doña) Rina|cuñao\b(?![^\n]*(test|\/))/i.test(allNew.replace(/\/\*[\s\S]*?\*\//g, '')) && !/move\.es="¡Eche!/.test(RT));
   /* a sandbox with just enough globals to load the runtime */
   const win = { HZmi124: null, performance: { now: () => Date.now() } };
@@ -31,6 +32,26 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
     check('U8 «cuñao» → «hermano» in text only (audio keys and voice rows keep their key)', n === 1 && /"¿Qué más, hermano\? ¿Todo bien\?","What/.test(s1) && /cuñao\? ¿Todo bien\?":\["V_/.test(s1) && /"Oye, cuñao","fredo"/.test(s1), s1) }
   { const [s1, n] = fx.son('["¡Ay, mijo! Ven acá.","Oh, honey! Come here."],{say:"Mijo, qué rico.",en:"Honey, so good."},["Mija, ven.","Honey, come."]');
     check('U9 «mijo» lines say «son», a «mija» line keeps its gloss', n === 2 && /Oh, son!/.test(s1) && /en:"Son, so good/.test(s1) && /"Honey, come\."/.test(s1), s1) }
+  /* round 6: Tari's «cuñado» lines → «hermano»; their clips muted; drill rows that break a family fact or say cuñado/cuñao go */
+  { let s0 = '', bad = []; fx.CUNADO.forEach(([a, b, n], i) => { s0 += '"' + a + '":["V_x' + i + '.mp3",0,1],'; for (let j = 0; j < n; j++) s0 += '["' + a + '","en"],' });
+    const s1 = fx.cunado(s0);
+    fx.CUNADO.forEach(([a, b, n], i) => { if (s1.split('"' + a + '":["V_x' + i + '.mp3"').length !== 2) bad.push('key lost: ' + a); if (s1.split('["' + b + '","en"]').length - 1 !== n) bad.push('not rewritten: ' + a);
+      if (!/hermano|Hermano/.test(b) || /cuñad?o/i.test(b)) bad.push('new text: ' + b) });
+    let threw = false; try { fx.cunado(s0 + '["' + fx.CUNADO[1][0] + '","en"],') } catch (_) { threw = true }
+    check('U10 cunado(): every copy of each line says «hermano», the audio-map key stays, an extra copy stops the build', !bad.length && threw && fx.CUNADO.length === 9, bad) }
+  { const gone = fx.EDITS.filter(e => e[1] === '' && /^\["/.test(e[0])).map(e => JSON.parse(e[0].replace(/,$/, ''))[0]);
+    const need = ['Ey, ¿después jugamos dominó con mi papá?', 'Hoy rezamos la novena en la casa de Tía Tachi. Después hay natilla y buñuelos.'].concat(fx.CUNADO.slice(0, 4).map(e => e[0]));
+    check('U11 ear-drill rows removed: Fredo\'s dominó con mi papá, the novena at Tía Tachi\'s house, Tari\'s «cuñado» rows, Fredo\'s «cuñao» rows',
+      need.every(t => gone.includes(t)) && gone.filter(t => /cuñao/.test(t)).length === 5 && gone.includes('¡Salud, cuñado! Eso merece otra ronda.'), gone.length) }
+  { const vm = {}; fx.CUNADO.forEach(([a]) => { vm[a] = ['x.mp3', 0, 1] }); vm['¡Salud, cuñado! Eso merece otra ronda.'] = ['V_tari2.mp3', 0, 1]; vm['¡Claro, cuñado! Para eso estamos.'] = ['y.mp3', 0, 1];
+    const w2 = { HZmi124: null, HZvm88: vm, performance: win.performance };
+    const X = ['¿Qué más, cuñao? ¿Todo bien?', 'Ey, ¿después jugamos dominó con mi papá?', 'Hoy rezamos la novena en la casa de Tía Tachi. Después hay natilla y buñuelos.'];
+    X.forEach(t => { vm[t] = ['O1.mp3', 0, 1] });
+    const R2 = new Function('window', 'document', 'MutationObserver', 'setInterval', 'setTimeout', 'st', RT + ';return window.HZ164b')(w2, doc, function () { this.observe = () => {} }, () => 0, () => 0, {});
+    const left = Object.keys(vm);
+    check('U12 runtime deletes the 9 old «cuñado» clips, Fredo\'s «cuñao» clips, the dominó-with-Baye and novena-at-Tachi\'s clips at load; El brindis (dz172a) and the player\'s own line keep theirs',
+      R2.muted.length === 12 && left.length === 2 && left.includes('¡Salud, cuñado! Eso merece otra ronda.') && JSON.stringify(R2.mute) === JSON.stringify(fx.CUNADO.map(e => e[0])) &&
+      R2.muteX.length === 8 && R2.muteX.filter(t => /cuñao/i.test(t)).length === 6 && X.every(t => R2.muteX.includes(t)), left) }
 
   const file = process.argv[2] && path.resolve(process.argv[2]);
   if (file) {
@@ -148,8 +169,18 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
         const th = await C.ev(`(()=>{const T=HZp122_campana_test,k=HZnewCap164("cp"),c=HZ164b.cp(),seen=T.S().seen;const now=T.NP(2).concat(T.LP(2)).filter(id=>!seen[id]);
           return {cap:k.cap,load:k.load,now:now.length,cut:(c.cut[2]||[]).length,carry3:(c.carry[3]||[]).length,calm:!!document.querySelector("#cpRoot .calm164b"),calmTxt:((document.querySelector("#cpRoot .calm164b")||{}).innerText||"").slice(0,60),d2:window.HZmi124.days[1].say.length+window.HZmi124.days[1].listen.length,d3:window.HZmi124.days[2].say.length+window.HZmi124.days[2].listen.length}})()`);
         check('L27 high pile: Día 2 brings only the cap, the rest moves to Día 3, a calm Spanish-first line says so', th.load >= 30 && th.now <= th.cap && th.cut > 0 && th.carry3 === th.cut && th.calm && /menos frases nuevas/.test(th.calmTxt), th);
-        const tot = await C.ev(`(()=>{const c=HZ164b.cp(),o=new Set(HZ164b.eff(2).say.concat(HZ164b.eff(2).listen,HZ164b.eff(3).say,HZ164b.eff(3).listen));return ["p018","p019","p020","p021","p022","p023","p025","p026","p027","p028","p029","p030","p031","p034","p035","p036","p427","p430","p436"].filter(x=>!o.has(x))})()`);
-        check('L28 nothing skipped: every Día 2 phrase is on Día 2 or Día 3', !tot.length, tot);
+        /* fx177a reorders new phrases inside their week (frequency first, deadlines kept), so the authored Día 2 list is no longer Día 2's
+           plan. The contract: every phrase planned for Día 2 is on Día 2 or, cut by the cap, on Día 3; and every authored Día 2 phrase is
+           still planned inside week 1, never later than the day whose content uses it (HZlex177a.dl) */
+        const tot = await C.ev(`(()=>{const c=HZ164b.cp(),D=window.HZmi124.days,wk=D[1].week,all=n=>{const e=HZ164b.eff(n);return e.say.concat(e.listen)};
+          const plan=n=>{const inn=new Set(c.carry[n]||[]);return all(n).filter(x=>!inn.has(x)).concat(c.cut[n]||[])};
+          const o=new Set(all(2).concat(all(3))),bad=plan(2).filter(x=>!o.has(x)).map(x=>"skipped "+x);
+          const dl=(window.HZlex177a&&HZlex177a.dl)||{};
+          ["p018","p019","p020","p021","p022","p023","p025","p026","p027","p028","p029","p030","p031","p034","p035","p036","p427","p430","p436"].forEach(x=>{
+            let d=0;for(let n=2;n<=30&&!d;n++)if(plan(n).includes(x))d=n;
+            if(!d)bad.push("missing "+x);else if(D[d-1].week!==wk)bad.push(x+" left week "+wk+" (Día "+d+")");else if(dl[x]!=null&&d>dl[x])bad.push(x+" Día "+d+" after its deadline "+dl[x])});
+          return {bad,plan2:plan(2).length,cut2:(c.cut[2]||[]).length,dl:Object.keys(dl).length}})()`);
+        check('L28 nothing skipped: Día 2\'s plan is on Día 2 or Día 3; authored Día 2 phrases stay in week 1, before their deadline', tot && !tot.bad.length && tot.plan2 > 0 && tot.dl > 0, tot);
         await C.ev('(()=>{for(let i=0;i<60;i++)delete st.fs120["cp:sim164b_"+i]})()');
       }
       /* ---- 12: Rina and Tachi live in Florida: video calls ---- */
@@ -161,6 +192,24 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('L31 «Contestar» opens the Árbol', (await cp()).step === 'arbol');
       const src = await C.ev(`(()=>{const s=document.documentElement.innerHTML;return {refund:/gives back \\$\\{a\\} HP/.test(s),hint:/fx:"hint",amt:\\[1,1,1\\]/.test(s),w128:/if\\(st\\.hp<pre\\.hp\\)st\\.hp=pre\\.hp;b\\.wrong=pre\\.wrong/.test(s),missPay:/gainXP\\(MISS_XP\\)/.test(s),leb:/libanés, vive en el Líbano|Ahora él está en el Líbano/.test(s)}})()`);
       check('L32 no HP soak: w128 misses keep the HP loss and pay nothing on the spot; «Juicioso» gives a why, not HP; Baye not pinned to Lebanon', !src.refund && src.hint && !src.w128 && !src.missPay && !src.leb, src);
+      /* ---- round 6: Tari says «hermano»; drill rows; El brindis ---- */
+      const CU = JSON.stringify(fx.CUNADO);
+      const hz = await C.ev(`(()=>{const CU=${CU},V=window.HZvm88||{},s=document.documentElement.innerHTML;
+        const keys=CU.map(e=>e[0]).concat(HZ164b.muteX||["(muteX missing)"]).filter(t=>Object.prototype.hasOwnProperty.call(V,t));
+        const vk=Object.keys(V).filter(t=>/cuña(d)?o/i.test(t)&&!/^¡(Salud|Claro), cuñado!/.test(t)).concat(Object.keys(V).filter(t=>/con mi papá|casa de Tía Tachi/.test(t)));
+        const stray=[],missing=[];CU.forEach(([a,b,n])=>{const q='"'+a+'"';const parts=s.split(q);let other=0;for(let i=1;i<parts.length;i++)if(!/^:\\s*\\["[A-Za-z0-9_]+\\.mp3"/.test(parts[i]))other++;
+          if(other!==1)stray.push(a+" x"+other);if(s.split('"'+b+'"').length-1<n)missing.push(b)});
+        const L=window.TZ72&&TZ72.BARK&&TZ72.BARK.L,bk=L?L.ok.concat(L.no).map(x=>x[0]):[];
+        return {keys,vk,muted:(HZ164b.muted||[]).length,stray,missing,bark:bk.filter(t=>/cuña/i.test(t)),barkH:bk.filter(t=>/hermano/.test(t)).length}})()`);
+      check('L33 old clips muted at load: Tari\'s 9 «cuñado», Fredo\'s 6 «cuñao», dominó con mi papá, novena at Tía Tachi\'s (17 keys); no other Tari / Fredo «cuñado/cuñao» key left',
+        !!hz && !hz.keys.length && !hz.vk.length && hz.muted === 17, hz && { keys: hz.keys, vk: hz.vk, muted: hz.muted });
+      check('L34 Tari\'s «cuñado» lines show only as «hermano» (talk, moments, boss 11, memory, fx93 hints, road72 barks)', !!hz && !hz.stray.length && !hz.missing.length && !hz.bark.length && hz.barkH === 4, hz);
+      const dr = await C.ev(`(()=>{const s=document.documentElement.innerHTML;const rows=JSON.parse(${JSON.stringify(JSON.stringify(fx.EDITS.filter(e => e[1] === '' && /^\["/.test(e[0])).map(e => e[0])))});
+        const vl=typeof VL47!=="undefined"&&Array.isArray(VL47)?VL47:null;
+        return {left:rows.filter(r=>s.includes(r)).map(r=>r.slice(0,50)),vl:vl?vl.length:-1,vlBad:vl?vl.filter(r=>/cuña(d)?o/i.test(r[0])||/con mi papá|casa de Tía Tachi/.test(r[0])).map(r=>r[0]):[]}})()`);
+      check('L35 ear drill: no row with «cuñado» / «cuñao», Fredo\'s dominó con mi papá, or the novena at Tía Tachi\'s house', !!dr && !dr.left.length && !dr.vlBad.length, dr);
+      const br = await C.ev(`(()=>{const s=document.documentElement.innerHTML;return {dlg:/t:"¡Salud, cuñado!/.test(s),row:/\\["¡Salud, cuñado! Eso merece otra ronda\\.","tari"/.test(s)}})()`);
+      check('L36 El brindis (tools/dz172a.js): «¡Salud, cuñado!» is gone from the toast dialog and the ear drill', !!br && !br.dlg && !br.row, br);
       check('L24 no page errors, no runtime error', !C.exc.length && !(await C.ev('window.HZ164berr||""')), C.exc.slice(0, 2).concat([await C.ev('window.HZ164berr||""')]));
     } finally { C.close() }
   }

@@ -39,7 +39,7 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
     const want = ['Práctica con la señorita Rina', 'Ronda relámpago', fx.QUIZ_ES, fx.QUIZ_EN, 'vino de visita desde la Florida y hoy almuerzan todos en la casa de la familia', '🏠 Visita de la señorita Rina',
       'Hablaste con la señorita Rina, la tía Tachi, Fredo, Tari y Baye.', 'frases de memoria: ${a.cold}', 'frases que dijiste tú solito', '"Tengo hambre, parce. ¿Usted ya probó {c}?"', '"¡Ey, parce, volvió!"',
       '"Reto del día #"', 'Mañana sale otro reto.', 'decirlas con sonido de español', 'femeninas: la canción, la estación', 'el «yo» del pasado termina en -é (hablé)', 'esas frases vuelven después pa\' repasar',
-      "Someone\\'s talking to you. Listen closely.", 'la palabra en inglés más -ar', 'te pasan de lo casual a lo formal', '["Ey, parce.","Hey, man."]', 'One more little review and it\'ll stick.'];
+      'Te hablan. Escucha bien. <span class="small muted hz-nogl">· Listen</span>', 'la palabra en inglés más -ar', 'te pasan de lo casual a lo formal', '["Ey, parce.","Hey, man."]', 'One more review and it sticks.'];
     check('P3 new text is in the page', !want.filter(t => !has(t) && !has(t.replace(/\\'/g, "'"))).length, want.filter(t => !has(t) && !has(t.replace(/\\'/g, "'"))));
     check('P4 Rina\'s recorded arrival line keeps its text', has('rina:["¡Ay, mijo, llegaste! Siéntate, que hoy hablamos."'));
     const { lint } = require('./lint_banned.js');

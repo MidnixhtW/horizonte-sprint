@@ -1,5 +1,4 @@
-/* fx126c runtime (s126): battle copy Spanish-first, Las Tierras map on arrow keys and d-pad, page language.
-   Loaded by tools/fx126c.js before </body>. Names end in 126c so they never collide with the shared scope. */
+/* Battle copy Spanish-first, Las Tierras map on arrow keys and d-pad, page language. Names end in 126c. */
 (function(){
 /* 1. HZtt126: English battle strings → Spanish main line + English sub-line (hz-gl, hidden by the Y toggle) */
 const esc126c=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,10 +12,10 @@ const FIX126c={
  "Retreated":"Te retiraste",
  "The Elite boss is still standing.":"El jefe élite sigue en pie.",
  "The boss is still standing.":"El jefe sigue en pie.",
- "Golden Gremlin defeated!":"¡Venciste al Duende Dorado!",
+ "Golden Gremlin defeated!":"Duende dorado vencido",
  "Elite rematch won.":"Revancha élite ganada.",
  "Rematch won.":"Revancha ganada.",
- "Practice round: ¡Excelente!":"Ronda de práctica: ¡Excelente!",
+ "Practice round: ¡Excelente!":"Ronda de práctica: sin fallar",
  "Perfecto. La suegra is impressed.":"Perfecto. La suegra quedó encantada.",
  "Practice round: casi":"Ronda de práctica: casi",
  "La suegra noticed. Your misses went to El Café.":"Lo que fallaste se fue a El Café para repasarlo.",
@@ -39,13 +38,15 @@ const RX126c=[
  [/^(\d+) more for the daily mandado “(.+)” \(\+\$(\d+)\)$/,m=>"Te faltan "+m[1]+" para el mandado del día «"+m[2]+"» (+$"+m[3]+")"],
  [/^(\d+) more answers to check in \((?:streak day|plan days:) (\d+)\)$/,m=>"Te faltan "+m[1]+" respuestas para marcar el día (días de plan: "+m[2]+")"],
  [/^(\d+) more for the bounty “(.+)”$/,m=>"Te faltan "+m[1]+" para la recompensa «"+m[2]+"»"],
- [/^(\d+) XP to Horizonte Pass tier (\d+): (.+)$/,m=>"Te faltan "+m[1]+" XP para el nivel "+m[2]+" del Pase: "+m[3]],
- [/^Happy Hour: 2x XP and pesos for (\d+) more minutes$/,m=>"Hora feliz: XP y pesos dobles por "+m[1]+" minutos más"]];
+ [/^(\d+) XP to Horizonte Pass tier (\d+): (.+)$/,m=>"Te faltan "+m[1]+" puntos para el nivel "+m[2]+" del Pase: "+m[3]],
+ [/^Happy Hour: 2x XP and pesos for (\d+) more minutes$/,m=>"Hora feliz: progreso y pesos dobles por "+m[1]+" minutos más"]];
 window.HZtt126=function(s){s=String(s==null?"":s);let es=FIX126c[s];if(es==null)for(const[rx,f]of RX126c){const m=s.match(rx);if(m){es=f(m);break}}
-  if(es==null||es===s)return esc126c(s);return esc126c(es)+'<span class="hz-gl" data-l96="1">'+esc126c(s)+'</span>'};
+  let en=s.replace(/^(\d+) XP to Horizonte Pass tier/,"$1 points to Horizonte Pass tier").replace(/2x XP and pesos/,"double progress and pesos");
+  if(es!=null&&es!==s)en=en.replace(/¡/g,"").replace(/!+(?=\s|$)/g,".");   /* the English sub-line stays calm: no exclamation marks */
+  if(es==null||es===s)return esc126c(en);return esc126c(es)+'<span class="hz-gl" data-l96="1">'+esc126c(en)+'</span>'};
 
 /* 2. Las Tierras map: arrow keys and the d-pad move between region nodes; Enter/A travels.
-   Window capture runs before the screen-wide arrow handler (fx93), which only knows buttons. */
+   Window capture runs before the screen-wide arrow handler, which only knows buttons. */
 if(window.SVGElement&&!SVGElement.prototype.click)SVGElement.prototype.click=function(){this.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}))};
 const nodes126c=()=>{const r=document.getElementById("tz-root"),m=r&&r.querySelector(".tz-map");return m?[...m.querySelectorAll(".rg[tabindex]")].filter(n=>n.getBoundingClientRect().width>2):[]};
 const best126c=ns=>{const open=ns.filter(n=>!/\(locked\)/.test(n.getAttribute("aria-label")||""));return open[open.length-1]||ns[0]};
@@ -68,7 +69,7 @@ window.addEventListener("keydown",e=>{try{
 let t126c=0,t126cr=0;const auto126c=()=>{try{const ns=nodes126c();if(!ns.length)return;const a=document.activeElement,root=document.getElementById("tz-root");
   if(a&&a!==document.body&&root&&root.contains(a)&&a.id!=="tzBack")return;if(a&&a.closest&&a.closest(".overlay,#dlg"))return;fo126c(best126c(ns))}catch(_){}};
 const v126c=document.getElementById("view");if(v126c)new MutationObserver(()=>{clearTimeout(t126c);t126c=setTimeout(auto126c,180)}).observe(v126c,{childList:true});
-/* s154: a region screen (Las Tierras) used to open with the pad ring on «Mapa», so the first A press went straight back to the map.
+/* a region screen (Las Tierras) opens with the pad ring on the first open node, not on «Mapa».
    Tag the back button like every other Volver (the pad layer then skips it) and put the ring on the first node that is open and not done. */
 const regTag126c=()=>{try{const bk=document.getElementById("tzBack");if(bk&&!bk.hasAttribute("data-back")){bk.setAttribute("data-back","1");if(!bk.getAttribute("aria-label"))bk.setAttribute("aria-label","Volver · Back")}}catch(_){}};
 const regFocus126c=()=>{try{const root=document.getElementById("tz-root");if(!root||!root.querySelector(".tz-path"))return;const a=document.activeElement;

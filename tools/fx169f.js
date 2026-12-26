@@ -1,15 +1,9 @@
-/* fx169f (s169 overhaul, package f): La escalera is the headline progress again, scored by rubric v2 (out/briefs/rubric169.md).
-   Late step after fx169a..e. Runtime and API documentation: tools/fx169f_rt.js. Data table: tools/fx169f_rubric.json
-   (rubric v2 section 5, loaded as window.HZrubric169f before the runtime).
-   1  esc91 (base page): its internals are exposed on HZesc91 (v1 level, step index, stories, drills); nvNow / escNext defer to
-      the v2 level and the escalera order, so the Brújula card and the Hoy row show Nivel + letter.
-   2  fx122 (base): the Parche rank is derived from the Nivel (rank r = Nivel 1,2,3,4,5,6,8,10; rank 1 = Nivel 2), the boss offer is
-      the level-up check (all seven proofs met), the HUD rank / FP chip shows the Nivel, the hub's FP / pillars / ranks boxes become
-      the headline, the seven proofs and the next check. fx122's own rank-up dialogs give way to the Nivel celebration.
-   3  Every other player-facing rank / FP line: El Director (fx118), the menu headline (fx162c), the boss banner (fx162a), the Sin red
-      list (p122_boss), the KO note (fx163a), the FP-adjust toast (fx164c), the campaign step card (fx164f), the rank locks (fx164e1),
-      the campaign chip (fx126), Emily's milestones (fx167d) and the campaign tease (p122_campana).
-   4  «Siguiente paso» (fx164e1's flow): the «1 paso» slot is the next escalera step (before day 30's Semana libre).
+/* fx169f: late step after fx168f. La escalera is the headline progress, scored by the rubric in tools/fx169f_rubric.json
+   (loaded as window.HZrubric169f before the runtime tools/fx169f_rt.js).
+   1  The Brújula coach exposes its internals on HZesc91 and defers its level and next step to La escalera.
+   2  The Parche rank follows the Nivel; the boss offer is the level-up check; the HUD chip shows the Nivel.
+   3  Every other player-facing rank / FP line names the Nivel instead.
+   4  The «1 paso» slot of «Siguiente paso» is the next escalera step (before day 30's Semana libre).
    Every anchor goes through rep() and must match exactly once. Refuses to apply twice. Exports patch(s, rt, data).
    Usage: node tools/fx169f.js [page.html]   (default cur/emp.html) */
 const fs = require('fs');
@@ -78,8 +72,8 @@ const EDITS = [
   ['`<div class="kk162a">🎖 El Parche</div>`', '`<div class="kk162a">🪜 La escalera</div>`'],
   ['🎖 ¡Subiste de rango! <b>', '🪜 ¡Subiste de nivel! <b>'],
   ['<div class="en154">Rank up: ${E162a(R[1])}</div>', '<div class="en154">Level up: ${E162a(R[1])}</div>'],
-  ['¡Ya eres “${E162a(R[0])}”!»</div><div class="en154">“Wow, love! You\'re ‘${E162a(R[1])}’ now!”</div>',
-   '¡Ya llegaste a “${E162a(R[0])}”!»</div><div class="en154">“Wow, love! You made it to ‘${E162a(R[1])}’!”</div>'],
+  ['¡Ya eres “${E162a(R[0])}”!»</div><div class="en154">“Look at you, love. You\'re ‘${E162a(R[1])}’ now.”</div>',
+   '¡Ya llegaste a “${E162a(R[0])}”!»</div><div class="en154">“Look at you, love. You made it to ‘${E162a(R[1])}’.”</div>'],
   ['const headH=`<span class="h162c"><b>🎖 ', 'const headH=window.HZheadH169f?HZheadH169f():`<span class="h162c"><b>🎖 '],
   ['Tu progreso real es el rango 🎖. Esto es para los curiosos.<span class="en154">Your real progress is the 🎖 rank.',
    'Tu progreso real es tu nivel en La escalera 🪜. Esto es para los curiosos.<span class="en154">Your real progress is your level on La escalera.'],
@@ -95,7 +89,7 @@ const EDITS = [
   ['🥊 Práctica: conoce la pelea · no cuenta para el rango</button><div class="small muted hz-nogl">Sparring: 4 turns to learn the format. It never counts for your rank.</div>',
    '🥊 Práctica: conoce la pelea · no cuenta para subir de nivel</button><div class="small muted hz-nogl">Sparring: 4 turns to learn the format. It never counts for a level-up.</div>'],
   ['No cuenta para el rango: ya conoces la pelea.</div><div class="small muted hz-nogl">Sparring done. It doesn\'t count for rank; now you know the format.</div>',
-   'No cuenta para subir de nivel: ya conoces la pelea.</div><div class="small muted hz-nogl">Sparring done. It doesn\'t count for a level-up; now you know the format.</div>'],
+   'No cuenta para subir de nivel: ya conoces la pelea.</div><div class="small muted hz-nogl">Sparring done. Doesn\'t count toward a level-up.</div>'],
   ['Subes a <b>${H(RANKS[f.rank])}</b>.</div><div class="small muted hz-nogl">You beat the rank ${f.rank} boss.</div>',
    'Subes a <b>${H(window.HZbossTo169f?HZbossTo169f(f.rank):RANKS[f.rank])}</b>.</div><div class="small muted hz-nogl">You beat the level-up boss.</div>'],
   ['function rankName(){try{const P=window.HZparche122', 'function rankName(){if(window.HZlabel169f)try{return HZlabel169f()}catch(_){}try{const P=window.HZparche122'],

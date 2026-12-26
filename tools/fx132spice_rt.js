@@ -1,24 +1,5 @@
-/* fx132spice runtime (s132): 🌶 battle spice. Loaded by tools/fx132spice.js before </body>, after every other runtime section
-   (after fx130pad and the fx131rina text pass), so its wrappers are outermost.
-   1. 🔒 Boss locks (Sea of Stars style): a mode:"boss" battle shows up to 3 topic locks above the boss (🍲 comida, 🙏 fe,
-      👨‍👩‍👧 familia, 🎵 música, ⚽ fútbol, 🌊 mar), picked by keyword match on the boss's upcoming questions, so every lock can break.
-      A right answer on a question of that topic breaks it (crack + short tone). While any lock stands, a boss hit on a miss is
-      +50% (b.atk is raised for that one answer() call, then put back). When the boss gets furious, it locks up once more.
-   2. 💭 Inner voices (Disco Elysium style): Corazón, Labia and Tumbao chip in with a small bubble at the start of a boss fight
-      and after a miss, at most once every 3 answers, never with a line that could give the answer away. Settings toggle, plus
-      «✕ Callar» on the bubble mutes them for the rest of the fight.
-   3. ✨ Stylish moves (Paper Mario style): when a right answer's hit lands (strike()), a ring shows for 400 ms; Ⓐ / Space / Enter /
-      a click inside it gives «¡Con tumbao!»: +20% of that hit's boss damage and +$3. Missing it costs nothing. The press is swallowed
-      (it never reaches «Siguiente»). Settings toggle «Movidas con estilo», default on. Reduced motion: a static ring.
-   4. 🏃 Pa' fuera (EarthBound style): a street (wild) foe you have beaten 5+ times, when you clearly outclass it, offers
-      «Ⓐ ¡Pa' fuera!» (instant win: the pesos its hits would pay, no learning credit: no answer(), no HZbr90.ans, no p122) or
-      «Ⓑ Pelear igual». Never for bosses, family, practice, golden, Campaña-review or still-recruitable (Pandilla) foes.
-   5. Conversation bosses (startScene("boss_"+ch), where players meet bosses): the same locks (from the rounds' es, en and right
-      reply) under the scene header, broken by a right reply on that topic; a miss while one stands adds one more round (max 2);
-      the same voices at the start and after a miss (one per 3 rounds), with the boss's tag (rina, baye, tachi…) as context.
-   State: st.s132 = {v:1, voices, style, w:{species:wins}, seen:{lineId:n}, vn, n:{flour, auto, locks, boosted}}. Per fight: battle.s132.
-   Rules: no typing, no tiles, no mic, no device TTS, no default timers, Spanish first with small English sub-lines.
-   Test hook: window.HZspice132 = {state, locks, voice, style, auto, scene, debug}. */
+/* Battle spice: boss topic locks, inner voices, stylish moves, «¡Pa' fuera!» on weak street foes, and the same locks and voices in
+   conversation bosses. State: st.s132; per fight: battle.s132. Hook: window.HZspice132. */
 (function(){
 "use strict";
 if(window.HZspice132)return;
@@ -105,7 +86,7 @@ const S132_LINES=[
  {id:"l9",sp:"labia",es:"Tía Tachi habla rapidito. Tú, con calma y de usted.",en:"Aunt Tachi talks fast. You: calm, and usted.",tags:["tachi"]},
  {id:"l10",sp:"labia",es:"Si no entiendes, pide: «¿Me repite, por favor?».",en:"If you don't get it, ask: 'Could you repeat that, please?'",tags:["miss"]},
  {id:"t1",sp:"tumbao",es:"«Ajá» es sí, pero también «¿y qué?» y hasta saludo.",en:"'Ajá' means yes, but also 'so what?', even 'hey'.",tags:["street","any"]},
- {id:"t2",sp:"tumbao",es:"Aquí la ese del final casi no suena. ¡Pilas con el oído!",en:"Here the final s barely sounds. Keep your ears sharp!",tags:["miss","street"]},
+ {id:"t2",sp:"tumbao",es:"Aquí la ese del final casi no suena. ¡Pilas con el oído!",en:"Here the final s barely sounds. Ears up",tags:["miss","street"]},
  {id:"t3",sp:"tumbao",es:"«¡Erda!» es asombro. Con los mayores, mejor no.",en:"'¡Erda!' is amazement. Not in front of elders.",tags:["street"]},
  {id:"t4",sp:"tumbao",es:"«Bacano» es lo bueno. Úsalo sin miedo.",en:"'Bacano' means great. Use it freely.",tags:["street","any"]},
  {id:"t5",sp:"tumbao",es:"Con calma, mi llave. Aquí hablan rápido, pero con cariño.",en:"Easy, buddy. They talk fast here, but warmly.",tags:["miss","any"]},
@@ -140,7 +121,7 @@ function s132voice(b,q,kind){const S=s132S(),B=s132B(b);if(!B||!S.voices||B.mute
 /* ================= 3. stylish moves ================= */
 const S132_LEAD=60,S132_WIN=400,S132_WINMAX=1000,S132_STYLE=.2,S132_COIN=3;
 let s132W=null; /* {b,i,t0,t1,dealt} */
-/* the ring window for this fight: 400 ms, or longer when the shop's «Tinto cargado» set battle.s132.winMs (fx132shop, s132b) */
+/* the ring window for this fight: 400 ms, or longer when the shop's «Tinto cargado» set battle.s132.winMs */
 const s132winMs=b=>{const w=b&&b.s132?b.s132.winMs|0:0;return w>S132_WIN?Math.min(S132_WINMAX,w):S132_WIN};
 function s132styleOpen(b,dealt){const S=s132S(),B=s132B(b);if(!B||!S.style||b.mode==="medic"||B.styledI===b.i)return false;
   B.styledI=b.i;const t=s132now(),ms=s132winMs(b);s132W={b,i:b.i,t0:t+S132_LEAD,t1:t+S132_LEAD+ms,dealt:dealt==null?null:Math.max(0,dealt)};
@@ -158,7 +139,7 @@ function s132styleHit(){if(!s132styleLive())return false;const w=s132W,b=w.b;s13
   s132pop("✨ ¡Con tumbao! +$"+S132_COIN,"var(--gold)");s132tone(784,.05,"square",.04);s132tone(1175,.08,"square",.04,.05);s132save();
   try{renderBattle()}catch(e){s132log("renderBattle after style",e)}return true}
 
-/* shop hooks (fx132shop, s132b): «Llave de candado» breaks one standing lock (battle or boss scene); «Tinto cargado» widens the ring */
+/* shop hooks: «Llave de candado» breaks one standing lock (battle or boss scene); «Tinto cargado» widens the ring */
 function s132breakOne(b){const B=b&&b.s132;if(!B||!Array.isArray(B.locks))return null;const l=B.locks.find(x=>!x.broken);if(!l)return null;l.broken=true;B.keyed=(B.keyed|0)+1;
   s132crackFx(b,[l.t]);try{if(B.sc)s132scDeco(b);else s132deco()}catch(e){s132log("key deco",e)}s132save();return l.t}
 function s132setWin(b,ms){const B=s132B(b);if(!B)return 0;B.winMs=Math.max(S132_WIN,Math.min(S132_WINMAX,ms|0));return B.winMs}

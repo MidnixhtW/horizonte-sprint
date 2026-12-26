@@ -197,8 +197,8 @@ const own = (c, ids) => c.run(`st.s132shop=st.s132shop||{};st.s132shop.own=(st.s
   const btns = h.match(/<button[^>]*>/g) || []; ok(btns.length >= 16, 'many real buttons: ' + btns.length);
   for (const b of btns) ok(/type="button"/.test(b) && /aria-label="/.test(b), 'button type + aria-label');
   ok((h.match(/aria-pressed="false"/g) || []).length >= 4, 'chilis show as off toggles');
-  ok(h.includes('Si ganas: +0% de pesos y XP'), 'reward total shown');
-  T.s134Act('tog', 'aji_bravo'); T.s134Act('tog', 'aji_jefe'); ok(view.html.includes('Si ganas: +20% de pesos y XP · contra jefes: +45%'), 'totals update');
+  ok(h.includes('Si ganas: +0% de pesos y de progreso'), 'reward total shown');
+  T.s134Act('tog', 'aji_bravo'); T.s134Act('tog', 'aji_jefe'); ok(view.html.includes('Si ganas: +20% de pesos y de progreso · contra jefes: +45%'), 'totals update');
   T.s134Act('back'); ok(view.html.includes('id="s132shRoot"') && view.html.includes('Tu rincón'), 'Ⓑ back to Tu rincón');
   T.s134Act('gear'); T.s134Act('dom'); T.s134Back(); ok(view.html.includes('🧰 Mis cacharros'), 'Ⓑ from dominoes to Mis cacharros');
   console.log('Mis cacharros ok: from Tu rincón, toggles are buttons with aria-pressed, Ⓑ back');
@@ -225,7 +225,7 @@ const own = (c, ids) => c.run(`st.s132shop=st.s132shop||{};st.s132shop.own=(st.s
   for (const k of ['aji_bravo', 'aji_pista', 'aji_puro', 'aji_jefe']) ok(!T.s134On(k), 'off by default: ' + k);
   run('startBattle({mode:"wild",atk:4})'); eq(run('battle.atk'), 4, 'off: atk unchanged'); eq(run('battle.s134.pct'), 0, 'no bonus');
   T.s134Set('aji_bravo', true); run('startBattle({mode:"wild",atk:4})'); eq(run('battle.atk'), 6, 'bravo: atk 4 → 6'); eq(run('battle.s134.pct'), .2, '+20%');
-  ok(log.pops.some(p => p.includes('+20% de pesos y XP si ganas')), 'start pop shows the bonus');
+  ok(log.pops.some(p => p.includes('+20% de pesos y de progreso si ganas')), 'start pop shows the bonus');
   run('startBattle({mode:"train",atk:0,lid:"L1"})'); eq(run('battle.s134.pct'), 0, 'never in practice rooms');
   run('startBattle({mode:"medic"})'); eq(run('battle.s134.pct'), 0, 'never in the clinic');
   run('startBattle({mode:"wild",atk:4,ig:true})'); eq(run('battle.atk'), 4, 'never in the suegra practice round');
@@ -233,7 +233,7 @@ const own = (c, ids) => c.run(`st.s132shop=st.s132shop||{};st.s132shop.own=(st.s
   run('st.cash=1000;st.xp=100;startBattle({mode:"wild",atk:4})'); run('answer(0);battle.phase="q";battle.i=1;answer(0);st.xp+=20');
   run('endBattle()'); /* fight paid 10 + 10 + 8 = $28, 20 XP */
   eq(run('st.cash'), 1000 + 28 + Math.round(28 * .2), 'pesos bonus = 20% of $28'); ok(log.xp.includes(4), 'XP bonus = 20% of 20 through gainXP');
-  ok(log.toasts.some(t => t.includes('Ganaste con ajíes: +$6 y +4 XP')), 'bonus toast');
+  ok(log.toasts.some(t => t.includes('Ganaste con ajíes: +$6 y más progreso')), 'bonus toast');
   run('endBattle()'); ok(run('st.cash') === 1034, 'paid once');
   /* loss / no answers: nothing */
   run('st.cash=500;startBattle({mode:"wild",atk:4});answer(1);battle.phase="q";answer(1);endBattle()'); eq(run('st.cash'), 500, 'a loss pays no bonus');
@@ -378,7 +378,7 @@ const own = (c, ids) => c.run(`st.s132shop=st.s132shop||{};st.s132shop.own=(st.s
   run('st.s134.on.aji_bravo=true'); ok(!T.s134On('aji_bravo'), 'a toggle without the item does nothing');
   run('startBattle({mode:"wild",atk:4})'); eq(run('battle.atk'), 4, 'old save fights as before');
   const c3 = makeCtx({ noCanvas: true }); ok(!c3.T.S134.items.some(it => it.id === 'camara'), 'no #cv: the camera is not sold'); ok((c3.log.warn || []).some(w => /camara/.test(w)), 'logged once');
-  const c4 = makeCtx({ noShop: true }); ok(!c4.T.S134.vendor && (c4.log.warn || []).some(w => /HZshop132_test missing/.test(w)), 'no shop: degrades and logs');
+  const c4 = makeCtx({ noShop: true }); ok(!c4.T.S134.vendor && (c4.log.warn || []).some(w => /shop data missing/.test(w)), 'no shop: degrades and logs');
   ok(c4.ctx.HZgear134 && typeof c4.ctx.HZgear134.open === 'function', 'API still there');
   console.log('old saves ok: repaired state, toggles need the item, missing hooks degrade with one log line');
 }

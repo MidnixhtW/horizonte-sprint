@@ -1,8 +1,7 @@
-/* fx169f runtime (s169 overhaul, package f): La escalera is the headline progress again, scored by rubric v2
-   (out/briefs/rubric169.md; the data table is tools/fx169f_rubric.json, injected before this script as window.HZrubric169f).
+/* La escalera: the headline progress (Nivel 1-10, letters A-G). The rubric table is window.HZrubric169f, loaded before this script.
    One shared scope: every top-level name ends in 169f. No chance, no player timers, nothing leaves the page.
 
-   ======================================== API (packages b, c, d, e read these) ========================================
+   ======================================== API ========================================
    Every call is cheap (results are cached and refreshed after each answer, boss win or 3 s) and never throws.
 
    window.HZnivel() -> {
@@ -33,7 +32,7 @@
    HZescalera.repaso()        -> due items for «Repaso de hoy», lowest recall first, up to 12: [{id, p, it}]; HZescalera.repasoGo() plays them
    HZescalera.pace()          -> pacing band {cc, n, band:"low"|"ok"|"high", newMax:0|7|8}: low = no new items next session, replay the
                               story with pictures; high = one extra new item. It never changes marks or level.
-   HZescalera.chunkStage(s)   maps package d's chunk stages to marks: "New"|0 -> 0, "Seen" -> 1, "Practiced" -> 2, "Solid" -> 3
+   HZescalera.chunkStage(s)   maps chunk stages to marks: "New"|0 -> 0, "Seen" -> 1, "Practiced" -> 2, "Solid" -> 3
    HZescalera.addMarkSource(fn) fn(stepIndex0) -> 0..3; the step keeps the highest mark of every source (marks never go down)
    HZescalera.ans(id,L,ok,kind,opts) the logger (already wired to HZbr90.ans; call only for answers that bypass HZbr90)
    window.HZlabel169f(html?)  the headline text ("Nivel 3C · Ya te defiendes"); with html=1 the band is a small muted span
@@ -47,8 +46,8 @@
 if(window.HZ169fok)return;
 const R169f=window.HZrubric169f||{};
 const DAY169f=864e5,MIN169f=6e4;
-const NOR169f=[1,2,3,4,5,6,8,10];              /* rank r -> Nivel (tools/p122_CONTRACT.md: rank 1 Recién llegado = L1 upper half = Nivel 2) */
-const B0169f={1:-1,2:.2,3:1.4,4:2.6,5:3.8};      /* the coach's band starts (br90 BR_B0) */
+const NOR169f=[1,2,3,4,5,6,8,10];              /* rank r -> Nivel (rank 1 Recién llegado = Nivel 2) */
+const B0169f={1:-1,2:.2,3:1.4,4:2.6,5:3.8};      /* the coach's band starts */
 const GL169f=["·","👀","✓","★"];
 const MK169f=(R169f.marks||[]).map(m=>[m.es,m.en]);
 const PRF169f=R169f.proofs||[];
@@ -222,15 +221,19 @@ function migrate169f(){const R=S169f();if(!R||R.v===2)return;
 /* ---------------- headline, HUD, celebration ---------------- */
 window.HZlabel169f=function(html){try{const v=nivel169f();return html?E169f(v.label)+' <span class="small muted">· '+E169f(v.band_es)+'</span>':v.full}catch(_){return "Nivel 1A · Primeros pasos"}};
 function up169f(was,v){last169f={n:v.n,sub:v.sub};try{window.HZbus&&HZbus.emit("nivel169f",{n:v.n,letter:v.letter,up:v.n>was.n?"level":"letter"})}catch(_){}
-  if(v.n>was.n){const rankUp=NOR169f.indexOf(v.n)>0;   /* a boss Nivel: fx162a's banner says «¡Subiste de nivel!» */
-    if(!rankUp)celebrate169f(v);else{try{window.HZparche122&&HZparche122.state()}catch(_){}}}
+  if(v.n>was.n){const rankUp=NOR169f.indexOf(v.n)>0;   /* a boss Nivel: the boss banner says «¡Subiste de nivel!» */
+    if(!rankUp)celebrate169f(v);else syncRank169f()}
   else{const c=v.crit[v.sub-1]||v.crit.filter(x=>x.ok).pop();try{toast("🪜 "+v.label+": "+(c?c.es+" ✓":"una prueba más")+" · one more proof met")}catch(_){}}}
+/* a boss Nivel: write the rank now (fx122's tick ran before this Nivel was recomputed), so the open boss banner takes the rise at once */
+function syncRank169f(){try{if(!window.HZparche122||typeof st==="undefined"||!st||!st.p122)return;const s=HZparche122.state();
+    if(s&&s.rank>(+st.p122.rank||0)){st.p122.rank=s.rank;try{if(typeof save==="function")save()}catch(_){}}}catch(_){}
+  try{window.HZ162a&&HZ162a.check&&HZ162a.check()}catch(_){}}
 function celebrate169f(v){try{sfx.rank()}catch(_){}try{confetti()}catch(_){}
   const old=document.getElementById("nv169f");if(old)old.remove();const d=document.createElement("div");d.className="overlay";d.id="nv169f";
   d.innerHTML=`<div class="win stack hz-nogl nv169f" role="dialog" aria-modal="true" aria-labelledby="nv169fT" style="max-width:520px;text-align:center"><div class="lbl">🪜 La escalera</div>
    <h1 class="pix" id="nv169fT" style="font-size:20px">¡Subiste a ${E169f(v.label)}!</h1><div class="small muted">Level up: ${E169f(v.label)} · ${E169f(v.band_en)}</div>
    <div>${E169f(v.can_es)}</div><div class="small muted en154">${E169f(v.can_en)}</div>
-   <div class="small">Emily: «¡Eche, mi amor! ¡Ya vas en ${E169f(v.label)}!»</div><div class="small muted en154">“Wow, love! You're at ${E169f(v.label)} now!”</div>
+   <div class="small">Emily: «¡Eche, mi amor! ¡Ya vas en ${E169f(v.label)}!»</div><div class="small muted en154">“Look at you, love. You're at ${E169f(v.label)} now.”</div>
    <button class="btn gold wide" id="nv169fOk" type="button">¡De una!</button></div>`;
   document.body.appendChild(d);const b=d.querySelector("#nv169fOk");b.onclick=()=>d.remove();setTimeout(()=>{try{b.focus()}catch(_){}},50)}
 function hud169f(){const v=nivel169f();const e=document.getElementById("hLv");
@@ -240,7 +243,7 @@ function hud169f(){const v=nivel169f();const e=document.getElementById("hLv");
   if(c){if(!c.onclick)c.onclick=()=>window.HZparche122();c.title="El Parche · tu nivel en La escalera";c.classList.add("hz-nogl");const t="🪜 "+v.full+(v.bossReady.length?" · ⚔ jefe listo":"");if(c.textContent!==t)c.textContent=t}}
 window.HZhud169f=hud169f;
 
-/* ---------------- fx122 / fx162c / boss hooks (called from anchors in tools/fx169f.js) ---------------- */
+/* ---------------- rank, menu and boss hooks ---------------- */
 window.HZnv169f=()=>{const v=nivel169f();return {n:v.n,sub:v.sub,L:v.L}};
 window.HZnext169f=()=>nivel169f().next-1;
 window.HZrankOf169f=rankOf169f;
@@ -262,10 +265,9 @@ function headBox169f(v){return `<div class="row" style="justify-content:space-be
   <button class="btn wide" id="hd169fGo" type="button">🪜 La escalera · paso ${v.next}: ${E169f(v.step.es)}</button>`}
 function proofBox169f(v){return `<div class="lbl">Las siete pruebas · ${E169f(v.label)}</div><div class="pr169f">`+v.crit.map(c=>`<span class="chip${c.ok?" good":""}" title="${E169f(c.line_es+" · "+c.line_en)}">${c.ok?"✓":"·"} ${E169f(c.es)}${c.ok?"":" "+E169f(String(c.txt).split(" · ")[0])}${c.gated?" (tras Escuchas y Oyes)":""}</span>`).join("")+`</div>`}
 function checkBox169f(v){if(v.bossReady.length)return `<div class="lbl">Prueba de nivel · Level-up check</div><div class="small">Tienes las siete pruebas de ${E169f(v.label)}. Gana el jefe Sin red y subes a Nivel ${v.n+1}.</div><div class="small muted en154">All seven proofs met: beat the Sin red boss to reach Nivel ${v.n+1}.</div>`;
-  const miss=v.crit.filter(c=>!c.ok);return `<div class="lbl">Próximo nivel · Nivel ${Math.min(10,v.n+1)}</div><div class="small">${miss.length?"Te faltan: "+miss.map(c=>E169f(c.es)).join(", "):"¡Todo listo!"}</div><div class="small muted en154">${miss.length?"Still to show: "+miss.map(c=>E169f(c.en)).join(", "):"All set!"}</div>`}
+  const miss=v.crit.filter(c=>!c.ok);return `<div class="lbl">Próximo nivel · Nivel ${Math.min(10,v.n+1)}</div><div class="small">${miss.length?"Te faltan: "+miss.map(c=>E169f(c.es)).join(", "):"No te falta nada"}</div><div class="small muted en154">${miss.length?"Still to show: "+miss.map(c=>E169f(c.en)).join(", "):"Nothing left"}</div>`}
 
-/* ---------------- «Siguiente paso» follows the escalera (anchor in fx164e1's flow) ---------------- */
-function pasoDoneToday169f(i){const R=S169f(),td=day169f();return !!(R.pd&&R.pd.d===td&&R.pd.i===i&&R.pd.ok)}
+/* ---------------- «Siguiente paso» follows the escalera ---------------- */
 /* flow mode (HZrubric169f.rules.flow_169f): "campaign_first" (default) keeps a pending La Campaña step as «1 paso» and puts the escalera
    step there once the day's campaign step is done (and on days without one); "escalera" always puts the escalera step there. */
 const flowMode169f=()=>((R169f.rules||{}).flow_169f)||"campaign_first";
@@ -304,7 +306,7 @@ function openEsc169f(n){open169f=n||null;focus169f=null;try{openScreen(screen169
 function openStep169f(n){n=Math.max(1,Math.min(40,+n||1));open169f=STEP169f(n).nivel||Math.ceil(n/4);focus169f=n;try{openScreen(screen169f)}catch(_){}}
 function screen169f(){const v=nivel169f(),M=v.marks,lvSel=open169f||v.n,lo=4*lvSel-4,Lv=LV169f(lvSel),et=STEP169f(lo+1).etapa,ET=(R169f.etapas||[])[et-1]||{};
   const rep=repaso169f().length,pace=pace169f();
-  const nb=[1,2,3,4,5,6,7,8,9,10].map(n=>{const cur=n===v.n,past=n<v.n;return `<button class="btn sm nb169f${n===lvSel?" on169f":""}" data-nv169f="${n}" type="button" aria-pressed="${n===lvSel}" aria-label="Nivel ${n}${cur?", tu nivel":past?", completo":""}">${past?"★ ":cur?"▶ ":""}${n}</button>`}).join("");
+  const nb=Array.from({length:10},(_,i)=>i+1).map(n=>{const cur=n===v.n,past=n<v.n;return `<button class="btn sm nb169f${n===lvSel?" on169f":""}" data-nv169f="${n}" type="button" aria-pressed="${n===lvSel}" aria-label="Nivel ${n}${cur?", tu nivel":past?", completo":""}">${past?"★ ":cur?"▶ ":""}${n}</button>`}).join("");
   const rows=[0,1,2,3].map(j=>{const i=lo+j,s=stepInfo169f(i+1,M,v.next-1),sto=(()=>{try{return esc91169f().story(i)}catch(_){return null}})();
     return `<div class="row st169f${s.current?" cur169f":""}${focus169f===s.n?" cur169f":""}" data-st169f="${s.n}"><span class="chip mk169f${s.mark>=2?" good":""}" title="${E169f(s.mark_en)}">${s.glyph}</span>
      <div class="tx169f"><b>${s.n}. ${E169f(s.es)}</b> <span class="small muted">· ${E169f(s.mark_es)}${s.fading?" · 🍃 Para repasar":""}</span>${s.checkpoint?' <span class="chip small">Prueba</span>':""}<span class="en154">${E169f(s.en)}</span></div>
@@ -315,8 +317,8 @@ function screen169f(){const v=nivel169f(),M=v.marks,lvSel=open169f||v.n,lo=4*lvS
    <div class="row" style="justify-content:space-between;align-items:center"><h1 class="pix" style="font-size:15px">🪜 La escalera · ${E169f(v.full)}</h1><button class="btn sm" id="esc169fBk" type="button" data-back>◀ Volver</button></div>
    <div class="win stack hd169f"><div class="tr169f" aria-hidden="true"><i style="width:${Math.round(100*v.pct)}%"></i></div><div>${E169f(v.can_es)}</div><div class="small muted en154">${E169f(v.can_en)}</div>
     <div class="pr169f">${pr}</div>
-    ${v.bossReady.length?`<button class="btn gold wide" type="button" id="esc169fBoss">⚔ Prueba de nivel: gana el jefe Sin red y subes a Nivel ${v.n+1}<span class="en154">Level-up check: beat the boss</span></button>`:""}</div>
-   <div class="row go169f"><button class="btn gold" id="esc169fGo" type="button">Siguiente paso: ${v.next}. ${E169f(v.step.es)}</button>
+    ${v.bossReady.length?`<button class="btn gold wide" type="button" id="esc169fBoss">⚔ Prueba de nivel · Nivel ${v.n+1}<span class="en154">Beat the boss to level up</span></button>`:""}</div>
+   <div class="row go169f"><button class="btn gold" id="esc169fGo" type="button">Siguiente paso: ${v.next} · ${E169f(v.step.es)}</button>
     ${rep?`<button class="btn" id="esc169fRep" type="button">Repaso de hoy · ${rep} para repasar</button>`:""}
     <span class="small muted">Días con español: ${v.days}${pace.band==="low"?" · hoy repasamos lo de ayer antes de algo nuevo":""}</span></div>
    <div class="row nbr169f" role="group" aria-label="Niveles">${nb}</div>
@@ -332,14 +334,16 @@ function screen169f(){const v=nivel169f(),M=v.marks,lvSel=open169f||v.n,lo=4*lvS
   setTimeout(()=>{try{const fr=focus169f&&q('[data-st169f="'+focus169f+'"] button:not([disabled])');(fr||q("#esc169fBoss")||q("#esc169fGo")).focus()}catch(_){}},30)}
 document.addEventListener("keydown",e=>{try{if(e.key==="Escape"&&document.querySelector("#view .esc169f")){e.preventDefault();toWorld()}}catch(_){}},true);
 
+const STEPS169f=40,clampStep169f=n=>Math.max(1,Math.min(STEPS169f,+n||1));
+const STAGE169f={New:0,Seen:1,Practiced:2,Solid:3};
 window.HZescalera=function(){openEsc169f(null)};
-Object.assign(window.HZescalera,{flow:flowMode169f,open:openStep169f,openLevel:openEsc169f,mark:n=>{const v=nivel169f();return stepInfo169f(Math.max(1,Math.min(40,+n||1)),v.marks,v.next-1).mark},next:()=>nivel169f().next,go:go169f,repaso:repaso169f,repasoGo:repasoGo169f,pace:pace169f,ans:ans169f,
+Object.assign(window.HZescalera,{flow:flowMode169f,open:openStep169f,openLevel:openEsc169f,mark:n=>{const v=nivel169f();return stepInfo169f(clampStep169f(n),v.marks,v.next-1).mark},next:()=>nivel169f().next,go:go169f,repaso:repaso169f,repasoGo:repasoGo169f,pace:pace169f,ans:ans169f,
   steps:()=>{const v=nivel169f();return (R169f.steps||[]).map(s=>stepInfo169f(s.n,v.marks,v.next-1))},
-  chunkStage:s=>({New:0,Seen:1,Practiced:2,Solid:3})[s]!=null?({New:0,Seen:1,Practiced:2,Solid:3})[s]:Math.max(0,Math.min(3,+s||0)),
+  chunkStage:s=>s in STAGE169f?STAGE169f[s]:Math.max(0,Math.min(3,+s||0)),
   addMarkSource:f=>{if(typeof f==="function"){SRC169f.push(f);dirty169f=true}},warnings:()=>warn169f.slice(),
   _t:{cc:cc169f,crit:crit169f,marks:marks169f,migrate:migrate169f,nivelOf:nivelOf169f,dirty:()=>{dirty169f=true},S:S169f,NOR:NOR169f,stage:stageOf169f}});
 window.HZnivel=function(){try{const v=nivel169f();return Object.assign({},v,{crit:v.crit.slice()})}catch(_){return {n:1,sub:0,letter:"A",label:"Nivel 1A",full:"Nivel 1A · Primeros pasos",crit:[],L:1,bossReady:[],next:1}}};
-window.HZstep169f=n=>{const v=nivel169f();return stepInfo169f(Math.max(1,Math.min(40,+n||1)),v.marks,v.next-1)};
+window.HZstep169f=n=>{const v=nivel169f();return stepInfo169f(clampStep169f(n),v.marks,v.next-1)};
 
 /* ---------------- wiring ---------------- */
 function wire169f(){const B=window.HZbr90;if(!B||B.__w169f)return !!B;const a0=B.ans;

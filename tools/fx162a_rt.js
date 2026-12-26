@@ -1,4 +1,4 @@
-/* fx162a runtime (s148, package A «Sentir el acierto»: answer feel and fiero). Listens to HZbus only; reads st.p122 read-only.
+/* Answer feel and the win banner. Listens to HZbus only; reads st.p122 read-only.
    A1  Three feedback tiers on every right answer, from the "answer" event's kind (fx120 emits it for every HZbr90.ans call):
        cold / prod (from memory, or said aloud from memory)  → gold «¡De memoria!» stamp + 2-note chime + a short hit-stop flash
        recent / audio (seen minutes ago, or picked by ear)    → small «✔ Bien»
@@ -69,8 +69,8 @@ function bannerHTML162a(ev){const RK=RKF162a()||[],BS=BOSSF162a()||[];let h="";
   if(ev.rank&&RK[ev.rank]){const R=RK[ev.rank];
     h+=`${ev.boss?"":`<div class="kk162a">🎖 El Parche</div>`}<${ev.boss?"div":"h1"} class="${ev.boss?"r162a":"pix t162a"}" ${ev.boss?"":'id="fi162aT"'}>🎖 ¡Subiste de rango! <b>${E162a(R[0])}</b></${ev.boss?"div":"h1"}>
     <div class="en154">Rank up: ${E162a(R[1])}</div><div class="s162a">${E162a(R[3])}</div><div class="en154">${E162a(R[4])}</div>
-    <div class="s162a">Emily: «¡Eche, mi amor! ¡Ya eres “${E162a(R[0])}”!»</div><div class="en154">“Wow, love! You're ‘${E162a(R[1])}’ now!”</div>`}
-  else if(ev.boss)h+=`<div class="s162a">Emily: «¡Eso, mi amor! ¡Le cogiste el hilo sin subtítulos!»</div><div class="en154">“That's it, love! You followed it with no subtitles!”</div>`;
+    <div class="s162a">Emily: «¡Eche, mi amor! ¡Ya eres “${E162a(R[0])}”!»</div><div class="en154">“Look at you, love. You're ‘${E162a(R[1])}’ now.”</div>`}
+  else if(ev.boss)h+=`<div class="s162a">Emily: «¡Eso, mi amor! ¡Le cogiste el hilo sin subtítulos!»</div><div class="en154">“That's it, love. No subtitles, and you followed it.”</div>`;
   return h}
 function show162a(ev){if(open162a){Object.assign(open162a.ev,{boss:open162a.ev.boss||ev.boss,rank:Math.max(open162a.ev.rank||0,ev.rank||0),later:ev.later||open162a.ev.later});
     const b=open162a.el.querySelector(".b162a");if(b)b.innerHTML=bannerHTML162a(open162a.ev);return}
@@ -116,6 +116,6 @@ const hook162a=()=>{if(!window.HZbus||!HZbus.on)return setTimeout(hook162a,400);
 hook162a();
 setTimeout(rankCheck162a,200);setInterval(()=>{try{rankCheck162a()}catch(_){}},1500);
 window.HZtier162a=tier162a;window.HZfiero162a=show162a;
-window.HZ162a={state:()=>({last:S162a.last,hoy:hoyGet162a().n,rank:rank162a,open:!!open162a,queued:Q162a.length,stamp:st162a&&!st162a.hidden?st162a.className:null})};
+window.HZ162a={check:()=>rankCheck162a(),state:()=>({last:S162a.last,hoy:hoyGet162a().n,rank:rank162a,open:!!open162a,queued:Q162a.length,stamp:st162a&&!st162a.hidden?st162a.className:null})};
 window.HZ162aok=true;
 })();

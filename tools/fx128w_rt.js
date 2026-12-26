@@ -129,7 +129,7 @@ function decoW(b,q,m){const v=viewW();if(!v||!v.querySelector)return;
       (m.en?`<span class="w128en">${escW(m.en)}</span>`:"")+
       (ok?"":`<div class="small" style="margin-top:6px;color:var(--sky)">Te va a salir otra vez en tu 🔁 Repaso de La Campaña. No pasa nada.<span class="hz-gl" data-l96="1">It comes back in your Campaña review. No harm done.</span></div>`)+`</div>`;
     if(ok)why.insertAdjacentHTML("beforeend",rc);
-    else why.innerHTML=`<b>¡Igual cuenta! Así se dice:</b>${q._w128xp?` <span class="small">+${q._w128xp} XP</span>`:""}<span class="hz-gl" data-l96="1">It still hits. Here's how you say it:</span>`+rc;
+    else why.innerHTML=`<b>¡Igual cuenta! Así se dice:</b><span class="hz-gl" data-l96="1">It still hits. Here's how you say it:</span>`+rc;
     const rp=v.querySelector("#w128rp");if(rp)rp.onclick=()=>playW([m.recast]);
     if(m.recast&&!q._w128r){q._w128r=1;setTimeout(()=>{try{if(battle===b&&b.queue[b.i]===q)playW([m.recast])}catch(_){}},ok?450:250)}}}
 
@@ -144,12 +144,12 @@ function hookXYW(){if(W128.xy)return;W128.xy=1;const x0=window.HZx,y0=window.HZy
   window.HZy=function(){try{const c=curW();if(c&&c.b.phase==="q"&&(c.m.mode==="cue"||c.m.mode==="heard")&&!c.q._w128eye){c.q._w128eye=1;try{renderBattle()}catch(_){}return}}catch(_){}
     return typeof y0==="function"?y0.apply(this,arguments):undefined}}
 function installBattleW(){hookXYW();
-  if(typeof startBattle==="function"&&!startBattle.__w128){const f=startBattle;startBattle=function(){const r=f.apply(this,arguments);try{injectW()}catch(e){console.warn("w128",e)}return r};startBattle.__w128=1}
+  if(typeof startBattle==="function"&&!startBattle.__w128){const f=startBattle;startBattle=function(){const r=f.apply(this,arguments);try{injectW()}catch(e){console.warn("street review",e)}return r};startBattle.__w128=1}
   if(typeof renderBattle==="function"&&!renderBattle.__w128){const f=renderBattle;renderBattle=function(){
       const b=typeof battle!=="undefined"?battle:null,q=b&&b.queue&&b.queue[b.i],m=q&&q.it&&q.it.w128;
       if(m&&b.phase==="q"){b._lfDone=b.i;   /* no listening-first sayES on our prompt */
         if(b.hook){b.hook=false;try{if(q._w128h!=null&&st.items&&(st.items.hook||0)<q._w128h)st.items.hook=q._w128h}catch(_){}}}
-      const r=f.apply(this,arguments);if(m)try{decoW(b,q,m)}catch(e){console.warn("w128",e)}return r};renderBattle.__w128=1}
+      const r=f.apply(this,arguments);if(m)try{decoW(b,q,m)}catch(e){console.warn("street review",e)}return r};renderBattle.__w128=1}
   if(typeof answer==="function"&&!answer.__w128){const f=answer;answer=function(k){const b=typeof battle!=="undefined"?battle:null;let q=null,i0=-1,pre=null;
       try{if(b&&b.phase==="q"){q=b.queue[b.i];i0=b.i;if(q&&q.it&&q.it.w128)pre={combo:b.combo||0,od:b.od||0,hp:st.hp,wrong:b.wrong||0,hc:!!(st.hc&&q.it.id in st.hc)}}}catch(_){}
       const r=f.apply(this,arguments);
@@ -161,7 +161,7 @@ function installBattleW(){hookXYW();
         if(!ok){b.combo=pre.combo;b.od=pre.od;if(st.hp<pre.hp)st.hp=pre.hp;b.wrong=pre.wrong;
           const j=Array.isArray(b.misses)?b.misses.lastIndexOf(q.it):-1;if(j>=0)b.misses.splice(j,1);
           const cash=(b.mode==="wild"?4:3)*(b.golden?3:1);try{gainXP(MISS_XP)}catch(_){}try{gainCash(cash)}catch(_){}b.xp=(b.xp||0)+MISS_XP;b.cash=(b.cash||0)+cash;q._w128xp=MISS_XP;
-          try{save()}catch(_){}try{renderBattle()}catch(_){}}}}catch(e){console.warn("w128",e)}
+          try{save()}catch(_){}try{renderBattle()}catch(_){}}}}catch(e){console.warn("street review",e)}
       return r};answer.__w128=1}
   /* the battle's own record() would make an «m:w128:…» coach card, a wound and a Libreta entry: skip it, keep the day's answer count */
   if(typeof record==="function"&&!record.__w128){const f=record;record=function(id){if(/^w128:/.test(String(id))){try{st.day.ans=(st.day.ans||0)+1}catch(_){}
@@ -207,7 +207,7 @@ function renderW0(I){const it=I.it,el=I.el,heard=it.mode==="heard",A=gW(0),B=gW(
     `<div class="w128ans" lang="es">«${escW(it.right)}»${it.recast?` <button type="button" class="w128b" data-w128="rc" aria-label="Escuchar · Listen">🔊</button>`:""}</div>`+
     (it.en?`<span class="w128en">${escW(it.en)}</span>`:"")+
     (ok?"":`<div class="w128small">Te va a salir otra vez en tu 🔁 Repaso. No pasa nada.<span class="hz-gl" data-l96="1">It comes back in your Repaso. No harm done.</span></div>`)+
-    `<div class="w128small">+2 XP</div><div class="w128row"><button type="button" class="w128b w128go" data-w128="x">${A} Seguir<span class="hz-gl" data-l96="1">Continue</span></button></div>`}
+    `<div class="w128row"><button type="button" class="w128b w128go" data-w128="x">${A} Seguir<span class="hz-gl" data-l96="1">Continue</span></button></div>`}
 function openW(){const I=W128.inv;if(!I||I.open)return;I.open=true;I.hi=0;I.t0=Date.now();renderW()}
 function moveW(d){const I=W128.inv;if(!I||!I.open||I.pick!=null)return;const n=I.it.opts.length;I.hi=(I.hi+d+n)%n;renderW()}
 function pickW(i){const I=W128.inv;if(!I||!I.open||I.pick!=null)return;const o=I.it.opts[i];if(!o)return;I.pick=i;const ok=!!o.ok;
@@ -233,7 +233,7 @@ function padW(){try{requestAnimationFrame(padW)}catch(_){return}
     const I=W128.inv;if(!I)return;
     if(!I.open){if(dn(0))openW();else if(dn(1))dropW()}
     else if(I.pick==null){if(dn(12)||(sd&&sv<0))moveW(-1);else if(dn(13)||(sd&&sv>0))moveW(1);else if(dn(0))pickW(I.hi);else if(dn(1))dropW()}
-    else if(dn(0)||dn(1))dropW()}catch(e){}}
+    else if(dn(0)||dn(1))dropW()}catch(_){}}
 function keyW(e){const I=W128.inv;if(!I)return;const k=e.key,ent=k==="Enter"||k===" "||k==="z"||k==="Z",esc=k==="Escape"||k==="Backspace";let used=true;
   if(!I.open){if(ent)openW();else if(esc)dropW();else used=false}
   else if(I.pick==null){if(k==="ArrowUp"||k==="w"||k==="W")moveW(-1);else if(k==="ArrowDown"||k==="s"||k==="S")moveW(1);
@@ -278,8 +278,8 @@ body[data-input=pad] .w128o .k{display:none}
 </style>`)}
 
 try{cssW()}catch(_){}
-try{installBattleW()}catch(e){console.warn("w128 battle",e)}
-try{installMapW()}catch(e){console.warn("w128 map",e)}
+try{installBattleW()}catch(e){console.warn("street review battle",e)}
+try{installMapW()}catch(e){console.warn("street review map",e)}
 window.HZw128={due:n=>dueW(n||4,{}),item:mkW};
 window.HZw128_test={W128,mkW,dueW,idxW,repW,qOfW,injectW,promptW,chatW,showW,openW,pickW,moveW,dropW,frameW,keyW,calmW,whoW,
   consts:{INVITE_MS,EVERY_MS,COOL_MS,MISS_XP}};

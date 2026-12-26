@@ -31,11 +31,15 @@ const blueIn = css => { const out = []; css.replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)
   const hz = (s.match(/<style id="hz-ui">([\s\S]*?)<\/style>/) || [])[1] || '';
   const hzBlue = []; hz.replace(/([^{}]*)\{([^{}]*)\}/g, (m, sel, d) => { const S = sel.replace(/\/\*[\s\S]*?\*\//g, '').trim(); if (!/^\.arena(\.[\w-]+)*(\s|$|,)/.test(S) && blueIn(d).length) hzBlue.push(S.slice(-60) + ' ' + blueIn(d)[0]) });
   check('S9 the merged hz-ui theme has no blue/cyan outside the arena sky backdrops', !hzBlue.length, hzBlue.slice(0, 4));
-  check('S10 one theme block: polish-override, shop-art and vector-css folded into hz-ui', !/<style id="(polish-override|shop-art|vector-css|ux-polish|tz-onehp|tz-feel)">/.test(s) && hz.includes('folded in by fx163c'));
+  /* zz180scrub strips CSS comments from the shipped page, so the «folded in by fx163c» / «fx163c: warm pad chips» banners are gone
+     there; look for fx163c's own comment-free rules instead (its EXTRA is appended to hz-ui in the same statement as the fold) */
+  const fold163 = hz.includes('folded in by fx163c') || hz.includes('.hz-b.sh,html body:not(#z163c) .hz-b:not(.a):not(.b):not(.x):not(.y){');
+  const extra163 = hz.includes('/* fx163c: warm pad chips') || hz.includes('html body:not(#z163c) .hz-help .card{');
+  check('S10 one theme block: polish-override, shop-art and vector-css folded into hz-ui', !/<style id="(polish-override|shop-art|vector-css|ux-polish|tz-onehp|tz-feel)">/.test(s) && fold163);
   const imp = (allCss.match(/!important/g) || []).length; console.log('  info  style blocks ' + css.length + ', !important in CSS ' + imp);
   /* relative to the input, not a fixed total (other steps such as fx163a add their own block): fx163c folds six blocks away
      (S10) and adds none of its own; its few extra rules live inside hz-ui */
-  check('S11 fx163c adds no <style> block of its own (six folded into hz-ui)', !/<style id="fx163c/i.test(s) && hz.includes('/* fx163c: warm pad chips'), css.length);
+  check('S11 fx163c adds no <style> block of its own (six folded into hz-ui)', !/<style id="fx163c/i.test(s) && extra163, css.length);
   const port = +(process.argv[3] || 9633);
   const { launch, sleep } = require('./cdp150.js');
   const C = await launch(port);

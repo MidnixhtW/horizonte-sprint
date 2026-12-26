@@ -217,7 +217,7 @@ var EX161b={
 "Doler agrees with what hurts. Los pies is plural, so duelen.":["Doler cuadra con lo que duele. Los pies son dos: duelen.","Doler matches what hurts. Feet = duelen."],
 "Doler is a stem changer (o → ue): duelen.":["Doler cambia la o por ue: duelen.","Doler changes o to ue: duelen."],
 "Doler works like gustar and stem changes: duelen.":["Doler funciona como gustar y cambia la o: duelen.","Doler works like gustar and changes: duelen."],
-"Donde plus a name is the coastal way to say at someone's place: donde Baye.":["Donde + nombre es como decimos \"en casa de\": donde Baye.","Donde + name = at someone's place: donde Baye."],
+"Donde plus a name is the coastal way to say at someone's place: donde Baye.":["Donde + nombre es como decimos \"en casa de\": donde Fredo.","Donde + name = at someone's place: donde Fredo."],
 "Dormir becomes durmiendo: the o turns to u.":["Dormir se vuelve durmiendo: la o cambia a u.","Dormir → durmiendo: o turns to u."],
 "Dormir's gerund changes o to u: durmiendo.":["Dormir cambia la o por u: durmiendo.","Dormir → durmiendo: o turns to u."],
 "Doubt (no creo que) takes the subjunctive.":["La duda (no creo que) pide la otra forma: no creo que venga.","Doubt (no creo que): subjunctive."],
@@ -1455,7 +1455,7 @@ var MXR161b=[
 [/^Green: locked in \(right on 2 different days\)\. Gold: seen, not locked yet\. Empty: (\d+) never seen\.$/,function(m){return ["Verde: fijada (acertada en 2 días distintos). Dorado: vista, aún sin fijar. Vacío: "+m[1]+" sin ver.","Green: locked in. Gold: seen. Empty: never seen."]}],
 [/^Lock in (\d+) more(?: and meet (\d+) new)? today to have all (\d+) locked by the (\d+)(?:st|nd|rd|th)\. Finish it for \+\$(\d+)\.$/,function(m){return ["Fija "+m[1]+" más"+(m[2]?" y conoce "+m[2]+" nuevas":"")+" hoy pa' tener las "+m[3]+" fijadas el "+(+m[4])+". Si cumples: +$"+m[5]+".","Lock in "+m[1]+" more today. Finish it for +$"+m[5]+"."]}],
 [/^Quiz Night: game-show board \(record \$(\d+)\)$/,function(m){return ["Noche de concurso: tablero de preguntas (récord $"+m[1]+")","Quiz Night"]}],
-[/^Madrugada: retest last night's (\d+) \(bonus XP\)$/,function(m){return ["Madrugada: repite las "+m[1]+" de anoche (XP extra)","Retest last night's "+m[1]]}],
+[/^Madrugada: retest last night's (\d+) \(bonus XP\)$/,function(m){return ["Madrugada: repite las "+m[1]+" de anoche (paga el doble)","Retest last night's "+m[1]]}],
 [/^Buenas Noches: today's (\d+) misses, then sleep$/,function(m){return ["Buenas Noches: tus "+m[1]+" errores de hoy, y a dormir","Today's "+m[1]+" misses, then sleep"]}]];
 function mx161b(v){var card=v.querySelector("#pdGo");card=card&&card.closest(".win");if(!card)return;
   var w=D.createTreeWalker(card,NodeFilter.SHOW_TEXT),n,todo=[];while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest(".en154,.hz-gl,.s161b"))continue;var t=n.nodeValue.replace(/\s+/g," ").trim();if(t)todo.push([n,t,p])}

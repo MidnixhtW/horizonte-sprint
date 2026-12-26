@@ -1,13 +1,5 @@
-/* fx169c runtime (s169 overhaul, package c: hub and menus). See tools/fx169c.js.
-   One shared scope: every top-level name ends in 169c. No chance, no timers for the player, nothing leaves the page.
-   The ☰ menu's top pane (fx164e1's #m164, 8 doors, HZflow164's «Siguiente paso» #cont72) becomes a two-column dashboard:
-     left   the Nivel meter (HZnivel(): «Nivel 1A», the level name, the seven proofs), the tabs Aprender / Probar / Repasar fallos
-            (role=tab: the pad's LB / RB switch them) and the 4 Etapas of La escalera as tracks (steps 1-10, 11-20, 21-30, 31-40)
-     right  a live preview of the selected Etapa (its 10 steps with their marks · 👀 ✓ ★, a mastery ring), the lesson card for the
-            tab (next step / the Etapa's checkpoint and Test Out / the missed items) and ONE primary CTA: #cont72 (HZnext)
-     below  fx164e1's 8 doors, unchanged (same buttons, same handlers), in one row.
-   Data comes from the ladder (HZnivel, HZesc91.stat / next, or a richer HZescalera.mark / next / steps if package f adds one);
-   nothing here computes a level or a mark. Step names are the esc91 ladder's (copied in at patch time) unless f exposes its own. */
+/* ☰ menu top pane as a two-column dashboard: the Nivel meter, tabs Aprender / Probar / Repasar fallos, the 4 Etapas,
+   a preview of the selected Etapa, one lesson card and one primary button (#cont72). Reads the ladder; computes no level or mark. */
 (function(){
 "use strict";
 if(window.HZ169cok)return;
@@ -65,8 +57,8 @@ function card169c(c,M){const e=sel169c;let h="",act=null,lbl=null;
     h=`<span class="ck169c">Prueba de la Etapa ${e+1} · paso ${i+1}</span><b class="cn169c">${E169c(n[0])} <span class="cm169c">${MK169c[k][0]} ${E169c(MK169c[k][1])}</span></b><span class="en154">${E169c(n[1])}. Already know a topic? Pass its test (85%) and its chapters open.</span>`;
     lbl=["Probar un tema","Test out of a topic"];act=openTest169c}
   else{const n=misses169c().length;
-    if(n){h=`<span class="ck169c">Repasar fallos</span><b class="cn169c">${n===1?"Tienes 1 fallo por repasar":"Tienes "+n+" fallos por repasar"}</b><span class="en154">${n===1?"1 miss":n+" misses"} to drill: a miss never costs you anything, it just comes back until it sticks.</span>`;lbl=["Repasar fallos","Drill my misses"];act=drillMiss169c}
-    else{h=`<span class="ck169c">Repasar fallos</span><b class="cn169c">No tienes fallos por repasar</b><span class="en154">No misses to drill. Today's review keeps the rest fresh.</span>`;lbl=["Repaso de hoy","Today's review"];act=drillMiss169c}}
+    if(n){h=`<span class="ck169c">Repasar fallos</span><b class="cn169c">${n===1?"Tienes 1 fallo por repasar":"Tienes "+n+" fallos por repasar"}</b><span class="en154">${n===1?"1 miss":n+" misses"} to drill. They come back until they stick</span>`;lbl=["Repasar fallos","Drill my misses"];act=drillMiss169c}
+    else{h=`<span class="ck169c">Repasar fallos</span><b class="cn169c">No tienes fallos por repasar</b><span class="en154">No misses to drill. Today's review keeps the rest fresh</span>`;lbl=["Repaso de hoy","Today's review"];act=drillMiss169c}}
   c.innerHTML=`<div class="cx169c">${h}</div>`;const b=document.createElement("button");b.type="button";b.className="btn ca169c";b.id="ca169c";
   b.innerHTML=`<span class="s164">${E169c(lbl[0])}</span><span class="en154">${E169c(lbl[1])}</span>`;b.onclick=()=>{try{act()}catch(_){}};c.appendChild(b);
   c.dataset.tab=tab169c}

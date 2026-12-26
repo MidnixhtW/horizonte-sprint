@@ -1,16 +1,5 @@
-/* fx164f (s164 package F: visual leftovers, small UX, economy). Build-time half; the runtime is tools/fx164f_rt.js.
-   Visual (Review UI F4, F8, F9, F10):
-   - the warm theme pass (fx163c warmCss) now also covers the colours defined outside hz-ui: the ui107 «pro» block (teal answer /
-     pager buttons; the button gradient becomes flat wood), the Tierras tz-css and tz72 blocks (cyan glow, navy panels), the navy
-     picture tiles of pics75 / pics76, and the old neon theme's navy --line (bark box border, KO table rules, many outlines);
-   - the Las Tierras map: warm land, dusk sea, gold labels; locked «???» labels hidden (they overlapped); the map labels, the map
-     HUD chips and the bottom legend follow ts1 / ts2;
-   - dashboard tiles: the Spanish label is larger than its English line; the one-off inline Cinzel font on «Las Tierras» is gone;
-   - story page («Escucha» reading): the lines sit in two columns so the page fits 800 px at all three text sizes.
-   UX (Dre S8): «atrapados» / Gremlin Dex counts only real catches (the phrase Collection Dex shares st.dex; its entries are objects,
-   a catch is a number); secrets wait while the auto-walk runs; the Libreta trip wallet is labelled as the trip budget.
-   Economy (Review game F4, F7): luck-game prizes cut like every other income; the check-in, friendship and favour payouts that
-   bypass gainCash go through HZpay164f; street surprises go through the HZsur164f gate (<= 3 a session, >= 5 min apart).
+/* fx164f: warm colours outside hz-ui, the Las Tierras map, dashboard tiles, the two-column story page, honest catch counts,
+   secrets that wait for the auto-walk, the Libreta street-money label, and payouts that go through HZpay164f / HZsur164f.
    Every anchor must match exactly the given count. Refuses to apply twice. Usage: node tools/fx164f.js [page.html] */
 const fs = require('fs'), path = require('path');
 const { warmCss } = require('./fx163c.js');
@@ -101,9 +90,9 @@ function patch(s, rt) {
   /* ---- secrets: never interrupt the auto-walk ---- */
   s = rep(s, 'setInterval(()=>{if(typeof mode==="undefined"||mode!=="world"||dlgOpen||!P)return;const s=SEC_AT[',
     'setInterval(()=>{if(typeof mode==="undefined"||mode!=="world"||dlgOpen||!P||(typeof autoWalk!=="undefined"&&autoWalk))return;const s=SEC_AT[');
-  /* ---- trip wallet: clearly the trip budget, not the game pesos ---- */
+  /* ---- Libreta street money ---- */
   s = rep(s, '<div class="lbl">👛 Billetera · Wallet</div>',
-    '<div class="lbl">👛 Plata del viaje · Trip money</div><div class="small muted">Para las escenas de Cartagena, con precios reales. No es la plata del juego. <span class="en154">For the Cartagena scenes at real prices; not your game pesos.</span></div>');
+    '<div class="lbl">Plata de la calle · Street money</div><div class="small muted">Precios reales de Cartagena. No son tus pesos del juego. <span class="en154">Real Cartagena prices, not your game pesos</span></div>');
   /* ---- economy: payouts that bypass gainCash ---- */
   s = rep(s, 'if(st.chk.n>=3&&!st.chk.paid){st.chk.paid=true;st.cash+=100;', 'if(st.chk.n>=3&&!st.chk.paid){st.chk.paid=true;st.cash+=(window.HZpay164f?HZpay164f(100):100);');
   s = rep(s, 'if(lv===2)st.cash+=40;', 'if(lv===2)st.cash+=(window.HZpay164f?HZpay164f(40):40);');

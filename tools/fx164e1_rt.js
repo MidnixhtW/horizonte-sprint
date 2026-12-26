@@ -1,13 +1,9 @@
-/* fx164e1 runtime (s164 «Hubs, daily flow, one score»). One shared scope: every top-level name ends in 164e1; no chance, no timers for the player.
-   1  HZflow164: the ONE «Siguiente paso» source. Today's flow: ¿Te acuerdas? → 1 paso (La Campaña, else Tu ruta, after day 30 Las Tierras)
-      → Repaso (size comes from the Repaso functions / fx164c, never hard-coded here) → 1 charla con la familia. window.HZstep / window.HZnext
-      are the outermost wrappers and ask HZflow164; HUD, ☰ menu, Hoy, El Parche and La Campaña all show HZflow164.label().
-   2  HZmenu164: the ☰ menu has one owner. renderMenu's 40+ older wrappers still run (their DOM is kept, hidden, in #o164); this pass then
-      lays out 8 doors (Hoy, Mapa, Mis palabras, Mochila, Álbum de Cartagena, La Campaña, Ajustes, Más) and moves the old controls (same ids,
-      same handlers) into those panes. New entries: HZmenu164.addEntry(pane,{id,es,en,go,rank}) instead of wrapping renderMenu.
-   3  One headline score: Parche rank + FP. The XP «Subiste de nivel» overlay and the second 0-1000 «Puntaje Horizonte» are hidden.
-   4  PFE leftovers: The Spire and La Aduana leave the map, the Lock-in plan card leaves Mandados, Operaciones folds into «Mis palabras».
-   5  El Parche: one pager at most, advanced tiles open by rank (shown once, locked, with the rank that opens them), letter badges instead of emoji. */
+/* Daily flow, the ☰ menu and the El Parche hub. Top-level names end in 164e1.
+   1  HZflow164: the one «Siguiente paso» source (¿Te acuerdas? → 1 paso → Repaso → charla con la familia).
+   2  HZmenu164: the ☰ menu lays out 8 doors and moves the older menu controls (same ids, same handlers) into their panes.
+   3  One headline score: the XP level-up overlay and «Puntaje Horizonte» stay hidden.
+   4  The Spire and La Aduana leave the map; Operaciones folds into «Mis palabras».
+   5  El Parche: one pager at most, rank-gated tiles listed once, letter badges. */
 (function(){
 "use strict";
 if(window.HZ164e1ok)return;
@@ -22,7 +18,7 @@ const prevStep164e1=window.HZstep,prevNext164e1=window.HZnext;
 const camp164e1=()=>{try{return window.HZcampana124&&HZcampana124.today?HZcampana124.today():null}catch(_){return null}};
 const OPT164e1={tarjeta:1,minimo:1,mision:1};
 function campCounts164e1(){let rep=0,step=0;try{const d=st.p122&&st.p122.campana&&st.p122.campana.days||{};for(const n in d){const s=d[n]&&d[n].st||{};for(const k in s){if(!s[k])continue;if(k==="repaso")rep++;else if(!OPT164e1[k])step++}}}catch(_){}return{rep,step}}
-/* s167: the campaign step of day n finished today (the last one), for the ticked «1 paso» label; names as in p122_campana's STEP */
+/* the campaign step of day n finished today, for the ticked «1 paso» label */
 const SN164e1={oido:["Oído y yo","Ear training"],escucha:["Escucha","Listen"],frases:["Frases nuevas","New phrases"],arbol:["Árbol","Conversation tree"],historia:["Tu historia","Your story"],llamada:["Llamada","Phone call"],finale:["El brindis y la despedida","The toast and the goodbye"],gbarrio:["De vuelta en el barrio","Twist: back in the barrio"],gmesa:["La mesa llena","Twist: the full table"],gensayo:["Ensayo para Italia","Twist: rehearsal for Italy"]};
 function doneStep164e1(n){try{const s=st.p122.campana.days[n].st||{},t=td164e1();let k=null;for(const x in s)if(s[x]===t&&SN164e1[x])k=x;return k?{k,es:SN164e1[k][0],en:SN164e1[k][1]}:null}catch(_){return null}}
 function tzScore164e1(){try{const Z=window.TZdebug&&TZdebug.Z;if(!Z||!Z.intro)return 0;let n=Object.keys(Z.beat||{}).length;for(const k in(Z.ft72||{}))n+=(Z.ft72[k]||[]).length;for(const k in(Z.clr||{}))n+=+Z.clr[k]||0;return n}catch(_){return 0}}
@@ -31,9 +27,9 @@ function S164e1(){const d=td164e1();let f=st.flow164;if(!f||f.d!==d){f=st.flow16
 function post30164e1(){const T=camp164e1();return !!(T&&T.day>=30&&T.done)}
 const famDone164e1=()=>{try{const t=st.fam&&st.fam.talk||{},d=td164e1();return Object.keys(t).some(k=>t[k]===d)}catch(_){return false}};
 function famNext164e1(){try{const d=td164e1(),L=[["rina","Rina"],["baye","Baye"],["fredo","Fredo"],["tari","Tari"],["tachi","Tachi"]].filter(([id])=>!(st.fam.talk&&st.fam.talk[id]===d));L.sort((a,b)=>(st.fam[a[0]]||0)-(st.fam[b[0]]||0));return L.length?L[0][1]:""}catch(_){return ""}}
-function recState164e1(){try{if(window.HZwb167e&&HZwb167e.todo())return"todo";   /* s167: after 3+ days away the welcome-back «¿Te acuerdas?» runs (fx167e) */
+function recState164e1(){try{if(window.HZwb167e&&HZwb167e.todo())return"todo";   /* after 3+ days away the welcome-back recall runs */
   if(st.in48&&st.in48.ta===td164e1())return"done";const s=window.HZstep72&&HZstep72();if(s&&s.k==="recall")return"todo"}catch(_){}return"none"}
-/* Repaso size: fx164c makes it adaptive; ask its functions, never hard-code a number here */
+/* Repaso size is adaptive: ask the Repaso functions, never hard-code it */
 function repSize164e1(){try{for(const f of[window.HZrepasoSize164,window.HZrepasoSize164c,window.HZrepSize164]){if(typeof f==="function"){const n=+f();if(n>0)return n}}
   const c=window.HZnewCap164;const v=typeof c==="function"?c():c;if(v&&typeof v==="object"){const n=+(v.repaso||v.rep||v.review);if(n>0)return n}}catch(_){}return 0}
 function fw164e1(){try{const B=window.HZ164b;if(B&&typeof B.fw==="function"){const f=B.fw();return f&&f.tid?f:null}}catch(_){}return null}
@@ -41,10 +37,9 @@ function campPending164e1(){const T=camp164e1();if(!T||T.done||T.part===3||!T.st
 function items164e1(){const f=S164e1(),b=f.b,p=prog164e1(),T=campPending164e1(),p30=post30164e1();
   const rs=recState164e1();
   const rec={k:"rec",n:1,es:"¿Te acuerdas?",en:"Voices from earlier days, about 1 minute",done:rs!=="todo",skip:rs==="none"};
-  /* after day 30 the «1 paso» slot is the Semana libre talk (fx164b): one family talk a day; Las Tierras is the bonus once it is done */
+  /* after day 30 the «1 paso» slot is the Semana libre family talk; Las Tierras is the bonus once it is done */
   const fw=p30?fw164e1():null;
-  /* s167: while a La Campaña day is pending, «1 paso» is a campaign step: only a campaign step finished today ticks it (a route
-     step or a town scene no longer ticks «✓ Día 1: Frases nuevas»), and once ticked it names the step that was done */
+  /* while a La Campaña day is pending, only a campaign step finished today ticks «1 paso», and the tick names that step */
   const pasoDone=fw?fw.done:T?p.step>b.step:(p.step>b.step||p.rt>b.rt||p.en>b.en||(p30&&p.tz>b.tz));
   let pes,pen;const dn164e1=pasoDone&&T?doneStep164e1(T.day):null;
   if(fw){pes="Semana libre: charla de hoy"+(fw.tt?" · "+fw.tt:"");pen="Free week: today's family talk"}
@@ -55,7 +50,7 @@ function items164e1(){const f=S164e1(),b=f.b,p=prog164e1(),T=campPending164e1(),
   const paso={k:"paso",n:2,es:pes,en:pen,done:pasoDone};
   const rsz=repSize164e1();
   const rep={k:"rep",n:3,es:"Repaso"+(rsz?" · "+rsz+" frases":""),en:"Review what's due today",done:(st.hoy&&st.hoy.review===td164e1())||p.rep>b.rep};
-  /* s167: nothing due (HZdue()===0) and no campaign Repaso today: Repaso is skipped, never a «Nada que repasar» dead end */
+  /* nothing due and no campaign Repaso today: Repaso is skipped, never a dead end */
   try{if(!rep.done&&!(T&&T.step&&T.step.k==="repaso")&&typeof window.HZdue==="function"&&+HZdue()===0){rep.skip=true;rep.en="Nothing due today"}}catch(_){}
   const fn=famNext164e1();
   const fam={k:"fam",n:4,es:"Charla con la familia"+(fn&&!famDone164e1()?": "+fn:""),en:"Talk with the family once today",done:famDone164e1()||!!(fw&&fw.done)};
@@ -68,7 +63,7 @@ function next164e1(){const L=items164e1();const it=L.find(x=>!x.done&&!x.skip);i
   return{k:"more",n:0,es:"Hoy está hecho"+(s&&s.es&&s.k!=="done"?" · sigue: "+String(s.es).replace(/^🗺\s*/,""):""),en:"Today is done. Anything more is a bonus",done:false}}
 function openTz164e1(){try{if(typeof toWorld==="function"&&inScr164e1())toWorld()}catch(_){}setTimeout(()=>{try{if(typeof tzOpen==="function")return tzOpen();const b=document.getElementById("tzBtn");if(b&&b.onclick)b.onclick()}catch(_){}},60)}
 function go164e1(k){const T=campPending164e1();
-  if(k==="rec"){try{if(window.HZwb167e&&HZwb167e.todo())return HZwb167e.run()}catch(_){}   /* s167: the welcome-back recall */
+  if(k==="rec"){try{if(window.HZwb167e&&HZwb167e.todo())return HZwb167e.run()}catch(_){}
     try{if(window.HZrecuerda)return HZrecuerda()}catch(_){}return prevNext164e1&&prevNext164e1()}
   if(k==="paso"){if(post30164e1()){const f=fw164e1();if(f&&!f.done){try{if(window.HZcampana124)return HZcampana124(30)}catch(_){}}return openTz164e1()}return prevNext164e1&&prevNext164e1()}
   if(k==="rep"){if(T&&T.step&&T.step.k==="repaso")return prevNext164e1&&prevNext164e1();try{if(window.HZrepaso)return HZrepaso()}catch(_){}return}
@@ -115,13 +110,13 @@ function show164e1(g,focusId){const m=document.getElementById("m164");if(!m)retu
   try{const v=V164e1();if(v&&v.__hz157r&&v.__hz157r.__hz157)v.__hz157r.__hz157.destroy()}catch(_){}
   const pane=m.querySelector('.p164[data-p="'+g+'"]');let f=focusId?document.getElementById(focusId):null;
   if(!f&&g==="top"&&prev!=="top")f=m.querySelector('[data-pane164="'+prev+'"]');
-  /* s165: B from a pane can also rebuild the whole menu (screen back): the ring still goes to the door you came from */
+  /* B from a pane can rebuild the whole menu: the ring still goes to the door you came from */
   if(g==="top"&&prev!=="top")back164e1={k:prev,t:performance.now()};
   else if(!f&&g==="top"&&back164e1&&performance.now()-back164e1.t<2500)f=m.querySelector('[data-pane164="'+back164e1.k+'"]');
   if(!f&&pane)f=g==="top"?pane.querySelector("#cont72")||pane.querySelector("button"):[...pane.querySelectorAll("button")].find(b=>b.getClientRects().length&&!b.disabled&&!b.classList.contains("bk164"))||pane.querySelector("button");
   m.querySelectorAll(".b164").forEach(b=>{if(b.__hz157)try{b.__hz157.destroy()}catch(_){}});
-  setTimeout(()=>{try{if(f)f.focus({preventScroll:true});window.scrollTo(0,0);if(pane&&g!=="top")page164e1(pane)}catch(_){}},30);
-  /* s165: back from a pane the ring must stay on that pane's door; the pad router's focus memory sometimes puts it back on «Siguiente paso» */
+  setTimeout(()=>{try{if(f)f.focus({preventScroll:true});window.scrollTo(0,0);if(pane&&g!=="top"){const bd=pane.querySelector(":scope>.b164");if(bd)tiles164e1(bd);page164e1(pane)}}catch(_){}},30);
+  /* back from a pane the ring stays on that pane's door, not on «Siguiente paso» */
   if(g==="top"&&f&&f.dataset&&f.dataset.pane164)[200,500].forEach(ms=>setTimeout(()=>{try{const a=document.activeElement;if(cur164e1==="top"&&f.isConnected&&(!a||a===document.body||a.id==="cont72")&&!padHeld165c()&&performance.now()-fk165c>500)f.focus({preventScroll:true})}catch(_){}},ms))}
 /* one pager per pane, only when the pane is taller than the screen; LB / RB turn its pages (no tabs on these screens) */
 function page164e1(p){try{const b=p&&p.querySelector(":scope>.b164");if(!b||!window.HZpage157||!p.classList.contains("on"))return;if(b.__hz157)b.__hz157.destroy();
@@ -143,7 +138,7 @@ function menu164e1(){const v=V164e1();if(!v||busy164e1)return;const top=v.queryS
   const nx=next164e1();ct.className="btn gold wide hz-nogl c164";ct.innerHTML=`<span class="k72">Siguiente paso · ${window.HZPS?"□":"X"}</span><span class="s72">${E164e1(nx.es)}</span><span class="en154">${E164e1(nx.en)}</span>`;ct.onclick=()=>{try{HZnext()}catch(_){}};tp.appendChild(ct);
   const strip=document.createElement("div");strip.className="sr164";strip.id="sr164";strip.innerHTML=strip164e1(items164e1());tp.appendChild(strip);
   const grid=document.createElement("div");grid.className="g164";
-  /* door text is the Spanish name only; the glyph and the English sub-line are drawn from data attributes (pad A / tests read «Ajustes») */
+  /* door text is the Spanish name only; the glyph and the English sub-line come from data attributes */
   PANES164e1.forEach(([k,es,en,gl])=>{const b=document.createElement("button");b.type="button";b.className="btn t164 hz-nogl";b.dataset.pane164=k;b.dataset.gl=gl;b.dataset.en=en;
     b.innerHTML=`<span class="s164">${E164e1(es)}</span>`;b.onclick=()=>show164e1(k);grid.appendChild(b)});
   tp.appendChild(grid);m.appendChild(tp);
@@ -165,22 +160,36 @@ function menu164e1(){const v=V164e1();if(!v||busy164e1)return;const top=v.queryS
     (ENT164e1[k]||[]).forEach(e=>{try{if(e.rank&&rankOf164e1()<e.rank){const b=mkBtn164e1("btn lk164","🔒 "+e.es,"Opens at rank "+rankName164e1(e.rank),()=>{},e.id);b.disabled=true;body.appendChild(b)}else body.appendChild(mkBtn164e1("btn",e.es,e.en,e.go,e.id))}catch(_){}});
     p.appendChild(body);m.appendChild(p)});
   v.appendChild(m);v.appendChild(o);from164e1=v;claim164e1(m,o);
-  /* rows of a moved section that the old menu hid behind «Más» / tabs show in their pane */
   show164e1(g0);
   }catch(e){window.HZ164e1err=String(e&&e.stack||e)}finally{busy164e1=false}}
-/* move the old menu's controls into their pane (same element: id and handlers kept). Older passes sometimes rebuild a control a moment
-   later: the fresh one is claimed and the stale copy dropped. Controls the level gate (HZGATE) still hides stay hidden and are listed once,
-   locked, with the Parche rank that opens them at the latest. Secondary tiles that fx115 hid only to shorten the old menu show again. */
+/* move the old menu's controls into their pane (same element, ids and handlers kept); a control rebuilt later replaces its stale copy.
+   Controls the level gate still hides are listed once, locked, with the rank that opens them. */
 const GLV164e1={relMenu:2,frBtn:2,sitBtn:2,domBtn:3,dexBtn:3,passBtn:3,secBtn:3};
 const UNHIDE164e1=/^(sprintBtn|sitBtn|lockerBtn|barBtn|hist59|relMenu|frBtn|domBtn|dexBtn|passBtn|secBtn)$/;
 const RKFOR164e1=l=>l<=1?0:l===2?3:l===3?5:l===4?6:7;
 const LBL164e1={relMenu:"Relicario",frBtn:"Amigos",sitBtn:"Situaciones reales",domBtn:"Dominó",dexBtn:"Dex",passBtn:"Pase",secBtn:"Secretos"};
+/* moved tiles that carry a bare Spanish label get the same title + English sub-line as the rest of the grid
+   (the space keeps «Libreta» a whole word for the passes that look it up by text) */
+const SUB164e1={"Temas":"Topics","Historia":"Story so far","Libreta":"Your notebook","Estadísticas":"Stats","La vitrina":"Display case"};
+function tile164e1(b){if(b.querySelector(".s164,.en154,.hz-gl"))return;const t=(b.textContent||"").trim();
+  if(b.id==="cz52m"){const n=t.match(/\d+/g)||[];if(!n.length)return;
+    b.innerHTML=n.length>1?`<span class="s164">Atrapadas ${n[0]} · Dichas ${n[1]}</span><span class="en154">Caught ${n[0]} · Said ${n[1]}</span>`:`<span class="s164">Atrapadas ${n[0]}</span><span class="en154">Caught ${n[0]}</span>`;
+    b.classList.remove("sm");return}
+  /* the label is the button's own text: a picture glyph (<i>, <svg>) or a leading emoji is kept in front, an old « · English» tail is dropped */
+  let lab="";b.childNodes.forEach(n=>{if(n.nodeType===3)lab+=n.nodeValue;else if(n.nodeType===1&&!n.matches("i,svg,kbd"))lab+=n.textContent});
+  const pre=(lab.match(/^[^\p{L}¿¡]*/u)||[""])[0];lab=lab.slice(pre.length).split(" · ")[0].trim();
+  if(!SUB164e1[lab])return;const gl=[...b.children].filter(e=>e.matches("i,svg")).map(e=>e.outerHTML).join("")+E164e1(pre.trim());
+  b.innerHTML=`${gl?gl+" ":""}<span class="s164">${E164e1(lab)}</span> <span class="en154">${E164e1(SUB164e1[lab])}</span>`;b.classList.remove("sm")}
+/* tiles of a pane, also the Estadísticas toggle that sits inside its section; run again when the pane opens, since text passes can relabel a tile later */
+function tiles164e1(body){try{body.querySelectorAll(":scope>button,#statsTog").forEach(tile164e1)}catch(_){}}
 function claim164e1(m,o){const P=plan164e1(o);let fl=1;try{fl=curFL()}catch(_){}
   for(const k in P){const body=m.querySelector('.p164[data-p="'+k+'"]>.b164');if(!body)continue;const lock=[];
     P[k].forEach(el=>{if(!el||m.contains(el))return;if(el.id){const old=m.querySelector("#"+el.id);if(old)old.remove()}
       el.classList.remove("h115","hz157off","gold");const gl=GLV164e1[el.id];
       if(gl&&gl>fl){lock.push(el.id);el.style.display="none"}else if(el.id&&UNHIDE164e1.test(el.id)&&el.style.display==="none")el.style.display="";
       body.appendChild(el)});
+    tiles164e1(body);
+    if(k==="aj"){const h=body.querySelector(":scope>#hzsec3>h2");if(h)h.style.setProperty("display","none","important")}
     if(lock.length){let d=body.querySelector(":scope>.lk164");if(!d){d=document.createElement("div");d.className="lk164 small";body.appendChild(d)}
       const have=new Set((d.dataset.ids||"").split(",").filter(Boolean));lock.forEach(i=>have.add(i));d.dataset.ids=[...have].join(",");
       d.innerHTML=`<b>Se abren con tu rango</b> <span class="en154">Open with your rank</span><div>${[...have].map(i=>`<span class="chip">🔒 ${E164e1(LBL164e1[i]||i)} · ${E164e1(rankName164e1(RKFOR164e1(GLV164e1[i])))}</span>`).join(" ")}</div>`}}}
@@ -200,8 +209,6 @@ window.HZmenu164={
   addEntry(pane,e){if(!ENT164e1[pane])throw new Error("HZmenu164: no pane "+pane);ENT164e1[pane].push(e)},
   panes:()=>PANES164e1.map(p=>p[0]),
   current:()=>cur164e1,
-  /* who owns what (s164): one owner each; older wrappers that remain are listed in reports/fx164e1 */
-  owners:{renderMenu:"fx164e1 menu164e1 (outermost; older wrappers fill the hidden #o164)",HZstep:"fx164e1 HZflow164",HZnext:"fx164e1 HZflow164",answer:"HZbus 'answer' event (subscribe, do not wrap)",record:"HZbus 'answer' event"},
   on(ev,fn){try{return HZbus.on(ev,fn)}catch(_){}}};
 /* Operaciones folds into «Mis palabras» */
 window.HZops=()=>window.HZmenu164.open("pal");
@@ -226,7 +233,7 @@ function gate164e1(){try{(window.HZparcheMods||[]).forEach(m=>{const r=GATE164e1
   m.available=function(){if(rankOf164e1()<Math.max(r,m.rank||0))return false;return av?av.apply(this,arguments):true};m.lock164=()=>rankOf164e1()<Math.max(r,m.rank||0)?Math.max(r,m.rank||0):0})}catch(_){}}
 gate164e1();setTimeout(gate164e1,1500);
 function parche164e1(v){const root=v.querySelector(".stack.p122");if(!root)return false;
-  /* s165: late reflows (fonts, a text-size switch) change the height without a DOM change: look again a moment later */
+  /* fonts or a text-size switch change the height without a DOM change: look again a moment later */
   if(!root.__rc164e1){root.__rc164e1=1;[400,1200].forEach(ms=>setTimeout(sched164e1,ms));try{document.fonts&&document.fonts.ready.then(()=>sched164e1())}catch(_){}}
   const camp=root.querySelector("#p122camp");if(camp&&!camp.__f164){camp.__f164=1;const n=next164e1();camp.innerHTML=`<span class="k72">Siguiente paso · ${window.HZPS?"□":"X"}</span> <b>${E164e1(n.es)}</b><span class="en154">${E164e1(n.en)}</span>`;camp.onclick=e=>{e.stopPropagation();try{HZnext()}catch(_){}}}
   const h1=root.querySelector("h1");if(h1&&/^🎖\s*/.test(h1.textContent))h1.textContent=h1.textContent.replace(/^🎖\s*/,"");
@@ -239,18 +246,16 @@ function parche164e1(v){const root=v.querySelector(".stack.p122");if(!root)retur
     if(m.lock164&&m.lock164()){locked.push([m,m.lock164()]);b.classList.add("x164e1");b.style.setProperty("display","none","important")}});
   const opts=root.querySelector("[data-mod]:not(#p122camp)");const host=opts&&opts.closest(".opts");
   if(host&&locked.length&&!root.querySelector("#lk164")){const d=document.createElement("div");d.id="lk164";d.className="small lk164";
-    /* s165: one compact line grouped by rank (six chips took the module box's room at Larger text) */
+    /* one compact line grouped by rank */
     const byR={};locked.forEach(([m,r])=>{(byR[r]=byR[r]||[]).push(m.es)});
     d.innerHTML=`<b>Se abren con tu rango</b> <span class="en154">Open with your rank</span><div class="lkr164">🔒 ${Object.keys(byR).sort((a,b)=>a-b).map(r=>`<b>${E164e1(rankName164e1(+r))}:</b> ${byR[r].map(E164e1).join(", ")}`).join(" · ")}</div>`;host.insertAdjacentElement("afterend",d)}
   /* one pager per screen: take every pager down, then page the module list only if the hub still spills */
   root.querySelectorAll(".x164e1").forEach(e=>{if(e.style.getPropertyValue("display")!=="none")e.style.setProperty("display","none","important")});
-  /* s165: at Larger text fx159b owns the hub layout (.z159hub: a compact grid that shows every open module and hides pager bars). A pager
-     here would page the modules behind a hidden bar: take ours down and leave the layout to fx159b */
+  /* at Larger text the compact hub grid (.z159hub) owns the layout and hides pager bars: take ours down */
   if(root.classList.contains("z159hub")){if(!host)return true;
-    /* the rank-lock line goes under «Próximo rango» (it is about ranks, and that box has room) so the module grid keeps its rows */
+    /* the rank-lock line goes under «Próximo rango» so the module grid keeps its rows */
     const lk=root.querySelector("#lk164"),nxb=root.querySelector(".z159nx");if(lk&&nxb&&lk.parentElement!==nxb){nxb.appendChild(lk);host.__z165c=""}
-    /* fx159b pages its grid once, sometimes before the locked tiles are hidden (13 tiles then, 7 now): measure again once per text size
-       with every open module showing, and page only if the hub still spills (that bar is shown by the fx164e1 CSS) */
+    /* measure again once per text size with every open module showing, and page only if the hub still spills */
     const tk=(document.body.classList.contains("ts1")?"1":"")+(document.body.classList.contains("ts2")?"2":"")+"|"+locked.length;
     if(host.__z165c===tk)return true;host.__z165c=tk;
     try{if(host.__hz157)host.__hz157.destroy()}catch(_){}host.querySelectorAll(":scope>.hz157off").forEach(e=>e.classList.remove("hz157off"));root.querySelectorAll(".z159mods .hz157bar").forEach(b=>b.remove());
@@ -259,7 +264,7 @@ function parche164e1(v){const root=v.querySelector(".stack.p122");if(!root)retur
     return true}
   const de0=document.scrollingElement||document.documentElement,bars=root.querySelectorAll(".hz157bar");
   if(!bars.length&&de0.scrollHeight<=innerHeight+1)return true;
-  /* s165: our pager is up: keep it (rebuilding it would throw the player back to page 1 after every RB) */
+  /* our pager is up: keep it, so RB never throws the player back to page 1 */
   if(bars.length===1&&host&&host.__hz157&&host.__hz157.key==="p164e1")return true;
   root.querySelectorAll(".hz157bar").forEach(b=>b.remove());root.querySelectorAll("*").forEach(e=>{if(e.__hz157)try{e.__hz157.destroy()}catch(_){}});root.querySelectorAll(".hz157off").forEach(e=>e.classList.remove("hz157off"));
   const de=document.scrollingElement||document.documentElement;
@@ -289,9 +294,8 @@ function start164e1(){const v=V164e1();if(!v){setTimeout(start164e1,400);return}
   setInterval(hud164e1,1500);hud164e1();pass164e1()}
 start164e1();
 
-/* s165: the Friends page must open on «Volver al barrio» (fx160a). Under load the pad router's focus restore can land on a gift after
-   fx160a's last check (800 ms), and A would give the favourite away. For 3 s after the page opens, a focus that lands on a gift or the
-   paid coffee without any pad button or key held goes back to «Volver al barrio». A player who moves there on purpose is not touched. */
+/* the Friends page opens on «Volver al barrio»: for 3 s, a focus that lands on a gift or the paid coffee with no key or pad button
+   held goes back there, so a stray A never gives a gift away */
 let fr165c=0,fk165c=0;
 document.addEventListener("keydown",()=>{fk165c=performance.now()},true);
 function padHeld165c(){try{const g=navigator.getGamepads&&navigator.getGamepads();for(const p of g||[])if(p&&p.buttons&&p.buttons.some(b=>b&&b.pressed))return true}catch(_){}return false}
@@ -300,6 +304,5 @@ document.addEventListener("focusin",e=>{try{const t=e.target;if(!t||!t.matches||
   const now=performance.now();if(now-fr165c>3000||now-fk165c<400||padHeld165c())return;setTimeout(()=>{try{if(document.activeElement===t&&x.isConnected)x.focus({preventScroll:true})}catch(_){}},0)}catch(_){}},true);
 new MutationObserver(()=>{const x=document.getElementById("frx");if(x&&!x.__f165c){x.__f165c=1;fr165c=performance.now()}}).observe(document.getElementById("view")||document.body,{childList:true});
 
-/* the help overlay recap counts route steps the one way Tu ruta does */
 window.HZ164e1ok=true;
 })();

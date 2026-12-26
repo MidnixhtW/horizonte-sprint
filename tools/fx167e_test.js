@@ -29,7 +29,12 @@ const check = (name, ok, info) => { if (ok) { pass++; console.log('ok   ' + name
   check('U3 refuses a second run', (() => { try { patch(s, rt); return false } catch (e) { return /already applied/.test(e.message) } })());
   /* s174: un174c's copy pass (data/un174c_copy.json) may rewrite a piece of a new text again (the preview round's practice note now leads in Spanish); then the text with those swaps applied counts */
   const cp174 = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'un174c_copy.json'), 'utf8')).filter(e => e.where === 'src') } catch (e) { return [] } })();
-  const once174 = t => s.split(t).length === 2 || s.split(cp174.reduce((a, e) => a.split(e.old).join(e.new), t)).length === 2;
+  /* zz180scrub strips every comment from the shipped page (and applies its dead-hook rewrites), so a new text that carried a comment
+     is looked for in the same stripped form, with zz180scrub's own lexer */
+  const sc180 = (() => { try { return require('./zz180scrub.js') } catch (e) { return null } })();
+  const scrub180 = t => { if (!sc180) return t; try { return sc180.rewrite(sc180.stripJS(t, {}), { rw: 0 }) } catch (e) { return t } };
+  const in1 = t => s.split(t).length === 2 || (scrub180(t) !== t && s.split(scrub180(t)).length === 2);
+  const once174 = t => in1(t) || in1(cp174.reduce((a, e) => a.split(e.old).join(e.new), t));
   check('U4 every new text is in the page once', EDITS.every(e => once174(e[1])), EDITS.filter(e => !once174(e[1])).map(e => e[1].slice(0, 60)));
   check('U5 runtime names end in 167e', [...rt.matchAll(/\n(?:function|const|let) ([A-Za-z_$][\w$]*)/g)].every(m => /167e$/.test(m[1])), [...rt.matchAll(/\n(?:function|const|let) ([A-Za-z_$][\w$]*)/g)].map(m => m[1]).filter(n => !/167e$/.test(n)));
 }

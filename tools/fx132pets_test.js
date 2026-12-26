@@ -190,7 +190,12 @@ const own = (k, on) => ({ cash: 1000, hp: 40, xp: 100, items: { coffee: 1, intel
 {
   const legacyOwned = ['maverick', 'snowball', 'p20', 'p31', 'hawk'];
   const { T, run, log } = makeCtx({ st: Object.assign(own(legacyOwned, 'p20'), {}) });
-  const all = log.allPets; ok(all.length > 60 || !page, 'real legacy roster: ' + all.length);
+  /* the creature-focus roster (s149) trimmed the page's pet list on purpose (52 at s150), so the old «> 60» bar is gone. The contract now:
+     the real page list still carries legacy ids beyond the curated roster (so the mapping below means something) and the owned legacy pets */
+  const all = log.allPets, legacyIds = all.filter(k => !T.S132PT_BY[k]);
+  console.log('page pet list:', all.length, 'ids,', legacyIds.length, 'legacy beyond the curated roster');
+  ok(!page || (all.length >= T.S132PT_ROSTER.length && legacyIds.length >= 10), 'real legacy roster: ' + all.length + ' ids, ' + legacyIds.length + ' legacy');
+  ok(!page || legacyOwned.filter(k => all.includes(k)).length >= 3, 'the owned legacy pets in this check exist on the page: ' + legacyOwned.filter(k => all.includes(k)));
   const P = run('PETS');
   const kept = Object.getOwnPropertyNames(P);
   for (const k of kept) { const b = T.s132ptBaseOf(k); ok(b && T.S132PT_BY[b], 'maps: ' + k + ' -> ' + b); }

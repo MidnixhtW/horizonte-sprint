@@ -5,7 +5,7 @@
    accept / buy / hand over (register per person, a miss still moves on, price back + $5, +3 trust, never expires once accepted),
    the forced errand frame at the stall, the upgraded price frames (look-alike numbers), Cliente fijo frames, la ñapa every 5th buy,
    los regalos grandes (locked until Cliente fijo 2, one hand-over each, +6 trust), carried errand items pay only «las vueltas», the libreta
-   log / count / stamp, the Mandados screen (renderOrders), Rina in Florida and Baye in Lebanon (they write, you send), the shared
+   log / count / stamp, the Mandados screen (renderOrders), Rina in Florida and Baye only by phone (they write, you send), the shared
    one-gift-a-day slot, delivery buttons that never name the item, pad markup and the Spanish rules. Usage: node tools/fx153shop_test.js   (HZ_PAGE=path to test another page) */
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const root = path.join(__dirname, '..');
@@ -115,7 +115,7 @@ const c = makeCtx(); const { T, SH, view } = c;
   ok(L && L.st === 'nelly' && L.pr === 40 && L.one && L.k === 'perm153' && !/libreta/i.test(L.es + L.en + L.d.join(' ')), 'cuaderno: Seño Nelly, $40, one time, not called «Libreta» (the game has its own)');
   ok(c.ctx.renderOrders.__s153 === 1, 'the Mandados screen (renderOrders) is chained');
   ok(typeof c.ctx.HZshop132_ext.paid === 'function' && typeof c.ctx.HZshop132_ext.pickerExtra === 'function', 'extension handlers installed');
-  ok(!c.log.warn || !c.log.warn.some(w => /fx153shop/.test(w)), 'no install warnings: ' + (c.log.warn || []).join(' | '));
+  ok(!c.log.warn || !c.log.warn.some(w => /^shop: /.test(w)), 'no install warnings: ' + (c.log.warn || []).join(' | '));
   console.log('install ok: cuaderno item, six handlers, renderOrders chained');
 }
 
@@ -137,7 +137,11 @@ const c = makeCtx(); const { T, SH, view } = c;
   const seen = new Set();
   for (let i = 0; i < 60; i++) { const d = new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10); eq(T.s153Today(d), T.s153Today(d), 'same date, same errand'); seen.add(T.s153Today(d).w); }
   eq(seen.size, 6, '60 days reach all six people');
-  ok(/Florida/.test(T.S153_FAR.rina[0]) && /Líbano/.test(T.S153_FAR.baye[0]) && !T.S153_FAR.tachi && !T.S153_FAR.emily, 'Rina writes from Florida, Baye from Lebanon; the rest are in Cartagena');
+  ok(/Florida/.test(T.S153_FAR.rina[0]) && /Baye te escribe/.test(T.S153_FAR.baye[0]) && !T.S153_FAR.tachi && !T.S153_FAR.emily, 'Rina writes from Florida, Baye writes (only ever by phone); the rest hand it over');
+  /* Baye is never placed: no country, city, house, yard or table in anything he says or that is said about him here */
+  { const BP = /Líbano|Lebanon|Beirut|Cartagena|Florida|patio|yard|terraza|mesa|casa|house/i; ok(!BP.test(T.S153_FAR.baye.join(' ')), 'Baye message names no place');
+    const bg = T.S153_BIG.find(x => x[0] === 'baye'); ok(bg && !/Líbano|Lebanon/.test(bg[1].d.join(' ')), 'Baye big gift names no country');
+    ok(!/patio|yard|Líbano|Lebanon/.test(JSON.stringify(T.S153_BIGTHX && T.S153_BIGTHX.baye || '')), 'Baye thanks names no place'); }
   ok(/mand/.test(T.S153_PAY.rina[0]) && /mand/.test(T.S153_PAY.baye[0]), 'Rina and Baye send the money');
   console.log('errand data ok: 18 requests, all buyable, one a day from the date');
 }
@@ -324,7 +328,7 @@ const c = makeCtx(); const { T, SH, view } = c;
   console.log('gift slot ok: Mandado and big gift use the one-gift-a-day slot');
 }
 
-/* ---- 6d. Rina (Florida) and Baye (Lebanon): they write, you send; never side by side ---- */
+/* ---- 6d. Rina (Florida) and Baye (by message, no place): they write, you send; never side by side ---- */
 {
   const days = w => { for (let i = 0; i < 90; i++) { const d = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10); const t = T.s153Today(d); if (t.w === w) return d; } };
   for (const w of ['rina', 'baye']) {

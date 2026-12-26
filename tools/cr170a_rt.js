@@ -1,28 +1,10 @@
-/* cr170a runtime (s170, creature core phase 1). Brief: out/briefs/creature170.md; plain version: reports/Creature core design (s170).md;
-   formulas: out/briefs/oss170.md. Data: data/creatures170.json, injected before this script as window.CR170DATA by tools/cr170a.js.
-   One shared scope: every top-level name ends in 170a. No unseeded chance (a seeded mulberry32 drives spawns, wobbles and the wild AI),
-   no timers for the player, nothing leaves the page.
-
-   Phase 1: one route (El monte de La Popa), 6 creatures (Tucán, Cangrejo, Tití as the starter choice; Falso Amigo, Tilde Perdida,
-   Trancón), Invitar = catch with the odds shown before the throw. s172: ONE partner («Tu llave») fights; the rest live in the corral,
-   swap freely outside fights, all share fight experience; each creature has a kit (Frase by type, Truco, Rasgo, Firma at form 2/3,
-   statuses enredado / picado); trainer fights telegraph their types and let you pick the partner first. (The old Cadena / Mismo parche are off.)
-   evolution by level AND the escalera mark of the creature's step, El Pelao as fight 5, Seño Yolanda's Reto.
-
-   Reused, not rewritten: SPECIES / SKILL / drawMonster (duende sprites, trucos), st.dex + st.pxp + dexLv (creature levels), the one
-   Vida + Escudo rule (HZag163a, HZdmg163a, HZmiss164a, HZtake163a), the escalera (HZescalera.mark / next, HZstep169f, HZesc91.ixFull
-   for step items, HZesc91.stat fallback), HZbr90.ans (every graded pick), record() (the learning record), makeQ (the item builder),
-   HZfx166b.pool (chapter-0 fill on fresh saves), HZplaySeq + HZvoiced (recorded clips only), «Ofrecer un tinto» ($5), fx129p's
-   ¿Hablamos? pattern (audio first, Y shows the words, 3 Spanish replies), TZ72.BARK.A.ok (voiced barks), confetti, sfx, popText.
-   fx129p's peso theft is cut at build time (tools/cr170a.js). Old wild fights run unchanged until the save picks a starter.
-
-   API: window.HZcr170 = {open, route, team(tab), dex, starter, fight(kind), state, core}. Pure core: window.CR170core
-   (cr170step = step170a and the formula helpers) works without a page (tools/cr170a_test.js runs it in a vm). */
+/* Creature core: El monte de La Popa, one partner, catches, evolution and trainer fights.
+   The pure core (window.CR170core, window.cr170step) runs without a page; the page layer is window.HZcr170. */
 (function(){
 "use strict";
 const W170a=typeof window!=="undefined"?window:globalThis;
 if(W170a.HZcr170a)return;
-const D170a=W170a.CR170DATA||{species:[],types:[],fit:{},catch_base:{},routes:{},trainers:{},combos:[],ui:{}};
+const D170a=W170a.CR170DATA||{species:[],types:[],fit:{},catch_base:{},routes:{},trainers:{},ui:{}};
 const SPX170a={};(D170a.species||[]).forEach(s=>{SPX170a[s.id]=s});
 
 /* ===================================== pure core (no page, no st) ===================================== */
@@ -30,10 +12,10 @@ function rng170a(seed){let a=(seed>>>0)||1;return function(){a=(a+0x6D2B79F5)>>>
 const FV170a={h:.5,"1":1,"2":2};
 function fit170a(a,d){const T=D170a.types||[],r=(D170a.fit||{})[a],j=T.indexOf(d);if(typeof r!=="string"||j<0)return 1;return FV170a[r[j]]||1}
 const RM170a=Object.assign({natural:1.6,stiff:1.2,wrong:.7},D170a.reply_mult||{});
-/* s172: each creature's kit (its data kit, else its type's default) and its rarity power (C < U < R < E < L) */
+/* each creature's kit (its data kit, else its type's default) and its rarity power (C < U < R < E < L) */
 const TIERP170a=Object.assign({C:1,U:1.1,R:1.2,E:1.3,L:1.4},D170a.tier_pow||{});
 function kit170a(id){const s=SPX170a[id]||{},k=s.kit||(D170a.kit_default||{})[s.type]||{};return{trait:k.trait||"",fx:k.fx||"pic",sig:k.sig_n||["Firma",""]}}
-/* catch odds [oss §1]: o = {r, hp, max, reply, marks (step + 2 neighbours), ear, tinto, fails} */
+/* catch odds: o = {r, hp, max, reply, marks (step + 2 neighbours), ear, tinto, fails} */
 function catchP170a(o){const base=(D170a.catch_base||{})[o.r]||.3;const mast=Math.min(1.25,1+.05*Math.max(0,o.marks|0));
   const hurt=o.max>0?1-Math.max(0,Math.min(o.max,o.hp))/o.max:0;
   const p=base*(1+.8*hurt)*(RM170a[o.reply]||1)*mast+(o.ear?.1:0)+(o.tinto?.1:0)+((o.fails|0)>=2?.15:0);
@@ -45,7 +27,7 @@ const CAP170a=[4,7,10];
 const capLv170a=f=>CAP170a[Math.max(1,Math.min(3,f|0||1))-1];
 /* evolution: a level AND the escalera mark of the creature's step; the form never goes down */
 function formOf170a(f0,lv,mark){const f=1+((lv>=4&&mark>=2)?1:0)+((lv>=7&&mark>=3)?1:0);return Math.max(f0|0||1,f)}
-/* pxp after a win [oss §6]: the lead +1; the bench +1 on every 2nd win (integer half share); below the route floor +1 extra on every 2nd win */
+/* pxp after a win: the lead +1; the bench +1 on every 2nd win (integer half share); below the route floor +1 extra on every 2nd win */
 function gains170a(team,lead,half,floor,lvs){const add={},h=Object.assign({},half||{});
   (team||[]).forEach(id=>{let g=0;if(id===lead)g=1;else{h[id]=(h[id]|0)?0:1;if(!h[id])g=1}
     if(((lvs||{})[id]|0)<floor){const k="c:"+id;h[k]=(h[k]|0)?0:1;if(!h[k])g++}
@@ -58,7 +40,7 @@ function spawn170a(route,next,seen,rng){const T=spawnable170a(route,next,seen);i
   return{sp:row.sp,lv:row.lv[0]+Math.floor(rng()*(row.lv[1]-row.lv[0]+1))}}
 const repel170a=(wildLv,leadLv,form3,on)=>wildLv<leadLv-3||!!(form3&&on);
 const foeMax170a=(lv,s)=>Math.round((16+5*(lv|0))*(s&&s.twist==="Trancón"?1.25:1));
-/* s172: one partner. Its kit rides along: pow (rarity), trait (passive), sig (its Firma effect, from form 2; x2 once, x2.5 twice at form 3) */
+/* one partner. Its kit rides along: pow (rarity), trait (passive), sig (its Firma effect, from form 2; x2 once, x2.5 twice at form 3) */
 function battle170a(o){const S=battle0170a(Object.assign({},o,{team:(o.team||[]).slice(0,1)}));if(S.team[0]&&S.team[0].trait==="coraza")S.shield=true;return S}
 function battle0170a(o){
   const mem=m=>{const s=SPX170a[m.id]||{},k=kit170a(m.id),f=m.form|0||1;return{id:m.id,lv:m.lv|0||1,form:f,type:m.type||s.type,fam:s.fam,step:s.step|0||1,skill:m.skill||s.skill||"remove1",uses:m.uses|0||1,used:0,
@@ -66,7 +48,7 @@ function battle0170a(o){
   return{v:1,mode:o.mode||"wild",kind:o.kind||o.mode||"wild",title:o.title||"",who:o.who||"",team:(o.team||[]).map(mem),lead:0,
     foes:(o.foes||[]).map(f=>{const s=SPX170a[f.id]||{};const mx=foeMax170a(f.lv,s);return{id:f.id,lv:f.lv|0||1,form:f.form|0||1,type:s.type,fam:s.fam,hp:mx,max:mx,truco:true,swapped:false,guard:0,tan:0,pic:0,lastAct:null}}),
     f:0,phase:"choose",hp:o.hp|0,mh:o.mh|0||27,esc:o.esc|0,D:o.D|0||4,base:o.base|0||11,od:0,odMax:o.odMax|0||5,shield:false,x3:false,
-    chain:[],last:[],free:false,telegraph:null,nextFoe:null,q:null,removed:[],pick:null,lastOk:null,ev:[],turn:0,right:0,wrong:0,parcheAt:-1,
+    last:[],free:false,telegraph:null,nextFoe:null,q:null,removed:[],pick:null,lastOk:null,ev:[],turn:0,right:0,wrong:0,
     catch:{fails:0,tinto:false},invite:null,p:0,streak:0}}
 const clone170a=S=>JSON.parse(JSON.stringify(S));
 /* the pure HP rule (same arithmetic as fx164a's HZmiss164a / fx163a's HZtake163a); the page passes an env that calls those */
@@ -78,10 +60,7 @@ function truco170a(S,m,q,rng,env){const k=m.skill;
   if(k==="remove2")cross(2);else if(k==="shield"||k==="mist")S.shield=true;else if(k==="heal")S.ev.push({t:"heal",n:env.heal(S,10+2*m.lv)});
   else if(k==="freeze"||k==="scavenge"||k==="midas")S.ev.push({t:"heal",n:env.heal(S,5)});else if(k==="overdrive")S.od=S.odMax;else if(k==="triplebite")S.x3=true;
   else cross(m.lv>=5?2:1)}
-function combos170a(S){const c=S.chain,n=c.length;
-  if(n>=3){const a=c.slice(-3);if(new Set(a).size===3){S.od=S.odMax;S.ev.push({t:"combo",id:"cadena"});S.chain=[];return}}
-  if(n>=2){const a=c[n-2],b=c[n-1];if(a!==b&&S.team[a]&&S.team[b]&&S.team[a].type===S.team[b].type&&S.parcheAt!==S.turn){S.esc+=S.D;S.parcheAt=S.turn;S.ev.push({t:"combo",id:"parche"})}}}
-/* trainer AI [oss §5]: score = expDmg x fit + 50 x canKO + 15 x trucoUnused - 10 x repeat. It reads only S, never the next question. */
+/* trainer AI: score = expDmg x fit + 50 x canKO + 15 x trucoUnused - 10 x repeat. It reads only S, never the next question. */
 function ai170a(S){const F=S.foes[S.f],m=S.team[S.lead],ff=fit170a(F.type,m.type),ko=S.D*ff>=S.hp+S.esc?1:0;
   return[{a:"hit",s:S.D*ff+50*ko-(F.lastAct==="hit"?10:0)},{a:"truco",s:F.truco?15-(F.lastAct==="truco"?10:0):-99}].sort((x,y)=>y.s-x.s)}
 function foeTurn170a(S,rng){const F=S.foes[S.f];if(!F||F.hp<=0)return;const m=S.team[S.lead];
@@ -101,7 +80,7 @@ function step170a(S0,inp,rng,env){const S=clone170a(S0);env=env||ENV0170a;rng=rn
   switch(t){
   case"frase":if(S.phase!=="choose"||!inp.q)return S0;doSwap();S.removed=[];ask(inp.q);S.act="frase";return S;
   case"truco":{if(S.phase!=="choose"||!inp.q)return S0;const m=me();if(m.used>=m.uses)return S0;doSwap();m.used++;S.removed=[];S.q=inp.q;truco170a(S,m,inp.q,rng,env);ask(inp.q);S.act="truco";S.ev.push({t:"truco",k:m.skill});return S}
-  case"relevo":return S0;   /* s172: one partner, no swaps inside a fight */
+  case"relevo":return S0;   /* one partner: no swaps inside a fight */
   case"firma":{if(S.phase!=="choose"||!inp.q)return S0;const m=me();if(!m.sig||m.sigUsed>=m.sigUses)return S0;doSwap();m.sigUsed++;S.removed=[];ask(inp.q);S.act="firma";S.ev.push({t:"firma"});return S}
   case"pick":{if(S.phase!=="ask"||!S.q)return S0;const k=inp.k|0,o=S.q.opts[k];if(!o||S.removed.includes(k))return S0;
     S.pick=k;const ok=!!o.ok;S.lastOk=ok;S.turn++;const m=me(),F=foe(),fir=S.act==="firma";
@@ -112,13 +91,13 @@ function step170a(S0,inp,rng,env){const S=clone170a(S0);env=env||ENV0170a;rng=rn
       if(S.od>=S.odMax){mult*=3;S.od=0;od=true}else if(S.x3){mult*=3;S.x3=false}
       if(F.guard){if(m.trait!=="terco"&&!(fir&&m.sig==="pierce"))mult*=.5;F.guard=0}
       const dmg=Math.max(1,Math.round(S.base*mult))+(picOn?3:0);F.hp=Math.max(0,F.hp-dmg);if(!od)S.od=Math.min(S.odMax,S.od+1+(m.trait==="racha"?1:0));
-      S.chain.push(S.lead);S.last.push({by:S.lead,ok:true,fam:m.fam,type:m.type});S.ev.push({t:"hit",dmg,fit:fm,od,firma:fir,pic:picOn});
+      S.last.push({by:S.lead,ok:true,fam:m.fam,type:m.type});S.ev.push({t:"hit",dmg,fit:fm,od,firma:fir,pic:picOn});
       if(m.trait==="picante"){F.pic=Math.max(F.pic,2);S.ev.push({t:"status",k:"pic",n:F.pic})}
       if(m.trait==="pegajoso"){F.tan=Math.max(F.tan,2);S.ev.push({t:"status",k:"tan",n:F.tan})}
       if(m.trait==="curita"&&S.streak%2===0)S.ev.push({t:"heal",n:env.heal(S,2)});
       if(fir){const x=m.sig;if(x==="od")S.od=S.odMax;else if(x==="tan"){F.tan=3;S.ev.push({t:"status",k:"tan",n:3})}else if(x==="pic"){F.pic=3;S.ev.push({t:"status",k:"pic",n:3})}else if(x==="heal")S.ev.push({t:"heal",n:env.heal(S,6)})}
       S.free=false}
-    else{S.wrong++;S.streak=0;const r=env.miss(S);if(tanOn&&r.d>0){const back=Math.floor(r.d/2);if(back){env.heal(S,back);r.d-=back}}S.ev.push({t:"miss",d:r.d,soak:r.soak,tan:tanOn});S.chain=[];S.last.push({by:S.lead,ok:false,fam:m.fam,type:m.type});S.free=false}
+    else{S.wrong++;S.streak=0;const r=env.miss(S);if(tanOn&&r.d>0){const back=Math.floor(r.d/2);if(back){env.heal(S,back);r.d-=back}}S.ev.push({t:"miss",d:r.d,soak:r.soak,tan:tanOn});S.last.push({by:S.lead,ok:false,fam:m.fam,type:m.type});S.free=false}
     S.act=null;if(S.last.length>6)S.last=S.last.slice(-6);
     if(S.hp<=0){S.phase="lose";return S}
     if(F.hp<=0){S.ev.push({t:"down",i:S.f});S.telegraph=null;const nx=S.foes.findIndex((x,i)=>i!==S.f&&x.hp>0);if(nx<0){S.phase="win";return S}S.nextFoe=nx;S.phase="resolve";return S}
@@ -127,7 +106,7 @@ function step170a(S0,inp,rng,env){const S=clone170a(S0);env=env||ENV0170a;rng=rn
   case"invitar":if(S.mode!=="wild"||S.phase!=="choose"||!inp.line||!Array.isArray(inp.opts))return S0;S.invite={line:inp.line,opts:inp.opts,marks:inp.marks|0,pick:null,eye:false,ear:false,reply:null};S.phase="invite";S.free=false;return S;
   case"eye":if(S.phase!=="invite"||!S.invite)return S0;S.invite.eye=true;return S;
   case"reply":{if(S.phase!=="invite"||!S.invite||S.invite.pick!=null)return S0;const I=S.invite,o=I.opts[inp.k|0];if(!o)return S0;I.pick=inp.k|0;I.reply=o.q;I.ear=!!inp.heard&&!I.eye;
-    if(o.q==="wrong"){S.wrong++;const r=env.miss(S);S.ev.push({t:"miss",d:r.d,soak:r.soak});S.chain=[];if(S.hp<=0){S.phase="lose";return S}}else S.right++;
+    if(o.q==="wrong"){S.wrong++;const r=env.miss(S);S.ev.push({t:"miss",d:r.d,soak:r.soak});if(S.hp<=0){S.phase="lose";return S}}else S.right++;
     S.phase="odds";S.p=pOf170a(S);return S}
   case"tinto":if((S.phase!=="odds"&&S.phase!=="invite")||S.catch.tinto)return S0;S.catch.tinto=true;S.ev.push({t:"pay",n:5});if(S.phase==="odds")S.p=pOf170a(S);return S;
   case"throw":{if(S.phase!=="odds")return S0;const w=wobble170a(S.p,rng);S.ev.push({t:"wobble",n:w.n,ok:w.ok});if(w.ok){S.phase="caught";return S}S.catch.fails++;S.phase=S.catch.fails>=3?"flee":"stay";return S}
@@ -155,7 +134,7 @@ const toast170a=t=>{try{toast(t)}catch(_){}};
 const save170a=()=>{try{save()}catch(_){}};
 const view170a=()=>document.getElementById("view");
 const today170a=()=>{try{return today()}catch(_){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}};
-/* the voice-map key for a line: exact, or without a final period (the advisor added periods to lines that were recorded without one) */
+/* the voice-map key for a line: exact, or without a final period */
 const vk170a=t=>{const k=String(t==null?"":t).trim();if(!k)return null;try{if(W170a.HZvoiced){if(W170a.HZvoiced(k))return k;const k2=k.replace(/\.$/,"");if(k2!==k&&W170a.HZvoiced(k2))return k2}}catch(_){}return null};
 const voiced170a=t=>!!vk170a(t);
 /* recorded clips first (the voice map); a line with no clip plays its v170 clip: the copy embedded at build time (window.CR170CLIPS, a data: URI,
@@ -165,17 +144,17 @@ function playFile170a(t){const k=String(t||"").trim(),f=V170a[k];if(!f||k[0]==="
   const em=(W170a.CR170CLIPS||{})[f];const miss=()=>{vf170a[f]=0;if(NEEDS170a.indexOf(k)<0)NEEDS170a.push(k)};
   const go=(src,fb)=>{const a=new Audio(src);a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(()=>{})};
   try{go(em||("audio/v170/"+f),em?()=>{try{go("audio/v170/"+f,miss)}catch(_){miss()}}:miss)}catch(_){return false}return true}
-/* a line recorded for this slice (v170, embedded) wins over an older clip of the same words */
+/* an embedded v170 clip wins over an older clip of the same words */
 const play170a=t=>{if(clip170a(t)&&playFile170a(t))return true;const vk=vk170a(t);if(vk&&has170a(W170a.HZplaySeq)){try{if(W170a.HZplaySeq([vk])!==false)return true}catch(_){}}return playFile170a(t)};
 const clip170a=k=>{const f=V170a[String(k||"").trim()];return !!(f&&typeof (W170a.CR170CLIPS||{})[f]==="string"&&/^data:audio\/mpeg;base64,/.test(W170a.CR170CLIPS[f]))};
-/* lines this slice shows with no recorded clip (text only; see the report's «needs recording») */
+/* lines shown with no recorded clip (text only) */
 const NEEDS170a=[];
 
 /* ---------- the save: st.cr170 (versioned) ---------- */
 function sv170a(){if(typeof st==="undefined"||!st)return null;const s=st.cr170||(st.cr170={v:1,starter:null,team:[],own:{},seen:{},routes:{},beaten:{},half:{},seq:0,repel:false,afilado:{}});
   s.team=Array.isArray(s.team)?s.team.filter(id=>SPX170a[id]):[];s.own=s.own||{};s.seen=s.seen||{};s.routes=s.routes||{};s.beaten=s.beaten||{};s.half=s.half||{};s.afilado=s.afilado||{};
   s.routes.monte_popa=s.routes.monte_popa||{best:0,cleared:false,n:0};s.seq=s.seq|0;
-  /* s172: one partner. A v1 team of 3 migrates: its first slot becomes the partner, the others stay in the corral (s.own) */
+  /* one partner. A v1 team of 3 migrates: its first slot becomes the partner, the others stay in the corral (s.own) */
   if(!s.partner||!SPX170a[s.partner]||!s.own[s.partner])s.partner=s.team.find(id=>s.own[id])||(s.starter&&s.own[s.starter]?s.starter:(Object.keys(s.own).find(id=>SPX170a[id])||null));
   s.team=s.partner?[s.partner]:[];return s}
 function setPartner170a(id){const s=sv170a();if(!s||!SPX170a[id]||!s.own[id])return false;s.partner=id;s.team=[id];save170a();return true}
@@ -190,7 +169,7 @@ function addSpecies170a(){try{if(typeof SPECIES==="undefined"||SPECIES.__cr170a)
     if(typeof SKILL!=="undefined"&&Array.isArray(SKILL)){const t=s.truco||["Truco",""];SKILL.push({k:s.skill||"remove1",n:t[0],d:t[1]})}});
   Object.defineProperty(SPECIES,"__cr170a",{value:1});
   /* old wild fights keep rolling the old 13 only */
-  if(typeof rollSpecies==="function"&&!rollSpecies.__cr170a){const R0=rollSpecies;const R=function(){const extra=SPECIES.splice(13);try{return R0.apply(this,arguments)}finally{SPECIES.push(...extra)}};R.__cr170a=1;rollSpecies=R;W170a.rollSpecies=R}}catch(e){try{console.warn("cr170a species",e)}catch(_){}}}
+  if(typeof rollSpecies==="function"&&!rollSpecies.__cr170a){const R0=rollSpecies;const R=function(){const extra=SPECIES.splice(13);try{return R0.apply(this,arguments)}finally{SPECIES.push(...extra)}};R.__cr170a=1;rollSpecies=R;W170a.rollSpecies=R}}catch(e){try{console.warn("creature species",e)}catch(_){}}}
 
 /* ---------- levels, forms, marks ---------- */
 function mark170a(step){try{const H=W170a.HZescalera;if(H&&typeof H.mark==="function"){const v=+H.mark(step);if(v>=0&&v<=3)return v|0}}catch(_){}
@@ -201,7 +180,7 @@ const marks3170a=step=>mark170a(step)+(step>1?mark170a(step-1):0)+(step<40?mark1
 function rawLv170a(id){const i=idx170a(id);if(i<0)return 1;try{return dexLv(i)}catch(_){return 1}}
 function lv170a(id){const s=sv170a(),o=s&&s.own[id];return Math.min(rawLv170a(id),capLv170a(o?o.form:1))}
 function form170a(id){const s=sv170a(),o=s&&s.own[id];return o?Math.max(1,o.form|0):1}
-/* s172: an individual can carry its own type / form name (st.cr170.own[id].type / .fname, e.g. a branch form); the species row stays as is */
+/* an individual can carry its own type / form name (st.cr170.own[id].type / .fname, e.g. a branch form); the species row stays as is */
 const indiv170a=id=>{try{const s=sv170a();return(s&&s.own[id])||null}catch(_){return null}};
 const typeOf170a=id=>{const o=indiv170a(id);return(o&&o.type&&(D170a.types||[]).indexOf(o.type)>=0)?o.type:(SPX170a[id]||{}).type};
 const fname170a=(id,f)=>{const s=SPX170a[id];if(!s)return id;const o=indiv170a(id);if(o&&o.fname&&(f|0||1)===(o.form|0||1))return String(o.fname);return s.forms[Math.max(0,Math.min(s.forms.length-1,(f||1)-1))]};
@@ -226,7 +205,7 @@ const esOpt170a=o=>!(EN170a.test(o.t)&&!/[áéíóúñ¿¡]/i.test(o.t));
 function qOk170a(q){return !!(q&&!q.recall&&Array.isArray(q.opts)&&q.opts.length>=3&&q.opts.length<=4&&q.opts.filter(o=>o.ok).length===1&&q.opts.every(esOpt170a))}
 function stepItems170a(step){try{const X=W170a.HZesc91&&HZesc91.ixFull&&HZesc91.ixFull();const ids=X&&X[step-1]?X[step-1].ids:[];return ids.map(id=>IBY[id]).filter(Boolean)}catch(_){return []}}
 function fresh170a(){try{return ITEMS.filter(it=>st.seen[it.id]||st.stars[it.lid]).length<8}catch(_){return true}}
-/* s172: questions come from min(the creature's step, your next step + 1): HZrub172.next0()+2 when it exists (s172i: next0 is 0-based, so +1 was only the next step itself), else the escalera's next + 1 */
+/* questions come from min(the creature's step, your next step + 1): HZrub172.next0()+2 (next0 is 0-based) when it exists, else the escalera's next + 1 */
 function qStep170a(step){let n=0;try{if(W170a.HZrub172&&typeof W170a.HZrub172.next0==="function"){const v=+W170a.HZrub172.next0();if(v>=0)n=(v|0)+2}}catch(_){}if(!n)n=next170a()+1;return Math.max(1,Math.min(step|0||1,n))}
 function qFor170a(m,rng){const sq=qStep170a(m.step);let its=stepItems170a(sq);
   try{if(fresh170a()&&W170a.HZfx166b&&HZfx166b.pool)its=HZfx166b.pool(its)}catch(_){}
@@ -262,20 +241,20 @@ function drawCr170a(c,id,form,boss,flip){if(!c)return;if(drawArt170a(c,id,form,f
 function drawAll170a(root){(root||document).querySelectorAll("canvas[data-cr170]").forEach(c=>drawCr170a(c,c.dataset.cr170,+c.dataset.f||1,c.dataset.boss==="1",c.dataset.flip==="1"))}
 
 /* ---------- shared bits of markup ---------- */
-const chip170a=(m)=>{const g=["·","👀","✓","★"][m]||"·";return `<span class="crmk m${m}" title="${E170a((["Por delante","Visto","Lo entiendes","Lo dominas"])[m]||"")}">${g}</span>`};
+const chip170a=(m)=>{if(!(m>0))return "";const g=["·","👀","✓","★"][m]||"·";return `<span class="crmk m${m}" title="${E170a((["Por delante","Visto","Lo entiendes","Lo dominas"])[m]||"")}">${g}</span>`};
 const tag170a=t=>{const u=TY170a(t);return `<span class="crty t-${E170a(t)}">${E170a(u[0])}</span>`};
 const key170a=k=>`<span class="crk" aria-hidden="true">${k}</span>`;
 const bar170a=(v,mx,cls,lab)=>`<span class="crbar ${cls||""}" role="progressbar" aria-label="${E170a(lab||"")}" aria-valuenow="${Math.max(0,v|0)}" aria-valuemin="0" aria-valuemax="${mx|0}"><i style="width:${Math.max(0,Math.min(100,mx>0?v/mx*100:0))}%"></i></span>`;
 function card170a(id,o){o=o||{};const sp=SPX170a[id];const f=o.form||form170a(id),lv=o.lv||lv170a(id),m=mark170a(sp.step);
   return `<canvas data-cr170="${id}" data-f="${f}" width="64" height="64" aria-hidden="true"></canvas><span class="crcn"><b>${E170a(fname170a(id,f))}</b><span class="crln">Nv ${lv} ${chip170a(m)} ${tag170a(typeOf170a(id))}${fading170a(id)?`<span class="crleaf">${E170a(UI170a("repaso")[0])}</span>`:""}</span></span>`}
 
-/* s172 kit text: Fuerza (rarity), Frase (by type), Truco, Rasgo (passive), Firma (form 2; Súper at form 3) */
+/* kit text: Fuerza (rarity), Frase (by type), Truco, Rasgo (passive), Firma (form 2; Súper at form 3) */
 const tmove170a=t=>(D170a.type_move||{})[t]||["Frase",""];
 const fxEn170a=x=>(D170a.fx_ui||{})[x]||"";
 const stars170a=id=>{const p=TIERP170a[(SPX170a[id]||{}).r]||1,n=p>=1.3?3:p>=1.1?2:1;return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)};
 function kitHtml170a(id,f,short){const s=SPX170a[id]||{},k=kit170a(id),tr=(D170a.traits||{})[k.trait]||["—",""],t=(s.truco||[])[0]||trucoName170a({id}),te=(s.truco||[])[1]||"",tm=tmove170a(s.type);
   const L=(lab,es,en,off)=>`<span class="crkit${off?" off":""}"><b>${lab}</b> ${E170a(es)}${en?` <span class="cren">${E170a(en)}</span>`:""}</span>`;
-  return `<span class="crkits">${short?"":L("Fuerza",stars170a(id),"rarity power")}${short?"":L("Frase",tm[0],tm[1])}${L("Truco",t,short?"":te)}${L("Rasgo",tr[0],short?tr[1].split(":")[0]:tr[1])}${L(f>=3?"Súper":"Firma",k.sig[0]+(f>=3?" +":""),f>=2?(f>=3?"x2.5, twice a fight: "+fxEn170a(k.fx):short?"x2, "+fxEn170a(k.fx):k.sig[1]):short?"form 2":"opens at form 2",f<2)}</span>`}
+  return `<span class="crkits">${short?"":L("Fuerza",stars170a(id),"strength")}${short?"":L("Frase",tm[0],tm[1])}${L("Truco",t,short?"":te)}${L("Rasgo",tr[0],short?tr[1].split(":")[0]:tr[1])}${L(f>=3?"Súper":"Firma",k.sig[0]+(f>=3?" +":f<2&&!short?" · se abre en la forma 2":""),f>=2?(f>=3?"x2.5, twice a fight: "+fxEn170a(k.fx):short?"x2, "+fxEn170a(k.fx):k.sig[1]):short?"form 2":"at form 2",f<2)}</span>`}
 /* ---------- screens ---------- */
 const CR170a={scr:null,S:null,ctx:null,rng:null,tab:"team",ui:{},back:null};
 function show170a(scr){CR170a.scr=scr;if(scr==="team")setTimeout(()=>evoShow170a(evoCheck170a()),250);try{if(typeof screen!=="undefined"&&screen===render170a)return render170a()}catch(_){}
@@ -292,8 +271,6 @@ function vStarter170a(){const u=UI170a("starter");
   <div class="crstart">${(D170a.starters||[]).map(id=>{const s=SPX170a[id];return `<button class="btn crpick" data-cr="pick" data-id="${id}"><span class="crspr"><canvas data-cr170="${id}" data-f="1" data-big="10" width="96" height="96" aria-hidden="true"></canvas></span>
     <b class="crbig">${E170a(s.forms[0])}</b><span class="crln">${tag170a(s.type)} <span>paso ${s.step}</span></span><span class="crq">«${E170a(s.phrase)}»</span>${gl170a(s.en||"")}${kitHtml170a(id,1,false)}</button>`}).join("")}</div>`}
 
-function typeHint170a(t){const T=D170a.types||[];const fits=T.filter(d=>fit170a(t,d)===2).map(d=>TY170a(d)[0]),cl=T.filter(d=>fit170a(t,d)===.5).map(d=>TY170a(d)[0]);return "le cae bien a "+fits.join(" y ")+(cl.length?"; le cae mal a "+cl.join(" y "):"")}
-
 function vRoute170a(){const s=sv170a(),R=ROUTE170a(),r=s.routes.monte_popa,n=Math.min(5,r.n|0),Y=(D170a.trainers||{}).yolanda||{},P=(D170a.trainers||{}).rival1||{},pid=s.partner;
   const pips=[0,1,2,3,4].map(i=>`<i class="${i<n||r.cleared?"on":""}${i===4?" boss":""}" title="${i===4?E170a(P.es):"Pelea "+(i+1)}"></i>`).join("");
   const rival=!r.cleared&&n>=4,beat=!!s.beaten.yolanda,own=Object.keys(s.own).filter(id=>SPX170a[id]).length,pel=String(P.es).replace(/^El /,"");
@@ -303,15 +280,15 @@ function vRoute170a(){const s=sv170a(),R=ROUTE170a(),r=s.routes.monte_popa,n=Mat
     ${rival?`<button class="btn gold wide" data-cr="prep" data-k="rival">${key170a("A")} Pelear con el ${E170a(pel)}${gl170a("Fight El Pelao: see his creatures first")}</button>`:`<button class="btn gold wide" data-cr="fight" data-k="wild">${key170a("A")} Buscar pelea${gl170a("Find a fight")}</button>`}
     <button class="btn wide" data-cr="prep" data-k="leader" ${r.cleared?"":"disabled"}>Reto: ${E170a(Y.es)} · ${E170a(Y.place||"")}${beat?" ✓":""}${gl170a(r.cleared?(beat?"Reto won. Rematch any time.":"Her Reto: three market creatures. You see them first."):"Opens after fight 5")}</button>
     <button class="btn wide" data-cr="team">${key170a("Y")} Cambiar llave y Barriodex${gl170a("Switch buddy, see the album")}</button></div>
-   <div class="crbox stack crcompa"><span class="crlbl">${E170a(UI170a("team")[0])}${gl170a("Your buddy fights. Your corral shares the experience.")}</span>${pid?`<div class="crcard lead big">${card170a(pid)}</div>${kitHtml170a(pid,form170a(pid),false)}`:""}
+   <div class="crbox stack crcompa"><span class="crlbl">${E170a(UI170a("team")[0])}</span><span class="crsm">Tu llave es la que pelea. El corral comparte la experiencia.${gl170a("Your buddy fights. Your corral shares the experience.")}</span>${pid?`<div class="crcard lead big">${card170a(pid)}</div>${kitHtml170a(pid,form170a(pid),false)}`:""}
     <span class="crsm">${own} criatura${own===1?"":"s"} · Aquí salen: ${spawnable170a(R,next170a(),s.seen).map(x=>E170a(SPX170a[x.sp].forms[0])).join(", ")||"—"}.</span>${gl170a("More creatures show up as you climb La escalera.")}</div></div>`}
 
 function vTeam170a(){const s=sv170a(),tab=CR170a.tab==="dex"?"dex":"team",pid=s.partner;
   const tabs=`<div class="crtabs" role="tablist"><button class="btn sm crtab${tab==="team"?" on":""}" role="tab" aria-selected="${tab==="team"}" data-cr="tab" data-t="team">Llave y corral${gl170a("Buddy and corral")}</button><button class="btn sm crtab${tab==="dex"?" on":""}" role="tab" aria-selected="${tab==="dex"}" data-cr="tab" data-t="dex">Barriodex${gl170a("Creature album")}</button></div>`;
   let body="";
   if(tab==="team"){const own=Object.keys(s.own).filter(id=>SPX170a[id]&&id!==pid);
-    body=`<div class="crrow2 crcorral"><div class="crbox stack"><span class="crlbl">${E170a(UI170a("team")[0])}${gl170a("Fights with you. Switch any time, free.")}</span>${pid?`<div class="crcard lead big">${card170a(pid)}</div>${kitHtml170a(pid,form170a(pid),false)}`:""}</div>
-     <div class="crbox stack"><span class="crlbl">${E170a(UI170a("corral")[0])}${gl170a("A on a creature makes it your buddy. All of them share fight experience.")}</span>
+    body=`<div class="crrow2 crcorral"><div class="crbox stack"><span class="crlbl">${E170a(UI170a("team")[0])}</span><span class="crsm">Pelea contigo. Cámbiala cuando quieras, gratis.${gl170a("Fights with you. Switch any time, free.")}</span>${pid?`<div class="crcard lead big">${card170a(pid)}</div>${kitHtml170a(pid,form170a(pid),false)}`:""}</div>
+     <div class="crbox stack"><span class="crlbl">${E170a(UI170a("corral")[0])}</span><span class="crsm">Escoge una con ${key170a("A")} y queda de llave. Todas comparten la experiencia.${gl170a("A on a creature makes it your buddy. All of them share fight experience.")}</span>
      <div class="crgrid two">${own.map(id=>`<button class="btn crcard" data-cr="partner" data-id="${id}">${card170a(id)}</button>`).join("")||`<span class="crsm">Atrapa más en el monte con Invitar.${gl170a("Catch more in the bush with Invite.")}</span>`}</div></div></div>`}
   else{const live=(D170a.species||[]).filter(x=>x.live!==false);const rest=(D170a.species||[]).filter(x=>x.live===false&&x.catch!==false).length;
     body=`<div class="crgrid dex">${live.map(sp=>{const o=s.own[sp.id],seen=!!s.seen[sp.id]||!!o,f=o?form170a(sp.id):1,m=mark170a(sp.step);
@@ -319,7 +296,7 @@ function vTeam170a(){const s=sv170a(),tab=CR170a.tab==="dex"?"dex":"team",pid=s.
        <span class="crln">${tag170a(o?typeOf170a(sp.id):sp.type)} paso ${sp.step} ${chip170a(m)} ${o?"Nv "+lv170a(sp.id)+" · forma "+f:seen?"Visto":"Sin ver"}</span>${seen?kitHtml170a(sp.id,f,true):""}</span></div>`}).join("")}</div>
     <span class="crsm">${Object.keys(s.own).length} atrapadas · ${rest} más en otras rutas.${gl170a("Forms grow with a level AND the step's mark: ✓ for form 2, ★ for form 3.")}</span>`}
   return `<div class="crhd"><h1>${tab==="team"?"Tu llave y el corral":"Barriodex"}</h1><button class="btn sm" data-back data-cr="route">Volver${gl170a("Back")}</button></div>${tabs}${body}`}
-/* s172 before a trainer fight: their creatures (types told up front) and your pick of partner */
+/* before a trainer fight: their creatures (types told up front) and your pick of partner */
 function vPrep170a(){const s=sv170a(),R=ROUTE170a(),X=CR170a.prepX,k=X?X.k:(CR170a.prep==="rival"?"rival":"leader"),T=X?X.o.trainer:((D170a.trainers||{})[k==="rival"?R.boss:R.leader]||{team:[]}),pid=s.partner;
   const tm=(T.team||[]).map(x=>Array.isArray(x)?x:[x.id,x.lv,x.form]).filter(x=>SPX170a[x[0]]);
   const types=[...new Set(tm.map(x=>(SPX170a[x[0]]||{}).type))],own=Object.keys(s.own).filter(id=>SPX170a[id]);
@@ -349,8 +326,8 @@ function panel170a(S,C,ui){const M=S.team[S.lead],F=S.foes[S.f];
     const left=M.uses-M.used,weak=S.mode==="wild"&&F.hp>0&&SPX170a[F.id].catch!==false,xInv=S.mode==="wild";
     const tr=(SPX170a[M.id].truco||[])[0]||trucoName170a(M);
     return `<div class="cracts four"><button class="btn gold" data-cr="frase">${key170a("A")} ${E170a(UI170a("frase")[0])} · ${E170a(tmove170a(M.type)[0])}${gl170a(UI170a("frase")[1]+": "+tmove170a(M.type)[1])}</button>
-      <button class="btn" data-cr="truco" ${left>0?"":"disabled"}>${xInv?"":key170a("X")} ${E170a(UI170a("truco")[0])}: ${E170a(tr)} (${left})${gl170a(UI170a("truco")[1])}</button>
-      ${M.sig?`<button class="btn" data-cr="firma" ${M.sigUsed<M.sigUses?"":"disabled"}>${key170a("Y")} ${E170a(M.form>=3?"Súper":UI170a("firma")[0])}: ${E170a(kit170a(M.id).sig[0])} (${M.sigUses-M.sigUsed})${gl170a("x"+(M.sigMult||2)+" damage, "+fxEn170a(M.sig))}</button>`:`<button class="btn" data-cr="listen">${key170a("Y")} ${E170a(UI170a("listen")[0])}${gl170a(UI170a("listen")[1])}</button>`}
+      <button class="btn" data-cr="truco" ${left>0?"":"disabled"}>${xInv?"":key170a("X")} ${E170a(UI170a("truco")[0])} · ${E170a(tr)} ×${left}${gl170a(UI170a("truco")[1])}</button>
+      ${M.sig?`<button class="btn" data-cr="firma" ${M.sigUsed<M.sigUses?"":"disabled"}>${key170a("Y")} ${E170a(M.form>=3?"Súper":UI170a("firma")[0])} · ${E170a(kit170a(M.id).sig[0])} ×${M.sigUses-M.sigUsed}${gl170a("x"+(M.sigMult||2)+" damage, "+fxEn170a(M.sig))}</button>`:`<button class="btn" data-cr="listen">${key170a("Y")} ${E170a(UI170a("listen")[0])}${gl170a(UI170a("listen")[1])}</button>`}
       ${S.mode==="wild"?`<button class="btn" data-cr="invitar" ${weak?"":"disabled"}>${xInv?key170a("X"):""} ${E170a(UI170a("invitar")[0])}${gl170a("Invite it: the lower its bar, the better the odds")}</button>`:""}</div>
       ${C.msg?`<div class="crmsg">${C.msg}</div>`:""}`}
   if(S.phase==="ask"){const q=S.q;return `<div class="crslab" lang="es">${E170a(q.q)}</div>
@@ -362,7 +339,7 @@ function panel170a(S,C,ui){const M=S.team[S.lead],F=S.foes[S.f];
   if(S.phase==="invite"){const I=S.invite,shown=I.eye||!I.line.voiced;return `<span class="crlbl">${E170a(foeName170a(F))} te dice:${gl170a(I.line.voiced?"Listen. Y shows the words.":"Read it and answer.")}</span>
     ${shown?`<div class="crslab" lang="es">«${E170a(I.line.t)}»${gl170a(I.line.en)}</div>`:`<div class="crslab muted" aria-label="Texto escondido · Words hidden">🔊 … <span class="crsm">${key170a("X")} otra vez · ${key170a("Y")} ver</span></div>`}
     <div class="cracts">${I.opts.map((o,k)=>`<button class="btn wide" data-cr="reply" data-k="${k}" lang="es">${E170a(o.t)}</button>`).join("")}</div>`}
-  if(S.phase==="odds"){const I=S.invite,o=I.opts[I.pick],n=pips170a(S.p),q=o.q;const fb=q==="natural"?["¡Así mismo se dice!","That's how it's said here."]:q==="stiff"?["Se entiende, pero suena muy formal.","Correct, but stiff."]:["Uy, eso no pega aquí.","That doesn't fit here."];
+  if(S.phase==="odds"){const I=S.invite,o=I.opts[I.pick],n=pips170a(S.p),q=o.q;const fb=q==="natural"?["Así mismo se dice.","That's how it's said here."]:q==="stiff"?["Se entiende, pero suena muy formal.","Correct, but stiff."]:["Uy, eso no pega aquí.","That doesn't fit here."];
     const tcost=5,can=(st.cash|0)>=tcost&&!S.catch.tinto;
     const wn=q==="wrong"&&(SPX170a[F.id]||{}).wrong_note;
     return `<div class="crmsg ${q==="wrong"?"no":"ok"}">${E170a(fb[0])}${gl170a(fb[1])}</div>${wn?`<div class="crmsg crnote170a" lang="es">${E170a(wn[0])}${gl170a(wn[1])}</div>`:""}
@@ -370,7 +347,6 @@ function panel170a(S,C,ui){const M=S.team[S.lead],F=S.foes[S.f];
     <div class="cracts four"><button class="btn gold" data-cr="throw">${key170a("A")} Invitar ya${gl170a("Invite now")}</button><button class="btn" data-cr="tinto" ${can?"":"disabled"}>${key170a("X")} Ofrecer un tinto ($${tcost})${gl170a(S.catch.tinto?"Already offered":"+10% odds, once")}</button></div>`}
   if(S.phase==="stay")return `<div class="crmsg">${E170a(UI170a("stay")[0])}${gl170a(UI170a("stay")[1])} <span class="crsm">${3-S.catch.fails} intento${3-S.catch.fails===1?"":"s"} más${S.catch.fails>=2?" · +15%":""}</span></div><button class="btn gold wide" data-cr="back">${key170a("A")} Seguir${gl170a("Back to the fight")}</button>`;
   return endPanel170a(S,C)}
-const fitWord170a=f=>f===2?"le cae bien":f===.5?"le cae mal":"normal";
 function trucoName170a(M){try{const i=idx170a(M.id);return SKILL[i].n}catch(_){return "Truco"}}
 function endPanel170a(S,C){const F=S.foes[S.f],nm=foeName170a(F);let h="";
   if(S.phase==="caught")h=`<div class="crmsg ok"><b>${E170a(UI170a("caught")[0].replace("{X}",nm))}</b>${gl170a(UI170a("caught")[1].replace("{X}",nm))}${C.end||""}</div>`;
@@ -414,7 +390,6 @@ function act170a(inp){const S0=CR170a.S;if(!S0)return;const S=step170a(S0,inp,CR
   for(const e of S.ev){
     if(e.t==="hit"){const u=e.fit===2?UI170a("fit2"):e.fit===.5?UI170a("fith"):null;msg+=`<b>${E170a(fname170a(S.team[S.lead].id,S.team[S.lead].form))} lo dijo bien: ${e.dmg} de daño${e.od?" (¡A tope! ×3)":""}${e.firma?" (¡Firma!)":""}.</b>${u?` <span class="crfit f${String(e.fit).replace(".","")}">${E170a(u[0])}</span>${gl170a(u[1])}`:""}`;juiceHit170a(e)}
     else if(e.t==="miss"){msg+=`<b>Casi.</b> ${e.d?"−"+e.d+" vida":"El escudo aguantó"}${e.tan?" (enredado: pegó la mitad)":""}.${gl170a(e.d?"The foe hit you.":"Your shield took it.")}`}
-    else if(e.t==="combo"){const c=(D170a.combos||[]).find(x=>x.id===e.id)||{es:e.id,en:""};msg+=` <span class="crcombo">${E170a(c.es)}!</span>${gl170a(e.id==="cadena"?"Chain: Overdrive is full, next hit x3":"Same crew: +1 Escudo")}`;sfx170a("crit");setTimeout(()=>pop170a("¡"+c.es.toUpperCase()+"!","var(--gold)"),260)}
     else if(e.t==="telegraph"){if(C.T&&C.T.mid)say170a(C.T.mid[0])}
     else if(e.t==="foeswap"){toast170a(E170a(S.who)+" cambió a "+foeName170a(S.foes[e.to])+".");}
     else if(e.t==="foetruco"){msg+=` ${E170a(foeName170a(S.foes[e.i]))} se plantó: tu próximo golpe hace la mitad del daño.${gl170a("It dug in: your next hit does half.")}`}
@@ -440,12 +415,12 @@ function gainP170a(team,lead,quiet){const s=sv170a(),R=ROUTE170a(),lvs={};team.f
   Object.keys(g.add).forEach(id=>{const n=g.add[id];if(!n)return;const i=idx170a(id);if(i<0)return;const l0=lv170a(id);try{st.pxp[i]=(st.pxp[i]|0)+n}catch(_){}const l1=lv170a(id);if(l1>l0)ups.push([id,l1]);
     else if(rawLv170a(id)>capLv170a(form170a(id))&&l1===l0)ups.push([id,l1,"cap"])});
   return ups}
-function end170a(S,inp){const C=CR170a.ctx,s=sv170a();let end="";const team=Object.keys(s.own).filter(id=>SPX170a[id]),lead=S.team[S.lead].id;   /* s172: the whole corral shares the experience */
+function end170a(S,inp){const C=CR170a.ctx,s=sv170a();let end="";const team=Object.keys(s.own).filter(id=>SPX170a[id]),lead=S.team[S.lead].id;   /* the whole corral shares the experience */
   if(S.phase==="win"||S.phase==="caught"){const ups=gainP170a(team,lead);if(["wild","rival","leader"].indexOf(C.kind)>=0&&!(C.opts&&(C.opts.trainer||C.opts.noTick)))routeTick170a(C.kind==="rival"?"rival":C.kind==="leader"?"leader":"wild");
     let pay=C.opts&&C.opts.pay!=null?C.opts.pay|0:C.kind==="leader"?150:C.kind==="rival"?40:8;try{gainCash(pay)}catch(_){}const upc=ups.filter(u=>u[0]!==lead&&!u[2]).length;end+=`<div class="crsm">+$${pay}${team.length>1?" · el corral también ganó experiencia"+(upc?" ("+upc+" subieron)":""):""}${team.length>1?gl170a("Your other creatures earned experience too."):""}</div>`;
     if(C.kind==="leader"&&!(C.opts&&C.opts.trainer)){s.beaten.yolanda=Date.now();const w=C.T.win;end+=`<div lang="es"><b>${E170a(C.T.es)}: «${E170a(w[0])}»</b>${gl170a(w[1])}</div>`;say170a(w[0]);try{confetti()}catch(_){}sfx170a("win")}
     else if((C.kind==="rival"||C.kind==="leader")&&C.T&&C.T.win){const w=C.T.win;end+=`<div lang="es"><b>${E170a(C.T.es)}: «${E170a(w[0])}»</b>${gl170a(w[1])}</div>`;say170a(w[0]);sfx170a("win")}
-    if(S.phase==="caught"){const F=S.foes[S.f],L=Math.max(F.lv,lv170a(lead)-1),first=own170a(F.id,L);C.newId=first?F.id:null;   /* s172: it arrives near your buddy's level */
+    if(S.phase==="caught"){const F=S.foes[S.f],L=Math.max(F.lv,lv170a(lead)-1),first=own170a(F.id,L);C.newId=first?F.id:null;   /* it arrives near your buddy's level */
       end+=first?`<div class="crsm">Llega a Nv ${lv170a(F.id)}, casi como tu llave, y queda en tu corral.${gl170a("It arrives near your buddy's level, in your corral.")}</div>`:`<div class="crsm">Ya la tenías: te trae colores de feria (solo se ve distinta).${gl170a("A repeat: a cosmetic colour variant.")}</div>`;
       try{confetti()}catch(_){}sfx170a("rank");say170a("¡Se vino contigo!");setTimeout(()=>play170a(SPX170a[F.id].phrase),1300)}
     ups.filter(u=>u[0]===lead).forEach(u=>{end+=`<div class="crsm">${E170a(fname170a(u[0],form170a(u[0])))}: ${u[2]==="cap"?"Nv "+u[1]+" es el tope de esta forma (la experiencia se guarda)":"sube a Nv "+u[1]}.</div>`});
@@ -520,14 +495,14 @@ document.addEventListener("keydown",e=>{if(!onScr170a()||!CR170a.S||CR170a.scr!=
 
 /* ---------- old wild fights stay for saves without a starter; with one, the tall grass is the route ---------- */
 function wrapWild170a(){try{if(typeof wildEncounter!=="function"||wildEncounter.__z170a)return false;const W0=wildEncounter;
-  const Wn=function(){if(started170a()){try{CR170a.back=null;return fight170a("wild")}catch(e){try{console.warn("cr170a wild",e)}catch(_){}}}return W0.apply(this,arguments)};
+  const Wn=function(){if(started170a()){try{CR170a.back=null;return fight170a("wild")}catch(e){try{console.warn("creature wild fight",e)}catch(_){}}}return W0.apply(this,arguments)};
   Wn.__z170a=1;wildEncounter=Wn;W170a.wildEncounter=Wn;return true}catch(_){return false}}
 /* ---------- the Parche hub: Rutas / Tu equipo / Barriodex ---------- */
 function hub170a(){try{const v=view170a();if(!v||v.querySelector("#cr170hub"))return;const hub=v.querySelector(".c157hub");if(!hub)return;const col=hub.querySelector(".c157col.c157b")||hub.querySelector(".c157col")||hub;
   const s=sv170a(),st0=!!(s&&s.starter);
   col.insertAdjacentHTML("beforeend",`<div class="win hz-nogl" id="cr170hub"><div class="crhub2"><button class="btn" type="button" data-crh="route">Criaturas${gl170a(st0?"El monte de La Popa":"Pick your first creature")}</button><button class="btn" type="button" data-crh="team">Tu llave${gl170a("Buddy and corral")}</button><button class="btn" type="button" data-crh="dex">Barriodex${gl170a("Album")}</button></div></div>`);
   col.querySelectorAll("[data-crh]").forEach(b=>b.onclick=()=>{const k=b.dataset.crh;CR170a.back=()=>{try{W170a.HZparche122()}catch(_){toWorld()}};const s2=sv170a();migrate170a();
-    if(!s2.starter)return show170a("starter");if(k==="route")return open170a();CR170a.tab=k==="dex"?"dex":"team";show170a("team")})}catch(e){try{console.warn("cr170a hub",e)}catch(_){}}}
+    if(!s2.starter)return show170a("starter");if(k==="route")return open170a();CR170a.tab=k==="dex"?"dex":"team";show170a("team")})}catch(e){try{console.warn("creature hub",e)}catch(_){}}}
 let q170a=0;function obs170a(){const v=view170a();if(!v)return false;new MutationObserver(()=>{if(!q170a)q170a=requestAnimationFrame(()=>{q170a=0;hub170a()})}).observe(v,{childList:true,subtree:true});return true}
 function boot170a(){addSpecies170a();wrapWild170a();hookXY170a();if(!boot170a.o)boot170a.o=obs170a()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot170a);else boot170a();

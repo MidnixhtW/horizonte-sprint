@@ -8,7 +8,7 @@
       🛵 Pase de mototaxi    arrive98(stop, true): ride to any bus stop you have visited (visits marked through window.HZarr112). Usual fare.
       🌶️ four «Ajíes» (Hades-style heat, all off by default, no timers): Ají bravo (b.atk ×1.5), Ají sin pista (useItem("intel") and
          #bfocus blocked), Ají costeño puro (battle English sub-lines hidden), Ají de jefe (boss HP ×1.25, +1 lock through HZspice132).
-         Win a street or boss fight with them on: +% of the pesos and XP that fight paid (pesos and XP only, never Parche FP, never learning
+         Win a street or boss fight with them on: +% of the pesos and progress that fight paid (pesos and progress only, never Parche FP, never learning
          credit: answers are still graded by answer() exactly as before; a fight with no answers gets nothing).
       📣 Silbato de la pandilla  answer(): at a 3 combo your active Pandilla partner jumps in once per fight (−10 boss HP, or +$5 and +1 racha).
       📻 Parlante de bolsillo     the game's own two loops (HZAUDIO town / battle) everywhere, or «modo picó» (a champeta beat from tone()).
@@ -26,7 +26,7 @@ if(window.HZgear134)return;
 
 /* ---------- helpers ---------- */
 const S134={v:null,back:null,dom:null,del:null,logged:{},want:null,loop:null,buf:{},beatT:null,bar:0,tickT:null,items:[],vendor:false,inst:false,lastXY:null};
-const s134Log=(k,e)=>{if(S134.logged[k])return;S134.logged[k]=1;try{console.warn("fx134gear: "+k,e||"")}catch(_){}};
+const s134Log=(k,e)=>{if(S134.logged[k])return;S134.logged[k]=1;try{console.warn("gear: "+k,e||"")}catch(_){}};
 const s134Esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const s134Gl=en=>`<span class="hz-gl" data-l96="1">${s134Esc(en)}</span>`;
 const s134Day=()=>{try{if(typeof today==="function"){const d=today();if(d)return String(d)}}catch(_){}const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
@@ -80,16 +80,16 @@ const S134_ITEMS=[
   d:["Desde Mis cacharros vas de una a cualquier parada de buseta que ya visitaste. Pagas el pasaje de siempre ($8, gratis con la tarjeta de la buseta).","From My gadgets, ride straight to any bus stop you've already visited. You pay the usual fare ($8, free with the bus pass)."],
   fan:["El mototaxista es mi sobrino. Maneja bien… casi siempre.","The driver is my nephew. He drives well… almost always."]},
  {id:"aji_bravo",ic:"🌶️",es:"Ají bravo",en:"Fierce chili",t:1,kind:"mut",pct:.2,ask:"una botella de ají",
-  d:["Picante: en peleas del potrero y contra jefes, los golpes que recibes pegan 50% más. Si ganas: +20% de pesos y XP. Viene apagado.","Spice: in street and boss fights, hits you take do 50% more. If you win: +20% pesos and XP. Starts off."],
+  d:["Picante: en peleas del potrero y contra jefes, los golpes que recibes pegan 50% más. Si ganas: +20% de pesos y de progreso. Viene apagado.","Spice: in street and boss fights, hits you take do 50% more. If you win: +20% pesos and progress. Starts off."],
   fan:["Pica tanto que el jefe suda por usted.","So hot the boss sweats for you."]},
  {id:"aji_pista",ic:"🌶️",es:"Ají sin pista",en:"No-clue chili",t:1,kind:"mut",pct:.15,ask:"una botella de ají",
-  d:["Picante: en peleas del potrero y contra jefes no puedes usar la Pista ni Enfocar. Si ganas: +15% de pesos y XP. Viene apagado.","Spice: in street and boss fights you can't use Clue or Focus. If you win: +15% pesos and XP. Starts off."],
+  d:["Picante: en peleas del potrero y contra jefes no puedes usar la Pista ni Enfocar. Si ganas: +15% de pesos y de progreso. Viene apagado.","Spice: in street and boss fights you can't use Clue or Focus. If you win: +15% pesos and progress. Starts off."],
   fan:["Pa' los que ya no necesitan ayuda.","For those who don't need help any more."]},
  {id:"aji_puro",ic:"🌶️",es:"Ají costeño puro",en:"Pure costeño chili",t:2,kind:"mut",pct:.15,ask:"una botella de ají",
-  d:["Picante: en la pelea se esconden las líneas pequeñas en inglés. Si ganas: +15% de pesos y XP. Viene apagado.","Spice: the small English sub-lines are hidden in fights. If you win: +15% pesos and XP. Starts off."],
+  d:["Picante: en la pelea se esconden las líneas pequeñas en inglés. Si ganas: +15% de pesos y de progreso. Viene apagado.","Spice: the small English sub-lines are hidden in fights. If you win: +15% pesos and progress. Starts off."],
   fan:["Puro español de la costa, sin traducción.","Pure coastal Spanish, no translation."]},
  {id:"aji_jefe",ic:"🌶️",es:"Ají de jefe",en:"Boss chili",t:2,kind:"mut",pct:.25,boss:true,cl:2,ask:"una botella de ají",
-  d:["Picante: los jefes arrancan con 25% más de vida y un candado más (si tienen menos de 3). Si le ganas a un jefe: +25% de pesos y XP. Viene apagado.","Spice: bosses start with 25% more HP and one more lock (if they have fewer than 3). Beat a boss: +25% pesos and XP. Starts off."],
+  d:["Picante: los jefes arrancan con 25% más de vida y un candado más (si tienen menos de 3). Si le ganas a un jefe: +25% de pesos y de progreso. Viene apagado.","Spice: bosses start with 25% more HP and one more lock (if they have fewer than 3). Beat a boss: +25% pesos and progress. Starts off."],
   fan:["Ni los jefes de La Heroica lo aguantan.","Not even La Heroica's bosses can take it."]},
  {id:"silbato",ic:"📣",es:"Silbato de la pandilla",en:"Crew whistle",t:2,kind:"tog",ask:"un silbato",
   d:["Con 3 de combo, tu compa activo de La Pandilla entra una vez por pelea: −10 de vida al jefe, o +$5 y +1 de racha en la calle.","At a 3 combo, your active Pandilla partner jumps in once per fight: −10 boss HP, or +$5 and +1 streak in street fights."],
@@ -148,7 +148,7 @@ function s134Start(){const b=s134Bat();if(!b||!b.active||b.s134)return null;let 
   if(s134On("aji_jefe")&&b.mode==="boss"){B.muts.push("aji_jefe");if(+b.foeHP>0){b.foeHP=Math.round(b.foeHP*S134_JEFEHP);b.foeMax=Math.max(b.foeHP,Math.round((+b.foeMax||b.foeHP)*S134_JEFEHP))}
     B.lock=s134AddLock(b)}
   B.pct=s134Pct(b);
-  if(B.muts.length){s134Pop("🌶️ Ajíes: +"+Math.round(B.pct*100)+"% de pesos y XP si ganas","var(--gold)");try{renderBattle()}catch(_){}}
+  if(B.muts.length){s134Pop("🌶️ Ajíes: +"+Math.round(B.pct*100)+"% de pesos y de progreso si ganas","var(--gold)");try{renderBattle()}catch(_){}}
   return B}
 /* one more boss lock, on a topic the boss's next questions really use (fx132spice), only while it has fewer than 3 */
 function s134AddLock(b){try{const H=window.HZspice132,L=b&&b.s132;if(!H||!H.locks||typeof H.locks.pick!=="function"||!L||!Array.isArray(L.locks)||L.locks.length>=3)return null;
@@ -161,8 +161,8 @@ function s134EndPost(pre){if(!pre)return null;const b=pre.b,B=b.s134;if(!B||B.pa
   const bc=Math.round(dc*B.pct),bxRaw=Math.round(dx*B.pct);if(!bc&&!bxRaw)return null;
   try{st.cash=(+st.cash||0)+bc}catch(_){}let bx=0;if(bxRaw){const x1=+st.xp||0;let m=1;try{m=(1+fx().xp)*hotMult()*(st.boost&&st.boost.xp>0?2:1)*hhMult()}catch(_){}if(!(m>0))m=1;try{gainXP(Math.max(1,Math.round(bxRaw/m)))}catch(_){try{st.xp=x1+bxRaw}catch(_){}}bx=Math.max(0,(+st.xp||0)-x1)}
   const s=s134S();if(s){s.n.bonusC=(s.n.bonusC|0)+bc;s.n.bonusX=(s.n.bonusX|0)+bx}s134Save();s134Hud();
-  setTimeout(()=>s134Pop("🌶️ ¡Picante! +$"+bc+" · +"+bx+" XP","var(--gold)"),700);
-  s134Toast("🌶️ Ganaste con ajíes: +$"+bc+" y +"+bx+" XP. · You won with chilis: bonus pesos and XP.");return {bc,bx}}
+  setTimeout(()=>s134Pop("🌶️ ¡Picante!"+(bc?" +$"+bc:""),"var(--gold)"),700);
+  s134Toast("🌶️ Ganaste con ajíes: "+[bc?"+$"+bc:"",(bx||bxRaw)?"más progreso":""].filter(Boolean).join(" y ")+". · You won with chilis: bonus pesos and progress.");return {bc,bx}}
 function s134ItemBlock(k){const b=s134Bat();if(k!=="intel"||!b||!b.s134||!b.s134.nopista)return false;
   s134Toast("🌶️ Ají sin pista: en esta pelea no hay Pista. · No-clue chili: no Clue this fight.");return true}
 function s134BattleDeco(){const b=s134Bat();if(!b||!b.s134||!b.s134.nopista)return;const v=s134View();if(!v||!v.querySelectorAll)return;
@@ -325,7 +325,7 @@ function s134GearView(){const v=s134View(),s=s134S();if(!v||!s)return;S134.v="ge
     h+=sec("🌶️","Ajíes: más picante, más premio","Chilis: more heat, more reward",
       `<div class="small">Todos vienen apagados. Solo cuentan en peleas del potrero y contra jefes.${s134Gl("All start off. They only count in street and boss fights.")}</div>`+
       muts.map(it=>{const on=s134On(it.id);return s134Btn("tog",it.id,`${on?"🌶️":"⬜"} ${s134Esc(it.es)} · +${Math.round(it.pct*100)}%${it.boss?" (jefes)":""}: ${on?"prendido":"apagado"}`,it.d[1],{on,pressed:on})}).join("")+
-      `<div class="s134tot">Si ganas: +${Math.round(p*100)}% de pesos y XP${pb!==p?` · contra jefes: +${Math.round(pb*100)}%`:""} (máximo +${Math.round(S134_PCTMAX*100)}%).${s134Gl("If you win: +"+Math.round(p*100)+"% pesos and XP"+(pb!==p?" · bosses: +"+Math.round(pb*100)+"%":"")+". Pesos and XP only; learning is graded the same.")}</div>`)}
+      `<div class="s134tot">Si ganas: +${Math.round(p*100)}% de pesos y de progreso${pb!==p?` · contra jefes: +${Math.round(pb*100)}%`:""} (máximo +${Math.round(S134_PCTMAX*100)}%).${s134Gl("If you win: +"+Math.round(p*100)+"% pesos and progress"+(pb!==p?" · bosses: +"+Math.round(pb*100)+"%":"")+". Pesos and progress only; learning is graded the same.")}</div>`)}
   if(s134Owned("silbato")){const m=s134Partner();h+=sec("📣","Silbato de la pandilla","Crew whistle",tog("silbato","Silbato","Your partner's tag-team move at a 3 combo")+
     `<div class="small">${m?"Tu compa activo: "+s134Esc(m.n||""):"No tienes compa activo en La Pandilla."}${s134Gl(m?"Your active partner":"No active Pandilla partner")}</div>`)}
   if(s134Owned("parlante"))h+=sec("📻","Parlante de bolsillo","Pocket speaker",Object.keys(S134_MUS).map(k=>{const on=s.mus===k,M=S134_MUS[k];return s134Btn("mus",k,`${M[0]} ${on?"✓ ":""}${s134Esc(M[1])}`,M[2],{on,pressed:on})}).join(""));
@@ -423,7 +423,7 @@ function s134Ready(id){try{switch(id){
   case "mapa134":return typeof P!=="undefined";
   case "domino":return true}}catch(_){}return false}
 function s134Vendor(){if(S134.vendor)return true;const T=window.HZshop132_test;
-  if(!T||!T.S132SH_V||!Array.isArray(T.S132SH_STALLS)||!Array.isArray(T.S132SH_ITEMS)||!T.S132SH_BY){s134Log("HZshop132_test missing: no Don Ruperto stall");return false}
+  if(!T||!T.S132SH_V||!Array.isArray(T.S132SH_STALLS)||!Array.isArray(T.S132SH_ITEMS)||!T.S132SH_BY){s134Log("shop data missing: no Don Ruperto stall");return false}
   S134.items=S134_ITEMS.filter(it=>{const r=s134Ready(it.id);if(!r)s134Log("hook missing, not sold: "+it.id);return r});
   if(!T.S132SH_V.ruperto)T.S132SH_V.ruperto=S134_V;if(!T.S132SH_STALLS.includes("ruperto"))T.S132SH_STALLS.push("ruperto");
   S134.items.forEach(g=>{if(T.S132SH_BY[g.id])return;const it={id:g.id,st:"ruperto",ic:g.ic,es:g.es,en:g.en,d:g.d,pr:s134Price(g.t),stock:"always",one:true,k:"gear134",ask:g.ask,fan:g.fan,nu:1};

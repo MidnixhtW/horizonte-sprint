@@ -92,7 +92,7 @@ module.exports = function (s) {
 
   /* 8. connect toast names the controller */
   rep("toast('Controller connected. Press View for the full button map.');",
-      "toast('🎮 ' + padName(e.gamepad) + ' · Gamepad Active. Press ' + (window.HZPS ? 'Create' : 'View') + ' for the button map.');");
+      "toast('Control conectado: ' + padName(e.gamepad) + ' · Controller connected. ' + (window.HZPS ? 'Create' : 'View') + ': button map');");
   rep("  addEventListener('gamepadconnected', e => {",
 `  function padName(g) { const id = (g && g.id) || ''; if (/28de/i.test(id)) return 'Steam Deck / Steam Input'; if (/054c|dualsense|dualshock|wireless controller/i.test(id)) return 'PlayStation controller';
     if (/045e|xbox|x-box|xinput/i.test(id)) return 'Xbox controller'; if (/057e|nintendo|pro controller/i.test(id)) return 'Nintendo controller'; return (id.replace(/\\s*\\(.*$/, '').trim() || 'Controller').slice(0, 40); }

@@ -57,12 +57,12 @@ var M159c={
 "Wear up to two. Each one changes a rule of the game while you wear it.":["Puedes llevar dos. Cada una cambia una regla del juego mientras la llevas puesta.","Wear up to two. Each one changes a rule of the game while you wear it."],
 "Every 3 right answers in a row restore 5 HP.":["Cada 3 aciertos seguidos te devuelven 5 de vida.","Every 3 right answers in a row restore 5 HP."],
 "Every 10 right answers give you a free Pista.":["Cada 10 aciertos te regalan una Pista.","Every 10 right answers give you a free Pista."],
-"+15% XP from everything you learn.":["+15% de XP en todo lo que aprendes.","+15% XP from everything you learn."],
+"+15% XP from everything you learn.":["+15% de progreso en todo lo que aprendes.","+15% more progress from everything you learn."],
 "Once per battle, your first wrong answer costs no HP.":["Una vez por pelea, tu primer error no te quita vida.","Once per battle, your first wrong answer costs no HP."],
 "+$2 for every right answer.":["+$2 por cada acierto.","+$2 for every right answer."],
 "+20% strike damage and a wider critical zone.":["+20% de daño en tus golpes y una zona de crítico más ancha.","+20% strike damage and a wider critical zone."],
 "+3 seconds on every boss timer.":["+3 segundos en el reloj de cada jefe.","+3 seconds on every boss timer."],
-"After a miss, your next right answer pays +10 XP. Mistakes turn into progress.":["Después de un error, tu próximo acierto paga +10 XP. Equivocarse también es avanzar.","After a miss, your next right answer pays +10 XP."],
+"After a miss, your next right answer pays +10 XP. Mistakes turn into progress.":["Después de un error, tu próximo acierto te suma progreso extra. Equivocarse también es avanzar.","After a miss, your next right answer adds extra progress."],
 "Take off":["Quitar","Take off"],
 "Yours":["Tuya",null],
 "Relics from Cartagena's churches. Each one changes a rule of the game.":["Reliquias de las iglesias de Cartagena. Cada una cambia una regla del juego.","Relics from Cartagena's churches. Each one changes a rule of the game."],
@@ -93,7 +93,7 @@ var M159c={
 "Skip this question with no damage. It comes back later.":["Salta esta pregunta sin daño. Vuelve más tarde.","Skip this question with no damage. It comes back later."],
 "Cross out two wrong answers.":["Tacha dos opciones malas.","Cross out two wrong answers."],
 "Fill your Overdrive meter instantly.":["Te llena la barra de tumbao de una.","Fill your Overdrive meter instantly."],
-"Your next right answer pays triple XP and pesos.":["Tu próximo acierto paga el triple de XP y de pesos.","Your next right answer pays triple XP and pesos."],
+"Your next right answer pays triple XP and pesos.":["Tu próximo acierto paga el triple de progreso y de pesos.","Your next right answer pays triple progress and pesos."],
 "Your next right answer is a guaranteed x3 strike.":["Tu próximo acierto es un golpe x3 seguro.","Your next right answer is a guaranteed x3 strike."],
 "Gain $30 (+$10 per level) and 2x pesos for 5 answers.":["Ganas $30 (+$10 por nivel) y el doble de pesos por 5 respuestas.","Gain $30 (+$10 per level) and 2x pesos for 5 answers."],
 "Epic":["Épico",null],"Legendary":["Legendario",null],"Exclusive":["Exclusivo",null],"Owned":["Tuyo",null],"Equipped":["Puesto",null],"With you":["Contigo",null],
@@ -196,29 +196,29 @@ var GD159c={
 "+15% strike damage. Every student's first weapon.":"+15% de daño en tus golpes. La primera arma de todo estudiante.","+30% strike damage. Heavy, and always right.":"+30% de daño en tus golpes. Pesada, y siempre tiene la razón.",
 "+40% damage and a wider critical zone.":"+40% de daño y zona de crítico más ancha.","Take 1 less damage per hit. Mandatory after dark. Elemental guard -6%.":"Recibes 1 menos de daño por golpe. Obligatorio de noche. Guardia elemental -6%.",
 "Take 3 less damage per hit. Elemental guard -10%.":"Recibes 3 menos de daño por golpe. Guardia elemental -10%.","Take 5 less damage per hit (never below 1). Elemental guard -16%.":"Recibes 5 menos de daño por golpe (nunca menos de 1). Guardia elemental -16%.",
-"+50% XP gain and double currency drops.":"+50% de XP y el doble de pesos.","7 less damage, +10% damage.":"7 menos de daño recibido, +10% de daño.",
-"+30% critical strike chance and instant recovery.":"+30 puntos de zona de crítico: la franja dorada es mucho más ancha.","+25% pesos from everything.":"+25% de pesos en todo.","+20% XP from everything.":"+20% de XP en todo.",
+"+50% XP gain and double currency drops.":"+50% de progreso y el doble de pesos.","7 less damage, +10% damage.":"7 menos de daño recibido, +10% de daño.",
+"+30% critical strike chance and instant recovery.":"+30 puntos de zona de crítico: la franja dorada es mucho más ancha.","+25% pesos from everything.":"+25% de pesos en todo.","+20% XP from everything.":"+20% de progreso en todo.",
 "Boss questions get 5 extra seconds.":"Las preguntas de jefe tienen 5 segundos más.","+20% damage and a slightly wider critical zone. Torqued to spec.":"+20% de daño y zona de crítico un poquito más ancha. Bien apretada.",
 "+30% damage and take 1 less damage per hit. Elemental guard -5%.":"+30% de daño y recibes 1 menos por golpe. Guardia elemental -5%.","+55% damage and a much wider critical zone. Every word, gold-edged.":"+55% de daño y zona de crítico mucho más ancha. Cada palabra, con borde de oro.",
-"Take 2 less damage per hit, +5% XP. Elemental guard -8%.":"Recibes 2 menos de daño por golpe, +5% de XP. Guardia elemental -8%.","Take 7 less damage per hit (never below 1). Elemental guard -22%.":"Recibes 7 menos de daño por golpe (nunca menos de 1). Guardia elemental -22%.",
-"A wider critical zone.":"Zona de crítico más ancha.","+15% gremlin capture chance.":"La red te pide 15% menos de aciertos a la primera.","+12% XP and +12% pesos.":"+12% de XP y +12% de pesos.",
+"Take 2 less damage per hit, +5% XP. Elemental guard -8%.":"Recibes 2 menos de daño por golpe, +5% de progreso. Guardia elemental -8%.","Take 7 less damage per hit (never below 1). Elemental guard -22%.":"Recibes 7 menos de daño por golpe (nunca menos de 1). Guardia elemental -22%.",
+"A wider critical zone.":"Zona de crítico más ancha.","+15% gremlin capture chance.":"La red te pide 15% menos de aciertos a la primera.","+12% XP and +12% pesos.":"+12% de progreso y +12% de pesos.",
 "+45% damage and a wider critical zone. Sharp as a costeño joke.":"+45% de daño y zona de crítico más ancha. Más filudo que un chiste costeño.","Take 6 less damage per hit, and it blocks one hit every fight.":"Recibes 6 menos de daño por golpe y ataja un golpe en cada pelea.",
-"+20% XP and +20% pesos. Straight from the legend of El Dorado.":"+20% de XP y +20% de pesos. Sacada de la leyenda de El Dorado.","+18% damage. Staples every page shut.":"+18% de daño. Cose todas las hojas.",
+"+20% XP and +20% pesos. Straight from the legend of El Dorado.":"+20% de progreso y +20% de pesos. Sacada de la leyenda de El Dorado.","+18% damage. Staples every page shut.":"+18% de daño. Cose todas las hojas.",
 "+22% damage, wider crits.":"+22% de daño, zona de crítico más ancha.","+25% damage, +2s boss timers. Calls in backup.":"+25% de daño, +2 s en el reloj de los jefes. Pide refuerzos.","+28% damage, wider crits.":"+28% de daño, zona de crítico más ancha.",
-"+35% damage.":"+35% de daño.","+35% damage, 1 less damage taken.":"+35% de daño, recibes 1 menos de daño.","+38% damage, +5% XP.":"+38% de daño, +5% de XP.","+42% damage, wider crits.":"+42% de daño, zona de crítico más ancha.",
+"+35% damage.":"+35% de daño.","+35% damage, 1 less damage taken.":"+35% de daño, recibes 1 menos de daño.","+38% damage, +5% XP.":"+38% de daño, +5% de progreso.","+42% damage, wider crits.":"+42% de daño, zona de crítico más ancha.",
 "+60% damage, much wider crits.":"+60% de daño, zona de crítico mucho más ancha.","+75% damage. Classified.":"+75% de daño. Secreto.","1 less damage per hit.":"Recibes 1 menos de daño por golpe.",
-"1 less damage, slightly wider crits.":"1 menos de daño recibido, zona de crítico un poco más ancha.","1 less damage, +3% XP.":"1 menos de daño recibido, +3% de XP.","2 less damage, +3% pesos.":"2 menos de daño recibido, +3% de pesos.",
-"2 less damage, +2s boss timers.":"2 menos de daño recibido, +2 s en el reloj de los jefes.","2 less damage, +10% capture.":"2 menos de daño recibido; la red te pide 10% menos de aciertos.","5 less damage, +3% XP.":"5 menos de daño recibido, +3% de XP.",
+"1 less damage, slightly wider crits.":"1 menos de daño recibido, zona de crítico un poco más ancha.","1 less damage, +3% XP.":"1 menos de daño recibido, +3% de progreso.","2 less damage, +3% pesos.":"2 menos de daño recibido, +3% de pesos.",
+"2 less damage, +2s boss timers.":"2 menos de daño recibido, +2 s en el reloj de los jefes.","2 less damage, +10% capture.":"2 menos de daño recibido; la red te pide 10% menos de aciertos.","5 less damage, +3% XP.":"5 menos de daño recibido, +3% de progreso.",
 "8 less damage per hit.":"Recibes 8 menos de daño por golpe.","9 less damage and blocks a hit every fight.":"9 menos de daño recibido y ataja un golpe en cada pelea.","Wider crits, $1 per right answer.":"Zona de crítico más ancha, $1 por acierto.",
-"+3s boss timers.":"+3 s en el reloj de los jefes.","+10% XP, 1 less damage.":"+10% de XP, 1 menos de daño recibido.","+8% damage, +5% XP.":"+8% de daño, +5% de XP.","+12% XP.":"+12% de XP.",
-"+20% capture chance.":"La red te pide 20% menos de aciertos a la primera.","+18% pesos.":"+18% de pesos.","+5s boss timers.":"+5 s en el reloj de los jefes.","+20% pesos, +10% XP.":"+20% de pesos, +10% de XP.",
-"+25% XP and pesos, wider crits.":"+25% de XP y de pesos, zona de crítico más ancha."};
+"+3s boss timers.":"+3 s en el reloj de los jefes.","+10% XP, 1 less damage.":"+10% de progreso, 1 menos de daño recibido.","+8% damage, +5% XP.":"+8% de daño, +5% de progreso.","+12% XP.":"+12% de progreso.",
+"+20% capture chance.":"La red te pide 20% menos de aciertos a la primera.","+18% pesos.":"+18% de pesos.","+5s boss timers.":"+5 s en el reloj de los jefes.","+20% pesos, +10% XP.":"+20% de pesos, +10% de progreso.",
+"+25% XP and pesos, wider crits.":"+25% de progreso y de pesos, zona de crítico más ancha."};
 var SLOT159c={Weapon:"Arma",Armor:"Protección",Charm:"Amuleto"};
 function gearD159c(t){var m=t.match(/^(.*?)( Upgrade: \+50% more\.)?$/),body=m[1],up=m[2]?" Mejora: +50% más.":"";var c=body.match(/^(.*) Counters (\S+) (\S+) foes: 45% less damage taken, \+18% damage dealt\.$/),tail="";
   if(c){body=c[1];tail=CTR159c+c[2]+" "+c[3]+": recibes 45% menos de daño y les pegas 18% más."}
   var es=GD159c[body];return es?es+tail+up:null}
 var FX159c=[[/^\+(\d+)% damage$/,"+$1% de daño"],[/^wider crits$/,"zona de crítico más ancha"],[/^-(\d+) damage taken$/,"-$1 de daño recibido"],[/^pet blocks 1 hit per fight$/,"tu mascota ataja 1 golpe por pelea"],[/^pet blocks (\d+) hits per fight$/,"tu mascota ataja $1 golpes por pelea"],
-  [/^\+(\d+)% pesos$/,"+$1% de pesos"],[/^\+(\d+)% XP$/,"+$1% de XP"],[/^\+\$(\d+) per right answer$/,"+$$$1 por acierto"],[/^\+(\d+)s on boss timers$/,"+$1 s en el reloj de los jefes"],[/^\+-(\d+)s on boss timers$/,"-$1 s en el reloj de los jefes"],
+  [/^\+(\d+)% pesos$/,"+$1% de pesos"],[/^\+(\d+)% XP$/,"+$1% de progreso"],[/^\+\$(\d+) per right answer$/,"+$$$1 por acierto"],[/^\+(\d+)s on boss timers$/,"+$1 s en el reloj de los jefes"],[/^\+-(\d+)s on boss timers$/,"-$1 s en el reloj de los jefes"],
   [/^\+(\d+)% capture chance$/,"la red pide $1% menos de aciertos"],[/^-(\d+)% elemental damage$/,"-$1% de daño elemental"]];
 function fx159c(t){var parts=t.split(" · "),out=[];for(var i=0;i<parts.length;i++){var p=parts[i],ok=false;for(var j=0;j<FX159c.length;j++){if(FX159c[j][0].test(p)){out.push(p.replace(FX159c[j][0],FX159c[j][1]));ok=true;break}}if(!ok)return null}return out.join(" · ")}
 function place159c(p){return (/^(Catedral|Iglesia|Capilla|Parroquia)/.test(p)?"la ":"")+p}
@@ -262,7 +262,7 @@ function tr159c(root){
   todo.forEach(function(x){
     var r=look159c(x[1]);if(!r&&PROD159c[x[1]]&&x[2].closest(".prod"))r=[PROD159c[x[1]],null];if(!r||r[0]===x[1])return;var n=x[0],p=x[2];
     n.nodeValue=n.nodeValue.replace(x[1],r[0]);
-    if(!r[1])return;
+    if(!r[1])return;r=[r[0],String(r[1]).replace(/\bXP gain\b/g,"progress").replace(/\bXP\b/g,"progress")];
     var nx=n.nextSibling;if(nx&&nx.nodeType===1&&/(^| )(hz-gl|en154)( |$)/.test(nx.className))return;
     if(p.closest(NOSUB159c))return;
     var s=D.createElement("span");s.className="en154";s.setAttribute("data-l96","1");s.textContent=r[1];
@@ -276,7 +276,7 @@ function dex159c(v){
   var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})};
   var keep=[].slice.call(box.children).slice(3);
   box.innerHTML='<div>Atrapados: <b style="color:var(--gold)">'+caught+"/"+total+'</b> especies. Gánale a un gremlin en el potrero y tírale la red.<span class="en154" data-l96="1">Caught '+caught+"/"+total+" species. Beat a gremlin in the field, then throw a net.</span></div>"
-   +'<div class="muted">Premios de colección: 4 especies, +5% de XP'+on(4)+". 8 especies, +10% de pesos"+on(8)+". Las 13: zona de crítico más ancha"+on(13)+'.<span class="en154" data-l96="1">Collection bonuses: 4 species +5% XP, 8 species +10% pesos, all 13 wider crits.</span></div>'
+   +'<div class="muted">Premios de colección: 4 especies, +5% de progreso'+on(4)+". 8 especies, +10% de pesos"+on(8)+". Las 13: zona de crítico más ancha"+on(13)+'.<span class="en154" data-l96="1">Collection bonuses: 4 species +5% progress, 8 species +10% pesos, all 13 wider crits.</span></div>'
    +(fn?'<div>El del día: <b class="hz-nogl" style="color:var(--gold)">'+E(fn)+'</b>. Sale 3 veces más seguido, y la red lo atrapa con 15% menos de aciertos.<span class="en154" data-l96="1">Featured today: shows up 3x as often, and the net needs 15% fewer right answers.</span></div>':"");
   keep.forEach(function(k){box.appendChild(k)})}
 /* Casillero summary: «Look, Hat» is one text node */

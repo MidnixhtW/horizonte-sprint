@@ -40,7 +40,7 @@ function patch(s, rt) {
   try { new Function(RT) } catch (e) { throw new Error('fx154d: runtime does not parse: ' + e.message) }
   for (const k in A) s = s.split(A[k]).join(N[k]);
   const i = s.lastIndexOf('</body>'); if (i < 0) throw new Error('fx154d: no </body>');
-  const add = '<meta ' + MARK + ' content="s154"><style id="fx154d">' + CSS + '</style><script id="fx154d-rt">' + RT + '</script>';
+  const add = '<meta ' + MARK + ' content="applied"><style id="fx154d">' + CSS + '</style><script id="fx154d-rt">' + RT + '</script>';
   return s.slice(0, i) + add + s.slice(i);
 }
 module.exports = { patch, A, N };

@@ -1,18 +1,6 @@
 (function(){
-/* fx126 (s126): the last layer. Fixes from the s125 Visual craft, UX/accessibility and Game design reviews.
-   1 the gold «🗺 Día» chip really renders gold (self-check: window.HZ126ok / HZ126check()); «Siguiente paso» back to wood
-   2 one progress spine: Campaña day + Parche rank (+ coins); the old «Rango N» XP bar, «N días de plan» and «N/58 pasos» are hidden;
-     the chip refreshes on HZbus "camp125" / "cp124day"; old XP level-ups say «⭐ XP» instead of «Rango»
-   3 answer badges outside battles are numbers (1-9) in one wood-square style, never pad letters; digit keys pick them;
-     battle badges use real Xbox colours only while a pad is in use
-   4 focus: every screen opens on its first gold/forward button (never 🔊, Volver or the panel); after an answer «Seguir»;
-     Mis datos keeps focus in the list; «Hecho con Emily» is never pre-focused; Enter on a HUD chip opens that chip;
-     the Menu gets a row for Campaña / Parche / Suerte / Gente / Director; selected tabs look selected
-   5 layout: #view up to 1120px wide, two columns for Campaña and the Parche hub, bigger centred battle, one toast column,
-     objective card top-left, tutorial card never on top of Emily's bark
-   6 style: wood + gold palette, Chakra Petch only, 12px floor (14px English sub-lines on buttons), gold main buttons 18px centred,
-     stronger right/wrong answer states (text + colour), scratchable Raspa cells, Spanish never upper-cased
-   No timers, no penalties, nothing taken away. Everything is wrapped in try/catch so an old screen can never break. */
+/* HUD spine chip, numbered answer badges outside battles, first-button focus, wide layout, one toast column, 12 px floor.
+   Display only: no timers, no penalties; every hook is wrapped in try/catch. */
 "use strict";
 if(window.__fx126)return;window.__fx126=1;
 const D=document,$=id=>D.getElementById(id);
@@ -44,10 +32,6 @@ html body:not(#z126):not(#y126) .opt>.k,html body:not(#z126):not(#y126) .opt>.ch
  display:inline-flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;min-width:28px!important;flex:0 0 28px!important;padding:0!important;
  background:${WOOD1}!important;background-image:none!important;border:2px solid ${WOOD0}!important;border-radius:2px!important;box-shadow:inset 0 1px 0 rgba(255,225,170,.18)!important;
  color:${CREAM}!important;font:700 14px/1 "Chakra Petch",system-ui,sans-serif!important;text-shadow:none!important;text-transform:none!important;filter:none!important;animation:none!important}
-html body:not(#z126):not(#y126)[data-input=pad] .bt .orbopt[data-k="0"] .orb{background:#3fae4a!important;color:#fff!important}
-html body:not(#z126):not(#y126)[data-input=pad] .bt .orbopt[data-k="1"] .orb{background:#d9463b!important;color:#fff!important}
-html body:not(#z126):not(#y126)[data-input=pad] .bt .orbopt[data-k="2"] .orb{background:#3b7bd9!important;color:#fff!important}
-html body:not(#z126):not(#y126)[data-input=pad] .bt .orbopt[data-k="3"] .orb{background:${GOLD}!important;color:#2a1606!important}
 .hz-b{font-family:"Chakra Petch",system-ui,sans-serif!important}
 .hz-b.a{background:#3fae4a!important}.hz-b.b{background:#d9463b!important}.hz-b.x{background:#3b7bd9!important}.hz-b.y{background:${GOLD}!important;color:#2a1606!important}
 /* --- 4. focus and tabs --- */
@@ -81,7 +65,7 @@ html body:not(#z126):not(#y126) [role=tab].on .hz-gl,html body:not(#z126):not(#y
 }
 html body:not(#z126):not(#y126) #view .bt #qtxt,html body:not(#z126):not(#y126) #view .bt .slab{min-height:96px}
 #toast126{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(400px,calc(100% - 32px))}
-html body:not(#z126):not(#y126) #toast126.up126{bottom:var(--dlg126,16px)!important;max-height:calc(100vh - var(--dlg126,16px) - 16px)!important;overflow:hidden!important}   /* s128: lifted above the open dialogue box */
+html body:not(#z126):not(#y126) #toast126.up126{bottom:var(--dlg126,16px)!important;max-height:calc(100vh - var(--dlg126,16px) - 16px)!important;overflow:hidden!important}
 #toast126>.toast{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:100%!important;animation:none!important}
 html body:not(#z126):not(#y126) #obj72{left:16px!important;right:auto!important;top:132px!important;bottom:auto!important;transform:none!important;transform-origin:top left!important;max-width:min(520px,42vw)!important}
 html body:not(#z126):not(#y126) #card116{position:fixed!important;top:124px!important;right:16px!important;left:auto!important;bottom:auto!important;transform:none!important;max-width:min(420px,38vw)!important;z-index:60!important}
@@ -128,7 +112,7 @@ css();
 
 /* ================= 1 + 2: the spine ================= */
 function today(){try{return window.HZcampana124&&HZcampana124.today&&HZcampana124.today()}catch(_){return null}}
-function chipText(t){return "🗺 Día "+t.day+(t.done?" ✓":(t.part===3||!t.total)?" · lista ✓":" · paso "+t.k+"/"+t.total)}   /* Dre s141: Day 1 Part 1 done read «paso 0/0» */
+function chipText(t){return "🗺 Día "+t.day+(t.done?" ✓":(t.part===3||!t.total)?" · lista ✓":" · paso "+t.k+"/"+t.total)}
 function rankName(){try{const P=window.HZparche122&&HZparche122.state&&HZparche122.state();if(P&&HZparche122.RK)return HZparche122.RK[P.rank][0]}catch(_){}
   try{const e=$("hLv");if(e)return (e.textContent||"").replace(/[^\p{L}\s]/gu,"").trim()}catch(_){}return ""}
 function spine(){try{const c=$("cp124chip"),t=today();if(c&&t){const s=chipText(t);if(c.textContent.trim()!==s)c.textContent=s}
@@ -138,10 +122,10 @@ try{if(window.HZbus){["camp125","cp124day","p122","p122boss"].forEach(ev=>HZbus.
 /* hide the duplicate counters: «N días de plan», «N/58 pasos» */
 function hideDup(root){try{(root||D).querySelectorAll(".chip").forEach(c=>{if(c.classList.contains("hide126"))return;const t=(c.textContent||"").trim();
   if(/^(📅\s*)?\d+\s+días? de plan/i.test(t)||/^\d+\/\d+\s+pasos$/i.test(t))c.classList.add("hide126")})}catch(_){}}
-/* old XP level-ups said «Rango N» next to the Parche rank: say «⭐ XP N» */
-function retoast(el){try{const t=el.textContent||"";if(/^¡?Rango \d+/i.test(t))el.textContent=t.replace(/^(¡?)Rango (\d+)/i,"$1⭐ XP $2")}catch(_){}}
+/* old level-ups said «Rango N» next to the Parche rank: show the rank name instead of the old number */
+function retoast(el){try{const t=el.textContent||"";if(/^¡?Rango \d+/i.test(t)){const r=rankName(),rest=t.replace(/^¡?Rango \d+!?\s*/i,"");el.textContent=(r&&!/^Rango/.test(r)?"🎖 "+r:"🎉")+(rest?" "+rest:"")}}catch(_){}}
 try{const T=window.TITLES;if(Array.isArray(T))T.forEach(x=>{if(x&&x.n==="Recién llegado")x.n="Novato"})}catch(_){}
-try{const R=window.RANKS;if(Array.isArray(R))R.forEach(x=>{if(!x)return;if(x.n==="Mi llave")x.n="Pana";if(typeof x.a==="string")x.a=x.a.replace(/^Rango/,"⭐ XP")})}catch(_){}
+try{const R=window.RANKS;if(Array.isArray(R))R.forEach(x=>{if(!x)return;if(x.n==="Mi llave")x.n="Pana";if(typeof x.a==="string"&&typeof x.n==="string")x.a=x.a.replace(/^Rango \d+/,"🎖 "+x.n)})}catch(_){}
 /* #hLv: the old updHud writes «Rango N» there; it shows the Parche rank */
 function hLv(){try{const e=$("hLv");if(e&&/^\s*Rango \d+/.test(e.textContent||"")){const r=rankName();if(r&&!/^Rango/.test(r))e.textContent="🎖 "+r}}catch(_){}}
 
@@ -202,7 +186,6 @@ function fixFocus(){try{const m=M();if(m!=="screen")return;const v=VIEW();if(!v|
 let fq=0;function soonFocus(){if(fq)return;fq=setTimeout(()=>{fq=0;fixFocus();setTimeout(fixFocus,180);setTimeout(fixFocus,600)},40)}
 /* the old code often focuses the whole panel a moment later: take it back */
 D.addEventListener("focusin",e=>{try{const v=VIEW();if(v&&(e.target===v||e.target===D.body)&&M()==="screen")soonFocus()}catch(_){}},true);
-/* Mis datos: remember where the pick was so focus can stay in that list */
 /* Enter / Space on a focused HUD chip opens that chip, not the map action */
 addEventListener("keydown",e=>{try{if(e.key!=="Enter"&&e.key!==" ")return;const a=D.activeElement;if(!a||a.tagName!=="BUTTON"||!a.closest(".hud,#hzTop"))return;if(M()!=="world")return;
   e.preventDefault();e.stopImmediatePropagation();a.click()}catch(_){}},true);
@@ -221,7 +204,7 @@ function hubRow(){try{const v=VIEW(),top=v&&v.querySelector("#todayTop");if(!top
 /* ================= 5: overlays ================= */
 function toastBox(){let b=$("toast126");if(!b){b=D.createElement("div");b.id="toast126";b.setAttribute("aria-live","polite");D.body.appendChild(b)}return b}
 function adoptToast(t){try{if(t.parentElement&&t.parentElement.id==="toast126")return;retoast(t);toastBox().appendChild(t);placeToasts()}catch(_){}}
-/* s128: the toast column never covers the bottom dialogue box (#dlg): while it is open the column sits above its top edge */
+/* the toast column sits above the open dialogue box */
 function dlgRect(){const d=$("dlg");if(!d||d.hidden||!vis(d))return null;const r=d.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?r:null}
 function placeToasts(){try{const b=$("toast126");if(!b)return;const r=dlgRect();
   if(r&&r.right>innerWidth-16-Math.min(400,innerWidth-32)){const up=Math.round(Math.min(innerHeight-60,Math.max(16,innerHeight-r.top+8)));const v=up+"px";

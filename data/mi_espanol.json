@@ -1,11 +1,11 @@
 {
  "title": "Mi español",
- "version": "s125",
+ "version": 1,
  "promise": {
   "es": "En 30 días: saludas con respeto, cuentas tus historias, devuelves la pregunta y te rescatas sin pasarte al inglés. Una charla paciente de 3 a 5 minutos con la familia. La fluidez viene después, en la mesa de verdad.",
   "en": "In 30 days: greet with respect, tell your stories, ask back, and rescue yourself without switching to English. A patient 3-5 minute talk with the family. Fluency comes after, at the real table."
  },
- "learner": "Emily's boyfriend: Air Force, Orthodox, makes music, loves RPGs. Learning Costeño Spanish for Emily's Cartagena family (Rina, Tachi and the cousins in Florida; Baye in Italy, with Tari and Emily).",
+ "learner": "Emily's boyfriend: Air Force, Orthodox, makes music, loves RPGs. Learning Costeño Spanish for Emily's Cartagena family (Rina, Tachi and the cousins in Florida; Baye on video calls; a trip to Florence with Tari and Emily).",
  "rules": {
   "register": "Tú with Emily, Tari, Fredo, cousins and peers. Usted plus warmth with Rina, Baye and Tachi until they invite tú. Rina and Baye will likely tú you and say «mijo»; that is affection and doesn't change your usted.",
   "dialect": "Cartagena (Costeño) Colombian Spanish. No vosotros (ustedes is the only plural you), no Spain words, no Paisa slang (parce, pues).",
@@ -44,12 +44,12 @@
    "goodbye": 22
   },
   "by_who": {
-   "any": 377,
+   "any": 380,
    "cousins": 15,
    "rina": 37,
-   "baye": 35,
+   "baye": 31,
    "emily": 22,
-   "tachi": 1,
+   "tachi": 2,
    "tari": 3
   },
   "by_stage": {
@@ -60,8 +60,8 @@
    "5": 36
   },
   "by_reg": {
-   "usted": 75,
-   "tú": 56,
+   "usted": 74,
+   "tú": 57,
    "tú/usted": 359
   },
   "by_freq": {
@@ -106,14 +106,14 @@
   },
   {
    "n": 4,
-   "name": "Italia",
-   "en": "Italy",
+   "name": "Con Baye",
+   "en": "With Baye",
    "days": [
     22,
     30
    ],
-   "goal": "Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full dinner.",
-   "goal_es": "Conocer a Baye: usted y cariño, seguir su ritmo, brindar, dar las gracias y despedirte. Una cena completa."
+   "goal": "Meet Baye: usted plus warmth, follow his lead, toast, thank, say goodbye. A full talk.",
+   "goal_es": "Conocer a Baye: usted y cariño, seguir su ritmo, brindar, dar las gracias y despedirte. Una charla completa."
   }
  ],
  "phrases": [
@@ -4068,9 +4068,9 @@
   },
   {
    "id": "p296",
-   "en": "We're going to see Baye in Italy.",
-   "es": "Vamos a ver a Baye en Italia.",
-   "lit": "We-go to see to Baye in Italy",
+   "en": "We're going to talk with Baye.",
+   "es": "Vamos a hablar con Baye.",
+   "lit": "We-go to talk with Baye",
    "fn": "plans",
    "who": "any",
    "reg": "tú/usted",
@@ -4775,7 +4775,7 @@
    "es": "¿Usted ya conocía Italia?",
    "lit": "You already knew Italy?",
    "fn": "plans",
-   "who": "baye",
+   "who": "tachi",
    "reg": "usted",
    "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
    "day": 22,
@@ -5008,9 +5008,9 @@
   },
   {
    "id": "p367",
-   "en": "Thank you for the invitation.",
-   "es": "Gracias por la invitación.",
-   "lit": "Thanks for the invitation",
+   "en": "Thanks for the call.",
+   "es": "Gracias por la llamada.",
+   "lit": "Thanks for the call",
    "fn": "respect",
    "who": "baye",
    "reg": "tú/usted",
@@ -5031,7 +5031,7 @@
    "day": 23,
    "stage": 4,
    "freq": "high",
-   "note": "Respect with a smile. Your Italy motto."
+   "note": "Respect with a smile. Your motto with him."
   },
   {
    "id": "p369",
@@ -5048,9 +5048,9 @@
   },
   {
    "id": "p370",
-   "en": "You're the boss here, lol.",
-   "es": "Aquí manda usted, jaja.",
-   "lit": "Here commands you, haha",
+   "en": "You're the boss, lol.",
+   "es": "Usted es el que manda, jaja.",
+   "lit": "You are the-one that commands, haha",
    "fn": "respect",
    "who": "baye",
    "reg": "usted",
@@ -5170,12 +5170,12 @@
   {
    "id": "p379",
    "en": "What are you getting?",
-   "es": "¿Usted qué va a pedir?",
-   "lit": "You what go to order?",
+   "es": "¿Tú qué vas a pedir?",
+   "lit": "You what you-go to order?",
    "fn": "food",
-   "who": "baye",
-   "reg": "usted",
-   "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
+   "who": "any",
+   "reg": "tú",
+   "reg_note": "Tú: Emily, Tari, Fredo, the cousins and anyone your age. Rina and Baye may tú you; you still usted them.",
    "day": 24,
    "stage": 4,
    "freq": "high"
@@ -5195,11 +5195,11 @@
   },
   {
    "id": "p381",
-   "en": "I'll order what you're having, Baye.",
-   "es": "Pido lo mismo que usted, Baye.",
-   "lit": "I-order the same as you, Baye",
+   "en": "I'll order what you're having.",
+   "es": "Pido lo mismo que usted.",
+   "lit": "I-order the same as you",
    "fn": "food",
-   "who": "baye",
+   "who": "any",
    "reg": "usted",
    "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
    "day": 24,
@@ -5319,13 +5319,13 @@
    "es": "Déjeme pagar a mí.",
    "lit": "Let-me pay to me",
    "fn": "food",
-   "who": "baye",
+   "who": "any",
    "reg": "usted",
    "reg_note": "Usted: respect for an elder, made warm with «qué gusto», «cuénteme», her name and a smile. Switch to tú only when they invite it («tutéame», «no me trates de usted»).",
    "day": 24,
    "stage": 4,
    "freq": "med",
-   "note": "Offer once. If Baye insists, thank him: «Gracias, muy amable»."
+   "note": "Offer once. If they insist, thank them: «Gracias, muy amable»."
   },
   {
    "id": "p391",
@@ -5592,9 +5592,9 @@
   },
   {
    "id": "p411",
-   "en": "Thank you for having me. It means a lot to me.",
-   "es": "Gracias por recibirme. Significa mucho para mí.",
-   "lit": "Thanks for receiving-me. It-means much for me",
+   "en": "Thank you for the warmth. It means a lot to me.",
+   "es": "Gracias por el cariño. Significa mucho para mí.",
+   "lit": "Thanks for the affection. It-means much for me",
    "fn": "respect",
    "who": "baye",
    "reg": "tú/usted",
@@ -5618,9 +5618,9 @@
   },
   {
    "id": "p413",
-   "en": "To many more trips together.",
-   "es": "Por muchos viajes más juntos.",
-   "lit": "For many trips more together",
+   "en": "To many more years as a family.",
+   "es": "Por muchos años más en familia.",
+   "lit": "For many years more in family",
    "fn": "respect",
    "who": "baye",
    "reg": "tú/usted",
@@ -6568,9 +6568,9 @@
   },
   {
    "id": "p484",
-   "en": "Do you go to the Maronite church there in Lebanon?",
-   "es": "¿Usted va a la iglesia maronita allá en el Líbano?",
-   "lit": "You go to the church Maronite there in the Lebanon?",
+   "en": "Do you go to the Maronite church?",
+   "es": "¿Usted va a la iglesia maronita?",
+   "lit": "You go to the church Maronite?",
    "fn": "faith",
    "who": "baye",
    "reg": "usted",
@@ -6578,7 +6578,7 @@
    "day": 17,
    "stage": 4,
    "freq": "med",
-   "note": "Say «el Líbano»: the article is the normal form."
+   "note": "The Maronite Church is the Lebanese Catholic church. Ask it, then just listen."
   },
   {
    "id": "p485",
@@ -7029,14 +7029,14 @@
     "es": [
      "En enero voy para Italia.",
      "Voy con Emily y Tari.",
-     "Vamos a ver a Baye.",
+     "Vamos a conocer Florencia.",
      "Estoy un poco nervioso.",
      "Pero estoy feliz."
     ],
     "en": [
      "In January I'm going to Italy.",
      "I'm going with Emily and Tari.",
-     "We're going to see Baye.",
+     "We're going to see Florence.",
      "I'm a little nervous.",
      "But I'm happy."
     ]
@@ -7045,20 +7045,20 @@
     "level": "A2",
     "es": [
      "En enero vamos para Florencia, en Italia: Emily, Tari y yo.",
-     "Allá vamos a ver a Baye, y por fin lo voy a conocer en persona.",
+     "En el viaje hablo con Baye por videollamada: por fin lo voy a conocer.",
      "Estoy un poco nervioso, pero también muy emocionado.",
-     "Allá yo sigo a Baye: lo que él diga.",
-     "Mi meta es hablar con él en español, aunque sea despacito."
+     "Allá yo sigo a Emily y a Tari: lo que ellos digan.",
+     "Mi meta es hablar con Baye en español, aunque sea despacito."
     ],
     "en": [
      "In January we're going to Florence, in Italy: Emily, Tari and me.",
-     "We're seeing Baye there, and I'll finally meet him in person.",
+     "On the trip I talk with Baye on a video call: I'll finally meet him.",
      "I'm a little nervous, but also really excited.",
-     "Over there I follow Baye: whatever he says.",
-     "My goal is to talk with him in Spanish, even if it's slowly."
+     "Over there I follow Emily and Tari: whatever they say.",
+     "My goal is to talk with Baye in Spanish, even if it's slowly."
     ]
    },
-   "note": "Assumes Italy is the first in-person meeting with Baye. Change sentence 2 if not."
+   "note": "«Por fin lo voy a conocer» = I'll finally meet him. «Lo que ellos digan» = whatever they say."
   }
  ],
  "trees": [
@@ -7215,8 +7215,8 @@
      "en": "Who are you going with?",
      "answers": [
       {
-       "es": "Con Emily y Tari. Vamos a ver a Baye.",
-       "en": "With Emily and Tari. We're going to see Baye.",
+       "es": "Con Emily y Tari.",
+       "en": "With Emily and Tari.",
        "story": "s10"
       }
      ]
@@ -7238,8 +7238,8 @@
      "en": "And what are you going to do there?",
      "answers": [
       {
-       "es": "Lo que diga Baye, jaja.",
-       "en": "Whatever Baye says, lol."
+       "es": "Lo que diga Emily, jaja.",
+       "en": "Whatever Emily says, lol."
       },
       {
        "es": "Comer pasta y conocer Florencia.",
@@ -7646,8 +7646,7 @@
    "with": [
     "rina",
     "tachi",
-    "cousins",
-    "baye"
+    "cousins"
    ],
    "day": 4,
    "zone_start": "C",
@@ -8252,7 +8251,7 @@
   },
   {
    "id": "t11",
-   "title": "Momentos de respeto con Baye (meeting, toast, thanks, goodbye)",
+   "title": "Momentos de respeto con Baye, por videollamada (meeting, toast, thanks, goodbye)",
    "with": [
     "baye"
    ],
@@ -8277,23 +8276,23 @@
      "en": "How was the trip?",
      "answers": [
       {
-       "es": "Largo, pero bien. Gracias por la invitación.",
-       "en": "Long, but good. Thank you for the invitation."
+       "es": "Largo, pero bien. Gracias por preguntar.",
+       "en": "Long, but good. Thanks for asking."
       }
      ]
     },
     {
      "who": "baye",
-     "es": "¿Qué quieres comer? Aquí hay de todo.",
-     "en": "What do you want to eat? There's everything here.",
+     "es": "¿Y qué van a comer hoy por allá?",
+     "en": "And what are you all eating today over there?",
      "answers": [
       {
-       "es": "Lo que usted me recomiende.",
-       "en": "Whatever you recommend."
+       "es": "Todavía no sabemos. ¿Usted qué nos recomienda?",
+       "en": "We don't know yet. What do you recommend?"
       },
       {
-       "es": "Pido lo mismo que usted.",
-       "en": "I'll order what you're having."
+       "es": "Una pasta, creo. ¿Y ustedes por allá?",
+       "en": "Pasta, I think. And you all over there?"
       }
      ]
     },
@@ -8303,8 +8302,8 @@
      "en": "Cheers! Do you want to say something?",
      "answers": [
       {
-       "es": "Sí. Gracias por recibirme. ¡Por la familia!",
-       "en": "Yes. Thank you for having me. To the family!"
+       "es": "Sí. Gracias por el cariño. ¡Por la familia!",
+       "en": "Yes. Thank you for the warmth. To the family!"
       }
      ]
     },
@@ -8326,12 +8325,12 @@
      "en": "And how are you?"
     },
     {
-     "es": "¿Cómo está todo en el Líbano?",
-     "en": "How's everything in Lebanon?"
+     "es": "¿Y qué música le gusta?",
+     "en": "And what music do you like?"
     },
     {
-     "es": "¿Qué me recomienda ver en Florencia?",
-     "en": "What do you recommend I see in Florence?"
+     "es": "¿Usted qué me aconseja?",
+     "en": "What advice would you give me?"
     }
    ],
    "curveballs": [
@@ -8355,7 +8354,7 @@
     },
     {
      "who": "baye",
-     "es": "(Baye talks fast with Tari about something.)",
+     "es": "(On the video call, Baye talks fast with Tari.)",
      "en": "",
      "move": {
       "es": "Ajá... (later, quietly) Tari, ¿qué dijo?",
@@ -9958,7 +9957,7 @@
    "tree": "t11",
    "story": "s07:25",
    "input_min": 32,
-   "emily_card": "Restaurant with Baye. Emily is Baye ordering. Follow his lead: «¿Qué me recomienda?», «Pido lo mismo que usted»."
+   "emily_card": "Food talk on a video call. Emily is Baye: ask «¿Usted cocina comida libanesa?», then follow his lead: «Todavía no sabemos. ¿Usted qué nos recomienda?»."
   },
   {
    "day": 25,
@@ -10002,7 +10001,7 @@
    "tree": "t09",
    "story": "s04:25, s03:25",
    "input_min": 32,
-   "emily_card": "Table talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each."
+   "emily_card": "Family talk, richer. Emily is Baye or Rina. Tell the day-25 versions of s04 and s03; take one follow-up each."
   },
   {
    "day": 26,
@@ -10117,7 +10116,7 @@
    "story": "s05:25",
    "input_min": 35,
    "emily_card": "Call with Baye. Emily is Baye on the phone from far away. Greeting, news, «la señal está mala», goodbye.",
-   "mission_due": "Italy: meet Baye in Spanish (greeting, thanks, one toast), and at one meal follow 10 minutes with no English. Emily keeps the checklist."
+   "mission_due": "On a video call: meet Baye in Spanish (greeting, thanks, one toast), then follow 10 minutes of family talk with no English. Emily keeps the checklist."
   },
   {
    "day": 29,
@@ -10199,14 +10198,14 @@
    "tree": "all",
    "story": "s09:25",
    "input_min": 35,
-   "emily_card": "Full dinner, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?",
-   "mission_due": "Italy: meet Baye in Spanish (greeting, thanks, one toast), and at one meal follow 10 minutes with no English. Emily keeps the checklist."
+   "emily_card": "Full family talk, 10 minutes. Emily plays everyone, switching hats. Checklist: did I understand the questions? Did they understand me? How many rescues? Any English?",
+   "mission_due": "On a video call: meet Baye in Spanish (greeting, thanks, one toast), then follow 10 minutes of family talk with no English. Emily keeps the checklist."
   }
  ],
  "missions": {
   "1": "Greet Rina or Tachi in Spanish, for real (in person, on a call, or typed): hello, one usted question, one ask-back. Note what she said back.",
   "2": "Hold a real 3-minute exchange in Spanish with someone in the family (call or visit). Ask back at least three times. Count your rescues.",
   "3": "On a call, tell Tachi or a cousin one of your stories (s05 or s06) and answer one follow-up question.",
-  "4": "Italy: meet Baye in Spanish (greeting, thanks, one toast), and at one meal follow 10 minutes with no English. Emily keeps the checklist."
+  "4": "On a video call: meet Baye in Spanish (greeting, thanks, one toast), then follow 10 minutes of family talk with no English. Emily keeps the checklist."
  }
 }

@@ -3,7 +3,7 @@
    fx159c's Spanish back, with the English as an en154 sub-line.
    Usage: node tools/fx165b.js page.html   (patches in place) */
 const fs = require('fs'), path = require('path');
-const MARK = '<meta name="fx165b" content="s165">';
+const MARK = '<meta name="fx165b" content="applied">';
 function patch(s, rt) {
   if (/Math\.random/.test(rt)) throw new Error('fx165b: runtime must not use chance');
   if (/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(rt)) throw new Error('fx165b: runtime must stay local');

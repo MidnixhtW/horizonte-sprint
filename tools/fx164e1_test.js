@@ -28,9 +28,12 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
     const ts = c => C.ev(`document.body.classList.remove('ts1','ts2');${c ? `document.body.classList.add('${c}')` : ''}`);
     const allFit = async (name, re) => { for (const c of ['', 'ts1', 'ts2']) { await ts(c); await sleep(1200); if (re) { await C.ev(re); await sleep(1500) } const f = await C.ev(FITS); check(`${name} fits, at most one pager (${c || 'default'})`, fitOK(f), f) } await ts(''); await sleep(700) };
     const lbl = () => C.ev('HZflow164.label().es');
+    /* reach the barrio and wait for a quiet moment: a fresh save opens Emily's «Día 1 de 30» tip a moment after the barrio shows, and a
+       dialog left open swallows openScreen(renderMenu) and the pad presses; A dismisses it as a player would */
+    const toQuiet = async () => { let quiet = 0; for (let i = 0; i < 24 && quiet < 4; i++) { if (await C.ev('mode!=="world"||(typeof dlgOpen!=="undefined"&&!!dlgOpen)')) { quiet = 0; await hold(0, 900) } else { quiet++; await sleep(700) } } };
     try {
       await C.load(file, {}, { ready: READY }); await sleep(1500);
-      for (let i = 0; i < 10 && await C.ev('mode') !== 'world'; i++) await hold(0, 900);
+      await toQuiet();
       check('L1 the opening reaches the barrio', await C.ev('mode') === 'world');
       /* F: one source */
       const s0 = await C.ev('JSON.stringify(HZstep())');
@@ -58,7 +61,8 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       check('F8 Repaso done moves it to the family talk', /^Charla con la familia/.test(await lbl()), await lbl());
       await C.ev('st.fam.talk.rina=today();save()');
       const L4 = await lbl();
-      check('F9 all four done: «Hoy está hecho» and the campaign continues as a bonus', /^Hoy está hecho/.test(L4), L4);
+      /* the bonus slot may carry the campaign step or, once a day, the creature step («Lo de hoy, listo · sigue: … El monte») */
+      check('F9 all four done: «Hoy está hecho» and the campaign continues as a bonus', /^Hoy está hecho/.test(L4) || /^Lo de hoy, listo · sigue: (escoge tu criatura|una pelea) en El monte$/.test(L4), L4);
       check('F10 HZflow164.count says 3 of 3 (nothing to recall yet on a fresh save)', await C.ev('JSON.stringify(HZflow164.count())') === '{"done":3,"total":3}', await C.ev('JSON.stringify(HZflow164.count())'));
       /* post day 30: Las Tierras */
       await C.ev('(()=>{const c=st.p122.campana;const d=new Date(Date.now()-40*864e5);c.d0=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");for(let n=1;n<=30;n++){c.days[n]=c.days[n]||{st:{},sown:[]};c.days[n].done=true}st.flow164=null;save()})()');
@@ -76,10 +80,11 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       await C.ev('toWorld()'); await sleep(800);
       /* M: the menu */
       await C.load(file, {}, { ready: READY }); await sleep(1500);
-      for (let i = 0; i < 10 && await C.ev('mode') !== 'world'; i++) await hold(0, 900);
+      await toQuiet();
       await C.ev('openScreen(renderMenu)'); await sleep(2500);
       const doors = await C.ev('[...document.querySelectorAll("#m164 .p164.on .t164")].filter(b=>b.getClientRects().length).map(b=>b.querySelector(".s164").textContent).join("|")');
-      check('M1 the top menu has 8 doors', doors === 'Hoy|Mapa|Mis palabras|Mochila|Álbum de Cartagena|La Campaña|Ajustes|Más', doors);
+      /* the 8 doors in order; Islas and Criaturas may follow at the end */
+      check('M1 the top menu has 8 doors', /^Hoy\|Mapa\|Mis palabras\|Mochila\|Álbum de Cartagena\|La Campaña\|Ajustes\|Más(\|Islas)?(\|Criaturas)?$/.test(doors), doors);
       check('M2 one gold button, focus on «Siguiente paso»', await C.ev('[...document.querySelectorAll("#view .btn.gold:not(.q71)")].filter(b=>b.offsetParent).length') <= 1 && await C.ev('document.activeElement&&document.activeElement.id') === 'cont72');
       check('S1 no «Puntaje Horizonte» or second 0-1000 on the menu', !/Puntaje Horizonte|\/\s*1000/.test(await C.ev('document.getElementById("view").innerText')));
       await allFit('M3 top menu');
@@ -88,6 +93,9 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
         const f = await C.ev(FITS);
         check(`M4 pane ${p} opens, fits, at most one pager, has a back button`, fitOK(f) && await C.ev('!!document.querySelector("#m164 .p164.on [data-back]")'), f);
       }
+      check('M4b moved tiles «Estadísticas» and «La vitrina» show the Spanish title with an English sub-line',
+        await C.ev('(()=>{const s=document.getElementById("statsTog"),v=document.getElementById("s129hub");const t=(b,es)=>!!b&&!!b.querySelector(".en154")&&(b.querySelector(".s164")||{}).textContent===es;return t(s,"Estadísticas")&&(!v||t(v,"La vitrina"))})()'),
+        await C.ev('JSON.stringify(["statsTog","s129hub"].map(i=>{const b=document.getElementById(i);return b?b.innerText:null}))'));
       await C.ev('HZmenu164.show("top")'); await sleep(900);
       /* s165: show("top") rings the last pane's door (here «Más», bottom right); start from «Siguiente paso» as this check intends */
       await C.ev('(c=>{if(window.PD130pad&&PD130pad.setFocus)PD130pad.setFocus(c);else c.focus()})(document.getElementById("cont72"))'); await sleep(400);

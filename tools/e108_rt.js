@@ -30,7 +30,7 @@ function pesos108(n){return "$"+String(Math.max(0,Math.round(n))).replace(/\B(?=
 function open108(key){const D=D108.enc[key];if(!D)return false;const e=S108();const bs=beats108(key);if(!bs.length)return false;
   if(e.pesos==null)e.pesos=400000;
   const mem=e.done[key]&&MEM112[key]?MEM112[key](e):null;if(mem)try{meet52(mem.say,D.title)}catch(_){}
-  /* s117: walking in ends any route to this door; a visit on a later day is a cold visit (no gloss before the choice for words you already used right) */
+  /* walking in ends any route to this door; a visit on a later day is a cold visit (no gloss before the choice for words you already used right) */
   try{const bid=(ORD112.find(o=>o[0]===key)||[])[1];if(st.nav&&bid&&st.nav.b===bid)clearNav()}catch(_){}
   const cold=!!(e.done[key]&&e.done[key]!==today());
   R108={key,mem,cold,rep:!!e.done[key],cw:new Set(),gl:new Set(),E:Object.assign({},D,{beats:bs}),i:0,phase:"q",t0:Date.now(),nh:null,pick:null,ack:null,rt:Date.now()};openScreen(render108);return true}
@@ -40,14 +40,14 @@ function say108(lines){try{(window.HZplaySeq||(()=>false))(lines.filter(Boolean)
 function next108(){const r=R108;r.i++;r.phase="q";r.rev=0;r.thought=0;if(r.gl)r.gl=new Set();r.pick=null;r.nh=null;r.rh=null;r.ack=r.ackNext||null;r.ackNext=null;r.t0=Date.now();if(r.i>=r.E.beats.length)finish108();render108()}
 function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.done[r.key];r.first=first;e.done[r.key]=today();
   const x0=st.xp,c0=st.cash;
-  /* s117: rewards and items only on the first clear; a visit on a later day gives a small +10 XP once per day; no cash farming */
+  /* rewards and items only on the first clear; a visit on a later day gives a small +10 XP once per day; no cash farming */
   if(first){gainXP(E.xp||20);if(E.cash)gainCash(E.cash)}else if(r.cold){e.rx117=e.rx117||{};if(e.rx117[r.key]!==today()){e.rx117[r.key]=today();gainXP(10)}}
   if(first&&E.trust)gainTrust(E.trust);
   r.gt=0;e.gift=e.gift||{};E.beats.forEach(b=>{if(b.has&&b.trust&&!e.gift[b.has]){e.gift[b.has]=today();try{gainTrust(b.trust)}catch(_){}r.gt+=b.trust}});
   if(first&&E.bag&&!e.bag.includes(E.bag))e.bag.push(E.bag);
   const rm=x=>{const i=e.bag.indexOf(x);if(i>=0)e.bag.splice(i,1)};if(E.use)rm(E.use);E.beats.forEach(b=>{if(b.has)rm(b.has)});
   r.paid="";if(first&&E.cost){if(e.pesos>=E.cost){e.pesos-=E.cost;r.paid="👛 −"+pesos108(E.cost)+" · quedan "+pesos108(e.pesos)}else r.paid="👛 Emily paga esta vez · Emily pays this one"}
-  r.got=[st.xp>x0?"+"+(st.xp-x0)+" XP":"",st.cash>c0?"+🪙"+(st.cash-c0):""].filter(Boolean).join(" · ");
+  r.got=[st.cash>c0?"+🪙"+(st.cash-c0):""].filter(Boolean).join(" · ");
   r.eh=W108(E.beats.map(b=>b.end).concat(E.end).filter(Boolean).join(" "),E.endw);save();
   try{window.HZaiFin118&&HZaiFin118(r.key,first,!!r.cold)}catch(_){}}
 function choice108(c){return c.say?`<span class="i108">🗣️</span><span lang="es">«${esc(c.say)}»</span>`:`<span class="i108">${c.ic||"👉"}</span><span lang="es" title="${esc(c.en||"")}">${esc(c.act)}</span>`}
@@ -56,7 +56,7 @@ function ready108(){return R108&&Date.now()-(R108.rt||0)>=450}
 function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.now();
   if(r.phase==="end"){const nx=E.next&&D108.enc[E.next]&&avail108(E.next)?D108.enc[E.next]:null;
     view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">${esc(E.title)}</h1></div>
-    ${(()=>{/* s121 Informe (after-action review): what you got, what to hear again, what comes next */const L=r.log||[];if(!L.length)return "";const okN=L.filter(x=>x.ok).length,miss=L.filter(x=>!x.ok);
+    ${(()=>{/* Informe (after-action review): what you got, what to hear again, what comes next */const L=r.log||[];if(!L.length)return "";const okN=L.filter(x=>x.ok).length,miss=L.filter(x=>!x.ok);
       const rows=miss.map(x=>{const bb=E.beats[x.i],right=bb.ch.find(y=>y.ok&&y.say)||bb.ch.find(y=>y.ok);return `<div class="small" style="margin-top:4px">${bb.say?`<span lang="es">«${esc(bb.say)}»</span><br>`:""}Tú: ${choice108(bb.ch[x.k])}<br>Mejor: ${choice108(right)} ${right&&right.say?`<button class="btn sm" data-inf="${esc(right.say)}" aria-label="Oír">🔊</button>`:""}</div>`}).join("");
       return `<div class="win stack hz-nogl" style="text-align:left"><div class="lbl">📋 Informe · debrief</div><div class="small">✅ ${okN} de ${L.length}${r.cold?" · sin traducción, de memoria":" · con ayuda en pantalla"}</div>${rows}
         <div class="small muted">${r.cold?"Lo que fallaste vuelve con la gente del barrio (💭). · Misses come back through the 💭 neighbours.":"Vuelve otro día: te lo pregunto sin traducción. · Come back another day: I'll ask without the translation."}</div></div>`})()}
@@ -68,7 +68,7 @@ function render108(){const r=R108;if(!r)return toWorld();const E=r.E;r.rt=Date.n
     wireBack();wireW108();const g=document.getElementById("nx108"),lb=document.getElementById("lb108"),dl=document.getElementById("dl117");if(g)g.onclick=()=>{if(ready108())open108(E.next)};lb.onclick=()=>{if(ready108())lib108()};if(dl)dl.onclick=()=>{if(ready108())dl117(E)};
     setTimeout(()=>{try{(g||lb).focus()}catch(_){}},80);return}
   const b=E.beats[r.i];if(r.phase==="q"&&r.pl!==r.i){r.pl=r.i;setTimeout(()=>say108([r.i===0&&r.mem&&!r.mem.at?r.mem.say:null,b.say]),250)}if(r.nh==null)r.nh=W108(b.nar,b.w);
-  /* s121 think first (later-day visits): the NPC line plays, the narration and its echo words stay hidden, the options wait for
+  /* think first (later-day visits): the NPC line plays, the narration and its echo words stay hidden, the options wait for
      "Ya lo pensé" (no timer), and correct gestures drop out when a correct spoken line exists, so the pick needs the Spanish. */
   const spk=b.ch.some(x=>x.ok&&x.say)&&!b.ch.every(x=>x.ok),think=r.cold&&spk,thinking=think&&r.phase==="q"&&!r.rev;
   const vis=b.ch.map((x,k)=>k).filter(k=>!(think&&b.ch[k].ok&&!b.ch[k].say));
@@ -97,9 +97,9 @@ function pick108(k){const r=R108;if(!r||r.phase!=="q"||!ready108())return;const 
   sig108(ws,ok?"good":"fumble");if(dt>15000)sig108(ws,"slow");
   if(ok){try{catch52(words52(ws.join(" ")),"e108")}catch(_){}}
   const e=S108();e.ud=e.ud||{};const txt=((c.say||"")+" "+(c.act||"")).toLowerCase();const uw=c.w||ws.filter(w=>has117(txt,w));
-  /* s121: the Libreta ✋ only counts a word you picked without its gloss on screen (honest credit) */
+  /* the Libreta ✋ only counts a word you picked without its gloss on screen (honest credit) */
   if(ok&&!b.ch.every(x=>x.ok))uw.filter(w=>r.thought||!(r.gl&&r.gl.has(w))).forEach(w=>{e.used[w]=(e.used[w]||0)+1;const d=e.ud[w]||(e.ud[w]=[]);const t=today();if(!d.includes(t)){d.push(t);if(d.length>5)d.shift()}});
-  /* s117: the coach only counts a pick as cold when its key word was shown unglossed on a later-day visit; glossed picks are "recent" (weight .5) */
+  /* the coach only counts a pick as cold when its key word was shown unglossed on a later-day visit; glossed picks are "recent" (weight .5) */
   const kind117=r.cold&&ws.some(w=>old117(w)&&(r.thought||!(r.gl&&r.gl.has(w))))?"cold":"recent";
   const free=b.ch.every(x=>x.ok);if(!free){try{window.HZbr90&&HZbr90.ans("e108:"+r.key+":"+r.i,1,ok,kind117,r.thought?view.querySelectorAll("[data-c108]").length||b.ch.length:b.ch.length)}catch(_){}
     (r.log=r.log||[]).push({i:r.i,ok,k})}
@@ -122,13 +122,13 @@ function lib108(){const e=S108(),ks=Object.keys(D108.words).filter(k=>e.used[k]|
    ${R108&&R108.phase==="end"?`<button class="btn wide" id="bk108">◀ ${esc(R108.E.title)}</button>`:""}</div>`;
   wireBack();const bk=document.getElementById("bk108");if(bk)bk.onclick=()=>openScreen(render108);const bt=document.getElementById("bk108t");if(bt){bt.onclick=()=>openScreen(render108);setTimeout(()=>{try{bt.focus()}catch(_){}},80)}}
 window.HZlib108r=lib108;
-/* s117: 🎙 Dilo de memoria for this place, on a visit on a later day. The NPC's line plays, you answer out loud from memory,
+/* 🎙 Dilo de memoria for this place, on a visit on a later day. The NPC's line plays, you answer out loud from memory,
    then the right line is shown and played (recorded clips only), and you rate yourself. No typing, no tiles. */
 function dlq117(E){const q=[];E.beats.forEach((b,i)=>{if(!b.say||b.ch.every(x=>x.ok))return;const c=b.ch.find(x=>x.ok&&x.say);if(c)q.push({i,who:b.who,npc:b.say,ans:c.say})});return q}
 let DL117=null;
 function dl117(E){const q=dlq117(E);if(!q.length)return;DL117={E,key:R108.key,q,i:0,show:0,said:0};openScreen(dlr117)}
 function dlr117(){const d=DL117;if(!d)return toWorld();const it=d.q[d.i];
-  if(!it){view.innerHTML=`<div class="stack e108"><h1 class="pix" style="font-size:15px">🎙 ${esc(d.E.title)}</h1><div class="win stack" style="text-align:center"><p>Lo dijiste de memoria: <b>${d.said}/${d.q.length}</b></p><div class="small muted hz-nogl">${d.said?`You said ${d.said} of ${d.q.length} from memory. That's real recall.`:`Nothing came this time, and that's fine. These lines come back on your next visit.`}</div><button class="btn gold wide" id="dlb117">◀ ${esc(d.E.title)}</button></div></div>`;
+  if(!it){view.innerHTML=`<div class="stack e108"><h1 class="pix" style="font-size:15px">🎙 ${esc(d.E.title)}</h1><div class="win stack" style="text-align:center"><p>Lo dijiste de memoria: <b>${d.said}/${d.q.length}</b></p><div class="small muted hz-nogl">${d.said?`From memory: ${d.said} of ${d.q.length}`:`Nothing came this time. These lines come back next visit.`}</div><button class="btn gold wide" id="dlb117">◀ ${esc(d.E.title)}</button></div></div>`;
     const b=document.getElementById("dlb117");b.onclick=()=>openScreen(render108);setTimeout(()=>{try{b.focus()}catch(_){}},80);return}
   if(!d.show&&d.pl!==d.i){d.pl=d.i;setTimeout(()=>say108([it.npc]),250)}
   view.innerHTML=`<div class="stack e108"><div class="row" style="justify-content:space-between"><span class="lbl">🎙 Dilo de memoria · ${d.i+1}/${d.q.length}</span><button class="btn sm" id="dlx117">◀ Salir</button></div>
@@ -140,7 +140,7 @@ function dlr117(){const d=DL117;if(!d)return toWorld();const it=d.q[d.i];
   const sh=document.getElementById("dls117");if(sh){sh.onclick=()=>{d.show=1;dlr117();say108([it.ans])};setTimeout(()=>{try{sh.focus()}catch(_){}},80)}
   view.querySelectorAll("[data-r117]").forEach(x=>x.onclick=()=>{const v=+x.dataset.r117;if(v===2)d.said++;
     if(v!==1){try{window.HZbr90&&HZbr90.ans("e117:"+d.key+":"+it.i,1,v===2,"prod",0)}catch(_){}}
-    else{try{window.HZfsrs120&&HZfsrs120.grade("pb:"+d.key+":"+it.i,2)}catch(_){}}   /* s121: «Casi» is a Hard review, not nothing */
+    else{try{window.HZfsrs120&&HZfsrs120.grade("pb:"+d.key+":"+it.i,2)}catch(_){}}   /* «Casi» is a Hard review, not nothing */
     try{meet52(it.ans,d.E.title)}catch(_){}d.i++;d.show=0;dlr117()});
   const f=view.querySelector("[data-r117]");if(f)setTimeout(()=>{try{f.focus()}catch(_){}},80)}
 window.HZd108=()=>D108;window.HZs108=S108;window.HZch108=choice108;
@@ -148,7 +148,7 @@ window.HZenc108=open108;window.HZlibreta=()=>openScreen(lib108);window.HZw108=k=
 const SC108={};Object.keys(D108.enc).forEach(k=>{if(D108.enc[k].scene)SC108[D108.enc[k].scene]=k});
 {const prev108=startScene;startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return prev108.apply(this,arguments)};
  if(window.startScene!==startScene){const pw108=window.startScene;window.startScene=function(key){if(SC108[key]&&!window.HZold108)return open108(SC108[key]);return pw108.apply(this,arguments)}}}
-﻿/* s112: people remember, the goal shows on the map, hidden finds */
+/* people remember, the goal shows on the map, hidden finds */
 const MEM112={
  kiosco:e=>e.aji113==="sin"?{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, sin ají?",en:"You're back, buddy! Two arepas again, no hot sauce?"}:e.aji113==="poco"?{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas, con poquito ají?",en:"You're back, buddy! Two arepas again, with a little hot sauce?"}:{who:"Vendedor de la playa",say:"¡Volviste, mi llave! ¿Otra vez dos arepas?",en:"You're back, buddy! Two arepas again?"},
  casa:e=>{const g=e.gift||{},old=k=>g[k]&&g[k]!==today();
@@ -181,13 +181,13 @@ function hall112(){const e=S108(),f=e.found112||{},n=FIND112.filter(x=>f[x.id]).
 window.HZarr112=function(){const e=S108();e.found112=e.found112||{};const fp=fpos112();for(const f of FIND112){const p=fp[f.id];if(!p||e.found112[f.id]||p[0]!==P.x||p[1]!==P.y)continue;
   e.found112[f.id]=today();if(f.pesos)e.pesos=(e.pesos==null?400000:e.pesos)+f.pesos;save();
   say108([f.say]);try{meet52(f.say,"Hallazgo")}catch(_){}try{sfx.ok(1)}catch(_){}
-  /* s117: a find card that stays 4 s (the shared toast queue cut it to about 1 s) */
+  /* a find card that stays 4 s (the shared toast queue cut it to about 1 s) */
   try{document.querySelectorAll(".find117").forEach(x=>x.remove());const d=document.createElement("div");d.className="find117";d.setAttribute("role","status");
     d.innerHTML=`<div class="fi117">${f.ic}</div><div><div class="lbl">Hallazgo · Find</div><div lang="es"><b>Emily:</b> «${esc(f.say)}»</div><div class="small muted">${esc(f.sen)}${f.pesos?" · 👛 +"+pesos108(f.pesos):""}</div></div>`;
     document.body.appendChild(d);setTimeout(()=>d.classList.add("out117"),3600);setTimeout(()=>d.remove(),4000)}catch(_){}}};
 let M117=null;
 window.HZmap112=function(cx,camX,camY,s,t,T){const e=S108(),W=cx.canvas.width,H=cx.canvas.height,px=(x,y)=>[(x*T-camX+8)*s,(y*T-camY+8)*s];
-  /* s117: a route to a place you already finished is stale; drop it so the orange goal arrow comes back */
+  /* a route to a place you already finished is stale; drop it so the orange goal arrow comes back */
   try{if(st.nav&&st.nav.b&&ENC112[st.nav.b]&&e.done[ENC112[st.nav.b]])clearNav()}catch(_){}
   // people who remember you (not drawn when you stand at that door, so it never sits on you)
   cx.textAlign="center";cx.font=`${Math.round(9*s)}px sans-serif`;
@@ -199,11 +199,11 @@ window.HZmap112=function(cx,camX,camY,s,t,T){const e=S108(),W=cx.canvas.width,H=
   const g=goal112();if(!g)return;const[mx,my0]=px(g.b.dx,g.b.dy),my=my0-22*s+Math.sin(t/180)*2*s;cx.lineWidth=Math.max(1,s/2);
   if(mx>0&&mx<W&&my>0&&my<H){cx.fillStyle="#FF8A5B";cx.strokeStyle="#2A0E00";cx.beginPath();cx.arc(mx,my,7*s,0,Math.PI*2);cx.fill();cx.stroke();cx.fillStyle="#FFF";cx.font=`${Math.round(8*s)}px "Press Start 2P", monospace`;cx.textBaseline="middle";cx.fillText("!",mx+.5*s,my+.5*s);cx.textBaseline="alphabetic";
     cx.font=`${Math.max(9,Math.round(3.4*s))}px "Press Start 2P", monospace`;const lb=D108.enc[g.k].title,tw=cx.measureText(lb).width,lh=Math.max(9,Math.round(3.4*s));
-    /* s117: the label goes see-through when a person stands under it */
+    /* the label goes see-through when a person stands under it */
     const lx0=mx-tw/2-4,ly0=my-9*s-lh-6,lx1=lx0+tw+8,ly1=ly0+lh+8,under=[P].concat(typeof NPCS!=="undefined"?NPCS:[]).some(n=>{if(!n||n.x==null)return false;const[nx,ny]=px(n.x,n.y);return nx>lx0-8*s&&nx<lx1+8*s&&ny>ly0-4*s&&ny<ly1+16*s});
     cx.save();if(under)cx.globalAlpha=.4;cx.fillStyle="rgba(20,10,0,.78)";cx.fillRect(lx0,ly0,tw+8,lh+8);cx.fillStyle="#FFE2B0";cx.textBaseline="middle";cx.fillText(lb,mx,my-9*s-lh/2-2);cx.textBaseline="alphabetic";cx.restore()}
   else if(!st.nav){
-    /* s117: aim at a point about 10 steps along the walkable route, so the arrow leads to the gap in a wall instead of straight at it */
+    /* aim at a point about 10 steps along the walkable route, so the arrow leads to the gap in a wall instead of straight at it */
     let ax=mx,ay=my;try{if(typeof findPath==="function"){if(!M117||M117.x!==P.x||M117.y!==P.y||M117.k!==g.k){const p=findPath(g.b.dx,g.b.dy);M117={x:P.x,y:P.y,k:g.k,p:p&&p.length?p[Math.min(p.length-1,10)]:null}}
       if(M117.p){const q=px(M117.p[0],M117.p[1]);ax=q[0];ay=q[1]}}}catch(_){}
     const ang=Math.atan2(ay-H/2,ax-W/2),ex=Math.max(14*s,Math.min(W-14*s,W/2+Math.cos(ang)*W)),ey=Math.max(28*s,Math.min(H-14*s,H/2+Math.sin(ang)*H));cx.save();cx.translate(ex,ey);cx.rotate(ang);cx.fillStyle="#FF8A5B";cx.strokeStyle="#2A0E00";cx.beginPath();cx.moveTo(10*s,0);cx.lineTo(-5*s,-7*s);cx.lineTo(-5*s,7*s);cx.closePath();cx.fill();cx.stroke();cx.restore()}};

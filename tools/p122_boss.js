@@ -3,12 +3,12 @@
    opens 👁 Ver opciones when ready (no timer), picks a Spanish reply, then the line, his reply's clip and a short English
    gist appear. Win with 70% right over 6-8 turns. A miss shows the right line and how the NPC answers, then goes on.
    Losing costs nothing. Opt-in "Modo sin red total" hides English even after picks for a bonus coin roll on a win (coins only).
-   s126: locked bosses show the FP still needed; an opt-in «🥊 Práctica» (4 turns of the rank-1 scene) lets a Day-1 player meet
+   Locked bosses show the FP still needed; an opt-in «🥊 Práctica» (4 turns of the rank-1 scene) lets a Day-1 player meet
    the fight format and never counts for rank; the airport boss uses only arrival scenes; distractors for early ranks are short.
    Content: HZd108().enc beats plus voiced SCN rounds; a line without a VMAP clip is never used. ===== */
 (function(){
 "use strict";
-/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+/* Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
    With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
    keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
    control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
@@ -35,20 +35,35 @@ const BOSS=[null,
   fun:"El mercado grita. Las vendedoras te dicen «mi amor» y no esperan.",funEn:"The market shouts. Vendors call you «mi amor» and don't wait."},
  {r:3,ic:"🍲",es:"El almuerzo de Rina",en:"Rina's lunch",d:["casa","bendicion","regalo"],k:/^(c_almuerzo|f_mesa)$/,t:null,
   fun:"La señorita Rina te sirve el plato más grande. Ella te está midiendo.",funEn:"Ms. Rina serves you the biggest plate. She's sizing you up."},
- {r:4,ic:"🍽️",es:"El sancocho del domingo",en:"Sunday sancocho",d:["casa","plaza"],k:/^(f_mesa|f_sobremesa|familia|c_almuerzo|f_qurbono)$/,t:/(^|[^a-záéíóúüñ])(Rina|Baye|mijo)(?![a-záéíóúüñ])/i,
+ {r:4,ic:"🍽️",es:"El sancocho del domingo",en:"Sunday sancocho",d:["casa","plaza"],k:/^(f_mesa|f_sobremesa|familia|c_almuerzo|f_qurbono)$/,t:/(^|[^a-záéíóúüñ])(Rina|mijo)(?![a-záéíóúüñ])/i,
   fun:"Toda la familia en una mesa, todos hablando a la vez.",funEn:"The whole family at one table, everyone talking at once."},
- {r:5,ic:"🁫",es:"Dominó en la terraza con Baye",en:"Dominoes on the porch with Baye",d:["lancha"],k:/^(comoasi|fin)$/,t:/(^|[^a-záéíóúüñ])(eche|ajá|mi llave|pelaos?|Jairo)(?![a-záéíóúüñ])/i,
-  fun:"¡Eche! Baye tira la ficha y habla rapidito. Aguanta.",funEn:"Baye slaps down a tile and talks fast. Hang in there."},
+ /* Baye is only ever on a call: the dominó and the toast happen on a video call */
+ {r:5,ic:"🁫",es:"Dominó por videollamada con Baye",en:"Dominoes with Baye on a video call",d:["lancha"],k:/^(comoasi|fin)$/,t:/(^|[^a-záéíóúüñ])(eche|ajá|mi llave|pelaos?|Jairo)(?![a-záéíóúüñ])/i,
+  fun:"¡Eche! En la videollamada, Baye tira la ficha y habla rapidito. Aguanta.",funEn:"On the video call, Baye slaps down a tile and talks fast. Hang in there."},
  {r:6,ic:"🥂",es:"El brindis",en:"The toast",d:[],k:/^(f_dinner|f_pascua)$/,t:/brindis|salud|felicit|cumplea|boda|casar|celebr|fiesta|matrimonio|bendig|gloria|qam|por fin/i,npcOnly:true,
-  fun:"Baye levanta la copa. Todos te miran a ti.",funEn:"Baye raises his glass. Everyone looks at you."},
+  fun:"Baye levanta la copa en la videollamada. Todos te miran a ti.",funEn:"Baye raises his glass on the video call. Everyone looks at you."},
  {r:7,ic:"📞",es:"La llamada de la abuela",en:"Grandma's phone call",d:[],k:/^(llamada|familia)$/,t:null,mix:true,audio:true,
   fun:"Suena el teléfono. Es la abuela. No hay cara, no hay texto: solo su voz.",funEn:"The phone rings. It's Grandma. No face, no text: just her voice."}];
 
 /* ---------- small helpers ---------- */
-const VM=()=>(typeof VMAP!=="undefined"&&VMAP)||window.VMAP||window.HZvm88||{};   /* s122 Dre: VMAP is not a page global; HZvm88 is */
+const VM=()=>(typeof VMAP!=="undefined"&&VMAP)||window.VMAP||window.HZvm88||{};   /* VMAP is not a page global; HZvm88 is */
 const ST=()=>(typeof st!=="undefined"&&st)||window.st||null;
 const VIEW=()=>(typeof view!=="undefined"&&view)||window.view||document.getElementById("view");
 const tx=t=>String(t==null?"":t).trim();
+/* recorded lines that must not play until they are re-recorded: their own words put Baye in person or show Rina and Baye as one
+   household (Emily's «con mis papás» Qurbono and Pascua lines, Baye hosting «Aquí hay de todo», offering a beer, at the dominó table,
+   taking you fishing, his youth in Cartagena), or the clip is in another speaker's voice (Tía Tachi's «¡Al-Masih qam!» plays in
+   señorita Rina's voice). The voice map loses the key (HZvm88 is VMAP), so no screen, boss or case file built from the voice map uses
+   them; a screen that still shows one of these texts shows it with no clip. The Oído costeño ear-drill list (VL47) is not reachable from
+   here, so its rows for these lines are removed at build time (tools/fx164b.js and tools/fx93.js); the VL47 splice below only acts if
+   the list is ever made global. */
+const MUTE122b=["Amor, el domingo vamos a la Qurbono con mis papás. ¿Vienes?","¿Qué quieres comer? Aquí hay de todo.",
+ "Este año tu Pascua y la de mis papás caen en fechas distintas.",
+ "¿Quieres una cerveza bien fría?","Cuando yo era joven, Cartagena era muy diferente.",
+ "Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?","Bienvenido. Siéntate, que el dominó no se juega solo.",
+ "¡Al-Masih qam! Así decimos en el Líbano. ¿Cómo lo dicen ustedes?"];
+(function(){try{const V=window.HZvm88;if(V)MUTE122b.forEach(t=>{if(Object.prototype.hasOwnProperty.call(V,t))delete V[t]})}catch(_){}
+  try{if(typeof VL47!=="undefined"&&Array.isArray(VL47))for(let i=VL47.length-1;i>=0;i--)if(VL47[i]&&MUTE122b.indexOf(VL47[i][0])>=0)VL47.splice(i,1)}catch(_){}})();
 const has=t=>!!(t&&VM()[tx(t)]);
 const H=t=>{try{return esc(t)}catch(_){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}};
 const day=()=>{try{return today()}catch(_){return new Date().toISOString().slice(0,10)}};
@@ -62,7 +77,7 @@ const INV=/vamos|vienes|vengan|quiere|quieres|te llevo|¿le |¿me compra|o qué\
 const ACC=/claro que|de una|vamos|dale|me encantaría|con (mucho )?gusto|me lo llevo|hágale|¡listo|^listo|^sí(?![a-záéíóúüñ])/i;
 const POLITE=new RegExp("(?:^|[^"+LT+"])(?:usted|ustedes|señor|señora|seño|por favor|le puedo|me regala|le debo|disculpe|con permiso|perdón|qué pena|a la orden|mucho gusto|que dios lo bendiga|doña|don)(?!["+LT+"])","i");
 function S(){const s=ST();if(!s)return {won:{},tries:{},best:{},xp:{}};s.p122=s.p122||{};const b=s.p122.bossx=s.p122.bossx||{};
-  /* s122 fix 11: stats live in st.p122.bossx; migrate the old object entries out of st.p122.boss (the core's rank→date map) */
+  /* stats live in st.p122.bossx; migrate the old object entries out of st.p122.boss (the core's rank→date map) */
   const o=s.p122.boss;if(o&&typeof o==="object")["won","tries","best","xp"].forEach(k=>{if(o[k]&&typeof o[k]==="object"){b[k]=Object.assign({},o[k],b[k]||{});delete o[k]}});
   b.won=b.won||{};b.tries=b.tries||{};b.best=b.best||{};b.xp=b.xp||{};b.miss=b.miss||{};return b}
 function core(){try{if(window.HZparche122&&typeof HZparche122.state==="function")return HZparche122.state()||null}catch(_){}return null}
@@ -76,9 +91,14 @@ function normR(r){if(!r)return null;if(Array.isArray(r))r={who:r[0],say:r[1],en:
   let ok=r.ok;if(typeof ok!=="string"&&Array.isArray(r.opts)){const o=r.opts.find(x=>x&&x.ok);ok=o&&o.t}
   if(typeof ok!=="string"||typeof r.say!=="string")return null;return {who:r.who||"",say:tx(r.say),en:r.en||"",ok:tx(ok),why:r.why||""}}
 let SC=null;
+const NOBY=w=>/(^|[^a-záéíóúüñ])baye(?![a-záéíóúüñ])/i.test(String(w||""));
+/* scene lines by others that put Baye at the scene in person (the scene runtime drops them only once that scene starts) */
+const NOSCN122b=["Ey, ¿después jugamos dominó con mi papá?"];
 function scnRounds(){if(SC)return SC;const out=[],SCN=window.SCN||{};
   Object.keys(SCN).forEach(k=>{const sc=SCN[k];if(!sc||!Array.isArray(sc.rounds))return;const rs=sc.rounds.map(normR);
-    rs.forEach((r,i)=>{if(!r||!has(r.say)||!has(r.ok))return;const nx=rs[i+1];out.push({k,i,who:r.who||sc.who||"",say:r.say,en:r.en,ok:r.ok,why:r.why,next:nx&&has(nx.say)?nx.say:null,nextEn:nx?nx.en:""})})});
+    /* scenes happen in person, so Baye's old scene rounds never join a boss, as a turn or as the reply shown after a miss */
+    const off=r=>!r||NOBY(r.who||sc.who)||NOSCN122b.indexOf(r.say)>=0;
+    rs.forEach((r,i)=>{if(off(r)||!has(r.say)||!has(r.ok))return;const nx=rs[i+1],nok=nx&&!off(nx);out.push({k,i,who:r.who||sc.who||"",say:r.say,en:r.en,ok:r.ok,why:r.why,next:nok&&has(nx.say)?nx.say:null,nextEn:nok?nx.en:""})})});
   if(out.length)SC=out;return out}
 const ENG={};
 function eng(t){t=tx(t);if(!t)return "";if(window.HZREN&&HZREN[t])return HZREN[t];if(ENG[t])return ENG[t];
@@ -88,7 +108,7 @@ function narEn(n){const W=(D()||{}).words||{};return String(n||"").replace(/\{([
 function replyBank(){const out=[];const DD=D();if(DD&&DD.enc)Object.keys(DD.enc).forEach(key=>DD.enc[key].beats.forEach((b,i)=>(b.ch||[]).forEach(c=>{if(c.ok&&c.say&&has(c.say))out.push({say:tx(c.say),src:"e."+key,q:tx(b.say)})})));
   scnRounds().forEach(r=>out.push({say:r.ok,src:"s."+r.k,q:r.say}));const seen=new Set();return out.filter(o=>!seen.has(o.say)&&seen.add(o.say))}
 
-/* p2 2.3: La Campaña family trees (window.HZmi124.trees) as boss turns for ranks 3-7. The NPC question must have a clip; the player's
+/* La Campaña family trees (window.HZmi124.trees) as boss turns for ranks 3-7. The NPC question must have a clip; the player's
    replies are phrasebook lines with no clip, so these turns show the reply options as text (t.txt), even in the audio boss. A tree
    enters a rank only when the Campaña has taught it by that rank's matching day (TREES), so the boss tests what the course met. */
 const MI=()=>window.HZmi124||null;
@@ -119,7 +139,7 @@ const wc=x=>String(x||"").trim().split(/\s+/).filter(Boolean).length;
 
 /* a turn: {id, src, who, say, en, opts:[{say|act, ic, en, ok, re}], why, next, nextEn, ord} */
 function turnsFromEnc(key,ord){const DD=D();const E=DD&&DD.enc&&DD.enc[key];if(!E)return [];const out=[];
-  E.beats.forEach((b,i)=>{if(!b.say||!has(b.say))return;
+  E.beats.forEach((b,i)=>{if(!b.say||!has(b.say)||NOBY(b.who))return;
     const ch=(b.ch||[]).filter(c=>c.say?has(c.say):!!c.act);
     const okSay=ch.some(c=>c.ok&&c.say);const opts=ch.filter(c=>!(c.ok&&!c.say&&okSay)).map(c=>({say:c.say?tx(c.say):null,act:c.say?null:c.act,ic:c.ic||"👉",en:c.say?eng(c.say):(c.en||""),ok:!!c.ok,re:c.re&&c.re.say&&has(c.re.say)?c.re:null,
       reEn:c.re?(eng(c.re.say)||narEn(c.re.nar)):"",why:c.re&&c.re.why||""}));
@@ -134,7 +154,7 @@ function pool(rank){const B=BOSS[rank];if(!B)return {main:[],fill:[]};const main
   B.d.forEach(k=>add(turnsFromEnc(k,ord++)));
   const R=scnRounds(),keys=[];R.forEach(x=>{if(!keys.includes(x.k))keys.push(x.k)});
   keys.forEach(k=>{const rs=R.filter(x=>x.k===k);const sel=rs.filter(x=>B.k.test(k)||(B.t&&(B.t.test(x.say)||(!B.npcOnly&&(B.t.test(x.ok)||B.t.test(x.who))))));if(sel.length)add(sel.map(x=>turnFromScn(x,ord)),false);ord++});
-  if(TREES[rank])add(treeTurns(rank,ord++),false);   /* p2 2.3: what the Campaña taught */
+  if(TREES[rank])add(treeTurns(rank,ord++),false);   /* what the Campaña taught */
   /* ranks 3-7: a scene line whose words the matching Campaña day has not met yet waits in the harder fill (when enough turns remain) */
   if(MATCH_DAY[rank]){const keep=main.filter(t=>covOf(t,MATCH_DAY[rank])>=.7);if(keep.length>=target(rank)+2){main.filter(t=>keep.indexOf(t)<0).forEach(t=>{t.hard=true;fill.push(t)});main.length=0;keep.forEach(t=>main.push(t))}}
   /* thin content: reuse finished places at harder settings (finished encounters first, then any voiced scene) */
@@ -156,9 +176,9 @@ function dress(t,rank,B,bank){const audio=!!B.audio,hard=t.hard||audio;const n=h
      when the NPC is inviting or offering: either could be right here too */
   const ws=t=>new Set((t.toLowerCase().match(/[a-záéíóúüñ]{4,}/g)||[]));const nw=ws(t.say),lap=c=>[...ws(c)].filter(w=>nw.has(w)).length;
   const inv=INV.test(t.say);
-  /* s126: early bosses never borrow long, advanced lines (no C1 «Por un lado…; por otro lado…» in a rank-1 fight) */
+  /* early bosses never borrow long, advanced lines (no C1 «Por un lado…; por otro lado…» in a rank-1 fight) */
   const rw=wc(right.say||""),maxW=Math.max(rank<=2?8:rank<=4?12:99,rw+2),lvlOK=x=>(x.split(/\s+/).length<=maxW)&&(rank>4||!/;|por un lado|por otro lado|sin embargo|aunque|hubiera|hubiese|extrañaría/i.test(x));
-  const qfB=x=>/[¿?]/.test(x||""),rc=x=>(Math.abs(wc(x.say)-rw)<=2?0:Math.abs(wc(x.say)-rw)<=4?1:2)*2+(qfB(x.say)!==qfB(right.say)?1:0);   /* p2 2.2: similar length first, so length never gives the answer away; s143: then the same question form */
+  const qfB=x=>/[¿?]/.test(x||""),rc=x=>(Math.abs(wc(x.say)-rw)<=2?0:Math.abs(wc(x.say)-rw)<=4?1:2)*2+(qfB(x.say)!==qfB(right.say)?1:0);   /* similar length first, so length never gives the answer away; then the same question form */
   const src=(t.tree?treeBank().concat(bank):bank).filter(b=>!used.has(b.say)&&b.src!==t.src&&lap(b.q||"")===0&&!(inv&&ACC.test(b.say))&&lvlOK(b.say)&&(!t.tree||regOK(t.wk,b.say)));
   const cand=shuf(src).sort((a,b)=>rc(b)-rc(a));   /* pop() takes the closest length first; ties stay shuffled */
   const mk=c=>({say:c.say,act:null,en:eng(c.say)||(c.treeOnly?treeEn(c.say):""),ok:false,re:null,why:""});
@@ -168,7 +188,7 @@ function dress(t,rank,B,bank){const audio=!!B.audio,hard=t.hard||audio;const n=h
     for(let g=0;g<n&&tell();g++){let j=cand.length-1;while(j>=0&&Math.abs(wc(cand[j].say)-rw)>2)j--;if(j<0)break;
       const w0=list.filter(o=>o!==right&&!o.ok).sort((x,y)=>lw(x)-lw(y))[0];if(!w0)break;const c=cand.splice(j,1)[0];used.add(c.say);list[list.indexOf(w0)]=mk(c)}}
   return Object.assign({},t,{opts:shuf(list),right,txt:!!t.txt||(!!t.tree&&!has(right.say))})}
-/* p2 2.2: lines missed before come first, then lines never met, then the rest by falling memory (FSRS retrievability via HZfsrs120.Rnow, the same
+/* lines missed before come first, then lines never met, then the rest by falling memory (FSRS retrievability via HZfsrs120.Rnow, the same
    "sr:<rank>:<id>" key HZbr90.ans receives; fx120's keyOf keeps "sr:" ids unchanged). A same-day retry has R near 1 for everything, so a boss-owned miss mark (st.p122.bossx.miss) puts missed lines first too. */
 const bkey=(rank,t)=>"sr:"+rank+":"+t.id;
 const ord2=(a,rank)=>{const F=window.HZfsrs120,M=S().miss||{};
@@ -209,7 +229,7 @@ function finish(){const f=F,b=S(),r=f.rank,n=f.turns.length;const won=n>0&&f.hit
   f.first=won&&!b.won[r];if(won&&!b.won[r])b.won[r]=day();
   /* same progress win or lose: a small XP once a day per boss */
   f.xp=0;if(b.xp[r]!==day()){b.xp[r]=day();f.xp=20;try{gainXP(20)}catch(_){}}
-  /* s126: the sin-red bonus is a coin roll only (chance rewards pay coins, never looks or items) */
+  /* the sin-red bonus is a coin roll only (chance rewards pay coins, never looks or items) */
   f.care=null;b.bn=b.bn||{};if(won&&f.sinRed&&b.bn[r]!==day()){b.bn[r]=day();try{if(window.HZprd&&HZprd("boss122",.5)){const s0=ST();if(s0){s0.cash=Math.max(0,(s0.cash||0)+BONUS);f.care={coins:BONUS};try{updHud()}catch(_){}}}}catch(_){}}
   sv();emit("p122boss",{rank:r,won});
   try{if(won){sfx.rank();confetti()}if(f.care)toast("🪙 Bonus sin red: +"+f.care.coins+" monedas")}catch(_){}}
@@ -228,7 +248,7 @@ function optH(o,k,audio,armed){const key=`<span class="k">${"ABCD"[k]}</span>`;
   return `<button class="opt" data-sr="${k}" data-myv="1">${key}<span class="c108">${o.say?`<span class="i108">🗣️</span><span lang="es">«${H(o.say)}»</span>`:`<span class="i108">${H(o.ic||"👉")}</span><span lang="es">${H(o.act)}</span>`}</span></button>`}
 function youH(o){return o.say?lineH(o.say):`<span>${H(o.ic||"👉")} <span lang="es">${H(o.act)}</span></span>`}
 function enH(t,f){return t&&!(f&&f.sinRed)?`<div class="small muted hz-nogl">${H(t)}</div>`:""}
-function hpH(f){const n=f.turns.length,left=Math.max(0,n-f.i);const won=n>0&&f.hits>=need(n);return `<div class="small hz-nogl">❤️ ${f.B.es}: quedan ${left} ${left===1?"turno":"turnos"} · ${won?"✔ ¡Ya ganaste! Sigue por gusto · You've won, keep going for fun":"✔ "+f.hits+"/"+need(n)}</div><div class="sr-hp"><i style="width:${n?100*left/n:0}%"></i></div>`}
+function hpH(f){const n=f.turns.length,left=Math.max(0,n-f.i);const won=n>0&&f.hits>=need(n);return `<div class="small hz-nogl">❤️ ${f.B.es}: quedan ${left} ${left===1?"turno":"turnos"} · ${won?"✔ Ya ganaste. Lo demás es por gusto · Won. The rest is optional":"✔ "+f.hits+"/"+need(n)}</div><div class="sr-hp"><i style="width:${n?100*left/n:0}%"></i></div>`}
 
 function render(){const v=VIEW();if(!v)return;css();v.innerHTML=UI==="list"?listH():UI==="intro"?introH():fightH();wire()}
 function lockH(r){const c=core(),RK=window.HZparche122&&HZparche122.RK,thr=RK&&RK[r]?RK[r][2]:THR[r],fp=c&&+c.fp||0,n=Math.max(0,thr-fp);
@@ -240,7 +260,7 @@ function listH(){const rows=[1,2,3,4,5,6,7].map(r=>{const B=BOSS[r],s=status(r),
   const c=core();return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red")}<div class="win stack"><div class="small">Jefes de rango: solo audio, sin red. Perder no cuesta nada.${c?` · FP ${H(c.fp)}`:""}</div><div class="small muted hz-nogl">Rank-up bosses: audio only, no safety net. Losing costs nothing.</div>
    <button class="btn gold wide" id="sr-spar" data-myv="1">🥊 Práctica: conoce la pelea · no cuenta para el rango</button><div class="small muted hz-nogl">Sparring: 4 turns to learn the format. It never counts for your rank.</div>
    <div class="opts">${rows}</div></div></div>`}
-function introH(){const B=BOSS[LR],on=!!introH.sr;if(!introH.pre||introH.pre.r!==LR)introH.pre={r:LR,turns:build(LR)};const n=introH.pre.turns.length;   /* s122 fix 10: real turn count, win = ceil(70%) */
+function introH(){const B=BOSS[LR],on=!!introH.sr;if(!introH.pre||introH.pre.r!==LR)introH.pre={r:LR,turns:build(LR)};const n=introH.pre.turns.length;   /* real turn count, win = ceil(70%) */
   return `<div class="stack e108" id="sr122">${hdr("🎧 Sin red","Jefes")}<div class="win stack" style="text-align:center">
    <div style="font-size:40px">${B.ic}</div><div class="pix sr-big">${H(B.es)}</div>
    <div>❤️ ${n} turnos · gana con ${need(n)} · sube a <b>${H(RANKS[LR])}</b></div>
@@ -258,7 +278,7 @@ function fightH(){const f=F;if(!f||!f.turns.length)return `<div class="stack e10
      ${f.phase==="pick"?`<div class="opts">${t.opts.map((o,k)=>optH(o,k,B.audio&&!t.txt,f.armed===k)).join("")}</div>`:""}`}
   else{const R=f.res,o=R.o;
     body=`<div class="${R.ok?"sr-ok":"sr-no"}">${R.ok?"✔ ¡Eso!":"✖ Casi. Sigue la charla."}</div>
-     <div><span class="small">🗣️ ${H(t.who||"")} dijo:</span><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-pl="npc" data-myv="1" data-padx="1" aria-label="Oír">🔊<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>${enH(t.en,f)}</div>
+     <div><span class="small">${NOBY(t.who)?"📱 "+H(t.who)+(B.audio?", por teléfono,":", por videollamada,"):"🗣️ "+H(t.who||"")} dijo:</span><div class="sr-row">${lineH(t.say)}<button class="btn sm" data-pl="npc" data-myv="1" data-padx="1" aria-label="Oír">🔊<span class="p130g hz-b x" aria-hidden="true">X</span></button></div>${enH(t.en,f)}</div>
      <div><span class="small">Tú:</span><div class="sr-row">${youH(o)}${o.say&&has(o.say)?`<button class="btn sm" data-pl="you" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(o.en,f)}</div>
      ${!R.ok?`<div><span class="small">Lo mejor:</span><div class="sr-row">${youH(t.right)}${t.right.say&&has(t.right.say)?`<button class="btn sm" data-pl="right" data-myv="1" aria-label="Oír">🔊</button>`:""}</div>${enH(t.right.en,f)}</div>`:""}
      ${R.ans?`<div><span class="small">${R.ok?"Te responde:":"Así te respondería:"}</span><div class="sr-row">${lineH(R.ans.say)}<button class="btn sm" data-pl="ans" data-myv="1" aria-label="Oír">🔊</button></div>${enH(R.ans.en,f)}</div>`:""}
@@ -272,7 +292,7 @@ function endH(){const f=F,n=f.turns.length,B=f.B;const miss=f.log.filter(x=>!x.o
    <div class="pix sr-big">${f.practice?"🥊 ¡Buen calentamiento!":f.won?"🏆 ¡Ganaste!":"🤝 Vuelve cuando quieras"}</div>
    <div>✔ ${f.hits} de ${n} · necesitabas ${need(n)}</div>
    ${f.practice?`<div>🥊 Práctica lista. No cuenta para el rango: ya conoces la pelea.</div><div class="small muted hz-nogl">Sparring done. It doesn't count for rank; now you know the format.</div>`:f.won?`<div>Subes a <b>${H(RANKS[f.rank])}</b>.</div><div class="small muted hz-nogl">You beat the rank ${f.rank} boss.</div>`:`<div class="small">Perder no cuesta nada. Cada vez suena distinto.</div><div class="small muted hz-nogl">Losing costs nothing. Retry any time; the lines change.</div>`}
-   ${f.xp?`<div class="small">+${f.xp} XP</div>`:""}${care}
+   ${care}
    ${rows?`<div style="text-align:left"><div class="lbl">Para oír otra vez</div>${rows}</div>`:""}
    <button class="btn gold wide" id="sr-again" data-myv="1">🔁 Otra vez</button><button class="btn wide" id="sr-list" data-myv="1">Jefes</button></div></div>`}
 
@@ -320,5 +340,5 @@ window.HZp122_boss_test={BOSS,RANKS,pool,build,status,need,target,lockH,
   sim:(rank,pattern,sinRed)=>{start(rank,sinRed);const f=F;f.turns.forEach((t,i)=>{f.phase="pick";const want=pattern?!!pattern[i%pattern.length]:true;
       const k=t.opts.findIndex(o=>!!o.ok===want);answer(k>=0?k:0);nextTurn()});const out={won:f.won,hits:f.hits,n:f.turns.length,care:f.care,log:f.log,ids:f.turns.map(t=>t.id)};F=null;return out},
   dressMain:rank=>{const B=BOSS[rank],bank=replyBank();return pool(rank).main.map(t=>dress(t,rank,B,bank)).filter(Boolean)},
-  ord2,bkey,treeTurns,TREES,MATCH_DAY,wc,fixR,reset:()=>{SC=null;TB=null;TEN=null}};
+  ord2,bkey,treeTurns,TREES,MATCH_DAY,MUTE:MUTE122b,wc,fixR,reset:()=>{SC=null;TB=null;TEN=null}};
 })();

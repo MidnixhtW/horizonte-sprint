@@ -1,0 +1,110 @@
+{
+  "_note": "fx175a Islas (language islands) and Frases marco (chunk frames). Every Spanish line lives here so a Costeño-advisor fix is a data edit. Lines with p:true are the player's own lines (Ensayo picks, Dilo recall). wrong: two Spanish distractors for the Ensayo pick (wrong in context, never wrong Spanish). Frame fillers: es goes into the slot, en is the small gloss. Audio: a line plays a recorded clip only with clip:true, set after checking by ear that the clip with this exact text is in this speaker's voice (the voice map has no speaker; «Muy bien, gracias a Dios. ¿Y usted?» exists only in the player's voice, so Tía Tachi's line stays text). No line is opted in yet.",
+  "islands": [
+    {
+      "id": "presento", "es": "Me presento", "en": "Introducing yourself",
+      "who": "la señorita Rina", "whoEn": "Emily's mom · usted",
+      "lines": [
+        { "s": "R", "es": "¡Ay, bienvenido, mijo! Pase, pase.", "en": "Oh, welcome, dear. Come in, come in." },
+        { "p": true, "es": "Buenas tardes, señorita Rina. Mucho gusto.", "en": "Good afternoon, señorita Rina. Nice to meet you.",
+          "wrong": ["Hasta luego, señorita Rina. Me voy.", "Buenas noches. Tengo sueño."] },
+        { "s": "R", "es": "El gusto es mío. ¿Usted es el novio de Emily?", "en": "The pleasure is mine. You're Emily's boyfriend?" },
+        { "p": true, "es": "Sí, soy yo. Soy el novio de Emily.", "en": "Yes, that's me. I'm Emily's boyfriend.",
+          "wrong": ["No, gracias. Ya comí.", "Sí, quiero un tinto."] },
+        { "s": "R", "es": "¡Qué bueno! ¿Y usted habla español?", "en": "How nice. And do you speak Spanish?" },
+        { "p": true, "es": "Un poquito. Estoy aprendiendo.", "en": "A little. I'm learning.",
+          "wrong": ["Estoy buscando el baño.", "Mañana voy a la playa."] },
+        { "s": "R", "es": "Ah, muy bien. Aquí lo ayudamos, mijo.", "en": "Oh, very good. We'll help you here, dear." },
+        { "p": true, "es": "Muchas gracias. Usted es muy amable.", "en": "Thank you so much. You're very kind.",
+          "wrong": ["¿Dónde queda la iglesia?", "Tengo que trabajar."] }
+      ]
+    },
+    {
+      "id": "porque", "es": "Por qué aprendo español", "en": "Why you're learning Spanish",
+      "who": "Tari", "whoEn": "Emily's brother · tú",
+      "lines": [
+        { "s": "T", "es": "Oye, hermano, ¿y por qué estás aprendiendo español?", "en": "Hey, brother, so why are you learning Spanish?" },
+        { "p": true, "es": "Por Emily y por la familia.", "en": "For Emily and for the family.",
+          "wrong": ["Por la mañana y por la noche.", "Porque tengo hambre."] },
+        { "s": "T", "es": "¿En serio? ¡Qué chévere!", "en": "Really? That's cool." },
+        { "p": true, "es": "Sí. Quiero hablar con todos ustedes.", "en": "Yes. I want to talk with all of you.",
+          "wrong": ["Sí. Quiero un jugo de mango.", "No. Tengo que irme."] },
+        { "s": "T", "es": "¿Y es difícil?", "en": "And is it hard?" },
+        { "p": true, "es": "Un poco, pero me gusta mucho.", "en": "A little, but I really like it.",
+          "wrong": ["Queda cerca, en el centro.", "Son las tres."] },
+        { "s": "T", "es": "Tranquilo, hermano. Vas bien.", "en": "Don't worry, brother. You're doing fine." },
+        { "p": true, "es": "Gracias, hermano. Poco a poco.", "en": "Thanks, brother. Little by little.",
+          "wrong": ["Gracias. ¿Usted tiene cambio?", "Perdón, ¿dónde está Emily?"] }
+      ]
+    },
+    {
+      "id": "gusta", "es": "Lo que me gusta", "en": "What you like",
+      "who": "Fredo", "whoEn": "Emily's brother · tú",
+      "lines": [
+        { "s": "F", "es": "Hermano, ¿qué te gusta hacer?", "en": "Brother, what do you like to do?" },
+        { "p": true, "es": "Me gustan los videojuegos.", "en": "I like video games.",
+          "wrong": ["Me duele la cabeza.", "Voy a la tienda."] },
+        { "s": "F", "es": "¿Sí? ¿Cuál es tu favorito?", "en": "Yeah? Which one's your favorite?" },
+        { "p": true, "es": "Elden Ring y Pokémon. ¿Y tú?", "en": "Elden Ring and Pokémon. And you?",
+          "wrong": ["El arroz con coco. ¿Y usted?", "Mañana, a las dos."] },
+        { "s": "F", "es": "A mí me gusta el fútbol. ¿Y te gusta la música?", "en": "I like soccer. Do you like music?" },
+        { "p": true, "es": "Me encanta la música. Y la comida de aquí.", "en": "I love music. And the food here.",
+          "wrong": ["No, gracias. Necesito un taxi.", "La tienda queda lejos."] },
+        { "s": "F", "es": "¡Eso! Mañana comemos arepa de huevo.", "en": "Nice! Tomorrow we're having arepa de huevo." },
+        { "p": true, "es": "¡Qué rico! ¡Dale!", "en": "Yum! You're on!" ,
+          "wrong": ["¿Me regala la cuenta?", "No, gracias. Tengo que trabajar."] }
+      ]
+    },
+    {
+      "id": "preguntas", "es": "Preguntas básicas", "en": "Basic questions",
+      "who": "Tía Tachi", "whoEn": "Emily's aunt · usted",
+      "lines": [
+        { "s": "Ta", "es": "Mijo, ¿me quiere preguntar algo?", "en": "Dear, do you want to ask me something?" },
+        { "p": true, "es": "Sí. ¿Cómo está usted, Tía Tachi?", "en": "Yes. How are you, Tía Tachi?",
+          "wrong": ["Sí. ¿Cuánto cuesta, Tía Tachi?", "No. Estoy buscando mi celular."] },
+        { "s": "Ta", "es": "Muy bien, gracias a Dios. ¿Y usted?", "en": "Very well, thank God. And you?" },
+        { "p": true, "es": "Bien, gracias. ¿De dónde es usted?", "en": "Good, thanks. Where are you from?",
+          "wrong": ["Bien, gracias. ¿Me regala un tinto?", "Bien. ¿A qué hora es?"] },
+        { "s": "Ta", "es": "Soy de Cartagena, pero vivo en Florida.", "en": "I'm from Cartagena, but I live in Florida." },
+        { "p": true, "es": "¿Y qué le gusta hacer?", "en": "And what do you like to do?",
+          "wrong": ["¿Y dónde queda el baño?", "¿Y cuántos años tiene el carro?"] },
+        { "s": "Ta", "es": "Me gusta cocinar y ir a misa los domingos.", "en": "I like to cook and go to Mass on Sundays." },
+        { "p": true, "es": "Perdón, ¿me lo repite más despacio?", "en": "Sorry, could you say that again more slowly?",
+          "wrong": ["Perdón, ¿me regala una bolsita?", "Perdón, tengo que dormir."] }
+      ]
+    }
+  ],
+  "speakers": { "R": "La señorita Rina", "T": "Tari", "F": "Fredo", "Ta": "Tía Tachi", "P": "Tú" },
+  "frames": [
+    { "id": "quiero", "es": "Quiero ___.", "en": "I want ___.", "fill": [
+      { "es": "un tinto", "en": "a black coffee" }, { "es": "agua", "en": "water" }, { "es": "descansar", "en": "to rest" },
+      { "es": "aprender más", "en": "to learn more" }, { "es": "ir a la playa", "en": "to go to the beach" } ] },
+    { "id": "comosedice", "es": "¿Cómo se dice ___?", "en": "How do you say ___?", "fill": [
+      { "es": "esto", "en": "this" }, { "es": "eso", "en": "that" }, { "es": "esto en español", "en": "this in Spanish" },
+      { "es": "«de nada» en inglés", "en": "«de nada» in English" }, { "es": "«arepa» en inglés", "en": "«arepa» in English" } ] },
+    { "id": "buscando", "es": "Estoy buscando ___.", "en": "I'm looking for ___.", "fill": [
+      { "es": "el baño", "en": "the bathroom" }, { "es": "a Emily", "en": "Emily" }, { "es": "mi celular", "en": "my phone" },
+      { "es": "una farmacia", "en": "a pharmacy" }, { "es": "la parada del bus", "en": "the bus stop" } ] },
+    { "id": "megusta", "es": "Me gusta ___.", "en": "I like ___.", "fill": [
+      { "es": "la música", "en": "music" }, { "es": "el arroz con coco", "en": "coconut rice" }, { "es": "la playa", "en": "the beach" },
+      { "es": "jugar Pokémon", "en": "playing Pokémon" }, { "es": "bailar", "en": "dancing" } ] },
+    { "id": "dondequeda", "es": "¿Dónde queda ___?", "en": "Where is ___?", "fill": [
+      { "es": "el baño", "en": "the bathroom" }, { "es": "la iglesia", "en": "the church" }, { "es": "la playa", "en": "the beach" },
+      { "es": "el centro", "en": "the old town (downtown)" }, { "es": "el supermercado", "en": "the supermarket" } ] },
+    { "id": "tengoque", "es": "Tengo que ___.", "en": "I have to ___.", "fill": [
+      { "es": "irme", "en": "go, leave" }, { "es": "trabajar", "en": "work" }, { "es": "llamar a Emily", "en": "call Emily" },
+      { "es": "comer algo", "en": "eat something" }, { "es": "dormir", "en": "sleep" } ] },
+    { "id": "voya", "es": "Voy a ___.", "en": "I'm going to ___.", "fill": [
+      { "es": "la tienda", "en": "the shop" }, { "es": "comer", "en": "eat" }, { "es": "misa", "en": "Mass" },
+      { "es": "llamar a la señorita Rina", "en": "call señorita Rina" }, { "es": "jugar un rato", "en": "play for a bit" } ] },
+    { "id": "meregala", "es": "¿Me regala ___?", "en": "Can I have ___? (asking in a shop)", "fill": [
+      { "es": "un tinto", "en": "a black coffee" }, { "es": "un agua", "en": "a water" }, { "es": "una arepa", "en": "an arepa" },
+      { "es": "la cuenta", "en": "the check" }, { "es": "un jugo de mango", "en": "a mango juice" } ] },
+    { "id": "necesito", "es": "Necesito ___.", "en": "I need ___.", "fill": [
+      { "es": "ayuda", "en": "help" }, { "es": "un taxi", "en": "a taxi" }, { "es": "agua", "en": "water" },
+      { "es": "dormir", "en": "to sleep" }, { "es": "practicar más", "en": "to practice more" } ] },
+    { "id": "ustedtiene", "es": "¿Usted tiene ___?", "en": "Do you have ___?", "fill": [
+      { "es": "cambio", "en": "change (money)" }, { "es": "agua fría", "en": "cold water" }, { "es": "pan", "en": "bread" },
+      { "es": "hielo", "en": "ice" }, { "es": "tiempo", "en": "time" } ] }
+  ]
+}

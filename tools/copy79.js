@@ -13,7 +13,7 @@ for (const line of fs.readFileSync(MD, 'utf8').split(/\r?\n/)) {
 }
 if (rows.length !== 40) throw new Error('copy79: expected 40 table rows, parsed ' + rows.length);
 // override: the Lucky Streak mod stays in saves (removing it could break the locker), but says the truth
-for (const r of rows) if (r[0] === 'Hot streak XP bonuses start at 3 in a row instead of 5.') r[1] = 'Hot streaks no longer give bonus XP, so this mod does nothing now. Skip it.';
+for (const r of rows) if (r[0] === 'Hot streak XP bonuses start at 3 in a row instead of 5.') r[1] = 'Hot streaks no longer pay a bonus, so this mod does nothing now. Skip it.';
 rows.push(
   ['>Palteca progress</h1>', '>Tu progreso · Progress</h1>'],
   ['" LV "+pLv(k)', '" Lv "+pLv(k)'],

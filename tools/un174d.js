@@ -1,33 +1,26 @@
-/* un174d (s150 un-AI pass, step d: console presentation and feel). Late build step: runs after un174c, before ui134_check.
-   1  Title card on boot (a pixel harbour at dusk + the «Horizonte Sprint» wordmark + one quiet [A] prompt). The boot half of
-      tools/un174d_rt.js goes at the top of <head> so the card is the first thing on screen while the 137 MB page loads, and so
-      its key / pad guard runs before the game's listeners. The start flow and the save are untouched.
-   2  Screen, dialog and overlay transitions (200 ms in, 120 ms out, one easing) and a 300 ms pixel wipe between the map and a
-      fight. Input is never blocked or delayed.
-   3  cr170 fight feel: hitstop 4-8 frames by damage, a capped 2-4 px shake on big hits, Pixelify damage numbers, a hit flash,
-      and a catch card. Build edit: juiceHit170a (cr170a_rt) hands the hit visuals to window.HZhit174d (the sounds and barks
-      stay where they are). Fight rules, odds, rewards and learning are not touched.
-   4  Menu tick / confirm sounds already exist (fx169e), so nothing is added there.
-   Every anchor goes through rep() exactly once. Refuses to apply twice. No Math.random.
-   Exports patch(s). Usage: node tools/un174d.js [page.html]   (default cur/emp.html) */
+/* un174d: title card on boot (head), screen transitions and cr170 fight feel (body). Runs after un174c.
+   Every anchor matches exactly once; refuses to apply twice.
+   Usage: node tools/un174d.js [page.html]   (default cur/emp.html) */
 const fs = require('fs'), path = require('path');
 const MARK = '<meta name="un174d" content="applied">';
 const RT = fs.readFileSync(path.join(__dirname, 'un174d_rt.js'), 'utf8');
 const SPLIT = '/*@@body*/';
+// the runtime's leading doc comment stays in the source; the page gets one short line instead (the @@ markers stay)
+const lead = s => s.replace(/^\s*\/\*(?!@@)[\s\S]*?\*\/\s*/, '');
 function parts(rt) {
   const s = String(rt || RT), i = s.indexOf(SPLIT);
   if (i < 0 || s.indexOf(SPLIT, i + 1) >= 0) throw new Error('un174d: runtime needs exactly one ' + SPLIT + ' marker');
-  return { boot: s.slice(0, i), body: s.slice(i + SPLIT.length) };
+  return { boot: '/* title card */\n' + lead(s.slice(0, i)), body: '/* transitions and fight feel */\n' + lead(s.slice(i + SPLIT.length)) };
 }
 const HEAD_A = '<html lang="es"><head><script id="fx150head">';
 const J1 = 'if(!a)return;const rm=rm170a();\n  pop170a((e.fit===2?"¡"+e.dmg+"!":String(e.dmg)),e.fit===2?"var(--gold)":e.fit===.5?"var(--ink2)":"var(--ink)");';
-const J1N = 'if(!a)return;const rm=rm170a();/* s150 un174d: the hit visuals (hitstop, flash, shake, number) */const H174d=window.HZhit174d;let own174d=false;if(typeof H174d==="function"){try{own174d=!!H174d(e,a,f,rm)}catch(_){}}\n  if(!own174d)pop170a((e.fit===2?"¡"+e.dmg+"!":String(e.dmg)),e.fit===2?"var(--gold)":e.fit===.5?"var(--ink2)":"var(--ink)");';
+const J1N = 'if(!a)return;const rm=rm170a();/* hit visuals: hitstop, flash, shake, number */const H174d=window.HZhit174d;let own174d=false;if(typeof H174d==="function"){try{own174d=!!H174d(e,a,f,rm)}catch(_){}}\n  if(!own174d)pop170a((e.fit===2?"¡"+e.dmg+"!":String(e.dmg)),e.fit===2?"var(--gold)":e.fit===.5?"var(--ink2)":"var(--ink)");';
 const J2 = 'if(rm)return;a.classList.add("hs170");setTimeout(()=>a.classList.remove("hs170"),e.fit===2?120:70);if(f){f.classList.remove("crflash");void f.offsetWidth;f.classList.add("crflash")}\n  if(e.fit===2){a.classList.remove("crshake");void a.offsetWidth;a.classList.add("crshake");try{';
 const J2N = 'if(rm)return;if(!own174d){a.classList.add("hs170");setTimeout(()=>a.classList.remove("hs170"),e.fit===2?120:70);if(f){f.classList.remove("crflash");void f.offsetWidth;f.classList.add("crflash")}}\n  if(e.fit===2){if(!own174d){a.classList.remove("crshake");void a.offsetWidth;a.classList.add("crshake")}try{';
 const EDITS = [[J1, J1N], [J2, J2N]];
 const R = 'html body:not(#z174d):not(#y174d) #cr170root';
 const CSS = `<style id="un174d">
-/* un174d: transitions, the fight wipe, hit feel and the catch card (tokens from un174a, with fallbacks) */
+/* transitions, the fight wipe, hit feel and the catch card */
 html body:not(#z174d) #view.vin{animation:none}
 #wp174d{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none;image-rendering:pixelated;display:none}
 ${R} .crfoespr{position:relative}

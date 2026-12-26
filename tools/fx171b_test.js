@@ -29,7 +29,13 @@ const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) +
   const file = process.argv[2] && path.resolve(process.argv[2]);
   if (!file) return done();
   const html = fs.readFileSync(file, 'utf8'), n = t => html.split(t).length - 1;
-  check('P1 the built page carries fx171b once, every edit landed once', n('<script id="fx171b_rt">') === 1 && n(fx.MARK) === 1 && n('<style id="fx171b">') === 1 && fx.EDITS.every(e => n(e[1]) === 1 && n(e[0]) === (e[1].includes(e[0]) ? 1 : 0)));
+  /* zz180scrub strips every comment from the shipped page, so an edit (or anchor) that carried a comment is counted in the same
+     stripped form, with zz180scrub's own lexer */
+  const sc180 = (() => { try { return require('./zz180scrub.js') } catch (e) { return null } })();
+  const scrub180 = t => { if (!sc180) return t; try { return sc180.rewrite(sc180.stripJS(t, {}), { rw: 0 }) } catch (e) { return t } };
+  const ns = t => { const s = scrub180(t); return s === t ? n(t) : n(t) + n(s) };
+  const p1bad = fx.EDITS.map((e, i) => [i, ns(e[1]), ns(e[0]), e[1].includes(e[0]) ? 1 : 0]).filter(r => r[1] !== 1 || r[2] !== r[3]);
+  check('P1 the built page carries fx171b once, every edit landed once', n('<script id="fx171b_rt">') === 1 && n(fx.MARK) === 1 && n('<style id="fx171b">') === 1 && !p1bad.length, p1bad.length ? p1bad : undefined);
   check('L1 the llamada scene says «Una llamada de la señorita Rina» and «Es la señorita Rina» (no «de Señorita Rina» / «Es Señorita Rina» left)', n('title:"Una llamada de la señorita Rina"') === 1 && n('Una llamada de Señorita Rina') === 0 && n('Es Señorita Rina') === 0 && n('Es la señorita Rina. Conteste, pues.') === 2);
   const inv = (html.match(/llamada:\{npc:"lee",theme:"family",title:"[^"]*",invite:"([^"]*)"/) || [])[1];
   check('L2 fx164d\'s re-voiced invite is still keyed to the scene\'s invite text', !!inv && html.includes('"' + inv + '":["'), inv);

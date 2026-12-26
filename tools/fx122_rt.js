@@ -21,7 +21,7 @@ const RK=[
  ["Costeño adoptivo","Adopted costeño",600,"Sigues el habla rápida de la costa, sin eses, y pillas los chistes.","You follow fast coastal speech and get the jokes."],
  ["Mamador de gallo","Banter pro",750,"Te mamas gallo de vuelta e improvisas.","You tease back and improvise."],
  ["Hijo de La Heroica","Child of La Heroica",900,"Charlas sin guion con costeños, rolos y paisas.","Unscripted talk with coastal, Bogotá and Paisa speakers."]];
-const BOSS=["","El tinto del aeropuerto","Bazurto sin subtítulos","El almuerzo de Rina","El sancocho del domingo","Dominó en la terraza con Baye","El brindis","La llamada de la abuela"];
+const BOSS=["","El tinto del aeropuerto","Bazurto sin subtítulos","El almuerzo de Rina","El sancocho del domingo","Dominó por videollamada con Baye","El brindis","La llamada de la abuela"];
 const PL=[["oido","Oído","Ear",250,"🎧",120,"Entender de oído, sin texto","Understanding by ear, no text"],
  ["reflejo","Reflejo","Reflex",250,"⚡",150,"Frases que te salen al instante y se quedan","Phrases that come instantly and stick"],
  ["flujo","Soltura","Flow",200,"🗣",50,"Decirlo tú, en voz alta y de memoria","Saying it yourself, aloud, from memory"],

@@ -1,16 +1,10 @@
-/* fx152play (s152, Phase 2 plan items 2.6 and 2.7 + a pad bug). A late step: runs after fx150safe.
-   2.6 Las Tierras order: the baked rk72 (tools/../cur/tierras68_rt.js line 133) ranked due 0, unseen 1, seen 2. Now: due 0, unseen lines whose words are
-       >= 70% known 1, the other unseen lines 2 (closest to known first), seen 3. «Known» = the words of the phrases La Campaña has met
-       (HZcampana124.words() returns an ARRAY OF SPANISH PHRASES, not an object keyed by word; this step tokenizes them). window.HZwk152(line) = known share 0..1.
-   2.7 English: one 4-value row (Siempre / Auto / Al mantener Y / Nunca) replaces the «Ayuda en inglés» row and the 3-button «Inglés · English» row.
-         Siempre = hz_en72 siempre + prog.en on; Auto = siempre + auto; Al mantener Y = mantener + off; Nunca = nunca + off. Saved values keep their meaning.
-       HP: st.hp is clamped to maxHP() before updHud / renderBattle / renderMenu draw (the boot clamp ran once). The «Vida máx. 27 ▶ 30» toast already exists (s133).
-       Scene money: the scene result line says «+12 COP» (HUD and shops keep $).
-       Pad: option chips show the face-button glyph (A B X Y, or ✕ ○ □ △ on a PlayStation pad) in place of the digit while body[data-input=pad]; Tierras intro says LB.
-       Director: no 🎙 row and no say-aloud counter exist any more (verified); nothing changed.
-   Bug: the D-pad stalled at «Otro» (tipNext) on the long Status screen. Closed <details> content keeps a layout box (content-visibility:hidden), so the pad runtime's vis()
-       counted controls inside closed sections as visible, focused one it could not focus, and never scrolled. vis() now ignores controls inside a closed <details>
-       (a closed section's own <summary> still counts).
+/* fx152play: late step after fx150safe.
+   Las Tierras order: due lines first, then unseen lines whose words are mostly known (window.HZwk152(line) = known share 0..1), then the
+       other unseen lines (closest to known first), seen lines last. «Known» = the words of the phrases La Campaña has met.
+   English: one 4-value row (Siempre / Auto / Al mantener Y / Nunca) replaces the two older English rows; saved values keep their meaning.
+   Vida: st.hp is clamped to maxHP() before the HUD, a fight or the menu draws. Scene money reads «+12 COP».
+   Pad: option chips show the face-button glyph in place of the digit; the Tierras intro says LB.
+   Focus: the pad runtime ignores controls inside a closed <details> (its <summary> still counts), so the D-pad no longer stalls.
    Usage: node tools/fx152play.js [page.html] */
 const fs = require('fs'), path = require('path');
 const MARK = 'name="fx152play"';
@@ -88,7 +82,7 @@ function patch(html) {
   try { new Function(RT) } catch (e) { throw new Error('fx152play: runtime does not parse: ' + e.message) }
   for (const k in ANCHORS) html = html.split(ANCHORS[k]).join(NEW[k]);
   const i = html.lastIndexOf('</body>'); if (i < 0) throw new Error('fx152play: no </body>');
-  const add = '<meta ' + MARK + ' content="s152"><style id="fx152play">' + CSS + '</style><script id="fx152play-rt">' + RT + '</script>';
+  const add = '<meta ' + MARK + ' content="applied"><style id="fx152play">' + CSS + '</style><script id="fx152play-rt">' + RT + '</script>';
   return html.slice(0, i) + add + html.slice(i);
 }
 module.exports = { patch, ANCHORS, NEW, RT };

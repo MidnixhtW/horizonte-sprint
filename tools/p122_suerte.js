@@ -110,18 +110,18 @@ function chVerifyView(){const w=numES(CH.n);suPlay("Anoto el "+w);
     const r=chBuy(CH.n);CH={step:"bought",ok,r,n:CH.n};chBoughtView()})}
 function chBoughtView(){const r=CH.r,w=numES(CH.n);
   suFrame("🎟 El chance",`<div class="lbl">${CH.ok?"¡Eso es!":"Casi: así se escribe"}</div><p>Tu chance: <b>${dg(CH.n)}</b> = ${suE(w)}.</p>
-   <div class="small muted">${r.ok?(r.free?"Gratis hoy. ":"Costó $"+r.cost+". ")+"¡Ahora el sorteo!":"No se pudo comprar ("+r.err+")."}</div><button class="btn gold wide" id="suOk">${r.ok?"🎰 ¡Al sorteo!":"Listo"}</button>`,suHome);
+   <div class="small muted">${r.ok?(r.free?"Gratis hoy. ":"Costó $"+r.cost+". ")+"¡Ahora el sorteo!":"No se pudo comprar ("+r.err+")."}</div><button class="btn gold wide" id="suOk">${r.ok?'Al sorteo <kbd class="key174b">A</kbd>':"Listo"}</button>`,suHome);
   const b=view.querySelector&&view.querySelector("#suOk");if(b)b.onclick=()=>{const pend=chPending();if(r.ok&&pend.length){CH={step:"draw",tk:pend[pend.length-1],picked:null};return chDrawView()}CH=null;suHome()}}
 function chDrawView(){const tk=CH.tk;
   if(!CH.res){const r=chSettle(tk);CH.res=r;CH.opts=shuf([r.win,...chVerify(r.win).filter(x=>x!==r.win)]).slice(0,3);if(!CH.opts.includes(r.win))CH.opts[0]=r.win;CH.opts=shuf(CH.opts)}
   const r=CH.res,w=numES(r.win),line="¡Cayó el "+w+"!";suPlay(line);
-  suFrame("🎟 El chance",`<div class="lbl">Sorteo del chance 🎰</div><p>El lotero grita: «<b>${suE(line)}</b>»</p><div class="small muted">Which number fell? Pick the digits.</div>
+  suFrame("🎟 El chance",`<div class="lbl">Sorteo del chance</div><p>El lotero grita: «<b>${suE(line)}</b>»</p><div class="small muted">Which number fell? Pick the digits.</div>
    <div class="opts">${CH.opts.map((n,i)=>suOpt(i,dg(n))).join("")}</div>`,suHome);
   suBindOpts(CH.opts.length,i=>{suAns("cayo:"+r.win,CH.opts[i]===r.win,CH.opts.length,"oido",line);CH.step="res";CH.hit=CH.opts[i]===r.win;chResView()})}
 function chResView(){const r=CH.res,t=CH.tk;let head,en;
-  if(r.jackpot){head="🎰 ¡PREMIO MAYOR!";en="Both digits!"}else if(r.match){head="¡Acertaste un número!";en="One digit matched."}else{head="Esta vez no cayó";en="No match this time."}
+  if(r.jackpot){head="¡PREMIO MAYOR!";en="Both digits!"}else if(r.match){head="¡Acertaste un número!";en="One digit matched."}else{head="Esta vez no cayó";en="No match this time."}
   const from=cash()-r.coins;
-  suFrame("🎟 El chance",`${r.jackpot?'<div class="su123-banner">🎰 ¡PREMIO MAYOR! 🎰</div>':""}<div class="lbl">${head}</div>
+  suFrame("🎟 El chance",`${r.jackpot?'<div class="su123-banner">¡PREMIO MAYOR!</div>':""}<div class="lbl">${head}</div>
    <p>Tu número: <b>${dg(t.n)}</b> · Cayó el <b>${dg(r.win)}</b> (${suE(numES(r.win))}).</p><div class="small muted">${en}${CH.hit?"":" · Cayó el "+suE(numES(r.win))+": así se lee."}</div>
    ${r.coins?`<p class="pix" style="font-size:15px">+$${r.coins} → $<span id="su123coins">${cash()}</span></p>`:""}
    <button class="btn gold wide" id="suOk">Seguir</button>`,suHome);
@@ -168,7 +168,7 @@ function scMeaningView(){const c=SC,W=c.word;
   suBindOpts(c.opts.length,i=>{const ok=c.opts[i]===W;suAns("scr:"+W.w,ok,c.opts.length,"reflejo",W.w);c.ok=ok;c.paid=scPay(c);c.step="done";scratchView()})}
 function scDoneView(){const c=SC;let body;
   if(c.win){const p=PRIZE[c.prize],from=cash()-c.paid;
-    body=`${c.prize==="grande"?'<div class="su123-banner">🎰 ¡PREMIO MAYOR! 🎰</div>':""}<div class="lbl">¡Ganaste ${p.n}!</div>
+    body=`${c.prize==="grande"?'<div class="su123-banner">¡PREMIO MAYOR!</div>':""}<div class="lbl">¡Ganaste ${p.n}!</div>
      <p>${c.ok?"¡Bien! ":"Así se dice: "}<b>${c.word.w}</b> = ${suE(c.word.d.toLowerCase())}.</p><p class="pix" style="font-size:15px">+$${c.paid} → $<span id="su123coins">${cash()}</span></p>`}
   else body=`<div class="lbl">Esta vez no hubo tres iguales</div><p>Seis palabras distintas: ${c.cells.map(x=>x.e+" "+x.w).join(" · ")}.</p><div class="small muted">No win this time. The next card is a fresh draw.</div>`;
   suFrame("🪙 Raspa y gana",body+`<button class="btn gold wide" id="suOk">Seguir</button>`,scratchHome);
@@ -177,14 +177,14 @@ function scDoneView(){const c=SC;let body;
 
 /* ================= 🁫 DOMINÓ CON APUESTA ================= */
 const TAUNTS=[
- {t:"Mijo, hoy te voy a dejar sin fichas.",c:["¡Eso lo veremos, Baye!","Gracias, qué rico el almuerzo.","No, el bus ya pasó."],why:"Baye presume que va a ganar; respondes con humor."},
+ {t:"Mijo, hoy te voy a dejar sin fichas.",c:["¡Eso lo veremos, Baye!","Hoy hace mucho calor.","No, el bus ya pasó."],why:"Baye presume que va a ganar; respondes con humor."},
  {t:"Ese doble seis es mío, ¿oíste?",c:["Tranquilo, el seis es suyo… por ahora.","Sí, mañana voy a la playa.","El agua está muy fría."],why:"Baye reclama una ficha; le sigues el juego."},
  {t:"Juegas más lento que una tortuga en Bocagrande.",c:["Es que estoy pensando, Baye, no me apure.","Me gusta mucho el mango.","Son las cinco de la tarde."],why:"Se burla de que juegas despacio."},
  {t:"¿Vas a jugar o vas a mirar las fichas?",c:["¡Ya juego, ya juego, no me afane!","Compré tres arepas.","Está lloviendo afuera."],why:"Baye te pide que juegues ya."},
  {t:"Con esa cara de susto, ya perdiste.",c:["¿Susto yo? Mírese usted, Baye.","Queda a dos cuadras de aquí.","Mi mamá está bien, gracias."],why:"Dice que tienes miedo; respondes con picardía."},
  {t:"Ajá, ¿y esa jugada quién te la enseñó?",c:["Me la enseñó el mejor: yo mismo.","Dos mil pesos, por favor.","Hasta luego, buenas noches."],why:"Pregunta quién te enseñó; respondes con orgullo."},
  {t:"Dime la verdad, ¿tú sí sabes jugar dominó?",c:["Un poquito, pero hoy le gano.","Es muy lejos de aquí.","Tengo mucha sed."],why:"Baye duda de ti; contestas con confianza."},
- {t:"Si pierdes, hoy te toca lavar los platos.",c:["Hecho, pero si gano los lava usted.","El gallo canta temprano.","Vamos a la plaza."],why:"Es una apuesta de la casa: aceptas el reto."},
+ {t:"Si pierdes, hoy te toca lavar los platos.",c:["Hecho, pero si gano los lava usted.","El gallo canta temprano.","Vamos a la plaza."],why:"Baye te propone una apuesta en broma: aceptas el reto."},
  {t:"¡Capicúa! Mijo, cerré por los dos lados.",c:["¡Ay, Baye, qué suerte la suya!","Voy a comprar pan en la tienda.","Mi cuarto queda arriba."],why:"«Capicúa»: la última ficha cierra el juego por las dos puntas. Le reconoces la jugada a Baye."},
  {t:"¡Se trancó! Nadie puede jugar, a contar puntos.",c:["Bueno, contemos. ¡A ver quién tiene menos!","Me gusta el jugo de mango.","El bus sale a las ocho."],why:"«Se trancó»: el juego se bloquea y gana quien tenga menos puntos en la mano."}];
 function dmStart(tier){const stake=DM_TIERS[tier]||0;if(stake>cash())return{err:"cash"};if(stake)suCash(-stake);
@@ -197,14 +197,14 @@ function dmReply(g,idx){const x=g.q[g.t],ok=idx===x.ok;   /* the tile roll never
 function dmEnd(g){const win=g.me>g.baye,d=S();if(win&&g.stake)suCash(g.stake*2);d.dmN++;if(win)d.dmW++;d.dmNet+=win?g.stake:-g.stake;
   if(win&&g.stake>d.best)d.best=g.stake;suSave();return{win,delta:win?g.stake:-g.stake}}
 let DM=null;
-function dominoHome(){suFrame("🁫 Dominó con apuesta",`<div class="lbl">🁫 En la terraza con Baye</div><p>«Ven, mijo, juguemos una partida. ¿Cuánto apuestas?»</p><div class="small muted">Dominoes with Baye: answer his taunts (in usted). Tiles are pure luck; betting is your choice only.</div>
+function dominoHome(){suFrame("🁫 Dominó con apuesta",`<div class="lbl">📱 Dominó por videollamada con Baye</div><p>«Ven, mijo, juguemos una partida. ¿Cuánto apuestas?»</p><div class="small muted">Dominoes with Baye: answer his taunts (in usted). Tiles are pure luck; betting is your choice only.</div>
    <div class="opts">${DM_TIERS.map((s,i)=>`<button class="opt" data-t="${i}"${s>cash()?" disabled":""}><span class="k">${KEYS[i].toUpperCase()}</span><span class="c108">${s?"Apuesta "+i+": $"+s:"Amistoso: sin monedas"}</span></button>`).join("")}</div>
    <div class="small muted hz-nogl">Gana quien junte ${DM_WIN} fichas de ${DM_TURNS}. Cada ficha es pura suerte (50/50), aciertes o no: ${pct(dmP())} de ganar la partida.</div>`,suHome);
   suBindOpts(DM_TIERS.length,i=>{if(DM_TIERS[i]>cash())return;const g=dmStart(i);if(g.err)return;DM=g;dominoView()})}
 function dmP(){const p=DM_TILE,C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r};let s=0;for(let k=DM_WIN;k<=DM_TURNS;k++)s+=C(DM_TURNS,k)*p**k*(1-p)**(DM_TURNS-k);return s}
 function dominoView(){const g=DM;if(g.done)return dmEndView();const x=g.q[g.t];
   suFrame("🁫 Dominó con apuesta",`<div class="lbl">Turno ${g.t+1}/${DM_TURNS} · Tú ${g.me} 🁫 Baye ${g.baye}${g.stake?" · apuesta $"+g.stake:""}</div>
-   <p>👴 Baye: «<b>${suE(x.t)}</b>»</p><div class="small muted">Baye is teasing you. Pick your reply.</div><div class="opts">${x.c.map((c,i)=>suOpt(i,c)).join("")}</div>`,dominoHome);
+   <p>📱 Baye: «<b>${suE(x.t)}</b>»</p><div class="small muted">Baye is teasing you. Pick your reply.</div><div class="opts">${x.c.map((c,i)=>suOpt(i,c)).join("")}</div>`,dominoHome);
   suBindOpts(3,i=>{const r=dmReply(g,i);suAns("dom:"+x.i,r.ok,3,"reflejo",x.t);DM.last={r,x,pick:x.c[i]};dmTurnView()})}
 function dmTurnView(){const L=DM.last,r=L.r;
   suFrame("🁫 Dominó con apuesta",`<div class="lbl">${r.ok?"¡Buena respuesta!":"Casi"}</div><p>${r.tile==="me"?"🁫 Tú juegas una ficha.":"🁫 Baye juega una ficha."}</p>
@@ -213,7 +213,7 @@ function dmTurnView(){const L=DM.last,r=L.r;
   const b=view.querySelector&&view.querySelector("#suOk");if(b)b.onclick=()=>{DM.done?dmEndView():dominoView()}}
 function dmEndView(){const g=DM;if(!g.res)g.res=dmEnd(g);const r=g.res,from=cash()-(r.win?g.stake*2:0);
   suFrame("🁫 Dominó con apuesta",`<div class="lbl">${r.win?"¡Ganaste la partida!":"Ganó Baye esta vez"}</div><p>Tú ${g.me} · Baye ${g.baye}</p>
-   <p>👴 Baye: «${r.win?"¡Ay, mijo, eso fue pura suerte!":"Ja, ¡te dije, mijo, te dije!"}»</p>
+   <p>📱 Baye: «${r.win?"¡Ay, mijo, eso fue pura suerte!":"Ja, ¡te dije, mijo, te dije!"}»</p>
    ${g.stake?`<p class="pix" style="font-size:15px">${r.win?"+$"+g.stake:"-$"+g.stake} → $<span id="su123coins">${cash()}</span></p>`:'<div class="small muted">Amistoso: no se movieron monedas.</div>'}
    <button class="btn gold wide" id="suOk">Otra partida</button>`,suHome);
   if(r.win){try{sfx.ok(1)}catch(_){}if(g.stake)suRoll("su123coins",from,cash())}

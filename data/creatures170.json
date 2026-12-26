@@ -1,6 +1,5 @@
 {
  "v": 1,
- "_note": "cr170a phase 1 (s170). Brief: out/briefs/creature170.md. Only species with live:true appear in phase 1. Duendes keep their SPECIES name in sp (old sprite, RAR row, SKILL, fx126c twist). New Spanish lines (invite replies, El Pelao, Seño Yolanda) need the costeno-advisor before ship; lines with no recorded clip show as text only.",
  "types": [
   "respeto",
   "millave",
@@ -767,54 +766,6 @@
    ]
   }
  },
- "combos": [
-  {
-   "id": "cadena",
-   "es": "Cadena",
-   "en": "Chain",
-   "when": "3 right in a row by 3 different teammates",
-   "do": "overdrive_full",
-   "live": false,
-   "note": "s172: one partner, no in-fight swaps"
-  },
-  {
-   "id": "parche",
-   "es": "Mismo parche",
-   "en": "Same crew",
-   "when": "2 right in a row by same-type teammates",
-   "do": "escudo+1",
-   "live": false,
-   "note": "s172: one partner, no in-fight swaps"
-  },
-  {
-   "id": "picardia",
-   "es": "Picardía",
-   "when": "animal right -> relevo to duende",
-   "do": "cancel_foe_truco",
-   "live": false
-  },
-  {
-   "id": "leyenda",
-   "es": "Leyenda",
-   "when": "duende right -> relevo to espiritu",
-   "do": "next_hit_x2",
-   "live": false
-  },
-  {
-   "id": "bendicion",
-   "es": "Bendición",
-   "when": "fe right -> relevo to casa",
-   "do": "heal_8",
-   "live": false
-  },
-  {
-   "id": "fusion",
-   "es": "Fusión",
-   "when": "palabra + partner on team",
-   "do": "combined_move_x2_once",
-   "live": false
-  }
- ],
  "fusions": [
   {
    "a": "quiero",
@@ -842,7 +793,6 @@
   }
  ],
  "v170": {
-  "_note": "lines with no clip in the voice map: the code plays audio/v170/<file> when it exists, else shows the text. List: out/ov169/cr170a_voice.md",
   "¡Ey, gringo! ¿Peleamos o qué?": "pelao_intro.mp3",
   "¡Erda, me ganaste!": "pelao_win.mp3",
   "La próxima te gano yo.": "pelao_lose.mp3",
@@ -927,7 +877,6 @@
    "Hear it again"
   ]
  },
- "_kit_note": "s172 one partner: each creature has a kit. trait = passive (racha, coraza, picante, pegajoso, terco, curita); fx = what its Firma does (od, tan, pic, pierce, heal). Firma opens at form 2 (x2 damage, once a fight); form 3 makes it Súper (x2.5, twice a fight). tier_pow: damage by rarity (C < U < R < E < L).",
  "tier_pow": {
   "C": 1,
   "U": 1.1,
@@ -1043,6 +992,5 @@
     "Blessing: x2 damage, heals 6"
    ]
   }
- },
- "_label_note": "s172: the partner is «Tu llave» (Your buddy); the social type id millave is labelled «Parche» (Crew). Ids unchanged for saves."
+ }
 }

@@ -1,15 +1,11 @@
-/* ---------- p122 Método Parche: 🔍 Detective de patrones (id "det", prefix "dt:") ----------
+/* ---------- 🔍 Detective de patrones (id "det", prefix "dt:") ----------
    Spot a pattern across three real voiced lines, predict a fourth, and the rule is the reward.
    Case files are built at load from VMAP keys with regex families; a family needs >= 4 voiced
    lines and one authored prediction target, or it is dropped. Cases unlock in order; solved
    cases come back on later days as one-question "re-open the case" checks (kind "cold"). */
 (function(){
 "use strict";
-/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
-   With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
-   keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
-   control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
-   A visible [data-nopadx] leaves X to the router (La Campaña: X = «🧭 Vamos (X)» through HZx). */
+/* shared pad layer (installed once): pad glyphs show, key letters hide; X / Y / LB / RB press the visible [data-padx|pady|padlb|padrb] */
 (function(){try{if(window.HZp130pad)return;window.HZp130pad=1;
  const R="#bc-root,#cpRoot,#sr122,#dt-root,#dj122,#gn123,#hk-root,.su123,#pcRoot";
  try{const s=document.createElement("style");s.id="p130css";
@@ -35,7 +31,6 @@ const DT_GL={ /* English gists for clue lines (shown small, under the Spanish) *
 "¡Buenas! ¿Qué le provoca?":"Hi! What are you in the mood for?",
 "¿Y qué les provoca?":"And what would you two like?",
 "¡Tinto, tinto! ¿Le provoca un tintico, mi amor?":"Coffee, coffee! Fancy a little coffee, dear?",
-"Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?":"I'll take you fishing in Bocachica anytime. Feel like it?",
 "Nos provocan dos limonadas de coco bien frías.":"We're craving two ice-cold coconut lemonades.",
 "¡Claro que me provoca! Avíseme cuando vaya y me apunto.":"Of course I'm up for it! Tell me when you go and I'm in.",
 "Sí, ¿dónde queda la playa?":"Yes, where's the beach?",
@@ -111,11 +106,11 @@ const DT_FAM=[
   t:{"Nos provocan dos limonadas de coco bien frías.":{sit:"The waiter asks what you two want. You're both craving coconut lemonade.",miss:["Provocamos dos limonadas de coco bien frías.","Nosotros provoca dos limonadas de coco bien frías."],why:"«Provocamos» would mean WE tempt the lemonades. The drinks tempt you: «nos provocan»."},
      "¡Claro que me provoca! Avíseme cuando vaya y me apunto.":{sit:"A friend invites you fishing. You're totally up for it.",miss:["¡Claro que provoco! Avíseme cuando vaya y me apunto.","¡Claro que yo provoca! Avíseme cuando vaya y me apunto."],why:"The plan tempts YOU: «me provoca». «Provoco» means you're the one tempting."}}},
  {id:"queda",es:"¿Dónde queda…?",pillar:"reflejo",L:1,re:/d[oó]nde queda|\bqueda (?:cerc|cerqu|lej|ah[ií]|all[aá]|aqu[ií])/i,hl:/(?:[Dd][oó]nde )?queda(?: cerquita)?/g,
-  trick:"Places don't just “are” — they <b>quedan</b>. <b>¿Dónde queda el baño?</b> = where is the bathroom (located)? The answer uses it too: <b>queda cerquita</b>.",
+  trick:"Places don't just “are”: they <b>quedan</b>. <b>¿Dónde queda el baño?</b> = where is the bathroom (located)? The answer uses it too: <b>queda cerquita</b>.",
   t:{"Listo, aquí tiene. ¿Y dónde queda el baño?":{sit:"You pay at the stall, then you really need the bathroom.",miss:["Listo, aquí tiene. ¿Y cuándo queda el baño?","Listo, aquí tiene. ¿Y qué queda el baño?"],why:"«¿Cuándo?» asks when, and «¿qué?» asks what. For where a place is: «¿dónde queda?» (Colombians also say «¿dónde es el baño?»)."},
      "Sí, ¿dónde queda la playa?":{sit:"A guide pitches a tour. You only want to know where the beach is.",miss:["Sí, ¿cómo queda la playa?","Sí, ¿cuándo queda la playa?"],why:"Location of a place = «¿dónde queda…?». «¿Cómo?» is how, «¿cuándo?» is when."}}},
  {id:"pena",pre:["Qué pena con usted, señor, me equivoqué. ¿Me lleva a Manga? Le pago la diferencia.","¿Perdón? No entendí.","Disculpe, ¿cómo dice?"],es:"Qué pena…",pillar:"calle",L:1,re:/qu[eé] pena|^disculpe\b|^¿?perd[oó]n\b/i,hl:/[Qq]u[eé] pena(?: con usted)?|[Dd]isculpe|[Pp]erd[oó]n/g,
-  trick:"Colombians rarely say “lo siento” for small slips. They say <b>Qué pena</b> (“how embarrassing”) — <b>Qué pena con usted</b> for extra polite. <b>Disculpe / Perdón</b> to get attention.",
+  trick:"Colombians rarely say “lo siento” for small slips. They say <b>Qué pena</b> (“how embarrassing”), or <b>Qué pena con usted</b> to be extra polite. <b>Disculpe / Perdón</b> to get attention.",
   t:{"Uy, qué pena, se me olvidó la plata.":{sit:"You reach for your wallet at the stall... it isn't there. Apologize.",miss:["Uy, qué penas, se me olvidó la plata.","Uy, qué pan, se me olvidó la plata."],why:"It's a fixed phrase: «qué pena», always singular."},
      "Qué pena, no le entendí. ¿Me repite más despacio?":{sit:"You missed what the vendor said. Say sorry and ask again.",miss:["Qué penas, no le entendí. ¿Me repite más despacio?","Qué pan, no le entendí. ¿Me repite más despacio?"],why:"«Qué pena» is the frozen sorry. «Qué pan» is “what bread”."}}},
  {id:"dim",pre:["¡Arepa de huevo calientica! ¿Cuántas le doy?","¡Tinto, tinto! ¿Le provoca un tintico, mi amor?","¿No? Mire estos mangos, mi amor, bien dulcecitos. ¿Le doy?"],es:"-ito / -ico",pillar:"reflejo",L:2,re:/\b(?:poquit|picantic|calientic|dulcecit|cerquit|velit|fresquecit|exactic|rapidit|tintic|lechit|ratic|ahorit|chiquit|igualit|todit|cafecit|despacit|suavecit|juntic|mijit)[oa]s?\b/i,
@@ -132,7 +127,7 @@ const DT_FAM=[
   t:{"Me voy a quedar dos semanas.":{sit:"At immigration they ask how long you're staying. Two weeks.",miss:["Me voy quedar dos semanas.","Me voy a quedo dos semanas."],why:"You need the little «a», and the verb stays as-is: «voy a quedar»."},
      "Entonces voy a pedir doce deseos.":{sit:"New Year's Eve: twelve grapes, twelve wishes. Say your plan.",miss:["Entonces voy pedir doce deseos.","Entonces voy a pido doce deseos."],why:"«voy a» + the untouched verb: «voy a pedir»."}}},
  {id:"cuanto",es:"¿Cuánto vale?",pillar:"reflejo",L:1,re:/¿cu[aá]nto(?: (?:vale|es|cuesta|son))?(?:\?| es lo menos)|\.\s*¿Cu[aá]nto\?/i,hl:/¿?[Cc]u[aá]nto(?: (?:vale|es|cuesta|son))?/g,
-  trick:"Price check: <b>¿Cuánto vale?</b> or <b>¿Cuánto es?</b> — <b>cuánto</b> = how much. <b>Cómo</b> = how, which gets you a description, not a price.",
+  trick:"Price check: <b>¿Cuánto vale?</b> or <b>¿Cuánto es?</b>: <b>cuánto</b> = how much. <b>Cómo</b> = how, which gets you a description, not a price.",
   t:{"Sin azúcar, por favor. ¿Cuánto vale?":{sit:"The coffee seller asks how you take it. Black, and what's the price?",miss:["Sin azúcar, por favor. ¿Cómo vale?","Sin azúcar, por favor. ¿Cuánto vales?"],why:"«¿Cuánto vales?» asks how much HE is worth. The price: «¿cuánto vale?»."},
      "Dos, por favor. ¿Cuánto es?":{sit:"You order two arepas. Ask for the total.",miss:["Dos, por favor. ¿Cómo es?","Dos, por favor. ¿Cuánto eres?"],why:"«¿Cómo es?» = what's it like. The total: «¿cuánto es?»."}}},
  {id:"usted",pre:["Siga derecho tres cuadras y luego a la izquierda.","Sí, mijo, ahí guardaban de todo. Venga, le muestro.","Claro que sí. Pase con calma, que aquí nadie tiene prisa."],es:"¡Mire! ¡Venga!",pillar:"calle",L:2,re:/(?:^|[¡¿.!?,]\s*)(?:Mire|Venga|Pase(?! lo que)|Siga|Vuelva|Quédese|Hágale|Disculpe|Dígale|Avíseme|Siéntese|Espere|Oiga)\b/i,
@@ -168,7 +163,10 @@ function hilite(t,re){const r=new RegExp(re.source,re.flags.includes("g")?re.fla
 
 /* ---------- build the case files from VMAP ---------- */
 let CASES=null;
-function build(){const keys=Object.keys(V()).map(k=>k.trim());const out=[];
+/* clips that never join a case file: Baye's own words place him in person (he is only ever on a call), so the clip waits for a re-record */
+const DT_NO=["Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?","¿Quieres una cerveza bien fría?","Cuando yo era joven, Cartagena era muy diferente.",
+ "Bienvenido. Siéntate, que el dominó no se juega solo.","¿Qué quieres comer? Aquí hay de todo."];
+function build(){const keys=Object.keys(V()).map(k=>k.trim()).filter(k=>DT_NO.indexOf(k)<0);const out=[];
   DT_FAM.forEach(f=>{const lines=[...new Set(keys.filter(k=>f.re.test(k)))];
     const targets=Object.keys(f.t).filter(k=>lines.includes(k));if(!targets.length)return;
     const main=targets[0];const pool=lines.filter(k=>k!==main);
@@ -202,7 +200,7 @@ function board(){const d=S(),cs=cases(),due=coldDue();
   const nx=cs.find(c=>state(c)==="open");
   if(nx)h+=`<button class="btn ${due.length?"":"gold"} wide" id="dtNext" data-myv="1">🔍 Caso #${String(nx.no).padStart(2,"0")}: «${E(nx.es)}»<div class="small hz-nogl" style="opacity:.8">Open the next case file</div></button>`;
   h+=`<div class="stack">`+cs.map(c=>{const s=state(c);return `<button class="btn wide dt-file" data-dt="${c.id}" data-myv="1" ${s==="locked"?"disabled":""}><span>${s==="solved"?"✅":s==="open"?"📁":"🔒"} Caso #${String(c.no).padStart(2,"0")} · ${s==="locked"?"???":"«"+E(c.es)+"»"}</span><span class="small muted">${s==="solved"?"Resuelto":s==="open"?"Abierto":"Cerrado"}</span></button>`}).join("")+`</div>`;
-  h+=`<div class="small muted hz-nogl">${Object.keys(d.solved).length}/${cs.length} solved · the next case unlocks when you crack this one</div></div></div>`;
+  h+=`<div class="small muted hz-nogl">${Object.keys(d.solved).length}/${cs.length} resueltos · resuelve este y se abre el siguiente<span class="en154">Solve this one and the next case opens</span></div></div></div>`;
   view.innerHTML=h;
   view.querySelector("#dtBack").onclick=goHub;
   const n=view.querySelector("#dtNext");if(n)n.onclick=()=>openCase(nx.id);
@@ -267,7 +265,7 @@ function pick(o,os){if(PH!=="predict")return;const c=CUR,ms=Date.now()-T0,ok=!!o
   PICK=o;PH="reveal";caseView();
   setTimeout(()=>{try{HZplaySeq([line])}catch(_){}},150)}
 
-/* ---------- keys (s130): Escape goes back (B sends it when ◀ Volver is scrolled away), a/b/c answer ---------- */
+/* ---------- keys: Escape goes back (B sends it when ◀ Volver is scrolled away), a/b/c answer ---------- */
 try{document.addEventListener("keydown",e=>{try{if(typeof mode!=="undefined"&&mode!=="screen")return;if(!document.getElementById("dt-root")||e.ctrlKey||e.altKey||e.metaKey)return;
   const k=(e.key||"").toLowerCase();if(k==="escape"){const b=document.getElementById("dtBack");if(b){e.preventDefault();b.click()}return}
   if(PH==="predict"&&k.length===1&&"abc".includes(k)){const b=view.querySelector(`#dt-root [data-o="${"abc".indexOf(k)}"]`);if(b){e.preventDefault();b.click()}}}catch(_){}})}catch(_){}

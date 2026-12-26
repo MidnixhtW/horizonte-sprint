@@ -1,4 +1,4 @@
-/* un174a runtime (s150 un-AI pass, step a: global chrome). See tools/un174a.js.
+/* Global chrome: shared colour tokens and the two embedded faces.
    HZun174a.tok(name) reads a shared --un-* token ("gold" -> "#e6b450"); tok() returns them all, for canvas drawing in un174b/c/d.
    Loads the two faces before the next canvas draw. No timers for the player, no chance, nothing leaves the page. */
 (function(){

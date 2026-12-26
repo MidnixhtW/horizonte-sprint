@@ -1,5 +1,5 @@
-/* fx164b runtime (s164 package B: La Campaña and the action encounters). One shared scope: every top-level name ends in 164b.
-   1. Focus: while a flow screen is open (#view .e108: La Campaña, encounters, bosses) the old ob96 «dead-end fixer» may not add its
+/* La Campaña and the action encounters. One shared scope: every top-level name ends in 164b.
+   1. Focus: while a flow screen is open (#view .e108: La Campaña, encounters, bosses) the dead-end fixer may not add its
       header «Siguiente paso» (a hidden [data-hz-next-fixed] sentinel makes it a no-op); any stray one is removed, and nothing outside the
       step (that button, #hudNext, #obj72) may take the focus from the step. A campaign step left half-way (a stray B, Volver, the world)
       resumes where it was when it is opened again the same session, until it is finished.
@@ -11,17 +11,32 @@
       and a «Le entendí» < 600 ms after the line appears counts as «No le entendí».
    4. 👂 Oído y yo «ajá» drill: each line keyed by its meaning (saludo / ¿y entonces? / te escucho / así es), never by punctuation;
       a line that can't be keyed is dropped.
-   5. Cards with no recording no longer promise «oírla».
+   5. Cards with no recording do not promise «oírla».
    6. Campaign misses: «Casi» only for a near miss (one word, or the same line in the other register), else «Era esta»; plus one short why.
    7. Encounter narration English fades by Parche rank: full at Turista, the first sentence only (rest as a small sub-line) to rank 3,
       then a small sub-line only.
    8. After day 30: «🔁 Semana libre», a repeating cycle of family talks (one per day) + Repaso, and Las Tierras as the post-30 mode.
    9. Facts in the course data: no «¡Eche!» to Tía Tachi; «mijo» glossed «son» everywhere.
-  10. fx163b data: 19C:0 why, 19C:5 (yesterday + hizo), 19C:6 (donde su mamá), 19C:9 señorita Rina tip, 20C:9 por / en la noche note.
-  s167 (Dre round 167, agent d): one gloss for «¡Ajá! ¿Y entonces?»; «e'tá / mi'mo» spelling; the call card only names someone who speaks
-      on the next screen (no card before Día 1 Parte 2's Escucha); «Comida y mesa» is señorita Rina's visit (🏠), also in Semana libre,
-      where Rina / Tachi talks now open the same card; the Semana libre line names Las Tierras in Spanish too. */
+  10. Course data fixes: 19C:0 why, 19C:5 (yesterday + hizo), 19C:6 (donde su mamá), 19C:9 señorita Rina tip, 20C:9 por / en la noche note.
+  11. One gloss for «¡Ajá! ¿Y entonces?»; «e'tá / mi'mo» spelling; the call card only names someone who speaks on the next screen;
+      «Comida y mesa» is señorita Rina's visit (🏠), also in Semana libre. */
 (function(){if(window.HZ164b)return;
+/* 12. Tari says «hermano», never «cuñado»: tools/fx164b.js rewrites these lines in the text, so their old clips (which say «cuñado») must
+      not play under any copy of the old text either. Each key is deleted from the voice map at load; the lines wait for a re-record.
+      «¡Salud, cuñado!» (El brindis) is left to tools/dz172a.js. */
+const MUTE164b=["¿Qué más, cuñado? ¿Vamos por una cerveza?","Oye, cuñado, tu español ya suena costeño. ¡Bacano!",
+  "Trabajo en ciberseguridad, cuñado. Si algún día te hackean, me llamas.","Cuñado, ¿qué haces exactamente en la Fuerza Aérea?",
+  "Cuñado, tú y yo tenemos algo en común: servimos a nuestros países y queremos a la misma persona, mi hermana. Cuenta conmigo siempre.",
+  "¡Eso, cuñado!","¡Bien, cuñado!","¡De una, cuñado!","¿Qué? No, cuñado."];
+/* Fredo's «cuñao» clips (tools/fx164b.js already shows these lines as «hermano»), his «dominó con mi papá» invite (Baye in person) and
+   the novena «en la casa de Tía Tachi» (she lives in Florida): screens built from the voice-map keys themselves (Oído drills, minimal
+   pairs, word lookups) would still show and play them, so their keys go too. */
+const MUTEX164b=["¿Qué más, cuñao? ¿Todo bien?","¡Oye, cuñao! ¿Jugamos fútbol?","Erda, cuñao, ya hablas más costeño que yo. ¿Quién te enseñó?",
+  "¡Quiubo, cuñao! Bienvenido al combo.","Oye, cuñao, ¿jugamos fútbol mañana en la tarde?",
+  "Cuñao, al principio pensé que eras otro gringo más. Pero te esforzaste, aprendiste, y ahora hasta bailas champeta. Para mí ya eres como un hermano.",
+  "Ey, ¿después jugamos dominó con mi papá?","Hoy rezamos la novena en la casa de Tía Tachi. Después hay natilla y buñuelos."];
+const MUTED164b=[];
+try{const V=window.HZvm88;if(V)MUTE164b.concat(MUTEX164b).forEach(t=>{if(Object.prototype.hasOwnProperty.call(V,t)){delete V[t];MUTED164b.push(t)}})}catch(_){}
 const V164b=()=>document.getElementById("view");
 const T164b=()=>window.HZp122_campana_test||null;
 const vis164b=e=>!!(e&&e.getClientRects&&e.getClientRects().length);
@@ -42,7 +57,7 @@ const D1_164b={p1say:["p009","p164a","p087","p011","p010","p001","p003"],p1hear:
 const NEWP164b={id:"p164a",en:"How are you?",es:"¿Cómo estás?",lit:"How you-are?",fn:"greet",who:"any",reg:"tú",day:1,stage:2,freq:"high",note:"Family say it to you the minute you walk in. With elders you answer «Bien, gracias a Dios. ¿Y usted?»."};
 function data164b(){const d=window.HZmi124;if(!d||!d.days||!d.phrases||d.__z164b)return false;
   const r1=d.days[0],P={};d.phrases.forEach(p=>P[p.id]=p);
-  /* only on the known s125 day-1 shape, so a rebuilt course is never rewritten blindly */
+  /* only on the known day-1 shape, so a rebuilt course is never rewritten blindly */
   if(!r1||!Array.isArray(r1.say)||r1.say.join()!=="p001,p002,p003,p004,p006,p007,p113,p480"||!P.p087||!P.p009)return false;
   if(!P.p164a){d.phrases.push(Object.assign({},NEWP164b));P.p164a=d.phrases[d.phrases.length-1]}
   r1.say=D1_164b.p1say.concat(D1_164b.p2say);r1.listen=D1_164b.p1hear.concat(D1_164b.p2hear);r1.new_phrases=r1.say.concat(r1.listen);
@@ -61,7 +76,7 @@ function data164b(){const d=window.HZmi124;if(!d||!d.days||!d.phrases||d.__z164b
   const walk=o=>{if(Array.isArray(o))return o.forEach(walk);if(o&&typeof o==="object"){son(o);Object.keys(o).forEach(k=>{if(o[k]&&typeof o[k]==="object")walk(o[k])})}};
   walk(d.phrases);walk(d.trees);walk(d.stories);
   (d.ear_drills||[]).forEach(e=>{if(e.id==="e13"&&/honey/.test(e.en||""))e.en="son / daughter (warm)"});
-  /* s167 advisor: one gloss for «¡Ajá! ¿Y entonces?» (card and Escucha), and one spelling for the aspirated s (« e'tá », as the Doblaje note) */
+  /* one gloss for «¡Ajá! ¿Y entonces?» (card and Escucha), and one spelling for the aspirated s (« e'tá », as the Doblaje note) */
   if(P.p011&&P.p011.es==="¡Ajá! ¿Y entonces?")P.p011.en="Hey! So, what's up?";
   (d.trees||[]).forEach(t=>(t.questions||[]).forEach(q=>{if(q.es==="¡Ajá! ¿Y entonces? ¿Qué más?")q.en="Hey! So, what's up?"}));
   (d.ear_drills||[]).forEach(e=>{if(e.id==="e01"&&typeof e.hear==="string")e.hear=e.hear.replace("«ehtá», «mihmo», «ehto»","«e'tá», «mi'mo», «e'to»")});
@@ -69,7 +84,7 @@ function data164b(){const d=window.HZmi124;if(!d||!d.days||!d.phrases||d.__z164b
   const n=Object.assign({},d);n.__z164b=1;window.HZmi124=n;return true}
 try{data164b()}catch(e){window.HZ164berr=String(e&&e.stack||e)}
 
-/* ---------- 10: fx163b data errors (after fx163b's own runtime) ---------- */
+/* ---------- 10: course data fixes ---------- */
 const W164b={
  "m:19C:0":{why:"«Espero que su mamá esté orgullosa de nosotros.» = \"I hope her mom is proud of us.\""},
  "m:19C:5":{q:"Say it in Spanish: \"Yesterday her mom made arepas and they were delicious.\"",a:"Ayer su mamá hizo arepas y estaban deliciosas.",
@@ -149,7 +164,7 @@ document.addEventListener("click",e=>{try{const b=e.target&&e.target.closest&&e.
   if(now164b()-opt164b<600){e.preventDefault();e.stopImmediatePropagation();LOG164b.mash++;tip164b(b.closest(".e108"))}}catch(_){}},true);
 function tip164b(root){if(!root||root.querySelector(".mash164b"))return;const d=document.createElement("div");d.className="small mash164b";d.setAttribute("role","status");
   d.innerHTML=`👂 <span lang="es">Escucha primero y luego escoge.</span> <span class="en154">Listen first, then pick.</span>`;const box=root.querySelector(".opts");if(box)box.insertAdjacentElement("beforebegin",d);setTimeout(()=>{try{d.remove()}catch(_){}},2200)}
-/* pad: B = Salir, X = 🔊 in an encounter question (fx160a made B pick option 2 while the header said B = Salir) */
+/* pad: B = Salir, X = 🔊 in an encounter question */
 function face164b(down){const v=V164b();if(!v||!inScreen164b())return false;const root=v.querySelector(".e108");if(!root||root.id==="cpRoot")return false;
   const live=[...root.querySelectorAll("[data-c108]")].some(vis164b);if(!live)return false;
   if(down(1)){const s=[...root.querySelectorAll("[data-back],button")].find(b=>vis164b(b)&&(b.hasAttribute("data-back")||/^\W*(salir|volver)/i.test((b.textContent||"").trim())));if(s){s.click();return true}return false}
@@ -171,7 +186,7 @@ function ajaKey164b(t){const s=NRM164b(t);if(!/\baja\b/.test(s))return -1;
   if(/\baja aja\b/.test(s))return 2;
   if(/\baja\b (asi (mismo|es)|claro|exacto|eso es|si señor|si senor|de una)/.test(s))return 3;
   if(/\b(que mas|hola|buenas|como esta|como estas|primo|prima)\b/.test(s)&&/^\W*aja\b/.test(NRM164b(t)))return 0;
-  if(/^\W*aja\W*$/.test(s)||s==="aja y entonces")return -1;   /* advisor: bare «Ajá... ¿y entonces?» is also the greeting: ambiguous, dropped */
+  if(/^\W*aja\W*$/.test(s)||s==="aja y entonces")return -1;   /* bare «Ajá... ¿y entonces?» is also the greeting: ambiguous, dropped */
   if(/[¿]\s*aj[aá]\s*\?|aj[aá]\s*\?\s*$/i.test(t))return 1;
   if(/^\W*aja\b/.test(s)&&/[¿?]/.test(t)&&/\by (entonces|ahora|que|como)\b/.test(s))return 1;
   return -1}
@@ -234,8 +249,8 @@ function fwToday164b(){const T=T164b(),S=ST164b();let d0=null;try{d0=T.DR(30).do
   return {k,wk:Math.floor(k/7)+1,wd:k%7+1,tid,dn,tt,done:S.fw[t]===tid}}
 let FWact164b=null;
 function fwOpen164b(){const T=T164b();if(!T)return;const f=fwToday164b();FWact164b={dn:f.dn,tid:f.tid,d:day164b()};
-  /* s167: a Semana libre talk led by señorita Rina or Tía Tachi opens the same card as the course: a video call from Florida, or her
-     visit for «Comida y mesa» (it used to open straight at the table, as if she lived in Cartagena) */
+  /* a Semana libre talk led by señorita Rina or Tía Tachi opens the same card as the course: a video call from Florida, or her
+     visit for «Comida y mesa» */
   try{const tr=(window.HZmi124.trees||[]).find(x=>x.id===f.tid),c={};(tr?tr.questions:[]).forEach(q=>c[q.who]=(c[q.who]||0)+1);const mw=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
     if(mw&&CALL164b[mw]){callCard164b(mw,()=>{try{T.openStep(f.dn,"arbol")}catch(_){}},0,visit164b(tr));return}}catch(_){}
   try{T.openStep(f.dn,"arbol")}catch(_){}}
@@ -244,8 +259,8 @@ function home30_164b(root){const T=T164b();if(!T||!done30_164b())return;const CP
   const f=fwToday164b();let due=0;try{due=T.dueIds(6).length}catch(_){}
   const box=document.createElement("div");box.className="win stack hz-nogl";box.id="fw164b";
   box.innerHTML=`<div class="pix" style="font-size:15px">🔁 Semana libre ${f.wk} · día ${f.wd}</div>
-   <div class="small" lang="es">Ya completaste los 30 días. Ahora, cada día una charla con la familia y un repaso corto. Las Tierras son tu próxima aventura. ${f.done?"Hoy ya hablaste: ¡bien!":""}</div>
-   <div class="en154">The 30 days are done. Now: one family talk a day and a short review. Las Tierras is the next adventure.</div>
+   <div class="small" lang="es">Ya hiciste los 30 días. Ahora, cada día: una charla con la familia y un repaso corto. Las Tierras son tu próxima aventura.</div>
+   <div class="en154">30 days done. Now one family talk and a short review a day. Next up: Las Tierras.</div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn gold" id="fwTalk164b">🌳 Charla de hoy: ${E164b(f.tt||"la familia")}${f.done?" ✓":""}</button>
    ${cpS164b().post.length?`<button class="btn" id="fwNew164b">🎯 Frases que faltan (${cpS164b().post.length})</button>`:""}${due?`<button class="btn" id="fwRep164b">🔁 Repaso (${due})</button>`:""}${typeof window.tzOpen==="function"?`<button class="btn" id="fwTz164b">🗺 Las Tierras</button>`:""}</div>`;
   const first=root.querySelector(".win");if(first)first.insertAdjacentElement("beforebegin",box);else root.appendChild(box);
@@ -258,7 +273,7 @@ function fwBetween164b(){const T=T164b();if(!T||!FWact164b)return false;const CP
 try{const st0=window.HZstep;if(st0&&!st0.__z164b){const w=function(){try{if(done30_164b()){const f=fwToday164b();if(!f.done)return {k:"fw164b",es:"🔁 Semana libre: charla de hoy",en:"Free week: today's family talk"}}}catch(_){}return st0.apply(this,arguments)};w.__z164b=1;window.HZstep=w}
   const nx0=window.HZnext;if(nx0&&!nx0.__z164b){const w=function(){try{if(done30_164b()&&!fwToday164b().done&&window.HZcampana124){HZcampana124(30);return}}catch(_){}return nx0.apply(this,arguments)};w.__z164b=1;window.HZnext=w}}catch(_){}
 
-/* ---------- 11: fewer new Campaña phrases when the review pile is high (fx164c HZnewCap164("cp")) ----------
+/* ---------- 12: fewer new Campaña phrases when the review pile is high (HZnewCap164("cp")) ----------
    A day's phrases not yet met are cut to today's budget (cap minus phrases already met today); the rest move to the next day
    (day 30's rest to a pool the Semana libre brings in, a cap at a time). Nothing is skipped and no day is dropped: the course just takes
    more calendar days. Decisions are saved (st.fx164b.cp) and re-applied to the course data on every load. Day 1 is never cut. */
@@ -288,7 +303,7 @@ function sim164b(cap){orig164b();const carry={},out=[];let post=[],total=0;for(l
   return {days:out,post:post.length,total,kept:out.reduce((a,b)=>a+b,0)}}
 function calm164b(root){const T=T164b();if(!T)return;const CP=T.CP;if(!CP||root.querySelector(".calm164b"))return;const cut=(cpS164b().cut[CP.day]||[]).length;
   if(!cut||!(CP.scr==="home"||(CP.scr==="step"&&CP.step==="frases"&&CP.ph==="cards")))return;
-  const d=document.createElement("div");d.className="small calm164b";d.innerHTML=`🌱 <span lang="es">Hoy van menos frases nuevas: primero repasamos. Las que faltan llegan en los próximos días.</span> <span class="en154">Fewer new phrases today: review comes first. The rest come over the next days.</span>`;
+  const d=document.createElement("div");d.className="small calm164b";d.innerHTML=`<span lang="es">Hoy, menos frases nuevas: primero el repaso.</span> <span class="en154">Fewer new phrases today: review first.</span>`;
   const w=root.querySelector(".win");if(w)w.insertAdjacentElement("afterbegin",d)}
 function post164b(){const T=T164b(),c=cpS164b();if(!T||!c.post.length)return;const k=capCp164b(),n=Math.max(1,k?k.cap:6),ids=c.post.slice(0,n);
   c.post=c.post.slice(n);c.now={d:day164b(),ids};apply164b();try{save()}catch(_){}try{T.openStep(30,"frases")}catch(_){}}
@@ -298,18 +313,18 @@ try{orig164b();apply164b()}catch(e){window.HZ164berr=String(e&&e.stack||e)}
 const CALL164b={rina:["La señorita Rina","Miss Rina"],tachi:["Tía Tachi","Aunt Tachi"]};
 function famWho164b(n,s){if(s!=="escucha"&&s!=="arbol")return null;try{const d=window.HZmi124,r=d&&d.days[n-1];if(!r||r.week===4)return null;const T=T164b(),t=T&&T.treeOf(n);if(!t)return null;
   const c={};t.questions.forEach(q=>c[q.who]=(c[q.who]||0)+1);
-  /* s167: the card names who really speaks on the screen it opens. Escucha (Día 1 Parte 2 has only listen-only phrases, no family line)
+  /* the card names who really speaks on the screen it opens. Escucha (Día 1 Parte 2 has only listen-only phrases, no family line)
      counts the speakers of its own lines; with no Rina or Tachi line there is no call card. */
   if(s==="escucha"&&typeof T.escuchaLines==="function"){for(const k in c)delete c[k];T.escuchaLines(n).forEach(l=>{if(l&&l.es&&l.who&&l.who!=="you"&&l.who!=="hear")c[l.who]=(c[l.who]||0)+1});if(!Object.keys(c).length)return null}
   const mw=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||"rina";return CALL164b[mw]?mw:null}catch(_){return null}}
-/* s167: «Comida y mesa» (t06: «¿Quieres más?») puts Rina at the table. She lives in Florida, so that talk is framed as her visit to
+/* «Comida y mesa» (t06: «¿Quieres más?») puts Rina at the table. She lives in Florida, so that talk is framed as her visit to
    Cartagena (never as living with Baye); every other Rina / Tachi talk stays a video call. */
 const visit164b=t=>!!(t&&(t.id==="t06"||/\bmesa\b/i.test(String(t.title||""))));
 function call164b(n,s,who){const T=T164b();if(!T)return;let v=false;try{v=visit164b(T.treeOf(n))}catch(_){}callCard164b(who,()=>{try{T.openStep(n,s)}catch(_){}},n,v)}
-/* s165: the ONE family video-call path. La Campaña's Escucha / Árbol (here) and the family talk from the map or Hoy (fx164e2) both open this
+/* the one family video-call path. La Campaña's Escucha / Árbol (here) and the family talk from the map or Hoy both open this
    card: Emily hands you her phone, «Contestar» opens the talk. Rina and Tachi call from Florida; Baye and Tari are not placed anywhere. */
 const CALLW164b={rina:["La señorita Rina","Miss Rina","ella","her",1],tachi:["Tía Tachi","Aunt Tachi","la tía","her",1],baye:["Baye","Baye","él","him",0],tari:["Tari","Tari","él","him",0]};
-function callCard164b(who,open,n,visit){const W=CALLW164b[who]||CALLW164b.rina;const [es,en,a1,a2,fl]=W;const vz=!!(visit&&fl);   /* s167: visit framing */
+function callCard164b(who,open,n,visit){const W=CALLW164b[who]||CALLW164b.rina;const [es,en,a1,a2,fl]=W;const vz=!!(visit&&fl);
   const draw=()=>{const v=V164b();v.innerHTML=vz?`<div class="stack e108" id="call164b" data-who="${E164b(who)}" data-visit167="1"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">🏠 Visita${n?" · Día "+(+n):""}</h1><button class="btn sm" id="cb164b" data-back aria-label="Volver · Back">◀ Volver</button></div>
    <div class="win stack hz-nogl" style="text-align:center"><div style="font-size:44px" aria-hidden="true">🏠</div><div class="pix" style="font-size:15px" lang="es">${E164b(es)} está de visita en Cartagena.</div>
    <div class="small" lang="es">Hoy almuerza con ustedes en la casa de la familia. Siéntate a la mesa y habla con ${a1}.</div><div class="en154">${E164b(en)} is visiting Cartagena from Florida. Today she has lunch with you at the family house. Sit down and talk with ${a2}.</div>
@@ -322,8 +337,8 @@ function callCard164b(who,open,n,visit){const W=CALLW164b[who]||CALLW164b.rina;c
   try{if(typeof openScreen==="function")openScreen(draw);else draw()}catch(_){draw()}}
 document.addEventListener("click",e=>{try{const b=e.target&&e.target.closest&&e.target.closest("#cpRoot [data-cp=go]");if(!b)return;const T=T164b();if(!T)return;const n=T.CP.day,s=b.dataset.v,w=famWho164b(n,s);if(!w)return;
   e.preventDefault();e.stopImmediatePropagation();call164b(n,s,w)}catch(_){}},true);
-/* s167: a «Comida y mesa» day reads «🏠 visita» (señorita Rina visits), not «📱 videollamada» */
-const vl164b=n=>{let v=false;try{const T=T164b();v=!!(T&&visit164b(T.treeOf(n)))}catch(_){}return v?["🏠 visita","🍽 A la mesa","visit"]:["📱 videollamada","📱 Contestar","video call"]};
+/* a «Comida y mesa» day reads «🏠 visita» (señorita Rina visits), not «videollamada» */
+const vl164b=n=>{let v=false;try{const T=T164b();v=!!(T&&visit164b(T.treeOf(n)))}catch(_){}return v?["🏠 visita","A la mesa","visit"]:["videollamada","Contestar","video call"]};
 function callLbl164b(root){const T=T164b();if(!T)return;const CP=T.CP;if(!CP)return;const VL=vl164b(CP.day);
   const fix=(el,rx,to)=>{if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))if(rx.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(rx,to)};
   root.querySelectorAll(".cpStep").forEach(row=>{const b=row.querySelector("[data-cp=open]");if(b&&famWho164b(CP.day,b.dataset.v))fix(row.querySelector(".pl"),/📍 .*$/,VL[0])});
@@ -348,5 +363,5 @@ function pass164b(){if(busy164b)return;busy164b=true;try{
 function start164b(){const v=V164b();if(!v)return setTimeout(start164b,300);new MutationObserver(pass164b).observe(v,{childList:true,subtree:true});
   try{new MutationObserver(()=>{if(flow164b())stray164b()}).observe(document.body,{childList:true})}catch(_){}pass164b()}
 start164b();setInterval(()=>{try{sentinel164b(flow164b())}catch(_){}try{const T=T164b();if(T)decide164b(T.curDay())}catch(_){}},1000);
-window.HZ164b={log:LOG164b,why:why164b,aja:ajaKey164b,cov:cov164b,known:known164b,perm:perm164b,h:h164b,fw:fwToday164b,W:W164b,D1:D1_164b,items:items164b,snap:SNAP164b,decide:decide164b,eff:eff164b,sim:sim164b,cp:cpS164b,apply:apply164b,famWho:famWho164b,call:call164b,callCard:callCard164b,callers:Object.keys(CALLW164b)};
+window.HZ164b={log:LOG164b,why:why164b,aja:ajaKey164b,cov:cov164b,known:known164b,perm:perm164b,h:h164b,fw:fwToday164b,W:W164b,D1:D1_164b,items:items164b,snap:SNAP164b,decide:decide164b,eff:eff164b,sim:sim164b,cp:cpS164b,apply:apply164b,famWho:famWho164b,call:call164b,callCard:callCard164b,callers:Object.keys(CALLW164b),mute:MUTE164b,muteX:MUTEX164b,muted:MUTED164b};
 })();

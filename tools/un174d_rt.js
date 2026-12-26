@@ -1,4 +1,4 @@
-/* un174d runtime (s150 un-AI pass, step d: console presentation and feel). See tools/un174d.js.
+/* Console presentation: title card, screen transitions, fight feel.
    Two parts. The part before the body marker goes at the top of the page head (it runs before the game's own scripts); the part after it
    goes at the end of the page body. One shared scope per part: every top-level name ends in 174d. No random numbers (all art and offsets are seeded), nothing leaves the page,
    the save is never read for anything but "is there one", and never written.
@@ -15,7 +15,7 @@
         3 Fight feel (cr170 fights): hitstop 4-8 frames scaling with damage (sprites hold, the foe is knocked 3 px and flashes
           white for 2 frames), a 2-4 px shake on big hits only, a crisp Pixelify damage number over the foe, and a catch card
           (a short beat after the catch, the creature, its name, «¡Se vino contigo!»). Rules, odds, rewards and learning untouched.
-        4 Menu sounds already exist (fx169e: tick on focus move, confirm, back through the game's AudioContext and st.sound).
+        4 Menu sounds already exist (tick on focus move, confirm, back through the game's AudioContext and st.sound).
    Reduced motion: no title rise, no wipe, no hitstop movement, no shake; fades and the numbers stay (opacity only). */
 /*@@boot*/
 (function(){
@@ -23,7 +23,6 @@ var W=window,D=document;if(W.T174d)return;
 var LS=null;try{LS=W.localStorage}catch(e){}
 var force=false,had=false;try{force=!!LS&&LS.getItem("hz_title174d")==="1";had=!!LS&&!!LS.getItem("horizonteSprint1")}catch(e){}
 var UA=navigator.userAgent||"",show=force||!/Headless/i.test(UA);
-try{if(/[?#&]notitle174d\b/.test(location.href))show=false}catch(e){}
 var T=W.T174d={on:false,had:had,ready:false,pend:false,held:{},prev:{},anyHeld:false,log:[],first:true,raf:0,wm:false,readyAt:0};
 var real=null;try{if(navigator.getGamepads)real=navigator.getGamepads.bind(navigator)}catch(e){}
 T.pads=function(){try{return real?(real()||[]):[]}catch(e){return []}};
@@ -37,14 +36,16 @@ if(real){try{navigator.getGamepads=function(){var r=T.pads();if(!T.on&&!T.anyHel
   return o}}catch(e){}}
 /* keys and pointer: this capture listener is the first one on window, so the game never sees them while the card is up */
 var down174d={},GO174d={"Enter":1," ":1,"Spacebar":1};
-function key174d(e){if(!T.on){if(e.type==="keyup"&&down174d[e.code]){delete down174d[e.code];e.stopImmediatePropagation();e.preventDefault()}return}
+var KEYS174d=["keydown","keyup","keypress"],PTR174d=["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","contextmenu"];
+function key174d(e){if(!T.on){if(e.type==="keyup"&&down174d[e.code]){delete down174d[e.code];e.stopImmediatePropagation();e.preventDefault()}
+    if(!Object.keys(down174d).length)try{KEYS174d.forEach(function(t){W.removeEventListener(t,key174d,true)})}catch(_){}return}
   if(e.ctrlKey||e.metaKey||e.altKey||/^F\d+$/.test(e.key||""))return;
   e.stopImmediatePropagation();e.preventDefault();if(e.type==="keydown"){down174d[e.code]=1;if(GO174d[e.key]&&!e.repeat)go174d("key")}}
-["keydown","keyup","keypress"].forEach(function(t){W.addEventListener(t,key174d,true)});
+KEYS174d.forEach(function(t){W.addEventListener(t,key174d,true)});
 /* a tap or click closes the card on its pointerup; the click that follows it is swallowed too, so it never lands on the game */
 function ptr174d(e){if(T.on){e.stopImmediatePropagation();if(e.type==="click"||e.type==="contextmenu")e.preventDefault();if(e.type==="pointerup"||e.type==="click"){T.eatClick=true;go174d("click")}return}
   if(e.type==="click"&&T.eatClick&&performance.now()-T.outAt<600){T.eatClick=false;e.stopImmediatePropagation();e.preventDefault()}}
-["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","contextmenu"].forEach(function(t){W.addEventListener(t,ptr174d,{capture:true,passive:false})});
+PTR174d.forEach(function(t){W.addEventListener(t,ptr174d,{capture:true,passive:false})});
 /* the card */
 var CSS174d='#title174d{position:fixed;inset:0;z-index:2147483600;background:var(--un-bg,#0f1216);overflow:hidden;opacity:1;transition:opacity .12s cubic-bezier(.2,.7,.2,1);cursor:pointer;-webkit-user-select:none;user-select:none;margin:0;padding:0}'+
 '#title174d.out{opacity:0;pointer-events:none}'+
@@ -145,6 +146,7 @@ function go174d(src){if(!T.on)return;if(!T.ready){T.pend=src||"pad";T.log.push({
   T.on=false;T.outAt=performance.now();
   var r=T.pads();for(var i=0;i<r.length;i++){var g=r[i];if(!g)continue;for(var k=0;k<g.buttons.length;k++)if(g.buttons[k]&&g.buttons[k].pressed)T.held[g.index+":"+k]=1}
   T.anyHeld=Object.keys(T.held).length>0;el.classList.add("out");setTimeout(function(){try{el.remove()}catch(e){}},180);
+  setTimeout(function(){try{PTR174d.forEach(function(t){W.removeEventListener(t,ptr174d,true)})}catch(_){}},650);
   try{var J=W.HZjuice169e;if(J&&J.snd&&typeof J.snd.confirm==="function")J.snd.confirm()}catch(e){}
   T.log.push({t:"enter",src:src,at:Math.round(T.outAt)});try{W.dispatchEvent(new CustomEvent("hz:title174d",{detail:{src:src}}))}catch(e){}
   if(!T.raf)T.raf=requestAnimationFrame(loop174d)}
@@ -171,7 +173,7 @@ const W174d=window,D174d=document,EASE174d="cubic-bezier(.2,.7,.2,1)";
 const RM174d=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(_){return false}};
 const FX174d=W174d.HZfx174d={log:[],hits:0,wipes:0,enters:0,pops:0,ghosts:0,cards:0,sig:undefined};
 W174d.HZ174drt=1;
-/* what this runtime itself costs on the main thread (every callback it runs is timed; the test reads it) */
+/* main-thread cost of this runtime (read by HZfx174d) */
 const CO174d=FX174d.cost={n:0,sum:0,max:0};
 const tm174d=f=>function(){const t=performance.now();try{return f.apply(this,arguments)}finally{const d=performance.now()-t;CO174d.n++;CO174d.sum+=d;if(d>CO174d.max)CO174d.max=d}};
 const lg174d=o=>{o.at=Math.round(performance.now());FX174d.log.push(o);if(FX174d.log.length>200)FX174d.log.shift()};
@@ -227,7 +229,7 @@ function num174d(e,f,dmg){const box=f&&f.parentElement;if(!box)return;const n=D1
 /* the pixel face as an inline !important: un174a's body-wide font rule (ten :not(#id) on html) outranks any stylesheet selector here */
 const PXF174d='"Pixelify Sans","Press Start 2P",monospace';
 function pxf174d(n){try{n.style.setProperty("font-family",PXF174d,"important");n.style.setProperty("letter-spacing","0","important")}catch(_){}}
-/* called from cr170a's juiceHit170a (an edit in tools/un174d.js); returns true when it drew the hit */
+/* called from the fight's hit effect; returns true when it drew the hit */
 W174d.HZhit174d=tm174d(function(e,a,f,rm){const dmg=e.dmg|0;let F=null;try{const S=W174d.HZcr170.state().S;F=S.foes[S.f]}catch(_){}
   const big=e.fit===2||!!e.od||!!e.firma||!!(F&&F.max&&dmg>=F.max*.3);
   const frames=Math.max(4,Math.min(8,4+Math.floor(dmg/10)+(big?1:0))),amp=big?Math.min(4,2+(e.fit===2?1:0)+(e.od?1:0)):0;

@@ -99,7 +99,7 @@ const GIFT_RE={
    like:["¡Ay, qué lindo! Gracias, mi amor.","Aww, how sweet! Thanks, love."],meh:["Gracias, mi amor.","Thanks, love."]},
  rina:{love:["¡Girasoles! Mis flores favoritas. Ay, mijo, qué detalle.","Sunflowers! My favourite flowers. Oh, dear, how thoughtful."],
    like:["Qué detalle tan lindo. Gracias, mijo.","What a lovely gesture. Thank you, dear."],meh:["Gracias, mijo. Muy amable.","Thank you, dear. Very kind."]},
- baye:{love:["¡Café con cardamomo! Como en mi casa en el Líbano. Gracias, mijo.","Coffee with cardamom! Like at home in Lebanon. Thank you, son."],
+ baye:{love:["¡Café con cardamomo! Como lo hacía mi mamá. Gracias, mijo.","Coffee with cardamom! Just the way my mother made it. Thank you, son."],
    like:["Muy amable, mijo. Gracias.","Very kind, son. Thank you."],meh:["Gracias, gracias. Muy amable.","Thanks, thanks. Very kind."]},
  tari:{love:["¡Un balón nuevo! El domingo lo estrenamos, cuñao.","A new ball! We'll break it in on Sunday, bro."],
    like:["Bacano, cuñao. Gracias.","Cool, bro. Thanks."],meh:["Gracias, cuñao.","Thanks, bro."]},
@@ -110,15 +110,17 @@ const GIFT_RE={
 const KEEP={
  emily:{ic:"📿",es:"La pulsera de Emily",en:"Emily's bracelet",say:"Mi pulsera. Para que me lleves contigo.",sayEn:"My bracelet. So you carry me with you."},
  rina:{ic:"✝️",es:"El rosario de la señora Rina",en:"Ms Rina's rosary",say:"Este rosario era de mi mamá. Cuídalo, ¿sí?",sayEn:"This rosary was my mother's. Look after it, okay?"},
- baye:{ic:"📜",es:"La receta de quibbe de Baye",en:"Baye's kibbeh recipe card",say:"Esta receta es de mi abuela. Ahora es tuya.",sayEn:"This recipe is my grandmother's. Now it's yours."},
+ baye:{ic:"📜",es:"La receta de quibbe de Baye",en:"Baye's kibbeh recipe card",say:"Te la mandé por WhatsApp. Es de mi abuela; ahora es tuya.",sayEn:"I sent it to you on WhatsApp. It was my grandmother's; now it's yours."},
  tari:{ic:"👟",es:"Los guayos viejos de Tari",en:"Tari's old football boots",say:"Mis guayos de la suerte. Tú los vas a necesitar más que yo.",sayEn:"My lucky boots. You'll need them more than me."},
  fredo:{ic:"👕",es:"La camiseta del Junior de Fredo",en:"Fredo's Junior shirt",say:"¡Toma, mi camiseta! Ahora eres del Junior, cuñao.",sayEn:"Here, my shirt! Now you're a Junior fan, bro."},
  tachi:{ic:"🪭",es:"El abanico de Tía Tachi",en:"Aunt Tachi's fan",say:"Mi abanico de los quince. Para que no te mueras del calor.",sayEn:"The fan from my fifteenth birthday. So the heat doesn't kill you."}};
 const DISH_PR=20;
+/* Baye is never placed: his gift travels by post and his meal is a video call */
+const FAR129={baye:1};
 const DISH={
  emily:{ic:"🥭",es:"mango biche con sal y limón",en:"green mango with salt and lime",say:"Mmm… sabe a mi infancia. Ven, abrázame.",sayEn:"Mmm… tastes like my childhood. Come, hug me."},
  rina:{ic:"🫓",es:"arepa de huevo",en:"arepa de huevo (egg-stuffed fried arepa)",say:"Ay, mijo, ven acá. Un abrazo.",sayEn:"Oh, dear, come here. A hug."},
- baye:{ic:"🧆",es:"quibbe",en:"kibbeh",say:"¡Sahtein! Buen provecho, mijo. Ven, un abrazo.",sayEn:"Sahtein! Enjoy, son. Come, a hug."},
+ baye:{ic:"🧆",es:"quibbe",en:"kibbeh",say:"¡Sahtein! Buen provecho, mijo. Te mando un abrazo.",sayEn:"Sahtein! Enjoy, son. Sending you a hug."},
  tari:{ic:"🍲",es:"mote de queso",en:"cheese and yam soup",say:"Esto sí es comida, cuñao. ¡Abrazo!",sayEn:"Now that's food, bro. Hug!"},
  fredo:{ic:"🍌",es:"patacón con todo",en:"a loaded fried-plantain patacón",say:"¡Uf, qué rico! Gracias, cuñao. ¡Abrazo!",sayEn:"Wow, so good! Thanks, bro. Hug!"},
  tachi:{ic:"🐟",es:"arroz con coco y pescado frito",en:"coconut rice and fried fish",say:"¡Ay, qué rico! Ven, dame un abrazo bien apretado.",sayEn:"Oh, delicious! Come, give me a big tight hug."}};
@@ -145,25 +147,25 @@ const SCENES={
   opts:[["Qué honor, señora Rina.","Tú ya eres de la familia, mijo.","You're already family, dear.",1],
    ["¿Me la puede enseñar otra vez?","¡Claro! Las veces que quieras.","Of course! As many times as you like.",0],
    ["¡Qué rico huele!","Espérate a que la pruebes.","Wait till you taste it.",0]]},
- baye2:{who:"baye",r:2,ic:"☕",es:"Un tinto en la terraza",en:"A coffee on the terrace",lines:[
-   ["nar","Baye está de visita en Cartagena. Amanece y está en la terraza con dos tintos.","Baye is visiting Cartagena. At dawn he's on the terrace with two coffees."],
-   ["baye","Siéntate, siéntate. Este tinto es para ti.","Sit, sit. This coffee is for you."],
-   ["baye","En el Líbano, mi mamá hacía el café con cardamomo.","In Lebanon, my mother made coffee with cardamom."],
-   ["baye","Desde mi casa se veían las montañas y los cedros.","From my house you could see the mountains and the cedars."],
-   ["baye","Aquí tengo el mar. Allá tengo la montaña. Y el corazón, en los dos.","Here I have the sea. There I have the mountain. And my heart, in both."]],
-  opts:[["Algún día quiero conocer el Líbano.","¡Inshallah! Yo mismo te llevo.","God willing! I'll take you myself.",1],
-   ["Su café está muy bueno, Baye.","La próxima vez, con cardamomo.","Next time, with cardamom.",0],
-   ["¿Usted extraña su tierra?","Mucho, mijo. Pero aquí también tengo familia.","A lot, son. But I have family here too.",0]]},
- baye4:{who:"baye",r:4,ic:"🧆",es:"El quibbe de los domingos",en:"Sunday kibbeh",lines:[
-   ["nar","Domingo, después de misa. Baye, de visita, amasa carne y trigo en la cocina.","Sunday, after Mass. Baye, visiting, kneads meat and bulgur in the kitchen."],
+ baye2:{who:"baye",r:2,ic:"☕",es:"Un tinto por videollamada",en:"A coffee on a video call",lines:[
+   ["nar","Videollamada tempranito. Baye tiene su tinto en la mano y te saluda.","An early video call. Baye has his coffee in hand and says hi."],
+   ["baye","¡Buenos días, mijo! Ve y sírvete un tinto, que yo te espero.","Morning, son. Go pour yourself a coffee, I'll wait."],
+   ["baye","Mi mamá hacía el café con cardamomo, ¿sabías?","My mother made coffee with cardamom, did you know?"],
+   ["baye","Cuando yo era pelao, ese olor me despertaba todas las mañanas.","When I was a kid, that smell woke me up every morning."],
+   ["baye","Tú con tu tinto, yo con el mío. Y el corazón, con la familia.","You with your coffee, me with mine. And my heart, with the family."]],
+  opts:[["Algún día quiero probar su café con cardamomo.","¡Inshallah! Te mando la receta.","God willing. I'll send you the recipe.",1],
+   ["Su café se ve muy bueno, Baye.","La próxima vez, con cardamomo.","Next time, with cardamom.",0],
+   ["¿Usted extraña su tierra?","Mucho, mijo. Pero donde está la familia, está el corazón.","A lot, son. But where the family is, that's where my heart is.",0]]},
+ baye4:{who:"baye",r:4,ic:"🧆",es:"El quibbe por videollamada",en:"Kibbeh on a video call",lines:[
+   ["nar","Domingo por la tarde. Baye te hace videollamada con las manos llenas de carne y trigo.","Sunday afternoon. Baye video-calls you, his hands full of meat and bulgur."],
    ["baye","Esto es kibbeh. En Cartagena le dicen quibbe, ¿sabías?","This is kibbeh. In Cartagena they call it quibbe, did you know?"],
-   ["baye","Los libaneses llegaron a esta costa hace más de cien años.","The Lebanese came to this coast more than a hundred years ago."],
+   ["baye","Los libaneses llegaron a la costa colombiana hace más de cien años.","The Lebanese came to Colombia's coast more than a hundred years ago."],
    ["baye","Trajeron el quibbe, el arroz con fideos… y la fe maronita.","They brought kibbeh, rice with vermicelli… and the Maronite faith."],
-   ["baye","Ven, mete las manos. Así, con el dedo, le haces el hueco.","Come, put your hands in. Like this, with your finger, you make the hole."],
-   ["baye","¡Eso! Tienes manos de libanés.","That's it! You have Lebanese hands."]],
-  opts:[["Gracias por enseñarme, Baye.","La familia se enseña en la cocina, mijo.","Family is taught in the kitchen, son.",1],
+   ["baye","Fíjate bien, mijo. Así, con el dedo, le haces el hueco.","Watch closely, son. Like this, with your finger, you make the hole."],
+   ["baye","Ahora tú con tu masa, que yo te miro. ¡Eso! Tienes manos de libanés.","Now you with your dough, I'm watching. That's it! You have Lebanese hands."]],
+  opts:[["Gracias por enseñarme, Baye.","Las recetas de la familia se enseñan así, mijo, aunque sea por el celular.","Family recipes get taught like this, son, even over the phone.",1],
    ["¿Así está bien?","Perfecto. Un poquito más fino.","Perfect. A little thinner.",0],
-   ["¡Huele delicioso!","Espera a que salga del aceite.","Wait till it comes out of the oil.",0]]},
+   ["¡Se ve delicioso!","Espera a que salga del aceite.","Wait till it comes out of the oil.",0]]},
  tachi2:{who:"tachi",r:2,ic:"🗣",es:"El chisme de Tía Tachi",en:"Aunt Tachi's gossip",lines:[
    ["nar","Tía Tachi te agarra del brazo en el patio.","Aunt Tachi grabs your arm in the patio."],
    ["tachi","¡Ven acá, ven acá! ¿Ya te contaron lo de la vecina?","Come here, come here! Did they tell you about the neighbour?"],
@@ -174,7 +176,7 @@ const SCENES={
    ["Tranquila, tía, yo no digo nada.","¡Así me gusta! Calladito.","That's how I like it! Mum's the word.",0],
    ["Más despacio, por favor.","¡Ay, perdón, mijo! Es que el chisme no espera.","Oh, sorry, honey! Gossip just can't wait.",0]]},
  tachi4:{who:"tachi",r:4,ic:"🪭",es:"El abanico de los quince",en:"The fifteenth-birthday fan",lines:[
-   ["nar","Casa de Tía Tachi. Hace calor y ella se abanica sin parar.","Aunt Tachi's house. It's hot and she fans herself nonstop."],
+   ["nar","Tía Tachi vino de visita desde Florida. Hace calor y ella se abanica sin parar.","Aunt Tachi is visiting from Florida. It's hot and she fans herself nonstop."],
    ["tachi","Este abanico me lo regaló mi mamá cuando cumplí quince.","My mom gave me this fan when I turned fifteen."],
    ["tachi","Mira esta foto de la fiesta. ¡Yo bailé toda la noche!","Look at this photo of the party. I danced all night!"],
    ["tachi","Todo el mundo dice que hablo rápido. ¡Mentira! Ustedes escuchan lento.","Everyone says I talk fast. Lies! You all just listen slowly."],
@@ -395,7 +397,7 @@ function personH(w){const P=PPL[w],p=S().p[w],r=rank(w),nx=nextUnlock(w),td=tdF(
   const giftDone=p.gift===td,dishDone=p.dish===td,d=DISH[w],cash=cashF();
   const acts=`<div class="opts">`+
     `<button class="opt" type="button" data-f129a="gift" ${giftDone?"disabled":""}><span class="k">🎁</span><span class="c108"><b>Regalar</b>${en(giftDone?"You already gave a gift today. Tomorrow again.":"Give a gift (one a day)")}</span></button>`+
-    `<button class="opt" type="button" data-f129a="dish" ${dishDone||cash<DISH_PR?"disabled":""}><span class="k">${d.ic}</span><span class="c108"><b>Comer juntos: ${escF(d.es)} · $${DISH_PR}</b>`+
+    `<button class="opt" type="button" data-f129a="dish" ${dishDone||cash<DISH_PR?"disabled":""}><span class="k">${d.ic}</span><span class="c108"><b>${FAR129[w]?"Comer juntos por videollamada":"Comer juntos"}: ${escF(d.es)} · $${DISH_PR}</b>`+
       `${en(dishDone?"You already ate together today.":cash<DISH_PR?"You need $"+(DISH_PR-cash)+" more.":"Their favourite dish, then a hug (once a day)")}</span></button></div>`;
   return shell(face(w)+" "+escF(P.es),P.subEn,tabsF(w)+`<div class="win stack"><div class="f129hearts big" aria-label="Rango ${r} de ${MAXR}">${hearts(r)}</div>`+
     `<div>Rango ${r} de ${MAXR}${en("Rank "+r+" of "+MAXR)}</div>`+
@@ -419,7 +421,7 @@ function giveGift(w,k){const g=GBY[k],p=S().p[w],td=tdF();if(!g||!PPL[w]||p.gift
   const T=TASTE[w],tier=T.love===k?"love":T.like.indexOf(k)>=0?"like":"meh";p.gift=td;
   let ks=false;if(tier==="love"&&!p.ks){p.ks=td;ks=true}
   const g2=gain(w,GAIN[tier],"gift:"+k);saveF();const re=GIFT_RE[w][tier];
-  const html=`<div class="small">Tú: «${PPL[w].ud?"Esto es para usted.":"Esto es para ti."}»${en("You: This is for you.")}</div>`+
+  const html=(FAR129[w]?`<div class="small">Tú: «Le mandé un regalito, Baye.»${en("You: I sent you a little gift, Baye.")}</div>`:`<div class="small">Tú: «${PPL[w].ud?"Esto es para usted.":"Esto es para ti."}»${en("You: This is for you.")}</div>`)+
     `<div class="f129line">${face(w)} <span><b>${escF(PPL[w].es)}:</b> «${escF(re[0])}»${en(re[1])}</span></div>`+
     (tier==="love"?`<div class="f129ok">${escF(PPL[w].a)} le encantó.${en(PPL[w].en+" loved it.")}</div>`:tier==="like"?`<div class="f129ok">${escF(PPL[w].a)} le gustó.${en(PPL[w].en+" liked it.")}</div>`:"");
   try{tier==="love"?sfx.ok(3):sfx.ok(1)}catch(_){}
@@ -427,7 +429,7 @@ function giveGift(w,k){const g=GBY[k],p=S().p[w],td=tdF();if(!g||!PPL[w]||p.gift
 
 function eatTogether(w){const p=S().p[w],td=tdF(),d=DISH[w];if(!PPL[w]||p.dish===td||cashF()<DISH_PR)return null;
   try{st.cash-=DISH_PR}catch(_){return null}try{updHud()}catch(_){}p.dish=td;gain(w,GAIN.dish,"dish");saveF();try{sfx.ok(2)}catch(_){}
-  const html=`<div class="small">${d.ic} Comen ${escF(d.es)} juntos. Al final, un abrazo.${en("You eat "+d.en+" together. At the end, a hug.")}</div>`+
+  const html=(FAR129[w]?`<div class="small">${d.ic} Preparas ${escF(d.es)} y lo comen juntos por videollamada. Al final te manda un abrazo.${en("You make "+d.en+" and eat it together on a video call. At the end he sends you a hug.")}</div>`:`<div class="small">${d.ic} Comen ${escF(d.es)} juntos. Al final, un abrazo.${en("You eat "+d.en+" together. At the end, a hug.")}</div>`)+
     `<div class="f129line">${face(w)} <span><b>${escF(PPL[w].es)}:</b> «${escF(d.say)}»${en(d.sayEn)}</span></div>`;
   return {n:GAIN.dish,html,ks:false}}
 

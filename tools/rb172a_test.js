@@ -54,12 +54,14 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
   const C = await launch(+(process.argv[3] || 9905));
   const J = async js => { const r = await C.ev(js, 300000); try { return JSON.parse(r) } catch (e) { return r } };
   const READY = 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZ169fok&&window.HZrub172ok&&window.HZflow164)';
-  /* in-page helpers: a movable clock, fresh v2 + v3 state, old (never recent) items of a step */
+  /* in-page helpers: a movable clock, fresh v2 + v3 state, old (never recent) items of a step; ansS keeps the item's real last-asked
+     time (the spaced-retrieval rule reads it), ans clears it */
   const H = `window.T172=window.T172||{};T172.now=Date.now();if(!T172.d0){T172.d0=Date.now;Date.now=()=>T172.now}
     T172.reset=()=>{const d=new Date(T172.now);d.setHours(9,0,0,0);T172.now=d.getTime();delete st.rb169f;HZescalera._t.dirty();const R2=HZescalera._t.S();R2.v=2;R2.nv=1;const R=HZrub172._t.reset();HZrub172._t.dirty();return R};
     T172.ids=s=>((HZesc91.ixFull()[s-1]||{}).ids||[]).map(id=>"m:"+id);
     T172.old=id=>{const R=HZescalera._t.S();R.it[id]=R.it[id]||{l:HZescalera._t.nivelOf(id,1),f:0,la:0,s:0,tm:0,h:1,tl:0};R.it[id].f=0;R.it[id].la=0;return R.it[id]};
     T172.ans=(id,ok,kind,opts)=>{T172.old(id);HZescalera.ans(id,1,ok,kind,opts||3);T172.now+=180000};
+    T172.ansS=(id,ok,kind,opts)=>{const R=HZescalera._t.S(),r=R.it[id]||(R.it[id]={l:HZescalera._t.nivelOf(id,1),f:0,la:0,s:0,tm:0,h:1,tl:0});r.f=0;HZescalera.ans(id,1,ok,kind,opts||3);T172.now+=180000};
     T172.mis=id=>{HZrub172._t.dirty();return HZrub172.misiones(HZrub172._t.BY[id].nivel).find(c=>c.id===id)};
     T172.done=n=>{HZrub172._t.MIS.filter(m=>m.nivel===n).forEach(m=>{HZrub172._t.ev(m.id).ok=1});HZrub172._t.dirty()};true`;
   const agree = `(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));if(window.T172&&T172.d0){Date.now=T172.d0;T172.d0=null}HZrub172._t.dirty();toWorld();await W(2600);
@@ -91,9 +93,9 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
       const m=T172.mis("1a"),e=HZrub172._t.ev("1a");return JSON.stringify({n:ids.length,ok:m.ok,r:e.r,w:e.w.length,seen:e.seen,txt:m.txt})})()`);
     check('L2 recent, help (also «show English» on), context and luck answers on three days never tick a misión or count a right answer', l2.n >= 2 && l2.ok === false && l2.r === 0 && l2.w === 0 && l2.seen > 0, l2);
     /* L3 */
-    const l3 = await J(`(()=>{T172.reset();const ids=T172.ids(1).concat(T172.ids(2)).slice(0,3);for(let i=0;i<10;i++)T172.ans(ids[i%ids.length],true,"audio",4);
-      const a=T172.mis("1a");const cold=(()=>{const R=HZrub172._t.ev("1a");return R.r})();T172.now+=6*36e5;T172.ans(ids[0],true,"audio",4);const b=T172.mis("1a");
-      T172.now+=15*36e5;T172.ans(ids[1],true,"audio",4);const c=T172.mis("1a");return JSON.stringify({n:ids.length,a:{ok:a.ok,txt:a.txt,today:a.today},r:cold,b:{ok:b.ok},c:{ok:c.ok,txt:c.txt}})})()`);
+    const l3 = await J(`(()=>{T172.reset();const ids=T172.ids(1).concat(T172.ids(2)).slice(0,4);for(let i=0;i<10;i++)T172.ansS(ids[i%ids.length],true,"audio",4);
+      const a=T172.mis("1a");const cold=(()=>{const R=HZrub172._t.ev("1a");return R.r})();T172.now+=6*36e5;T172.ansS(ids[0],true,"audio",4);const b=T172.mis("1a");
+      T172.now+=15*36e5;T172.ansS(ids[1],true,"audio",4);const c=T172.mis("1a");return JSON.stringify({n:ids.length,a:{ok:a.ok,txt:a.txt,today:a.today},r:cold,b:{ok:b.ok},c:{ok:c.ok,txt:c.txt}})})()`);
     check('L3 ten right answers on one day leave «Colores y números al oído» open («Hoy ✓ · vuelve mañana», s172 look v2); 6 h later still open; the next day (21 h) it ticks',
       l3.n >= 2 && l3.a.ok === false && l3.a.today === true && /Hoy ✓ · vuelve mañana/.test(l3.a.txt) && l3.b.ok === false && l3.c.ok === true, l3);
     const l3b = await J(`(()=>{T172.reset();const ids=T172.ids(1).concat(T172.ids(2)).slice(0,3);for(let i=0;i<6;i++)T172.ans(ids[i%ids.length],true,"cold",4);const e=HZrub172._t.ev("1a");return JSON.stringify({r:e.r,w:e.w.length})})()`);
@@ -101,8 +103,8 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
     /* L4 */
     const l4 = await J(`(()=>{T172.reset();const ids=T172.ids(1).concat(T172.ids(2));T172.ans(ids[0],true,"audio",2);const r2=HZrub172._t.ev("1a").r;T172.ans(ids[1],true,"audio",4);const r4=HZrub172._t.ev("1a").r;
       const cc=HZrub172._t.cc([[1,4],[1,4],[1,4],[1,4],[0,4]]);
-      T172.reset();const all=[1,2,3,4].reduce((a,s)=>a.concat(T172.ids(s)),[]);for(let d=0;d<2;d++){for(let i=0;i<6;i++)T172.ans(all[i%all.length],true,"prod",4);T172.now+=22*36e5}
-      const g=T172.mis("1c");const e=HZrub172._t.ev("1c");const ids2=T172.ids(1).concat(T172.ids(2));for(let d=0;d<2;d++){for(let i=0;i<5;i++)T172.ans(ids2[i%ids2.length],true,"audio",4);T172.now+=22*36e5}
+      T172.reset();const all=[1,2,3,4].reduce((a,s)=>a.concat(T172.ids(s)),[]);for(let d=0;d<2;d++){for(let i=0;i<6;i++)T172.ansS(all[i%all.length],true,"prod",4);T172.now+=22*36e5}
+      const g=T172.mis("1c");const e=HZrub172._t.ev("1c");const ids2=T172.ids(1).concat(T172.ids(2));for(let d=0;d<2;d++){for(let i=0;i<5;i++)T172.ansS(ids2[i%ids2.length],true,"audio",4);T172.now+=22*36e5}
       const h=T172.mis("1c"),o=T172.mis("1a");return JSON.stringify({r2,r4,cc,gated:g.gated,gok:g.ok,gr:e.r,oir:o.ok,after:h.ok})})()`);
     check('L4 a 2-option pick counts 0.5 (4 options: 1); 80 % right from 4 options is cc 0.73; «Tu primer pedido» 💬 waits for the 👂 misión with its evidence kept, then ticks',
       l4.r2 === 0.5 && l4.r4 === 1.5 && Math.abs(l4.cc - 0.733) < 0.01 && l4.gated === true && l4.gok === false && l4.gr >= 3 && l4.oir === true && l4.after === true, l4);
@@ -110,7 +112,7 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
     const l5 = await J(`(()=>{T172.reset();const R2=HZescalera._t.S();R2.nv=3;for(let i=0;i<6;i++)R2.mk[i]=2;const ids=T172.ids(1).concat(T172.ids(2));R2.sp=R2.sp||{};R2.sp["0"]={v:1,wr:5,ri:{},w:[[1,4],[1,4],[1,4],[1,4]],days:{}};ids.slice(0,3).forEach(id=>R2.sp["0"].ri[id]=1);
       delete st.rb172r;HZrub172._t.dirty();const v=HZnivel();const R=st.rb172r;const e=R.m["1a"];
       const o={n:v.n,label:v.label,ticked:Object.keys(R.m).filter(k=>R.m[k].ok),mig:Object.keys(R.m).filter(k=>R.m[k].mg).sort().join(","),days:e&&Object.keys(e.d).length,r:e&&e.r,it:e&&Object.keys(e.it).length};
-      T172.now+=4*36e5;T172.ans(ids[0],true,"audio",4);o.sameDay=T172.mis("1a").ok;T172.now+=20*36e5;T172.ans(ids[1],true,"audio",4);o.later=T172.mis("1a").ok;o.n2=HZnivel().n;o.v2nv=st.rb169f.nv;return JSON.stringify(o)})()`);
+      T172.now+=4*36e5;T172.ansS(ids[0],true,"audio",4);o.sameDay=T172.mis("1a").ok;T172.now+=20*36e5;T172.ansS(ids[0],true,"audio",4);T172.ansS(ids[1],true,"audio",4);o.later=T172.mis("1a").ok;o.n2=HZnivel().n;o.v2nv=st.rb169f.nv;return JSON.stringify(o)})()`);
     check('L5 a v2 save (Nivel 3, steps 1-6 at ✓) migrates to Nivel 1 with nothing ticked; misiones of steps 1-6 and Niveles 1-2 hold one day; a right answer later that day ticks nothing, the next day ticks «1a»; v2 data stays',
       l5.n === 1 && l5.ticked.length === 0 && /1a/.test(l5.mig) && /2d/.test(l5.mig) && l5.days === 1 && l5.r >= 4 && l5.it >= 2 && l5.sameDay === false && l5.later === true && l5.n2 === 1 && l5.v2nv >= 3, l5);
     /* L6 */

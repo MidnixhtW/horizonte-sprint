@@ -1,18 +1,4 @@
-/* fx162c runtime (s148 engagement package C, «Un solo rango + medir»): readable progress, stopping points, local measurement.
-   C1  ☰ menu: one headline progress line, «🎖 <rango> · N FP» (the Parche rank + Fluidez Parche points). The other scales
-       (📈 Puntaje Horizonte, «Etapa N / Etapa 3», 🧭 Brújula, días de plan) move into a collapsed «📊 Más detalles» row under it.
-       Post-render pass keyed on stable ids and labels (#hoyBox, #scoreRow, .hide126, .h115); it re-reads the values the game
-       already drew, so no score is computed twice. The exam-scale wording itself is fixed at build time by tools/fx162c.js.
-   C2  A local-only event ring, st.tel162 (saved with the game's own save; nothing leaves the device: no network call anywhere):
-       ev  ≤ 300 compact events [unixSec, code, ...]: s start (days away) · e end (seconds, last screen) · k campaign step (day, step)
-           · c stop-card choice (go / stop) · w want-to answers (si|nose, fam|jue|nada|-)
-       d   per-day answer counts {day: [all, cold, recent, help, luck]} for the last 60 played days
-       sc  stop cards seen · la  last time the game was alive (closes a session that ended without a pagehide)
-       «📊 Mis sesiones» in Ajustes shows days played in the last 7, the average gap, minutes per session, the share of answers
-       from memory, the La Campaña day reached and the «¿Volverías mañana?» answers. A fresh save says «Sin datos todavía».
-   C3  Every 3rd «Buen lugar para parar» card asks, optionally: «¿Volverías mañana? Sí / No sé», then «¿Qué te dio más ganas?
-       La familia / Los juegos / Nada». B (or «Seguir jugando») skips; the card still opens on «Seguir jugando» (fx161a ring).
-   No timers for the player, no chance, no network. */
+/* Menu headline, a session log kept on this device, and the optional question on the stop card. Nothing leaves the device. */
 (function(){
 if(window.HZ162cok)return;
 const E162c=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -94,7 +80,7 @@ function renderDet162c(){const v=document.getElementById("view");if(!v)return;co
    <div class="small muted">Tu progreso real es el rango 🎖. Esto es para los curiosos.<span class="en154">Your real progress is the 🎖 rank. This is for the curious.</span></div>
    <div class="win g162c">`+
     (D.pts!=null?line("📈 Puntaje Horizonte","Horizonte score",E162c(D.pts)+" / 1000",`<div class="small muted">Escala propia del juego: no es el SIELE ni ningún otro examen oficial.<span class="en154">The game's own scale, not the SIELE or any official exam.</span></div>`):"")+
-    (D.etapa?line("🥂 Camino al brindis","Road to the toast",E162c(D.etapa)):"")+
+    (D.etapa?line("Camino al brindis","Road to the toast",E162c(D.etapa)):"")+
     (D.brj!=null?line("🧭 Brújula","Compass: your coach's estimate",E162c(D.brj)+"/100",D.brjGo?`<button class="btn sm" id="brb162c">Ver la Brújula<span class="en154">See the compass</span></button>`:""):"")+
     (D.plan!=null?line("📅 Días del plan","Plan days",E162c(D.plan)):"")+`</div></div>`;
   const k=v.querySelector("#mdk162c");k.onclick=()=>{try{openScreen(renderMenu)}catch(_){}};
@@ -104,7 +90,7 @@ const num162c=(t,re)=>{const m=String(t||"").match(re);return m?m[1]:null};
 function menu162c(){try{const hb=document.getElementById("hoyBox");if(!hb)return;
   const P=window.HZparche122&&HZparche122.state?HZparche122.state():null,RK=window.HZparche122&&HZparche122.RK;
   /* read the secondary values from what the game drew (hidden or not), then hide those copies; runs again 300 ms later because
-     the Spanish-first text passes and fx115 finish after the render */
+     the text passes finish after the render */
   const sr=document.getElementById("scoreRow");const pts=sr?num162c(sr.querySelector("b")&&sr.querySelector("b").textContent,/(\d+)/):null;
   if(sr){sr.classList.add("x162c");const nx=sr.nextElementSibling;if(nx&&/SIELE/.test(nx.textContent))nx.classList.add("x162c")}
   let etapa=null;hb.querySelectorAll(".chip").forEach(c=>{const m=c.textContent.trim().match(/^(?:Etapa|Stage) (\d+) \/ (?:Etapa |Stage )?(\d+)$/);if(m){etapa="Etapa "+m[1]+" / Etapa "+m[2];c.classList.add("x162c")}});
@@ -112,7 +98,7 @@ function menu162c(){try{const hb=document.getElementById("hoyBox");if(!hb)return
   if(brjRow){brj=num162c(brjRow.textContent,/(\d+)\s*\/\s*100/);brjRow.classList.add("x162c")}
   const plan=num162c((hb.querySelector(".hide126")||{}).textContent,/(\d+)\s*(?:días de plan|plan days)/);
   const rk=P&&RK?RK[P.rank]:null,nx=P&&RK?RK[P.rank+1]:null,fp=P?Math.round(P.fp):0;
-  const headH=`<span class="h162c"><b>🎖 ${E162c(rk?rk[0]:"Turista")} · ${fp} FP</b><span class="en154">${E162c(rk?rk[1]:"Tourist")} · your rank (Fluidez Parche, 0-1000)</span>`+
+  const headH=`<span class="h162c"><b>🎖 ${E162c(rk?rk[0]:"Turista")} · ${fp} FP</b><span class="en154">${E162c(rk?rk[1]:"Tourist")} · your rank</span>`+
     (nx?`<span class="small muted">Próximo rango: ${E162c(nx[0])} · desde ${nx[2]} FP<span class="en154">Next rank: ${E162c(nx[1])}, at ${nx[2]} FP</span></span>`:"")+`</span>`;
   /* «📊 Más detalles» opens its own small screen (always fits, B goes back to the menu); the values are the ones read above */
   det162c={pts,etapa,brj,plan,brjGo:brjBtn&&typeof brjBtn.onclick==="function"?brjBtn.onclick:null};
@@ -136,19 +122,18 @@ const Q1_162c=`<div class="q162c" data-q="1"><div><b>¿Vuelves mañana?</b> <spa
   <div class="qr162c"><button class="btn sm" data-k="q162c" data-pd130b="1" data-v="si">Sí<span class="en154">Yes</span></button><button class="btn sm" data-k="q162c" data-pd130b="1" data-v="nose">No sé<span class="en154">Not sure</span></button></div></div>`;
 const Q2_162c=`<div><b>¿Qué te gustó más?</b><span class="en154">What did you like most?</span></div>
   <div class="qr162c"><button class="btn sm" data-k="q162c" data-pd130b="1" data-v="fam">La familia<span class="en154">The family</span></button><button class="btn sm" data-k="q162c" data-pd130b="1" data-v="jue">Los juegos<span class="en154">The games</span></button><button class="btn sm" data-k="q162c" data-pd130b="1" data-v="nada">Nada<span class="en154">Nothing</span></button></div>`;
-/* on the pad the card is driven by fx161a's ring (class f161a). The question buttons carry data-pd130b, like fx161a's «Guardar y parar»
-   and 🔊, so the shared pad layer (pd130) never moves DOM focus onto them: its own D-pad focus would fight the ring and A would
+/* on the pad the card is driven by the stop-card ring (class f161a). The question buttons carry data-pd130b, like «Guardar y parar»
+   and 🔊, so the shared pad layer never moves DOM focus onto them: its own D-pad focus would fight the ring and A would
    click «Seguir jugando». No DOM focus moves on the pad; on mouse / keyboard the focus follows the question. */
 const pad162c=had=>!!had||document.body.dataset.input==="pad";
-/* Two pad layers drive the stop card: fx161a's ring (list order, clicks on the release of A) and, when Emily's box is closed, the shared
-   pad layer pd130 (spatial D-pad on DOM focus, clicks on the press). While a question is on the card, DOM focus follows the ring every
+/* Two pad layers drive the stop card: the ring (list order, clicks on the release of A) and, when Emily's box is closed, the shared
+   pad layer (spatial D-pad on DOM focus, clicks on the press). While a question is on the card, DOM focus follows the ring every
    frame so both pick the same button; the click guard in card162c drops the second click of the same A. */
 function sync162c(d,sec){const f=()=>{if(!d.isConnected||!sec.isConnected)return;
   if(document.body.dataset.input==="pad"){const r=d.querySelector("button.f161a");if(r&&document.activeElement!==r){try{const P=window.PD130pad;if(P&&P.setFocus)P.setFocus(r);else r.focus({preventScroll:true})}catch(_){}}}
   requestAnimationFrame(f)};requestAnimationFrame(f)}
 function card162c(d){if(!d||d.__z162c)return;d.__z162c=1;const t=T162c();if(!t)return;t.sc++;
-  /* one A = one click. With Emily's box closed, pd130 clicks on the press and fx161a on the release: «Guardar y parar» then had its
-     «Guardado ✓» card closed at once by the release (seen in s147 too), and an answer here would also pick the next question's button */
+  /* one A = one click: one pad layer clicks on the press and the ring again on the release */
   const G={t:-1e9};d.addEventListener("click",e=>{const n=performance.now();if(n-G.t<450){e.stopImmediatePropagation();e.preventDefault();return}G.t=n},true);
   d.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.closest(".q162c"))return;
     if(b.dataset.k==="go"||b.dataset.k==="stop"){log162c("c",b.dataset.k);if(b.dataset.k==="go")save162c()}},true);
@@ -157,17 +142,17 @@ function card162c(d){if(!d||d.__z162c)return;d.__z162c=1;const t=T162c();if(!t)r
   const q=document.createElement("div");q.className="q162c";q.innerHTML=Q1_162c;const sec=q.firstElementChild;inn.insertBefore(sec,row);sync162c(d,sec);
   let a1=null,t1=0;
   sec.addEventListener("click",e=>{const b=e.target.closest("button");e.stopPropagation();if(!b)return;
-    /* the pad layer clicks on the press and fx161a's ring again on the release: one answer per A */
+    /* the pad layer clicks on the press and the ring again on the release: one answer per A */
     if(performance.now()-t1<450)return;t1=performance.now();
     const L=[...d.querySelectorAll("button")].filter(x=>!x.disabled&&x.getClientRects().length),slot=L.indexOf(b),had=b.classList.contains("f161a");
     if(sec.dataset.q==="1"){a1=b.dataset.v;sec.dataset.q="2";sec.innerHTML=Q2_162c;
-      /* keep the pad cursor on the same slot (fx161a's ring index stays valid): «Sí» lands on «La familia», «No sé» on «Los juegos» */
+      /* keep the pad cursor on the same slot (the ring index stays valid): «Sí» lands on «La familia», «No sé» on «Los juegos» */
       const L2=[...d.querySelectorAll("button")].filter(x=>!x.disabled&&x.getClientRects().length),nb=L2[slot];
       if(nb){if(had)nb.classList.add("f161a");if(!pad162c(had))try{nb.focus({preventScroll:true})}catch(_){}}}
     else{log162c("w",a1||"-",b.dataset.v||"-");save162c();sec.dataset.q="3";
-      sec.innerHTML=`<div><b>¡Gracias!</b> Queda guardado solo en este dispositivo.<span class="en154">Thanks! Saved on this device only.</span></div>`;
+      sec.innerHTML=`<div><b>Gracias</b> · queda guardado solo en este dispositivo<span class="en154">Thanks · saved on this device only</span></div>`;
       const go=d.querySelector('button[data-k="go"]');if(go&&!pad162c(had))try{go.focus({preventScroll:true})}catch(_){}}});
-  /* fx114 focuses the first button at 50 ms: on mouse / keyboard keep it on «Seguir jugando», not on «Sí» */
+  /* the card focuses its first button at 50 ms: on mouse / keyboard keep it on «Seguir jugando», not on «Sí» */
   setTimeout(()=>{try{const a=document.activeElement;if(a&&sec.contains(a)){const go=d.querySelector('button[data-k="go"]');if(go)go.focus({preventScroll:true})}}catch(_){}},90);
   save162c()}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.id==="stop114")try{card162c(n)}catch(_){}}).observe(document.body,{childList:true});

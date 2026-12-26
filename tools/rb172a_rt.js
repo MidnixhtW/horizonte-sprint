@@ -1,4 +1,4 @@
-/* rb172a runtime (s172): La escalera v3 (out/briefs/rubric172.md). Data: window.HZrubric172r (tools/rb172a_rubric.json).
+/* La escalera v3: misiones per Nivel, evidence-based ticks. Data: window.HZrubric172r.
    One shared scope: every top-level name ends in _172r or 172r. No chance, no timers for the player, nothing leaves the page.
    The save lives in st.rb172r only (v2's st.rb169f is read, never rewritten).
 
@@ -11,7 +11,7 @@
    misiones(n)    -> Nivel n's misiones with progress: {id, skill, es, en, line_es, line_en, ok, pronto, gated, txt, pips, today}
    warnings()     -> content warnings (a misión whose steps have no authored items)
    z              -> 0-based adapters for fx169c: z.mark(i), z.stat(i), z.next()
-   Evidence rule (brief 3.2): audio for 👂, cold or audio for 👀, prod for 💬; recent / help / context / luck never count; a 2-option pick counts 0.5;
+   Evidence rule: audio for 👂, cold or audio for 👀, prod for 💬; recent / help / context / luck never count; a 2-option pick counts 0.5;
    ticked at N weighted right on K distinct items, on D calendar days, the last right gap_h after the first, cc over the last 12 >= bar.
    ===================================================================================================================== */
 (function(){
@@ -65,9 +65,8 @@ function tick_172r(){let ch=false;LV_172r.forEach(L=>L.mis.forEach(m=>{const x=e
 function misView_172r(n){return LV_172r[n-1].mis.map(m=>{const x=eval_172r(m),e=x.e,q=x.q,ok=!!e.ok;
   const gated=!ok&&m.skill==="resp"&&RU_172r.resp_needs_oir!==false&&!oirDone_172r(n);
   const r=Math.min(q.n,Math.floor(e.r)),d=Math.min(q.days,x.nD);
-  /* s172 look v2: game words, no «aciertos» / «día n de N» */
-  let txt;if(ok)txt="✓ ¡Cumplida!";else if(x.pronto)txt="Pronto · coming soon";else if(gated)txt="🔒 Primero la misión 👂 · after the 👂 quest";
-  else if(x.today&&!(x.nD>=q.days&&x.gapOk))txt="Hoy ✓ · vuelve mañana · today ✓: come back tomorrow";
+  let txt;if(ok)txt="✓ Cumplida";else if(x.pronto)txt="Más adelante · later";else if(gated)txt="🔒 Después de la misión de oído · after the listening quest";
+  else if(x.today&&!(x.nD>=q.days&&x.gapOk))txt="Hoy ✓ · vuelve mañana · back tomorrow";
   else if(!e.r&&e.seen)txt="Ya la viste · ahora de memoria · seen it: now from memory";
   else txt="Golpes "+"●".repeat(r)+"○".repeat(Math.max(0,Math.min(8,q.n)-r));
   const sk=SK_172r[m.skill]||{};
@@ -107,7 +106,7 @@ function compute_172r(raw){const M=raw.marks||[];mig_172r(raw);tick_172r();
 /* small wins: «¡Lista por hoy!» once a day per misión; the migration note once */
 function wins_172r(v){const R=S_172r(),td=day_172r();
   v.crit.forEach(c=>{if(!c.ok&&c.today&&!c.pronto&&R.td[c.id]!==td&&!(c.pips.d>=c.pips.D)){R.td[c.id]=td;
-    setTimeout(()=>{try{toast("🗺️ «"+c.es+"»: hoy ✓ · vuelve mañana y la cierras. · Today ✓: come back tomorrow to finish it.")}catch(_){}},400)}});
+    setTimeout(()=>{try{toast("🗺️ «"+c.es+"»: hoy ✓ · mañana la cierras · Back tomorrow to finish it")}catch(_){}},400)}});
   if(R.card===1){R.card=2;sv_172r();setTimeout(()=>{try{toast("🪜 La escalera ahora va por misiones. Lo que ya hiciste cuenta: las misiones a medias se cierran otro día. · La escalera now runs on quests; what you did counts, half-done ones finish on another day.")}catch(_){}},1500)}}
 window.HZdec172r=function(raw,h){if(!raw||!raw.marks||!S_172r())return raw;H_172r=h||H_172r;
   if(cache_172r&&cacheRaw_172r===raw&&!dirty_172r&&Date.now()-cacheT_172r<3000)return cache_172r;
@@ -116,23 +115,22 @@ function cur_172r(){try{const v=window.HZnivel&&HZnivel();if(v&&v.v3)return v}ca
 
 /* ---------------- toasts and the Nivel-up card (hooks from fx169f's up169f / celebrate169f) ---------------- */
 window.HZupT172r=function(was,v){const R=S_172r();(v.crit||[]).filter(c=>c.ok&&!R.ann[c.id]).forEach(c=>{R.ann[c.id]=1;
-  try{sfx.rank()}catch(_){}try{toast("🗺️ ¡Misión cumplida! «"+c.es+"» · Quest complete: “"+c.en+"”")}catch(_){}});sv_172r()};
+  try{sfx.rank()}catch(_){}try{toast("🗺️ Misión cumplida: «"+c.es+"» · Quest complete: “"+c.en+"”")}catch(_){}});sv_172r()};
 window.HZcele172r=function(v){try{sfx.rank()}catch(_){}try{confetti()}catch(_){}const R=S_172r();(LV_172r[v.n-2]||{mis:[]}).mis.forEach(m=>{if(R)R.ann[m.id]=1});
   const old=document.getElementById("nv169f");if(old)old.remove();const d=document.createElement("div");d.className="overlay";d.id="nv169f";
   const ms=(v.crit||[]).map(c=>`<div>${E_172r(c.ic)} <b>${E_172r(c.es)}</b><span class="small muted en154">${E_172r(c.en)}</span></div>`).join("");
   d.innerHTML=`<div class="win stack hz-nogl nv172r" role="dialog" aria-modal="true" aria-labelledby="nv172rT" style="max-width:540px;text-align:center"><div class="lbl">🪜 La escalera</div>
    <h1 class="pix" id="nv172rT" style="font-size:20px">¡Abriste ${E_172r(v.label)}!</h1><div class="small muted">${E_172r(v.full)} · ${E_172r(v.band_en)}: a new zone</div>
    <div class="small">Tus nuevas misiones · your new quests</div><div class="ms172r">${ms}</div>
-   <div class="small">Emily: «¡Eche, mi amor! ¡Ya vas en ${E_172r(v.label)}!»</div><div class="small muted en154">“Wow, love! You're at ${E_172r(v.label)} now!”</div>
+   <div class="small">Emily: «¡Eche, mi amor! ¡Ya vas en ${E_172r(v.label)}!»</div><div class="small muted en154">“Look at you, love. You're at ${E_172r(v.label)} now.”</div>
    <button class="btn gold wide" id="nv169fOk" type="button">¡De una!</button></div>`;
   document.body.appendChild(d);const b=d.querySelector("#nv169fOk");b.onclick=()=>d.remove();setTimeout(()=>{try{b.focus()}catch(_){}},50)};
 
 /* ---------------- La escalera v3 screen ---------------- */
 let sel_172r=null,foc_172r=null,det_172r=false;
-/* s172 look v2 (Dre: «reads like a report card»): a game quest screen. Zone title + a bar to the Reto de nivel, misiones as quest cards,
-   one big gold «Siguiente misión», a slim zone track for the 10 Niveles; the step list waits behind «Ver detalles». Same evidence rules. */
-function st_172r(c){if(c.ok)return["✓ ¡Cumplida!","Done!"];if(c.pronto)return["Pronto","Coming soon"];if(c.gated)return["🔒 Primero la misión 👂","After the 👂 quest"];
-  if(c.today&&!(c.pips.d>=c.pips.D))return["Hoy ✓ · vuelve mañana","Today ✓: come back tomorrow"];if(c.seen1)return["Ya la viste · ahora de memoria","Seen it: now from memory"];return null}
+/* zone title, a bar to the Reto de nivel, quest cards, one «Siguiente misión» button, a zone track; steps behind «Ver detalles» */
+function st_172r(c){if(c.ok)return["Cumplida","Done"];if(c.pronto)return["Más adelante","Later"];if(c.gated)return["Después de la misión de oído","After the listening quest"];
+  if(c.today&&!(c.pips.d>=c.pips.D))return["Hoy ✓ · vuelve mañana","Back tomorrow"];if(c.seen1)return["Ya la viste · ahora de memoria","Seen it: now from memory"];return null}
 function pips_172r(c){if(c.ok||c.pronto||c.gated)return "";const P=c.pips;let s="";for(let i=0;i<Math.min(P.n,8);i++)s+=`<i class="${i<P.r?"on":""}"></i>`;
   return `<span class="pp172r" role="img" aria-label="${P.r} de ${P.n} golpes">${s}</span>`}
 function misRow_172r(c,cur){const ic=c.ok?"✓":c.gated?"🔒":c.ic,s=st_172r(c);

@@ -240,6 +240,14 @@ const setRank = (T, w, r) => { T.S().p[w].pts = T.THR[r]; };
     sc.opts.forEach(o => assert(o[0] && o[1] && o[2], 'reply + reaction es/en'));
     if (T.PPL[w].ud) sc.opts.forEach(o => assert(!/\b(tú|ti|tu)\b/i.test(o[0]), 'usted replies to ' + w + ': ' + o[0]));
   }
+  /* Baye is never placed: each of his scenes is a video call from its title and first line, and no line puts him in a city, house,
+     terrace, kitchen, church or table, or has him visiting */
+  for (const r of [2, 4]) {
+    const sc = T.SCENES['baye' + r], all = [sc.es, sc.en].concat(...sc.lines.map(L => [L[1], L[2]]), ...sc.opts.map(o => [o[0], o[1], o[2]])).join(' | ');
+    assert(/videollamada/.test(sc.es) && /video call/.test(sc.en), 'baye' + r + ' title is a video call: ' + sc.es);
+    assert(sc.lines[0][0] === 'nar' && /videollamada/i.test(sc.lines[0][1]) && /video/i.test(sc.lines[0][2]), 'baye' + r + ' opens on the call: ' + sc.lines[0][1]);
+    assert(!/de visita|terraza|cocina|en la casa|mi casa|siéntate|después de misa|visiting|terrace|kitchen|after Mass|\bsit\b|Ven, mete|desde mi casa|aquí tengo|esta costa/i.test(all), 'baye' + r + ' places him nowhere: ' + all);
+  }
   assert.strictEqual(T.playScene('tachi2'), false, 'locked at rank 0');
   setRank(T, 'tachi', 2); assert.deepStrictEqual([...T.newScenes('tachi')], [2]); assert.strictEqual(T.newScenesAll(), 1);
   assert.strictEqual(T.playScene('tachi4'), false, 'rank 4 scene locked at rank 2');

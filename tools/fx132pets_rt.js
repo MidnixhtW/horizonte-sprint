@@ -67,7 +67,7 @@ function s132ptNum(n){n=Math.max(0,Math.floor(+n||0));if(n<30)return S132PT_U[n]
 const S132PT_ROSTER=[
  {id:"rex",es:"Rex, perro rescatista",en:"Rex, rescue dog",nom:"Rex",ab:"escudo",V:[1,2,3,4,5],tag:"Ataja",ic:"🐕"},
  {id:"whiskers",es:"Don Bigotes",en:"Don Bigotes, the barrio cat",nom:"Don Bigotes",ab:"pesos",V:[2,3,4,5,6],tag:"+$ por acierto",ic:"🐈"},
- {id:"goose",es:"El ganso del parque",en:"The park goose",nom:"Honorio",ab:"xp",V:[10,13,16,20,25],tag:"+XP",ic:"🪿"},
+ {id:"goose",es:"El ganso del parque",en:"The park goose",nom:"Honorio",ab:"xp",V:[10,13,16,20,25],tag:"+progreso",ic:"🪿"},
  {id:"falcon",es:"El halcón de La Popa",en:"The La Popa hawk",nom:"Rayo",ab:"golpe",V:[10,13,16,20,25],tag:"+daño",ic:"🦅"},
  {id:"eagle",es:"El cóndor",en:"The Andean condor",nom:"Andino",ab:"plata",V:[8,10,12,15,18],tag:"+pesos",ic:"🦅"},
  {id:"raven",es:"La guacamaya",en:"The macaw",nom:"Lucero",ab:"red",V:[10,13,16,20,25],tag:"+red",ic:"🦜"},
@@ -101,15 +101,15 @@ const S132PT_AB={
  escudo:v=>[(v===1?"Ataja el primer golpe":"Ataja los primeros "+v+" golpes")+" de cada pelea, y cada golpe atajado te da +1 carga de tumbao.",
    "Blocks the first "+(v===1?"hit":v+" hits")+" of each fight; each block gives +1 overdrive charge."],
  pesos:v=>["+$"+v+" por cada respuesta buena.","+$"+v+" per right answer."],
- xp:v=>["+"+v+"% de XP.","+"+v+"% XP."],
+ xp:v=>["+"+v+"% de progreso.","+"+v+"% progress."],
  golpe:v=>["+"+v+"% de daño en tus golpes.","+"+v+"% damage on your hits."],
  plata:v=>["+"+v+"% de pesos en todo lo que ganas.","+"+v+"% pesos on everything you earn."],
  red:v=>["+"+v+"% de probabilidad al tirar la red.","+"+v+"% capture chance with nets."],
  truco:v=>["Te muestra el Truco solito en "+(v===1?"la primera pregunta":"las primeras "+v+" preguntas")+" de cada pelea.","Shows the memory trick by itself on the first "+(v===1?"question":v+" questions")+" of each fight."],
- eco:v=>["Después de una respuesta buena, repite la frase grabada (si hay audio) y te da +"+v+" XP.","After a right answer it repeats the recorded line (when there is audio): +"+v+" XP."],
+ eco:v=>["Después de una respuesta buena, repite la frase grabada (si hay audio) y te da +"+v+" de progreso.","After a right answer it repeats the recorded line (when there is audio): +"+v+" progress."],
  tino:v=>["La zona de crítico es "+v+" puntos más ancha.","The critical zone is "+v+" points wider."],
  candado:v=>["Rompe un candado al empezar cada pelea de jefe"+(v?", y otro cada "+v+" respuestas buenas.":"."),"Breaks one lock at the start of each boss fight"+(v?", and another every "+v+" right answers.":".")],
- calma:v=>["Si piensas con calma (5 segundos o más) y aciertas: +"+v+" XP. Sin afán.","Take your time (5+ seconds) and get it right: +"+v+" XP. No rush."],
+ calma:v=>["Si piensas con calma (5 segundos o más) y aciertas: +"+v+" de progreso. Sin afán.","Take your time (5+ seconds) and get it right: +"+v+" progress. No rush."],
  siesta:v=>["La primera pelea de cada día te da +$"+v+" al final.","Your first fight each day pays +$"+v+" at the end."],
  pista:v=>["Quita una opción mala en "+(v===1?"la primera pregunta":"las primeras "+v+" preguntas")+" de cada pelea.","Removes one wrong option on the first "+(v===1?"question":v+" questions")+" of each fight."],
  mandado:(v,lv)=>["Una vez al día te trae el mandado: "+s132ptList(S132PT_MAND[lv-1],false)+".","Once a day it runs an errand for you: "+s132ptList(S132PT_MAND[lv-1],true)+"."],
@@ -121,7 +121,7 @@ const S132PT_AB={
  racha:v=>["Cada 5 de racha (5, 10, 15…): +$"+v+".","Every 5 in a row (5, 10, 15…): +$"+v+"."],
  mordida:v=>["Tu primer golpe de cada pelea es una triple mordida (×3)"+(v?", y otra cada "+v+" respuestas buenas.":"."),"Your first hit each fight is a triple bite (×3)"+(v?", and another every "+v+" right answers.":".")],
  jefe:v=>["Cuando le ganas a un jefe: +$"+v+".","When you beat a boss: +$"+v+"."],
- repaso:v=>["En El Café, cada respuesta buena: +"+v+" XP.","In El Café, each right answer: +"+v+" XP."],
+ repaso:v=>["En El Café, cada respuesta buena: +"+v+" de progreso.","In El Café, each right answer: +"+v+" progress."],
  memoria:v=>["En las preguntas de memoria (Dilo de memoria y las que vuelven cambiadas): +$"+v+".","On memory questions (recall and reshaped ones): +$"+v+"."]
 };
 /* how fully each ability is wired to the game (for the report and the test) */
@@ -252,11 +252,11 @@ function s132ptStart(){const b=s132ptBat();if(!b||!b.active)return;const B=s132p
 function s132ptAnswer(b,pre){if(!b||!pre)return;const B=s132ptB(b),a=s132ptAct();if(!a)return;
   if(a.ab==="escudo"&&(b.blocked|0)>pre.blocked){const g=(b.blocked|0)-pre.blocked;b.od=Math.min(s132ptOdMax(),(b.od||0)+g);s132ptPop("🐕 "+a.c.nom+" atajó el golpe: +"+g+" carga","var(--sky)")}
   if(b.lastOk!==true)return;B.ok++;const q=pre.q;
-  if(a.ab==="eco"&&q&&!B.eco[pre.i]){const t=s132ptEcoLine(q);if(t){B.eco[pre.i]=1;setTimeout(()=>{try{window.HZplaySeq([t])}catch(_){}},700);s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🦜 ¡Repite! +"+a.v+" XP","var(--sky)")}}
-  if(a.ab==="calma"&&b.mode!=="medic"&&(+b.ansMs||0)>=S132PT_SLOW&&(+b.ansMs||0)<99999){s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🐢 Sin afán: +"+a.v+" XP","var(--good)")}
+  if(a.ab==="eco"&&q&&!B.eco[pre.i]){const t=s132ptEcoLine(q);if(t){B.eco[pre.i]=1;setTimeout(()=>{try{window.HZplaySeq([t])}catch(_){}},700);s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🦜 ¡Repite!","var(--sky)")}}
+  if(a.ab==="calma"&&b.mode!=="medic"&&(+b.ansMs||0)>=S132PT_SLOW&&(+b.ansMs||0)<99999){s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🐢 Sin afán: bien pensado","var(--good)")}
   if(a.ab==="racha"&&b.mode!=="medic"&&(b.combo|0)>0&&(b.combo|0)%5===0&&(b.combo|0)!==pre.combo){s132ptPay(a.v,b);s132ptPop("🐦 ¡Racha de "+b.combo+"! +$"+a.v,"var(--gold)")}
   if(a.ab==="memoria"&&q&&(q.recall||q.mirror)){s132ptPay(a.v,b);s132ptPop("🐦 De memoria: +$"+a.v,"var(--gold)")}
-  if(a.ab==="repaso"&&b.mode==="medic"){s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🦉 Repaso: +"+a.v+" XP","var(--good)")}
+  if(a.ab==="repaso"&&b.mode==="medic"){s132ptXP(a.v);b.xp=(b.xp||0)+a.v;s132ptPop("🦉 Repaso: más progreso","var(--good)")}
   if(a.ab==="candado"&&a.v>0&&b.mode==="boss"&&B.ok%a.v===0){const sp=window.HZspice132&&window.HZspice132.shop;let t=null;try{t=sp&&sp.breakOne?sp.breakOne(b):null}catch(_){}if(t){B.locks++;s132ptPop("🦎 ¡Otro candado roto!","var(--gold)")}}
   if(a.ab==="mordida"&&a.v>0&&b.mode!=="medic"&&B.ok%a.v===0&&!b.autocrit){b.autocrit=true;B.bites++}}
 /* the loro only ever plays a line that already has a recorded clip */

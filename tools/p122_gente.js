@@ -94,8 +94,8 @@ const JOBS=[
  J("mototaxista","🛵","mototaxista","mototaxista",[20,55],"te lleva gratis","a free ride toward your goal"),
  J("lotero","🎟","lotero","lotera",[35,70],"te regala un billete del chance","hands you a free chance ticket"),
  J("pescador","🎣","pescador","pescadora",[22,70],"hace trueque de palabras de pescado","fish-word trade"),
- J("champetero","🎧","picotero","picotera",[18,45],"pone música y te da un bonus de XP","a party moment with an XP bonus"),
- J("raspao","🍧","vendedor de raspao","vendedora de raspao",[18,60],"te da un raspao con bonus de XP","a shaved ice with an XP buff"),
+ J("champetero","🎧","picotero","picotera",[18,45],"pone música y te da un empujón de progreso","a party moment with a progress boost"),
+ J("raspao","🍧","vendedor de raspao","vendedora de raspao",[18,60],"te da un raspao que te sube el progreso","a shaved ice that boosts your progress"),
  J("abuela","👵","abuelo en la terraza","abuela en la terraza",[62,85],"te enseña una frase de la casa","teaches a house phrase",{fOnly:1}),
  J("estudiante","🎒","estudiante","estudiante",[16,24],"te da una pista de patrón (como en Detective)","a pattern hint, Detective style"),
  J("policia","👮","policía turístico","policía turística",[24,50],"te da direcciones y una mini lección de «usted»","directions and a mini «usted» lesson"),
@@ -303,8 +303,8 @@ function runFn(c,q,R){const G=gS(),big=q>=0.5,sl={b:c.barrio};let r;
   r=did?["Te regalo un chance, sin costo.","I'm giving you a free chance ticket."]:["Te guardo un chance para cuando abra el puesto.","I'll keep a chance ticket for you for when the stall opens."];break}
  case"palenquera":{const f=pick(R,FRUTAS),n=big?10:6;cashAdd(n);r=[`Me compraste ${f[0]} y te sobran las vueltas: +${n} 🪙. ${cap(f[0])} = ${f[1]}.`,`You bought ${f[1]} and got change back: +${n} coins.`];break}
  case"pescador":{const f=pick(R,PECES),n=big?5:3;cashAdd(n);r=[`Trueque: tú me das una palabra, yo te doy ${f[0]} (${f[1]}) y +${n} 🪙.`,`Trade: you give me a word, I give you ${f[1]} and +${n} coins.`];break}
- case"champetero":{const n=big?20:12;xp(n);r=[`¡Suena tu canción! Momento de fiesta: +${n} XP.`,`Your song plays! Party moment: +${n} XP.`];break}
- case"raspao":{const n=big?12:8;xp(n);G.buff={d:today(),t:"raspao"};r=[`Raspao de limón bien frío: +${n} XP y hoy rindes más (buff).`,`Ice-cold lemon shaved ice: +${n} XP and you do better today (buff).`];break}
+ case"champetero":{const n=big?20:12;xp(n);r=[`¡Suena tu canción! Momento de fiesta: más progreso.`,`Your song plays. Party moment: more progress.`];break}
+ case"raspao":{const n=big?12:8;xp(n);G.buff={d:today(),t:"raspao"};r=[`Raspao de limón bien frío: más progreso, y hoy rindes más.`,`Ice-cold lemon shaved ice: more progress, and you do better today.`];break}
  case"abuela":{const f=pick(R,PERS.abuela.frases);G.frases=G.frases||[];if(!G.frases.some(x=>x[0]===f[0]))G.frases.push(f);
   let card="";try{const v=window.vizFind58&&vizFind58(f[0]);if(v)card=typeof v==="string"?v:(v.html||"")}catch(_){}
   r=[`Mi frase de la casa: «${f[0]}»`,`My house phrase: «${f[0]}» = ${f[1]}`];r.card=card;break}
@@ -351,7 +351,7 @@ function finish(){const G=gS(),c=CH.c,rec=CH.rec,day=today(),R=mb32((c.seed^CH.c
  if(rec.fd!==day){rec.fd=day;if(rec.fr<5){rec.fr++;frGain=true}}
  rec.chats++;G.chats++;rec.last_={topic:CH.chat.topic,q};
  if(rec.fr>=3&&!rec.gift){rec.gift=true;const f=pick(R,PERS[c.pers].frases);rec.frase=f;newFrase=f;
-  if(R()<0.5){const n=15+Math.floor(R()*26);cashAdd(n);gift={es:`Un regalito: +${n} 🪙`,en:`A small gift: +${n} coins`}}else{const n=20+Math.floor(R()*21);xp(n);gift={es:`Un regalito: +${n} XP`,en:`A small gift: +${n} XP`}}}
+  if(R()<0.5){const n=15+Math.floor(R()*26);cashAdd(n);gift={es:`Un regalito: +${n} 🪙`,en:`A small gift: +${n} coins`}}else{const n=20+Math.floor(R()*21);xp(n);gift={es:`Un regalito: más progreso`,en:`A small gift: more progress`}}}
  let fn;if(rec.fnd===day)fn={es:"Hoy ya te ayudé con lo mío; vuelve mañana, mi llave.",en:"I already helped you today; come back tomorrow.",card:"",again:true};else if((G.fnd===day?G.fnN|0:0)>=FN_MAX){fn={es:"Hoy ya te ayudó medio barrio, mi llave. Vuelve mañana y seguimos.",en:"Half the barrio already helped you today. Come back tomorrow.",card:"",again:true}}   /* s154: new random neighbours would pay XP and coins forever; 6 favours a day */
  else{rec.fnd=day;if(G.fnd!==day){G.fnd=day;G.fnN=0}G.fnN=(G.fnN|0)+1;fn=runFn(c,q,R)}
  CH.end={q,best,frGain,gift,newFrase,fn};CH.phase="end";save();try{confetti()}catch(_){}chatView()}

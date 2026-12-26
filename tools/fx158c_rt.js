@@ -1,4 +1,4 @@
-/* fx158c runtime (s144, Dre agent C: the ☰ menu, Ajustes, backup and side screens).
+/* Spanish-first labels for the ☰ menu, Ajustes, backup and side screens.
    1. Spanish-first labels for the ☰ menu sections, Ajustes (labels and On/Off values), Copia de seguridad, Horizonte Pass, Amigos,
       Dex, Casillero, Esta semana and Palabras que ya sé: exact text -> Spanish, with the English as a small sub-line (class en154,
       so the Inglés setting still hides it). Same mechanism as fx154d; its own table so the two never fight.
@@ -45,7 +45,7 @@ var M158c={
 "Copy save code":["Copiar código","Copy save code"],
 "Download save file":["Descargar archivo de guardado","Download save file"],
 "Load save file":["Cargar archivo de guardado","Load save file"],
-"Download HTML with my save":["Descargar el juego con mi partida","Download HTML with my save"],
+"Download HTML with my save":["Descargar el juego con mi partida","Download the game with my save"],
 /* Horizonte Pass */
 "Locked":["Bloqueado",null],"Claim":["Reclamar",null],"Claimed":["Reclamado",null],
 /* Amigos */
@@ -101,16 +101,16 @@ var R158c=[
 [/^Next: (.*)$/,function(m){return ["Próximo: "+m[1],null]}],
 [/^Etapa (\d) band (\d+)[-–](\d+)$/,function(m){return ["Etapa "+m[1]+" · rango "+m[2]+"-"+m[3],null]}],
 [/^Tier (\d+)\/(\d+)$/,function(m){return ["Nivel del pase "+m[1]+"/"+m[2],null]}],
-[/^(\d+)\/(\d+) XP to tier (\d+)$/,function(m){return [m[1]+"/"+m[2]+" XP para el nivel "+m[3],null]}],
+[/^(\d+)\/(\d+) XP to tier (\d+)$/,function(m){return [m[1]+"/"+m[2]+" puntos para el nivel "+m[3],null]}],
 [/^(\d+) words with 2\+ correct answers$/,function(m){return [m[1]+" palabras con 2 o más aciertos",null]}],
 [/^Locked in means you practiced it this week and you'd still remember it a week from now\. (\d+) locked in all time\.$/,function(m){return ["Aprendida = la practicaste esta semana y la vas a recordar dentro de una semana. "+m[1]+" aprendidas en total.","Locked in = practiced this week and still remembered a week from now."]}],
 [/^(\d+) answered, (\d+)% right$/,function(m){return [m[1]+" contestadas, "+m[2]+"% bien",null]}],
 [/^Green is right answers\. Days before (.+) weren't tracked\.$/,function(m){return ["Verde = aciertos. Antes del "+m[1]+" no se contaba.",null]}],
 [/^Total Spanish so far: (\d+) min$/,function(m){return ["Español hasta hoy: "+m[1]+" min",null]}],
-[/^Talk to people around the barrio every day\..*Best friends:$/,function(){return ["Habla con la gente del barrio cada día. Lleva regalos, invítalos a un tinto y deja que te pregunten. Los corazones abren premios y looks únicos, y cada mejor amigo suma +2% de XP y pesos para siempre. Mejores amigos:","Talk to people every day; hearts unlock rewards, each best friend adds +2% XP and pesos."]}],
+[/^Talk to people around the barrio every day\..*Best friends:$/,function(){return ["Habla con la gente del barrio cada día. Lleva regalos, invítalos a un tinto y deja que te pregunten. Los corazones abren premios y looks únicos, y cada mejor amigo suma +2% en pesos para siempre. Mejores amigos:","Talk to people daily. Hearts open rewards and looks; each best friend adds +2% pesos for good."]}],
 [/^With (.+)$/,function(m){return ["Con "+m[1].replace(/^the /,"el "),null]}],
 [/^(\d+) pet treats?$/,function(m){return [m[1]+(m[1]==="1"?" premio":" premios")+" para mascota",null]}],
-[/^Every XP you earn fills the pass\. (\d+) XP per tier, (\d+) tiers, exclusive rewards at tiers (.*)\.$/,function(m){return ["Toda la XP que ganas llena el pase: "+m[1]+" XP por nivel, "+m[2]+" niveles, premios únicos en los niveles "+m[3].replace(", and"," y").replace(" and "," y ")+".","Every XP you earn fills the pass."]}]
+[/^Every XP you earn fills the pass\. (\d+) XP per tier, (\d+) tiers, exclusive rewards at tiers (.*)\.$/,function(m){return ["Todo lo que aprendes llena el pase: "+m[1]+" puntos por nivel, "+m[2]+" niveles, premios únicos en los niveles "+m[3].replace(", and"," y").replace(" and "," y ")+".","Everything you learn fills the pass."]}]
 ];
 /* Ajustes values: [button ids], text -> Spanish */
 var VAL158c={On:"Sí",Off:"No",Test:"Probar",Large:"Grande",Larger:"Más grande",Relaxed:"Tranquilo",Smooth:"Suave",Painted:"Pintado",Classic:"Clásico",Pixel:"Píxel"};
@@ -164,6 +164,6 @@ function backup158c(){
 var T158c=0;
 function pass158c(){var v=V158c();if(!v)return;try{backup158c()}catch(e){window.HZ158cerr=String(e)}try{tr158c(v);vals158c();dedupe158c(v)}catch(e){window.HZ158cerr=String(e)}}
 function soon158c(){if(T158c)return;T158c=setTimeout(function(){T158c=0;pass158c()},50)}
-try{new MutationObserver(soon158c).observe(V158c()||D.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(soon158c).observe(V158c()||D.body,{childList:true,subtree:true})}catch(_){}
 window.HZfx158c={pass:pass158c,look:look158c,M:M158c};
 })();

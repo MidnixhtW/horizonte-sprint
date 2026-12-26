@@ -26,7 +26,7 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
   if (file) {
     const { launch, sleep } = require('./cdp150.js');
     const K = 'horizonteSprint1', READY = 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZfx161b)';
-    const C = await launch(9532);
+    const C = await launch(+(process.argv[3] || 9532));
     try {
       await C.load(file, { [K]: JSON.stringify({ xp: 100, stars: {}, seen: { a: { r: 1 } }, savedAt: 1, intro: true, ftue: { done: true }, cash: 300 }) }, { ready: READY }); await sleep(1000);
       await C.ev(`(()=>{ITEMS.slice(0,160).forEach(it=>{st.seen[it.id]={r:1,w:0}});st.xp=48000;st.cash=20000;save()})()`);

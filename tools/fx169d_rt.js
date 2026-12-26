@@ -1,9 +1,9 @@
-/* fx169d runtime (s169 overhaul, package d: the 4-stage learning loop). See tools/fx169d.js.
+/* The 4-stage learning loop.
    One shared scope: every top-level name ends in 169d (the IIFE keeps the rest private). No chance, no timers for the player,
    nothing leaves the page. Every scene that runs through the classic scene runner (SCN + HZscnPost) gets:
      1 Scaffold & Reveal  up to 3 new chunks (the player's own reply lines), each with the Spanish (verb endings marked), the natural
                           English, a word-by-word line and a one-line tip. Shown chunks become 👀 Visto.
-     2 Guided recognition merged into the scene (user, s169: no extra screens): its first rounds ask only the shown lines, Y = English.
+     2 Guided recognition merged into the scene (no extra screens): its first rounds ask only the shown lines, Y = English.
      3 The scene          only rounds whose chunk was shown, plus up to 2 interleaved chunks you already know (or that you missed).
      4 Miss drilling      a missed chunk comes back 2 rounds later in the same scene (or in the next scene).
    Marks are La escalera's four marks: · Por delante, 👀 Visto, ✓ Lo entiendes, ★ Lo dominas (rubric169 3.5/3.6):
@@ -24,8 +24,6 @@ const clipOf169d=t=>{try{return window.HZcp169d?HZcp169d.clip(t):(window.HZvoice
 const esc169d=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const key169d=t=>String(t||"").toLowerCase().replace(/[¿?¡!.,;:«»"'()…]/g," ").replace(/\s+/g," ").trim().slice(0,80);
 const day169d=t=>{const d=new Date(t==null?Date.now():t),z=n=>(n<10?"0":"")+n;return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
-const hash169d=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
-const order169d=(arr,salt)=>arr.map((x,i)=>[hash169d(salt+"|"+i),x]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
 const DK169d={};Object.keys(DATA169d).forEach(k=>{DK169d[key169d(k)]=DATA169d[k]});
 const taxi169d=ok=>{const m=/^Lléveme (al|a la) (.+), por favor\.$/.exec(String(ok||""));return m?{en:"Take me to the "+m[2]+", please.",lit:"take-me "+(m[1]==="al"?"to-the":"to the")+" "+m[2]+", for favor.",tip:"«Lléveme a…» with usted is how you give a taxi driver a destination.",v:[["Lléveme","e"]]}:null};
 const info169d=r=>{const d=DATA169d[r.ok]||DK169d[key169d(r.ok)]||taxi169d(r.ok)||null;let en=d&&d.en;
@@ -68,8 +66,6 @@ window.HZml169={mark:mark169d,rec:k=>rec169d(key169d(k),null,false),key:key169d,
 /* ---------- scene bookkeeping ---------- */
 const boss169d=s=>/^boss_/.test(String(s.key||""));
 const plain169d=s=>!boss169d(s)&&s.key!=="taxi"&&!(s.extra&&s.extra.after)&&s.rounds.length>=2;
-const lv169d=s=>{try{return (s.S&&s.S.lv)||(window.HZFL?HZFL():1)}catch(_){return 1}};
-const ansBr169d=(s,i,ok,kind,n)=>{try{window.HZbr90&&HZbr90.ans("n:"+(s.key||"")+":"+i,lv169d(s),ok,kind,n)}catch(_){}};
 function srcOf169d(r){if(r._sk169d)return r._sk169d;try{for(const k in SCN){const S=SCN[k];if(S&&S.rounds&&S.rounds.indexOf(r)>=0)return k}}catch(_){}return ""}
 function roundBy169d(sk,ok){try{const S=SCN[sk];return S&&S.rounds?S.rounds.find(x=>x&&x.ok===ok)||null:null}catch(_){return null}}
 const clone169d=(r,sk,tag,who)=>{const o=Object.assign({},r);delete o.opts;delete o._seen48;delete o._cz52;o._sk169d=sk;o[tag]=1;if(!o.who&&who)o.who=who;return o};
@@ -134,12 +130,12 @@ function start169d(s,again){s._ml169d=1;const sk=s.key||"",who=(s.S&&s.S.who)||"
   if(plain169d(s))try{interleave169d(s)}catch(_){}
   if(!shown.length){return false}
   const pages=[];for(let i=0;i<shown.length;i+=3)pages.push(shown.slice(i,i+3));hookF169d();
-  const L=cur169d={s,who,title:(s.S&&s.S.title)||"",pages,pi:0,page:pages[0],go:()=>{try{again()}catch(e){console.warn(e)}}};
+  const L=cur169d={s,who,title:(s.S&&s.S.title)||"",pages,pi:0,page:pages[0],go:()=>{try{again()}catch(_){}}};
   scaffold169d(L);return true}
 
 /* the scene runner's post hook: fresh scene -> stage 1; answers -> marks, queue; extra rounds get a small chip */
 function install169d(){const prev=window.HZscnPost;if(prev&&prev.__z169d)return;
-  const w=function(s,again){try{if(s&&s.rounds&&s.phase==="q"&&s.i===0&&!s._ml169d&&!window.HZml169off){if(start169d(s,again))return}}catch(e){window.HZml169err=String(e&&e.stack||e).slice(0,300);console.warn(e)}
+  const w=function(s,again){try{if(s&&s.rounds&&s.phase==="q"&&s.i===0&&!s._ml169d&&!window.HZml169off){if(start169d(s,again))return}}catch(e){window.HZml169err=String(e&&e.stack||e).slice(0,300)}
     const r0=prev?prev.apply(this,arguments):undefined;
     try{if(!s||!s.rounds)return r0;const r=s.rounds[s.i];
       if(s.phase==="a"&&r&&r.opts&&s.pick!=null){s._a169d=s._a169d||{};if(!s._a169d[s.i]){s._a169d[s.i]=1;const ok=!!r.opts[s.pick].ok,k=key169d(r.ok),m=S169d();m.n++;
@@ -166,7 +162,7 @@ function installBr169d(){const B=window.HZbr90;if(!B||!B.ans||B.ans.__z169d)retu
 function installAll169d(){installBr169d();hookF169d();installPad169d();install169d();installSS169d();try{if(typeof st==="object"&&st)S169d()}catch(_){}}
 installAll169d();[600,1500,5000].forEach(ms=>setTimeout(installAll169d,ms));
 
-/* ================= La Campaña «🎯 Frases nuevas» (Dre s169 playtest): the same Scaffold & Reveal idea =================
+/* ================= La Campaña «🎯 Frases nuevas»: the same Scaffold & Reveal idea =================
    The day's cards were four silent text cards («todavía no tienen audio») and then «¿Lo reconoces?». Now each card is a moment
    in the fiction: who says it (or who you say it to) and their line, voiced with a recorded clip wherever one exists in the
    game's voice map (HZvm88, matched without accents or punctuation; a recorded line that contains the phrase counts). The check
@@ -179,21 +175,19 @@ const clip169d=t=>{try{const V=window.HZvm88||{};const s=String(t||"").trim();if
 const inLine169d=(chunk,line)=>{const c=NK169d(chunk),l=NK169d(line);return !!c&&c.length>=2&&(" "+l+" ").indexOf(" "+c+" ")>=0};
 let CX169d=null;
 /* every family line of the 30-day course: [who, es, en, kind] where kind "q" is a family line, "a" your reply to the line before */
-function course169d(){if(CX169d)return CX169d;CX169d=[];try{const T=window.HZp122_campana_test;if(!T||!T.treeOf)return CX169d;const seen=new Set();
+function course169d(){if(CX169d)return CX169d;CX169d=[];try{const T=(window.HZcampana122||window.HZp122_campana_test);if(!T||!T.treeOf)return CX169d;const seen=new Set();
   for(let n=1;n<=40;n++){let t=null;try{t=T.treeOf(n)}catch(_){}if(!t||seen.has(t.id))continue;seen.add(t.id);
     (t.questions||[]).forEach(q=>{if(!q||!q.es||/^\s*\(/.test(q.es))return;CX169d.push({who:q.who,es:q.es,en:q.en,k:"q"});
       (q.answers||[]).forEach(a=>{if(a&&a.es)CX169d.push({who:q.who,es:a.es,en:a.en,k:"a",q:{who:q.who,es:q.es,en:q.en}})})});
     (t.curveballs||[]).forEach(c=>{if(c&&c.es&&!/^\s*\(/.test(c.es))CX169d.push({who:c.who,es:c.es,en:c.en,k:"q"})})}}catch(_){}return CX169d}
-const fill169d=t=>{try{const T=window.HZp122_campana_test;return T&&T.disp?T.disp(t):String(t||"")}catch(_){return String(t||"")}};
+const fill169d=t=>{try{const T=(window.HZcampana122||window.HZp122_campana_test);return T&&T.disp?T.disp(t):String(t||"")}catch(_){return String(t||"")}};
 /* the moment a phrase lives in: your reply to a family line (best: it can be the check), else a family line that uses it */
 function moment169d(es){const L=course169d();let best=null,score=-1;
   L.forEach(x=>{const isA=x.k==="a"&&NK169d(fill169d(x.es))===NK169d(es),useQ=x.k==="q"&&inLine169d(es,fill169d(x.es));if(!isA&&!useQ)return;
     const sc=(isA?4:0)+(clip169d(fill169d(isA?x.q.es:x.es))?2:0)+(clip169d(es)?1:0);if(sc>score){score=sc;best=isA?{reply:1,who:x.q.who,es:x.q.es,en:x.q.en}:{reply:0,who:x.who,es:x.es,en:x.en}}});
   if(!best){try{const k=Object.keys(window.HZvm88||{}).filter(l=>l.length<=90&&inLine169d(es,l)).sort((a,b)=>a.length-b.length)[0];if(k)best={reply:0,who:null,es:k,en:""}}catch(_){}}
   return best}
-/* Dre s171 audit of La Campaña days 1-3: the situation prompt has to fit the answer. A line that answers a question gets that question
-   (voiced where a clip exists); a few prompts are rewritten so only the right line fits («Llegas a la casa. ¿Cómo saludas?» had
-   «Bien, gracias a Dios. ¿Y usted?» as its answer). New Spanish is listed in out/ov169/d_lines.md for the advisor. */
+/* La Campaña days 1-3: the situation prompt has to fit the answer; a line that answers a question gets that question. */
 const CUEFIX169d={"Bien, gracias a Dios. ¿Y usted?":{who:"rina",es:"¡Ay, mijo, llegaste! ¿Cómo estás?",en:"Oh honey, you made it! How are you?"}};
 const SITFIX169d={"¿Cómo estás?":["Ves a Fredo en la puerta. ¿Qué le preguntas?","You see Fredo at the door. What do you ask him?"],
   "O sea...":["Fredo te pregunta algo y necesitas un segundo para pensar. ¿Qué dices?","Fredo asks you something and you need a second to think. What do you say?"],
@@ -202,10 +196,10 @@ const SITFIX169d={"¿Cómo estás?":["Ves a Fredo en la puerta. ¿Qué le pregun
 window.HZsit169d=function(es){try{return SITFIX169d[String(es||"").trim()]||null}catch(_){return null}};
 /* mkQ asks a phrase as a reply to this family line (cue mode); the answer is the phrase itself, so the line must be one it answers */
 const CUEC169d={};
-window.HZcue169d=function(es,id){try{const fx=CUEFIX169d[String(es||"").trim()];if(fx)return fx;const k=id||es;if(k in CUEC169d)return CUEC169d[k];const m=moment169d(es);const T=window.HZp122_campana_test;
+window.HZcue169d=function(es,id){try{const fx=CUEFIX169d[String(es||"").trim()];if(fx)return fx;const k=id||es;if(k in CUEC169d)return CUEC169d[k];const m=moment169d(es);const T=(window.HZcampana122||window.HZp122_campana_test);
   const r=m&&m.reply&&m.who&&T&&T.WHO&&T.WHO[m.who]?{who:m.who,es:m.es,en:m.en}:null;CUEC169d[k]=r;return r}catch(_){return null}};
-function whoTag169d(k){try{const W=window.HZp122_campana_test.WHO[k];if(W)return (W.emo||"")+" "+W.es}catch(_){}return "👂 En la casa"}
-function cards169d(){const r=document.querySelector("#view #cpRoot");if(!r)return;let T=null;try{T=window.HZp122_campana_test}catch(_){}
+function whoTag169d(k){try{const W=(window.HZcampana122||window.HZp122_campana_test).WHO[k];if(W)return (W.emo||"")+" "+W.es}catch(_){}return "👂 En la casa"}
+function cards169d(){const r=document.querySelector("#view #cpRoot");if(!r)return;let T=null;try{T=(window.HZcampana122||window.HZp122_campana_test)}catch(_){}
   if(!T||!T.CP||T.CP.step!=="frases"||T.CP.ph!=="cards")return;const cs=[...r.querySelectorAll(".cpCard[data-cp=\"card\"]")];if(!cs.length||cs.every(b=>b.dataset.m169d))return;
   let voiced=0;
   cs.forEach(b=>{if(b.dataset.m169d)return;b.dataset.m169d="1";const esE=b.querySelector(".es"),enE=b.querySelector(".en");const es=(esE?esE.textContent:"").replace(/🔊/g,"").trim();if(!es)return;
@@ -225,7 +219,7 @@ document.addEventListener("click",e=>{try{const b=e.target&&e.target.closest&&e.
 /* fit: La Campaña's card and check screens (Frases nuevas, Repaso, 👂 Oído y yo) step down while the page runs past 800 px */
 function fitCp169d(){const r=document.querySelector("#view #cpRoot");if(!r)return;dupCp169d(r);for(let i=1;i<=4&&document.scrollingElement.scrollHeight>800;i++)r.classList.add("c"+i+"169d")}
 /* 👂 Oído y yo: the heard line once (fx166c does this from its own observer; done here too so the screen never waits for it) */
-function dupCp169d(r){let s=null;try{s=HZp122_campana_test.CP.step}catch(_){}if(s!=="oido")return;const N=e=>e.textContent.replace(/🔊/g,"").replace(/\s+/g," ").trim(),seen=new Set();
+function dupCp169d(r){let s=null;try{s=(window.HZcampana122||window.HZp122_campana_test).CP.step}catch(_){}if(s!=="oido")return;const N=e=>e.textContent.replace(/🔊/g,"").replace(/\s+/g," ").trim(),seen=new Set();
   [...r.querySelectorAll("div,p")].filter(e=>!e.querySelector("div,p")&&/^«.+»$/.test(N(e))).forEach(e=>{const k=N(e);if(seen.has(k))e.classList.add("d169d");else seen.add(k)})}
 let cpq169d=0;
 function cpWatch169d(){const v=document.getElementById("view");if(!v||v.__cp169d)return;v.__cp169d=1;

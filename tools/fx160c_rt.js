@@ -1,11 +1,5 @@
-/* fx160c runtime (s146, Dre agent C: later-day game, luck games, Doblaje, La gente).
-   1. Dominó con Baye: Baye puts up the prize (no coin stake any more). HZdmLeft160c() = prize games left today (3 a day, like El chance
-      and Raspa y gana), HZdmTake160c() uses one. A loss costs nothing. State st.c160c {dmDay, dmN}.
-   2. HZdmEn160c: English sub-lines for Baye's ten taunts (wording checked by the costeño advisor, s146), so a zero-Spanish player
-      understands the joke he is answering instead of guessing.
-   3. Doblaje empty state: HZdjGoBtn160c() renders a button that opens the first neighbourhood scene not played yet (HZenc108), so a
-      fresh save is no longer a dead end. HZdjGo160c() is its action.
-   No random calls. Unique names end in 160c. */
+/* Dominó prize games (3 a day, a loss costs nothing), English sub-lines for Baye's taunts, and the Doblaje empty-state button
+   that opens the first neighbourhood scene not played yet. Unique names end in 160c. */
 (function(){
 if(window.HZfx160c)return;window.HZfx160c=1;
 function day160c(){try{return today()}catch(e){return new Date().toISOString().slice(0,10)}}
@@ -30,6 +24,6 @@ function next160c(){try{var D=window.HZd108&&HZd108(),S=window.HZs108&&HZs108(),
   for(var i=0;i<ks.length;i++)if(!done[ks[i]])return {k:ks[i],t:D.enc[ks[i]].title||ks[i]};return null}catch(e){return null}}
 function esc160c(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 window.HZdjGoBtn160c=function(){var n=next160c();if(!n||typeof window.HZenc108!=="function")return "";
-  return '<button class="btn gold wide" id="dj160c" onclick="HZdjGo160c()">🎬 Vamos: '+esc160c(n.t)+'<span class="small muted en154" style="display:block">Let\'s go: '+esc160c(n.t)+' (its lines come to the booth)</span></button>'};
+  return '<button class="btn gold wide" id="dj160c" onclick="HZdjGo160c()">Vamos: '+esc160c(n.t)+'<span class="small muted en154" style="display:block">Off to '+esc160c(n.t)+'; its lines go to the booth</span></button>'};
 window.HZdjGo160c=function(){var n=next160c();if(!n)return false;try{return HZenc108(n.k)}catch(e){return false}};
 })();

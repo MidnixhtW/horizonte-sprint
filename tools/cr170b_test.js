@@ -94,9 +94,10 @@ const step = require('./cr170b.js');
         const S2=HZcr170.state().S,shown=q(".crodds b").textContent;const r0=st.cr170.rolls|0;q('[data-cr="throw"]').click();await w(1500);
         const fx=document.querySelector("#crFoe.crcatch170b,#crFoe.crglow170b")?1:0;await w(400);
         out.push({p:S2.p,shown,ph:HZcr170.state().S.phase,rolls:(st.cr170.rolls|0)-r0,hp:Math.round(S2.foes[0].hp/S2.foes[0].max*100),fx,nat:i<2,foe:S2.foes.map(f=>f.id+":"+f.lv+":"+f.hp+"/"+f.max).join(","),tw:(HZcr170.state().ctx&&HZcr170.state().ctx.tw)?JSON.stringify(HZcr170.state().ctx.tw.ev):"-"})}return JSON.stringify(out)})()`);
-      check('L3 the % shown is the % rolled (Math.round(p*100)); with its bar at 30% or less a natural reply shows 100% and is caught, with the catch flash on the sprite inside 1.5 s; a full bar stays under 90%; each throw bumps the saved throw counter',
+      check('L3 the % shown is the % rolled (Math.round(p*100)); with its bar at 30% or less a natural reply shows the 95% cap (fx176c) and, when caught, shows the catch flash on the sprite inside 1.5 s; a full bar stays under 90%; each throw bumps the saved throw counter',
         Array.isArray(r3) && r3.every(x => parseInt(x.shown) === Math.round(x.p * 100) && x.rolls === 1) && /* s172i: the third throw is the wrong-reply case after one hit; that hit can land super effective (a wild Tucán, Casa vs Casa x2, seeded by the day) and leave the bar under 30%, so the 100% rule is checked on the natural replies only, and a wrong reply is never sure */
-        r3.filter(x => x.nat && x.hp <= 30).every(x => x.p >= 1 && x.ph === 'caught' && x.fx) && r3.filter(x => x.nat && x.hp <= 30).length >= 2 && r3.filter(x => x.hp > 50).every(x => x.p < .9) && r3.filter(x => !x.nat).every(x => x.p < 1), r3);
+        /* s151: fx176c caps catch odds at 95% (never «sure»), so a low-bar natural reply shows the cap and may still slip free */
+        r3.filter(x => x.nat && x.hp <= 30).every(x => x.p >= .95 && (x.ph !== 'caught' || x.fx)) && r3.filter(x => x.nat && x.hp <= 30).length >= 2 && r3.filter(x => x.hp > 50).every(x => x.p < .9) && r3.filter(x => !x.nat).every(x => x.p < 1), r3);
       /* L6 the 👀 chip is a CSS ring */
       const r6 = await J(`(async()=>{${W}HZescalera.addMarkSource(i=>i===3?1:0);await w(3500);HZcr170.dex();await w(700);const R=document.getElementById("cr170root");
         return JSON.stringify({ring:!!R.querySelector(".crmk.m1 .crring170b"),eyes:/\\u{1F440}/u.test(R.innerHTML)||!!R.querySelector(".crmk img"),m:HZcr170._t.mark(4)})})()`);
@@ -116,7 +117,7 @@ const step = require('./cr170b.js');
         if(HZcr170.state().S.phase!=="win"){q('[data-cr="invitar"]').click();await w(200);const S2=HZcr170.state().S;q('[data-cr="reply"][data-k="'+S2.invite.opts.findIndex(o=>o.q==="natural")+'"]').click();await w(200);q('[data-cr="throw"]').click();await w(1600)}
         out.catch={fid,flv,had,pl,lv:t.lv(fid),ph:HZcr170.state().S.phase,mkp:!!q('[data-cr="mkp"]')};
         const others=Object.keys(st.cr170.own).filter(id=>id!==HZcr170.partner());const px0=others.map(id=>st.pxp[t.idx(id)]|0);
-        for(let k=0;k<2;k++){HZcr170.fight("wild");await w(400);for(let n=0;n<14;n++){const S3=HZcr170.state().S;if(["win","lose"].includes(S3.phase))break;if(S3.phase==="ask")q('[data-cr="pick"][data-k="'+S3.q.opts.findIndex(o=>o.ok)+'"]').click();else q('[data-cr="frase"]').click();await w(180)}await w(300)}
+        for(let k=0;k<2;k++){HZcr170.fight("wild");await w(400);for(let n=0;n<30;n++){const S3=HZcr170.state().S;if(["win","lose"].includes(S3.phase))break;/* tw172a «llamó a su parche» (seeded by the day) can bring a second wild creature: A = «Seguir» */if(S3.phase==="resolve"&&S3.nextFoe!=null){q('[data-cr="next"]').click();await w(180);continue}if(S3.phase==="ask")q('[data-cr="pick"][data-k="'+S3.q.opts.findIndex(o=>o.ok)+'"]').click();else q('[data-cr="frase"]').click();await w(180)}await w(300)}
         out.share=others.map((id,i)=>[id,(st.pxp[t.idx(id)]|0)-px0[i]]);
         /* Falso Amigo's real false friend: «¡Qué pena con usted!»; the wrong reply «¡Ay, qué lástima!» explains itself */
         HZcr170.fight("wild");await w(300);HZcr170.state().S.foes[0].id="falso";q('[data-cr="invitar"]').click();await w(200);

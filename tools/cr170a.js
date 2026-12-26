@@ -1,11 +1,9 @@
-/* cr170a (s170, creature core phase 1). Late step: runs after fx169g (chain165 + fx169a..g).
-   Brief: out/briefs/creature170.md. Plain version: reports/Creature core design (s170).md. Formulas: out/briefs/oss170.md.
-   1  Injects data/creatures170.json as window.CR170DATA and tools/cr170a_rt.js (El monte de La Popa: starters Tucán / Cangrejo / Tití,
-      Falso Amigo, Tilde Perdida, Trancón; Invitar with the odds shown before the throw; a team of 3 with Relevo; Cadena and Mismo
-      parche; evolution by level AND the escalera mark; El Pelao on fight 5; Seño Yolanda's Reto), plus its dark-slate CSS.
-   2  fx129p's ¿Hablamos?: two misses no longer swipe pesos (the creature just leaves). Built into the base page, so fixed here.
+/* cr170a: late step after fx169g. Creature core, part 1.
+   1  Injects data/creatures170.json as window.CR170DATA, tools/cr170a_rt.js (El monte de La Popa: starters, wild foes, Invitar with
+      the odds shown before the throw, team and Relevo, evolution, Seño Yolanda's Reto) and its dark-slate CSS.
+   2  ¿Hablamos?: two misses no longer take pesos; the creature just leaves.
    Every anchor goes through rep() and must match exactly once. Refuses to apply twice. Exports patch(s, rt, data).
-   Usage: node tools/cr170a.js [page.html]   (default out/cr170.html; never cur/emp.html from this package) */
+   Usage: node tools/cr170a.js [page.html]   (default cur/emp.html) */
 const fs = require('fs');
 const path = require('path');
 const MARK = '<meta name="cr170a" content="applied">';
@@ -106,9 +104,9 @@ ${R} .crslide{animation:crsl170a 600ms ease-out}
 </style>`;
 /* [old, new]: each old must occur exactly once in the built page */
 const EDITS = [
-  /* 2  fx129p: no peso theft. Two misses: the creature leaves; nothing is taken. */
+  /* ¿Hablamos?: two misses, the creature leaves and takes nothing */
   ['T.steal=p129steal(st.cash,T.sp,lv,T.guard);st.cash=Math.max(0,(st.cash|0)-T.steal);s.talks.run++;',
-   'T.steal=0;s.talks.run++;   /* cr170a: no peso theft (a miss never costs pesos) */'],
+   'T.steal=0;s.talks.run++;'],
 ];
 function rep(s, a, b) {
   const i = s.indexOf(a); if (i < 0) throw new Error('cr170a: anchor not found: ' + a.slice(0, 90));
@@ -141,7 +139,6 @@ function readClips(data) { const D = JSON.parse(data), dir = path.join(__dirname
 module.exports = { patch, MARK, CSS, EDITS, rep, readClips };
 if (require.main === module) {
   const f = process.argv[2] || 'cur/emp.html';
-  /* s171: guard removed; cr170a is wired into build79 */
   const s = fs.readFileSync(f, 'utf8');
   if (s.includes(MARK)) throw new Error('cr170a already applied');
   const data = fs.readFileSync(path.join(__dirname, '..', 'data', 'creatures170.json'), 'utf8');

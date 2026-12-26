@@ -27,7 +27,7 @@ function done() { console.log(`\nfx171a_test: ${ok.length} ok, ${fail.length} fa
   if (!file) return done();
   const html = fs.readFileSync(file, 'utf8'), n = t => html.split(t).length - 1;
   check('P1 the built page carries fx171a once', n('<script id="fx171a_rt">') === 1 && n(fx.MARK) === 1 && n('<style id="fx171a">') === 1);
-  check('D3 El Director\'s «pace» bark no longer says the campaign step (it says a barrio line)', n('tu día de La Campaña te espera') === 0 && n(fx.EDITS[0][1]) === 1);
+  check('D3 El Director\'s «pace» bark no longer says the campaign step (it says a barrio line)', n('tu día de La Campaña te espera') === 0 && n(require('./zz180scrub.js').stripJS(fx.EDITS[0][1])) === 1);   /* zz180scrub strips the edit's trailing comment in the shipped page */
   check('O6 (s172t) the 9 s story offer asks HZofferHold171a at its call site (dirOffer is private)', n(fx.EDITS[1][1]) === 1 && n('HZofferHold171a()') === 1);
   const { launch, sleep } = require('./cdp150.js');
   const C = await launch(+(process.argv[3] || 9867));

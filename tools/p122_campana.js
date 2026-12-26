@@ -1,4 +1,4 @@
-/* s124 Método Parche: 🗺 La Campaña (id "campana", prefix "cp:"). The main story mode: a personal 30-day course in Costeño Spanish
+/* Método Parche: 🗺 La Campaña (id "campana", prefix "cp:"). The main story mode: a personal 30-day course in Costeño Spanish
    for real talk with Emily's family, woven into the Cartagena world.
    Data: window.HZmi124 (data/mi_espanol.json, injected by tools/fx124camp.js). Audio: recorded lines only (HZvm88 / VMAP + HZplaySeq).
    The spine: HZstep / HZnext (X, the #obj72 pill) follow today's campaign day. Each step walks you to a real place or person on the map
@@ -7,19 +7,19 @@
    A day: 🔁 Repaso (day 2+, only when something is due) · 🎧 Escucha · 🎯 Frases nuevas (days 1-3: cards before Escucha) · 👂 Oído y yo (week 1)
           · 🌳 Árbol · 📖 Tu historia · 📞 Llamada (day 3+) · 🥂 Italia finale (days 28-30) · 💌 Tarjeta de Emily · 🎯 Misión real (weekly),
           then 📋 Informe del día. From day 21: 🎖 Revista antes del viaje (opt-in readiness check, never forced).
-   s125: at most 8 new phrases to SAY a day (days[].say); the rest are listen/recognize-only (days[].listen, shown in Escucha, reviewed in Repaso).
+   At most 8 new phrases to SAY a day (days[].say); the rest are listen/recognize-only (days[].listen, shown in Escucha, reviewed in Repaso).
    Checks are Spanish-first (the family's voiced question or a Spanish situation; English only after the pick or with 👆/Y).
    Production (say aloud + self-rate) has its own memory card «cpa:<id>»; «🟡 Más o menos» is a helped success (FSRS Hard), never a lapse.
    Events: HZbus "camp125" {day,step,done} when a step or day is done (the HUD chip updates at once).
    Inside: 🗺 Mapa de Charla, 📖 story bank, 🛟 rescue kit, 📻 Radio Familia.
-   s162 (engagement audit, package B): 🌀 Giro de la semana on days 8-27 (step keys gbarrio / gmesa / gensayo, one kind of fun per week),
+   🌀 Giro de la semana on days 8-27 (step keys gbarrio / gmesa / gensayo, one kind of fun per week),
    «🔭 Mañana: …» on the day recap (shown before the reward toasts), 🎯 Misión real first among the optional steps with a Spanish-first
    «⏳ Todavía no / ✅ Lo hice» report (✅ = a 🖼 photo in El Director's Álbum), and .recent() / .album() / .tomorrow() for El Director.
    Rules: no typing, no word tiles, no mic, no device TTS, no timers, Spanish-only options. A miss may cost an in-game stake (a ❤ in
    La mesa llena, a prize not won), never learning progress, earned items, rank or FP.
    Globals for other systems: HZcampana124() opens it; HZcampana124.today(), .due(lim) (queued misses first, then FSRS R<0.9, worst first),
    .queue(id) (bring a phrase back in tomorrow's Repaso), .words(), .met(id), .revista() (opens 🎖 Revista).
-   Test hook: window.HZp122_campana_test. */
+   Hook: window.HZcampana122 (also window.HZp122_campana_test). */
 (function(){
 "use strict";
 /* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
@@ -40,7 +40,7 @@ body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document
    for(const [i,k] of MAP){if(!down(i))continue;if(k==="padx"&&sh(v.querySelector("[data-nopadx]")))continue;const b=[...v.querySelectorAll("[data-"+k+"]")].find(sh);if(b){b.click();return true}}}catch(_){}
   return false}}catch(_){}})();
 /* ---------- config ---------- */
-const RINA={es:"señorita Rina",label:"Señorita Rina",en:"Miss Rina"};   /* s150: Rina is «señorita», never «señora»; Spanish lines that still say «señora Rina» follow it */
+const RINA={es:"señorita Rina",label:"Señorita Rina",en:"Miss Rina"};   /* Rina is «señorita», never «señora»; Spanish lines that still say «señora Rina» follow it */
 const NORM=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,;:«»"()]/g," ").replace(/\s+/g," ").trim();
 const TD=()=>{try{return today()}catch(_){return new Date().toISOString().slice(0,10)}};
 const DAYMS=864e5;
@@ -70,7 +70,7 @@ const OV={
  "Hola, soy [nombre].":"Hola.","Hi, I'm [name].":"Hi.","Mucho gusto, soy [nombre].":"Mucho gusto.","Nice to meet you, I'm [name].":"Nice to meet you.",
  "Hola, señora Rina, habla [nombre].":"Hola, señora Rina.","Hi, Ms. Rina, it's [name].":"Hi, Ms. Rina.",
  "Aló, señora Rina, habla [nombre].":"Aló, señora Rina.","Hello, Ms. Rina, it's [name].":"Hello, Ms. Rina.",
- /* s153: data/mi_espanol.json now says «señorita Rina» itself */
+ /* data/mi_espanol.json now says «señorita Rina» itself */
  "Hola, señorita Rina, habla [nombre].":"Hola, señorita Rina.","Aló, señorita Rina, habla [nombre].":"Aló, señorita Rina.",
  "Conocí a Emily en [lugar].":"Conocí a Emily.","I met Emily [where].":"I met Emily.","Conocí a Emily en [lugar], hace [tiempo].":"Conocí a Emily.","I met Emily [where], [time] ago.":"I met Emily.",
  "La conocí en [lugar]...":"La conocí...","I met her [where]...":"I met her...",
@@ -102,7 +102,7 @@ function fillText(t){t=String(t||"");if(t.indexOf("[")<0)return t;
   return parts.join(" ")}
 const disp=t=>fillText(t).replace(/señora Rina/g,RINA.es).replace(/Ms\. Rina/g,RINA.en);
 const blank=t=>!disp(t).trim();
-let RS154=(Date.now()^0x9e3779b9)>>>0;const rnd154=()=>{RS154^=RS154<<13;RS154>>>=0;RS154^=RS154>>>17;RS154^=RS154<<5;RS154>>>=0;return RS154/4294967296};   /* s154: own tiny PRNG */
+let RS154=(Date.now()^0x9e3779b9)>>>0;const rnd154=()=>{RS154^=RS154<<13;RS154>>>=0;RS154^=RS154>>>17;RS154^=RS154<<5;RS154>>>=0;return RS154/4294967296};   /* own tiny PRNG */
 const sh=a=>a.map(x=>[rnd154(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 const clean=es=>String(es||"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
@@ -120,7 +120,7 @@ const WHO={
  tari:{es:"Tari",npc:null,pic:null,emo:"🎖"},
  you:{es:"Tú",npc:null,pic:null,emo:"🙂"}};
 const usted=w=>w==="rina"||w==="baye"||w==="tachi";
-function face(w,s){s=s||44;const p=WHO[w]||(w&&w!=="you"?{emo:"🧑🏽",bg:"#5a4632"}:WHO.you);let src=null;   /* s162: a barrio speaker (vendor, waiter) gets a neutral face, not the player's */try{src=p.pic&&window.PIXART&&window.PIXART[p.pic]}catch(_){}
+function face(w,s){s=s||44;const p=WHO[w]||(w&&w!=="you"?{emo:"🧑🏽",bg:"#5a4632"}:WHO.you);let src=null;   /* a barrio speaker (vendor, waiter) gets a neutral face, not the player's */try{src=p.pic&&window.PIXART&&window.PIXART[p.pic]}catch(_){}
   if(src)return `<img class="cpFace" alt="" src="${src}" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
   const bg=p.bg?`background:${p.bg};`:"";
   if(p.emo2)return `<span class="cpFace cpEmo cpDuo" style="${bg}width:${s}px;height:${s}px"><span style="font-size:${Math.round(s*.46)}px">${p.emo}</span><span style="font-size:${Math.round(s*.46)}px;margin-left:-${Math.round(s*.12)}px">${p.emo2}</span></span>`;
@@ -133,24 +133,24 @@ const WK={
  1:{es:"Oído y yo",en:"Ear and me",set:"La señora Rina vino de Florida a la Casa de la familia",sen:"Rina is visiting from Florida, at the family house",art:"casa"},
  2:{es:"Devuelve la pregunta",en:"Ask it back",set:"Tía Tachi y los primos llegan de Florida; Rina llama desde allá",sen:"Tachi and the cousins visit from Florida; Rina calls from there",art:"florida"},
  3:{es:"Ayer y mañana",en:"Yesterday and tomorrow",set:"Planes y llamadas: Baye llama desde el Líbano",sen:"Plans and calls: Baye calls from Lebanon",art:"llamada"},
- 4:{es:"Italia",en:"Italy",set:"El viaje a Italia: Florencia con Baye, Tari y Emily",sen:"The trip to Italy: Florence with Baye, Tari and Emily",art:"italia"}};
+ 4:{es:"Italia",en:"Italy",set:"El viaje a Italia: Florencia con Tari y Emily; Baye, por videollamada",sen:"The trip to Italy: Florence with Tari and Emily; Baye on video calls",art:"italia"}};
 function artOf(n){const w=weekOf(n);if(w<4)return WK[w].art;if(n===22)return "aero";if(n<=25)return "florencia";if(n===28)return "llamada";return "mesa"}
-const ART_LBL={casa:"🏠 Casa de la familia",florida:"🌴 Florida",llamada:"📞 Llamada al Líbano",aero:"✈ Aeropuerto",florencia:"⛪ Florencia",mesa:"🍝 La mesa en Florencia"};
+const ART_LBL={casa:"🏠 Casa de la familia",florida:"🌴 Florida",llamada:"📞 Llamada en familia",aero:"✈ Aeropuerto",florencia:"⛪ Florencia",mesa:"📱 Videollamada desde Florencia"};
 
 /* ---------- data access ---------- */
 let PBY=null,PNORM=null;
-function idx(){const d=D();if(!d)return;if(PBY&&PBY.__d===d)return;PBY={__d:d};PNORM={};d.phrases.forEach(p=>{PBY[p.id]=p;PNORM[NORM(p.es)]=p.id})}
+function idx(){const d=D();if(!d)return;if(PBY&&PBY.__d===d)return;PBY={__d:d};PNORM={};d.phrases.forEach(p=>{PBY[p.id]=p;PNORM[NORM(p.es)]=p.id;if(p.who==="baye"&&!SITPH[p.es])SITPH[p.es]=BSIT[p.es]||BSIT[p.fn]||BSIT._})}   /* a line said to Baye gets a video-call moment */
 const ph=id=>{idx();return PBY&&PBY[id]||null};
 const pidOf=es=>{idx();return PNORM&&PNORM[NORM(clean(es))]||null};
 const dayRec=n=>{const d=D();return d&&d.days[n-1]||null};
 const weekOf=n=>{const r=dayRec(n);return r?r.week:Math.min(4,Math.ceil(n/7))};
 const treeBy=id=>(D()&&D().trees||[]).find(t=>t.id===id)||null;
 /* a day's phrases without the ones that have nothing neutral to say while their slot is empty («Mi mamá se llama …»).
-   s125: NP = the day's phrases to SAY (days[].say, at most 8); LP = the rest, listen/recognize-only (Escucha + Repaso, never production). */
+   NP = the day's phrases to SAY (days[].say, at most 8); LP = the rest, listen/recognize-only (Escucha + Repaso, never production). */
 const okP=id=>ph(id)&&!blank(ph(id).es);
-/* s143 (fx156b audit): a wrong option may not be the answer with a few words more or less («¿Todo bien?» / «¿Todo bien, mi amor?», «Nos vemos.» / «¡Nos vemos en la Florida!»): both would be right */
+/* a wrong option may not be the answer with a few words more or less («¿Todo bien?» / «¿Todo bien, mi amor?», «Nos vemos.» / «¡Nos vemos en la Florida!»): both would be right */
 const nearP=(a,b)=>{const x=" "+NORM(disp(a))+" ",y=" "+NORM(disp(b))+" ";return x===y||(x.trim()!==""&&y.trim()!==""&&(x.includes(y)||y.includes(x)))};
-/* s152 (2.1): Day 1 is two sittings. Parte 1 = 11 new phrases (the «repeat / slower» family + hello), Parte 2 = the other 10. Nothing is dropped.
+/* Day 1 is two sittings. Parte 1 = 11 new phrases (the «repeat / slower» family + hello), Parte 2 = the other 10. Nothing is dropped.
    Parte 2 opens only in a LATER session (SESS152 changes with every page load), first thing, before Day 2; Day 2 stays locked behind it.
    partOf(1): 1 = Parte 1 · 2 = Parte 2 open · 3 = Parte 2 waits for the next launch · 0 = both done (whole day) · and 0 for every other day. */
 const D1P1=["p001","p002","p003","p004","p005","p006","p008","p009","p010","p011","p012"];
@@ -182,7 +182,7 @@ const silent=n=>n<=3;            /* days 1-3: listen-only (silent period) */
 const sayAloud=n=>n>=4;
 
 /* ---------- stories ---------- */
-/* s125: days[].story is a schedule like "s01:7, s06:7" or "s04:25" (short or full version). Each story runs three times:
+/* days[].story is a schedule like "s01:7, s06:7" or "s04:25" (short or full version). Each story runs three times:
    intro (short), retell (short) and the full version. A day with no story has no 📖 step (no silent fallback any more). */
 const verOf=n=>n>=25?"day25":"day7";
 function storySched(n){const r=dayRec(n),d=D();if(!r||!d||!r.story)return [];
@@ -197,13 +197,13 @@ const nextVis=(es,i)=>{while(i<es.length&&blank(es[i]))i++;return i};
 const DINNER=["t01","t06","t05","t04","t03","t08","t09","t07","t02","t10"];
 function treeOf(n){const r=dayRec(n);if(!r)return null;
   if(r.tree==="all"){const qs=[];DINNER.forEach((id,k)=>{const t=treeBy(id);if(!t)return;const i=k%t.questions.length;qs.push(Object.assign({},t.questions[i],{_t:id,_i:i}))});
-    const t1=treeBy("t10")||treeBy("t01");return {id:"t00",title:"La cena completa (the full dinner)",questions:qs,ask_back:(treeBy("t01")||{}).ask_back||[],curveballs:(t1?t1.curveballs:[]).map(c=>Object.assign({},c,{_t:t1.id})),rescue:[],all:true}}
+    const t1=treeBy("t10")||treeBy("t01");return {id:"t00",title:"La charla completa (the whole family talk)",questions:qs,ask_back:(treeBy("t01")||{}).ask_back||[],curveballs:(t1?t1.curveballs:[]).map(c=>Object.assign({},c,{_t:t1.id})),rescue:[],all:true}}
   const t=treeBy(r.tree);if(!t)return null;
   return Object.assign({},t,{questions:t.questions.map((q,i)=>Object.assign({},q,{_t:t.id,_i:i})),curveballs:t.curveballs.map(c=>Object.assign({},c,{_t:t.id}))})}
 function mainWho(t){const c={};(t?t.questions:[]).forEach(q=>c[q.who]=(c[q.who]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||"rina"}
 let ALLANS=null;
 function allAns(){if(ALLANS)return ALLANS;ALLANS=[];(D()?D().trees:[]).forEach(t=>t.questions.forEach(q=>q.answers.forEach(a=>{const es=clean(a.es);if(es)ALLANS.push({t:t.id,es,en:a.en})})));return ALLANS}
-/* s125 honest distractors: wrong options come from the SAME tree first (its other questions' answers and its curveball moves),
+/* honest distractors: wrong options come from the SAME tree first (its other questions' answers and its curveball moves),
    so a right pick means he understood this question, not that he spotted the off-topic option. Other trees only fill the gap. */
 function distract(right,tid,n,qi){n=n||2;const bad=new Set(right.map(NORM)),t=tid&&treeBy(tid),same=[];
   if(t){t.questions.forEach((q,i)=>{if(i===qi)return;q.answers.forEach(a=>{const es=clean(a.es);if(es)same.push({es,en:a.en})})});
@@ -213,7 +213,7 @@ function distract(right,tid,n,qi){n=n||2;const bad=new Set(right.map(NORM)),t=ti
   a1.forEach(x=>bad.add(NORM(x.es)));return a1.concat(uq(sh(allAns().filter(a=>a.t!==tid))).slice(0,n-a1.length))}
 /* a reply whose phrase is taught on a later day is input only: pick it, but no «Dilo en voz alta» yet */
 const laterDay152=(es,n)=>{const id=pidOf(es),p=id&&ph(id);return !!(p&&p.day>n)};
-/* s152 (2.5): HZcampana124.words() is an ARRAY of the Spanish texts of the phrases met so far (not a word map), so the known words are built from it.
+/* HZcampana124.words() is an ARRAY of the Spanish texts of the phrases met so far (not a word map), so the known words are built from it.
    A reply with under 80% known words is input only: no «Dilo en voz alta» gate. */
 let KW152=null,KWN152=-1;
 const WORDRE152=/[a-záéíóúüñ]+/g;
@@ -238,12 +238,14 @@ function abTurn(t,n,who){const ab=t.ask_back||[];if(!ab.length)return null;const
 function treeTurns(n){const t=treeOf(n);if(!t)return [];const out=t.questions.map(q=>qTurn(q,n));
   if(n>=4&&t.curveballs.length){const k=n%t.curveballs.length;out.splice(Math.min(2,out.length),0,cbTurn(t.curveballs[k],n,k))}
   if(weekOf(n)>=2){const lw=t.questions.length?t.questions[t.questions.length-1].who:"rina";const ab=abTurn(t,n,lw);if(ab)out.push(ab)}
-  return out}
+  return bayeCall(out)}
+/* Baye is only ever on a call: the first Baye turn of a talk says so */
+function bayeCall(out){let k=0;out.forEach(o=>{if(!k&&o&&o.who==="baye"&&!o.call){k=1;if(!o.nar){o.nar="Baye está contigo por videollamada.";o.nen="Baye is with you on a video call."}}});return out}
 
 /* ---------- calls ---------- */
 function caller(n){const w=weekOf(n);if(w===1)return "rina";if(w===2)return n%3===0?"rina":(n%2?"cousins":"tachi");return "baye"}
 const callLen=n=>({1:3,2:4,3:5,4:6})[weekOf(n)]||3;
-/* s147: from week 3 the phone goes round the family: any speaker of a tree already met, least-answered line first, and the «¡Por fin!» hello only until it was answered once */
+/* from week 3 the phone goes round the family: any speaker of a tree already met, least-answered line first, and the «¡Por fin!» hello only until it was answered once */
 function passTurns(n){const d=D();if(!d)return [];const FAM={rina:1,baye:1,tachi:1,cousins:1},c=S(),cand=[];
   d.trees.forEach(t=>{if(t.day>n)return;t.questions.forEach((q,i)=>{if(!FAM[q.who]||isNar(q.es))return;const tu=qTurn(Object.assign({},q,{_t:t.id,_i:i}),n,"call");const seen=c.ok[tu.id]||0;
     if(t.id==="t11"&&i===0&&seen>0)return;cand.push({tu,seen,v:has(q.es)?0:1,h:(i*7+t.day*13+n*5)%11})})});
@@ -251,7 +253,7 @@ function passTurns(n){const d=D();if(!d)return [];const FAM={rina:1,baye:1,tachi
   for(const k of cand){if(out.length>=callLen(n))break;if(out.some(o=>o.t===k.tu.t&&o.qi===k.tu.qi))continue;if((spk[k.tu.who]||0)>=2&&Object.keys(spk).length<2)continue;spk[k.tu.who]=(spk[k.tu.who]||0)+1;out.push(k.tu)}
   return out.map(o=>Object.assign(o,{call:true}))}
 function callTurns(n){const who=caller(n),d=D();if(!d)return [];if(weekOf(n)>=3){const p=passTurns(n);if(p.length>=callLen(n))return p}const pool=[];
-  d.trees.forEach(t=>t.questions.forEach((q,i)=>{if(t.id==="t11"&&(i>=3||(i===2&&weekOf(n)<4)))return;if(q.who===who&&!isNar(q.es))pool.push(Object.assign({},q,{_t:t.id,_i:i}))}));
+  d.trees.forEach(t=>t.questions.forEach((q,i)=>{if(t.id==="t11"&&(i>=3||(i===2&&weekOf(n)<4)||(i===1&&n<t.day)))return;   /* «¿Cómo estuvo el viaje?» only once the trip has started */if(q.who===who&&!isNar(q.es))pool.push(Object.assign({},q,{_t:t.id,_i:i}))}));
   const t12=treeBy("t12");if(t12)t12.questions.forEach((q,i)=>{if(!pool.some(p=>p.es===q.es))pool.push(Object.assign({},q,{_t:"t12",_i:i}))});
   const met=pool.filter(q=>{const t=treeBy(q._t);return t&&t.day<=n});const src=met.length>=callLen(n)?met:pool;
   const off=(n*3)%src.length,L=Math.min(callLen(n),src.length),out=[];for(let k=0;k<L;k++)out.push(qTurn(src[(off+k)%src.length],n,"call"));
@@ -259,10 +261,10 @@ function callTurns(n){const who=caller(n),d=D();if(!d)return [];if(weekOf(n)>=3)
   if(t12){const bye=Object.assign({},t12.questions[3],{_t:"t12",_i:3});if(!out.some(o=>o.t==="t12"&&o.qi===3)&&who==="rina"){out.pop();out.push(qTurn(bye,n,"call"))}}
   return out.map(o=>Object.assign(o,{call:true}))}
 
-/* ---------- Italy finale (days 28-30): the toast and the goodbye with Baye ---------- */
+/* ---------- Italy finale (days 28-30): the toast and the goodbye with Baye, on a video call from Florence ---------- */
 function finaleTurns(n){const t11=treeBy("t11");if(!t11)return [];const out=[];
   const q=i=>Object.assign({},t11.questions[i],{_t:"t11",_i:i});
-  /* s147: the toast is the finale's heart (days 28 and 30); day 29 opens with another question, and one unseen t09 / t12 question joins each day */
+  /* the toast is the finale's heart (days 28 and 30); day 29 opens with another question, and one unseen t09 / t12 question joins each day */
   out.push(qTurn(q(n===29?1:3),n));                                 /* ¡Salud! ¿Quieres decir algo? */
   {const c=S(),cand=[];["t09","t12"].forEach(id=>{const t=treeBy(id);if(t)t.questions.forEach((x,i)=>{if(isNar(x.es))return;const tu=qTurn(Object.assign({},x,{_t:id,_i:i}),n);cand.push({tu,seen:c.ok[tu.id]||0,h:(i*5+n*3)%7})})});
    cand.sort((a,b)=>a.seen-b.seen||a.h-b.h);if(cand[0])out.push(cand[0].tu)}
@@ -272,9 +274,9 @@ function finaleTurns(n){const t11=treeBy("t11");if(!t11)return [];const out=[];
   const byeR=ph("p465")||{es:"Baye, gracias por todo. Espero verlo pronto.",en:"Baye, thanks for everything. I hope to see you soon."};
   const wrong=["p461","p012"].map(ph).filter(Boolean).map(p=>({es:p.es,en:p.en}));
   while(wrong.length<2)wrong.push({es:"¡Buenos días!",en:"Good morning!"});
-  out.push({kind:"bye",who:"baye",es:"",en:"",nar:"Baye te da un abrazo en la puerta del restaurante. Es hora de despedirse.",nen:"Baye hugs you at the restaurant door. Time to say goodbye.",
+  out.push({kind:"bye",who:"baye",es:"",en:"",nar:"Se acaba la videollamada y Baye te manda un abrazo. Es hora de despedirse.",nen:"The video call is ending and Baye sends you a hug. Time to say goodbye.",
     right:{es:byeR.es,en:byeR.en,st:""},opts:mkOpts({es:byeR.es,en:byeR.en,st:""},wrong),id:byeR.id||"t11.bye",t:"t11",L:4});
-  return out}
+  return bayeCall(out)}
 
 /* ---------- s162 🌀 Giro de la semana (days 8-27): one step a day whose KIND of fun changes each week, then retires ----------
    week 2 «De vuelta en el barrio»: you take Tía Tachi and the cousins to a barrio place (a finished e108 place first, with its
@@ -321,7 +323,7 @@ function giroBuild(n,salt){const k=giroKind(n),G0={k,hp:3,max:3,ok:0,n:0,place:n
   else if(k==="mesa"){T=famTurns162(n,null,4,salt);const met=(D()?D().trees:[]).filter(t=>t.day<=n&&t.curveballs.length);
     if(met.length){const t=met[(n+(salt||0))%met.length],j=(n+(salt||0))%t.curveballs.length;T.splice(Math.min(2,T.length),0,cbTurn(Object.assign({},t.curveballs[j],{_t:t.id}),n,j))}}
   else if(k==="ensayo"){const V=revistaBuild();if(V&&V.st.length){const s0=V.st[Math.max(0,n-22)%V.st.length];G0.st={k:s0.k,es:s0.es,en:s0.en};T=s0.items.slice(0,5)}}
-  G0.turns=T.slice(0,5).map(x=>Object.assign(x,{g162:1,aud:has(x.es)}));return G0}
+  G0.turns=bayeCall(T.slice(0,5).map(x=>Object.assign(x,{g162:1,aud:has(x.es)})));return G0}
 const hearts162=G0=>"❤".repeat(Math.max(0,G0.hp))+"🤍".repeat(Math.max(0,G0.max-G0.hp));
 function giroIntro162(G0){const pl=G0.place;
   if(G0.k==="barrio")return [`Tía Tachi y los primos quieren conocer el barrio, y hoy los llevas tú ${pl?E(pl.to):"a dar una vuelta"}. Ellos no saben qué decir: te toca a ti.`,
@@ -352,13 +354,13 @@ function renderGiroEnd(){const n=CP.day,G0=CP.g,M=GIRO[G0.k],c=S();
 /* ---------- s162 «Mañana: …»: tomorrow seeded on the day recap, before the reward lands ---------- */
 const ttlEs=t=>String(t||"").replace(/\s*\([^)]*\)\s*/g," ").trim(),ttlEn=t=>((String(t||"").match(/\(([^)]*)\)/)||[])[1]||ttlEs(t));
 function callLine162(m){const w=caller(m),wk=weekOf(m);
-  if(w==="baye")return wk>=4?["📞 Baye te llama antes de Florencia.","Baye calls before Florence."]:["📞 Baye te llama desde el Líbano.","Baye calls you from Lebanon."];
+  if(w==="baye")return wk>=4?["📞 Baye te hace una videollamada a Florencia.","Baye video-calls you in Florence."]:["📞 Baye te llama desde el Líbano.","Baye calls you from Lebanon."];
   if(w==="rina")return wk>=2?[`📞 La ${RINA.es} te llama desde la Florida.`,`${RINA.en} calls you from Florida.`]:[`📞 La ${RINA.es} te llama.`,`${RINA.en} calls you.`];
   if(w==="tachi")return ["📞 Tía Tachi te llama desde la Florida.","Aunt Tachi calls from Florida."];
   return ["📞 Los primos te llaman desde la Florida.","The cousins call from Florida."]}
 function tomorrow162(n){const m=n+1,r=dayRec(m);if(n>=30||!r)return null;const w=weekOf(m),out=[];
   if(w!==weekOf(n))out.push([`📅 Empieza la semana ${w}: «${WK[w].es}».`,`Week ${w} starts: “${WK[w].en}”.`]);
-  if(m===28)out.push(["🥂 El brindis con Baye en Florencia.","The toast with Baye in Florence."]);
+  if(m===28)out.push(["🥂 El brindis con Baye, por videollamada.","The toast with Baye, on a video call."]);
   const g=giroKind(m);if(g&&g!==giroKind(n))out.push([`🌀 Giro nuevo: «${GIRO[g].es}».`,`New twist: “${GIRO[g].en}”.`]);
   const tn=r.tree!=="all"&&treeBy(r.tree);if(tn&&tn.day===m)out.push([`🌳 Charla nueva: «${ttlEs(tn.title)}».`,`New talk: “${ttlEn(tn.title)}”.`]);
   if(m>=3&&(m===3||caller(m)!==caller(n)))out.push(callLine162(m));
@@ -378,14 +380,14 @@ const STEP={
  historia:{ic:"📖",es:"Tu historia",en:"Your story"},llamada:{ic:"📞",es:"Llamada",en:"Phone call"},finale:{ic:"🥂",es:"El brindis y la despedida",en:"The toast and the goodbye"},
  gbarrio:{ic:"🌀",es:"De vuelta en el barrio",en:"Twist: back in the barrio"},gmesa:{ic:"🌀",es:"La mesa llena",en:"Twist: the full table"},gensayo:{ic:"🌀",es:"Ensayo para Italia",en:"Twist: rehearsal for Italy"},
  tarjeta:{ic:"💌",es:"Tarjeta de Emily",en:"Emily's practice card",opt:true},minimo:{ic:"⚡",es:"Día mínimo",en:"Busy-day version",opt:true},mision:{ic:"🎯",es:"Misión real",en:"Real-world mission",opt:true}};
-/* s125 order: 🔁 Repaso first (from day 2, only when something is due); days 1-3 teach the cards BEFORE Escucha so the listening is
+/* order: 🔁 Repaso first (from day 2, only when something is due); days 1-3 teach the cards BEFORE Escucha so the listening is
    understood (still no production on those days); 👂 Oído y yo right after Escucha in week 1. */
 function stepsFor(n){const r=dayRec(n);if(!r)return [];const a=[],pt=partOf(n);if(pt===3)return [];   /* Parte 2 waits for the next launch: nothing to do yet */
   if((n>=2||pt===2)&&(stepDone(n,"repaso")||repasoPlan(n).length))a.push("repaso");
   if(n<=3)a.push("frases","escucha");else a.push("escucha","frases");
   if(weekOf(n)===1&&pt!==2&&oidoItems(n).length)a.splice(a.indexOf("escucha")+1,0,"oido");
   a.push("arbol");if(giroKind(n))a.push("g"+giroKind(n));if(storiesOf(n).length)a.push("historia");if(n>=3)a.push("llamada");if(n>=28)a.push("finale");
-  if(r.mission_due)a.push("mision");a.push("tarjeta");return a}   /* s162: 🌀 Giro right after the Árbol (days 8-27); 🎯 Misión real is the first optional step on its day */
+  if(r.mission_due)a.push("mision");a.push("tarjeta");return a}   /* 🌀 Giro right after the Árbol (days 8-27); 🎯 Misión real is the first optional step on its day */
 const core=n=>stepsFor(n).filter(s=>!STEP[s].opt);
 const stepDone=(n,s)=>!!DR(n).st[s];
 const nextStep=n=>stepsFor(n).find(s=>!stepDone(n,s)&&!STEP[s].opt)||null;
@@ -405,7 +407,7 @@ function locOK(l){if(!l)return null;try{if(typeof navTarget==="function"&&!navTa
 function report(id,L,ok,kind,nOpt,pillar,chunk,ms,said){
   try{if(window.HZbr90)HZbr90.ans(/^cpa:/.test(id)?id:"cp:"+id,L,ok,kind,nOpt)}catch(_){}
   try{if(window.HZbus)HZbus.emit("p122",{mod:"campana",pillar,ok,ms:ms==null?null:ms,chunk:chunk||null,dialect:"costeno",said:!!said,kind})}catch(_){}}
-/* s152 (2.4): a right answer is "cold" (FSRS Good) only when the phrase was already answered right once AND was first seen on an earlier day.
+/* a right answer is "cold" (FSRS Good) only when the phrase was already answered right once AND was first seen on an earlier day.
    The first right pick (same day or not) is "recent" = Hard (S about 1.4 d, not 3.7 d). c.ok[id] is keyed by the same id the callers pass (q.pid / t.id). */
 const kindOf=id=>{const c=S(),s=c.seen[id];return s&&s<TD()&&c.ok[id]>0?"cold":"recent"};
 function seen(id,n){const c=S();if(!c.seen[id]){c.seen[id]=TD();if(ph(id)&&n){const R=DR(n);if(R.sown.indexOf(id)<0)R.sown.push(id)}}}
@@ -416,7 +418,7 @@ function queueMiss(e){const c=S();if(e.pid&&ph(e.pid)){if(!c.queue[e.pid])c.queu
   if(e.t&&e.qi!=null&&!c.tq.some(x=>x.t===e.t&&x.qi===e.qi))c.tq.push({t:e.t,qi:e.qi,d:TD()})}
 /* due: queued misses first (queued before today), then answered phrases with FSRS R<0.9 (worst first), then never-answered ones fill in */
 function dueIds(lim){const c=S(),t=TD(),F=window.HZfsrs120;
-  const r=id=>{try{const v=F&&F.Rnow("cp:"+id);return v==null?null:v}catch(_){return null}};   /* s145: null = never answered (no FSRS card) */
+  const r=id=>{try{const v=F&&F.Rnow("cp:"+id);return v==null?null:v}catch(_){return null}};   /* null = never answered (no FSRS card) */
   const q=Object.keys(c.queue).filter(id=>ph(id)&&c.queue[id]<t).sort((a,b)=>c.queue[a]<c.queue[b]?-1:1);
   const ids=Object.keys(c.seen).filter(id=>ph(id)&&c.seen[id]<t&&q.indexOf(id)<0);
   const rs=ids.map(id=>[r(id),id]),old=rs.filter(x=>x[0]!=null&&x[0]<.9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),nw=rs.filter(x=>x[0]==null).map(x=>x[1]);
@@ -435,7 +437,7 @@ const FNSIT={greet:["Llegas a la casa. ¿Cómo saludas?","You walk in. How do yo
  plans:["Hablan de planes.","They talk about plans."],past:["Te preguntan qué hiciste.","They ask what you did."],feelings:["Te preguntan cómo te sientes.","They ask how you feel."],
  jokes:["Te están mamando gallo.","They're teasing you."],rescue:["No entendiste lo que te dijeron.","You didn't understand what they said."],
  goodbye:["Ya te vas. Despídete.","You're leaving. Say goodbye."],emily:["Estás con Emily.","You're with Emily."]};
-/* s128: rescue lines each get their own moment, so a check never repeats one prompt */
+/* rescue lines each get their own moment, so a check never repeats one prompt */
 const SITPH={"¿Me repite, por favor?":["Rina te dice algo y no lo oíste bien.","Rina says something and you didn't hear it well."],
  "¿Me repites?":["Tu primo te dice algo y no lo oíste bien.","Your cousin says something and you didn't hear it well."],
  "Más despacio, por favor.":["Tía Tachi habla rapidísimo.","Aunt Tachi is talking super fast."],
@@ -444,6 +446,14 @@ const SITPH={"¿Me repite, por favor?":["Rina te dice algo y no lo oíste bien."
  "Todavía estoy aprendiendo.":["Te dicen: «¡Ya hablas español!»","They tell you: «You already speak Spanish!»"],
  "Entiendo más de lo que hablo.":["Te preguntan si entiendes, porque casi no hablas.","They ask if you understand, since you barely talk."],
  "Espérate, no te entendí.":["Emily te está contando algo y no le entendiste.","Emily is telling you something and you didn't understand her."]};
+/* a line said to Baye gets a video-call moment: he is never at the table or the house */
+const BSIT={_:["Estás en una videollamada con Baye. ¿Qué le dices?","You're on a video call with Baye. What do you say?"],
+ alt:["Baye te llama por video. ¿Qué le dices?","Baye video-calls you. What do you say?"],
+ greet:["Baye te hace una videollamada. ¿Cómo lo saludas?","Baye video-calls you. How do you greet him?"],
+ faith:["Por videollamada, Baye te habla de la fe.","On a video call, Baye talks about faith."],
+ food:["Por videollamada, Baye te cuenta qué cocinó hoy.","On a video call, Baye tells you what he cooked today."],
+ goodbye:["Se acaba la videollamada con Baye. Despídete.","The video call with Baye is ending. Say goodbye."],
+ "abuna":["Por videollamada, Baye te cuenta de su iglesia. ¿Cómo le dice él al sacerdote?","On a video call, Baye tells you about his church. What does he call the priest?"]};
 const sitFor=p=>SITPH[p.es]||FNSIT[p.fn]||FNSIT.react;
 let CUE=null;
 function cueFor(id){const d=D();if(!d)return null;if(!CUE||CUE.__d!==d){CUE={__d:d};d.trees.forEach(t=>{
@@ -457,12 +467,12 @@ function mkQ(id,pool,o){o=o||{};const p=ph(id);if(!p)return null;
   const base={id,L:Lph(p),say:!!o.say&&isSay(id),pid:id};
   if(o.pic&&picOf(id)){const pics=pool.filter(x=>picOf(x)&&picOf(x)!==picOf(id)).slice(0,2);
     if(pics.length===2){const ord=sh([id,...pics]);return Object.assign(base,{mode:"pic",o:ord.map(x=>({es:ph(x).es,en:ph(x).en})),ans:ord.indexOf(id)})}}
-  const av=o.avoid||null,fresh=L=>av?L.filter(x=>!av.has(x)).concat(L.filter(x=>av.has(x))):L;   /* s128: wrong options rotate within a check */
+  const av=o.avoid||null,fresh=L=>av?L.filter(x=>!av.has(x)).concat(L.filter(x=>av.has(x))):L;   /* wrong options rotate within a check */
   const diff=fresh(pool.filter(x=>ph(x).fn!==p.fn)),dd=(diff.length>=2?diff:fresh(pool)).slice(0,2),ord=sh([id,...dd]);if(av)dd.forEach(x=>av.add(x));
   const cue=cueFor(id);let mode=cue?"cue":o.audio&&has(p.es)?"heard":"sit";
   return Object.assign(base,{mode,cue,hide:!!o.audio&&(mode==="heard"||(mode==="cue"&&has(cue.es))),sit:sitFor(p),
     o:ord.map(x=>({es:ph(x).es,en:ph(x).en})),ans:ord.indexOf(id)})}
-/* s129 🔁 Otra oportunidad: a missed item comes back 2-4 items later in the SAME check, asked another way, with fresh distractors.
+/* 🔁 Otra oportunidad: a missed item comes back 2-4 items later in the SAME check, asked another way, with fresh distractors.
    Reported as "recent" (never from memory), no XP of its own (a miss and a hit earn the same), the miss still goes to tomorrow's Repaso.
    At most one per phrase and two per check. */
 const RV_MAX=2,RV_GAP=3;
@@ -483,7 +493,7 @@ const SIT2={greet:["Llega alguien de la familia a la casa. ¿Qué le dices?","So
  rescue:["Alguien te habla muy rápido y no le entiendes nada.","Someone talks really fast and you don't understand a thing."],
  goodbye:["Se acaba la visita. ¿Qué dices al despedirte?","The visit is over. What do you say as you leave?"],
  emily:["Emily te mira con cariño y espera que le digas algo bonito.","Emily looks at you sweetly, waiting for something sweet."]};
-function sitAlt(p,was){const w=was&&was[0];return [SIT2[p.fn],SITPH[p.es],FNSIT[p.fn],SIT2.react,FNSIT.react].find(x=>x&&x[0]!==w)||FNSIT.react}
+function sitAlt(p,was){const w=was&&was[0];if(p.who==="baye")return [BSIT[p.fn],BSIT._,BSIT.alt].find(x=>x&&x[0]!==w)||BSIT._;return [SIT2[p.fn],SITPH[p.es],FNSIT[p.fn],SIT2.react,FNSIT.react].find(x=>x&&x[0]!==w)||FNSIT.react}
 function revengePh(q,K,n){const id=q.pid,p=ph(id),m=q.mode,used=new Set(q.o.map(o=>NORM(o.es)));used.add(NORM(p.es));
   const all=uniq((K.pool||[]).concat(Object.keys(S().seen),NP(n),LP(n))).filter(x=>x!==id&&okP(x)&&!nearP(ph(x).es,p.es));
   const one=L=>L.filter((x,i)=>L.findIndex(y=>NORM(ph(y).es)===NORM(ph(x).es))===i);
@@ -511,7 +521,7 @@ function mkTreeQ(x,n){const t=treeBy(x.t),q=Object.assign({},t.questions[x.qi],{
 function buildRepaso(n){const plan=repasoPlan(n),c=S(),pool=Object.keys(c.seen).filter(okP);
   const q=plan.map(x=>x.tree?mkTreeQ(x.tree,n):mkQ(x.id,pool.concat(NP(n)),{audio:true,say:n>=4})).filter(Boolean);
   return {q,i:0,got:null,t0:Date.now(),pool:pool.concat(NP(n))}}
-/* s129 ⚡ Día mínimo: up to 4 due items (audio first, like Repaso); none due → 4 of the day's say phrases (cue/sit, no audio-first).
+/* ⚡ Día mínimo: up to 4 due items (audio first, like Repaso); none due → 4 of the day's say phrases (cue/sit, no audio-first).
    Then one Árbol turn. The day's new phrases are NOT marked seen: they wait for the full day. */
 function buildMin(n){const c=S(),pool=Object.keys(c.seen).filter(okP).concat(NP(n)),due=dueIds(4),avoid=new Set();
   const ids=due.length?due:sh(NP(n)).slice(0,4);
@@ -558,7 +568,7 @@ function oidoDrill(dr,lim){const L=vlines(),it=[],k=dr.id,pick=(re)=>sh(L.filter
     for(let i=0;i<m&&out.length<lim;i++){let o=[Sd[i]].concat(Sd.filter((x,j)=>j!==i)).slice(0,3);
       if(o.length<3)o=o.concat(sh(((D()||{}).ear_drills||[]).filter(e=>e.id!==k).map(e=>String(e.standard||"").split(/,\s*/)[0]).filter(x=>x&&x!=="-"&&o.indexOf(x)<0)).slice(0,3-o.length));
       const ex=L.find(t=>new RegExp("(^|[^a-záéíóúñ])"+Sd[i].replace(/[.*+?^${}()|[\]\\¿?]/g,"")+"(?![a-záéíóúñ])","i").test(t))||null;
-      const exShow=ex?ex.replace(new RegExp("(^|[^a-záéíóúñ])("+Sd[i].replace(/[.*+?^${}()|[\]\\¿?]/g,"")+")(?![a-záéíóúñ])","i"),(m,a)=>a+H[i]):null;   /* s128: the example shows the coastal form, not the answer */
+      const exShow=ex?ex.replace(new RegExp("(^|[^a-záéíóúñ])("+Sd[i].replace(/[.*+?^${}()|[\]\\¿?]/g,"")+")(?![a-záéíóúñ])","i"),(m,a)=>a+H[i]):null;   /* the example shows the coastal form, not the answer */
       const q=mk(null,["En la Costa oyes «"+H[i]+"». ¿Qué es?","On the coast you hear «"+H[i]+"». What is it?"],o,0,{ex,exShow,id:"o:"+k+"."+NORM(H[i]).slice(0,30)});if(q)out.push(q)}}
   return out}
 function oidoItems(n){if(n<1||n>7)return [];const d=D();if(!d||!d.ear_drills)return [];const R=DR(n);
@@ -642,7 +652,7 @@ function renderHome(){stopRadio();const n=CP.day,r=dayRec(n),w=weekOf(n),W=WK[w]
   let h=head(`🗺 La Campaña · Día ${n} <span class="small">de 30</span>${dayTag(n)}`)+`<div class="win stack hz-nogl">${art(n)}${pt?`<div class="small" lang="es">Día 1 · Parte ${pt===1?1:2} · ${NP(1).length+LP(1).length} frases nuevas. ${pt===1?"La Parte 2 sigue la próxima vez que abras el juego.":"Esta es la segunda y última parte del Día 1."} <span class="muted">· Day 1 · Part ${pt===1?1:2}${pt===1?": Part 2 comes the next time you open the game.":": the second and last part of Day 1."}</span></div>`:""}
    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><div><div class="pix" style="font-size:14px">Semana ${w}: «${E(W.es)}»</div><div class="small muted">${E(W.en)} · ${E(W.set)} <span>· ${E(W.sen)}</span></div></div>
     <div class="row" style="gap:6px">${n>1?`<button class="btn sm" data-cp="day" data-v="${n-1}" data-padlb="1">◀ Día ${n-1}<span class="p130g hz-b sh" aria-hidden="true">LB</span></button>`:""}${n<30?`<button class="btn sm" data-cp="day" data-v="${n+1}" data-padrb="1" ${n>=pm?"disabled":""}>Día ${n+1} ▶<span class="p130g hz-b sh" aria-hidden="true">RB</span></button>`:""}</div></div>
-   <div class="small">🌳 ${E(t?t.title:"")} ${R.done?(R.min?`<span class="muted">· ⚡ Día mínimo ✓ · el día completo sigue abierto <span class="hz-nogl">(full day still open)</span></span>`:`<span class="muted">· ✅ completado</span>`):""}${n>calDay()?` <span class="muted">· ${n-calDay()===1?"vas un día adelantado · one day ahead":"vas "+(n-calDay())+" días adelantado · "+(n-calDay())+" days ahead"}</span>`:""}</div></div>
+   <div class="small">${E(ttlEs(t&&t.title))}${t&&/\(/.test(t.title)?` <span class="muted hz-nogl">· ${E(ttlEn(t.title))}</span>`:""} ${R.done?(R.min?`<span class="muted">· ⚡ Día mínimo ✓ · el día completo sigue abierto <span class="hz-nogl">(full day still open)</span></span>`:`<span class="muted">· ✅ completado</span>`):""}${n>calDay()?` <span class="muted">· ${n-calDay()===1?"vas un día adelantado · one day ahead":"vas "+(n-calDay())+" días adelantado · "+(n-calDay())+" days ahead"}</span>`:""}</div></div>
    <div class="win stack hz-nogl">${stepsFor(n).map(s=>{const S0=STEP[s],dn=stepDone(n,s),l=locOK(locOf(n,s));
      return `<div class="cpStep ${dn?"done":""}"><div><div class="nm">${dn?"✅":S0.ic} ${E(S0.es)} ${S0.opt?`<span class="small muted">(opcional)</span>`:""}</div><div class="pl">${E(S0.en)}${l?" · 📍 "+E(l.place):tripOf(n)?" · "+tripOf(n):""}</div></div>
       <button class="btn sm" data-cp="open" data-v="${s}">${dn?"↻ Repetir":"▶ Aquí"}</button></div>`}).join("")}
@@ -658,7 +668,7 @@ function renderHome(){stopRadio();const n=CP.day,r=dayRec(n),w=weekOf(n),W=WK[w]
 function openStep(n,s){stopRadio();startCourse();CP.day=n;CP.step=s;CP.i=0;CP.got=null;CP.rev=false;CP.eye=false;CP.res=null;CP.rate=null;CP.played=false;CP.chk=null;CP.t0=Date.now();CP.tally={ok:0,n:0};
   CP.showEn=false;CP.mq=null;
   if(s==="escucha"){const all=escuchaLines(n),conv=all.filter(x=>x.who!=="hear"),cut=escCap(conv,8);CP.list=conv.slice(0,cut);CP.more=conv.slice(cut);CP.hearIds=all.filter(x=>x.who==="hear").map(x=>x.pid);CP.hearSt=0;CP.moreAsk=0;CP.escNo=0;CP.ph="line";CP.gloss=false;
-    try{const R0=DR(n);if(!R0.st[s]&&R0.escI>0&&R0.escI<CP.list.length)CP.i=R0.escI}catch(_){}}   /* s138: leave halfway, come back to the same line */
+    try{const R0=DR(n);if(!R0.st[s]&&R0.escI>0&&R0.escI<CP.list.length)CP.i=R0.escI}catch(_){}}   /* leave halfway, come back to the same line */
   if(s==="repaso"){CP.ph="chk";CP.chk=buildRepaso(n)}
   if(s==="oido"){CP.ph="chk";CP.chk={q:oidoItems(n).slice(),i:0,got:null,t0:Date.now()}}
   if(s==="frases"){CP.ph="cards";CP.bs=batches(n);CP.bi=0;if(!CP.bs.length)CP.bs=[[]]}
@@ -668,7 +678,7 @@ function openStep(n,s){stopRadio();startCourse();CP.day=n;CP.step=s;CP.i=0;CP.go
   if(GST[s]){CP.g=giroBuild(n);CP.turns=CP.g.turns;CP.ph="gintro"}
   if(s==="historia"){const sc=storySched(n);CP.sto={ids:sc.map(x=>x.id),vers:sc.map(x=>x.ver),k:0,ph:"read",i:0,ver:sc.length?sc[0].ver:verOf(n)}}
   CP.scr="step";render()}
-/* s125: every finished step emits HZbus "camp125" and refreshes the HUD Día chip at once */
+/* every finished step emits HZbus "camp125" and refreshes the HUD Día chip at once */
 function emit125(day,step,done){try{if(window.HZbus)HZbus.emit("camp125",{day,step,done:!!done})}catch(_){}try{chipUpd()}catch(_){}}
 function finishStep(){const n=CP.day,s=CP.step,R=DR(n);if(!R.st[s])R.st[s]=TD();if(s==="escucha")delete R.escI;try{save()}catch(_){}try{sfx.ok(1)}catch(_){}
   emit125(n,s,core(n).every(x=>R.st[x]));
@@ -717,13 +727,14 @@ function arrive(s,n){n=n||curDay();const l=locOf(n,s);let k=l&&l.b==="ct_casa"?"
   return openIt()}
 
 /* ---------- 🎧 Escucha ---------- */
-/* the day's talk, then (s125) the day's listen-only phrases: recognize them, no production */
+/* the day's talk, then the day's listen-only phrases: recognize them, no production */
 function escuchaLines(n){const t=treeOf(n);if(!t)return [];const out=[];
   if(partOf(n)!==2)t.questions.forEach(q=>{if(isNar(q.es))out.push({who:q.who,nar:stage(q.es)});else out.push({who:q.who,es:q.es,en:q.en});
     const a=q.answers[0];if(a)out.push({who:"you",es:clean(a.es),en:a.en})});
   if(partOf(n)!==2)t.curveballs.forEach(c=>{if(!isNar(c.es))out.push({who:c.who,es:c.es,en:c.en})});
+  const b=out.findIndex(x=>x.who==="baye");if(b>=0&&!out[b].nar)out.splice(b,0,{who:"baye",nar:"Baye está contigo por videollamada.",nen:"Baye is with you on a video call."});   /* Baye is only ever on a call */
   LP(n).forEach(id=>{const p=ph(id);out.push({who:"hear",es:p.es,en:p.en,pid:id,note:p.stage===1})});return out}
-/* s128: Escucha plays 8 family lines (plus your replies); the rest is an optional second round. Each line gets a verb: 👍 Lo cogí / 🤔 No lo cogí. */
+/* Escucha plays 8 family lines (plus your replies); the rest is an optional second round. Each line gets a verb: 👍 Lo cogí / 🤔 No lo cogí. */
 function escCap(L,max){let f=0;for(let i=0;i<L.length;i++){if(L[i].who!=="you"){if(f===max)return i;f++}}return L.length}
 function renderEscucha(){const n=CP.day,L=CP.list,i=CP.i,l=L[i];
   if(!l&&CP.hearIds&&CP.hearIds.length&&CP.hearSt!==2){if(CP.hearSt===1)CP.hearSt=2;else{CP.hearSt=1;CP.hearIds.forEach(id=>seen(id,n));try{save()}catch(_){}
@@ -744,13 +755,13 @@ function renderEscucha(){const n=CP.day,L=CP.list,i=CP.i,l=L[i];
     ${CP.gloss?`<div class="small muted hz-nogl">${E(disp(l.en))}</div>`:""}<div class="small muted hz-nogl">${l.note?(has(l.es)?"You'll hear this at the table.":"Read this one; no recording yet."):"Recognize it for now; no need to say it yet."}</div></div></div>`;
   view.innerHTML=head(`🎧 Escucha · <span class="small">${pos}/${fam.length}</span>`)+`<div class="win stack hz-nogl">
    <div class="small muted">${silent(n)?"Solo escucha. Todavía no hablas: tu oído primero. · Just listen; your ear comes first.":"Escucha la conversación de hoy. <span class='p130kb'>Toca</span><span class='p130pd'>Presiona A en</span> 👆 si no entiendes. · Listen to today's talk; tap 👆 for a gloss."}</div>
-   ${you?youRow:hear?hearRow():l.nar?`<div class="nar108 small">(${E(l.nar)})</div>`:sayLine(l.who,l.es,l.en,{gloss:CP.gloss})}
+   ${you?youRow:hear?hearRow():l.nar?`<div class="nar108 small">(${E(l.nar)})${l.nen?` <span class="muted">${E(l.nen)}</span>`:""}</div>`:sayLine(l.who,l.es,l.en,{gloss:CP.gloss})}
    ${!you&&!hear&&l.es&&!has(l.es)?`<div class="small muted">🔇 Sin audio todavía · no recording yet</div>`:""}
    <div class="row" style="gap:6px;flex-wrap:wrap">${!you&&l.es?`<button class="btn gold" data-cp="got">👍 Lo cogí <span class="small">· got it</span></button><button class="btn" data-cp="nogot">${CP.gloss?"▶ Siguiente":"🤔 No lo cogí"} <span class="small">${CP.gloss?"· next":"· show me"}</span></button>`:`<button class="btn gold" data-cp="next">▶ Siguiente</button>${l.es?`<button class="btn" data-cp="gloss">👆 ¿Qué diría?</button>`:""}`}${!you&&!hear&&l.es&&has(l.es)?`<button class="btn" data-cp="say" data-v="${E(l.es)}">🔁 Otra vez</button>`:""}</div></div></div>`;
   wire();if(!you&&l.es&&!CP.played){CP.played=true;play([l.es])}}   /* autoplay skips the player's own (silent) lines */
 
 /* ---------- 🎯 Frases nuevas ---------- */
-/* s125: only the day's SAY phrases are carded (≤8). English fades: from week 2, or once a phrase is ⭐ owned, it hides behind 👆 / Y. */
+/* only the day's SAY phrases are carded (≤8). English fades: from week 2, or once a phrase is ⭐ owned, it hides behind 👆 / Y. */
 function renderFrases(){const n=CP.day,c=S();if(!CP.bs){CP.bs=batches(n);CP.bi=0}const ids=batchIds(),nb=CP.bs.length;
   if(CP.ph==="cards"){ids.forEach(id=>seen(id,n));try{save()}catch(_){}
     const fade=id=>!enOn()&&(weekOf(n)>=2||!!c.own[id]);
@@ -795,9 +806,9 @@ function buildCheck(n,bids,withOld){const day=NP(n),ids=bids||(batches(n)[0]||[]
   const pool=ids.concat(old,day,LP(n)),avoid=new Set(),q=pickN.map(id=>mkQ(id,pool,{pic:true,say:true,avoid})).filter(Boolean);
   return {q,i:0,got:null,t0:Date.now(),pool}}
 function pickCheck(i){const K=CP.chk,q=K.q[K.i];if(!q||K.got!=null)return;const ok=i===q.ans,c=S(),n=CP.day,s=CP.step;
-  /* s129: the same XP right or wrong (a miss shows the line and «same progress», so it gets it); an 🔁 Otra oportunidad item earns none of its own,
+  /* the same XP right or wrong (a miss shows the line and «same progress», so it gets it); an 🔁 Otra oportunidad item earns none of its own,
      so a check pays the same whether you missed or not. A revenge item is always reported as "recent", never from memory. */
-  if(q.mode==="oid"){const kind=q.rv?"recent":K.eye||enOn()?"help":q.line||q.ex?"audio":"cold";   /* s128: 👁 Ver texto or English = helped, never "from memory" */report(q.id,1,ok,kind,q.o.length,"oido",q.line||q.prompt[0],Date.now()-K.t0,false);
+  if(q.mode==="oid"){const kind=q.rv?"recent":K.eye||enOn()?"help":q.line||q.ex?"audio":"cold";   /* 👁 Ver texto or English = helped, never "from memory" */report(q.id,1,ok,kind,q.o.length,"oido",q.line||q.prompt[0],Date.now()-K.t0,false);
     logPick(n,{s,id:q.id,es:q.o[q.ans].es,pk:(q.o[i]||{}).es||"",ok,fam:q.line||null,who:null,oid:1});
     if(!ok)revengeQ(q,K,n);
     K.got=ok;try{ok?sfx.ok(1):sfx.tap()}catch(_){}if(!q.rv)try{gainXP(1)}catch(_){}try{save()}catch(_){}return render()}
@@ -825,9 +836,9 @@ function rateChk(v){const K=CP.chk,q=K&&K.q[K.i];if(!q||K.got==null||K.rate!=nul
 function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)return s==="minimo"?minDone(n):GST[s]?giroEnd162():finishStep();
   const call=s==="llamada",fin=s==="finale",cw=call?caller(n):null,gi=!!GST[s]&&CP.g;
   if(call&&CP.ph==="ring"){view.innerHTML=head(`📞 Llamada · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl" style="text-align:center">${art(n)}<div class="cpSay" style="justify-content:center">${face(cw,64)}</div>
-    <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye calls before you meet in Florence.":"Baye calls from Lebanon; the family joins the call."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
+    <div class="pix" style="font-size:16px">📞 ¡${E(whoName(cw))} te está llamando!</div><div class="small muted">${cw==="baye"?(weekOf(n)>=4?"Baye video-calls you in Florence.":"Baye calls from Lebanon; the family joins the call."):weekOf(n)>=2&&cw==="rina"?"Rina calls from Florida.":"A family call."} Audio first: the words stay hidden until 👁. Answer aloud, then pick.</div>
     <button class="btn gold wide" data-cp="answer">📞 Contestar</button></div></div>`;return wire()}
-  const title=call?`📞 ${E(whoName(t.who&&t.who!=="you"&&WHO[t.who]?t.who:cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 Florencia · <span class="small">${CP.i+1}/${T.length}</span>`:gi?`🌀 ${E(GIRO[gi.k].es)} · <span class="small">${CP.i+1}/${T.length}</span>${gi.k==="mesa"?` · <span aria-label="corazones">${hearts162(gi)}</span>`:""}`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
+  const title=call?`📞 ${E(whoName(t.who&&t.who!=="you"&&WHO[t.who]?t.who:cw))} · <span class="small">${CP.i+1}/${T.length}</span>`:fin?`🥂 📱 Videollamada con Baye · <span class="small">${CP.i+1}/${T.length}</span>`:gi?`🌀 ${E(GIRO[gi.k].es)} · <span class="small">${CP.i+1}/${T.length}</span>${gi.k==="mesa"?` · <span aria-label="corazones">${hearts162(gi)}</span>`:""}`:`🌳 Árbol · <span class="small">${CP.i+1}/${T.length}</span>`;
   const hide=(call||(gi&&t.aud))&&!CP.eye&&has(t.es)&&CP.got==null;
   let h=head(title)+`<div class="win stack hz-nogl">${fin&&CP.i===0?art(n):""}`;
   if(t.nar)h+=`<div class="nar108 small">(${E(t.nar)})${t.nen?` <span class="muted">${E(t.nen)}</span>`:""}</div>`;
@@ -836,7 +847,7 @@ function renderTurns(){const n=CP.day,s=CP.step,T=CP.turns,t=T[CP.i];if(!t)retur
   if(t.es&&call&&!has(t.es))h+=`<div class="small muted">🔇 Sin audio todavía: aquí va el texto · no recording yet, so the text shows</div>`;
   if(CP.res)h+=`<div class="win stack" style="background:rgba(80,160,255,.08)"><div class="small">🛟 Tú: «${E(disp(CP.res.es))}»</div><div class="small">${E(whoName(t.who))} ${pl(t.who)?"lo repiten":"lo repite"} más despacio${CP.res.pic?(pl(t.who)?" y te lo muestran":" y te lo muestra"):""}. ¡Así se hace: pedir ayuda también es hablar! <span class="muted">They repeat it slower. Asking for help is speaking too.</span></div></div>`;
   if(CP.got==null){
-    const needSay=sayAloud(n)&&!t.noSay&&!t.g162&&!CP.rev;   /* s162: the Giro is a listening round: no say gate */
+    const needSay=sayAloud(n)&&!t.noSay&&!t.g162&&!CP.rev;   /* the Giro is a listening round: no say gate */
     if(needSay)h+=`<div class="pix" style="font-size:15px">💭 Dilo en voz alta</div><div class="small muted">Say your answer out loud first; then see the options.</div><button class="btn gold wide" data-cp="reveal">👁 Ya lo dije · ver opciones</button>`;
     else h+=(silent(n)?`<div class="small muted">Escoge la respuesta que encaja. · Pick the reply that fits.</div>`:"")+opts(t.opts);
     h+=`<div class="row" style="gap:6px;flex-wrap:wrap">${t.es&&has(t.es)?`<button class="btn sm" data-cp="say" data-v="${E(t.es)}">🔁 Otra vez</button>`:""}${hide?`<button class="btn sm" data-cp="eye">👁 Ver texto</button>`:""}<button class="btn sm" data-cp="rescue">🛟 Rescate</button></div>`}
@@ -857,8 +868,8 @@ function pickTurn(i){const t=CP.turns[CP.i];if(!t||CP.got!=null)return;const o=t
   report(t.id,t.L||weekOf(n),ok,kind,3,pillarOf(t,p),t.right.es,Date.now()-CP.t0,false);
   if(ok&&kind!=="recent"&&!nw)own(t.id);const c=S();c.ok[t.id]=(c.ok[t.id]||0)+(ok?1:0);
   if(t.t){const tr=c.tr[t.t]=c.tr[t.t]||{q:{},said:0,n:0};tr.n++;if(ok&&t.kind==="q")tr.q[t.qi]=1;if(ok&&t.kind==="ab")tr.ab=1}
-  if(GST[CP.step]&&CP.g){const G0=CP.g;G0.n++;if(ok)G0.ok++;else if(G0.k==="mesa")G0.hp=Math.max(0,G0.hp-1)}   /* s162: a ❤ is an in-game stake only; the miss is logged and queued as usual */
-  CP.got=ok;CP.tally.n++;if(ok)CP.tally.ok++;try{ok?sfx.ok(1):sfx.tap()}catch(_){}try{gainXP(2)}catch(_){}   /* s128: same XP on a miss */try{save()}catch(_){}render()}
+  if(GST[CP.step]&&CP.g){const G0=CP.g;G0.n++;if(ok)G0.ok++;else if(G0.k==="mesa")G0.hp=Math.max(0,G0.hp-1)}   /* a ❤ is an in-game stake only; the miss is logged and queued as usual */
+  CP.got=ok;CP.tally.n++;if(ok)CP.tally.ok++;try{ok?sfx.ok(1):sfx.tap()}catch(_){}try{gainXP(2)}catch(_){}   /* same XP on a miss */try{save()}catch(_){}render()}
 function rateTurn(v){const t=CP.turns[CP.i];if(!t||CP.got==null||CP.rate!=null)return;v=+v;CP.rate=v;const c=S();
   report("cpa:"+t.id,t.L||weekOf(CP.day),v>=1,v===1?"help":"prod",1,"flujo",t.right.es,null,true);   /* its own production card; 🟡 = Hard */
   if(v===2){if(!minNew(ph(t.id)?t.id:null))own(t.id);if(t.t){const tr=c.tr[t.t]=c.tr[t.t]||{q:{},said:0,n:0};tr.said++}}try{save()}catch(_){}nextTurn()}
@@ -872,7 +883,7 @@ function rescue(){const t=CP.turns[CP.i];const kit=(D()&&D().rescue_kit)||[];if(
 function storyObj(sid){return (D()?D().stories:[]).find(s=>s.id===sid)||null}
 function renderHistoria(){const n=CP.day,H=CP.sto,sid=H.ids[H.k],so=sid&&storyObj(sid);if(!so)return finishStep();const v=so[H.ver],es=v.es,en=v.en;
   const fill=x=>E(disp(x)).replace(/\[([a-zñáéíóú]+)\]/gi,'<b style="color:#f4c542">[$1]</b>');
-  const fadeEn=weekOf(n)>=2&&!enOn();   /* s125: from week 2 the English lines hide behind 👆 / Y */
+  const fadeEn=weekOf(n)>=2&&!enOn();   /* from week 2 the English lines hide behind 👆 / Y */
   let h=head(`📖 Tu historia · <span class="small">${E(so.title)}</span>`)+`<div class="win stack hz-nogl">`;
   if(H.ph==="read"){h+=`<div class="small muted">${H.ver==="day25"?"versión completa":"versión corta"}. ${es.some(has)?"Lee y escucha":"Lee"}. ${(so.fill_in||[]).length?"Tus datos reales van en ✏️ Mis datos.":""} · ${H.ver==="day25"?"Full version. ":"Short version. "}${es.some(has)?"Read and listen":"Read"}${(so.fill_in||[]).length?"; add your real details under My details":""}.</div>`+
     es.map((x,i)=>blank(x)?"":`<div class="row" style="gap:8px;align-items:center"><span class="q108" lang="es">${fill(x)}</span>${spk(x)}</div>${fadeEn?"":`<div class="small muted" style="margin-top:-4px">${E(disp(en[i]))}</div>`}`).join("")+
@@ -895,16 +906,16 @@ function nextStory(){const H=CP.sto;if(H.k+1<H.ids.length){H.k++;if(H.vers&&H.ve
 /* the card names stories by title, never by id; versions by length */
 const cardTxt=x=>disp(x).replace(/\bs(0[1-9]|10)\b/g,id=>{const so=storyObj(id);return so?"«"+so.title.replace(/\s*\([^)]*\)/g,"")+"»":"tu historia"}).replace(/\(day-7( versions?)?\)/g,"(versión corta)").replace(/day-25 versions?/g,"full versions").replace(/day-7 versions?/g,"short versions");
 function renderTarjeta(){const n=CP.day,r=dayRec(n),t=treeOf(n),ids=NP(n).slice(0,5);
-  /* s125: nothing is pre-focused on «Hecho»: the neutral «Luego» gets the focus ring */
+  /* nothing is pre-focused on «Hecho»: the neutral «Luego» gets the focus ring */
   view.innerHTML=head(`💌 Tarjeta de Emily · Día ${n}${dayTag(n)}`)+`<div class="win stack hz-nogl"><div class="cpSay">${face("emily",56)}<div class="stack" style="gap:4px"><div class="lbl">10 minutos con la Emily de verdad</div><div class="small muted">Ten minutes with Emily in real life. Show her this card.</div></div></div>
-   <div><div class="lbl">🌳 Árbol</div><div>${E(t?t.title:"")}</div></div>
+   <div><div class="lbl">🌳 Árbol</div><div>${E(ttlEs(t&&t.title))}${t&&/\(/.test(t.title)?` <span class="small muted hz-nogl">· ${E(ttlEn(t.title))}</span>`:""}</div></div>
    <div><div class="lbl">🎯 Cinco frases</div>${ids.map(id=>{const p=ph(id);return p?`<div><b lang="es">${E(disp(p.es))}</b> <span class="small muted">${E(disp(p.en))}</span></div>`:""}).join("")}</div>
    <div><div class="lbl">🎭 Su papel · her role</div><div class="small">${E(cardTxt(r.emily_card||""))}</div></div>
    ${DR(n).st.tarjeta?`<div class="small">✅ Hecha el ${E(DR(n).st.tarjeta)}</div>`:""}
    <button class="btn wide" data-cp="home" data-focus>Luego · later</button><button class="btn gold wide" data-cp="done">💌 Hecho con Emily · done</button></div></div>`;wire()}
 
 /* ---------- 🎯 Misión real ---------- */
-/* s125: after ✅ or 🟡, three tap questions (an after-action review). The phrase he says he lacked goes into tomorrow's Repaso. No score changes. */
+/* after ✅ or 🟡, three tap questions (an after-action review). The phrase he says he lacked goes into tomorrow's Repaso. No score changes. */
 function misPool(n){const w=weekOf(n),c=S(),out=[];for(let k=1;k<=Math.max(n,1);k++){if(weekOf(k)!==w)continue;NP(k).forEach(id=>{if(out.indexOf(id)<0)out.push(id)})}
   const notOwn=out.filter(id=>!c.own[id]);return sh(notOwn.length>=3?notOwn:out).slice(0,3)}
 function renderMision(){const n=CP.day,w=weekOf(n),m=(D().missions||{})[w]||"",c=S(),rec=c.mis[w],Q=CP.mq;
@@ -914,7 +925,7 @@ function renderMision(){const n=CP.day,w=weekOf(n),m=(D().missions||{})[w]||"",c
     const q=qs[Q.k];if(!q)return finishStep();
     view.innerHTML=head(`🎯 Misión real · ${Q.k+1}/3`)+`<div class="win stack hz-nogl"><div class="lbl">${q[0]}</div><div class="small muted">${q[1]}</div>
      <div class="opts">${q[2].map((o,i)=>`<button class="opt" data-cp="mq" data-v="${E(o[0])}"><span class="k">${"ABCDE"[i]}</span><span class="c108 mq" lang="es">${E(o[1])}</span></button>`).join("")}</div></div></div>`;return wire()}
-  /* s162: Spanish first; two pad-only answers. «Lo hice» puts a 🖼 photo in the Álbum; «Todavía no» earns nothing and costs nothing. The focus starts on «Todavía no» so a stray A never claims it */
+  /* Spanish first; two pad-only answers. «Lo hice» puts a 🖼 photo in the Álbum; «Todavía no» earns nothing and costs nothing. The focus starts on «Todavía no» so a stray A never claims it */
   view.innerHTML=head(`🎯 Misión real · Semana ${w}`)+`<div class="win stack hz-nogl"><div lang="es">${E(MIS162[w]||"")}</div><div class="small muted">${E(cardTxt(m))}</div>
    <div class="small" lang="es">Sé honesto: esto es para ti, no para el juego. «Todavía no» no te quita nada. <span class="muted">· Be honest; this is for you, not the game. «Not yet» costs nothing.</span></div>
    ${rec?`<div class="small">Último reporte: ${rec.r==="done"?"✅ Lo hice":rec.r==="half"?"🟡 A medias":"⏳ Todavía no"} (${E(rec.d)})</div>`:""}
@@ -923,7 +934,7 @@ function renderMision(){const n=CP.day,w=weekOf(n),m=(D().missions||{})[w]||"",c
 const MIS162={1:"Saluda de verdad, en español, a la señorita Rina o a Tía Tachi (en persona, por llamada o por mensaje): un saludo, una pregunta tratándola de usted y una pregunta de vuelta. Fíjate en lo que te contesta.",
  2:"Ten una charla de 3 minutos en español con alguien de la familia (por llamada o de visita). Devuelve la pregunta por lo menos tres veces. Cuenta tus rescates.",
  3:"En una llamada, cuéntale a Tía Tachi o a un primo una de tus historias («Cómo conocí a Emily» o «Por qué aprendo español») y contéstale una pregunta que te haga.",
- 4:"En Italia: háblale a Baye en español (un saludo, las gracias y un brindis), y en una comida aguanta 10 minutos sin inglés. Emily lleva la cuenta."};
+ 4:"Por videollamada: háblale a Baye en español (un saludo, las gracias y un brindis), y después aguanta 10 minutos de charla en familia sin inglés. Emily lleva la cuenta."};
 function setMision(v){const w=weekOf(CP.day),c=S(),was=c.mis[w];c.mis[w]=Object.assign({},was&&was.aar?{aar:was.aar}:{},{r:v,d:TD()});
   if(v==="done"){c.alb=c.alb||[];if(!c.alb.some(a=>a.w===w)){c.alb.push({w,d:TD()});try{toast("🖼 Foto nueva en tu Álbum de recuerdos · a new photo in your album")}catch(_){}}
     if(!(was&&was.r==="done")){try{gainXP(25)}catch(_){}try{confetti()}catch(_){}}}
@@ -936,19 +947,19 @@ function misAnswer(v){const Q=CP.mq,c=S(),w=weekOf(CP.day);if(!Q)return;const a=
 /* ---------- 📋 Informe del día (the day's after-action review) ---------- */
 function dayDone(n){const R=DR(n),pt=partOf(n);if(pt===3){CP.scr="recap";return render()}   /* Parte 2 not open yet: nothing to finish, just the report */
   const p1=pt===1,first=!R.done;if(!p1)R.done=TD();const c=S();
-  if(!p1&&R.min&&core(n).every(x=>R.st[x])){R.min=false;R.full=TD()}   /* s129: the full day played after a ⚡ Día mínimo upgrades it */
+  if(!p1&&R.min&&core(n).every(x=>R.st[x])){R.min=false;R.full=TD()}   /* the full day played after a ⚡ Día mínimo upgrades it */
   const xp=p1?20:first?(n===1?20:40):10,coins=p1?10:first?(n===1?10:20):0;   /* Day 1 pays half in each part */
   R.rec={met:R.min?0:NP(n).length+LP(n).length,min:!!R.min,owned:Object.keys(c.own).length,xp,coins,sown:R.sown.length,first:first&&!p1};
   if(p1){R.p1=TD();R.p1s=SESS152;R.st1=R.st;R.st={};R.offered=0}   /* Parte 1 done: Parte 2 starts with a clean step list in the next session */
   try{save()}catch(_){}
-  /* s162: the recap (with «Mañana: …») is on screen before the reward toasts and confetti land */
+  /* the recap (with «Mañana: …») is on screen before the reward toasts and confetti land */
   CP.scr="recap";render();
   if(first||p1){try{gainXP(xp)}catch(_){}if(coins){st.cash=(st.cash||0)+coins;try{updHud()}catch(_){}}if(!p1){try{window.HZsuerte123&&HZsuerte123.freeTicket()}catch(_){}try{confetti()}catch(_){}try{sfx.rank&&sfx.rank()}catch(_){}}try{save()}catch(_){}}
   if(!p1)try{window.HZbus&&HZbus.emit("cp124day",{day:n,first})}catch(_){}emit125(n,p1?"part1":"day",!p1)}
 function renderRecap(){const n=CP.day,R=DR(n),pt=partOf(n),r=R.rec||{met:NP(n).length+LP(n).length,owned:Object.keys(S().own).length,xp:0,coins:0,sown:R.sown.length};
   const fin=n===30,wk=((D()&&D().weeks)||[])[weekOf(n)-1]||{},log=R.log||[],ok=log.filter(x=>x.ok).length,miss=log.filter(x=>!x.ok).slice(0,8),res=R.res||0;
   view.innerHTML=head(`📋 Informe del día ${n}${R.p1&&!R.done?" · Parte 1":R.p1&&n===1?" · Parte 2":""} · ${fin?"¡Lo lograste!":"¡Listo!"}`)+`<div class="win stack hz-nogl" style="text-align:center">${teaser162(n)||art(n)}
-   ${fin?`<div class="pix" style="font-size:16px">🥂 ¡Por la familia!</div><div class="small">Treinta días. Hablaste con Rina, Tachi, los primos y Baye. Ahora, a la mesa de verdad. <span class="muted">Thirty days; now the real table.</span></div>`:""}
+   ${fin?`<div class="pix" style="font-size:16px">🥂 ¡Por la familia!</div><div class="small">Treinta días. Hablaste con Rina, Tachi, los primos y Baye. Ahora, a hablar de verdad. <span class="muted">Thirty days; now for the real talks.</span></div>`:""}
    ${R.min?`<div class="pix cpMin" style="font-size:15px">⚡ Día mínimo ✓</div><div class="small" lang="es">El día completo sigue abierto cuando quieras. <span class="muted">The full day is still open whenever you want.</span></div>`:""}
    <div class="row" style="justify-content:center;align-items:center;gap:10px;flex-wrap:wrap"><div class="cpBig pix">🌱 ${r.sown}</div><div class="small" style="text-align:left">sembradas hoy · planted today<br><span class="muted">⭐ ${r.owned} tuyas · owned${r.coins?` · 🪙 +${r.coins}`:""}${r.first?" · 🎟 boleto gratis":""}</span></div></div></div>
    <div class="win stack hz-nogl">
@@ -976,7 +987,7 @@ function revistaBuild(){const d=D();if(!d)return null;const n=Math.max(21,CP.day
     return {kind:"rs",who,es:fam,en:"",nar:es,nen:en,right,opts:mkOpts(right,sh(nonRes).slice(0,2).map(p=>({es:p.es,en:p.en}))),id:r.phrase,L:2}})});
   const mesa=[];["t06","t10"].forEach(id=>{const t=treeBy(id);if(t)t.questions.forEach((x,i)=>{if(!isNar(x.es))mesa.push(q(t,i))})});
   st0.push({k:"oido",es:"Oído de mesa",en:"Ear for the table",items:sh(mesa).slice(0,6)});
-  st0.forEach(s=>{s.items=s.items.filter(Boolean);s.items.forEach(it=>{it.R0=Rof0(it.id)});s.first=[]});
+  st0.forEach(s=>{s.items=bayeCall(s.items.filter(Boolean));s.items.forEach(it=>{it.R0=Rof0(it.id)});s.first=[]});
   return {st:st0.filter(s=>s.items.length),si:0,i:0,got:null,eye:false,t0:Date.now(),done:false}}
 function renderRevista(){const V=CP.rv;if(!V){CP.scr="home";return render()}
   if(V.done){const c=S(),out=V.st.map(s=>{const ok=s.first.filter(Boolean).length,go=s.first.length>0&&ok/s.first.length>=.8&&s.items.every(it=>it.R0>=.85);
@@ -1038,7 +1049,7 @@ function renderKit(){stopRadio();const kit=D().rescue_kit||[],c=S();
 function radioLines(){const d=D(),c=S(),out=[];const top=Math.max(curDay(),maxDone());
   for(let n=1;n<=top;n++){const r=dayRec(n);if(!r)continue;NP(n).forEach(id=>{const p=ph(id);if(p&&c.seen[id])out.push({who:p.who==="any"?"emily":p.who,es:p.es})});
     const t=treeOf(n);if(t&&DR(n).st.escucha)t.questions.forEach(q=>{if(!isNar(q.es))out.push({who:q.who,es:q.es})})}
-  /* s125: the weakest lines first (FSRS R of the phrase card; family questions with no card go after) */
+  /* the weakest lines first (FSRS R of the phrase card; family questions with no card go after) */
   const R=x=>{const id=pidOf(x.es);if(!id)return 2;try{const v=window.HZfsrs120&&HZfsrs120.Rnow("cp:"+id);return v==null?1.5:v}catch(_){return 1.5}};
   return out.filter((x,i,a)=>has(x.es)&&a.findIndex(y=>y.es===x.es)===i).map((x,i)=>[R(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
 const lenOf=t=>{try{if(typeof lineLen==="function"){const v=lineLen(t);if(v>0)return v}}catch(_){}return .8+String(t).split(/\s+/).length*.4};
@@ -1124,11 +1135,11 @@ try{document.addEventListener("keydown",e=>{try{if(typeof mode!=="undefined"&&mo
   if(k.length===1&&"abcde".includes(k)){const bs=view.querySelectorAll(".opt[data-cp=pick],.opt[data-cp=rvpick],.opt[data-cp=mq]");const i="abcde".indexOf(k);
     if(bs.length&&bs[i]){e.preventDefault();e.stopPropagation();return bs[i].click()}
     const rs=view.querySelectorAll("[data-cp=rate],[data-cp=mis]");if(rs.length&&rs[i]){e.preventDefault();e.stopPropagation();return rs[i].click()}}}catch(_){}},true)}catch(_){}
-/* s128: X = «🧭 Vamos (X)» / «· te llevo (X)». Only while a Campaña screen shows a go button; on the map X stays «next step» (HZnext). */
+/* X = «🧭 Vamos (X)» / «· te llevo (X)». Only while a Campaña screen shows a go button; on the map X stays «next step» (HZnext). */
 function goBtn(){try{if(typeof mode!=="undefined"&&mode!=="screen")return null;if(!view||!view.querySelector||!view.querySelector("#cpRoot"))return null;
   const b=view.querySelector('[data-cp="go"]');if(!b||b.disabled)return null;if(b.getClientRects&&!b.getClientRects().length)return null;return b}catch(_){return null}}
 function goX(){const b=goBtn();if(!b)return false;try{if(b.click)b.click();else act("go",b.dataset&&b.dataset.v)}catch(_){}
-  setTimeout(()=>{try{if(typeof mode!=="undefined"&&mode==="world"&&typeof st!=="undefined"&&st&&st.nav){const k=t=>document.dispatchEvent(new KeyboardEvent(t,{key:"x",code:"KeyX",bubbles:true}));k("keydown");setTimeout(()=>k("keyup"),60)}}catch(_){}},250);return true}   /* s128: X on «Vamos (X)» sets the route and starts the walk, like X on the map */
+  setTimeout(()=>{try{if(typeof mode!=="undefined"&&mode==="world"&&typeof st!=="undefined"&&st&&st.nav){const k=t=>document.dispatchEvent(new KeyboardEvent(t,{key:"x",code:"KeyX",bubbles:true}));k("keydown");setTimeout(()=>k("keyup"),60)}}catch(_){}},250);return true}   /* X on «Vamos (X)» sets the route and starts the walk, like X on the map */
 try{window.addEventListener("keydown",e=>{try{if((e.key||"").toLowerCase()!=="x"||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName||""))return;
   if(!goBtn())return;e.preventDefault();e.stopImmediatePropagation();goX()}catch(_){}},true)}catch(_){}   /* window capture: before any document listener */
@@ -1163,19 +1174,19 @@ window.HZcampana124.today=function(){const n=curDay(),r=dayRec(n),t=treeOf(n);if
     step:(()=>{const x=nextStep(n);return x?{k:x,ic:STEP[x].ic,es:STEP[x].es,en:STEP[x].en}:null})(),
     phrases:NP(n).map(ph).filter(Boolean).map(p=>({id:p.id,es:disp(p.es),en:disp(p.en),reg:p.reg,who:p.who})),
     listen:LP(n).map(ph).filter(Boolean).map(p=>({id:p.id,es:disp(p.es),en:disp(p.en)})),due:dueIds(6).length,next:nextStep(n)}};
-/* due: queued misses first, then FSRS-due phrases (R<0.9), worst first. Same API as s124 (phrase ids). */
+/* due: queued misses first, then FSRS-due phrases (R<0.9), worst first (phrase ids). */
 window.HZcampana124.due=function(lim){return dueIds(lim||20)};
 window.HZcampana124.queue=function(id){const c=S();if(!ph(id))return false;c.queue[id]=c.queue[id]||TD();try{save()}catch(_){}return true};
 window.HZcampana124.revista=function(){startCourse();CP.day=curDay();openScreenSafe(openRevista)};
 window.HZcampana124.words=function(){const c=S();return Object.keys(c.seen).filter(ph).map(id=>ph(id).es)};
 window.HZcampana124.met=id=>!!S().seen[id];
 window.HZcampana124.open=open;
-/* s162 for El Director's «La última vez…» card: the phrases met most recently (before today), voiced and say-phrases first */
+/* for El Director's «La última vez…» card: the phrases met most recently (before today), voiced and say-phrases first */
 window.HZcampana124.recent=function(k){const c=S(),t=TD();
   const L=Object.keys(c.seen).filter(id=>okP(id)&&c.seen[id]<t).map(id=>({id,d:c.seen[id],v:has(ph(id).es)?1:0,s:isSay(id)?1:0}))
     .sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.v-a.v)||(b.s-a.s)||(a.id<b.id?-1:1));
   return L.slice(0,k||3).map(x=>{const p=ph(x.id);return {id:x.id,es:disp(p.es),en:disp(p.en),raw:p.es,voiced:!!x.v,d:x.d}})};
-/* s162 🖼 Álbum: one photo per week whose Misión real was done for real */
+/* 🖼 Álbum: one photo per week whose Misión real was done for real */
 window.HZcampana124.album=function(){return (S().alb||[]).map(a=>({w:a.w,d:a.d,es:"Misión real · semana "+a.w,en:"Real-world mission · week "+a.w}))};
 window.HZcampana124.tomorrow=n=>tomorrow162(n||curDay());
 
@@ -1189,4 +1200,5 @@ window.HZp122_campana_test={CP,S,act,open,openStep,render,stepsFor,core,treeTurn
   tripOf,batches,NP,fillText,disp,blank,ME,calDay,hudSync,renderOffer,
   LP,isSay,dueIds,repasoPlan,buildRepaso,oidoItems,mkQ,cueFor,distract,storySched,revistaBuild,openRevista,emit125,rateChk,DR,goBtn,goX,hookX,
   giroKind,giroBuild,giroPlace,tomorrow162,teaser162,MIS162,GIRO};
+window.HZcampana122=window.HZp122_campana_test;
 })();

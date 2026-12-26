@@ -74,7 +74,7 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       for (const c of ['', 'ts1', 'ts2']) { await ts(c); await sleep(400); const f = await C.ev(FITB); check(`L14 banner fits (${c || 'default'})`, f.top >= 0 && f.bottom <= 800 && f.btn <= 800 && f.h <= 800 && f.w <= 1280, f) } await ts('');
       check('L15 pad A closes the banner', await padUntil(0, '!document.getElementById("fi162a")'));
       await C.ev('HZbus.emit("p122boss",{rank:1,won:true});1'); await sleep(900);
-      check('L16 a second emit of the same boss win shows no banner', !(await C.ev('!!document.getElementById("fi162a")')));
+      check('L16 a second emit of the same boss win shows no banner', !(await C.ev('!!document.getElementById("fi162a")')), await C.ev('(document.getElementById("fi162a")||{}).innerText||""'));
       await C.ev('st.p122.rank=(st.p122.rank||0)+1;HZbus.emit("p122",{});1'); await sleep(900);
       /* s172t: with La escalera v2 (fx169f) / rubric v3 (rb172a) the same banner opens for a boss Nivel and says «¡Subiste de nivel!» (no «rango» on screen) */
       const V3 = await C.ev('!!(window.HZrub172||window.HZnv169f)'), UP = V3 ? /Subiste de nivel/ : /Subiste de rango/;

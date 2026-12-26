@@ -1,19 +1,5 @@
-/* fx160b runtime (s146, Dre agent B): the English-only text left in the mods shelf, the drills and their toasts.
-   1. «Equipo y estilo › Mejoras»: every mod gets a Spanish name (English name as a small sub-line) and a Spanish description,
-      and every «Mk» upgrade line reads «Mejora: … · Upgrade: …». Data tables MN160b (names + base text) and MT160b (one regex per
-      mod family for the Mk lines) rewrite MODS / MODTIER once; the card pass splits «es · en» into Spanish + en154 sub-line.
-      Lines fx159c already wrote (Trébol, Salvarredes, Cazarrecompensas, Puntería Mk II/III) are left as they are.
-   2. Drill / Power Drill prompts (ITEMS): the slab shows a Spanish-first situation (where, with whom) over the original target:
-      flash cards «Quieres decirle: «Thank you»», «How do you say…» stems the same, Spanish fill-in stems «hablando con Emily»,
-      conjugation cards become a sentence with a blank («Ayer, nosotros ___.» (cocinar)), and 230 English school stems get a
-      hand-written situation (REST160b, written and checked by the costeño advisor). English stays as a small en154 sub-line.
-      Answer options are Spanish only: English distractors on flash cards are swapped for Spanish answers from the same lesson,
-      the six «conocí / supe…» cards ask the meaning and offer Spanish, and four grammar-rule cards with English-only options sit out
-      of drills. Choice is deterministic (a hash of the item id), never random.
-   3. Drill feedback lines, the drill-end night note and «Días de Drill», and toasts: «No misses today…», «Power Drills use…»,
-      «❤ Vida máx. 30 ▶ 33» (the ▶ glyph doesn't render in the toast font: now «30 → 33»), care-package and Pass rewards
-      («Capture nets», «Master net», «An arepa and a Xolo call»), and «¡Nuevo en el barrio! …» building names (Drill Hall, The Spire…).
-   Unique names end in 160b. No random calls. One MutationObserver on #view, debounced. */
+/* Spanish first for the mods shelf, drill prompts, drill feedback and toasts; English stays as a small en154 sub-line.
+   Drill options are Spanish only, chosen by a hash of the item id. One MutationObserver on #view, debounced. */
 (function(){
 if(window.HZfx160b)return;
 var D=document;
@@ -27,9 +13,9 @@ var MN160b={
  secondwind:["Segundo aire",null],
  medkit:["Botiquín","Cada acierto en la pelea te cura 2 de vida."],
  overcharge:["Núcleo de supercarga","La supercarga (Overdrive) sale con 4 aciertos seguidos y no con 5."],
- quickdraw:["Mano rápida","Si aciertas en los primeros 6 segundos: +50% de daño y +4 XP."],
+ quickdraw:["Mano rápida","Si aciertas en los primeros 6 segundos: +50% de daño y +4 de progreso."],
  comeback:["La remontada","Con menos de 30% de vida, tus golpes pegan 60% más duro."],
- combo:["Amplificador de combo","El XP del combo sigue subiendo hasta 10 aciertos seguidos, no se queda en 5."],
+ combo:["Amplificador de combo","El premio del combo sigue subiendo hasta 10 aciertos seguidos, no se queda en 5."],
  scholar:["Lupa del estudioso","Cada pregunta Espejo que aciertas paga $5."],
  clover:["Trébol de cuatro hojas",null],
  freeze:["Racha congelada","Una vez al día, un error no te rompe la racha."],
@@ -44,21 +30,21 @@ var MN160b={
  bossbreaker:["Rompejefes","+25% de daño contra jefes y élites."],
  treasure:["Olfato de tesoro","Los gremlins dorados (pesos triples) salen el doble de veces."],
  netsaver:["Salvarredes",null],
- clinicpass:["Pase de la Clínica","Curar una herida pa' siempre paga el doble de XP y de pesos."],
- passboost:["Impulso del Pass","+25% de avance en el Horizonte Pass por cada XP que ganas."],
+ clinicpass:["Pase de la Clínica","Curar una herida pa' siempre paga el doble de progreso y de pesos."],
+ passboost:["Impulso del Pass","+25% de avance en el Horizonte Pass por todo lo que ganas."],
  coffeemaker:["Greca","Un tinto gratis cada día en tu primera visita."],
- rested:["Bien descansado","Tus primeras 20 respuestas del día dan +50% de XP en los golpes."],
+ rested:["Bien descansado","Tus primeras 20 respuestas del día dan +50% de progreso en los golpes."],
  bigbounty:["Cazador de presas grandes","Ganarle a un jefe élite paga premios dobles."],
- luckystreak:["Racha de suerte","Las rachas ya no dan XP extra, así que esta mejora no hace nada. Sáltala."],
+ luckystreak:["Racha de suerte","Las rachas ya no dan premio extra, así que esta mejora no hace nada. Sáltala."],
  drillpay:["Pago por práctica","$3 por cada acierto en la Práctica rápida."],
  lockbonus:["Cerrajero","$10 cada vez que una pregunta queda fija."],
- comboking:["Rey del combo","+1 XP por cada paso del combo en la Práctica rápida."],
+ comboking:["Rey del combo","+1 punto de progreso por cada paso del combo en la Práctica rápida."],
  quizhost:["Horario estelar","+25% de pago en la Noche de concurso."],
  quizdd:["Pista gorda","El Doble del día paga $100 más."],
  nightowl:["Búho","$20 por cada Buenas Noches."],
- earlybird:["Madrugador","+50% de XP en la Madrugada."],
- assessor:["Evaluador","+3 XP por acierto en los chequeos y en los puntos flojos."],
- briefer:["Tertuliano","+30% de XP en La Tertulia."],
+ earlybird:["Madrugador","+50% de progreso en la Madrugada."],
+ assessor:["Evaluador","+3 puntos de progreso por acierto en los chequeos y en los puntos flojos."],
+ briefer:["Tertuliano","+30% de progreso en La Tertulia."],
  survivor:["Corazones de vuelta","En Supervivencia, los corazones vuelven cada 7 aciertos seguidos."],
  extraheart:["Corazón de repuesto","+1 corazón en Supervivencia."],
  timebank:["Guardatiempo","+2 segundos por pregunta en Supervivencia."],
@@ -76,8 +62,8 @@ var MT160b={
  overcharge:[[/^Overdrive after 3 in a row$/,"supercarga con 3 seguidas"],[/^Overdrive after 3, and it hits 4x instead of 3x$/,"supercarga con 3, y pega 4x en vez de 3x"],[/^Overdrive after 3, and it hits (\d+)x$/,"supercarga con 3, y pega $1x"],[/^Overdrive after just 2, and it hits (\d+)x$/,"supercarga con solo 2, y pega $1x"]],
  quickdraw:[[/^(\d+) second window$/,"tienes $1 segundos"]],
  comeback:[[/^kicks in below (\d+)% HP$/,"se activa con menos de $1% de vida"]],
- combo:[[/^combo XP climbs to (\d+)$/,"el XP del combo sube hasta $1"]],
- scholar:[[/^(\d+)x recall XP, \$(\d+) per Mirror win$/,"$1x XP de memoria y $$$2 por cada Espejo"]],
+ combo:[[/^combo XP climbs to (\d+)$/,"el premio del combo sube hasta $1"]],
+ scholar:[[/^(\d+)x recall XP, \$(\d+) per Mirror win$/,"progreso x$1 en los repasos y $$$2 por cada Espejo"]],
  freeze:[[/^(\d+) saves a day$/,"te salva $1 veces al día"]],
  raider:[[/^(\d+)x reading pay, \$(\d+) perfect passages$/,"la Lectura paga $1x y $$$2 por texto perfecto"]],
  dice:[[/^doubles at (\d+)%\+$/,"duplica desde $1%"]],
@@ -95,13 +81,13 @@ var MT160b={
  luckystreak:[[/^hot streak bonuses at 3, 7, and 15$/,"bonos de racha en 3, 7 y 15"]],
  drillpay:[[/^\$(\d+) per right answer in Power Drills$/,"$$$1 por acierto en la Práctica rápida"]],
  lockbonus:[[/^\$(\d+) every time a question locks in$/,"$$$1 cada vez que una pregunta queda fija"]],
- comboking:[[/^\+(\d+) XP per combo step in Power Drills$/,"+$1 XP por paso del combo en la Práctica rápida"]],
+ comboking:[[/^\+(\d+) XP per combo step in Power Drills$/,"+$1 de progreso por paso del combo en la Práctica rápida"]],
  quizhost:[[/^\+(\d+)% Quiz Night payout$/,"+$1% de pago en la Noche de concurso"]],
  quizdd:[[/^Daily Double pays \$(\d+) more$/,"el Doble del día paga $$$1 más"]],
  nightowl:[[/^\$(\d+) for every Buenas Noches$/,"$$$1 por cada Buenas Noches"]],
- earlybird:[[/^\+(\d+)% Madrugada XP$/,"+$1% de XP en la Madrugada"]],
- assessor:[[/^\+(\d+) XP per right answer in assessments and weak-spot drills$/,"+$1 XP por acierto en chequeos y puntos flojos"]],
- briefer:[[/^\+(\d+)% La Tertulia XP$/,"+$1% de XP en La Tertulia"]],
+ earlybird:[[/^\+(\d+)% Madrugada XP$/,"+$1% de progreso en la Madrugada"]],
+ assessor:[[/^\+(\d+) XP per right answer in assessments and weak-spot drills$/,"+$1 de progreso por acierto en chequeos y puntos flojos"]],
+ briefer:[[/^\+(\d+)% La Tertulia XP$/,"+$1% de progreso en La Tertulia"]],
  survivor:[[/^Survival hearts come back every (\d+) right in a row$/,"los corazones vuelven cada $1 aciertos seguidos"]],
  extraheart:[[/^\+(\d+) Survival hearts?$/,function(m,a){return "+"+a+(+a===1?" corazón":" corazones")+" en Supervivencia"}]],
  timebank:[[/^\+(\d+) seconds per Survival question$/,"+$1 segundos por pregunta en Supervivencia"]],
@@ -113,6 +99,9 @@ var MT160b={
  mxbonus:[[/^\+\$(\d+) when you finish the daily lock-in goal$/,"+$$$1 cuando cumples la meta diaria de fijas"]]};
 var ROM160b=["","","II","III","IV","V"];
 var MEN160b={};      /* Spanish name -> English name, for the card sub-line */
+function enx160b(s){return String(s).replace(/\bXP gain\b/g,"progress").replace(/\bXP\b/g,"progress")}
+function esx160b(s){return String(s).replace(/\+(\d+)% XP\b/g,"+$1% de progreso").replace(/\+(\d+) XP\b/g,"+$1 de progreso").replace(/\bXP\b/g,"progreso")}
+function bix160b(s){var p=String(s).split(" · ");return esx160b(p[0])+(p.length>1?" · "+enx160b(p.slice(1).join(" · ")):"")}
 function tier160b(base,en){
   var t=MT160b[base];if(!t)return null;
   for(var i=0;i<t.length;i++){if(t[i][0].test(en))return en.replace(t[i][0],t[i][1])}return null}
@@ -122,21 +111,28 @@ function mods160b(){
     var m=MODS[k];if(!m||m.__z160b)return;var base=k.replace(/\d+$/,""),tn=+(k.match(/\d+$/)||[0])[0],row=MN160b[base];if(!row)return;
     var en=String(m.n||"");
     var es=row[0]+(tn>=2?" Mk "+ROM160b[tn]:"");
-    MEN160b[es]=en;if(es!==en)m.n=es;
+    MEN160b[es]=enx160b(en);if(es!==en)m.n=es;
     var d=String(m.d||"");
     if(tn>=2){
       var u=d.match(/^Upgrade: (.+?)\.?$/);
       if(u){var body=u[1],bb=body.match(/^(.*?) · (.*)$/);
-        if(bb){var es2=bb[1].replace(/ después de cada Drill$/," después de cada práctica"),en2=bb[2];if(base==="momentum")en2=body.replace(/^\$(\d+) después de cada Drill · after each drill$/,"$$$1 after each drill");m.d="Mejora: "+es2+" · Upgrade: "+en2+"."}
-        else{var t=tier160b(base,body);if(t)m.d="Mejora: "+t+" · Upgrade: "+body+"."}}
+        if(bb){var es2=bb[1].replace(/ después de cada Drill$/," después de cada práctica"),en2=bb[2];if(base==="momentum")en2=body.replace(/^\$(\d+) después de cada Drill · after each drill$/,"$$$1 after each drill");m.d="Mejora: "+es2+" · Upgrade: "+enx160b(en2)+"."}
+        else{var t=tier160b(base,body);if(t)m.d="Mejora: "+t+" · Upgrade: "+enx160b(body)+"."}}
     }else if(row[1]){
       var enD=d.indexOf(" · ")>=0?d.split(" · ").slice(1).join(" · "):d;
       if(base==="momentum")enD="$45 after each drill.";
-      m.d=row[1]+" · "+enD}
+      m.d=row[1]+" · "+enx160b(enD)}
+    if(/\bXP\b/.test(String(m.d||"")))m.d=bix160b(m.d);
     try{Object.defineProperty(m,"__z160b",{value:1,enumerable:false})}catch(e){}n++});
-  try{if(typeof MODTIER!=="undefined")Object.keys(MODTIER).forEach(function(b){var a=MODTIER[b];if(!a||!a.forEach)return;a.forEach(function(x,i){if(typeof x!=="string"||x.indexOf(" · ")>=0)return;var t=tier160b(b,x);if(t)a[i]=t+" · "+x})})}catch(e){}
+  try{if(typeof MODTIER!=="undefined")Object.keys(MODTIER).forEach(function(b){var a=MODTIER[b];if(!a||!a.forEach)return;a.forEach(function(x,i){if(typeof x!=="string")return;if(x.indexOf(" · ")>=0){if(/\bXP\b/.test(x))a[i]=bix160b(x);return}var t=tier160b(b,x);if(t)a[i]=t+" · "+enx160b(x)})})}catch(e){}
   return n}
 try{mods160b()}catch(e){window.HZ160berr=String(e)}
+/* Baye is never placed: the «donde + name» card leaves your phone at Fredo's */
+function noBaye160b(){var oa="Dejé el celular donde Baye",na=["I left my phone at Fredo's","Dejé el celular donde Fredo"],n=0;
+  try{var it=IBY["c:9G:2"];if(it&&it.a===oa){it.q=na[0];it.a=na[1];n++}}catch(e){}
+  try{var l=LBY["9G"];if(l&&l.cards)l.cards.forEach(function(c,i){if(c&&c[1]===oa){l.cards[i]=na.slice();n++}})}catch(e){}
+  return n}
+try{noBaye160b()}catch(e){window.HZ160berr=String(e)}
 
 /* ---------- 2. drill prompts ---------- */
 var PL160b=[["En el Centro","In the old town"],["En Getsemaní","In Getsemaní"],["En la playa de Bocagrande","On Bocagrande beach"],["En las murallas","On the city walls"],
@@ -146,6 +142,9 @@ var TU160b=["Emily","Fredo","Tari"],UD160b=["Baye","la señorita Rina"];
 var UDRE160b=/\(usted\)|\bformal\b|\bsir\b|ma'am|\bseñor|her parents|\bher dad\b|\bher mom\b|\belders?\b/i;
 function who160b(id,txt){var L=UDRE160b.test(txt||"")?UD160b:TU160b;return L[h160b(id+"w")%L.length]}
 function place160b(id){return PL160b[h160b(id+"p")%PL160b.length]}
+var CALL160b=["Por videollamada","On a video call"];
+function pw160b(id,w){return w==="Baye"?CALL160b:place160b(id)}
+function bw160b(w,t){return w==="Baye"&&/come in|\bpase\b|\bsiga\b|tinto|coffee|si[ée]ntese|\bsit\b|se[ñn]orita rina|ma'am/i.test(String(t||""))?"la señorita Rina":w}
 function cap160b(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 var T1_160b=/^How do you say ["“](.+?)["”]\??$/,T2_160b=/^Say it in Spanish:\s*(.+)$/;
 var SPW160b=/[áéíóúñ¿¡]|\b(el|la|los|las|que|de|del|un|una|es|está|están|por|para|con|mi|tu|su|me|te|se|no|sí|y|en|lo|le|yo|usted|qué|cómo|nosotros|ellos|ella|él)\b/i;
@@ -169,9 +168,9 @@ var FLIPM160b={
  "m:12B:3":["En el kiosco de Yeison quieres un café negro, como se toma aquí. Pídele:","At Yeison's kiosk you want a black coffee, the way it's drunk here. Ask for:","black coffee","un tinto","un vino tinto","un chocolate","un jugo"]};
 function flipM160b(it){var r=FLIPM160b[it.id],k=h160b(it.id),opts=[{t:r[3],ok:true},{t:r[4],ok:false},{t:r[5],ok:false},{t:r[6],ok:false}],s=k%4;opts=opts.slice(s).concat(opts.slice(0,s));
   return {it:it,q:r[0],opts:opts,why:"",f160b:{es:r[0],en:r[1],t:"«"+r[2]+"»",tq:true}}}
-/* 230 English school stems -> a Spanish situation (who, where) + English sub-line; written and checked by the costeño advisor (s146) */
+/* 230 English school stems -> a Spanish situation (who, where) + English sub-line */
 var REST160b={
-"m:0:0":["Baye te saluda en la puerta. ¿Cómo le hablas al papá de Emily?","Baye greets you at the door. Which \"you\" for Emily's dad?"],
+"m:0:0":["Baye te saluda por videollamada. ¿Cómo le hablas al papá de Emily?","Baye greets you on a video call. Which \"you\" for Emily's dad?"],
 "m:0:1":["Emily busca su celular. Dile: «Tu celular ___ en la mesa.»","Emily is looking for her phone. Tell her: \"Your phone is on the table.\""],
 "m:0:2":["En la terraza, Fredo y Tari esperan. Les quieres hablar a los dos a la vez:","On the terrace, Fredo and Tari wait. You want to talk to both of them at once:"],
 "m:0:4":["En el kiosco de Yeison, en la Torre del Reloj. Pídele un tinto con buena educación:","At Yeison's kiosk by the Clock Tower. Ask him for a coffee, politely:"],
@@ -202,7 +201,7 @@ var REST160b={
 "m:9G:6":["Emily y tú volvieron de Playa Blanca. Cuéntale a Tari: «___ todo el día en la playa.»","You and Emily got back from Playa Blanca. Tell Tari: \"We spent all day at the beach.\""],
 "m:9G:7":["En la terraza, Emily te mira y dice que te ves cansado. Ella te aconseja:","On the terrace, Emily says you look tired. Her advice: \"You should rest.\""],
 "m:1A:2":["En la terraza, Tari te mira con curiosidad: «¿Cuántos años ___ tú?»","On the terrace, Tari looks at you, curious: \"How old are you?\""],
-"m:1B:0":["En la mesa, Baye te pregunta la edad. Tienes 29. Dile: «Tengo ___ años.»","At the table, Baye asks your age. You're 29. Tell him: \"I'm twenty-nine.\""],
+"m:1B:0":["Por videollamada, Baye te pregunta la edad. Tienes 29. Dile: «Tengo ___ años.»","On a video call, Baye asks your age. You're 29. Tell him: \"I'm twenty-nine.\""],
 "m:1B:1":["En la playa sopla la brisa y te da frío. Dile a Emily: ___","On the beach the breeze makes you cold. Tell Emily: \"I'm cold.\""],
 "m:1B:2":["Al mediodía en Bocagrande, Fredo te pregunta qué tal el día. Dile: «___ mucho calor hoy.»","Noon in Bocagrande, Fredo asks how the day is. Tell him: \"It's really hot today.\""],
 "m:1B:3":["Estás con Fredo en Bazurto y ya es tarde. Dile: «___ llamar a Emily.»","You're with Fredo at Bazurto and it's getting late. Tell him: \"I have to call Emily.\""],
@@ -217,15 +216,15 @@ var REST160b={
 "m:1E:2":["Es sábado y hace sol. Dile a Fredo: «Tengo ___ ir a la playa.»","It's Saturday and sunny. Tell Fredo: \"I feel like going to the beach.\""],
 "m:1E:3":["Emily dice que el tinto de Yeison es el mejor del Centro. Estás de acuerdo. Dile: «___ razón.»","Emily says Yeison's coffee is the best in the old city. You agree. Tell her: \"You're right.\""],
 "m:1E:4":["Emily mira el reloj y sale corriendo. Fredo te explica: «Ella tiene ___. Va a llegar tarde al turno.»","Emily checks the time and runs out. Fredo explains: \"She's in a hurry. She'll be late for her shift.\""],
-"m:1E:8":["Vas al banco por la tarde. Baye te avisa: «Ten ___ que el banco cierra temprano.»","You're heading to the bank in the afternoon. Baye warns you: \"Keep in mind the bank closes early.\""],
+"m:1E:8":["Vas al banco por la tarde. Baye te escribe: «Ten ___ que el banco cierra temprano.»","You're heading to the bank in the afternoon. Baye texts you: \"Keep in mind the bank closes early.\""],
 "m:1E:9":["Un vecino nuevo de Getsemaní te saluda y te cuenta: «Hace dos años que ___ aquí.»","A new neighbor in Getsemaní says hi and tells you: \"I've lived here for two years.\""],
 "m:1F:0":["Tari te llama: «¿Qué estás haciendo?» Tienes un plato de arroz con coco en la mano. Contesta:","Tari calls: \"What are you doing?\" You've got a plate of coconut rice in hand. Answer: \"I'm eating.\""],
 "m:1F:4":["Tari pregunta por el ponqué del cumpleaños. Emily está en la cocina con el ponqué. Dile a Tari:","Tari asks about the birthday cake. Emily is in the kitchen making it right now. Tell Tari: \"She's making it.\""],
-"m:1F:5":["Baye pregunta: «¿Y cuándo es el vuelo, mijo?» El vuelo sale mañana. Dile:","Baye asks: \"So when's the flight, son?\" It's tomorrow. Tell him: \"I'm leaving tomorrow.\""],
+"m:1F:5":["Baye te llama: «¿Y cuándo es el vuelo, mijo?» El vuelo sale mañana. Dile:","Baye calls: \"So when's the flight, son?\" It's tomorrow. Tell him: \"I'm leaving tomorrow.\""],
 "m:1F:7":["Tari te cuenta de Fredo. Él todavía va al colegio: «Fredo ___ en el colegio.»","Tari tells you about Fredo. He's still in school: \"Fredo is still studying at school.\""],
 "m:5A:4":["Emily te da agua de la nevera. Dile cómo está: «___ agua está fría.»","Emily hands you water from the fridge. Tell her: \"The water is cold.\""],
 "m:5B:3":["Tía Tachi te sirve arepas de huevo. Dile: «Las arepas están ___.»","Tía Tachi serves you egg arepas. Tell her: \"The arepas are super tasty.\""],
-"m:5C:0":["En la fiesta, Emily no para de bailar champeta. Le cuentas a Baye: «A Emily ___ gusta bailar.»","At the party, Emily won't stop dancing champeta. You tell Baye: \"Emily likes to dance.\""],
+"m:5C:0":["En la fiesta, Emily no para de bailar champeta. Le escribes a Baye: «A Emily ___ gusta bailar.»","At the party, Emily won't stop dancing champeta. You text Baye: \"Emily likes to dance.\""],
 "m:5C:2":["Seño Nelly ve a Emily y a ti comiendo de todo. Le dicen: «A nosotros ___ gusta la comida colombiana.»","Seño Nelly sees you and Emily eating everything. You tell her: \"We like Colombian food.\""],
 "m:5C:3":["Caminaste toda la muralla con Emily. Dile: «Me ___ los pies.»","You walked the whole city wall with Emily. Tell her: \"My feet hurt.\""],
 "m:5D:1":["Le cuentas la noticia a Tía Tachi: «Emily y yo vamos a ___ casa nueva.»","You tell Tía Tachi the news: \"Emily and I are going to our new house.\""],
@@ -237,9 +236,9 @@ var REST160b={
 "m:7C:2":["Fredo te cuenta del partido del barrio: «La semana pasada, nosotros ___ a las ocho.» (empezar)","Fredo tells you about the neighborhood soccer game: \"Last week we started at eight.\""],
 "m:7C:9":["Tari te cuenta de los músicos de la fiesta: «La semana pasada, ellos ___ a las ocho.» (empezar)","Tari tells you about the party band: \"Last week they started at eight.\""],
 "m:7D:7":["Tía Tachi te cuenta de Emily: «La semana pasada, ella ___ a casa tarde.» (volver)","Tía Tachi tells you about Emily: \"Last week she came home late.\""],
-"m:7D:8":["Volviste de un viaje. Le cuentas a Baye: «Ayer, yo ___ a la familia.» (extrañar)","You're back from a trip. You tell Baye: \"Yesterday I missed the family.\""],
+"m:7D:8":["Volviste de un viaje y llamas a Baye: «Ayer, yo ___ a la familia.» (extrañar)","You're back from a trip and call Baye: \"Yesterday I missed the family.\""],
 "m:7E:0":["Tía Tachi te pregunta cuándo conociste a Emily. Dile: «Conocí a Emily ___ tres años.»","Tía Tachi asks when you met Emily. Tell her: \"I met Emily three years ago.\""],
-"m:7E:2":["En la mesa, Baye te pregunta: «¿Cuánto tiempo hace que ___ en la Fuerza Aérea?»","At the table, Baye asks about your work: \"How long have you been in the Air Force?\""],
+"m:7E:2":["Por videollamada, Baye te pregunta: «¿Cuánto tiempo hace que ___ en la Fuerza Aérea?»","On a video call, Baye asks about your work: \"How long have you been in the Air Force?\""],
 "m:7E:3":["Emily te escribe: «¿Dónde estás?» Contesta: «Llegué a la base ___.»","Emily texts: \"Where are you?\" Answer: \"I got to the base a little while ago.\""],
 "m:7E:5":["Emily te ve en la terraza y no sabía que estabas. Te pregunta: «¿Cuánto tiempo ___ que llegaste?»","Emily spots you on the terrace; she didn't know you were here. She asks: \"How long ago did you arrive?\""],
 "m:8A:0":["Le cuentas a Fredo de tu vida de antes: «Hace años, nosotros a menudo ___ en la base.» (trabajar)","You tell Fredo about your old life: \"Years ago, we often worked at the base.\""],
@@ -248,7 +247,7 @@ var REST160b={
 "m:8A:5":["Tía Tachi te habla de los vecinos de antes: «Hace años, ellos a menudo ___ buenas noticias.» (recibir)","Tía Tachi tells you about the old neighbors: \"Years ago, they often got good news.\""],
 "m:8A:9":["Tari te habla de Emily de niña: «Hace años, ella a menudo ___.» (decidir)","Tari tells you about Emily as a kid: \"Years ago, she often made the decisions.\""],
 "m:8A:10":["Tía Tachi recuerda su casa vieja: «Hace años, nosotros a menudo ___ la ventana.» (abrir)","Tía Tachi's old house was hot. She says: \"Years ago, we often opened the window.\""],
-"m:8B:4":["En la terraza, Baye recuerda la casa donde creció: La casa ___ grande y tenía un jardín bonito. (ser)","On the terrace, Baye remembers the house he grew up in: The house ___ big and had a nice garden."],
+"m:8B:4":["Fredo te muestra una foto vieja de la primera casa de la familia: La casa ___ grande y tenía un jardín bonito. (ser)","Fredo shows you an old photo of the family's first house: The house ___ big and had a nice garden."],
 "m:8B:7":["Fredo te muestra una foto vieja de una prima: Ella ___ veinte años cuando se mudó a Atlanta. (tener)","Fredo shows you an old photo of a cousin: She ___ twenty when she moved to Atlanta."],
 "m:8B:8":["En el kiosco, Emily te presenta a Yeison. Él mira a Fredo y dice: Yo ya ___ a su hermano; éramos amigos de la escuela. (conocer)","At the kiosk, Emily introduces you to Yeison. He looks at Fredo: I already ___ her brother; we were school friends."],
 "m:8B:9":["Fredo recuerda su niñez: Todos los veranos, nosotros ___ a la casa de mis tíos. (ir)","Fredo remembers being a kid: Every summer we ___ to my aunt and uncle’s house."],
@@ -258,7 +257,7 @@ var REST160b={
 "m:8C:4":["Tía Tachi recuerda los domingos de su juventud: Antes, nosotros ___ a la Divina Liturgia. (ir)","Tía Tachi remembers the Sundays of her youth: Back then, we ___ to the Divine Liturgy."],
 "m:8C:11":["Emily te habla de sus primos que la visitaban: Cada verano, ellos ___ a la Divina Liturgia. (ir)","Emily tells you about the cousins who used to visit: Every summer, they ___ to the Divine Liturgy."],
 "m:8D:4":["Tari te pregunta dónde creciste. Le cuentas: Cuando ___ diez años, me mudé a Georgia.","Tari asks where you grew up. You tell him: When I ___ ten, I moved to Georgia."],
-"m:8D:5":["Baye recuerda las vacaciones de niño donde su abuela: La casa de mi abuela ___ pequeña pero bonita.","Baye remembers childhood holidays at his grandmother’s: My grandma’s house ___ small but pretty."],
+"m:8D:5":["Tari recuerda las vacaciones donde su abuela: La casa de mi abuela ___ pequeña pero bonita.","Tari remembers childhood holidays at his grandmother’s: My grandma’s house ___ small but pretty."],
 "m:8D:6":["Emily te pregunta por qué no saliste anoche. Le explicas: Yo ___ muy cansado y no quería salir.","Emily asks why you didn’t go out last night. You explain: I ___ really tired and didn’t want to go out."],
 "m:8E:4":["Seño Nelly te pregunta si ya conoces el Castillo de San Felipe. Le cuentas: ___ fuimos al Castillo.","Seño Nelly asks if you’ve seen the San Felipe fortress yet. You tell her: ___ we went to the fortress."],
 "m:8E:5":["Fredo recuerda su niñez en Bocagrande: ___ íbamos a la playa.","Fredo remembers his childhood in Bocagrande: ___ we used to go to the beach."],
@@ -328,7 +327,7 @@ var REST160b={
 "m:18A:4":["Emily no contesta los mensajes. Le dices a Tari: Voy a ___.","Emily isn't answering her texts. You tell Tari: I'm going to call her."],
 "m:18A:5":["Emily tiene un secreto y no te lo cuenta. Pídele: ___","Emily has a secret and won't tell you. Ask her: Tell it to me!"],
 "m:18A:6":["Fredo y Tari querían oír tu canción. Le cuentas a Emily: ___ mandé.","Fredo and Tari wanted to hear your song. You tell Emily: I sent it to them."],
-"m:18C:7":["Baye te muestra el ventilador dañado. Contéstale con respeto:","Baye shows you the broken fan. Answer him politely: 'Let me check.'"],
+"m:18C:7":["Seño Nelly te muestra el ventilador dañado de la tienda. Contéstale con respeto:","Seño Nelly shows you her shop's broken fan. Answer her politely: 'Let me check.'"],
 "m:18D:1":["Emily te pregunta si ya arreglaste el radio. Le dices: Estoy ___.","Emily asks if you fixed the radio yet. You say: I'm doing it."],
 "m:18D:2":["Tari tiene la llave de la casa y tú estás afuera. Dile: ___.","Tari has the house key (la llave) and you're locked out. Tell him: Give it to me."],
 "m:18D:4":["Fredo te pide ayuda con la moto. Le dices «Lo voy a hacer», o también: Voy a ___.","Fredo asks for help with his motorbike. You say 'Lo voy a hacer', or also: I'm going to do it."],
@@ -382,7 +381,7 @@ var REST160b={
 "m:12H:5":["Le escribes un mensaje a Tari por el celular. ¿Cómo lo escribes?","You text Tari on your phone. How do you write it?"],
 "m:12K:0":["En la cocina, la señorita Rina habla muy rápido. Pídele con respeto que lo diga otra vez:","In the kitchen, Señorita Rina talks very fast. Politely ask her to say it again:"],
 "m:12K:1":["Tari te cuenta un chiste y no lo entiendes. Pregúntale:","Tari tells you a joke and you don't get it. Ask him what he means:"],
-"m:12K:3":["En la terraza, Baye te dice algo y no captas nada. Contéstale sin cortar la charla:","On the terrace, Baye tells you something and you don't catch it. Answer without ending the chat:"],
+"m:12K:3":["Por videollamada, Baye te dice algo y no captas nada. Contéstale sin cortar la charla:","On a video call, Baye tells you something and you don't catch it. Answer without ending the chat:"],
 "m:12K:4":["Fredo dice que tu camisa es «chévere». No conoces la palabra. Pregúntale:","Fredo says your shirt is 'chévere'. You don't know the word. Ask him what it means:"],
 "m:12K:5":["En la mesa te falta una palabra y no la sabes en español. Pregúntale a Emily:","At the table you don't know the word for 'fork'. Ask Emily:"],
 "m:12K:6":["Hay sancocho y te falta algo para comerlo, pero se te olvidó la palabra. Explícale a Emily:","There's sancocho and you need a spoon, but you forgot the word. Describe it to Emily:"],
@@ -413,8 +412,8 @@ function frame160b(it,qq){
   var tgt=null,m;
   if(it.kind==="c"&&enT160b(q))tgt=q;
   else if(it.kind==="m"&&(m=q.match(T1_160b)||q.match(T2_160b)))tgt=m[1];
-  if(tgt!=null){var w2=who160b(id,tgt);return {es:p[0]+", con "+w2+". Quieres decirle:",en:p[1]+", with "+w2+". You want to say:",t:"«"+tgt+"»",tq:true}}
-  if(it.kind==="m"&&!ENW160b.test(strip160b(q))){var w3=who160b(id,q);return {es:p[0]+", hablando con "+w3+":",en:p[1]+", talking with "+w3+":",t:q}}
+  if(tgt!=null){var w2=bw160b(who160b(id,tgt),tgt);p=pw160b(id,w2);return {es:p[0]+", con "+w2+". Quieres decirle:",en:p[1]+", with "+w2+". You want to say:",t:"«"+tgt+"»",tq:true}}
+  if(it.kind==="m"&&!ENW160b.test(strip160b(q))){var w3=bw160b(who160b(id,q),q);p=pw160b(id,w3);return {es:p[0]+", hablando con "+w3+":",en:p[1]+", talking with "+w3+":",t:q}}
   return null}
 window.HZq160b=frame160b;
 
@@ -486,8 +485,8 @@ function drill160b(v){
     if(b&&!b.__z160b){b.__z160b=1;var r=MSG160b[b.textContent.trim()];if(r){b.textContent=r[0];if(r[1])b.parentNode.insertBefore(sub160b(r[1]),b.nextSibling)}}
     if(v.querySelector("#drAgain")){
       [].forEach.call(v.querySelectorAll(".win.small"),function(w){if(w.__z160b)return;var t=w.textContent;var m=t.match(/^Now put the phone down and sleep\. .*retests these (\d+) for double XP\.$/);
-        if(m){w.__z160b=1;w.innerHTML='Ahora suelta el celular y a dormir. El sueño fija lo que acabas de repasar. Mañana, la <b>Madrugada</b> te vuelve a preguntar '+(m[1]==="1"?"esta":"estas "+m[1])+' y te paga el doble de XP.<span class="en154 s160b" data-l96="1">Now put the phone down and sleep. Tomorrow, Madrugada retests these '+m[1]+' for double XP.</span>'}});
-      [].forEach.call(v.querySelectorAll(".small"),function(w){var m=w.textContent.match(/^Madrugada bonus: \+(\d+) XP$/);if(m&&!w.__z160b){w.__z160b=1;w.textContent="Premio de la Madrugada: +"+m[1]+" XP"}});
+        if(m){w.__z160b=1;w.innerHTML='Ahora suelta el celular y a dormir: el sueño fija lo que repasaste. Mañana la <b>Madrugada</b> te vuelve a preguntar '+(m[1]==="1"?"esta":"estas "+m[1])+' y paga el doble.<span class="en154 s160b" data-l96="1">Phone down, time to sleep. Tomorrow Madrugada brings '+(m[1]==="1"?"this one":"these "+m[1])+' back, worth double</span>'}});
+      [].forEach.call(v.querySelectorAll(".small"),function(w){var m=w.textContent.match(/^Madrugada bonus: \+(\d+) XP$/);if(m&&!w.__z160b){w.__z160b=1;w.textContent="Premio de la Madrugada: +"+m[1]+" de progreso"}});
       var tw=D.createTreeWalker(v,NodeFilter.SHOW_TEXT),n;while((n=tw.nextNode())){if(n.nodeValue==="Días de Drill")n.nodeValue="Días de práctica"}}
   }catch(err){window.HZ160berr=String(err&&err.stack||err)}}
 /* mods shelf: Spanish name + English sub-line, Spanish description + English sub-line */

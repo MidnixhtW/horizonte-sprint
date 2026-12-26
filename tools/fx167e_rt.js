@@ -1,13 +1,4 @@
-/* fx167e runtime (s167 Dre fix loop 2, agent e: learning loop and flow). One shared scope: every top-level name ends in 167e,
-   all inside one IIFE. No chance (seeded hashes only), no player timers, no typing, no mic, recorded clips only.
-   1  HZwb167e: after 3 or more days away, Emily greets you warmly on the map and the flow's first step «¿Te acuerdas?» really runs:
-      3-4 phrases from last time, audio first (text hidden), pick what you heard from Spanish options. Never a word about the gap.
-   2  HZrepSize167e (also window.HZrepasoSize164, the hook fx164e1 asks): the flow says how long La Campaña's Repaso is.
-   3  La Tienda / Mandados D-pad: Up and Down move to the nearest control above / below on screen (Up from «Charlar» reaches the
-      item grid, Down never sticks on «◀», Up from «Jugar» reaches «Mándaselo»); Down at the bottom wraps to the first item.
-   4  Pensar (Don Abel): the opening is Spanish first, English as a small sub-line.
-   5  Daily Op: Spanish-first prompts (fx160b's frames), Spanish labels, «no do-overs» is gone and leaving keeps your place.
-   6  Advisor row 70: the Daily Op note «El saludo costeño de siempre…» reads «Un saludo muy de la Costa…». */
+/* Welcome-back recall, Repaso size, shop D-pad, Pensar and Daily Op in Spanish first. Seeded hashes only. */
 (function(){
 "use strict";
 if(window.HZ167e)return;window.HZ167e=1;
@@ -21,8 +12,8 @@ function sh167e(a,seed){let h=h167e(seed)||1;a=a.slice();for(let i=a.length-1;i>
 const dd167e=(a,b)=>Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5);
 
 /* ================= 1. welcome back ================= */
-const WARM167e="¡Qué alegría verte, mi amor! Vamos suave: primero un «¿Te acuerdas?» cortico y después seguimos. (So good to see you, love! Let's ease in: a short «¿Te acuerdas?» first, then we carry on. X starts it.)";
-const WARM0167e="¡Qué alegría verte, mi amor! Vamos suave, sin afán. (So good to see you, love! Let's take it easy, no rush.)";
+const WARM167e="¡Qué alegría verte, mi amor! Vamos suave: primero un «¿Te acuerdas?» cortico y después seguimos. (So good to see you, love. A short «¿Te acuerdas?» first, then we carry on. X starts it.)";
+const WARM0167e="¡Qué alegría verte, mi amor! Vamos suave, sin afán. (So good to see you, love. Easy does it, no rush.)";
 /* the last day the game was open, read before fx118's loop moves st.ai118.lastSeen to today */
 function last167e(){try{const t=td167e(),a=st.ai118||{};let p=a.lastSeen&&a.lastSeen<t?a.lastSeen:"";
     if(!p){const ks=Object.keys(a.days||{}).filter(k=>k<t).sort();p=ks[ks.length-1]||""}
@@ -63,7 +54,7 @@ function finish167e(){try{if(st.wb167e)st.wb167e.done=1;if(st.in48)st.in48.ta=td
 function render167e(){const v=V167e(),W=WB167e;if(!v||!W)return;
   if(W.i>=W.R.length){finish167e();
     v.innerHTML=`<div class="stack e108 hz-nogl" id="wb167e"><div class="row" style="justify-content:space-between"><h1 class="pix" style="font-size:15px">☕ ¿Te acuerdas?</h1><button class="btn sm" id="wbx167e" data-back="1" aria-label="Volver · Back">◀ Volver</button></div>
-     <div class="win stack"><div><b>Emily:</b> <span lang="es">¡Eso! Lo de la última vez sigue ahí. ${W.ok>=Math.ceil(W.R.length/2)?"Se te quedó.":"Con un repasito más, se te queda."}</span><span class="en154">That's it! What you met last time is still there.${W.ok>=Math.ceil(W.R.length/2)?" It stuck.":" One more little review and it'll stick."}</span></div><!-- s168 advisor_167 row 11 -->
+     <div class="win stack"><div><b>Emily:</b> <span lang="es">¡Eso! Lo de la última vez sigue ahí. ${W.ok>=Math.ceil(W.R.length/2)?"Se te quedó.":"Con un repasito más, se te queda."}</span><span class="en154">Still there from last time.${W.ok>=Math.ceil(W.R.length/2)?" It stuck.":" One more review and it sticks."}</span></div>
      <div class="small">✔ ${W.ok} de ${W.R.length} <span class="en154">right</span></div>
      <button class="btn gold wide" id="wbgo167e">▶ Siguiente paso<span class="en154">Next step</span></button></div></div>`;
     const go=()=>{WB167e=null;try{toWorld()}catch(_){}setTimeout(()=>{try{window.HZnext&&HZnext()}catch(_){}},80)};
@@ -101,7 +92,7 @@ try{if(typeof dialog==="function"){dialog=(function(prev){return function(lines,
 
 /* ================= 2. the flow says how long La Campaña's Repaso is ================= */
 window.HZrepSize167e=function(){try{const C=window.HZcampana124,T=C&&C.today&&C.today();if(T&&T.step&&T.step.k==="repaso"){
-    const P=window.HZp122_campana_test&&HZp122_campana_test.repasoPlan;return P?P(T.day).length:(+T.due||0)}}catch(_){}return 0};
+    const C2=window.HZcampana122||window.HZp122_campana_test,P=C2&&C2.repasoPlan;return P?P(T.day).length:(+T.due||0)}}catch(_){}return 0};
 if(typeof window.HZrepasoSize164!=="function")window.HZrepasoSize164=window.HZrepSize167e;
 
 /* ================= 3. La Tienda / Mandados D-pad ================= */
@@ -146,7 +137,6 @@ const LT167e={lt1:"Miles de palabras del inglés que terminan en -al, -ible y -a
  lt10:"Cuando cuentas lo que alguien dijo, el verbo da un paso atrás: está → estaba, vendrá → vendría. Las órdenes y los pedidos llevan subjuntivo.",
  lt11:"Los que hablan muy bien llevan la charla con conectores. Estos cuatro te pasan de lo casual a lo formal.",
  lt12:"Los matices hacen que tu español suene natural: los «a lo mejor», los «por si acaso» y los «ojalá hubiera»."};
-/* s168 advisor_167 rows 6-9, 12, 14: the Pensar openings and the «how it works» line, as the advisor wrote them */
 const HOW167e=["Así funciona: lee la frase en inglés, ármala en español en tu cabeza, dila en voz alta y después mira. Tranquilo con los errores: esas frases vuelven después pa' repasar.","How it works: read the English, build the Spanish in your head, say it out loud, then check. Don't worry about mistakes: those lines come back later for review."];
 /* Pensar lives in a closed scope: its opening is found on screen by its title (🧠 Pensar · <title> with the «Empezar» button) */
 const LTT167e={"Palabras que ya sabes: -al, -ible, -ante":"lt1","Quiero, puedo, tengo que":"lt2","-tion es -ción":"lt3","Ser y estar sin tablas":"lt4","El pasado con -é y -ó":"lt5",
@@ -162,7 +152,6 @@ const DOPMSG167e={"Correct.":["¡Eso!","Correct."],"Not quite.":["Casi.","Not qu
 function dopFrame167e(it){try{const q=String(it.q||"");let m=q.match(/^What does «(.+)» mean\?$/);if(m)return {es:"¿Qué quiere decir «"+m[1]+"»?",en:"What does «"+m[1]+"» mean?",t:""};
     const f=window.HZq160b?HZq160b(it,null):null;if(f&&f.t)f.t=String(f.t).replace(/^«"(.*)"»$/,"«$1»");return f||null}catch(_){return null}}
 function dopDress167e(){try{const v=V167e();if(!v||typeof dopRun==="undefined")return;
-    /* s168 advisor_167 row 10: «Reto del día», not «Op» */
     const lb=v.querySelector(".stack>.row .lbl");if(lb&&/^Daily Op #/.test(lb.textContent))lb.textContent=lb.textContent.replace(/^Daily Op #/,"Reto del día #");
     const h1=v.querySelector("h1.pix");if(h1&&/^Daily Op #/.test(h1.textContent))h1.textContent=h1.textContent.replace(/^Daily Op #/,"Reto del día #");
     const sl=v.querySelector(".slab");if(sl&&dopRun&&dopRun.qs&&!sl.__167e){const q=dopRun.qs[dopRun.i],f=q&&dopFrame167e(q.it);
@@ -182,7 +171,7 @@ try{if(typeof renderDailyOp==="function"){renderDailyOp=(function(prev){return f
           if(R.ans!=null&&R.i===n-1){dopRun.i=R.i;dopRun.ans=R.ans}else{dopRun.i=Math.min(4,n);dopRun.ans=n>=5?R.ans||0:null}}}}catch(_){}
     const r=prev.apply(this,arguments);dopKeep167e();dopDress167e();return r}})(renderDailyOp)}}catch(_){}
 
-/* ================= 6. advisor row 70 (text only, no clip) ================= */
+/* ================= 6. Daily Op note ================= */
 const SW167e=[["El saludo costeño de siempre. Respondes: «Aquí, tranquilo».","Un saludo muy de la Costa. Respondes: «Aquí, tranquilo»."]];
 function swap167e(root){try{if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const s=n.nodeValue;if(!s||s.indexOf("costeño de siempre")<0)continue;
     for(const [a,b] of SW167e)if(s.indexOf(a)>=0)n.nodeValue=s.split(a).join(b)}}catch(_){}}

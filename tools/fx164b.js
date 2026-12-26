@@ -5,7 +5,10 @@
    1. Facts (user answers 2026-12-17): señorita Rina lives in Florida (the lunch encounter no longer puts her home in Manga); Tía Tachi lives
       in Florida (the «vive cerca de la Torre del Reloj» item); Baye's location is not pinned (no «desde el Líbano» in La Campaña calls and
       the family errands); Tari and Fredo say «hermano», never «cuñao» (voiced «cuñao» lines become text-only: their audio says «cuñao»);
-      «mijo» is glossed «son» everywhere (English sub-lines that said «honey» next to a «mijo» line).
+      «mijo» is glossed «son» everywhere (English sub-lines that said «honey» next to a «mijo» line). Tari's voiced «cuñado» lines
+      (talk, moments, boss 11, memory, road72 barks) say «hermano» too; their clips are muted at load by fx164b_rt.js and their ear-drill
+      rows (and Fredo's «cuñao» rows) leave the drill, as do Fredo's dominó-with-Baye and novena-at-Tachi's-house rows. The runtime also
+      deletes the voice-map keys of Fredo's «cuñao» lines and of those two lines, since screens built from the keys would still play them.
    2. No deployment in the hero's mouth outside chapter 11 (the base job): 22C faith hook and first point, 8B imperfect examples
       (pvi.41/42/44/52, highlight spans recomputed), the «missed her while deployed» scenario.
    3. 19B checklist: «Mucho gusto, señor / señora» adds «Rina: señorita Rina».
@@ -33,9 +36,40 @@ const EDITS = [
   ['set:"Planes y llamadas: Baye llama desde el Líbano",sen:"Plans and calls: Baye calls from Lebanon"', 'set:"Planes y llamadas: Baye te llama",sen:"Plans and calls: Baye calls you"', 1],
   ['["📞 Baye te llama desde el Líbano.","Baye calls you from Lebanon."]', '["📞 Baye te llama.","Baye is calling you."]', 1],
   ['"Baye calls from Lebanon; the family joins the call."', '"Baye calls; the family joins the call."', 1],
-  ['baye:["📱 Baye te escribe desde el Líbano.","Baye messages you from Lebanon."]', 'baye:["📱 Baye te escribe.","Baye messages you."]', 1],
-  ['"Un regalo grande pa\' Baye. Se lo mandas al Líbano desde Tu rincón.","A big gift for Baye. You send it to him in Lebanon from Your corner."',
-   '"Un regalo grande pa\' Baye. Se lo mandas desde Tu rincón.","A big gift for Baye. You send it to him from Your corner."', 1],
+  /* fx153shop: Baye's message and big gift name no place at source (tools/fx153shop_rt.js) */
+  /* the Prácticas ear drill (VL47 rows: text, who, voice): lines whose own words put Baye in person leave the drill list, and so does
+     Emily's old «con mis papás» Qurbono invite (its re-recorded «con mi mamá» row stays). The clips stay for now; list for re-recording. */
+  ['["Amor, el domingo vamos a la Qurbono con mis papás. ¿Vienes?","","Y11rBAl8on4Ba9ZpY3DY"],', '', 1],
+  ['["Bienvenido. Siéntate, que el dominó no se juega solo.","baye","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["¿Quieres una cerveza bien fría?","baye","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?","baye","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["Cuando yo era joven, Cartagena era muy diferente.","baye","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["¡Un brindis por los novios!","","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["Mijo, ¿te gusta la posta negra?","","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["¿Vas a comulgar, mijo?","","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  ['["Bueno, aquí lo importante es que todos rezamos al mismo Dios.","","XcXHoiygRdQvgfZ3z16a"],', '', 1],
+  /* Fredo's dominó «con mi papá» (Baye in person) and the novena «en la casa de Tía Tachi» (Tachi lives in Florida) leave the drill */
+  ['["Ey, ¿después jugamos dominó con mi papá?","","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  ['["Hoy rezamos la novena en la casa de Tía Tachi. Después hay natilla y buñuelos.","","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  /* Tari and Fredo say «hermano»: a drill row's text is what its clip says, and these clips say «cuñado» / «cuñao», so the rows go
+     (the lines themselves are rewritten below and wait for a re-record). The El brindis dialog line «¡Salud, cuñado!» and its clip are
+     tools/dz172a.js's; only its drill row goes here (dz172a anchors on the dialog, never on this row). */
+  ['["¡Salud, cuñado! Eso merece otra ronda.","tari","LAVrBh3I6l6Gchfdid84"],', '', 1],
+  ['["¿Qué más, cuñado? ¿Vamos por una cerveza?","tari","LAVrBh3I6l6Gchfdid84"],', '', 1],
+  ['["Oye, cuñado, tu español ya suena costeño. ¡Bacano!","tari","LAVrBh3I6l6Gchfdid84"],', '', 1],
+  ['["Trabajo en ciberseguridad, cuñado. Si algún día te hackean, me llamas.","tari","LAVrBh3I6l6Gchfdid84"],', '', 1],
+  ['["Cuñado, ¿qué haces exactamente en la Fuerza Aérea?","tari","LAVrBh3I6l6Gchfdid84"],', '', 1],
+  ['["¿Qué más, cuñao? ¿Todo bien?","fredo","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  ['["¡Oye, cuñao! ¿Jugamos fútbol?","fredo","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  ['["Erda, cuñao, ya hablas más costeño que yo. ¿Quién te enseñó?","fredo","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  ['["¡Quiubo, cuñao! Bienvenido al combo.","fredo","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  ['["Oye, cuñao, ¿jugamos fútbol mañana en la tarde?","fredo","MFczlrjgpEos5t8Rwlto"],', '', 1],
+  /* English sub-lines of the rewritten «cuñado» lines */
+  ['"What\'s up, brother in law? Shall we go for a beer?"', '"What\'s up, brother? Shall we go for a beer?"', 1],
+  ['"That\'s it, brother-in-law!"', '"That\'s it, brother!"', 1],
+  ['"Nice, brother-in-law!"', '"Nice, brother!"', 1],
+  ['"For sure, brother-in-law!"', '"For sure, brother!"', 1],
+  ['"What? No, brother-in-law."', '"What? No, brother."', 1],
   ['"Tachi vive cerca de la Torre del Reloj.","Tachi lives near the Clock Tower.","¿Tachi vive cerca de la Torre del Reloj?",["¿Tachi viva cerca de la Torre del Reloj?","¿Tachi vives cerca de la Torre del Reloj?"]',
    '"Tachi vive en la Florida.","Tachi lives in Florida.","¿Tachi vive en la Florida?",["¿Tachi viva en la Florida?","¿Tachi vives en la Florida?"]', 1],
   ['"What\'s up, brother in law? All good?"', '"What\'s up, brother? All good?"', 1],
@@ -92,6 +126,30 @@ function hermano(s) {
     n++; return m[0] === 'C' ? 'Hermano' : 'hermano' });
   return [out, n];
 }
+/* Tari's «cuñado» lines to the player → «hermano» (the 19A vocabulary lesson keeps the word «cuñado»). Every quoted copy of the line is
+   rewritten except its audio-map key (that clip says «cuñado»; fx164b_rt.js also deletes the key at load). [old, new, copies] */
+const CUNADO = [
+  ['¿Qué más, cuñado? ¿Vamos por una cerveza?', '¿Qué más, hermano? ¿Vamos por una cerveza?', 2],   /* fx93 reply map + Tari's talk tree */
+  ['Oye, cuñado, tu español ya suena costeño. ¡Bacano!', 'Oye, hermano, tu español ya suena costeño. ¡Bacano!', 1],
+  ['Trabajo en ciberseguridad, cuñado. Si algún día te hackean, me llamas.', 'Trabajo en ciberseguridad, hermano. Si algún día te hackean, me llamas.', 1],
+  ['Cuñado, ¿qué haces exactamente en la Fuerza Aérea?', 'Hermano, ¿qué haces exactamente en la Fuerza Aérea?', 1],
+  ['Cuñado, tú y yo tenemos algo en común: servimos a nuestros países y queremos a la misma persona, mi hermana. Cuenta conmigo siempre.',
+   'Hermano, tú y yo tenemos algo en común: servimos a nuestros países y queremos a la misma persona, mi hermana. Cuenta conmigo siempre.', 1],
+  /* road72 barks in Tari's voice (TZ72.BARK.L) */
+  ['¡Eso, cuñado!', '¡Eso, hermano!', 1], ['¡Bien, cuñado!', '¡Bien, hermano!', 1], ['¡De una, cuñado!', '¡De una, hermano!', 1], ['¿Qué? No, cuñado.', '¿Qué? No, hermano.', 1],
+];
+function cunado(s) {
+  for (const [a, b, n] of CUNADO) {
+    const q = '"' + a + '"'; let k = 0, keys = 0;
+    const parts = s.split(q); let out = parts[0];
+    for (let i = 1; i < parts.length; i++) {
+      if (/^:\s*\["[A-Za-z0-9_]+\.mp3"/.test(parts[i])) { keys++; out += q + parts[i] } else { k++; out += '"' + b + '"' + parts[i] } }
+    s = out;
+    if (k !== n) throw new Error('fx164b: «' + a + '» matched ' + k + 'x outside the audio map (want ' + n + ')');
+    if (keys !== 1) throw new Error('fx164b: «' + a + '» audio-map key matched ' + keys + 'x (want 1)');
+  }
+  return s;
+}
 /* «honey» → «son» in an English line paired with a «mijo» line just before it ([es,en], {es:..,en:..}, say/sayEn). Returns [html, count]. */
 function son(s) {
   let n = 0;
@@ -111,6 +169,7 @@ function patch(s, rt) {
   if (s.includes('<style id="fx164b">') || s.includes(MARK)) throw new Error('fx164b already applied');
   for (const [a, b, n] of EDITS) s = rep(s, a, b, n);
   for (const [a, b, wm] of SENT) s = sent(s, a, b, wm);
+  s = cunado(s);
   let k; [s, k] = hermano(s); if (k < 30) throw new Error('fx164b: only ' + k + ' «cuñao» lines found');
   patch.counts = { hermano: k };
   /* advisor: «Quiubo» sounds Bogotá / Medellín; a costeño says «¡Ajá, hermano!» */
@@ -127,7 +186,7 @@ function patch(s, rt) {
   const i = s.lastIndexOf('</body>'); if (i < 0) throw new Error('fx164b: no </body>');
   return s.slice(0, i) + CSS + '\n<script id="fx164b_rt">\n' + rt + '\n</script>\n' + s.slice(i);
 }
-module.exports = { patch, CSS, EDITS, SENT, hermano, son };
+module.exports = { patch, CSS, EDITS, SENT, CUNADO, cunado, hermano, son };
 if (require.main === module) {
   const f = process.argv[2] || 'cur/emp.html';
   let s = fs.readFileSync(f, 'utf8');

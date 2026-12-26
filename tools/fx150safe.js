@@ -8,12 +8,14 @@
    body  <script id="fx150rt">  (last script in the page):
      4 on an error: a blank/dead screen or stuck overlay is closed and the map returns (at most 3 times in 30 s), a Spanish-first toast with an English sub-line;
        when the screen looks alive but has no way out, B / MENU (the pad's Escape fallback) leave it for 2 minutes after the error
-     5 Ajustes rows under Backup: Versión (release, KB used, error count) and, when a copy exists, Recuperar copia (A asks, A on the same button confirms, No or B leaves)
+     5 Ajustes rows under Backup: «Versión 1.51» with the save size; a quiet note only when space runs low or errors were caught;
+       when a copy exists, Recuperar copia (date and pesos; A asks, A on the same button confirms, No or B leaves)
      6 a save that was damaged at start offers its copy once, on a screen the pad reaches
-   RELEASE is the one constant to bump each ship.
+   RELEASE is the one constant to bump each ship ('1.52' next; an old-style 's152' still shows as 1.52).
    Usage: node tools/fx150safe.js [page.html] */
 const fs = require('fs');
-const RELEASE = 's150';
+const RELEASE = '1.51';
+const VERSION = String(RELEASE).replace(/^s(\d)(\d\d)$/, '$1.$2');
 
 /* nested defaults for old or partial saves: key -> object of defaults. Only fills what is missing (never overwrites). */
 const DEFAULTS = {
@@ -72,7 +74,7 @@ addEventListener("error",function(e){var m=e&&e.message||"error";if(/ResizeObser
 addEventListener("unhandledrejection",function(e){var r=e&&e.reason;note("promise",(r&&r.message)||r)});
 var ce=console.error;
 console.error=function(){try{if(arguments[0]==="render"){var m=String(arguments[1]&&arguments[1].message||arguments[1]).slice(0,100);if(!L.seen[m]&&L.nseen<30){L.seen[m]=1;L.nseen++;note("render",m)}}}catch(e){}return ce.apply(console,arguments)};
-})()`.replace('__REL__', RELEASE).replace('__DEF__', JSON.stringify(DEFAULTS));
+})()`.replace('__REL__', VERSION).replace('__DEF__', JSON.stringify(DEFAULTS));
 
 const RT = String.raw`(function(){
 var D=document,S=window.HZsave150,L=window.HZerr150,K="horizonteSprint1";
@@ -112,7 +114,14 @@ D.addEventListener("keydown",function(e){try{if(e.key!=="Escape"||Date.now()-L.a
   var v=view();if(v&&!v.hidden&&v.querySelector("[data-back]"))return;
   L.armedAt=0;e.stopImmediatePropagation();e.preventDefault();go()}catch(_){}},true);
 /* ---- restore ---- */
-function bakInfo(){var b=gi.call(LS,K+".bak");if(b==null)return null;try{var o=JSON.parse(b);if(!o||typeof o!=="object"||Array.isArray(o))return null;return{xp:+o.xp||0,day:gi.call(LS,K+".bakday")||"",raw:b}}catch(e){return null}}
+function bakInfo(){var b=gi.call(LS,K+".bak");if(b==null)return null;try{var o=JSON.parse(b);if(!o||typeof o!=="object"||Array.isArray(o))return null;return{xp:+o.xp||0,cash:(typeof o.cash==="number"&&isFinite(o.cash))?Math.round(o.cash):null,day:gi.call(LS,K+".bakday")||"",raw:b}}catch(e){return null}}
+var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+/* the copy's date and pesos: [Spanish, English], e.g. ["del 24 dic · $1200","from Dec 24 · $1200"] */
+function whenOf(b){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(b.day||""),es="",en="";
+  if(m&&+m[2]>=1&&+m[2]<=12){var y=+m[1]!==new Date().getFullYear();es="del "+(+m[3])+" "+MES[m[2]-1]+(y?" de "+m[1]:"");en="from "+MON[m[2]-1]+" "+(+m[3])+(y?", "+m[1]:"")}
+  else{es="guardada";en="saved"}
+  if(b.cash!=null){es+=" · $"+b.cash;en+=" · $"+b.cash}
+  return [es,en]}
 function restore(){var b=bakInfo();if(!b){toast2("No hay copia para recuperar.","There is no copy to restore.");return false}
   try{var cur=gi.call(LS,K);if(cur!=null)LS.setItem(K+".undo",cur)}catch(e){if(!S.bad){toast2("No cabe la copia. Nada cambió.","No room for the copy. Nothing changed.");return false}}
   try{S.hold=b.raw;LS.setItem(K,b.raw);LS.removeItem(K+".badflag")}catch(e){S.hold=null;toast2("No se pudo recuperar. Nada cambió.","Could not restore. Nothing changed.");return false}
@@ -124,14 +133,17 @@ function saveKB(){try{return Math.round(JSON.stringify(st).length/1024)}catch(e)
 var SUB='display:block;font-size:12.5px;font-weight:400;opacity:.8';
 function rows(){try{var v=view();if(!v||v.hidden)return;var b=v.querySelector("#bkp");if(!b)return;var it=b.closest(".item");if(!it)return;
   var info=D.getElementById("v150row"),bk=bakInfo();
-  var txt='<div><span>Versión</span><span style="'+SUB+'">Version</span><div class="small muted" style="font-size:13px">'+REL+' · '+saveKB()+' KB guardados ('+usedKB()+' de unos 5000 usados) · '+((st.err150&&st.err150.n)||0)+' fallos<span style="'+SUB+'">'+REL+' · '+saveKB()+' KB saved ('+usedKB()+' of about 5000 used) · '+((st.err150&&st.err150.n)||0)+' errors caught</span></div></div>';
+  var kb=saveKB(),used=usedKB(),ne=(st.err150&&+st.err150.n)||0,NOTE='<div class="small muted" style="font-size:13px">';
+  var txt='<div><span>Versión '+REL+'</span>'+NOTE+kb+' KB guardados<span style="'+SUB+'">'+kb+' KB saved</span></div>'+
+    (used>=4000?NOTE+'Poco espacio: '+used+' de unos 5000 KB<span style="'+SUB+'">Low on space: '+used+' of about 5000 KB</span></div>':'')+
+    (ne>0?NOTE+'El juego se recuperó de '+ne+(ne===1?' fallo':' fallos')+'<span style="'+SUB+'">The game recovered from '+ne+(ne===1?' error':' errors')+'</span></div>':'')+'</div>';
   if(!info){it.insertAdjacentHTML("afterend",'<div class="item" id="v150row">'+txt+'</div>');info=D.getElementById("v150row")}
   var rr=D.getElementById("v150rest");
   if(bk&&!rr){info.insertAdjacentHTML("afterend",'<div class="item" id="v150rest"></div>');rr=D.getElementById("v150rest");draw(rr,0)}
   if(!bk&&rr)rr.remove()}catch(e){}}
 function draw(rr,ask){var b=bakInfo();if(!b){rr.remove();return}
-  var when=(b.day||"?")+" · "+b.xp+" XP";
-  if(!ask){rr.removeAttribute("data-ask");rr.innerHTML='<div><span>Recuperar copia</span><span style="'+SUB+'">Restore backup</span><div class="small muted" style="font-size:13px">Copia del '+when+'<span style="'+SUB+'">Copy from '+when+'</span></div></div><button class="btn sm" id="v150ask" type="button">Recuperar<span style="'+SUB+'">Restore</span></button>'}
+  var w=whenOf(b);
+  if(!ask){rr.removeAttribute("data-ask");rr.innerHTML='<div><span>Recuperar copia</span><span style="'+SUB+'">Restore backup</span><div class="small muted" style="font-size:13px">Copia '+w[0]+'<span style="'+SUB+'">Copy '+w[1]+'</span></div></div><button class="btn sm" id="v150ask" type="button">Recuperar<span style="'+SUB+'">Restore</span></button>'}
   else{var b0=rr.querySelector("#v150ask");if(!b0)return;rr.setAttribute("data-ask","1");
     rr.firstChild.innerHTML='<span>¿Seguro? Se cambia tu partida por la copia.</span><span style="'+SUB+'">Sure? Your save is replaced by the copy. The current one is kept as an undo copy.</span>';
     b0.classList.add("gold");b0.innerHTML='Sí, recuperar<span style="'+SUB+'">Yes, restore</span>';
@@ -147,9 +159,9 @@ function offer(){if(offered)return;offered=1;
   var b=bakInfo(),f=null;try{f=gi.call(LS,K+".badflag")}catch(e){}
   if(!S.bad&&f==null)return;
   if(!b){toast2("Tu partida se dañó. Guardé una copia del archivo.","Your save was damaged. I kept a copy of the file.");return}
-  try{openScreen(function(){var when=(b.day||"?")+" · "+b.xp+" XP";
+  try{openScreen(function(){var w=whenOf(b);
     view().innerHTML='<div class="stack"><div class="win stack"><h1 class="pix" style="font-size:18px">Tu partida se dañó</h1><div class="small" style="font-size:13px;opacity:.8">Your save was damaged</div>'+
-      '<p style="font-size:15px">Guardé el archivo dañado y tengo una copia del '+when+'.</p><div style="font-size:13px;opacity:.8">I kept the damaged file and I have a copy from '+when+'.</div>'+
+      '<p style="font-size:15px">Guardé el archivo dañado y tengo una copia '+w[0]+'.</p><div style="font-size:13px;opacity:.8">I kept the damaged file and I have a copy '+w[1]+'.</div>'+
       '<button class="btn gold wide" id="v150yes" type="button">Recuperar la copia<span style="'+SUB+'">Restore the copy</span></button>'+
       '<button class="btn wide" id="v150fresh" type="button" data-back aria-label="Cerrar · Close: seguir con la partida nueva">Seguir con partida nueva<span style="'+SUB+'">Keep the new save</span></button></div></div>';
     try{wireBack()}catch(e){}})}catch(e){}}
@@ -171,7 +183,7 @@ function patch(s) {
   once(s, '<head>', '<head>');
   const i = s.lastIndexOf('</body>'); if (i < 0) throw new Error('fx150safe: no </body>');
   s = s.slice(0, i) + '<script id="fx150rt">' + RT + '</script>\n' + s.slice(i);
-  s = s.replace('<head>', () => '<head><script id="fx150head">' + HEAD + '</script><meta name="fx150safe" content="' + RELEASE + '">');
+  s = s.replace('<head>', () => '<head><script id="fx150head">' + HEAD + '</script><meta name="fx150safe" content="applied">');
   /* Dre s141: family scenes gave +4/+8 Confianza on EVERY replay (no daily cap), and Confianza milestones pay cash, so one lunch replayed
      maxed trust to 100 and farmed ~2,000 coins on Day 1. Now each family scene counts once per day; replays stay free practice. */
   const TA = 'gainTrust(r===n?8:4);return m';
@@ -179,5 +191,5 @@ function patch(s) {
   if (s.includes(TA)) s = s.replace(TA, () => '{const dd=new Date().toDateString();if(!st.trustScn||st.trustScn.d!==dd)st.trustScn={d:dd,k:{}};if(!st.trustScn.k[k]){st.trustScn.k[k]=1;gainTrust(r===n?8:4)}}return m');
   return s;
 }
-module.exports = { patch, RELEASE, HEAD, RT, DEFAULTS };
-if (require.main === module) { const F = process.argv[2] || 'cur/emp.html'; fs.writeFileSync(F, patch(fs.readFileSync(F, 'utf8'))); console.log('fx150safe applied (' + RELEASE + ')'); }
+module.exports = { patch, RELEASE, VERSION, HEAD, RT, DEFAULTS };
+if (require.main === module) { const F = process.argv[2] || 'cur/emp.html'; fs.writeFileSync(F, patch(fs.readFileSync(F, 'utf8'))); console.log('fx150safe applied (' + VERSION + ')'); }

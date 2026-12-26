@@ -11,7 +11,7 @@
    Refuses to apply twice. Usage: node tools/fx166a.js [page.html]   (default cur/emp.html) */
 const fs = require('fs');
 const path = require('path');
-const MARK = '<meta name="fx166a" content="s166">';
+const MARK = '<meta name="fx166a" content="applied">';
 const B = 'html body:not(#z166a):not(#y166a)';
 const CSS = `<style id="fx166a">
 /* El Director: the folded «Cómo decide» / «Cerebro» panels (fx166a_rt.js) */

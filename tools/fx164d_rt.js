@@ -1,19 +1,4 @@
-/* fx164d runtime (s164 «Text»): Spanish first, one glossary, one sub-line style, civilian and Caribbean names.
-   Every change here is display or data text; no learning logic, no save keys (species and building ids stay).
-   1. NPC lines: the English-first base lines become Spanish with a short English sub-line (HZGL.line is wrapped, so the
-      dialogue box's gloss shows the English). Renamed people: Doña Lucía, Celador Ríos, Ingeniero Ortega, Piloto Mejía,
-      Entrenadora Natalia. Rival Camilo is a friendly rival. Places: La Caseta, El Patio, La Cancha, El Concurso, El Chequeo,
-      La Torre, La Biblioteca, El monte (the tall grass), Barriodex. Arenas: Volcán del Totumo, Playa Blanca, Islas del Rosario.
-   2. dialog() is wrapped: names, «la señorita», English in parentheses moved to the sub-line, quest lines Spanish first.
-      A line that has a recorded clip keeps its words (only the speaker name changes), so audio and text always match.
-   3. toast() is wrapped: «Ruta cancelada», «Moneda de recuerdo».
-   4. One text pass on the page (debounced after the game's own translators): exact fixes, names, military words to civilian,
-      Vida / aguante / tumbao / Huir glossary, «la señorita», «1,5 %», «$1.200», «( x» → «(x», curly quotes → «».
-      Inline «Español · English» pairs become Spanish + an en154 sub-line; the « · » stays in the DOM (hidden), so every
-      textContent check elsewhere keeps working.
-   5. Quiz data: the Spain-only plural «you» never appears as an option; flashcard distractors in English are swapped for Spanish ones from the
-      same lesson.
-   Unique names end in 164d. No chance calls, no network. */
+/* Spanish-first text pass: NPC lines, names, glossary, toasts, dialogue sub-lines and quiz option cleanup. Display text only. */
 (function(){
 if(window.HZfx164d)return;window.HZfx164d=1;
 var D=document;
@@ -46,7 +31,7 @@ var NPC164d={
  vet:[["Aquí en la Costa decimos «¡ajá!» y «mi llave». En Bogotá dicen «sumercé». Apréndete los dos y todo el mundo te va a querer.","On the coast: ¡ajá! and mi llave (buddy). In Bogotá: sumercé. Learn both."],
   ["En Colombia, pa' hablarle a varios se dice «ustedes». Siempre.","In Colombia, «you» for a group is always ustedes."]],
  kennel:[["Yo atiendo el pasillo de mascotas en La Tienda. Hay unos chiquitos buscando casa.","I run the pet aisle at La Tienda. A few little ones need a home."],
-  ["Rex aguanta un golpe por ti, Whiskers encuentra plata, el ganso te sube la XP y el halcón afina tus golpes críticos.","Rex takes a hit for you, Whiskers finds cash, the goose boosts XP, the falcon sharpens crits."],
+  ["Rex aguanta un golpe por ti, Whiskers encuentra plata, el ganso te sube el progreso y el halcón afina tus golpes críticos.","Rex takes a hit for you, Whiskers finds cash, the goose boosts your progress, the falcon sharpens crits."],
   ["Párate frente a tu mascota y dale A. Tiene cosas que contarte.","Face your pet and press A. They have things to say."]],
  cook:[["En el edificio decimos: «déjeme revisar». Con los jefes, siempre usted.","At the building we say «déjeme revisar» (let me check). Usted with the bosses, always."],
   ["Yo me crié en Cali. Si me entiendes a mí, le entiendes a cualquiera.","I grew up in Cali. If you can follow me, you can follow anyone."]],
@@ -97,7 +82,7 @@ function camilo164d(){
   var nx=Math.min(93,rv+4);
   return [gl164d("Soy primo de Emily. Yo aprendo inglés mientras tú aprendes español. Hoy saqué "+rv+" % en mi examen.","I'm Emily's cousin, learning English while you learn Spanish. I got "+rv+"% on my test today."),
    gl164d("Yo practico todos los días. Mañana voy por el "+nx+" %. ¡Dale, que tú me alcanzas!","I practice every day. Tomorrow I'm going for "+nx+"%. Come on, you can catch me!"),
-   beat>=rv?gl164d("¡Eche, me ganaste hoy! Bien hecho, primo. Mañana te la cobro.","You beat me today! Nice one, cousin. Rematch tomorrow.")
+   beat>=rv?gl164d("¡Eche, hoy sí me ganaste, primo! Mañana te la cobro.","You got me today, cousin. Rematch tomorrow.")
      :gl164d("Vas en "+rd+" %. Yo voy un poquito adelante, pero vamos juntos.","You're at "+rd+"%. I'm a bit ahead, but we're in this together.")]}
 function npcs164d(){var N=gget164d("NPCS");if(!N||!N.forEach)return 0;var k=0;
   N.forEach(function(n){if(!n||!n.id)return;
@@ -121,7 +106,7 @@ function ph164d(){var P=gget164d("PH47");if(!P||!P[0])return;
   P.forEach(function(p,i){if(!p||!N[i])return;p.n=N[i][0];if(typeof p.d==="string")p.d=p.d.replace(/\s*\(DLI [^)]*\)/g,"");
     (p.o||[]).forEach(function(o){if(o&&o[0]==="Operación de campo (opcional)")o[0]="Salida a la calle (opcional)"})})}
 /* ---------- 5. quiz data: no Spain-only plural «you» options, no English flashcard distractors ---------- */
-/* the paisa visitor keeps his accent («pues», «bacano») but loses «parce» */
+/* the paisa visitor keeps «pues» and «bacano» but not «parce» */
 var PERSX164d={"Ey, parce.":"¡Ey, hermano!","Hey, buddy.":"Hey, brother!","¡Eso, parce! Usted sí se defiende.":"¡Eso! Usted sí se defiende.","That's it, buddy! You can hold your own.":"That's it! You can hold your own.",
  "¿Qué más, parce? ¿Usted sabe dónde se come bueno por acá, pues?":"¿Quiubo, hermano? ¿Usted sabe dónde se come bueno por acá, pues?","What's up, buddy? Do you know where to eat well around here?":"Hi there! Do you know where to eat well around here?"};
 function deep164d(o,depth,M){if(!M)return o;if(!o||depth>8)return o;
@@ -164,7 +149,7 @@ var NSUB164d=[
  [/Órdenes de hoy/g,"El plan de hoy"],[/\bFase 1 · Estructura y supervivencia\b/g,"Etapa 1 · Lo básico"],[/\bFase 2 · Conversación y escucha\b/g,"Etapa 2 · Conversar y escuchar"],[/\bFase 3 · Hablar y retener\b/g,"Etapa 3 · Hablar y no olvidar"],
  [/\bOperación de campo\b/g,"Salida a la calle"],
  [/Informe · After-action review/g,"Resumen del día · Today's report"],[/\bAfter-action review\b/g,"Today's report"],
- [/¡Cayó un paquete! · Supply drop: /g,"¡Cayó un regalito! "],[/\bSupply drop\b/g,"Surprise gift"],
+ [/¡Cayó un paquete! · Supply drop: /g,"Cayó un regalito: "],[/\bSupply drop\b/g,"Surprise gift"],
  [/\bDesierto de la Tatacoa\b/g,"Volcán del Totumo"],[/\bTatacoa Desert\b/g,"Totumo mud volcano"],[/\bNevado del Ruiz\b/g,"Playa Blanca"],[/\bRuiz snow peak\b/g,"White beach on Barú"],
  [/\bValle de Cocora\b/g,"Islas del Rosario"],[/\bCocora Valley\b/g,"Rosario Islands"],
  [/\bNeural Stimulant Injector\b/g,"Tinto cargado"],[/\bQuantum Accent Decoder\b/g,"Descifrador de acentos"],[/\bGold Study Star\b/g,"Estrella dorada de estudio"],
@@ -179,13 +164,10 @@ var ESX164d={
  "One story":"Una historia · One story",
  "3-minute review":"Repaso de 3 minutos · 3-minute review",
  "☀️ Hoy · Today (about 10 min)":"☀️ Hoy (unos 10 min) · Today",
- "🥂 Camino al brindis · Road to the toast":"🥂 Camino al brindis · Road to the toast",
  "Solo repaso · review only, the DLI way":"Solo repaso · review only"};
 var ESSUB164d=[
- /* fx164c's new lines, as the costeño advisor worded them */
  [/Hoy ya conociste 1 frases nuevas/g,"Hoy ya aprendiste 1 frase nueva"],[/Hoy ya conociste (\d+) frases nuevas/g,"Hoy ya aprendiste $1 frases nuevas"],
  [/Cuenta lo que recuerdas en días distintos y sin pistas\./g,"Solo cuenta lo que recuerdas sin pistas y en días distintos."],
- [/Este va de práctica; mañana cuenta otra vez\./g,"Este es de práctica; mañana sí cuenta."],[/Hoy ya hiciste 2 intentos de rango\./g,"Hoy ya hiciste tus 2 intentos para subir de rango."],
  [/Si no le atinas, igual golpeas y oyes cómo lo dice la gente\. Nunca pierdes vida ni pesos\./g,"Si fallas, pierdes un poco de vida, nunca lo aprendido."],
  [/\s+\[x · B\]\s*$/,  " · B cancela"],
  /* la señorita: lower case inside a sentence, with the article when she is talked about */
@@ -223,7 +205,7 @@ function en164d(t){if(typeof t!=="string")return t;var k=t.trim();if(has164d(ENX
 /* ---------- HZGL.line / title: English for the new Spanish ---------- */
 var QRX164d=[
  [/^Quest: (.+?)\. (.+) Reward: \$(\d+) and (\d+) (.+)\.$/,function(m){return ["Mandado: "+m[1]+". Premio: $"+m[3]+" y "+m[4]+" × "+m[5]+".",m[2]]}],
- [/^Quest "(.+)" done\. Outstanding work\.$/,function(m){return ["Mandado «"+m[1]+"» listo. ¡Qué nota!","Errand done. Great work."]}]];
+ [/^Quest "(.+)" done\. Outstanding work\.$/,function(m){return ["Mandado «"+m[1]+"» listo.","Errand done."]}]];
 function line164d(t){var k=String(t==null?"":t).trim();if(has164d(GL164d,k))return GL164d[k];return null}
 try{if(window.HZGL&&!HZGL.__z164d){var _ln164d=HZGL.line,_tt164d=HZGL.title;
   HZGL.line=function(t){var r=line164d(t);if(r)return r;r=_ln164d.apply(this,arguments);return r?en164d(r):r};

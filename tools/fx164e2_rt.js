@@ -1,4 +1,4 @@
-/* fx164e2 runtime «Aprender en el mapa» (s164 Learning on the map). Injected by tools/fx164e2.js.
+/* «Aprender en el mapa»: practices that live at a place with a person.
    Five practices live at a real place with a person: walk up, press A, the practice opens.
      👂 Oído costeño → the picó at Plaza de la Trinidad (Getsemaní)      📻 Escucha → Seño Nubia's terrace radio (Manga)
      🧠 Pensar       → Don Abel's bench on the Muralla, by Las Bóvedas    🁫 Tu entrenador → Don Cayetano's domino table (Santo Domingo)
@@ -15,7 +15,7 @@
   const AN164e2 = [
     { id: 'oido', npc: 'e2_pico164', who: 'Wílmer, el del picó', whoEn: 'Wílmer, the sound-system man', c: '#C0392B', x: [[66, 37], [67, 37], [75, 37], [74, 36]],
       place: 'Plaza de la Trinidad', placeEn: 'Trinidad square, Getsemaní', ic: '🔊', es: 'Oído costeño', en: 'Coastal ear: hear how the Coast talks',
-      hi: [/* s167 advisor: «¡Epa!» */'¡Epa! Arrímate al picó, que aquí se oye cómo hablamos en la Costa.', "Hey! Come over to the picó: here you hear how we talk on the Coast."],
+      hi: ['¡Epa! Arrímate al picó, que aquí se oye cómo hablamos en la Costa.', "Hey! Come over to the picó: here you hear how we talk on the Coast."],
       open: () => { if (typeof window.HZoidoC === 'function') { window.HZoidoC(); return true } return false } },
     { id: 'escucha', npc: 'e2_radio164', who: 'Seño Nubia', whoEn: 'Seño Nubia', c: '#8E44AD', x: [[16, 45], [16, 44], [15, 45], [17, 44]],
       place: 'su terraza en Manga', placeEn: 'her terrace in Manga', ic: '📻', es: 'Escucha', en: 'Listen: a story on the radio',
@@ -31,7 +31,7 @@
       open: () => { if (typeof window.HZcoach === 'function') { window.HZcoach(); return true } return false } },
     { id: 'caza', npc: 'e2_puesto164', who: 'Seño Yolanda', whoEn: 'Seño Yolanda', c: '#D68910', x: [[54, 41], [54, 40], [53, 42], [52, 42]],
       place: 'su puesto en Bazurto', placeEn: 'her stall at Bazurto market', ic: '🪝', es: 'Cazapalabras', en: "Word catcher: the words you've met",
-      hi: [/* s167 advisor: a stallholder says usted */'¡A la orden! En este puesto se cazan palabras. ¿Cuáles ya son suyas?', 'At your service! At this stall we catch words. Which ones are yours already?'],
+      hi: ['¡A la orden! En este puesto se cazan palabras. ¿Cuáles ya son suyas?', 'At your service! At this stall we catch words. Which ones are yours already?'],
       open: () => { if (typeof window.HZcaza === 'function') { window.HZcaza(); return true } return false } }
   ];
   const BY164e2 = {}, BYNPC164e2 = {};
@@ -58,7 +58,7 @@
   const toast164e2 = t => { try { if (typeof toast === 'function') toast(t) } catch (_) { } };
   const W164e2 = () => { try { return mode === 'world' } catch (_) { return false } };
   const DLG164e2 = () => { try { return !!dlgOpen } catch (_) { return false } };
-  const dbg164e2 = { drawn: 0, opened: [], walks: 0, near: '' };
+  const stats164e2 = { drawn: 0, opened: [], walks: 0, near: '' };
 
   /* ---------- the people on the map ---------- */
   function okTile164e2(x, y) {
@@ -92,8 +92,8 @@
   /* ---------- open a practice ---------- */
   function openNow164e2(id) {
     const a = BY164e2[id]; if (!a) return false; let ok = false;
-    try { ok = a.open() } catch (e) { console.warn('fx164e2 open', e) }
-    dbg164e2.opened.push(id);
+    try { ok = a.open() } catch (_) { }
+    stats164e2.opened.push(id);
     if (!ok) toast164e2(a.ic + ' ' + a.es + ': todavía no hay nada nuevo aquí · nothing new here yet');
     return ok
   }
@@ -101,7 +101,7 @@
   let pass164e2 = 0;
   function arriveOpen164e2(a, step) {
     /* a step sent you here: open that exact step (the route's own next item) if it still points here */
-    if (step && prevNext164e2 && stepNow164e2() === a.id) { pass164e2 = 1; try { prevNext164e2() } catch (e) { console.warn('fx164e2 step', e); openNow164e2(a.id) } finally { pass164e2 = 0 } dbg164e2.opened.push(a.id + ':step'); return }
+    if (step && prevNext164e2 && stepNow164e2() === a.id) { pass164e2 = 1; try { prevNext164e2() } catch (e) { openNow164e2(a.id) } finally { pass164e2 = 0 } stats164e2.opened.push(a.id + ':step'); return }
     openNow164e2(a.id)
   }
   function greet164e2(who, line, cb) {
@@ -117,8 +117,8 @@
         setNav(Object.assign({ npc: npcId }, extra), label);
         if (!st.nav || (typeof navPath !== 'undefined' && !navPath)) { try { clearNav() } catch (_) { } return fallback() }
         autoWalk = true; try { updHud() } catch (_) { } try { navRefresh() } catch (_) { } try { autoStep() } catch (_) { }
-        dbg164e2.walks++
-      } catch (e) { console.warn('fx164e2 walk', e); fallback() }
+        stats164e2.walks++
+      } catch (e) { fallback() }
     };
     try { if (!W164e2() && typeof toWorld === 'function') { toWorld(); setTimeout(run, 150) } else run() } catch (_) { run() }
     return true
@@ -130,16 +130,15 @@
     return walk164e2(n.id, { e2: id, e2s: opt.step ? 1 : 0 }, a.who, () => openNow164e2(id))
   }
   function famNpc164e2(k) { const f = FAM164e2[k]; return f ? (f.call ? 'boone' : f.npc) : null }
-  function openFam164e2(k) { try { if (typeof window.HZconfianza129 === 'function') { window.HZconfianza129(k); return true } } catch (e) { console.warn('fx164e2 fam', e) } return false }
+  function openFam164e2(k) { try { if (typeof window.HZconfianza129 === 'function') { window.HZconfianza129(k); return true } } catch (_) { } return false }
   function lowFam164e2() {
     try { const C = window.HZconfianza129; if (C && typeof C.pts === 'function') return FAMORD164e2.slice().sort((p, q) => (C.pts(p) || 0) - (C.pts(q) || 0) || FAMORD164e2.indexOf(p) - FAMORD164e2.indexOf(q))[0] } catch (_) { }
     return 'emily'
   }
   function family164e2(k) {
     k = FAM164e2[k] ? k : lowFam164e2(); const f = FAM164e2[k], id = famNpc164e2(k);
-    /* s165: one call path. Family who live away (Rina and Tachi in Florida, Baye, Tari) are a video call on Emily's phone: the same
-       call card La Campaña uses (fx164b), «Contestar» opens their Confianza talk. No walk to Emily for a phone call. */
-    if (f.call) { try { const B = window.HZ164b; if (B && typeof B.callCard === 'function') { B.callCard(k, () => openFam164e2(k)); dbg164e2.calls = (dbg164e2.calls || 0) + 1; return true } } catch (e) { console.warn('fx164e2 call', e) } }
+    /* family who live away: a video call on Emily's phone (fx164b's call card); «Contestar» opens their Confianza talk */
+    if (f.call) { try { const B = window.HZ164b; if (B && typeof B.callCard === 'function') { B.callCard(k, () => openFam164e2(k)); stats164e2.calls = (stats164e2.calls || 0) + 1; return true } } catch (_) { } }
     let ok = false; try { ok = !!NPCS.find(o => o.id === id) } catch (_) { }
     if (!ok) return openFam164e2(k);
     toast164e2((f.call ? '📞 ' + f.es + ' · videollamada en el celular de Emily · a video call on Emily\'s phone' : '💞 ' + f.es) + ' · 🧭 toca una flecha para parar · any arrow stops');
@@ -168,7 +167,7 @@
           n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[P.dir] || 'down';
           greet164e2(n.n, f.hi[0], () => openFam164e2(k)); return
         }
-      } catch (e) { console.warn('fx164e2 talk', e) }
+      } catch (_) { }
       return t0.apply(this, arguments)
     };
     w.__e2164 = 1; talkTo = w
@@ -183,7 +182,7 @@
         const s = window.HZstep ? window.HZstep() : null, id = anchorFor164e2(s);
         if (id) return go164e2(id, { step: 1 });
         if (s && FAMK164e2[s.k]) return family164e2(s.who);
-      } catch (e) { console.warn('fx164e2 next', e) }
+      } catch (_) { }
       return n0.apply(this, arguments)
     };
     w.__e2164 = 1; window.HZnext = w
@@ -220,7 +219,7 @@
       const w = cx.measureText(lab).width + fs, h = fs * 1.6;
       cx.fillStyle = 'rgba(42,29,20,.92)'; cx.strokeStyle = '#E9B23C'; cx.lineWidth = Math.max(1, s / 2);
       cx.beginPath(); cx.rect(Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h)); cx.fill(); cx.stroke();
-      cx.fillStyle = '#F3E6CC'; cx.fillText(lab, x, y - h / 2); cx.restore(); dbg164e2.drawn++
+      cx.fillStyle = '#F3E6CC'; cx.fillText(lab, x, y - h / 2); cx.restore(); stats164e2.drawn++
     }
   }
   function nearCard164e2() {
@@ -233,8 +232,8 @@
     let best = null;
     if (W164e2() && !DLG164e2()) for (const a of AN164e2) { const n = npcOf164e2(a); if (!n) continue; const d = Math.max(Math.abs(n.x - P.x), Math.abs(n.y - P.y)); if (d <= 2 && (!best || d < best.d)) best = { a, d } }
     const key = best ? best.a.id : '';
-    if (key === dbg164e2.near && el.hidden === !best) return;
-    dbg164e2.near = key;
+    if (key === stats164e2.near && el.hidden === !best) return;
+    stats164e2.near = key;
     if (!best) { el.hidden = true; return }
     const a = best.a;
     el.innerHTML = `<b>${a.ic} ${esc164e2(a.es)} · ${esc164e2(a.who)}</b><span class="en154">${esc164e2(a.en)} · ${esc164e2(a.placeEn)} · press Ⓐ</span>`;
@@ -253,7 +252,7 @@
   function hookMenu164e2() {
     if (typeof renderMenu !== 'function' || renderMenu.__e2164) return;
     const r0 = renderMenu;
-    const w = function () { const r = r0.apply(this, arguments); try { patchHoy164e2() } catch (e) { console.warn('fx164e2 hoy', e) } return r };
+    const w = function () { const r = r0.apply(this, arguments); try { patchHoy164e2() } catch (_) { } return r };
     w.__e2164 = 1; renderMenu = w
   }
 
@@ -279,7 +278,7 @@
     bk.onclick = () => { try { if (from164e2 === 'hub' && typeof window.HZparche122 === 'function') return window.HZparche122() } catch (_) { } try { toWorld() } catch (_) { } };
     setTimeout(() => { try { const f = v.querySelector('[data-go164e2]'); if (f) f.focus({ preventScroll: true }) } catch (_) { } }, 120)
   }
-  function openScreen164e2(from) { from164e2 = from || 'world'; try { openScreen(screen164e2) } catch (e) { console.warn('fx164e2 screen', e) } }
+  function openScreen164e2(from) { from164e2 = from || 'world'; try { openScreen(screen164e2) } catch (_) { } }
   function register164e2() {
     const M = window.HZparcheMods; if (!Array.isArray(M) || M.some(m => m && m.id === 'mapa164e2')) return;
     M.push({ id: 'mapa164e2', icon: '🗺', es: 'Aprender en la ciudad', en: 'Practice at places around Cartagena', rank: 0, available: () => true,
@@ -320,12 +319,12 @@ ${B164e2}.ts1 #ac164e2 .r164e2 .btn,${B164e2}.ts2 #ac164e2 .r164e2 .btn{min-widt
   function hookMap164e2() {
     if (window.HZmap112 && window.HZmap112.__e2164) return;
     const m0 = window.HZmap112;
-    const w = function (cx, camX, camY, s, t, T) { if (m0) try { m0.apply(this, arguments) } catch (_) { } try { frame164e2(cx, camX, camY, s, t, T) } catch (e) { } };
+    const w = function (cx, camX, camY, s, t, T) { if (m0) try { m0.apply(this, arguments) } catch (_) { } try { frame164e2(cx, camX, camY, s, t, T) } catch (_) { } };
     w.__e2164 = 1; window.HZmap112 = w
   }
-  function all164e2() { try { install164e2() } catch (e) { console.warn('fx164e2 npcs', e) } hookTalk164e2(); hookNext164e2(); hookStep164e2(); hookGloss164e2(); hookMenu164e2(); hookMap164e2(); register164e2() }
+  function all164e2() { try { install164e2() } catch (_) { } hookTalk164e2(); hookNext164e2(); hookStep164e2(); hookGloss164e2(); hookMenu164e2(); hookMap164e2(); register164e2() }
   all164e2(); try { setTimeout(all164e2, 0); setTimeout(all164e2, 1600) } catch (_) { }
   window.HZanchor164e2 = { list: AN164e2, family: family164e2, famList: FAM164e2, go: go164e2, open: openNow164e2, forStep: anchorFor164e2, label: label164e2,
-    screen: openScreen164e2, near: near164e2, install: install164e2, dbg: dbg164e2 };
+    screen: openScreen164e2, near: near164e2, install: install164e2, dbg: stats164e2 };
   window.HZ164e2ok = true
 })();

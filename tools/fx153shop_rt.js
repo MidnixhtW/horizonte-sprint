@@ -2,7 +2,7 @@
    Loaded by tools/fx153shop.js before </body>, after fx134gear, so Don Ruperto is in and these extension handlers chain after his.
    1. 📝 Mandado de la familia: part of the game's existing Mandados (the Y screen; ui96 says «Mandados son encargos de la familia»).
       One family member a day (hashed from today(), no rolls) asks you for one thing from a stall, in Spanish (Emily, Tía Tachi, Tari,
-      Señorita Rina, Fredo, Baye; 3 requests each, all always-in-stock gifts or food). Rina lives in Florida and Baye in Lebanon, so they
+      Señorita Rina, Fredo, Baye; 3 requests each, all always-in-stock gifts or food). Rina lives in Florida and Baye is only ever on the phone, so they
       ask by message and you send it («se lo mando»); Tachi, Emily, Tari and Fredo are in Cartagena and you hand it over. You accept with a
       Spanish reply (usted with Rina / Baye / Tachi, tú with Emily / Tari / Fredo), buy it (the vendor asks «¿es un encargo?»), then
       deliver it from Mandados, Tu rincón or the stall picker: they ask «¿lo que te pedí?» and you name the right thing (the delivery
@@ -28,7 +28,7 @@
 if(window.HZshop153)return;
 const S153={v:null,back:null,ex:null,inst:false,logged:{}};
 const S153_VUELTAS=5,S153_CONF=3,S153_NAPAN=5;
-const s153Log=(k,e)=>{if(S153.logged[k])return;S153.logged[k]=1;try{console.warn("fx153shop: "+k,e||"")}catch(_){}};
+const s153Log=(k,e)=>{if(S153.logged[k])return;S153.logged[k]=1;try{console.warn("shop: "+k,e||"")}catch(_){}};
 
 /* ---------- helpers ---------- */
 const s153Esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -57,9 +57,9 @@ const s153Vendor=k=>{const T=s153T(),V=T&&T.S132SH_V[k];return V?V.who:k};
 /* ---------- 1. family Mandados: data ---------- */
 const S153_W=["emily","tachi","tari","rina","fredo","baye"];   /* one person a day; only one person is ever on screen */
 const S153_UD={rina:1,baye:1,tachi:1};                          /* the player says usted to these three, tú to the rest */
-/* Rina lives in Florida and Baye in Lebanon: they write to you and you send it (fx129f: «vive en Florida», «vive en el Líbano») */
+/* Rina lives in Florida and Baye is never placed anywhere: they write to you and you send it (no place named for Baye) */
 const S153_FAR={rina:["📱 La señorita Rina te escribe desde Florida.","Miss Rina messages you from Florida."],
- baye:["📱 Baye te escribe desde el Líbano.","Baye messages you from Lebanon."]};
+ baye:["📱 Baye te escribe.","Baye messages you."]};
 /* in narration («… te pide un mandado») */
 const S153_DE={rina:"la señorita Rina",baye:"Baye",tachi:"tía Tachi",emily:"Emily",tari:"Tari",fredo:"Fredo"};
 /* the name inside a wrong-register reply: elders keep their proper name (only the verb is wrong), peers get a stiff title */
@@ -134,7 +134,7 @@ const S153_BIG=[
  ["rina",{id:"big_virgen",st:"nelly",ic:"🖼️",es:"Cuadro de la Virgen de la Candelaria",en:"Our Lady of Candelaria picture",pr:900,ask:"el cuadro de la Virgen",
    d:["Un regalo grande pa' la señorita Rina. Se lo mandas a Florida desde Tu rincón.","A big gift for Miss Rina. You send it to her in Florida from Your corner."]}],
  ["baye",{id:"big_radio",st:"nelly",ic:"📻",es:"Radio de pilas",en:"Battery radio",pr:700,ask:"un radio de pilas",
-   d:["Un regalo grande pa' Baye. Se lo mandas al Líbano desde Tu rincón.","A big gift for Baye. You send it to him in Lebanon from Your corner."]}],
+   d:["Un regalo grande pa' Baye. Se lo mandas desde Tu rincón.","A big gift for Baye. You send it to him from Your corner."]}],
  ["tachi",{id:"big_atarraya",st:"chepe",ic:"🕸️",es:"Atarraya nueva",en:"New cast net",pr:800,
    d:["Un regalo grande pa' tía Tachi. Se lo das en Tu rincón.","A big gift for Aunt Tachi. You give it to her from Your corner."]}],
  ["emily",{id:"big_mochila",st:"yeison",ic:"👜",es:"Mochila wayuu",en:"Wayuu bag",pr:1000,fit:"la",
@@ -151,7 +151,7 @@ const S153_BIGQ={rina:["¡Mijo, me llegó un paquete de Cartagena! ¿Y esto?","S
 /* who you name in the reply: usted forms for elders */
 const S153_BIGTO={rina:"la señorita Rina",baye:"Baye",tachi:"tía Tachi",emily:"Emily",tari:"Tari",fredo:"Fredo"};
 const S153_BIGTHX={rina:["¡Ay, mijo! La Virgen de la Candelaria aquí en mi casa de Florida. Dios te lo pague, de verdad.","Oh, son! Our Lady of Candelaria here in my house in Florida. God bless you for it, truly."],
- baye:["¡Un radio, mijo! Ahora oigo las noticias en el patio, como en Cartagena.","A radio, son! Now I can listen to the news in the yard, like in Cartagena."],
+ baye:["¡Un radio, mijo! Ahora oigo música costeña todas las mañanas.","A radio, son! Now I can listen to coastal music every morning."],
  tachi:["¡Una atarraya nueva! Ay, mijo, con esto saco más pescado que Chepe.","A new cast net! Oh, honey, with this I'll catch more fish than Chepe."],
  emily:["¡Mi amor, una mochila wayuu! Está lindísima. La estreno mañana mismo.","Love, a Wayuu bag! It's gorgeous. I'm using it tomorrow."],
  tari:["¡Uy, cuñao, un reloj de aviador! Bacanísimo.","Whoa, bro-in-law, a pilot's watch! So cool."],
@@ -409,7 +409,7 @@ function s153Css(){try{if(document.getElementById("s153css"))return;document.hea
 body:not([data-input=pad]) .s153pad{display:none!important}.s153 .hz-b{margin-left:4px}
 </style>`)}catch(_){}}
 function s153Install(){if(S153.inst)return;S153.inst=true;
-  if(!s153T()){s153Log("HZshop132_test missing: fx153shop is off");return}
+  if(!s153T()){s153Log("shop data missing: market extras are off");return}
   s153Vendor0();
   s153Ext("HZshop132_ext",{frames:s153Frames,cardExtra:s153CardX,rinconExtra:s153RinconX,pickerExtra:s153PickerX,stallExtra:s153StallX,paid:s153Paid});
   s153WrapOrders();

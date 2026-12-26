@@ -1,4 +1,4 @@
-/* fx171a runtime (s171 declutter pass, Dre project lead). Loaded by tools/fx171a.js at the end of <body>. One shared scope: names end in 171a.
+/* Map declutter: one next-step prompt, soft locks, the opening scene card, toasts that wait for the map. Names end in 171a.
    1  One next-step prompt on the map: fx169b's quest pill (#obj72). The header's #hudNext chip and the travel chip #navloc are hidden by CSS
       (both stay in the DOM: X still clicks #hudNext, B still clicks #navloc). The «🧭 Te llevo…» walking toast is dropped; while
       auto-walking, the quest pill's second line says «Te llevo · N pasos · B para». La Campaña's «Día N · Parte N: …»
@@ -25,7 +25,7 @@
   const Q171a = [];
   window.HZnextToast171a = NEXT171a;
   function wrapToast171a() {
-    if (typeof toast !== 'function' || toast.__171a) return;
+    if (typeof toast !== 'function') return false; if (toast.__171a) return true;
     const t0 = toast;
     const w = function (m) {
       try {
@@ -38,7 +38,7 @@
       } catch (_) { }
       return t0.apply(this, arguments);
     };
-    w.__171a = 1; toast = w;
+    w.__171a = 1; toast = w; return true;
   }
   /* a next-step toast already on screen when a full screen opens: hide it and show it again on the map */
   let hid171a = [];
@@ -105,7 +105,7 @@
     g.restore(); dbg171a.pins++; dbg171a.pinB = gid171a;
   }
   function wrapDB171a() {
-    if (typeof drawBuilding !== 'function' || drawBuilding.__171a) return;
+    if (typeof drawBuilding !== 'function') return false; if (drawBuilding.__171a) return true;
     const d0 = drawBuilding;
     const w = function (b, ox, oy, s) {
       inB171a++;
@@ -117,7 +117,7 @@
         } catch (_) { }
       }
     };
-    w.__171a = 1; w.__169b = drawBuilding.__169b; drawBuilding = w;
+    w.__171a = 1; w.__169b = drawBuilding.__169b; drawBuilding = w; return true;
   }
 
   /* ---------- 3: the opening scene card ---------- */
@@ -141,7 +141,7 @@
     }
   }
 
-  /* ---------- 3b (s172t): the opening hands over to the route, not to a story offer ----------
+  /* ---------- 3b: the opening hands over to the route, not to a story offer ----------
      The base page's once-a-day El Director offer («¿Empezamos escuchando un cuento?», 9 s after load) used to land while the slower
      opening was still on screen, so it skipped itself. The scene card made the opening quick: the offer now popped up right as the
      player reached the barrio, on top of Emily's «Día 1» line and the route, and A (still pressed for the opening) took the story.
@@ -160,23 +160,24 @@
 
   /* ---------- 5: «Más detalles» off the menu ---------- */
   function detalles171a() {
-    const b = $i('mdb162c'); if (b) b.remove();
-    if (window.HZdetalles162c && !window.HZdetalles162c.__171a) {
-      const f = function () { try { if (typeof window.HZescalera === 'function') return HZescalera() } catch (_) { } try { openScreen(renderMenu) } catch (_) { } };
-      f.__171a = 1; window.HZdetalles162c = f;
-    }
+    if (!window.HZdetalles162c) return false; if (window.HZdetalles162c.__171a) return true;
+    const f = function () { try { if (typeof window.HZescalera === 'function') return HZescalera() } catch (_) { } try { openScreen(renderMenu) } catch (_) { } };
+    f.__171a = 1; window.HZdetalles162c = f; return true;
   }
 
   /* ---------- loop ---------- */
+  /* the wrappers install once; the menu re-renders, so its «Más detalles» door is dropped whenever it appears */
+  let wrapped171a = false;
+  const wrap171a = () => { try { wrapped171a = [wrapToast171a(), wrapDB171a(), detalles171a()].every(Boolean) } catch (_) { } };
   function tick171a(t) {
-    try { wrapToast171a(); wrapDB171a() } catch (_) { }
+    if (!wrapped171a) wrap171a();
     try { walkPill171a() } catch (_) { }
     try { toastsOverScreen171a(); flush171a(t) } catch (_) { }
     try { scene171a(); arrived171a(t) } catch (_) { }
-    try { detalles171a() } catch (_) { }
+    try { const b = $i('mdb162c'); if (b) b.remove() } catch (_) { }
     requestAnimationFrame(tick171a);
   }
-  try { wrapToast171a(); wrapDB171a(); detalles171a() } catch (_) { }
+  wrap171a();
   requestAnimationFrame(tick171a);
   window.HZ171aok = true;
 })();

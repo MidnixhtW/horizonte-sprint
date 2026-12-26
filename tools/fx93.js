@@ -1,4 +1,4 @@
-/* fx93: fixes from Dre's S1 playtest (s92 build).
+/* fx93: coach honesty, drills and Dilo de memoria.
    1 Coach: an answer to an item first met under 20 minutes ago counts as recent (weight .5), never cold.
      Promotion also needs answers from 2 different days and 8 cold answers in the last 40.
    2 Recuerdas (kept) only counts an item answered right on a later day than it was first met.
@@ -47,13 +47,13 @@ rep('>LV1</span>', '>Rango 1</span>', 2);
 rep('popText("LEVEL UP! LV"+l1,', 'popText("¡RANGO "+l1+"!",');
 rep('toast("Level "+l1+" loot: "+r.t)', 'toast("Rango "+l1+": "+r.t)');
 rep('toast("¡Nivel "+lvAfter+"! 🎉")', 'toast("¡Rango "+lvAfter+"! 🎉")');
-rep('<div class="lbl">Level up</div>${insignia(r.s,72)}', '<div class="lbl">Subiste de nivel · XP level up</div>${insignia(r.s,72)}');
+rep('<div class="lbl">Level up</div>${insignia(r.s,72)}', '<div class="lbl">Subiste de nivel · Level up</div>${insignia(r.s,72)}');
 rep('Nivel ${k+1} · ${h.toFixed(1)} h', 'Meta ${k+1} · ${h.toFixed(1)} h');
 
 // ---- 4 no chance rewards: the live openCare and supplyDrop (s45) already rotate, so nothing to patch here ----
 
 // ---- 5 drills ----
-rep('function startDrill(kind,its0){const its=its0||drillItems(kind);', String.raw`/* fx93: one of each item and prompt; lines answered minutes ago sit out when there are enough others */
+rep('function startDrill(kind,its0){const its=its0||drillItems(kind);', String.raw`/* one of each item and prompt; lines answered minutes ago sit out when there are enough others */
 function drill93(kind,its){if(kind==="lo"||kind==="rv")return its;const seenT=new Set(),out=[];
   for(const it of its){const k=String(it.a||it.q||"").toLowerCase().replace(/<[^>]+>/g,"").replace(/[^a-z0-9áéíóúñü]+/g," ").trim();if(seenT.has(k))continue;seenT.add(k);out.push(it)}
   const now=Date.now(),old=w=>out.filter(it=>!(st.mem&&st.mem[it.id]&&now-st.mem[it.id].t<w));
@@ -88,12 +88,12 @@ const TK = {
  "¿Qué es lo que más te gusta de Cartagena?":["What do you like most about Cartagena?","The people, the food and the sea. I feel at home.","Name what you like. Me siento en casa makes her day."],
  "Ojalá que te quedes más tiempo esta vez.":["I hope you stay longer this time.","I hope so. I'd love to stay longer.","After ojalá que the verb changes form: quede, never quedo."],
  "¿Qué más, mijo? ¿Cómo va el español?":["What's up, son? How's the Spanish going?","Better every day, thanks to you all!","Gracias para is a common slip. Thanks always takes por."],
- "¿Quieres una cerveza bien fría?":["Do you want a nice cold beer?","Yes, thanks. In this heat!","Quiero fría ayer drags in yesterday. Con este calor is the natural add on."],
+ "¿Ya te tomaste una cerveza bien fría con ese calor?":["Have you had a nice cold beer yet, in that heat?","Yes, yesterday. In this heat!","Me tomo ayer mixes the present with yesterday. Con este calor is the natural add on."],
  "¿Vemos el partido de la Selección esta noche?":["Shall we watch the national team play tonight?","Let's do it! What time does it start?","¡De una! is the coastal yes, let's go. Lo vimos mañana mixes the past with tomorrow."],
  "¿Sabes jugar dominó?":["Do you know how to play dominoes?","A little. Will you teach me?","Saber takes no a before a verb, and the form is sé, never sabo."],
  "¿Cómo te fue hoy?":["How did today go?","It went really well. I walked around the old city.","Cómo te fue asks about the past: me fue, caminé."],
  "¿Quién ganó el partido?":["Who won the game?","Colombia won, two to one.","Ganó is past. The game is over."],
- "Cuando yo era joven, Cartagena era muy diferente.":["When I was young, Cartagena was very different.","Really? What was it like before?","He's describing the past, so ask with era: ¿cómo era?"],
+ "Cuando yo era joven, todo era muy diferente.":["When I was young, everything was very different.","Really? What was it like before?","He's describing the past, so ask with era: ¿cómo era?"],
  "¿Te gusta el vallenato?":["Do you like vallenato?","I like it a lot, though I don't understand all the lyrics yet.","Aunque todavía no is honest and natural. Nada nunca sounds odd."],
  "Si necesitas algo, me dices, ¿listo?":["If you need anything, just tell me, okay?","Okay, thank you so much. You always help me.","With Baye use usted, and siempre me ayuda stays in the present."],
  "¿Qué más, cuñao? ¿Todo bien?":["What's up, brother in law? All good?","All good! And you?","Turn the question back: ¿y tú?"],
@@ -136,7 +136,7 @@ const WHY = ["Ya comiste asks about something done. Todavía no is not yet, and 
  "Name what you like. Me siento en casa makes her day.",
  "After ojalá que the verb changes form, and quedarme matches what she said.",
  "Gracias a ustedes thanks the whole family. Thanks takes por or a, never para.",
- "Accept and add a natural comment: con este calor.",
+ "He asks about something done, so answer in the past: sí, ayer. Then add a natural comment: con este calor.",
  "¡De una! is the coastal yes, let's go. Then ask when it starts.",
  "Saber plus a verb takes no a: sé jugar. Asking him to teach you wins points.",
  "Cómo te fue asks about the past: me fue, caminé.",
@@ -174,7 +174,7 @@ const WHY = ["Ya comiste asks about something done. Todavía no is not yet, and 
 if (WHY.length !== Object.keys(TK).length) throw new Error('fx93: WHY ' + WHY.length + ' vs TK ' + Object.keys(TK).length);
 Object.keys(TK).forEach((k, i) => TK[k][2] = WHY[i]);
 
-const CORE = String.raw`/* ---------- 93. Fixes from Dre's S1 ---------- */
+const CORE = String.raw`/* ---------- 93. Fixes ---------- */
 const TK93=${JSON.stringify(TK)};
 window.HZtk93=function(ex,said){const t=TK93[ex[0]],e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   if(!t)return "Casi. A natural answer: «"+e(ex[1][0])+"».";
@@ -233,6 +233,56 @@ document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.cl
 `;
 rep("+(M.sup?'<div class=\"small\">Modo calma", "+dilo93Btn()+(M.sup?'<div class=\"small\">Modo calma");
 rep('const ptWait=setInterval(', CORE + 'const ptWait=setInterval(');
+// ---- base section headers: feature names only (the "/* ---------- NN. " prefix stays for tools/sect.js) ----
+const HDR93 = {
+  23: ['Guided route, thinking tracks (Language Transfer style) and listening (Dreaming Spanish style)', 'Guided route, thinking tracks and listening'],
+  42: ['Review fixes, round 2 (game-design review, 2026-11-30)', 'Fixes, round 2'],
+  45: ['Healthy engagement (design review, 2026-11-30)', 'Healthy engagement'],
+  46: ['Ritmo (attention) and Tu entrenador (learner model), 2026-11-30', 'Ritmo (attention) and Tu entrenador (learner model)'],
+  47: ['Operaciones: rapid fluency, military method, 2026-11-30', 'Operaciones: rapid fluency'],
+  48: ['Inmersión: the hybrid, 2026-11-30', 'Inmersión'],
+  50: ['Escenas vivas y nivelación, 2026-11-30', 'Escenas vivas y nivelación'],
+  51: ['Pulido Dre: fixes from two zero-Spanish playtests, 2026-11-30', 'Onboarding'],
+  52: ['Cazapalabras: honest word collection, catch moments, phrase glosses, 2026-11-30', 'Cazapalabras: word collection, catch moments, phrase glosses'],
+  53: ["Honestidad: fixes from Dre's S2 (next-day) playtest, 2026-11-30", 'Honestidad: the next day'],
+  54: ["Compañeros: Dre's S3 fixes, a calm level gate, NPCs that teach at your level, one hook registry (2026-12-01)", 'Compañeros: a calm level gate, NPCs that teach at your level, one hook registry'],
+  55: ["Celebración: Dre's S4 fixes, NPCs with their own voices at your level, small wins celebrated (2026-12-01)", 'Celebración: NPC voices at your level, small wins celebrated'],
+  56: ['Método: fixes from the Palteca audit (2026-12-01)', 'Método'],
+  57: ["Pulido Método: fixes from Dre's S1 on the Método build (2026-12-01)", 'Pulido Método'],
+  58: ["Lo bueno: the good parts of the other developer's 2026-12-01 pass, kept on top of section 57", 'Lo bueno: on top of section 57'],
+  59: ["Aventura: the user's handheld-RPG spec (2026-12-01)", 'Aventura: the handheld RPG layer'],
+  60: ['HUD compacto: the map HUD is one slim bar (2026-12-01)', 'HUD compacto: the map HUD is one slim bar'],
+  61: ['Promesas: Dre S4 and the second Palteca audit (2026-12-01)', 'Promesas'],
+  62: ['Calma: one popup governor (2026-12-01)', 'Calma: one popup governor'],
+  63: ['Atrás: Back works everywhere, nothing hides under the top HUD (Steam Deck, 2026-12-01)', 'Atrás: Back works everywhere, nothing hides under the top HUD'],
+  64: ['Sonido: never silently blocked (Steam Deck, 2026-12-01)', 'Sonido: never silently blocked'],
+  65: ['Voces: no silent speech buttons (2026-12-01)', 'Voces: no silent speech buttons'],
+  67: ['Peso y profundidad: game feel and depth (combined-game-craft + aaa-console-game-design audit, 2026-12-04)', 'Peso y profundidad: game feel and depth'],
+  72: ['Ruta y sonido (2026-12-04, research roadmap steps 1 and 5, runtime half)', 'Ruta y sonido (runtime half)']};
+// ---- 9 family facts in the base talk data ----
+// Baye is never placed anywhere: in Tu vida his talk is a video call, and his lines that put him in person get new words (text only:
+// the new words have no clip, and tools/p122_boss.js MUTE122b keeps the old clips from playing anywhere until they are re-recorded).
+rep('[1,"¿Quieres una cerveza bien fría?",["Sí, gracias. ¡Con este calor!","Sí, quiero fría ayer.","Cerveza es."]]',
+    '[1,"¿Ya te tomaste una cerveza bien fría con ese calor?",["Sí, ayer. ¡Con este calor!","Sí, me tomo ayer.","Cerveza es."]]');
+rep('[3,"Cuando yo era joven, Cartagena era muy diferente.",[', '[3,"Cuando yo era joven, todo era muy diferente.",[');
+rep('[5,"Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?",["¡Claro que me provoca! Avíseme cuando vaya y me apunto.","Claro que me provoco.","Pescar no provoca."]]',
+    '[5,"Tari dice que te va a llevar a pescar a Bocachica. ¿Te provoca?",["¡Claro que me provoca! Ya le dije a Tari que me apunto.","Claro que me provoco.","Pescar no provoca."]]');
+rep('["Bienvenido. Siéntate, que el dominó no se juega solo.","Welcome. Sit down, dominoes don\'t play themselves."]',
+    '["¡Eso, mijo! Prende la cámara, que el dominó no se juega solo.","That\'s it, son! Turn your camera on, dominoes don\'t play themselves."]');
+rep('"💬 Hablar con "+n', '(id==="baye"?"📱 Videollamada con ":"💬 Hablar con ")+n');
+rep('document.getElementById("tkBack").onclick=()=>HZlife("fam");try{sayES(ex[0])}catch(e){}',
+    'if(id==="baye")try{const w93=view.querySelector(".win");if(w93)w93.insertAdjacentHTML("beforebegin",\'<div class="small muted">📱 Por videollamada · On a video call</div>\')}catch(e){}\n  document.getElementById("tkBack").onclick=()=>HZlife("fam");try{sayES(ex[0])}catch(e){}');
+// the Oído costeño ear drill (VL47 rows: text, who, voice) drops the two clips that MUTE122b silences and tools/fx164b.js does not
+// remove: Emily's old «mis papás» Pascua line (its re-recorded «mi familia» row stays) and «¡Al-Masih qam!» (Tía Tachi's words in Rina's voice)
+rep('["Este año tu Pascua y la de mis papás caen en fechas distintas.","","Y11rBAl8on4Ba9ZpY3DY"],', '');
+rep('["¡Al-Masih qam! Así decimos en el Líbano. ¿Cómo lo dicen ustedes?","","lwdhRScZZDhJwqDafsVP"],', '');
+// the speaker label follows the recorded voice: these four lines play in señorita Rina's voice and suit her (f_mesa, f_dinner, the
+// c_almuerzo «camisa» line, which the lunch encounter already gives to her, and the familia «¿a qué se dedica?» question)
+rep('R("Tía Tachi","Prueba el quibbe, que es receta de mi abuela libanesa."', 'R("Señorita Rina","Prueba el quibbe, que es receta de mi abuela libanesa."');
+rep('R("Tía Tachi","¡Por fin lo conocemos! Emily nos ha contado todo."', 'R("Señorita Rina","¡Por fin lo conocemos! Emily nos ha contado todo."');
+rep('R("Tía Tachi","¡Ajá! ¿Y tú no tienes calor con esa camisa?"', 'R("Señorita Rina","¡Ajá! ¿Y tú no tienes calor con esa camisa?"');
+rep('{who:"Tía Tachi",say:"¿Y usted a qué se dedica?"', '{who:"Señorita Rina",say:"¿Y usted a qué se dedica?"');
+for (const n of Object.keys(HDR93)) rep('/* ---------- ' + n + '. ' + HDR93[n][0] + ' ----------', '/* ---------- ' + n + '. ' + HDR93[n][1] + ' ----------');
 rep('</head>', '<meta name="fx93-applied" content="1"></head>');
 fs.writeFileSync(F, s);
 console.log('fx93 ok', s.length);

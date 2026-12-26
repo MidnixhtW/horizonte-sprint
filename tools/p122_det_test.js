@@ -21,6 +21,11 @@ console.log(cs.length+" cases");cs.forEach(x=>console.log(`#${x.no} ${x.id} (${x
 ok(cs.length>=8,"at least 8 cases");
 cs.forEach(x=>{ok(x.n>=4,x.id+" >=4 lines");ok(x.clues.length===3&&x.clues.every(t=>VMAP[t]),x.id+" 3 voiced clues");ok(VMAP[x.target]&&VMAP[x.cold],x.id+" voiced target");
   x.clues.forEach(t=>ok(T.gl[t]||false,x.id+" gist for «"+t+"»"))});
+/* Baye is only ever on a call: his in-person clips (Bocachica fishing, the beer, the dominó table, his youth in Cartagena) join no case */
+{const NO=["Cuando quieras te llevo a pescar a Bocachica, ¿te provoca?","¿Quieres una cerveza bien fría?","Cuando yo era joven, Cartagena era muy diferente.","Bienvenido. Siéntate, que el dominó no se juega solo."];
+ ok(!!VMAP[NO[0]],"the Bocachica clip is still in the voice map here, so the next check is not trivial");
+ cs.forEach(x=>x.clues.concat(x.targets||[],[x.target,x.cold]).forEach(t=>ok(NO.indexOf(t)<0,x.id+": in-person Baye clip in a case file «"+t+"»")));
+ ok(NO.every(t=>!T.gl[t]),"no gist kept for an in-person Baye clip")}
 T.fam.forEach(f=>Object.entries(f.t).forEach(([l,v])=>{ok(f.re.test(l),f.id+" target fits own family «"+l+"»");v.miss.forEach(m=>ok(m!==l,"miss differs"))}));
 ok(cs[0].state==="open"&&cs[1].state==="locked","unlock order");
 T.open(cs[0].id);ok(/dt-hl/.test(view.innerHTML),"clues highlighted");

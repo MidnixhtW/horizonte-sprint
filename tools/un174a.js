@@ -1,15 +1,6 @@
-/* un174a (s150 un-AI pass, step a: the global chrome). Late build step: runs after dz172a, before un174b/c/d and ui134_check.
-   Contract: out/briefs/un174_direction.md. A console-indie menu look (Sea of Stars / Eastward / Cassette Beasts): solid night-slate
-   panels with hairline borders, one lamp-gold accent for focus and the primary action, Pixelify Sans for titles / names / big figures,
-   Atkinson Hyperlegible for everything else (sentence case, no tracked caps, tabular figures).
-   1  :root --un-* tokens (shared by un174b/c/d) and the older fx169a tokens (--s0..--ring, --ui, --f-*) re-pointed at them, so every
-      screen already written against var(--s1) etc. follows.
-   2  Slop stripped everywhere in the chrome: backdrop blur, glows and coloured shadows, gradient surfaces and gradient text, looping
-      pulses on things that are not live, tracked uppercase, pills on non-chips; one radius scale (8 / 12 / 16), one easing curve.
-   3  Focus: a 2px gold ring with a 2px slate gap plus a surface step (no glow, no lift). Gold primary buttons get an off-white ring.
-   A tiny runtime (tools/un174a_rt.js) exposes HZun174a = {tok(name), ok} and tags the body; no timers, no chance, nothing leaves the page.
-   Only CSS overrides: no older step is rewritten, no text changes. Refuses to apply twice; needs dz172a.
-   Exports patch(s). Usage: node tools/un174a.js [page.html]   (default cur/emp.html) */
+/* Global chrome: --un-* tokens (older fx169a tokens re-pointed at them), solid slate panels with hairline borders, one gold accent
+   for focus and the primary action, one radius scale, one easing curve, a 2px gold focus ring. CSS only, plus a tiny runtime
+   (tools/un174a_rt.js: HZun174a). Refuses to apply twice; needs dz172a. Usage: node tools/un174a.js [page.html] */
 const fs = require('fs'), path = require('path');
 const MARK = '<meta name="un174a" content="applied">';
 const RT = fs.readFileSync(path.join(__dirname, 'un174a_rt.js'), 'utf8');
@@ -43,7 +34,6 @@ const CTLS = '.btn,.opt,.seg button,.bet,.hz157bar .hz157p,.hz157bar .hz157n,.dp
 const CHIPS = '.chip,.ptag,.pown,.tchip,.cashpill';
 const FLOAT = '.dlg,.toast,#card116,.loc,#navloc';
 const CSS = `<style id="un174a">
-/* un174a: global chrome (tokens, panels, controls, focus, type). See tools/un174a.js and out/briefs/un174_direction.md */
 ${P},${B},${B}.hd,${B}.pixmode{${tokCss};${REMAP}}
 ${P},${B}{background:var(--un-bg)!important;background-image:none!important;color:var(--un-t1)!important;font-family:var(--un-ui)!important;font-variant-numeric:tabular-nums}
 ${B}::before{background:var(--un-bg)!important;background-image:none!important}
@@ -114,7 +104,7 @@ ${B} :is(${FLOAT}){background:var(--un-s1)!important;background-image:none!impor
 ${B} :is(.dlg,.toast,#card116){border-radius:var(--un-r-card)!important}
 ${B} :is(.loc,#navloc){border-radius:var(--un-r-ctl)!important;box-shadow:none!important;font-weight:500!important}
 ${B} .dlg .who,${B} #dlgWho{color:var(--un-gold)!important;font-size:16px!important;font-weight:600!important}
-${B}:not([data-input=pad]) .dlg .nxt{color:var(--un-gold)!important}/* fix186B: with a pad un174b hides the ▼ text (0px, transparent) and draws an A keycap; this rule's weight used to win the colour */
+${B}:not([data-input=pad]) .dlg .nxt{color:var(--un-gold)!important}/* with a pad un174b draws an A keycap here */
 ${B} .toast{font-weight:400!important}
 /* the canvas stage: frameless, a hairline edge (the vignette on the art stays) */
 ${B} :is(.stage,#stage){border:0!important;border-radius:var(--un-r-card)!important;box-shadow:0 0 0 1px var(--un-line)!important;background:var(--un-bg)!important}
@@ -136,11 +126,6 @@ ${B} .nearmiss{animation:none!important}
 ${B} :is(.btn,.opt):not(:disabled)::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){${B} :is(${CTLS}){transition:none!important}${B} :is(.btn,.opt,.cr172z-card):not(:disabled):active{transform:none!important}}
 </style>`;
-function rep(s, a, b, n) {
-  const k = s.split(a).length - 1;
-  if (k !== (n || 1)) throw new Error('un174a: anchor matched ' + k + 'x (want ' + (n || 1) + '): ' + a.slice(0, 90));
-  return s.split(a).join(b);
-}
 function patch(s, rt) {
   if (s.includes(MARK) || s.includes('<style id="un174a">') || s.includes('<script id="un174a_rt">')) throw new Error('un174a already applied');
   if (!s.includes('<style id="dz172a">') || !s.includes('<style id="fx169a">')) throw new Error('un174a: run after fx169a and dz172a');

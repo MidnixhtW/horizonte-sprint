@@ -74,3 +74,8 @@ Dre has been project lead since 2026-12-24. He stays on until the user says stop
   - Rubric v3.
   - Found the cause of years of flaky pad tests: machine-wide Edge extensions opening tabs.
 - 2026-12-18: s148 shipped.
+
+## 2026-12-25 s150 shipped
+- Done: s150 console-indie pass shipped (59/59 tests).
+- Now: s151 workflow (Islas fx175a, fx176a-d), algorithm workflow (fx177*).
+- Next: title card wordmark «Horizonte Sprint» missing in the live build (un174d); creature hub unreachable from the menu until fx176a lands.

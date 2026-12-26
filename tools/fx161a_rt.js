@@ -54,7 +54,7 @@
     ride:["Ven montado en algo, que quiero ver tu nave nueva.","Roll up on a ride. I want to see the new wheels."],
     mre:["Tráeme una arepa, que no almorcé.","Bring me an arepa. I skipped lunch."]};
   const MI161a={"$40":"$40","3 Pistas":"3 Pistas","Their exclusive look":"Su ropa especial · their exclusive look",
-    "A Master net and 2 care packages":"2 arepas y 2 regalos · 2 arepas and 2 gifts","Best friend: +2% XP and pesos forever":"Mejores amigos: +2 % de XP y pesos para siempre · best friends: +2% XP and pesos forever"};
+    "A Master net and 2 care packages":"2 arepas y 2 regalos · 2 arepas and 2 gifts","Best friend: +2% XP and pesos forever":"Mejores amigos: +2% en pesos para siempre · best friends: +2% pesos for good"};
   window.HZmi161a=function(lv,txt){return MI161a[txt]||txt};
   const USTED161a=["bell","lee"],UST161a={coffee:"¿Me trae 2 tintos? Que el día está largo.",mre:"¿Me trae una arepa? Que no almorcé.",ride:"Venga montado en algo, que quiero ver su nave nueva."};
   let data161a=0;

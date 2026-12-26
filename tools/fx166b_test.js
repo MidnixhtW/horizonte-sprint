@@ -88,7 +88,7 @@ const BAN = /(?<![\wáéíóúñÁÉÍÓÚÑ])(parce|parcero|vosotros|vale(?! (m
         const op=[...document.querySelectorAll("#view button")].find(b=>/«/.test(b.textContent)&&!/🤷|🤔|👋/.test(b.textContent));if(op){op.click();await W(1200)}
         const dd=[...document.querySelectorAll("#view button")].find(b=>/Dóblalo/.test(b.textContent));if(dd){dd.click();await W(1500)}
         const r=document.querySelector("#view .dj122-rec");return JSON.stringify({t:r&&r.innerText,rec:/\\bREC\\b/.test(document.getElementById("view").innerText),sh:document.scrollingElement.scrollHeight})})()`);
-      check('D1 Doblaje take says «¡Acción! Dilo en voz alta.» and never «REC»; fits', d.t && /^¡Acción! Dilo en voz alta\./.test(d.t) && !d.rec && d.sh <= 800, d);
+      check('D1 Doblaje take says «¡Acción! Dilo en voz alta.» (sub-line «Say it out loud. Nothing is recorded.», no «Action!») and never «REC»; fits', d.t && /^¡Acción! Dilo en voz alta\./.test(d.t) && /Say it out loud\. Nothing is recorded\./.test(d.t) && !/Action!/.test(d.t) && !d.rec && d.sh <= 800, d);
       /* R */
       const r = await J(`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));toWorld();await W(500);st.hp=maxHP();wildEncounter();await W(1600);
         for(let k=0;k<60&&battle&&battle.active;k++){if(battle.phase==="result"){nextQ();await W(350);continue}

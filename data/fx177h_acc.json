@@ -1,0 +1,57 @@
+{
+  "_note": "fx177h «also correct here» table for La Campaña wrong options. No new Spanish: it only decides which existing course lines may be shown as WRONG for a given moment. Keys are phrase ids from data/mi_espanol.json.",
+  "elder": ["rina", "tachi", "baye"],
+  "_elder": "People the course says you address with usted (reg_note: switch to tú only when they invite it). Baye invites tú on day 23 (p374), so from bayeTuDay on he is not an elder for this table.",
+  "bayeTuDay": 23,
+  "sitWho": [["\\bRina\\b", "rina"], ["Tachi", "tachi"], ["\\bBaye\\b", "baye"], ["alguien mayor|t[ií]o mayor|t[ií]a mayor|se[nñ]or(a)? mayor|abuel", "elder"]],
+  "_sitWho": "Who a Spanish situation prompt puts in front of you (first match wins). Anything else: no addressee, so no register contrast.",
+  "peer": ["emily", "cousins", "tari"],
+  "_peer": "Lines the data addresses to Emily, the cousins or Tari (who field: «¡Ajá, primo!», «Mi amor.», «¡No joda!»): wrong to say to an elder. With a named elder, a line that names another family member («¡Qué gusto verlo, Baye!» to Rina) is wrong too.",
+  "notTu": ["p180"],
+  "_notTu": "Tagged reg tú in the data but not a tú form («¡Súbale!» is usted), so never used as a register contrast.",
+  "syn": [
+    ["p001", "p002"], ["p004", "p005"], ["p108", "p109"], ["p330", "p331"], ["p335", "p336"], ["p340", "p341"],
+    ["p344", "p345"], ["p449", "p450", "p461"], ["p158", "p159"], ["p087", "p088"], ["p054", "p055"], ["p416", "p417"],
+    ["p112", "p113"], ["p115", "p116"], ["p117", "p118"], ["p122", "p123"], ["p170", "p171"], ["p069", "p070"],
+    ["p453", "p454", "p342", "p456"], ["p055", "p054"], ["p063", "p415"], ["p056", "p411"], ["p020", "p021"],
+    ["p018", "p019"], ["p022", "p023", "p024"], ["p218", "p219"], ["p149", "p405", "p406"], ["p053", "p068"]
+  ],
+  "_syn": "Lines that mean the same thing (often a tú / usted pair). In «¿Cómo se dice?» (English shown) or a situation they would both be right, so one is never the other's wrong option there. In «🎧 ¿Qué oíste?» they are the best wrong options (you must hear the -te / -se). Against an elder a tú partner stays usable: it is wrong by register.",
+  "alt": {
+    "p013": ["goodbye"], "p458": ["greet"], "p063": ["goodbye"], "p056": ["goodbye"], "p367": ["goodbye"], "p411": ["goodbye"],
+    "p415": ["goodbye"], "p416": ["goodbye"], "p417": ["goodbye"], "p419": ["goodbye"], "p463": ["faith"], "p414": ["faith", "goodbye"],
+    "p274": ["goodbye"], "p276": ["greet", "goodbye"], "p297": ["goodbye"], "p298": ["goodbye"], "p305": ["goodbye"], "p356": ["goodbye"],
+    "p442": ["goodbye"], "p471": ["goodbye"], "p309": ["goodbye"], "p421": ["goodbye"], "p208": ["goodbye"], "p391": ["goodbye"],
+    "p146": ["greet", "goodbye"], "p476": ["goodbye"], "p477": ["goodbye"], "p017": ["goodbye"],
+    "p053": ["greet"], "p054": ["greet"], "p055": ["greet"], "p068": ["greet"], "p362": ["greet"], "p366": ["greet"], "p375": ["greet"],
+    "p480": ["greet"], "p114": ["greet"], "p086": ["greet"], "p091": ["greet"],
+    "p087": ["feelings"], "p088": ["feelings"], "p089": ["feelings"], "p090": ["feelings"], "p446": ["feelings"], "p215": ["feelings"],
+    "p011": ["react"], "p344": ["goodbye"], "p345": ["goodbye"], "p337": ["about-me"]
+  },
+  "_alt2": "Review fix: «Bien, gracias a Dios», «Aquí, en la lucha», «Todo bien por acá», «Aquí estamos todos bien», «¡Qué calor!» also answer «Te preguntan cómo te sientes»; «¡Ajá! ¿Y entonces?» is a natural reaction to a story or a joke; «Me saludas a todos» closes a visit; «Hola, soy yo» says who you are. None of them may be a wrong option there.",
+  "_alt": "A second job a line can do (Buenas noches greets and says goodbye at night, ¡Bendición! greets an elder, thanks lines close a visit). A line is never a wrong option for a situation whose function it can also do.",
+  "allow": {
+    "greet": ["goodbye", "food", "music", "faith", "plans", "past"],
+    "goodbye": ["greet", "food", "music"],
+    "rescue": ["greet", "goodbye", "food", "music", "faith", "plans"],
+    "react": ["greet", "goodbye", "about-me"],
+    "opinion": ["greet", "goodbye"],
+    "jokes": ["greet", "goodbye", "food", "faith"],
+    "feelings": ["greet", "goodbye", "music", "faith"],
+    "about-me": ["greet", "goodbye", "react"],
+    "ask-back": ["about-me", "past", "react", "feelings", "opinion", "food", "goodbye"],
+    "past": ["food", "music", "plans"],
+    "plans": ["past", "greet"],
+    "faith": ["food", "music", "plans"],
+    "music": ["food", "faith", "plans"],
+    "food": [], "emily": [], "respect": []
+  },
+  "_allow": "Generic situation prompts (FNSIT / SIT2: «Llegas a la casa. ¿Cómo saludas?», «Te piden tu opinión.») name a job, not a line. Only lines whose job clearly does NOT fit may be wrong options there. An empty list means the prompt is too vague to call anything wrong (Estás con Emily, Están comiendo): the old picker runs. ask-back also drops any question («Ahora pregunta tú»: every question fits). respect prompts always name an elder, so they use the register rule instead.",
+  "contrast": {"greet": ["goodbye"], "goodbye": ["greet"]},
+  "_contrast": "Within the allowed jobs these come first: arriving vs leaving lines are the easiest to mix up and still clearly wrong.",
+  "abGeneric": [
+    "¿Y usted, cómo ha estado?", "¿Y la familia, cómo está?", "¿Qué más, primo? ¿En qué andas?", "¿Qué me recomienda?",
+    "¿Y qué más?", "¿Qué ha hecho esta semana?", "¿Cómo le fue?", "¿Y usted cómo está?", "¿Qué ha hecho?"
+  ],
+  "_abGeneric": "Ask-backs that fit after almost any family talk, so they are never shown as the wrong ask-back of another tree."
+}

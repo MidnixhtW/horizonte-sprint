@@ -1,4 +1,4 @@
-/* un174b (s150 un-AI pass, step b: icons and button prompts). Late build step after un174a, before un174c/un174d.
+/* un174b: pixel icons and pad keycaps. Late build step after un174a, before un174c/un174d.
    1  One hand-made pixel icon set (16x16, one colour, currentColor, crisp) replaces the emoji and glyphs used as chrome icons
       (menu, HUD, chips, buttons, headers, toasts); garnish emoji go. Content pictures (creatures, people, picture cues, quiz
       options, Spanish lines, the dialogue box) are never touched. Runtime: tools/un174b_rt.js.
@@ -16,12 +16,16 @@ const MASK = (() => { const rows = CHECK ? JSON.parse(CHECK.replace(/'/g, '"')) 
   return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="' + d + '"/></svg>') + '")' })();
 const P = 'html body:not(#u174b):not(#v174b):not(#w174b):not(#x174b):not(#y174b):not(#z174b):not(#q174b)';
 const CSS = `<style id="un174b">
-/* un174b: pixel icons */
+/* pixel icons */
 ${P} .ico174b{display:inline-block;width:16px;height:16px;flex:none;vertical-align:-3px;margin:0 4px 0 0;color:inherit;font-style:normal;line-height:0}
 ${P} .ico174b:last-child{margin-right:0}
 ${P} .ico174b svg{display:block;width:100%;height:100%}
 ${P} .ico174b.x2{width:32px;height:32px;vertical-align:middle}
 ${P} .kp174b,${P} .gone174b{display:none!important}
+/* hit pips in chrome text: the dots La escalera draws */
+${P} .pp174b{display:inline-flex;gap:3px;align-items:center;vertical-align:-1px;line-height:0}
+${P} .pp174b i{display:block;width:12px;height:12px;border-radius:50%;background:var(--un-s3,#262c35);border:1px solid var(--un-line2,rgba(230,236,245,.14));box-sizing:border-box}
+${P} .pp174b i.on{background:var(--un-gold,#e6b450);border-color:var(--un-gold,#e6b450)}
 /* menu door tiles: the icon replaces the letter badge */
 ${P} .btn.t164.tile174b::before{content:none!important;display:none!important}
 ${P} .btn.t164.tile174b>.ico174b.x2{display:block;width:32px;height:32px;margin:0 0 8px;color:var(--un-t2,#a9b0ba)}

@@ -32,8 +32,10 @@ const check = (n, p, info) => { const s = n + (info !== undefined ? ' (' + (type
       const good = m => m.h <= 800 && !m.sc && !m.off && m.bot <= 800;
       /* Ajustes */
       await C.ev('openScreen(renderMenu)'); await sleep(1500);
+      /* under a loaded machine (many headless tests at once) the menu can take longer to draw: wait for its controls, up to 15 s */
+      for (let i = 0; i < 30 && !(await C.ev(`!!(document.getElementById('snd')&&document.getElementById('sndChk')&&document.getElementById('tsBtn'))`)); i++) await sleep(500);
       const aj = await C.ev(`(()=>{const t=document.getElementById('view').textContent;return {es:["Tamaño de letra","Estilo visual","Sonido","Copia de seguridad","Prueba de sonido"].filter(x=>!t.includes(x)),snd:document.getElementById('snd').textContent,sndChk:document.getElementById('sndChk').textContent,ts:document.getElementById('tsBtn').textContent}})()`);
-      check('L1 Ajustes labels are Spanish first', !aj.es.length, aj);
+      check('L1 Ajustes labels are Spanish first', !!(aj && aj.es) && !aj.es.length, aj);
       check('L2 Ajustes values are Spanish (Sí / No, Probar)', /^(Sí|No)$/.test(aj.snd) && aj.sndChk === 'Probar', aj);
       await C.ev(`document.getElementById('snd').click()`); await sleep(400);
       check('L3 a toggled value stays Spanish after the menu re-renders', /^(Sí|No)$/.test(await C.ev(`document.getElementById('snd').textContent`)));

@@ -1,4 +1,4 @@
-/* s122 Método Parche: ✏️ Boceto (id "sketch", prefix "bc:")
+/* Método Parche: ✏️ Boceto (id "sketch", prefix "bc:")
    Draw-to-remember for stubborn words. Drawing a word beats writing it for recall (Wammes, Meade & Fernandes 2016),
    and an English sound-alike keyword plus a vivid scene (keyword mnemonic) gives the word a hook.
    Flow: hook card (word, picture, keyword scene, voiced line) -> optional doodle (touch or controller pen) -> a short
@@ -6,7 +6,7 @@
    No timers, no typing, no penalty for a miss. */
 (function(){
 "use strict";
-/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+/* Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
    With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
    keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
    control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
@@ -76,7 +76,7 @@ const HBY={};HOOKS.forEach(h=>{HBY[NORM(h[0])]=h});
 const STARTER=["tinto","arepa","plata","luca","ahorita","pelao","vaina","calor","cuadra","izquierda","derecho","bendición"];
 const COLORS=[["#1b1b2f","tinta"],["#e4572e","coral"],["#2a9d8f","mar"]];
 const MAXD=20,ROUND=3,CHK=6;
-const GX=`<span class="p130g hz-b x" aria-hidden="true">X</span>`;   /* s130: X replays the line */
+const GX=`<span class="p130g hz-b x" aria-hidden="true">X</span>`;   /* X replays the line */
 
 /* ---------- state ---------- */
 function S(){st.p122=st.p122||{};const o=st.p122.sketch=st.p122.sketch||{};o.m=o.m||{};o.d=o.d||[];return o}
@@ -111,7 +111,7 @@ function toDraw(){const M=S().m;return candidates().list.filter(c=>{const o=M[c.
 function dueChecks(){const M=S().m,t=TD();return Object.keys(M).filter(w=>{const o=M[w];return o.d0&&o.seen&&o.seen<t&&o.ck!==t&&(o.cold||0)<2&&!o.redo}).slice(0,CHK)}
 
 /* ---------- hook card content ---------- */
-const skVM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||null};   /* s122 Dre: VMAP is not a page global; HZvm88 is */
+const skVM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||null};   /* VMAP is not a page global; HZvm88 is */
 function vmapLine(w){try{const VMAP=skVM();if(!VMAP)return null;const ls=Object.keys(VMAP).filter(l=>l.length<=90&&hasForm(l,w));ls.sort((a,b)=>a.length-b.length);return ls[0]||null}catch(_){return null}}
 function pic(w){const h=HBY[NORM(w)];let v=null;try{v=typeof vizFind58==="function"?vizFind58(w):null}catch(_){}
   if(v&&v.i&&(v.w===NORM(w)||!h))return /^\s*</.test(v.i)?v.i:`<span class="bc-emo" aria-hidden="true">${v.i}</span>`;
@@ -157,7 +157,7 @@ function rHome(){const q=toDraw(),due=dueChecks(),n=S().d.length,c=candidates();
   const srcEn=c.real?"Words that keep slipping: forgotten twice or more, or fumbled in the Libreta.":"No stubborn words yet. Start with twelve key Costeño words.";
   view.innerHTML=`<div class="stack e108 hz-nogl" id="bc-root">${head("✏️ Boceto")}
    <div class="win stack"><div>Dibuja una palabra y se te queda. No tienes que dibujar bien: un garabato sirve.</div>
-    <div class="small muted hz-nogl">Draw a word and it sticks. It doesn't have to be good: a scribble works.</div></div>
+    <div class="small muted hz-nogl">Draw a word to keep it. A scribble works.</div></div>
    <div class="win stack"><div class="lbl">✏️ Por dibujar · To draw: ${q.length}</div><div class="small">${E(src)}</div><div class="small muted hz-nogl">${E(srcEn)}</div>
     ${q.length?`<div class="small" lang="es">${q.slice(0,8).map(x=>"«"+E(hookFor(x.w).es)+"»").join(" · ")}${q.length>8?" …":""}</div>`:""}
     ${q.length?`<button class="btn gold wide" id="bcGo">✏️ Dibujar ${Math.min(ROUND,q.length)} palabra${Math.min(ROUND,q.length)>1?"s":""}</button>`:`<div class="small muted">Nada por dibujar ahora. <span class="hz-nogl">Nothing to draw right now.</span></div>`}</div>

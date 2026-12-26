@@ -1,8 +1,6 @@
-/* tw172a runtime (s172, surprises and twists on El monte de La Popa). Data: data/twists172.json, injected before this script as
-   window.TW172DATA by tools/tw172a.js. One shared scope: every top-level name ends in 172a.
-   It hooks the creature core ONLY through its public API (window.HZcr170: fight, route, state, core, _t.act) and the DOM it renders
-   (a MutationObserver on #view / body and capture-phase clicks), because cr170a/b are being rewritten (one partner, «Tu llave»).
-   No anchors in cr170 code. Seeded chance only (mulberry32 + FNV-1a, no unseeded rolls), no timers, nothing leaves the page.
+/* Surprises and twists on El monte de La Popa. Data: window.TW172DATA, loaded before this script. Every top-level name ends in 172a.
+   It hooks the creature core only through its public API (window.HZcr170: fight, route, state, core, _t.act) and the DOM it renders
+   (a MutationObserver on #view / body and capture-phase clicks). Seeded chance only (mulberry32 + FNV-1a, no unseeded rolls), no timers, nothing leaves the page.
    Save: st.tw172a (its own key; a miss never takes away pesos, creatures, items or learning progress).
 
    Twists (each is ≤1 new mechanic, telegraphed one turn ahead, and the Spanish line IS the action):
@@ -55,8 +53,6 @@ const ST172a=()=>{const H=CR172a();try{return H&&H.state?H.state():null}catch(_)
 const K172a=()=>{const H=CR172a();return H&&H.core||null};
 const save172a=()=>{try{save()}catch(_){}};
 const day172a=()=>{try{return today()}catch(_){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}};
-const toast172a=t=>{try{toast(t)}catch(_){}};
-const pop172a=(t,c)=>{try{popText(t,c)}catch(_){}};
 const cash172a=n=>{try{gainCash(n)}catch(_){try{st.cash=(st.cash|0)+n}catch(__){}}};
 const sfx172a=k=>{try{if(typeof sfx!=="undefined"&&sfx&&typeof sfx[k]==="function")sfx[k](1)}catch(_){}};
 /* lines with no clip stay text; recorded clips (the voice map) play */
@@ -70,7 +66,7 @@ function sv172a(){if(typeof st==="undefined"||!st)return null;const t=st.tw172a|
 function cr172a(){try{return st.cr170||null}catch(_){return null}}
 const line172a=(l,who)=>`<span lang="es">${who?`<b>${E172a(who)}:</b> `:""}«${E172a(l[0])}»</span>${gl172a(l[1])}`;
 
-/* ---------- the two secret creatures: data, art, SPECIES rows (after cr170a's starters, so saved indices stay put) ---------- */
+/* ---------- the two secret creatures: data, art, SPECIES rows (after the starters, so saved indices stay put) ---------- */
 function species172a(){const K=K172a();if(!K||!K.sp)return false;let ok=true;
   (D172a.secret_species||[]).forEach(x=>{const s=K.sp[x.id];if(s&&!s.__tw172a){Object.assign(s,x.add);Object.defineProperty(s,"__tw172a",{value:1})}});
   try{if(typeof SPECIES==="undefined"||!SPECIES.__cr170a)return false;
@@ -81,7 +77,7 @@ function species172a(){const K=K172a();if(!K||!K.sp)return false;let ok=true;
   return ok}
 function applyBr172a(id){const K=K172a(),B=(D172a.branches||{})[id];if(!K||!B)return;const s=K.sp[id];if(!s||s.__br172a)return;
   Object.defineProperty(s,"__br172a",{value:{type:s.type,forms:s.forms.slice()}});s.type=B.type;s.forms=[s.forms[0]].concat(B.forms)}
-/* pixel art for the secret creatures: cr170a's canvases have data-cr170; ours are painted after each render */
+/* pixel art for the secret creatures: the core's canvases have data-cr170; ours are painted after each render */
 function paint172a(root){(root||document).querySelectorAll("canvas[data-cr170]").forEach(c=>{const A=(D172a.art||{})[c.dataset.cr170];if(!A)return;
   const sig=c.width+"x"+c.height+":"+(c.dataset.f||1);if(c.__tw172a===sig)return;c.__tw172a=sig;const g=c.getContext("2d"),W=c.width,H=c.height,f=Math.max(1,Math.min(3,+c.dataset.f||1)),flip=c.dataset.flip==="1";
   const pal=Object.assign({},A.pal[0],f>=2?A.pal[1]:{},f>=3?A.pal[2]:{});const sc=Math.floor(Math.min(W,H)/16)||1,ox=Math.floor((W-16*sc)/2),oy=Math.floor((H-16*sc)/2);
@@ -111,14 +107,13 @@ function start172a(){const A=ST172a();if(!A||!A.S||!A.ctx)return;const C=A.ctx,S
   if(sk==="hicotea"){TW172a.flash=line172a(L172a("hic_in"))}
   TW172a.ctx=C;save172a()}
 
-/* ---------- capture-phase clicks: the twist acts just before cr170a's own handler ---------- */
+/* ---------- capture-phase clicks: the twist acts just before the core's own handler ---------- */
 function onClick172a(e){const b=e.target&&e.target.closest&&e.target.closest("#cr170root [data-cr]");if(!b||b.disabled)return;const a=b.dataset.cr,A=ST172a();if(!A)return;
   if(a==="fight"&&b.dataset.k==="wild"&&A.scr==="route"){const k=pend172a();if(k){e.stopImmediatePropagation();e.preventDefault();launch172a(k)}return}
   const S=A.S,C=A.ctx;if(!S||!C||!C.tw||A.scr!=="battle")return;const t=sv172a();
   if(a==="frase"&&(S.phase==="choose"||(S.phase==="resolve"&&S.nextFoe==null))){
-    /* El Pelao se pone serio: his last creature, once hurt, digs in (shown as «firme» on its card).
-       s172i: was «at 40% Vida or less», but the one-buddy kits (Racha, Firma, rarity Fuerza) take a last creature from ~55% to 0 in one hit,
-       so the twist never fired; «hurt at all» fires on the next turn after its first hit, every time */
+    /* El Pelao se pone serio: his last creature, once hurt, digs in (shown as «firme» on its card)
+       on the turn after its first hit */
     if(C.tw.sk==="rival2"&&!C.tw.serio){const al=S.foes.filter(x=>x.hp>0),Fo=S.foes[S.f];if(al.length===1&&Fo===al[0]&&Fo.hp>0&&Fo.hp<Fo.max){C.tw.serio=1;Fo.guard=1;Fo.truco=true;
       TW172a.flash=line172a(L172a("pelao_serio"),"El Pelao");say172a(L172a("pelao_serio")[0])}}
     const k=due172a(S,C);if(!k)return;const H=CR172a();if(!H||!H._t||typeof H._t.act!=="function")return;
@@ -143,13 +138,13 @@ function parche172a(S,Fo){const K=K172a(),C=ST172a().ctx,c=cr172a();C.tw.ev.done
   const s=K.sp[row.sp],lv=row.lv[0],mx=K.foeMax(lv,s);S.foes.push({id:row.sp,lv,form:1,type:s.type,fam:s.fam,hp:mx,max:mx,truco:true,swapped:false,guard:0,lastAct:null});c.seen[row.sp]=1;
   const A=D172a.events.parche.arrive,X=s0=>K.sp[s0].forms[0];TW172a.flash=`<b lang="es">${E172a(sub172a(A[0],{X:X(Fo.id),Y:X(row.sp)}))}</b>${gl172a(sub172a(A[1],{X:X(Fo.id),Y:X(row.sp)}))} <span class="crsm">${E172a(D172a.events.parche.fx[0])}</span>`}
 
-/* ---------- the pad: X in the question asks El Pelao for his hint (cr170a's X does nothing there) ---------- */
+/* ---------- the pad: X in the question asks El Pelao for his hint (the core's X does nothing there) ---------- */
 function hint172a(){const A=ST172a(),t=sv172a();if(!A||!A.S||!A.ctx||!A.ctx.tw||!t||!t.ally)return false;const S=A.S,C=A.ctx;if(S.phase!=="ask"||C.tw.hint||!S.q)return false;
   const w=S.q.opts.map((o,i)=>o.ok||S.removed.includes(i)?-1:i).filter(i=>i>=0);if(w.length<2)return false;const r=rng172a(seed172a([day172a(),S.turn,"hint"]));const k=w[Math.floor(r()*w.length)];
   S.removed.push(k);C.tw.hint=1;const L=L172a("pelao_hint");say172a(L[0]);
   const b=document.querySelector('#cr170root [data-cr="pick"][data-k="'+k+'"]');if(b){b.disabled=true;b.classList.add("gone")}const h=document.getElementById("tw172aHint");if(h)h.outerHTML=`<div class="crmsg tw172a" id="tw172aHint">${line172a(L,"El Pelao")}</div>`;
   try{const f=document.querySelector('#cr170root [data-cr="pick"]:not([disabled])');if(f)f.focus({preventScroll:true})}catch(_){}return true}
-/* re-wrap whenever another step wraps HZx on top of ours (cr170a wraps once, ~1.5 s after load) */
+/* re-wrap whenever another module wraps HZx on top of ours (the core wraps once, ~1.5 s after load) */
 function hookX172a(){const x0=W172a.HZx;if(typeof x0!=="function"||x0.__tw172a)return;const X=function(){try{if(hint172a())return}catch(_){}return typeof x0==="function"?x0.apply(this,arguments):undefined};
   X.__tw172a=1;if(x0.__z170a)X.__z170a=1;W172a.HZx=X}
 
@@ -179,8 +174,7 @@ function post172a(){const A=ST172a(),R=document.getElementById("cr170root");if(!
     R.querySelectorAll(".crgrid.dex canvas[data-cr170]").forEach(cv=>{const o=c&&c.own&&c.own[cv.dataset.cr170];if(o&&(o.variant|0)>0)cv.classList.add("fer172a")});
     const s=R.querySelector(".crgrid.dex + .crsm, .crgrid.dex ~ .crsm");if(s&&t&&!s.querySelector(".tw172asec")){const n=["feria","noche","hic","pelao","branch"].filter(k=>t.sec[k]).length;const l=L172a("secrets");
       s.insertAdjacentHTML("afterbegin",`<b class="tw172asec">${E172a(l[0])}: ${n} de 5</b> · `);
-      /* s172i: the two secret creatures as small icons in this line (a silhouette until seen), not as two more dex cards:
-         a third row of cards pushed the Barriodex past 800 px at ts2 once the cards carry kits */
+      /* the two secret creatures as small icons in this line (a silhouette until seen), so the Barriodex fits at ts2 */
       const b=s.querySelector(".tw172asec");(D172a.secret_species||[]).forEach(x=>{const cv=R.querySelector(`.crgrid.dex canvas[data-cr170="${x.id}"]`);if(!cv)return;
         const card=cv.closest(".crcard"),seen=!cv.classList.contains("sil");cv.classList.add("ic172a");if(!seen)cv.classList.add("sil172a");b.appendChild(document.createTextNode(" "));b.appendChild(cv);
         if(seen){const nm=card&&card.querySelector(".crcn b");if(nm)b.appendChild(document.createTextNode(" "+(nm.childNodes[0]?nm.childNodes[0].textContent.trim():"")))}
@@ -213,7 +207,7 @@ function visitShow172a(){const t=sv172a();if(!t||!t.visit||TW172a.snooze)return;
   try{requestAnimationFrame(()=>{const f=d.isConnected&&d.querySelector(".btn");if(f&&!d.contains(document.activeElement))f.focus({preventScroll:true})})}catch(_){}}
 function visitDraw172a(d){const t=sv172a(),v=t.visit,V=D172a.visitors[v.id];let h=`<div class="twbox172a"><span class="crlbl">${E172a(V.who[0])}${gl172a(V.who[1])}</span>`;
   const btn=(k,lab,en,gold,x)=>`<button class="btn wide${gold?" gold":""}" type="button" data-tw="${k}"${x||""}>${gold?'<span class="crk" aria-hidden="true">A</span> ':""}${E172a(lab)}${gl172a(en)}</button>`;
-  /* s172i: «Luego» on every visitor before it is answered; aria-label «… back» lets the pad router's B press it (padrt isBack) */
+  /* «Luego» on every visitor before it is answered; aria-label «… back» lets the pad router's B press it (padrt isBack) */
   const later=()=>btn("later","Luego","Later",0,' aria-label="Luego (Later, back)"');
   if(v.id==="eusebio"&&(v.talk|0)<2&&!v.res){const l=V.talk[v.talk|0];h+=`<div class="crslab" lang="es">«${E172a(l[0])}»${gl172a(l[1])}</div><div class="cracts">${btn("talk","Seguir hablando","Keep talking",1)}${later()}</div>`}
   else if(!v.res){const o=shuffle172a(V.opts.map((x,i)=>({t:x,i})),seed172a([day172a(),v.id,v.n|0]));
@@ -233,7 +227,7 @@ function visitAct172a(d,b){const t=sv172a(),v=t.visit;if(!v)return d.remove();co
   if(a==="again"){v.res=null;v.n=(v.n|0)+1;save172a();return visitDraw172a(d)}
   if(a==="close"){t.visit=null;save172a();d.remove();const R=document.getElementById("cr170root");if(R){const b2=R.querySelector('[data-cr="fight"]');if(b2)try{b2.focus({preventScroll:true})}catch(_){}post172a()}}}
 
-/* ---------- growing the other way: a choice before cr170a's evolution card (first evolution only) ---------- */
+/* ---------- growing the other way: a choice before the core's evolution card (first evolution only) ---------- */
 function evo172a(ov){const cv=ov.querySelector("canvas[data-cr170]");if(!cv||ov.__tw172a)return;ov.__tw172a=1;const id=cv.dataset.cr170,f=+cv.dataset.f||1,t=sv172a(),K=K172a();
   if(!t||!K||f!==2||t.br[id]!=null||!brOK172a(id,t.ty))return;const B=D172a.branches[id],s=K.sp[id],T=(K.data.type_ui||{})[B.type]||[B.type,B.type];
   const q=L172a("branch_q"),w=L172a("branch_why"),nm=s.forms[0];
@@ -252,7 +246,7 @@ function obs172a(){const v=document.getElementById("view");if(!v||obs172a.on)ret
   new MutationObserver(()=>{if(q172a)return;q172a=1;Promise.resolve().then(()=>{q172a=0;try{post172a()}catch(e){try{console.warn("tw172a",e)}catch(_){}}})}).observe(v,{childList:true,subtree:true});
   new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains("cr170evo"))try{evo172a(n)}catch(_){}}))}).observe(document.body,{childList:true})}
 function boot172a(){if(!CR172a())return;species172a();hookX172a();obs172a();if(!boot172a.c){boot172a.c=1;document.addEventListener("click",onClick172a,true);
-  /* s172i: Escape (keyboard, and the pad router's fallback for B) skips an open visitor card, same as «Luego» */
+  /* Escape (keyboard, and the pad router's fallback for B) skips an open visitor card, same as «Luego» */
   document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=document.getElementById("tw172aDlg"),b=d&&d.querySelector('[data-tw="later"],[data-tw="close"]');if(b){e.stopImmediatePropagation();e.preventDefault();b.click()}},true)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot172a);else boot172a();
 addEventListener("load",()=>{boot172a();Promise.resolve().then(boot172a)});

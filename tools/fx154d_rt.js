@@ -1,5 +1,5 @@
-/* fx154d runtime (s154, Dre auditor D): Spanish-first labels for the Y «Extras» screen and the ☰ menu, the exam-prep blocks folded into one closed
-   section, and a map overlay guard. Chains onto renderOrders / renderMenu (never replaces). Unique names end in 154d. */
+/* Spanish-first labels for the Y «Extras» screen and the ☰ menu, the exam-prep blocks folded into one closed section, and a
+   map overlay guard. Chains onto renderOrders / renderMenu. Unique names end in 154d. */
 (function(){
 if(window.HZfx154d)return;
 var D=document;
@@ -79,7 +79,7 @@ var R154d=[
 [/^(\d+)\/(\d+) locked$/,function(m){return [m[1]+"/"+m[2]+" fijadas",null]}],
 [/^Green: locked in \(right on 2 different days\)\. Gold: seen, not locked yet\. Empty: (\d+) never seen\.$/,function(m){return ["Verde: fijada (acertada en 2 días distintos). Dorado: vista, aún sin fijar. Vacío: "+m[1]+" sin ver.","Green: locked in. Gold: seen, not locked yet. Empty: never seen."]}],
 [/^Quiz Night: game-show board \(record \$(\d+)\)$/,function(m){return ["Noche de concurso: tablero de preguntas (récord $"+m[1]+")","Quiz Night"]}],
-[/^Madrugada: retest last night's (\d+) \(bonus XP\)$/,function(m){return ["Madrugada: repite las "+m[1]+" de anoche (XP extra)","Madrugada: retest last night's "+m[1]]}],
+[/^Madrugada: retest last night's (\d+) \(bonus XP\)$/,function(m){return ["Madrugada: repite las "+m[1]+" de anoche (paga el doble)","Madrugada: retest last night's "+m[1]]}],
 [/^Buenas Noches: today's (\d+) misses, then sleep$/,function(m){return ["Buenas Noches: tus "+m[1]+" de hoy, y a dormir","Buenas Noches: today's "+m[1]+" misses, then sleep"]}],
 [/^Buenas Noches done\. Madrugada retests them tomorrow\.$/,function(){return ["Buenas Noches listo. Mañana, Madrugada te las repite.",null]}],
 [/^Buenas Noches opens at 7 p\.m\.: review today's misses right before bed\. Madrugada retests them in the morning, after sleep has locked them in\.$/,function(){return ["Buenas Noches abre a las 7 p. m.: repasas lo que fallaste hoy, antes de dormir. Madrugada te lo repite en la mañana, cuando el sueño ya lo fijó.","Buenas Noches opens at 7 p.m. for today's misses; Madrugada retests them in the morning."]}],
@@ -117,7 +117,7 @@ function tr154d(root){
       if(p.matches&&p.matches(".chip,.lbl,.s132shpr"))return;
       var g=D.createElement("span");g.className="en154";g.setAttribute("data-l96","1");g.textContent=r[1];
       n.parentNode.insertBefore(g,n.nextSibling)})
-  }catch(e){try{console.warn("fx154d tr",e)}catch(_){}}}
+  }catch(_){}}
 
 /* ---- the Y «Extras» screen: Spanish title note, and the exam-prep cards folded into one closed section ---- */
 function fold154d(){
@@ -126,7 +126,7 @@ function fold154d(){
     var h1=v.querySelector("h1");if(!h1||!/^(Today's mandados|Mandados de hoy)/.test(h1.textContent.trim()))return;
     var note=v.querySelector("#xtraNote");
     if(note&&!note.getAttribute("data-t154d")){note.setAttribute("data-t154d","1");
-      note.innerHTML='⭐ Extras opcionales. Tu plan de hoy está en el menú, en <b>Hoy</b>; todo esto es juego de más.<span class="en154" data-l96="1">Optional extras. Your daily plan is in the menu under Hoy; everything here is bonus play.</span>'}
+      note.innerHTML='Extras. Tu plan de hoy está en el menú, en <b>Hoy</b><span class="en154" data-l96="1">Extras. Your daily plan is under Hoy</span>'}
     var wins=[].slice.call(v.querySelectorAll(".stack > .win")).filter(function(e){return e.parentElement&&e.parentElement.classList.contains("stack")});
     var pick=function(re){return wins.filter(function(e){return re.test(e.textContent)})[0]};
     var rd=pick(/Readiness \(predicted board score\)|Qué tan preparado estás/),pa=pick(/Path to 90|Qué practicar pa'/),
@@ -139,7 +139,7 @@ function fold154d(){
     var host=(hint&&hint.parentElement)||cards[0].parentElement;
     host.insertBefore(d,hint||null);
     cards.forEach(function(c){d.appendChild(c)})
-  }catch(e){try{console.warn("fx154d fold",e)}catch(_){}}}
+  }catch(_){}}
 function pass154d(){var v=V154d();if(!v)return;fold154d();tr154d(v)}
 var T154d=0;
 function soon154d(){if(T154d)return;T154d=setTimeout(function(){T154d=0;pass154d()},60)}

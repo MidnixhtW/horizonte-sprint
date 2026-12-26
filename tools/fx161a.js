@@ -1,23 +1,5 @@
-/* fx161a (s147, Dre agent A: the Friends page, the other Conversación scenarios, the shared scene question screen, the stop card, the exam's B).
-   1. Friends page (talk to Baye or a neighbour): Spanish first with small English sub-lines (en154) and civilian Cartagena.
-      a. Each neighbour says one Spanish line with its English under it (runtime table HZfrl161a). Baye's «Bosses guard every building…» is gone.
-      b. «Amistad 1/10 · +1 por pasar a saludar hoy», «Invítale un tinto», «Se lleva bien con / Se lleva mal con», «Con 4 ♥, Baye te va a
-         contar algo serio», favor texts, reward rows («Faltan 3», «¡Listo!»), gift and reward toasts.
-      c. Gifts are things you give a neighbour: tinto, arepa, Pista, Truco. Capture nets, Master nets, «Llamar a Xolo» and the old pass are no
-         longer offered as gifts; the six neighbours whose favourite was one of those now love a tinto or an arepa (runtime).
-      d. The 8-heart reward is 2 arepas and 2 regalos (it was «A Master net and 2 care packages»).
-      e. Empty hearts were drawn as red emoji (10 red hearts at 1/10): they are grey now.
-      f. Neighbour roles are Spanish first («Vecina · Neighbor», «Taxista · Taxi driver»…; military names kept, open user decision).
-   2. The six other Conversación scenarios (s1-s7): intros and endings Spanish first («… · English»), the same pattern as s0 (runtime table).
-   3. Shared scene question screen (startScene: Rina's call, family scenes, bosses, the taxi) and the chat screen: «¿Qué le contestas?» with the
-      English inline, «1 de 3»; the scene picture hides at Large / Larger text so Rina's call fits (867 / 805 px before); the scene end lines
-      («You got through it…», «¡Perfecto! You'd handle…») are Spanish first.
-   4. «Buen lugar para parar» card: it had no pad focus at all in pad mode (the map layer drops focus; A and the D-pad did nothing, and the top-bar
-      ring could land on «Guardar y parar»). The runtime gives it its own pad ring: it starts on «Seguir jugando», the D-pad moves, A picks,
-      B keeps playing, and A never talks to a neighbour behind the card. «Terminaste: El kiosco de la playa» now names the encounter
-      you played: «El kiosco de arepas».
-   5. Exam: B (Salir) in the middle of the exam asks first: «¿Salir del examen?» with «Seguir con el examen» focused (B again stays).
-   Exact-string anchors (each must match exactly once unless a count is given). Refuses to apply twice. Exports patch(s, rt) for the test. Run after fx160b. */
+/* Friends page, the Conversación scenarios, the shared scene question screen, the stop card and the exam's B: Spanish first with
+   English sub-lines. Exact-string anchors; refuses to apply twice. Exports patch(s, rt) for the test. Run after fx160b. */
 const fs = require('fs');
 const path = require('path');
 const MARK = '<meta name="fx161a" content="applied">';
@@ -38,12 +20,12 @@ ${B} #view .exq161a .btn{min-height:56px}
 const SIT161a={
     s1:["Necesitas mangos para la señorita Rina. Consigue un buen precio y deja contenta a la vendedora.","You need mangos for Rina. Get a fair price and leave the vendor smiling.",
       ["Pagaste el precio completo y la vendedora casi ni te miró. La próxima vez, primero la cortesía.","You paid full price and the vendor barely looked at you. Politeness first next time."],
-      ["Un trato justo. La vendedora te sonrió. ¡Nada mal!","Fair deal. The vendor nodded. Not bad at all."],
+      ["Trato justo. La vendedora te sonrió.","Fair deal. The vendor nodded. Not bad at all."],
       ["Dos kilos con descuento, y la vendedora te dijo «mi rey». La señorita Rina va a estar orgullosa.","Two kilos at a discount, and the vendor called you «mi rey». Rina will be proud."]],
     s3:["Se fue la luz en la casa de la familia, de noche. Ayuda y mantén el buen ánimo.","A blackout hits the family house at night. Help out and keep the mood up.",
       ["Te fuiste a dormir temprano. Los demás echaron cuentos sin ti.","You went to bed early. Everyone else told stories without you."],
       ["Ayudaste y te quedaste un rato. Una noche tranquila y bonita.","You helped and hung out a while. A quiet, nice night."],
-      ["Velas, sillas en la terraza y cuentos hasta que volvió la luz. ¡El mejor apagón!","Candles, chairs on the terrace, stories until the power came back. Best blackout ever."]],
+      ["Velas, sillas en la terraza y cuentos hasta que volvió la luz.","Candles, chairs on the terrace, stories until the power came back. Best blackout ever."]],
     s2:["Le diste al taxista el barrio equivocado. Está bravo y metido en un trancón. Arréglalo.","You gave the driver the wrong neighborhood. He's annoyed and stuck in traffic. Turn it around.",
       ["Llegaste, pero el viaje fue tenso y te cobró de más.","You arrived, but the ride was tense and he charged extra."],
       ["Llegaste sin problemas.","You got there with no drama."],
@@ -56,28 +38,35 @@ const SIT161a={
       ["La reunión terminó a los gritos. Nada cambió.","The meeting ended in shouting. Nothing changed."],
       ["Se aprobó algo, más o menos.","A vote passed, more or less."],
       ["Tu propuesta ganó por goleada y el dueño del picó te invitó a la fiesta. Tía Tachi está muy orgullosa.","Your proposal won by a landslide, and the picó owner invited you to the party. Tachi is very proud."]],
-    s6:["Baye quiere debatir sobre el turismo en la mesa. Llévale la contraria con respeto y sin perder el cariño.","Baye wants to debate tourism at the table. Disagree respectfully and keep the warmth.",
-      ["La mesa se quedó callada. Muy directo para una sobremesa.","The table went quiet. Too blunt for a sobremesa."],
+    s6:["Vas saliendo del Teatro Adolfo Mejía y Baye te hace videollamada. Quiere debatir sobre el turismo: llévale la contraria con respeto y sin perder el cariño.","Baye wants to debate tourism at the table. Disagree respectfully and keep the warmth.",
+      ["Baye se quedó callado en la pantalla. Muy directo para una charla en familia.","The table went quiet. Too blunt for a sobremesa."],
       ["Una charla educada. Baye asintió.","A polite chat. Baye nodded."],
-      ["Baye se rio, te sirvió un tinto y dijo que discutes como un cartagenero de verdad.","Baye laughed, poured you a coffee and said you argue like a real cartagenero."]],
+      ["Baye se rio, levantó su tinto frente a la cámara y dijo que discutes como un cartagenero de verdad.","Baye laughed, poured you a coffee and said you argue like a real cartagenero."]],
     s7:["Llevas una semana sin agua caliente. Llama, haz un reclamo firme pero educado y consigue una fecha.","No hot water for a week. Make a firm, polite complaint by phone and get a date.",
       ["Ni fecha ni técnico. Firme y educado funciona mejor que bravo.","No date, no technician. Firm and polite works better than angry."],
       ["Te prometieron algo, pero sin fecha.","You got a vague promise."],
       ["Jueves en la mañana, confirmado por escrito. «Le agradecería que…» da resultados.","Thursday morning, confirmed in writing. «Le agradecería que...» gets results."]]};
 /* each Conversación intro / ending: «Español · English» (the English stays as the sub-line, like s0) */
 /* English sub-lines that should follow the new Spanish (the anchor is the old English) */
-const EN161a = { "Fair deal. The vendor nodded. Not bad at all.": "Fair deal. The vendor smiled. Not bad at all.", "You got the exams ordered. Not bad.": "They ordered some tests. Not bad." };
+const EN161a = { "Fair deal. The vendor nodded. Not bad at all.": "Fair deal. The vendor smiled.", "Candles, chairs on the terrace, stories until the power came back. Best blackout ever.": "Candles, chairs on the terrace, stories until the power came back.","You got the exams ordered. Not bad.": "They ordered some tests. Not bad.",
+  /* Baye is never placed: the debate is a video call */
+  "Baye wants to debate tourism at the table. Disagree respectfully and keep the warmth.": "Leaving the Teatro Adolfo Mejía, you get a video call from Baye. He wants to debate tourism: disagree respectfully and keep the warmth.",
+  "The table went quiet. Too blunt for a sobremesa.": "Baye went quiet on the screen. Too blunt for a family chat.",
+  "Baye laughed, poured you a coffee and said you argue like a real cartagenero.": "Baye laughed, raised his coffee to the camera and said you argue like a real cartagenero." };
 const SITED = [];
 for (const k of Object.keys(SIT161a)) { const T = SIT161a[k];
-  SITED.push(['intro:"' + T[1] + '"', 'intro:"' + T[0] + ' · ' + T[1] + '"']);
+  SITED.push(['intro:"' + T[1] + '"', 'intro:"' + T[0] + ' · ' + (EN161a[T[1]] || T[1]) + '"']);
   for (let i = 2; i < 5; i++) SITED.push(['["' + T[i][1] + '",', '["' + T[i][0] + ' · ' + (EN161a[T[i][1]] || T[i][1]) + '",']); }
 const Q = '¿Qué le contestas?<span class="en154 q161a">What do you say?</span>';
 const EDITS = [
+  /* 0 Baye is never placed: s6 is a video call, not a table talk */
+  ['t:"Debate en la sobremesa",who:"Baye"', 't:"Debate por videollamada",who:"Baye"'],
+  ['"🎭","Debate en la sobremesa"]', '"🎭","Debate por videollamada"]'],
   /* 1 Friends page */
   ['const gifts=["coffee","mre","intel","hook","wingman","pass","net","mnet"].filter(k=>st.items[k]>0);',
    'const gifts=["coffee","mre","intel","hook"].concat(["wingman","pass","net","mnet"].filter(k=>k===F.fav)).filter(k=>st.items[k]>0);'],
   ['${f.h>=10?"Best friends.":f.h+"/10 hearts"}${f.chatNew?" &middot; +1 for stopping by today":""}',
-   '${f.h>=10?"¡Mejores amigos!":"Amistad: "+f.h+"/10"}${f.chatNew?" &middot; +1 por pasar a saludar hoy":""}<span class="en154">${f.h>=10?"Best friends":"Friendship "+f.h+"/10"}${f.chatNew?" · +1 for stopping by today":""}</span>'],
+   '${f.h>=10?"Amistad: 10/10 · uña y mugre":"Amistad: "+f.h+"/10"}${f.chatNew?" &middot; +1 por pasar a saludar hoy":""}<span class="en154">${f.h>=10?"Best friends":"Friendship "+f.h+"/10"}${f.chatNew?" · +1 for stopping by today":""}</span>'],
   ['<div class="small">“${esc(pick(n.lines))}”</div>',
    '${(window.HZfrl161a&&HZfrl161a(n))||`<div class="small">“${esc(pick(n.lines))}”</div>`}'],
   ['${f.treat===t?"Tinto run done today":"Buy them a tinto ($15, +1 heart)"}',
@@ -87,7 +76,7 @@ const EDITS = [
   ['${MILES.map(([lv,txt])=>lrow(lv+" hearts",lv===6&&F.look&&LOOKS[F.look]?"Exclusive: "+LOOKS[F.look].n:txt,f.m.includes(lv)?`<span class="chip good">Earned</span>`:`<span class="chip">${lv-f.h} to go</span>`)).join("")}',
    '${MILES.map(([lv,txt])=>lrow(lv+" ♥",lv===6&&F.look&&LOOKS[F.look]?"Exclusivo de "+n.n.split(" ").pop()+": "+LOOKS[F.look].n:(window.HZmi161a?HZmi161a(lv,txt):txt),f.m.includes(lv)?`<span class="chip good">¡Listo!</span>`:`<span class="chip">${lv-f.h===1?"Falta 1":"Faltan "+(lv-f.h)}</span>`)).join("")}'],
   ['toast(n.n+(k===F.fav?" loves it!":" appreciates it.")+" +"+g+" heart"+(g===1?"":"s")+".")',
-   'toast(n.n+(k===F.fav?": ¡le encanta!":": ¡gracias!")+" +"+g+(g===1?" corazón":" corazones")+" · "+(k===F.fav?"loves it":"thanks you"))'],
+   'toast(n.n+(k===F.fav?": le encantó":": gracias")+" +"+g+(g===1?" corazón":" corazones")+" · "+(k===F.fav?"loves it":"thanks you"))'],
   ['if(lv===8){st.items.mnet++;careN(2)}setTimeout(()=>{toast((N?N.n:"Friend")+" "+lv+" hearts: "+(lv===6&&F.look&&LOOKS[F.look]?LOOKS[F.look].n+" added to your Locker":txt)+"!")',
    'if(lv===8){st.items.mre+=2;careN(2)}setTimeout(()=>{toast((N?N.n:"Amistad")+" · "+lv+" corazones: "+(lv===6&&F.look&&LOOKS[F.look]?LOOKS[F.look].n+" ya está en tu Casillero":(window.HZmi161a?HZmi161a(lv,txt):txt)))'],
   ['<b style="color:var(--good)">Close with:</b> ${T.a.length?T.a.map(npcName).map(esc).join(", "):"nobody in particular"}<br><b style="color:var(--bad)">Clashes with:</b> ${T.r.length?T.r.map(npcName).map(esc).join(", "):"nobody"}</div><div class="small muted">Helping ${esc(n.n.split(" ").pop())} warms their friends to you. Their rivals may get jealous.</div>',
@@ -106,8 +95,8 @@ const EDITS = [
   ['<div class="small">What do you say?</div>', '<div class="small">' + Q + '</div>', 2],
   ['${s.i+1} of ${s.rounds.length}</div><div class="q" lang="es">', '${s.i+1} de ${s.rounds.length}</div><div class="q" lang="es">'],
   ["' · '+(CH.i+1)+' of '+c.turns.length+'</div>'", "' · '+(CH.i+1)+' de '+c.turns.length+'</div>'"],
-  ['"Perfect again. Practice makes it automatic."', '"¡Perfecto otra vez! Con práctica te sale solito. · Perfect again. Practice makes it automatic."'],
-  ['"Good practice. The fixed phrases stick with repetition."', '"Buena práctica. Las frases fijas se aprenden a punta de repetirlas. · Good practice. Set phrases stick with repetition."'],
+  ['"Perfect again. Practice makes it automatic."', '"Otra vez sin fallar. · Clean again"'],
+  ['"Good practice. The fixed phrases stick with repetition."', '"Bien. Esas frases salen a punta de repetirlas. · These stick with repetition"'],
   ['"¡Perfecto! You\'d handle this for real."', '"¡Perfecto! Esto ya lo manejas de verdad. · You\'d handle this for real."'],
   ['"You got through it. Replay it from Menu, then Situaciones, until it\'s automatic."', '"¡Lo lograste! Repítela desde Menú › Situaciones hasta que te salga solita. · You got through it. Replay it from Menu › Situaciones until it\'s automatic."'],
   /* 4 stop card names the encounter you played */

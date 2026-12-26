@@ -1,16 +1,9 @@
-/* fx163a runtime (s149 «Vida en juego»): RPG stakes come back to real fights.
-   Section 48 (Inmersión) had switched HP off everywhere: st.hp never dropped, the HP bar was hidden, so the church relics
-   that heal or shield HP and the church candle did nothing. tools/fx163a.js removes that override at build time; this file:
-   1  HZdmg163a(b,gf): a miss in a real fight (boss, elite, wild, mirror; never a safe practice drill) costs a share of max HP:
-      boss 30 %, elite 35 %, others 18 % (enraged bosses x1.25), less the gear's flat «menos de daño» and elemental resistance.
-      A fresh player (27 HP, starter gear def 2) loses 6 per boss miss: survives 4, the 5th ends the fight.
-      The foe's «¡Te ataca!» panel (fx98) counts too: a wrong reply there is a miss and costs the same (Escudo / Escapulario
-      del Carmen block it first).
-   2  The wood-panel «Vida» bar in the battle top bar (Spanish label, en154 sub-line), kept in step after every answer and heal.
-   3  At 0 HP the fight ends softly: «Te quedaste sin vida», nothing is lost (FP, rank, items, pesos, learning all stay),
-      only this fight and its prize. «Reintentar» starts the same fight again (A), «Volver» leaves.
-   4  Vela de cera de abejas: no timer. On the first question of every fight its light rules out one wrong answer.
-   5  HZcandle163a(h0,h1): the church candle shows how much life came back.
+/* Real fights cost Vida again. Top-level names end in 163a.
+   1  HZdmg163a(b,gf): a miss in a real fight (never a practice drill) costs a share of max Vida, less the gear's defence and resistance.
+   2  The «Vida» bar in the battle top bar, kept in step after every answer and heal.
+   3  At 0 Vida the fight ends softly: nothing is lost but this fight and its prize; «Reintentar» starts it again.
+   4  Vela de cera de abejas and Brújula rule out one wrong answer per fight.
+   5  HZcandle163a(h0,h1): the church candle shows how much Vida came back.
    No timers for the player, no chance, no network. */
 (function(){
 if(window.HZ163aok)return;
@@ -25,16 +18,13 @@ window.HZdmg163a=function(b,gf){gf=gf||{};const mh=MH163a();
   let el=1;try{if(typeof elemGuard==="function")el=elemGuard()}catch(_){}
   d=Math.round(d*(1-Math.min(.6,gf.res||0))*el)-(gf.def|0);
   return Math.max(1,d)};
-/* ---------- 1b. gear that used to add boss-timer seconds (timers are gone) ----------
-   «Aguante» (stamina): the old time stat (Radio de taxista 2, Chaleco salvavidas 2, Pocket Hourglass 5, perk Calma 1 each)
-   is a pool of extra life per real fight that soaks damage before your HP, capped at AGMAX163a so fights never go trivial.
-   Pito de árbitro: once per fight it stops the first hit that gets through.  Brújula: see vela163a (3rd question). */
+/* ---------- 1b. Aguante: a per-fight pool that soaks damage before Vida (capped); Pito de árbitro stops the first hit ---------- */
 const AGMAX163a=8;window.HZagmax163a=AGMAX163a;
 const gearOn163a=k=>{try{return Object.values((st.gear&&st.gear.eq)||{}).includes(k)}catch(_){return false}};
 window.HZag163a=()=>{let t=0;try{t=fx().time|0}catch(_){}return Math.max(0,Math.min(AGMAX163a,t))};
 window.HZtake163a=function(b,d){d=Math.max(0,d|0);if(!b||!d)return d;
-  if(gearOn163a("whistle")&&!b._pito163a){b._pito163a=1;setTimeout(()=>{try{toast("🟨 ¡Pitazo! El Pito de árbitro paró ese golpe. · The referee's whistle stopped that hit.")}catch(_){}},250);return 0}
-  const a=Math.min(b.ag163a|0,d);if(a>0){b.ag163a-=a;d-=a;setTimeout(()=>{try{popText("🛡️ Aguante -"+a,"var(--sky)")}catch(_){}},120)}
+  if(gearOn163a("whistle")&&!b._pito163a){b._pito163a=1;setTimeout(()=>{try{toast("Pitazo: el pito del árbitro paró ese golpe. · The ref's whistle blocked that hit.")}catch(_){}},250);return 0}
+  const a=Math.min(b.ag163a|0,d);if(a>0){b.ag163a-=a;d-=a;setTimeout(()=>{try{popText("Aguante −"+a,"var(--sky)")}catch(_){}},120)}
   return d};
 /* ---------- 2. the Vida bar ---------- */
 function bar163a(){const b=B163a(),v=document.getElementById("view");if(!v)return;let el=document.getElementById("hp163a");
@@ -60,12 +50,12 @@ function vela163a(b){try{if(!b||b.phase!=="q"||!real163a(b))return;
   if(!b._vela163a&&st.relics&&Array.isArray(st.relics.on)&&st.relics.on.includes("vela")&&cut163a(b)){b._vela163a=1;b._velaPop163a=1;return}
   if(!b._bru163a&&b.i>=2&&!(b.A98&&b.A98.pick==null)&&gearOn163a("compass")&&cut163a(b)){b._bru163a=1;b._bruPop163a=1}}catch(_){}}
 if(typeof renderBattle==="function"){const f=renderBattle;renderBattle=function(){const b=B163a();vela163a(b);const r=f.apply(this,arguments);
-  try{bar163a();if(b&&b._velaPop163a){b._velaPop163a=0;setTimeout(()=>{try{popText("🕯️ Una opción menos","var(--gold)");toast("🕯️ La vela te descarta una respuesta mala. · The candle rules out one wrong answer.")}catch(_){}},200)}
-  if(b&&b._bruPop163a){b._bruPop163a=0;setTimeout(()=>{try{popText("🧭 Una opción menos","var(--gold)");toast("🧭 La Brújula te descarta una respuesta mala. · The compass rules out one wrong answer.")}catch(_){}},200)}}catch(_){}return r};renderBattle.__fx163a=1}
+  try{bar163a();if(b&&b._velaPop163a){b._velaPop163a=0;setTimeout(()=>{try{popText("Una opción menos","var(--gold)");toast("La vela te descarta una respuesta mala. · The candle rules out one wrong answer.")}catch(_){}},200)}
+  if(b&&b._bruPop163a){b._bruPop163a=0;setTimeout(()=>{try{popText("Una opción menos","var(--gold)");toast("La brújula te descarta una respuesta mala. · The compass rules out one wrong answer.")}catch(_){}},200)}}catch(_){}return r};renderBattle.__fx163a=1}
 if(typeof answer==="function"){const f=answer;answer=function(){const r=f.apply(this,arguments);try{bar163a()}catch(_){}setTimeout(()=>{try{bar163a()}catch(_){}},400);return r}}
 /* the foe's attack panel (fx98): a wrong reply is a hit */
-function hit163a(b){if(b.shield){b.shield=false;setTimeout(()=>{try{popText("🛡️ Escudo","var(--sky)")}catch(_){}},50);return 0}
-  if(st.relics&&Array.isArray(st.relics.on)&&st.relics.on.includes("carmen")&&!b._carmen){b._carmen=1;setTimeout(()=>{try{toast("Escapulario del Carmen: that miss cost no HP.")}catch(_){}},300);return 0}
+function hit163a(b){if(b.shield){b.shield=false;setTimeout(()=>{try{popText("Escudo","var(--sky)")}catch(_){}},50);return 0}
+  if(st.relics&&Array.isArray(st.relics.on)&&st.relics.on.includes("carmen")&&!b._carmen){b._carmen=1;setTimeout(()=>{try{toast("Escapulario del Carmen: ese error no te quitó vida. · That miss cost no health.")}catch(_){}},300);return 0}
   let gf={};try{gf=fx()}catch(_){}const d=window.HZtake163a(b,window.HZdmg163a(b,gf));if(!d){try{save()}catch(_){}return 0}st.hp=Math.max(0,(st.hp|0)-d);
   if(st.hp<=0&&st.boost&&st.boost.revive>0){st.boost.revive--;st.hp=Math.ceil(MH163a()/2)}
   if(st.hp<=0)b.over=true;
@@ -80,7 +70,7 @@ document.addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.
 const clone163a=c=>{const o=Object.assign({},c||{});if(Array.isArray(o.items))o.items=o.items.slice();return o};
 if(typeof startBattle==="function"){const f=startBattle;startBattle=function(cfg){const c0=clone163a(cfg);const r=f.apply(this,arguments);try{const b=B163a();if(b&&b.active){b._cfg163a=c0;if(real163a(b)){b.ag163a=b.agMax163a=window.HZag163a();bar163a()}}}catch(_){}return r}}
 function koScreen163a(b,later){const v=document.getElementById("view");if(!v)return;
-  const h=v.querySelector("h1");if(later&&!(h&&h.classList.contains("h163a")))return;   /* the player already left the screen */
+  const h=v.querySelector("h1");if(later&&!(h&&h.classList.contains("h163a")))return;
   if(h){h.innerHTML=`Te quedaste sin vida<span class="en154">Out of health</span>`;h.classList.add("h163a")}
   const p=v.querySelector(".stack>p.muted");const mh=MH163a();
   const msg=`<b>No pierdes nada:</b> tu FP, tu rango, tus objetos y tus pesos siguen igual. Solo se va esta pelea y su premio. Vuelves con ${Math.max(0,st.hp|0)}/${mh} de vida.<span class="en154">You lose nothing: FP, rank, items and pesos stay. Only this fight and its prize. You're back at ${Math.max(0,st.hp|0)}/${mh} HP.</span>`;
@@ -96,7 +86,7 @@ if(typeof endBattle==="function"){const f=endBattle;endBattle=function(){const b
   const r=f.apply(this,arguments);try{const el=document.getElementById("hp163a");if(el)el.remove();if(ko){b.ko163a=1;koScreen163a(b);[60,250,600].forEach(t=>setTimeout(()=>{try{if(b.ko163a&&!(battle&&battle.active))koScreen163a(b,true)}catch(_){}},t))}}catch(e){}return r}}
 /* ---------- 5. the church candle ---------- */
 window.HZcandle163a=function(h0,h1){try{const mh=MH163a(),add=Math.max(0,(h1|0)-(h0|0));
-  toast("🕯️ Encendiste una vela. Vida llena: "+h1+"/"+mh+(add?" (+"+add+")":"")+". · You lit a candle. Full HP.");
+  toast("Encendiste una vela. Vida llena: "+h1+"/"+mh+(add?" (+"+add+")":"")+" · You lit a candle. Full health");
   popText(add?"+"+add+" vida":"Vida llena","var(--good)");
   const c=document.getElementById("candle");if(c&&!c.querySelector(".c163a"))c.insertAdjacentHTML("beforeend",`<span class="c163a">❤️ Vida ${h1}/${mh}${add?" (+"+add+")":""}</span>`);
   try{if(typeof updHud==="function")updHud()}catch(_){}}catch(_){}};

@@ -1,9 +1,10 @@
-/* bd85: blurred place backdrop behind menu, story, lesson and scene screens on wide screens (s82 design review #6).
+/* bd85: blurred place backdrop behind menu, story, lesson and scene screens on wide screens.
    The current place's painted background (window.PIXART bg_*) is drawn once into a tiny canvas; the browser scales it
    up to fill the screen, which gives a soft blur for free (no CSS filter, so it stays cheap on the Deck).
-   Low opacity, a dark wash and a light vignette keep the text panel readable. Hidden on the overworld, in fights
+   Low opacity and a flat dark wash keep the text panel readable. Hidden on the overworld, in fights
    (their arena already shows the place), in Las Tierras, and in the Retro art style. Place pick: words in the screen
-   title, then the building you are in, then the last place shown. */
+   title, then the building you are in, then the last place shown. A call screen, or any screen naming Baye (only ever on a call),
+   gets the neutral studio picture first, never the family home. */
 const fs = require('fs');
 const F = 'cur/emp.html';
 let s = fs.readFileSync(F, 'utf8');
@@ -13,7 +14,7 @@ function rep(a, b) { const c = s.split(a).length - 1; if (c !== 1) throw new Err
 const add = `<style id="bd85">
 #bd85{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease-out;image-rendering:auto!important}
 #bd85w{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease-out;
- background:radial-gradient(ellipse 75% 70% at 50% 45%,rgba(14,10,8,.38) 0%,rgba(14,10,8,.5) 65%,rgba(8,6,5,.68) 100%)}
+ background:rgba(9,10,13,.5)}
 body.bd85 #bd85{opacity:.75}body.bd85 #bd85w{opacity:1}
 @media (min-width:1000px){body.bd85 #view{background:rgba(18,13,11,.82);border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 12px 40px rgba(0,0,0,.45);padding-left:14px;padding-right:14px;padding-bottom:14px}}
 @media (max-width:999px){#bd85,#bd85w{display:none}}
@@ -21,7 +22,7 @@ body.bd85 #bd85{opacity:.75}body.bd85 #bd85w{opacity:1}
 <script id="bd85js">(function(){
  if(!window.PIXART)return;
  var BY_B={bmt:"bg_classroom",heritage:"bg_plaza",hq:"bg_family",mpf:"bg_office",pme:"bg_classroom",fin:"bg_plaza",orderly:"bg_cafe",sq:"bg_studio",gym:"bg_church",eoc:"bg_office",desk:"bg_office",drill:"bg_classroom",studio:"bg_studio",brief:"bg_classroom",comm:"bg_exam",bunker:"bg_warehouse",chapel:"bg_church",hangar:"bg_warehouse",board:"bg_exam",spire:"bg_spire",clinic:"bg_clinic",lounge:"bg_family",lib:"bg_classroom",bx:"bg_plaza",motor:"bg_street"};
- var WORDS=[[/tinto|caf[eé]|carrito|desayuno|arepa|panader/i,"bg_cafe"],[/iglesia|misa|capilla|padre |oraci/i,"bg_church"],[/familia|casa|mam[aá]|Rina|Baye|Tachi|almuerzo|mesa|sobremesa/i,"bg_family"],
+ var WORDS=[[/videollamada|video ?call|llamada|tel[eé]fono|celular|📱|📞|(^|[^a-záéíóúüñ])Baye(?![a-záéíóúüñ])/i,"bg_studio"],[/tinto|caf[eé]|carrito|desayuno|arepa|panader/i,"bg_cafe"],[/iglesia|misa|capilla|padre |oraci/i,"bg_church"],[/familia|casa|mam[aá]|Rina|Tachi|almuerzo|mesa|sobremesa/i,"bg_family"],
   [/taxi|calle|bus|buseta|moto/i,"bg_street"],[/cl[ií]nica|m[eé]dic|farmacia|doctor/i,"bg_clinic"],[/aeropuerto|vuelo|avi[oó]n|maleta/i,"bg_airport"],
   [/mercado|plaza|tienda|playa|Getseman|murallas|centro/i,"bg_plaza"],[/Spire|Torre|Aguja/i,"bg_spire"],[/examen|prueba/i,"bg_exam"],[/oficina|trabajo|jefe/i,"bg_office"],[/finca|cafetal|campo|monta/i,"bg_cafetal"]];
  var cv,wash,cur="",last="bg_plaza",cache={},q=0;

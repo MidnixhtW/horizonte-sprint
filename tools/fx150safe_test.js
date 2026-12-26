@@ -1,8 +1,9 @@
 /* fx150safe_test (s138 Phase 0.2 / 0.3 / 0.6): live checks of the error net, the save guard, the restore row, the quota path and the version line.
-   Usage: node tools/fx150safe_test.js [page.html]   (default cur/emp.html; headless Edge, fresh profile, fake Xbox pad; never a real save)
+   Usage: node tools/fx150safe_test.js [page.html] [--port=N]   (default cur/emp.html, port 9354; headless Edge, fresh profile, fake Xbox pad; never a real save)
    Also unit-checks tools/fx150safe.js: refuses a second apply, refuses a page without its anchors. */
 const path = require('path'), fs = require('fs'), assert = require('assert'), { launch, sleep } = require('./cdp150.js');
-const file = path.resolve(process.argv[2] || path.join(__dirname, '../cur/emp.html')), K = 'horizonteSprint1';
+const ARGS = process.argv.slice(2), PORT = +((ARGS.find(a => /^--port=\d+$/.test(a)) || '').slice(7)) || 9354;
+const file = path.resolve(ARGS.find(a => !/^--/.test(a)) || path.join(__dirname, '../cur/emp.html')), K = 'horizonteSprint1';
 const fx = require('./fx150safe.js');
 const ok = [], fail = [];
 const check = (n, p, info) => { (p ? ok : fail).push(n + (info !== undefined ? ' (' + (typeof info === 'string' ? info : JSON.stringify(info)) + ')' : '')); console.log((p ? '  ok   ' : '  FAIL ') + n + (info !== undefined ? ' (' + (typeof info === 'string' ? info : JSON.stringify(info)) + ')' : '')) };
@@ -12,14 +13,15 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
   /* unit: the patcher itself */
   { const fake = '<html><head><meta charset="utf-8"></head><body><style id="fx147ui"></style><script id="fx147ui-rt"></script></body></html>';
     const p1 = fx.patch(fake); check('patch adds head + body scripts once', /id="fx150head"/.test(p1) && /id="fx150rt"/.test(p1) && /name="fx150safe"/.test(p1));
+    check('the marker says applied and the version reads like a game (1.51, no session id)', /<meta name="fx150safe" content="applied">/.test(p1) && /^\d+\.\d\d$/.test(fx.VERSION) && p1.includes('release:"' + fx.VERSION + '"') && !/\bs1\d\d\b/.test(fx.HEAD + fx.RT.replace(/\/\*[\s\S]*?\*\//g, '')), fx.VERSION);
     let e1 = ''; try { fx.patch(p1) } catch (e) { e1 = e.message } check('patch refuses a second apply', /already applied/.test(e1), e1);
     let e2 = ''; try { fx.patch('<html><head></head><body></body></html>') } catch (e) { e2 = e.message } check('patch asserts its prerequisite (fx147ui)', /fx147ui/.test(e2), e2); }
-  const C = await launch(9354); const world = async () => { await C.ev('toWorld()'); await sleep(500) };
+  const C = await launch(PORT); const world = async () => { await C.ev('toWorld()'); await sleep(500) };
   try {
     /* ---------- A: the pieces are there ---------- */
     await C.load(file, { [K]: mkSave(100, { intro: true, ftue: { done: true } }) }, { ready: '!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function"&&window.HZ150)' });
     await sleep(1500); await world();
-    check('HZerr150, HZsave150, HZ150 exist; release constant', await C.ev('!!(window.HZerr150&&window.HZsave150&&window.HZ150)') === true && await C.ev('HZ150.release') === fx.RELEASE, fx.RELEASE);
+    check('HZerr150, HZsave150, HZ150 exist; release constant', await C.ev('!!(window.HZerr150&&window.HZsave150&&window.HZ150)') === true && await C.ev('HZ150.release') === fx.VERSION, fx.VERSION);
     check('boot: zero errors counted', await C.ev('HZerr150.n') === 0 && !C.exc.length, C.exc.slice(0, 2));
     /* ---------- B: error net ---------- */
     const tcount = () => C.ev('document.querySelectorAll(".toast").length');
@@ -77,7 +79,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
     /* ---------- B7: Ajustes shows version, size and count ---------- */
     await C.ev('save()'); await C.ev('openScreen(renderMenu)'); await sleep(900);
     const row = await C.ev('(()=>{const r=document.getElementById("v150row");return r?r.innerText.replace(/\\s+/g," "):null})()');
-    check('B7 Ajustes row: version, KB, error count', !!row && row.includes(fx.RELEASE) && /KB guardados/.test(row) && /fallos/.test(row) && /errors caught/.test(row), row);
+    check('B7 Ajustes row: «Versión 1.51», save size, and (after errors) a quiet Spanish-first note', !!row && row.includes('Versión ' + fx.VERSION) && /KB guardados/.test(row) && /KB saved/.test(row) && /se recuperó de \d+ fallos/.test(row) && /recovered from \d+ errors/.test(row) && !/\bs1\d\d\b/.test(row), row);
     check('B7b every line in the new rows is >= 12 px', await C.ev('[...document.querySelectorAll("#v150row *, #v150rest *")].filter(e=>e.children.length===0&&e.textContent.trim()).every(e=>parseFloat(getComputedStyle(e).fontSize)>=12)') === true);
     check('B7c the count follows the errors (saved in the save)', /\b(6\d|7\d)\b fallos/.test(row || ''), row);
     await world();
@@ -88,10 +90,10 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
     check('C1b the game started a fresh save', await C.ev('st.xp') === 0 && !C.exc.length, C.exc.slice(0, 1));
     check('C1c no copy to restore, so the player is told by a toast', (await C.ev('[...document.querySelectorAll(".toast")].map(t=>t.innerText).join("|")')).includes('se dañó') || await C.ev('mode') === 'screen');
     /* damaged save and a good copy: the offer screen, reached and answered by pad only */
-    const bakTxt = mkSave(4321);
+    const bakTxt = mkSave(4321, { cash: 1250 });
     await C.load(file, { [K]: '{broken', [K + '.bak']: bakTxt, [K + '.bakday']: '2026-12-11' }, { ready: '!!(window.HZ150&&window.TZdebug&&document.getElementById("view"))' }); await sleep(3500);
     const offer = await C.ev('(()=>{const v=document.getElementById("view");return {mode,txt:v?v.innerText.replace(/\\s+/g," ").slice(0,200):""}})()');
-    check('C2 the offer screen shows (Spanish first, English sub-line)', offer.mode === 'screen' && /Tu partida se dañó/.test(offer.txt) && /Your save was damaged/.test(offer.txt) && /4321 XP/.test(offer.txt), offer.txt.slice(0, 120));
+    check('C2 the offer screen shows (Spanish first, English sub-line)', offer.mode === 'screen' && /Tu partida se dañó/.test(offer.txt) && /Your save was damaged/.test(offer.txt) && /copia del 11 dic\b.*\$1250/.test(offer.txt) && /copy from Dec 11\b.*\$1250/.test(offer.txt) && !/XP/.test(offer.txt), offer.txt.slice(0, 200));
     check('C2b the offer text is >= 12 px', await C.ev('[...document.querySelectorAll("#view *")].filter(e=>e.children.length===0&&e.textContent.trim()).every(e=>parseFloat(getComputedStyle(e).fontSize)>=12)') === true);
     check('C2c a damaged save does not rotate the backup', await C.ev('localStorage.getItem("' + K + '.bak")') === bakTxt);
     await C.press(0); await sleep(3500);
@@ -112,11 +114,14 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' 
     check('C5c a poorer old copy is replaced', JSON.parse(await C.ev('localStorage.getItem("' + K + '.bak")')).xp === 100);
 
     /* ---------- D: the Ajustes restore row, by pad ---------- */
-    await C.load(file, { [K]: mkSave(100, { intro: true, ftue: { done: true } }), [K + '.bak']: mkSave(9000), [K + '.bakday']: '2026-01-01' }, { ready: '!!(window.HZ150&&window.TZdebug&&document.getElementById("view"))' }); await sleep(2000);
+    await C.load(file, { [K]: mkSave(100, { intro: true, ftue: { done: true } }), [K + '.bak']: mkSave(9000, { cash: 880 }), [K + '.bakday']: '2026-01-01' }, { ready: '!!(window.HZ150&&window.TZdebug&&document.getElementById("view"))' }); await sleep(2000);
     await C.ev('toWorld()'); await sleep(500);
     /* the rows exist on Ajustes after Backup; the bak is richer so it was kept */
     await C.ev('openScreen(renderMenu)'); await sleep(900);
-    check('D1 the restore row shows the copy date and XP', (await C.ev('(document.getElementById("v150rest")||{}).innerText||""')).includes('9000 XP'), await C.ev('(document.getElementById("v150rest")||{}).innerText||""'));
+    const rest = await C.ev('(document.getElementById("v150rest")||{}).innerText||""');
+    check('D1 the restore row shows the copy date and pesos, no XP', /Copia del 1 ene\b/.test(rest) && /Copy from Jan 1\b/.test(rest) && rest.includes('$880') && !/XP/.test(rest), rest);
+    const row0 = await C.ev('(()=>{const r=document.getElementById("v150row");return r?r.innerText.replace(/\\s+/g," "):null})()');
+    check('D1b no errors this run: the version row shows no error note', !!row0 && row0.includes('Versión ' + fx.VERSION) && !/fallo|error/i.test(row0), row0);
     /* Reaching the row: the pad's A is a synthetic click on the ringed button, and the ring goes to any visible, enabled button that is not a Back-style one (padrt.js cands/isBack).
        The D-pad walk across the very long Status screen stalls in the headless harness at an older control ("Otro", tipNext) before Backup too, so the walk is not asserted here; eligibility and the two clicks are. */
     await C.ev('openScreen(renderMenu)'); await sleep(900);

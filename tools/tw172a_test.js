@@ -117,7 +117,8 @@ const step = require('./tw172a.js');
       /* L8 night: the Retoño de la Madremonte */
       const r8 = await J(`(async()=>{${W}const out={};const r0=st.cr170.routes.monte_popa;r0.cleared=true;r0.n=5;T.sv().rv=0;T.setHour(20);H.state().S=null;H.route();await w(400);const b=q('[data-cr="fight"][data-k="wild"]');out.btn=b&&b.textContent;b.click();await w(500);
         const S=H.state().S;out.foe=S&&S.foes[0].id;out.flash=(q(".crmsg.tw172a")||{}).textContent||"";
-        for(let n=0;n<3;n++){const F=H.state().S.foes[0];if(F.hp/F.max<=.3||ph()!=="choose"&&ph()!=="resolve")break;await right()}
+        /* wear the foe down but stop before the hit that would win the fight (a Nv 4 partner hits ~1/3 of its Vida per answer) */
+        let dmg=0;for(let n=0;n<3;n++){const F=H.state().S.foes[0];if(F.hp/F.max<=.5||(dmg&&F.hp<=dmg*1.2)||ph()!=="choose"&&ph()!=="resolve")break;const h0=F.hp;await right();dmg=Math.max(dmg,h0-H.state().S.foes[0].hp)}
         q('[data-cr="invitar"]').click();await w(200);const I=H.state().S.invite;out.wrong=(I.opts.find(o=>o.q==="wrong")||{}).t;out.line=I.line.t;const k=I.opts.findIndex(o=>o.q==="natural");q('[data-cr="reply"][data-k="'+k+'"]').click();await w(200);
         out.p=H.state().S.p;H.route();await w(300);out.btn2=(q('[data-cr="fight"][data-k="wild"]')||{}).textContent;out.noche=T.sv().noche===today();T.setHour(12);return JSON.stringify(out)})()`);
       check('L8 night (20:00): the route button reads «Seguir el chapoteo»; the fight is a Caimancito (young Hombre Caimán) with «No des papaya, mijo» and the papaya trap reply; its catch is harder (under 90% even hurt); once a night', /chapoteo/.test(r8.btn) && r8.foe === 'caimancito' && /Caimancito/.test(r8.flash) && /No des papaya/.test(r8.line || '') && /papaya/i.test(r8.wrong) && r8.p < .9 && !/chapoteo/.test(r8.btn2 || '') && r8.noche, r8);

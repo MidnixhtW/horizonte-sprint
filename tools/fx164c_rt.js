@@ -1,4 +1,4 @@
-/* ===== fx164c: learning algorithms, honest and sustainable (see tools/fx164c.js for the anchors that call these helpers).
+/* ===== Learning algorithms.
    One recall target (RET) for every review system; Repaso size grows with the due pile; new Salón items per day shrink when
    lesson reviews pile up; El Parche owns an item only on a later day; Las Tierras lines share the FSRS store. No chance here. ===== */
 (function(){
@@ -27,8 +27,8 @@ window.HZfpAdj164=(s,p)=>{if(!s||!p)return;if(p.fp164==null){p.fp164=s.fp;return
 const BT164=()=>{const p=st.p122||(st.p122={}),t=td164();if(!p.bt164||p.bt164.d!==t)p.bt164={d:t,n:{}};return p.bt164};
 window.HZbossTry164=r=>{const b=BT164();b.n[r]=(b.n[r]||0)+1;try{save()}catch(_){}};
 window.HZbossCap164=r=>{const b=BT164();if((b.n[r]||0)<2)return false;
-  try{toast("🥊 Hoy ya hiciste 2 intentos de rango. Este va de práctica; mañana cuenta otra vez. · Two ranked tries today: this one is practice. Tomorrow it counts again.")}catch(_){}return true};
-/* Las Tierras: coach73 mirrors the shared FSRS card t:<line> (graded once per answer by the fx120 hook) */
+  try{toast("Ya van 2 intentos hoy: este es de práctica. Mañana vuelve a contar. · Two tries today already: this one is practice. Tomorrow it counts again.")}catch(_){}return true};
+/* Las Tierras: the coach mirrors the shared FSRS card t:<line> (graded once per answer) */
 window.HZfs164=function(x,v,g,did){const F=window.HZfsrs120;if(!F||!F.card||!F.grade||!x)return false;try{const k=("t:"+v).slice(0,120);let c=F.card(k);
   if(!did||!c)c=F.grade(k,g===1?1:did?Math.min(3,g):2);if(!c||!c.S)return false;
   x.s=c.S;x.df=c.D;x.t=c.t;if(g===1)x.l=(x.l||0)+1;x.due=g===1?Date.now()+6e4:c.t+Math.round(F.ivl(c.S,RET164)*DAY164);return true}catch(_){return false}};

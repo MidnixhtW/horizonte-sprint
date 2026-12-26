@@ -1,19 +1,10 @@
-/* dz172a_rt (s172 lead decisions, runtime half of tools/dz172a.js). All names end in _172z.
-   1. Crates on the shelves: a new stall «📦 Las cajas de Seño Toña» in La Tienda sells two crates for in-game pesos only.
-      Contents are battle consumables and cosmetics only (never creatures, never learning progress, nothing that moves Nivel or
-      rank). Each card shows what it can bring and the exact odds (60% / 30% / 10%) before you buy, plus its guarantee: after
-      4 commons in a row the next one is uncommon or rare (the counter shows on the card). Opening: one short box animation, then
-      the result; no reels, no near-miss. Pesos only come from play; nothing here costs real money (there is none in the game).
-      Scratch cards and lotteries stay off every shelf (the old shelves already drop them; this stall never sells them).
-   3. Family framing: scenes where señorita Rina or Tía Tachi appear in Cartagena open with one short unvoiced line saying they
-      came to visit from Florida; in «Almuerzo con la familia de Emily» the señor is Don Rafael, the neighbour hosting the lunch.
-      Recorded lines are never changed: only labels and one added caption.
-   Odds are exact and fixed (Math.random against 0.6 / 0.3 / 0.1; window.HZcrate172z.rng can be swapped in tests). No network. */
+/* Seño Toña's crate stall (in-game pesos only; consumables and looks, never creatures or progress) and the family visit captions.
+   Odds are fixed (seeded draw against 0.6 / 0.3 / 0.1). */
 (function(){
 if(window.HZ172zok)return;
 const W_172z=window;
 const esc_172z=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const T_172z=()=>W_172z.HZshop132_test||null;
+const T_172z=()=>W_172z.HZshop132core||W_172z.HZshop132_test||null;
 const save_172z=()=>{try{save()}catch(_){}};
 const toast_172z=t=>{try{toast(t)}catch(_){}};
 
@@ -39,7 +30,7 @@ const STALL_172z="cajas";
 const V_172z={ic:"📦",es:"Las cajas de Seño Toña",en:"Seño Toña's crates",who:"Seño Toña",place:"Bazurto",tab:"Seño Toña",
  sub:["Bazurto · cajas con cosas pa' la pelea y pintas nuevas","Bazurto market · crates with battle supplies and new looks"],
  hi:[["¡Buenas, mi amor! Cada caja dice lo que trae. Mire bien antes de comprar.","Hi, dear! Every crate says what's inside. Look closely before you buy."],
-  ["¡Ajá! Aquí no hay trampa: lo que dice la caja, eso es lo que trae.","No tricks here: what the crate says is what it brings."]],
+  ["¡Ajá! Aquí lo que dice la caja es lo que trae, mi amor.","What the crate says is what it brings, dear."]],
  of:["Mire, hoy las cajas llegaron recién armadas.","Look, the crates came in freshly packed today."],
  ok:["¡Eso, mi amor! Tenga.","That's it, dear! Here you go."],
  re:r=>["Tranquilo, mi amor, se dice: «"+r+"». Tenga.","Easy, dear, that's how you say it. Here you go."],
@@ -49,7 +40,15 @@ const V_172z={ic:"📦",es:"Las cajas de Seño Toña",en:"Seño Toña's crates",
  talk2:["Aquí se paga con lo que uno se gana jugando. Nada más.","Here you pay with what you earn by playing. Nothing else."],
  talk3:["Usted ya es cliente fijo, mi amor. Siga practicando, que se le nota.","You're a regular now, dear. Keep practising, it shows."]};
 function st_172z(){try{const s=st.cr172z=st.cr172z&&typeof st.cr172z==="object"?st.cr172z:{};s.pity=s.pity&&typeof s.pity==="object"?s.pity:{};s.log=Array.isArray(s.log)?s.log:[];s.n=s.n|0;return s}catch(_){return null}}
-const R_172z={rng:()=>Math.random(),res:null};
+const R_172z={rng:null,res:null};
+/* each buy draws from a mulberry32 seeded by today and the crate count; a rng set from outside stays until it is cleared */
+let seeded_172z=null;
+function rr_172z(){if(R_172z.rng)return R_172z.rng;
+  let d="";try{d=today()}catch(_){d=new Date().toISOString().slice(0,10)}
+  let h=2166136261;for(const c of d+":"+(((st_172z()||{}).n|0)+1))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const C=W_172z.CR170core;
+  seeded_172z=C&&C.rng?C.rng(h):(()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296});
+  return R_172z.rng=seeded_172z}
 function cash_172z(){try{return Math.max(0,Math.floor(+st.cash||0))}catch(_){return 0}}
 function item_172z(id){const T=T_172z();return T&&T.S132SH_BY?T.S132SH_BY[id]:null}
 function room_172z(id,n){const T=T_172z(),it=item_172z(id);if(!T||!it)return false;let h=0;try{h=T.s132shHave(id)|0}catch(_){h=0}return h+n<=(it.cap||9)}
@@ -57,7 +56,7 @@ function looksLeft_172z(){const T=T_172z();if(!T)return[];const s=T.s132shS();re
 function optsOf_172z(C,tier){if(tier==="r"){return looksLeft_172z().length?C.r:C.rf.filter(([id,n])=>room_172z(id,n))}
   return C[tier].filter(([id,n])=>room_172z(id,n))}
 /* the roll: one draw against the printed odds; the guarantee only removes «común» (uncommon 30 : rare 10 = 75 % / 25 %) */
-function tier_172z(k){const s=st_172z(),p=(s&&s.pity[k])|0,x=R_172z.rng();
+function tier_172z(k){const s=st_172z(),p=(s&&s.pity[k])|0,x=rr_172z()();
   if(p>=PITY_172z){return x<ODDS_172z.u/(ODDS_172z.u+ODDS_172z.r)?"u":"r"}
   return x<ODDS_172z.c?"c":x<ODDS_172z.c+ODDS_172z.u?"u":"r"}
 function name_172z(id,n){const it=item_172z(id);if(!it)return[id,id];return[(n>1?n+" × ":"")+it.es,(n>1?n+" × ":"")+it.en]}
@@ -65,19 +64,19 @@ function grant_172z(C,tier){const T=T_172z();let t=tier,opts=optsOf_172z(C,t);
   /* full bag: the same tier from the other options, then the tier above (never a lower prize than rolled) */
   if(!opts.length&&t==="c"){t="u";opts=optsOf_172z(C,t)}if(!opts.length&&t!=="r"){t="r";opts=optsOf_172z(C,t)}
   if(!opts.length)return null;
-  const [id,n]=opts[Math.min(opts.length-1,Math.floor(R_172z.rng()*opts.length))];
-  if(id==="look"){const L=looksLeft_172z();const it=L[Math.min(L.length-1,Math.floor(R_172z.rng()*L.length))];T.s132shGrant(it.id);return{tier:t,id:it.id,ic:it.ic,es:it.es,en:it.en,look:1}}
+  const [id,n]=opts[Math.min(opts.length-1,Math.floor(rr_172z()()*opts.length))];
+  if(id==="look"){const L=looksLeft_172z();const it=L[Math.min(L.length-1,Math.floor(rr_172z()()*L.length))];T.s132shGrant(it.id);return{tier:t,id:it.id,ic:it.ic,es:it.es,en:it.en,look:1}}
   for(let i=0;i<n;i++)T.s132shGrant(id);const it=item_172z(id),nm=name_172z(id,n);return{tier:t,id,n,ic:it&&it.ic||"🎁",es:nm[0],en:nm[1]}}
 function buy_172z(k){const C=CR_172z[k],s=st_172z(),T=T_172z();if(!C||!s||!T)return{err:"off"};
   if(cash_172z()<C.pr)return{err:"cash",need:C.pr-cash_172z()};
-  const rolled=tier_172z(k),g=grant_172z(C,rolled);if(!g)return{err:"full"};
+  const rolled=tier_172z(k),g=grant_172z(C,rolled);if(R_172z.rng===seeded_172z)R_172z.rng=null;if(!g)return{err:"full"};
   st.cash=cash_172z()-C.pr;s.n++;s.pity[k]=g.tier==="c"?((s.pity[k]|0)+1):0;s.log.push([k,g.tier,g.id]);if(s.log.length>40)s.log.shift();
   try{const sh=T.s132shS();sh.buy[STALL_172z]=(sh.buy[STALL_172z]|0)+1}catch(_){}
   save_172z();try{updHud()}catch(_){}
   R_172z.res={k,g,t:Date.now()};return{ok:1,g}}
 function pityH_172z(k){const p=((st_172z()||{}).pity||{})[k]|0;
-  return p>=PITY_172z?`<span class="cr172z-pity on">✅ Seguro activo: la próxima es poco común o rara.<span class="en154">Guarantee on: the next one is uncommon or rare.</span></span>`
-   :`<span class="cr172z-pity">🛡️ Tras 4 comunes seguidas, la próxima es poco común o rara · ${p}/4<span class="en154">After 4 commons in a row, the next is uncommon or rare · ${p}/4</span></span>`}
+  return p>=PITY_172z?`<span class="cr172z-pity on">Seguro activo: la próxima es poco común o rara<span class="en154">Guarantee on: the next one is uncommon or rare</span></span>`
+   :`<span class="cr172z-pity">Tras 4 comunes seguidas, la próxima es poco común o rara · ${p}/4<span class="en154">After 4 commons in a row, the next is uncommon or rare · ${p}/4</span></span>`}
 function cardH_172z(k){const C=CR_172z[k],can=cash_172z()>=C.pr;
   const pc=t=>Math.round(ODDS_172z[t]*100)+"%";
   const row=t=>`<span class="cr172z-row"><b>${TIER_172z[t][0][0].toUpperCase()+TIER_172z[t][0].slice(1)} ${pc(t)}</b> ${esc_172z(C.txt[t][0])}</span>`;
@@ -110,7 +109,7 @@ document.addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.
   if(r.err==="cash"){toast_172z("Te faltan $"+r.need+" pa' esa caja. Los pesos salen de jugar. · You need $"+r.need+" more; pesos come from playing.");return}
   if(r.err==="full"){toast_172z("Tu morral está lleno de todo lo que trae esa caja. · Your bag is full of everything that crate brings.");return}
   if(r.err)return;
-  rerender_172z();focus_172z("#cr172zOk")}catch(err){console.warn("cr172z",err)}},true);
+  rerender_172z();focus_172z("#cr172zOk")}catch(_){}},true);
 function install_172z(){const T=T_172z();if(!T||!T.S132SH_V||!T.S132SH_STALLS)return false;
   if(!T.S132SH_V[STALL_172z])T.S132SH_V[STALL_172z]=V_172z;if(!T.S132SH_STALLS.includes(STALL_172z))T.S132SH_STALLS.push(STALL_172z);
   const H=W_172z.HZshop132_ext&&typeof W_172z.HZshop132_ext==="object"?W_172z.HZshop132_ext:(W_172z.HZshop132_ext={});
@@ -128,7 +127,7 @@ function shelfGuard_172z(){try{const v=document.getElementById("view");if(!v)ret
   /* the crate stall has no closer look, wish pin or pages: drop those hints */
   if(v.querySelector(".cr172z-list,.cr172z-res"))v.querySelectorAll(".s132shhint>span").forEach(s=>{if(/mirar de cerca|lo quiero|página/.test(s.textContent||""))s.remove()})}catch(_){}}
 
-/* ================= 3b. Baye is never placed (lead, s172) =================
+/* ================= 3b. Baye is never placed =================
    His rounds leave c_almuerzo, f_dinner, f_sobremesa and f_qurbono, and so does Fredo's «…con mi papá» round in c_almuerzo; the
    scenes get shorter (no filler), pick is clamped so scoring counts only the rounds that are played. */
 const NOBAYE_172z=["c_almuerzo","f_dinner","f_sobremesa","f_qurbono"];
@@ -140,6 +139,9 @@ function novena1_172z(S){if(S&&Array.isArray(S.rounds))S.rounds.forEach(r=>{if(r
 function scenes_172z(){try{const O=(()=>{try{return typeof ORIG!=="undefined"?ORIG:null}catch(_){return null}})();
   for(const k of NOBAYE_172z){noBaye1_172z(k,W_172z.SCN&&SCN[k]);if(O&&O[k])noBaye1_172z(k,O[k])}
   novena1_172z(W_172z.SCN&&SCN.ev_novena);if(O&&O.ev_novena)novena1_172z(O.ev_novena)}catch(_){}}
+/* the build also filters the scenes where they are added to SCN; this run at load (and again on every wire and startScene)
+   catches anything a later step put back */
+scenes_172z();
 /* the ci2 story text is changed at build time (tools/dz172a.js); these parts of ci2.mp3 are jumped over until re-recorded:
    sentence 1 (old text), the removed Baye sentence, sentence 6 (old text). Read by the patched ciStart timeupdate handler. */
 const CI2_172z={skip:[[0,4.86],[8.7,11.4],[18.6,21.76]]};

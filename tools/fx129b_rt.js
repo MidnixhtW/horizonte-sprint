@@ -1,4 +1,4 @@
-/* fx129b runtime (s129): «El barrio vivo» · side content worth walking for. Loaded by tools/fx129b.js before </body>, after fx128w.
+/* «El barrio vivo»: side content worth walking for.
    1. El trueque de Bazurto: an 8-step trading chain (Zelda style) through 7 street people, each a real map NPC (NPCS, held still like the
       buseta stops). Seño Edelmira's fried mojarra → Don Ever's green mango → Seño Petrona's alegría → Wilfrido's horseshoe → Ramiro's
       champeta record → El Rey's porro record → Don Eliécer's sombrero vueltiao → back to Seño Edelmira. Each hand-off is 3 short Spanish
@@ -303,7 +303,7 @@ function openSecret(s){const r=findB(s.id);if(!r)return null;sfxB("cash");
   return openOv({ic:"✨",title:"¡Un secreto del barrio!",sub:"A barrio secret!",pages:[{k:"res",html:h,btns:["guia"]}]})}
 function navB(id){const n=id&&typeof NPCS!=="undefined"?NPCS.find(x=>x.id===id):null;if(!n)return false;
   const go=()=>{try{setNav({npc:id},n.n);if(st.nav){autoWalk=true;try{updHud()}catch(_){}try{navRefresh()}catch(_){}try{autoStep()}catch(_){}
-      try{toast("🧭 Rumbo a "+n.n+" · Heading to "+n.en)}catch(_){}}}catch(e){console.warn("b129 nav",e)}};
+      try{toast("🧭 Rumbo a "+n.n+" · Heading to "+n.en)}catch(_){}}}catch(_){}};
   try{if(typeof mode!=="undefined"&&mode!=="world"){toWorld();setTimeout(go,150)}else go()}catch(_){go()}return true}
 
 /* ---------- 📜 Guía screen ---------- */
@@ -332,7 +332,7 @@ function guiaB(){const b=S(),k=b.step,h0=holding(),nw=nextWho(),own=(()=>{try{re
   const go=q("#b129go");if(go)go.onclick=()=>navB(nextWho());
   const ht=q("#b129hat");if(ht)ht.onclick=()=>{wearHat(!wearing());guiaB()};
   setTimeout(()=>{try{const f=q("#b129go")||q("#b129hat")||q(".b129pg")||bk;if(f)f.focus({preventScroll:true})}catch(_){}},30)}
-function openGuia(){try{openScreen(guiaB)}catch(e){console.warn("b129 guia",e)}}
+function openGuia(){try{openScreen(guiaB)}catch(_){}}
 
 /* ---------- map: traders, sparkles, «!» ---------- */
 function installNpcsB(){if(typeof NPCS==="undefined")return 0;let n=0;
@@ -362,19 +362,19 @@ function arriveB(){if(B129.ov||typeof P==="undefined")return;try{if(mode!=="worl
 /* ---------- wrappers ---------- */
 function installWrapB(){
   if(typeof talkTo==="function"&&!talkTo.__b129){const f=talkTo;talkTo=function(n){if(n&&TRBY[n.id]){try{
-      n.dir={up:"down",down:"up",left:"right",right:"left"}[P.dir]||"down";if(st.nav&&st.nav.npc===n.id)clearNav();openTrader(n.id)}catch(e){console.warn("b129 talk",e)}return}
+      n.dir={up:"down",down:"up",left:"right",right:"left"}[P.dir]||"down";if(st.nav&&st.nav.npc===n.id)clearNav();openTrader(n.id)}catch(_){}return}
     return f.apply(this,arguments)};talkTo.__b129=1}
   if(typeof interact==="function"&&!interact.__b129){const f=interact;interact=function(){if(B129.ov||nowB()<B129.swallow)return;
     try{if(mode==="world"&&!dlgOpen&&!document.getElementById("w128card")){const fc=facing();let sc=null;if(!npcAt(fc.x,fc.y))sc=secAt(fc.x,fc.y);if(!sc)sc=secAt(P.x,P.y);
-      if(sc){openSecret(sc);return}}}catch(e){console.warn("b129 interact",e)}
+      if(sc){openSecret(sc);return}}}catch(_){}
     return f.apply(this,arguments)};interact.__b129=1}
   if(typeof tryMove==="function"&&!tryMove.__b129){const f=tryMove;tryMove=function(){if(B129.ov)return;return f.apply(this,arguments)};tryMove.__b129=1}
   {const m0=window.HZmap112;window.HZmap112=function(cx,camX,camY,s,t,T){if(m0)try{m0.apply(this,arguments)}catch(_){}try{frameB(cx,camX,camY,s,t,T)}catch(_){}}}
-  {const a0=window.HZarr112;window["HZarr112"]=function(){if(a0)try{a0.apply(this,arguments)}catch(_){}try{arriveB()}catch(e){console.warn("b129 arrive",e)}}}
+  {const a0=window.HZarr112;window["HZarr112"]=function(){if(a0)try{a0.apply(this,arguments)}catch(_){}try{arriveB()}catch(_){}}}
   if(typeof renderMenu==="function"&&!renderMenu.__b129){const f=renderMenu;renderMenu=function(){const r=f.apply(this,arguments);try{if(!document.getElementById("b129menu")){
       const h=`<button class="btn wide" id="b129menu">📜 Guía de Cartagena 1985 · secrets and trades <span class="chip small">✨ ${secN()}/${SECB.length}</span></button>`;
       const a=document.getElementById("barBtn")||document.getElementById("lifeBtn");if(a)a.insertAdjacentHTML("afterend",h);else{const s=view.querySelector(".stack");if(s)s.insertAdjacentHTML("beforeend",h)}
-      const bt=document.getElementById("b129menu");if(bt)bt.onclick=openGuia}}catch(e){console.warn("b129 menu",e)}return r};renderMenu.__b129=1}
+      const bt=document.getElementById("b129menu");if(bt)bt.onclick=openGuia}}catch(_){}return r};renderMenu.__b129=1}
   try{addEventListener("keydown",keyB,true)}catch(_){}}
 /* keyboard: the card owns the keys while it is up (arrows move focus, 1-3 pick, Enter confirms, Esc closes); Esc leaves the Guía */
 function keyB(e){const O=B129.ov,k=e.key;
@@ -427,7 +427,7 @@ function registerB(){window.HZparcheMods=window.HZparcheMods||[];if(window.HZpar
   window.HZparcheMods.push({id:"b129",icon:"📜",es:"El barrio vivo",en:"Street trades, 20 secrets and the 1985 guide",rank:0,available:()=>true,
     badge:()=>"✨ "+secN()+"/"+SECB.length,open:openGuia})}
 
-/* ---------- debug: teleport next to a trader or a secret (window.HZbarrio129.debug.tp("t1") / tp("cangrejo") / tp()) ---------- */
+/* ---------- test hooks: tp(id) stands the player next to a trader or a secret ---------- */
 function tpB(target){let tg=null;
   if(target==null){const nw=nextWho();tg=nw?TRBY[nw]:SECB.find(s=>!S().sec[s.id])||null}
   else if(typeof target==="string")tg=TRBY[target]||TRBY["b129_"+target]||SECBY[target]||null;
@@ -443,9 +443,9 @@ function tpB(target){let tg=null;
 
 /* ---------- boot ---------- */
 try{cssB()}catch(_){}
-try{installNpcsB()}catch(e){console.warn("b129 npcs",e)}
-try{installWrapB()}catch(e){console.warn("b129 wrap",e)}
-try{registerB()}catch(e){console.warn("b129 hub",e)}
+try{installNpcsB()}catch(_){}
+try{installWrapB()}catch(_){}
+try{registerB()}catch(_){}
 window.HZbarrio129={state:S,open:openGuia,talk:openTrader,next:nextWho,holding,secrets:()=>({found:secN(),total:SECB.length}),pages:()=>({found:pgN(),total:PGB.length}),
   nav:()=>navB(nextWho()),wearHat,
   debug:{tp:tpB,step:n=>{S().step=Math.max(0,Math.min(NSTEP,n|0));saveB();return S().step},reset:()=>{try{st.b129={}}catch(_){}S();saveB();return S()},

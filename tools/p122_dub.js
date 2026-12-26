@@ -1,4 +1,4 @@
-/* p122_dub (s122, Método Parche): 🎬 Doblaje, shadow-dubbing in a cozy dubbing booth.
+/* 🎬 Doblaje: shadow-dubbing in a dubbing booth.
    The player voices his own character's lines from the action-encounter scenes (HZd108), aloud, with no microphone (self-rated).
    Content: beats whose correct choice has a `say` line, where both the NPC line and that line have recorded clips (VMAP),
    in places the player has finished (HZs108().done[key]).
@@ -10,7 +10,7 @@
    A reel is up to 5 takes (fewer when fewer lines are open) and ends with a recap ("Toma perfecta ×N"). No timers; a miss shows and plays the line again and the take
    still counts toward the reel (same progress). State: st.p122.dub. Test hook: window.HZp122_dub_test. */
 (function(){
-/* s130 Deck pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
+/* Pad layer: the same block sits in every Método Parche module and the first one loaded installs it.
    With a controller (body[data-input=pad]) glyph chips (.p130g) and pad hints (.p130pd) show, keyboard letters (.k) and
    keyboard hints (.p130kb) hide, and X / Y / LB / RB press the visible [data-padx] / [data-pady] / [data-padlb] / [data-padrb]
    control of the open module screen (via the shared pad router hook HZsc77). A and B stay the router's: press / back.
@@ -29,7 +29,7 @@ body[data-input=pad] :is(${R}) .btn.sm{min-width:44px;min-height:44px}`;document
   return false}}catch(_){}})();
 const R5=5,KEYS="abcd";
 const DJ=()=>{st.p122=st.p122||{};const d=st.p122.dub=st.p122.dub||{};d.l=d.l||{};d.reels=d.reels||0;d.perfect=d.perfect||0;return d};
-const djVM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||{}};   /* s122 Dre: VMAP is not a page global; HZvm88 is */
+const djVM=()=>{try{if(typeof VMAP!=="undefined"&&VMAP)return VMAP}catch(_){}return window.HZvm88||{}};   /* VMAP is not a page global; HZvm88 is */
 const djHas=t=>{try{return !!(t&&djVM()[String(t).trim()])}catch(_){return false}};
 const djPlay=lines=>{try{(window.HZplaySeq||(()=>false))(lines.filter(t=>djHas(t)))}catch(_){}};
 const djE=t=>{try{return esc(t)}catch(_){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}};
@@ -104,7 +104,7 @@ function djHome(){djCss();RL=null;const all=djLines(),mem=djMemList(),d=DJ();
    <p style="margin:0" lang="es">Tú le pones la voz a tu personaje. Oyes la escena y dices tu línea en voz alta.</p>
    <div class="small muted hz-nogl">You voice your own character: hear the scene, say your line out loud, rate yourself. No mic, no clock.</div>
    ${all.length?`<div class="opts"><button class="opt" data-djk="0" data-djm="script"><span class="k">A</span><span>📜 Doblaje con guion <span class="small muted hz-nogl">· with the script (${all.length} líneas)</span></span></button>
-     <button class="opt" data-djk="1" data-djm="mem" ${mem.length?"":"disabled"}><span class="k">B</span><span>🧠 Doblaje de memoria <span class="small muted hz-nogl">· ${mem.length?`from memory (${Math.min(R5,mem.length)} listas)`:"unlocks the day after a line's first dub"}</span></span></button></div>`
+     <button class="opt" data-djk="1" data-djm="mem" ${mem.length?"":"disabled"}><span class="k">B</span><span>🧠 Doblaje de memoria <span class="small muted hz-nogl">· ${mem.length?`from memory (${Math.min(R5,mem.length)} listas)`:"opens the day after a line's first dub"}</span></span></button></div>`
    :`<p class="small muted hz-nogl">Termina una escena del barrio (el kiosco, la casa…) y sus líneas llegan a la cabina. · Finish a neighbourhood scene and its lines come to the booth.</p>`}
    ${d.perfect?`<div class="small hz-nogl">🏆 Tomas perfectas: ${d.perfect} · Rollos: ${d.reels}</div>`:""}</div></div>`;
   djWireX();view.querySelectorAll("[data-djm]").forEach(b=>b.onclick=()=>{if(!b.disabled)djStart(b.dataset.djm)});
@@ -120,7 +120,7 @@ function djTake(){djCss();const r=RL;if(!r)return djHome();if(r.t>=r.q.length)re
   const noteHtml=`<div class="dj122-note hz-nogl">🎬 <b>Nota del director:</b> <span lang="es">${djE(note[0])}</span><div class="small muted">${djE(note[1])}</div></div>`;
   const rateHtml=`<div class="small muted hz-nogl">¿Cómo te salió? · How did that take go?</div><div class="opts">${RATE.map(([v,es,en],k)=>`<button class="opt" data-djk="${k}" data-djr="${v}"><span class="k">${"ABC"[k]}</span><span>${es} <span class="small muted hz-nogl">· ${en}</span></span></button>`).join("")}</div>`;
   let body="";
-  if(r.phase==="npc"&&!mem){body=`${npcHtml}<div class="small muted hz-nogl">¿Qué dice tu personaje? · Pick your character's line.</div>
+  if(r.phase==="npc"&&!mem){body=`${npcHtml}<div class="small muted hz-nogl">¿Qué dice tu personaje? · Pick your character's line</div>
      <div class="opts">${r.order.map((k,j)=>`<button class="opt" data-djk="${j}" data-djc="${k}"><span class="k">${"ABCD"[j]}</span><span class="c108">${(window.HZch108||(c=>djE(c.say||c.act)))(x.ch[k])}</span></button>`).join("")}</div>`}
   else if(r.phase==="npc"&&mem){body=`${npcHtml}<div class="lbl">🎙 Tú</div><div class="dj122-hid" aria-label="línea oculta">«· · · · · ·»</div>
      <p class="small hz-nogl" style="margin:0">🧠 <span lang="es">Dila en voz alta, de memoria.</span> <span class="muted">Say your line out loud from memory, then reveal it. No rush.</span></p>
@@ -163,7 +163,7 @@ function djEnd(){djCss();const r=RL;if(!r)return djHome();const d=DJ();
    <div class="win stack" style="text-align:center"><div class="dj122-clap" style="justify-content:center"><b>🎞 ROLLO Nº${d.reels}</b></div>
    <div class="pix" style="font-size:18px">🏆 Toma perfecta ×${p}</div><p style="margin:0" lang="es">${cheer}</p><div class="small muted hz-nogl">${cheerEn} ${n} takes${mem?", all from memory":""}.</div></div>
    <div class="win stack hz-nogl" style="text-align:left"><div class="lbl">🎞 El rollo · The reel</div>${r.res.map((o,k)=>`<div class="row" style="gap:8px;align-items:center"><span>${o.v===2?"✅":o.v===1?"🟡":"💭"}</span><span lang="es" style="flex:1">«${djE(o.line)}»</span><button class="btn sm" data-djp="${k}" aria-label="Oír">🔊</button></div>`).join("")}
-   ${!mem?`<div class="small muted">🧠 Mañana estas líneas se pueden doblar de memoria. · Tomorrow these lines unlock for memory dubbing.</div>`:""}</div>
+   ${!mem?`<div class="small muted">🧠 Mañana estas líneas se pueden doblar de memoria. · Tomorrow these lines open for memory dubbing.</div>`:""}</div>
    <div class="opts"><button class="opt" data-djk="0" id="djagain2"><span class="k">A</span><span>🎬 Otro rollo · Another reel</span></button><button class="opt" data-djk="1" id="djhome"><span class="k">B</span><span>🎙 Cabina · Booth</span></button></div></div>`;
   djWireX();view.querySelectorAll("[data-djp]").forEach(b=>b.onclick=()=>djPlay([r.res[+b.dataset.djp].line]));
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};

@@ -1,4 +1,4 @@
-/* fx169b runtime (s169 overhaul, package b: map and HUD). Loaded by tools/fx169b.js at the end of <body>.
+/* Map and HUD: unlabelled buildings, one place pill, one header, touch pad off on key/pad input, camera lean.
    1  Buildings carry no stamped text: while drawBuilding runs, its name plates, Etapa roof tags and «Se abre en …» banners are not
       painted (fillText / the plate fills are muted on the real 2D context, sign101 is a no-op); the art, the dim on a locked place and
       the Etapa colour strip stay. A locked place gets one small padlock badge instead.
@@ -13,8 +13,8 @@
   const D = document, $i = id => D.getElementById(id);
   const inWorld169b = () => typeof mode !== 'undefined' && mode === 'world';
   const dlgUp169b = () => { try { if (typeof dlgOpen !== 'undefined' && dlgOpen) return true; const d = $i('dlg'); return !!(d && !d.hidden && d.getClientRects().length && getComputedStyle(d).display !== 'none') } catch (_) { return false } };
-  const dbg169b = { hushed: 0, locks: 0, pill: '', pillKind: '', head: '', wraps: 0, cam: [0, 0] };
-  window.HZ169b = dbg169b;
+  const stats169b = { hushed: 0, locks: 0, pill: '', pillKind: '', head: '', wraps: 0, cam: [0, 0] };
+  window.HZ169b = stats169b;
 
   /* ---------- tokens for the canvas (CSS custom properties, with fallbacks) ---------- */
   let tok169b = null, tokT169b = 0;
@@ -36,11 +36,11 @@
   (function () { try { const k = D.createElement('canvas').getContext('2d'); ['rgba(10,14,30,.85)', 'rgba(14,18,34,.85)', 'rgba(14,18,34,.9)', 'rgba(14,18,34,.78)'].forEach(c => { k.fillStyle = '#000'; k.fillStyle = c; PLATE169b.add(k.fillStyle) }) } catch (_) { } })();
   const P2D169b = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
   function hush169b(g) {
-    let tag = false; const noop = function () { dbg169b.hushed++ };
+    let tag = false; const noop = function () { stats169b.hushed++ };
     g.fillText = noop; g.strokeText = noop;
-    g.fillRect = function () { if (PLATE169b.has(this.fillStyle)) { tag = true; dbg169b.hushed++; return } return P2D169b.fillRect.apply(this, arguments) };
+    g.fillRect = function () { if (PLATE169b.has(this.fillStyle)) { tag = true; stats169b.hushed++; return } return P2D169b.fillRect.apply(this, arguments) };
     g.strokeRect = function () { if (tag) { tag = false; return } return P2D169b.strokeRect.apply(this, arguments) };
-    g.fill = function () { if (PLATE169b.has(this.fillStyle)) { dbg169b.hushed++; return } return P2D169b.fill.apply(this, arguments) };
+    g.fill = function () { if (PLATE169b.has(this.fillStyle)) { stats169b.hushed++; return } return P2D169b.fill.apply(this, arguments) };
   }
   function unhush169b(g) { delete g.fillText; delete g.strokeText; delete g.fillRect; delete g.strokeRect; delete g.fill }
   const SIDE169b = ['spire', 'desk', 'motor', 'orderly', 'hangar', 'bunker'];
@@ -54,7 +54,7 @@
     g.beginPath(); g.lineWidth = Math.max(1.5, r * .16); g.strokeStyle = k.ink; g.arc(x, by, bw * .3, Math.PI, 0); g.stroke();
     g.fillStyle = k.ink; P2D169b.fillRect.call(g, Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh));
     g.fillStyle = k.s0; P2D169b.fillRect.call(g, Math.round(x - 1), Math.round(by + bh * .3), 2, Math.max(2, Math.round(bh * .38)));
-    g.restore(); dbg169b.locks++;
+    g.restore(); stats169b.locks++;
   }
   function wrapDB169b() {
     if (typeof drawBuilding !== 'function' || drawBuilding.__169b) return;
@@ -71,7 +71,7 @@
         } catch (_) { }
       }
     };
-    w.__169b = 1; drawBuilding = w; dbg169b.wraps++;
+    w.__169b = 1; drawBuilding = w; stats169b.wraps++;
   }
 
   /* ---------- 7. the camera leans toward the next destination ---------- */
@@ -90,7 +90,7 @@
           if (Math.abs(dx) < vw * 1.5 && Math.abs(dy) < vh * 1.5) { ax = Math.max(-vw * .2, Math.min(vw * .2, dx * .3)); ay = Math.max(-vh * .2, Math.min(vh * .2, dy * .3)) }
         }
       } catch (_) { }
-      OFF169b.x += (ax - OFF169b.x) * .04; OFF169b.y += (ay - OFF169b.y) * .04; dbg169b.cam = [Math.round(OFF169b.x), Math.round(OFF169b.y)];
+      OFF169b.x += (ax - OFF169b.x) * .04; OFF169b.y += (ay - OFF169b.y) * .04; stats169b.cam = [Math.round(OFF169b.x), Math.round(OFF169b.y)];
       let nx = tx + OFF169b.x, ny = ty + OFF169b.y;
       try { if (typeof MW === 'number' && typeof VW === 'number') { nx = Math.max(0, Math.min(MW * T - VW * T, nx)); ny = Math.max(0, Math.min(MH * T - VH * T, ny)) } } catch (_) { }
       return c0.call(this, nx, ny, t);
@@ -113,10 +113,10 @@
     }
     return best && best.r;
   }
-  let pillKey169b = '';
+  let pillKey169b = '', place169b = '';
   function pill169b() {
     const p = pillEl169b(); if (!p) return;
-    const off = () => { if (!p.hidden) p.hidden = true; dbg169b.pill = ''; dbg169b.pillKind = '' };
+    const off = () => { if (!p.hidden) p.hidden = true; place169b = ''; stats169b.pill = ''; stats169b.pillKind = '' };
     if (!inWorld169b() || dlgUp169b() || D.body.classList.contains('hz-screen')) return off();
     let r = nearB169b(), kind = 'near';
     if (!r) { const g = goalB169b(), gr = g && RECT169b.get(g.id); if (gr && performance.now() - gr.t < 400) { r = gr; kind = 'goal' } }
@@ -134,6 +134,9 @@
       p.innerHTML = '<b class="n169b">' + (kind === 'goal' ? '<i class="dot169b"></i>' : '') + (lk ? '<i class="pl169b" aria-hidden="true"></i>' : '') + esc169b(b.n) + (lk && note ? '<span class="st169b"> · ' + esc169b(note) + '</span>' : '') + '</b>'
         + '<span class="en154 e169b">' + esc169b([en && en !== b.n ? en : '', lk ? 'locked for now' : '', kind === 'goal' ? 'next stop' : ''].filter(Boolean).join(' · ')) + '</span>';
     }
+    const place = key + '|' + Math.round(cxp) + '|' + Math.round(top) + '|' + c.clientWidth + '|' + D.body.className + '|' + Math.floor(performance.now() / 500);
+    if (place === place169b && !p.hidden) { stats169b.pill = b.id; stats169b.pillKind = kind; return }
+    place169b = place;
     if (p.hidden) p.hidden = false;
     const pw = p.offsetWidth || 160, ph = p.offsetHeight || 40, sw = (p.parentElement || c).clientWidth;
     const L = Math.max(pw / 2 + 8, Math.min(sw - pw / 2 - 8, cxp));
@@ -141,7 +144,7 @@
     p.style.left = Math.round(L) + 'px'; p.style.top = Math.round(T0) + 'px'; p.classList.toggle('bl169b', below);
     if (!below) { const pr = p.getBoundingClientRect(), hit = ['obj72', 'navloc'].some(id => { const e = $i(id); if (!e || !e.getClientRects().length) return false; const q = e.getBoundingClientRect(); return pr.left < q.right && pr.right > q.left && pr.top < q.bottom && pr.bottom > q.top });
       if (hit) { p.style.top = Math.round(Math.max(8, top + 8)) + 'px'; p.classList.add('bl169b') } }
-    dbg169b.pill = b.id; dbg169b.pillKind = kind;
+    stats169b.pill = b.id; stats169b.pillKind = kind;
   }
 
   /* ---------- 3. the header: Nivel + level name + escalera step ---------- */
@@ -163,7 +166,7 @@
     const L = v.L || Math.ceil((v.n || 1) / 2), nm = v.name ? [v.name, v.nameEn || v.en || ''] : (LVNAME169b[L] || LVNAME169b[1]);
     const sp = stepOf169b();
     const key = v.label + '|' + nm[0] + '|' + (sp ? sp.i + sp.es : '-');
-    if (key === dbg169b.head) return; dbg169b.head = key;
+    if (key === stats169b.head) return; stats169b.head = key;
     h.innerHTML = '<span class="lv169b">' + esc169b(v.label) + '</span><span class="col169b"><b>' + esc169b(nm[0]) + '</b><span class="en154">' + esc169b(nm[1]) + '</span></span>'
       + (sp ? '<span class="sep169b" aria-hidden="true"></span><span class="col169b stp169b"><b>Peldaño ' + (sp.i + 1) + (sp.es ? ' · ' + esc169b(sp.es) : '') + '</b><span class="en154">Step ' + (sp.i + 1) + (sp.en ? ': ' + esc169b(sp.en) : '') + '</span></span>' : '');
     h.setAttribute('aria-label', v.label + ', ' + nm[0] + (sp ? ', peldaño ' + (sp.i + 1) + (sp.es ? ', ' + sp.es : '') : '') + '. Abre La escalera.');
@@ -188,7 +191,7 @@
         const stg = $i('stage'), b = D.body; if (!stg || !cv || !(b.classList.contains('nopad') || b.classList.contains('deckwide')) || typeof VH !== 'number' || !VH) return r;
         const H = parseFloat(cv.style.height) || 0, avail = Math.floor(innerHeight - stg.getBoundingClientRect().top - 10), tile = H / VH;
         if (H > 0 && tile > 0 && avail - H > 4 && avail - H < tile * 1.5) {
-          const k = cv.height / H; cv.style.height = avail + 'px'; cv.height = Math.round(avail * k); VH = Math.ceil(avail / tile); dbg169b.grow = avail - H;
+          const k = cv.height / H; cv.style.height = avail + 'px'; cv.height = Math.round(avail * k); VH = Math.ceil(avail / tile); stats169b.grow = avail - H;
         }
       } catch (_) { }
       return r;

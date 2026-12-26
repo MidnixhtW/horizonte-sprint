@@ -1,5 +1,4 @@
-/* fx126c (2026-12-10, s126): battle, Las Tierras and copy fixes from the s125 UX and game-design reviews.
-   Runs after fx126 (last build step). Exact-string reps with count checks on the built page, then injects tools/fx126c_rt.js.
+/* fx126c: battle, Las Tierras and copy fixes. Runs after fx126. Exact-string reps with count checks on the built page, then injects tools/fx126c_rt.js.
    1. Battle timer: never starts when timers are off; a timeout never counts as a miss (the bar just ends). Insomnio's twist
       no longer sets a 12 s limit (it re-asks misses instead). Twist notes are Spanish-first with an English sub-line.
    2. Las Tierras: every reply deals the same hit, a miss never costs Vida (spoken and written recast instead); replies that are
@@ -76,7 +75,7 @@ function patch(s) {
   rep('msg="QUICK DRAW! "+msg', 'msg="¡RAPIDITO! "+msg');
   rep('msg="COMEBACK! "+msg', 'msg="¡REMONTADA! "+msg');
   rep('b.strikeMsg=msg+" "+dmg+" damage"+(pb?" (+"+pb+" from "+SPECIES[st.partner].n+")":"")+". +"+xp+" XP";',
-    'b.strikeMsg=msg+" "+dmg+" de daño"+(pb?" (+"+pb+" de "+SPECIES[st.partner].n+")":"")+". +"+xp+" XP";');
+    'b.strikeMsg=msg+" "+dmg+" de daño"+(pb?" (+"+pb+" de "+SPECIES[st.partner].n+")":"")+".";');
   rep('setTimeout(()=>popText(b.foe.n+" is ENRAGED!","var(--bad)"),500)', 'setTimeout(()=>popText("¡"+b.foe.n+" se puso furioso!","var(--bad)"),500)');
   /* result screen */
   rep('<h1 class="pix" style="font-size:16px;color:${ko?"var(--bad)":"var(--gold)"}">${esc(title)}</h1>', '<h1 class="pix" style="font-size:16px;color:${ko?"var(--bad)":"var(--gold)"}">${(window.HZtt126||esc)(title)}</h1>');
@@ -127,7 +126,7 @@ function patch(s) {
 
   /* ---------- 2. Las Tierras ---------- */
   rep('function answer(k){const f=F;if(!f||f.locked)return;stopT();f.locked=true;const q=f.q,pk=k>=0?q.opts[k]:null,isP=!!(q.prec&&pk===q.prec),ok=k>=0&&(pk===q.ans||isP);f.pick=k;',
-    '/* fx126c: a reply that is the answer with a piece left off (or added) fits too; a miss gets the same hit plus a recast */\n' +
+    '/* a reply that is the answer with a piece left off (or added) fits too; a miss gets the same hit plus a recast */\n' +
     'function fit126(a,b){const n=x=>String(x||"").toLowerCase().replace(/[¿?¡!.,;:«»"]/g," ").replace(/\\s+/g," ").trim();a=n(a);b=n(b);if(!a||!b)return false;if(a===b)return true;const s=a.length<b.length?a:b,l=a.length<b.length?b:a;return s.split(" ").length>=3&&l.startsWith(s+" ")}\n' +
     'function recast126(f,q){try{if(q.voice)hl72(kw72(q.voice),"ok")}catch(e){}const rc=dur72(q.ans)>0,fb=view.querySelector("#tz-root .tz-fb");\n' +
     '  if(fb&&!fb.querySelector("#tz72x")){const b=document.createElement("button");b.className="btn sm";b.id="tz72x";b.style.marginTop="8px";b.innerHTML=rc?\'🔁 Oír la respuesta <span class="small muted">· hear the reply (X)</span>\':\'🔁 Oír otra vez <span class="small muted">· hear it again (X)</span>\';b.onclick=()=>rc?play72(q.ans):play72(q.voice,slow72());fb.appendChild(b)}\n' +

@@ -1,21 +1,5 @@
-/* fx160a (s146, Dre agent A: walking the barrio to every action-encounter door, the encounters, Conversación, the exam, family talk, Cazapalabras).
-   1. Pad (fx160a_rt.js): B / X / Y pick the option whose face-button chip they match in the action encounters. B used to leave the kiosco mid-beat.
-   2. The world objective card (#obj72, «Día 1 · Parte 1…») no longer sits over the first half second of every encounter screen (it hid the goal line).
-   3. Encounter revisit on a later day ("think first"):
-      a. a beat with no spoken line (the kiosco payment) showed only «💭 Piensa qué le contestas» with nothing to answer: its narration now stays;
-      b. the welcome-back line and its English («Two arepas again…») came right before «¿Cuántas le doy?», yet the pick counted as a cold recall:
-         the first beat after a welcome-back line is logged as "recent";
-      c. that first beat scrolled at Large / Larger text (803 / 895 px, option X off screen): the welcome-back picture row hides at Large and
-         Larger text and the other pictures shrink.
-   4. Conversación (HZsit88): answers picked with the English line on screen count as "help", not "cold" (fx160a_rt.js HZk160a); the reveal
-      («Así suena natural» + Seguir) fit at Larger text (834-873 px, Seguir off screen); «Un tinto en el Centenario» intro, endings and the
-      two footer lines are Spanish first.
-   5. Exam: intro and listening text Spanish first; the pad starts on «▶️ Escuchar».
-   6. «… te enseña» (people teach you first, before a family talk): Spanish labels (dice / Puedes contestar), fits at Larger text (869 px).
-   7. Friends page (Baye and neighbours): two columns, no scrolling (1192 px before).
-   8. Cazapalabras fits at Larger text (826 px, «Tu progreso» off screen).
-   9. Text: Las Bóvedas «wove this woven shoulder bag (mochila)» → «make each…»; the blessing's end says in English what you prayed.
-   Exact-string anchors (each must match exactly once). Refuses to apply twice. Exports patch(s, rt) for the test. Run after fx159b. */
+/* Action encounters, Conversación, the exam, family talks, friends page and Cazapalabras: pad picks, honest recall kinds,
+   Spanish-first text, and layouts that fit 1280x800 at every text size. Runtime: tools/fx160a_rt.js. Refuses to apply twice. */
 const fs = require('fs');
 const path = require('path');
 const MARK = '<meta name="fx160a" content="applied">';
@@ -69,29 +53,29 @@ const SIT0 = [
   ['intro:"Parque del Centenario, your first morning out alone. Buy a tinto from the vendor, and if she talks too fast, ask her to slow down."',
    'intro:"Parque del Centenario, tu primera mañana solo. Cómprale un tinto a la vendedora y, si habla muy rápido, pídele que te hable más despacio. · Your first morning out alone: buy a tinto, and if she talks too fast, ask her to slow down."'],
   ['[["You got a coffee, but she had to guess most of what you meant.","😐"],["Tinto in hand and you know where the bathroom is. Survival mode: on.","🙂"],["Tinto, price, bathroom, and a «que le vaya bien» on the way out. She says she\'ll save you a cup tomorrow.","😄"]]',
-   '[["Te tomaste el tinto, pero ella tuvo que adivinar casi todo lo que querías decir. · You got your tinto, but she had to guess most of what you meant.","😐"],["Tinto en la mano y ya sabes dónde queda el baño. ¡Sobreviviste! · Tinto in hand and you know where the bathroom is. Survival mode: on.","🙂"],["Tinto, precio, baño y un «que le vaya bien» al despedirte. Dice que mañana te guarda un tintico. · Tinto, price, bathroom and a «que le vaya bien» on the way out. She\'ll save you a cup tomorrow.","😄"]]'],
+   '[["Te tomaste el tinto, pero ella tuvo que adivinar casi todo lo que querías decir. · You got your tinto, but she had to guess most of what you meant.","😐"],["Tinto en la mano y ya sabes dónde queda el baño. Ya te defiendes. · Tinto in hand, and you know where the bathroom is. You\'re getting by.","🙂"],["Tinto, precio, baño y un «que le vaya bien» al despedirte. Dice que mañana te guarda un tintico. · Tinto, price, bathroom and a «que le vaya bien» on the way out. She\'ll save you a cup tomorrow.","😄"]]'],
 ];
 const EDITS = [
-  /* 3a, 3b */
+  /* revisit: narration stays, welcome-back beat logs as recent */
   ['${think&&r.phase==="q"?"":`<p class="nar108 hz-nogl">${r.nh}</p>`}', '${think&&r.phase==="q"&&b.say?"":`<p class="nar108 hz-nogl">${r.nh}</p>`}'],
   ['const kind117=r.cold&&ws.some(', 'const kind117=r.cold&&!(r.i===0&&r.mem&&!r.mem.at)&&ws.some('],
-  /* 4 */
+  /* Conversación */
   ['HZbr90.ans("s:"+tn[0],S.lv||1,o[1]===2,"cold",C.opts.length)', 'HZbr90.ans("s:"+tn[0],S.lv||1,o[1]===2,(window.HZk160a?HZk160a():"cold"),C.opts.length)'],
   ['<div class="small muted">They are in your album and come back in review.</div>', '<div class="small muted">Quedan en tu álbum y vuelven en el repaso. · They\'re saved in your album and come back in review.</div>'],
   ['Try again: polite openers and «qué pena con usted» change how people treat you.', 'Inténtalo otra vez: saludar bien y decir «qué pena con usted» cambia cómo te trata la gente. · Try again: polite openers and «qué pena con usted» change how people treat you.'],
   ...SIT0,
-  /* 5 */
+  /* exam */
   ['About 8 minutes, three parts, DELE style: listening, reading and picking how to say it. Pass with 70% overall and at least 50% in each part. You can retake it anytime.',
    'Unos 8 minutos, tres partes, estilo DELE: escuchar, leer y escoger cómo decirlo. Pasas con 70 % en total y al menos 50 % en cada parte. Lo puedes repetir cuando quieras. · About 8 minutes, three parts: listening, reading and picking how to say it. Pass with 70% overall and 50% in each part; retake it anytime.'],
   ['Listen to «${esc(S.t)}». No text this time: just your ears. Play it as many times as you like, then answer.',
    'Escucha «${esc(S.t)}». Esta vez no hay texto: solo tus oídos. Ponlo las veces que quieras y luego contesta. · No text this time: play it as often as you like, then answer.'],
   ['document.getElementById("exNext").onclick=()=>{exStopAll();E.i=1;examRender()};return}', 'document.getElementById("exNext").onclick=()=>{exStopAll();E.i=1;examRender()};try{window.HZexf160a&&HZexf160a()}catch(e){}return}'],
-  /* 6 */
+  /* family talk */
   ['${esc(who)} teaches you first. Listen, say each line out loud, then try it for real.', 'Escucha, repite cada frase en voz alta y luego inténtalo de verdad. · Listen, say each line out loud, then try it for real.'],
   ['${esc(r.who||who)} says:</div>', '${esc(r.who||who)} dice:</div>'],
   ['<b>You can answer:</b>', '<b>Puedes contestar:</b>'],
   ['Think of your answer, then try it for real.</div>', 'Piensa tu respuesta y luego inténtalo de verdad. · Think of your answer, then try it for real.</div>'],
-  /* 9 */
+  /* text */
   ['"nar":"Wayuu women from La Guajira wove this {mochila} by hand.', '"nar":"Wayuu women from La Guajira make each {mochila} by hand.'],
   ['"end":"Everyone answers Amén.', '"end":"You prayed: O Christ God, bless the food and drink of your servants, for You are holy. Everyone answers Amén.'],
 ];

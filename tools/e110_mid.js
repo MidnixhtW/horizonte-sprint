@@ -12,7 +12,7 @@ function finish108(){const r=R108,E=r.E,e=S108();r.phase="end";const first=!e.do
   if(E.bag&&!e.bag.includes(E.bag))e.bag.push(E.bag);
   const rm=x=>{const i=e.bag.indexOf(x);if(i>=0)e.bag.splice(i,1)};if(E.use)rm(E.use);E.beats.forEach(b=>{if(b.has)rm(b.has)});
   r.paid="";if(first&&E.cost){if(e.pesos>=E.cost){e.pesos-=E.cost;r.paid="👛 −"+pesos108(E.cost)+" · quedan "+pesos108(e.pesos)}else r.paid="👛 Emily paga esta vez · Emily pays this one"}
-  r.got=[st.xp>x0?"+"+(st.xp-x0)+" XP":"",st.cash>c0?"+$"+(st.cash-c0):""].filter(Boolean).join(" · ");
+  r.got=[st.cash>c0?"+$"+(st.cash-c0):""].filter(Boolean).join(" · ");
   r.eh=W108(E.end,E.endw);save()}
 function choice108(c){return c.say?`<span class="i108">🗣️</span><span lang="es">«${esc(c.say)}»</span>`:`<span class="i108">${c.ic||"👉"}</span><span lang="es" title="${esc(c.en||"")}">${esc(c.act)}</span>`}
 function wireW108(){view.querySelectorAll("[data-w108]").forEach(x=>x.onclick=()=>{const k=x.dataset.w108;try{tap48(k)}catch(_){}sig108([k],"tap");x.outerHTML=`<span class="w108l" lang="es">${esc(k)}</span> <span class="w108g">(${esc((D108.words[k]||[k])[0])})</span>`})}

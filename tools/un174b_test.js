@@ -3,7 +3,8 @@
    applied once; no chrome emoji left in the menu, the HUD, the objective card, La escalera or the shop tabs; the pixel icons render
    (non-zero size); pad prompts are keycaps (floating chips, «· X», «Toca X», the dialogue's A); only one gold prompt per screen;
    picture emoji in content (dialogue line, quiz option, question, shop item pictures) stay; labels keep their words; pad navigation
-   still moves the ring and opens a door; every screen fits 1280x800 at default / ts1 / ts2.
+   still moves the ring and opens a door; every screen fits 1280x800 at default / ts1 / ts2; C1 counts every emoji glyph or picture
+   emoji still drawn in chrome across the main screens and their pages (target 0).
    Usage: node tools/un174b_test.js [page.html] [port] [shotPrefix]   (default port 9402; shotPrefix e.g. out/un174/b_after_) */
 const fs = require('fs'), path = require('path');
 const un = require('./un174b.js');
@@ -17,7 +18,7 @@ const check = (n, p, info) => { const s = n + (info !== undefined && !p ? ' (' +
   const H = ctx.HZun174b || {};
   const icons = H.icons || {}, map = H.map || {};
   check('U3 every icon is a 16x16 bitmap of # and . only', Object.keys(icons).length >= 40 && Object.values(icons).every(r => r.length === 16 && r.every(x => /^[#.]{16}$/.test(x))), Object.keys(icons).filter(k => !(icons[k].length === 16 && icons[k].every(x => /^[#.]{16}$/.test(x)))));
-  check('U4 every mapped emoji points at a drawn icon (or "" = drop); every tile has an icon', Object.values(map).every(v => v === '' || icons[v]) && Object.values(H.tiles || {}).every(v => icons[v]), ctx.err);
+  check('U4 every mapped emoji points at a drawn icon (or "" = drop); every tile has an icon', Object.values(map).every(v => v === '' || icons[v]) && Object.values(H.mapc || {}).every(v => icons[v]) && Object.values(H.tiles || {}).every(v => icons[v]), ctx.err);
   check('U5 the SVG is crisp, one colour (currentColor), no text', /crispEdges/.test(H.svg ? H.svg('lock') : '') && /fill="currentColor"/.test(H.svg('lock')) && !/<text/.test(H.svg('lock')));
   check('U6 patch refuses a second run', (() => { const h = '<html><head></head><body><span class="hz-b a">A</span></body></html>'; const p = un.patch(h); try { un.patch(p); return false } catch (e) { return /already/.test(e.message) } })());
   const file = process.argv[2] && path.resolve(process.argv[2]);
@@ -43,7 +44,21 @@ const check = (n, p, info) => { const s = n + (info !== undefined && !p ? ' (' +
         out.push(n.nodeValue.trim().slice(0,24)+' @'+(e.id||String(e.className)).slice(0,30))}}return out};
     window.__icons174=(sel)=>[...document.querySelectorAll(sel+' .ico174b')].filter(i=>i.getClientRects().length).map(i=>{const r=i.getBoundingClientRect();return [i.dataset.i,Math.round(r.width),Math.round(r.height)]});
     window.__gold174=()=>[...document.querySelectorAll('.hz-b,kbd.key174b,#obj72 .g72')].filter(k=>{const r=k.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<800&&getComputedStyle(k).display!=='none'}).filter(k=>/230, 180, 80|240, 180, 41|e6b450/.test(getComputedStyle(k).backgroundColor)).length;
-    window.__W=ms=>new Promise(r=>setTimeout(r,ms));true`;
+    window.__W=ms=>new Promise(r=>setTimeout(r,ms));
+    window.__strict174=()=>{const EM=/(?:\\p{Extended_Pictographic}|[\\u2190-\\u21FF\\u2300-\\u23FF\\u25A0-\\u25FF\\u2600-\\u27BF\\u2B00-\\u2BFF])/gu;
+      const H=window.HZun174b||{};const KEEP=(H.KEEP||'.opt,.q,#dlg')+',.kp174b,.gone174b,'+(H.pics||'.s132shic,.s132ptic,.cr172z-ic,.crart');const out=[];
+      const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+      while((n=w.nextNode())){EM.lastIndex=0;if(!EM.test(n.nodeValue))continue;const e=n.parentElement;if(!e||e.closest(KEEP))continue;
+        const rc=e.getBoundingClientRect();if(!rc.width||!rc.height||rc.bottom<0||rc.top>800)continue;let hid=false;
+        for(let x=e;x;x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0'){hid=true;break}}if(hid)continue;
+        const ce=getComputedStyle(e);if(ce.color==='rgba(0, 0, 0, 0)'||ce.fontSize==='0px')continue;
+        const s164=e.closest('#sr164 .st164.ok164');if(s164&&getComputedStyle(s164,'::first-letter').fontSize==='0px')continue;
+        out.push([...n.nodeValue.matchAll(EM)].map(x=>x[0]).join('')+' '+n.nodeValue.trim().slice(0,22)+' @'+(e.id||String(e.className)).slice(0,24))}
+      /* picture-emoji spans (pics76 .em76: the glyph is transparent, a colour picture is drawn) used as icons in chrome count too */
+      for(const e of document.querySelectorAll(H.ROOT||'#view')){for(const i of e.querySelectorAll('i.em76')){if(i.closest(KEEP))continue;const rc=i.getBoundingClientRect();if(!rc.width||!rc.height||rc.bottom<0||rc.top>800)continue;
+        let hid=false;for(let x=i;x;x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0'){hid=true;break}}if(hid)continue;
+        const p=i.parentElement;out.push('pic '+(i.textContent||'').trim()+' @'+(p&&(p.id||String(p.className))||'').slice(0,24)+' «'+((p&&p.textContent)||'').trim().slice(0,24)+'»')}}
+      return [...new Set(out)]};true`;
   try {
     await C.load(file, {}, { ready: 'document.readyState==="complete"&&!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function")' }).catch(async e => { for (let i = 0; i < 300; i++) { await sleep(1000); if (await E('!!(window.HZ81ok&&window.TZdebug&&document.getElementById("view")&&typeof toWorld==="function")') === true) return } throw e });
     await sleep(1500); await E(LEFT);
@@ -79,17 +94,20 @@ const check = (n, p, info) => { const s = n + (info !== undefined && !p ? ' (' +
       nxt:(()=>{const b=document.querySelector('#view .btn.gold.c164');return b?{t:b.textContent,k:[...b.querySelectorAll('kbd.key174b')].map(k=>k.textContent)}:null})(),gold:__gold174(),fit:${FIT},inp:document.body.dataset.input})`);
     if (applied) {
       check('M1 menu: no chrome emoji or glyph left (✓ ★ ▶ ◀ …)', m.left.length === 0, { left: m.left, hot: await E(`[...document.querySelectorAll('#view [data-hot174b]')].map(e=>e.tagName+'.'+e.className).slice(0,4).join('|')`) });
-      check('M2 menu: pixel icons render (non-zero, 16 or 32 px) and the 8 door tiles carry an icon instead of a letter badge', m.ic.length >= 10 && m.ic.every(i => (i[1] === 16 || i[1] === 32) && i[1] === i[2]) && m.tiles.length === 8 && m.tiles.every(t => t[2] === 32) && m.before.length === 0, m);
+      /* 10 doors: the 8 originals, then Islas and Criaturas */
+      check('M2 menu: pixel icons render (non-zero, 16 or 32 px) and the 10 door tiles carry an icon instead of a letter badge', m.ic.length >= 10 && m.ic.every(i => (i[1] === 16 || i[1] === 32) && i[1] === i[2]) && m.tiles.length === 10 && /^Islas/.test(m.tiles[8][0]) && /^Criaturas/.test(m.tiles[9][0]) && m.tiles.every(t => t[2] === 32) && m.before.length === 0, m);
       check('M3 pad chips are keycaps (square-ish, radius 4, 18-20 px), the floating A is the one gold prompt', m.inp !== 'pad' || (m.chips.length >= 2 && m.chips.every(c => c[1] && c[2] >= 18 && c[2] <= 22 && c[3] === '4px') && m.gold === 1), m);
       check('M4 «Siguiente paso · X»: the X is a keycap and the label keeps its words', !m.nxt || (m.nxt.k.includes('X') && /Siguiente paso/.test(m.nxt.t) && /X/.test(m.nxt.t)), m.nxt);
     }
     const idle = await J(`(async()=>{const e0=HZun174b.edits;await __W(3000);return JSON.stringify({d:HZun174b.edits-e0,hot:document.querySelectorAll('[data-hot174b]').length,strip:typeof window.strip164e1==='function'&&!!window.strip164e1.u174b})})()`);
     if (applied) check('M6 no tug-of-war: an idle menu makes almost no edits in 3 s (no re-render loop)', idle.d <= 6, idle);
-    /* pad navigation in the menu: the ring moves and A opens a door */
-    const pn = await J(`(async()=>{const f0=document.querySelector('.hz-pf');await __press(15,150);await __W(400);const f1=document.querySelector('.hz-pf');
+    /* pad navigation in the menu: the ring moves and A opens a door. The ring starts on the full-width «Siguiente paso» card, which
+       has nothing to its right (the ring stays there by design), so the move is Down, onto the door row */
+    const pn = await J(`(async()=>{const f0=document.querySelector('.hz-pf');await __press(13,150);await __W(400);const f1=document.querySelector('.hz-pf');
       const h0=(document.querySelector('#view h1:not([hidden])')||{}).textContent,m0=mode;await __press(0,150);await __W(1500);
       const h1=[...document.querySelectorAll('#view h1')].filter(x=>x.getClientRects().length).map(x=>x.textContent).join('|');const opened=mode!==m0||h1!==h0;
-      return JSON.stringify({moved:!!f1&&f1!==f0,opened})})()`);
+      const ds=e=>e?(e.textContent||'').trim().slice(0,14)+'@'+String(e.className).slice(0,30):null;
+      return JSON.stringify({moved:!!f1&&f1!==f0,opened,f0:ds(f0),f1:ds(f1)})})()`);
     if (applied) check('M5 pad navigation still works: the ring moves on the d-pad, a door opens', pn.moved && pn.opened, pn);
     /* a quiz option and a question with picture emoji (content) stay as they are */
     const q = await J(`(async()=>{const v=document.getElementById('view');const d=document.createElement('div');d.innerHTML='<div class="q" id="q174t">¿Qué ves? ⭐ 🔒</div><button class="opt" id="o174t">🎧 audífonos</button><div class="small" id="c174t">🔒 Nivel 4 · Menú (X)</div>';v.appendChild(d);await __W(400);
@@ -118,6 +136,30 @@ const check = (n, p, info) => { const s = n + (info !== undefined && !p ? ' (' +
     await shot('team');
     const tm = await J(`JSON.stringify({left:__left174('#view'),ic:__icons174('#view'),keys:[...document.querySelectorAll('#view kbd.key174b')].map(k=>k.textContent),fit:${FIT}})`);
     if (applied) check('T1 team screen: no chrome emoji left (rarity stars are icons)', tm.left.length === 0, tm);
+    /* C1: every emoji glyph still drawn as an emoji in chrome, on the main screens and their pages (target 0). Counted strictly: any
+       pictograph or symbol glyph, mapped or not. Left out on purpose: content (dialogue, quiz options and questions, Spanish lines, picture
+       cues, the battle arena), creature art, and the item pictures on shop / workshop / crate cards (each item's own picture). */
+    if (applied) {
+      const seen = {}, cnt = { screens: 0 };
+      const grab = async k => { await sleep(350); const r = await J('JSON.stringify(__strict174())'); cnt.screens++; if (Array.isArray(r) && r.length) seen[k] = r };
+      const pages = async k => { for (let p = 1; p < 7; p++) { const mv = await E(`(()=>{const b=[...document.querySelectorAll('#view button,#view .btn')].filter(x=>x.getClientRects().length&&!x.disabled&&/^\\s*RB\\b/.test(x.textContent.replace(/[^\\x20-\\x7e]/g,' ').trim()));if(!b.length)return false;b[b.length-1].click();return true})()`); if (!mv) break; await sleep(800); await grab(k + '/p' + p) } };
+      const door = async i => { await E(`try{toWorld()}catch(_){}`); await sleep(400); await E(`document.getElementById('menuBtn').click()`); await sleep(1500); await E(`(()=>{const b=[...document.querySelectorAll('#view .btn.t164')][${i}];b&&b.click()})()`); await sleep(1500) };
+      const sub = async t => E(`(()=>{const b=[...document.querySelectorAll('#view button,#view .btn')].filter(x=>x.getClientRects().length).find(x=>x.textContent.indexOf(${JSON.stringify(t)})>=0);if(!b)return false;b.click();return true})()`);
+      await E(`try{toWorld()}catch(_){}`); await sleep(400); await grab('hud');
+      await E(`document.getElementById('menuBtn').click()`); await sleep(1800); await grab('menu');
+      const tiles = await J(`JSON.stringify([...document.querySelectorAll('#view .btn.t164')].map(b=>b.textContent.trim().slice(0,14)))`);
+      for (let i = 0; i < tiles.length; i++) { await door(i); await grab(tiles[i]); await pages(tiles[i]) }
+      for (const [i, t] of [[2, 'Libreta'], [2, 'Oído costeño'], [3, 'El taller'], [3, 'Casillero'], [0, 'El Parche'], [0, 'Mandados']]) { const ti = tiles.findIndex(x => x.indexOf(['Hoy', 'Mapa', 'Mis palabras', 'Mochila'][i]) === 0); if (ti < 0) continue; await door(ti); if (await sub(t)) { await sleep(1600); await grab(tiles[ti] + '>' + t); await pages(tiles[ti] + '>' + t) } for (let d = 0; d < 5 && await E('typeof dlgOpen!=="undefined"&&dlgOpen'); d++) { await E('__press(1,200)'); await sleep(500) } }
+      await E(`try{toWorld()}catch(_){}`); await sleep(400); await E('HZescalera()'); await sleep(1500); await grab('escalera');
+      const nst = await E('HZshop132_test.S132SH_STALLS.length');
+      for (let s = 0; s < nst; s++) { await E(`try{toWorld()}catch(_){}`); await sleep(300); await E(`(()=>{const T=HZshop132_test;T.S132SH.stall=T.S132SH_STALLS[${s}];openScreen(T.s132shStallView)})()`); await sleep(1200); await grab('shop' + s) }
+      for (const [k, js] of [['team', 'HZcr170.team()'], ['dex', 'HZcr170.dex()'], ['route', 'HZcr170.route()'], ['fight', 'HZcr170.fight("wild")']]) { await E(`try{toWorld()}catch(_){}`); await sleep(400); await E(`try{${js}}catch(_){}`); await sleep(1600); await grab(k) }
+      await E(`(()=>{const b=document.querySelector('[data-cr="frase"]');b&&b.click()})()`); await sleep(900); await grab('fight question');
+      for (let d = 0; d < 3; d++) { await E('__press(1,200)'); await sleep(500) }
+      await E(`try{toWorld()}catch(_){}`); await sleep(600);
+      const left = Object.entries(seen);
+      check(`C1 chrome emoji glyphs left on ${cnt.screens} screens (menu, every door and its pages, Libreta, Oído costeño, El taller, Casillero, El Parche, Mandados, La escalera, every shop stall, team, Barriodex, route, a fight): 0 (kept on purpose: shop/workshop/crate item pictures, creature art, content)`, left.length === 0, Object.fromEntries(left));
+    }
     /* fits at default / ts1 / ts2 */
     const screens = { menu: `document.getElementById('menuBtn').click()`, escalera: `HZescalera()`, shop: `(()=>{const T=HZshop132_test;T.S132SH.stall=T.S132SH_STALLS[0];openScreen(T.s132shStallView)})()`, team: `HZcr170.team()` };
     for (const c of ['', 'ts1', 'ts2']) {
