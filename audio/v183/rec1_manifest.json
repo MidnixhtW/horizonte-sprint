@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "VB035",
+  "text": "¡A la orden! ¿Qué le provoca?",
+  "file": "audio/v183/W183_1_01.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El de la tienda",
+  "where": "Creature fight question (Spanish-first slab «El de la tienda dice:»)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB036",
+  "text": "¡A la orden! Mangos, aguacates, bananos…",
+  "file": "audio/v183/W183_1_02.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El vendedor",
+  "where": "Creature fight question (Spanish-first slab «El vendedor dice:»)",
+  "chars": 40,
+  "status": "ok"
+ },
+ {
+  "id": "VB040",
+  "text": "Siga derecho dos cuadras y ahí voltee a la derecha.",
+  "file": "audio/v183/W183_1_03.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Un señor",
+  "where": "Creature fight question (Spanish-first slab «Un señor dice:»)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB048",
+  "text": "El baño queda a la derecha.",
+  "file": "audio/v183/W183_1_04.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El mesero",
+  "where": "Creature fight question (Spanish-first slab «El mesero dice:»)",
+  "chars": 27,
+  "status": "ok"
+ },
+ {
+  "id": "VB055",
+  "text": "¿Pa' dónde va?",
+  "file": "audio/v183/W183_1_05.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El taxista",
+  "where": "Creature fight question (Spanish-first slab «El taxista dice:»)",
+  "chars": 14,
+  "status": "ok"
+ },
+ {
+  "id": "VB061",
+  "text": "Rápido, que tengo afán.",
+  "file": "audio/v183/W183_1_06.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El taxista",
+  "where": "Creature fight question (Spanish-first slab «El taxista dice:»)",
+  "chars": 23,
+  "status": "ok"
+ },
+ {
+  "id": "VB261",
+  "text": "¡Erda, se fue la luz! ¿Y ahora?",
+  "file": "audio/v183/W183_1_07.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "neighbour (man)",
+  "where": "Twist «luz» (q) in a creature fight",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB262",
+  "text": "¡Volvió la luz y el rival quedó encandilado!",
+  "file": "audio/v183/W183_1_08.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "neighbour (man)",
+  "where": "Twist «luz» (win) in a creature fight",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB263",
+  "text": "¡Sin luz no hay aire, mi llave!",
+  "file": "audio/v183/W183_1_09.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "neighbour (man)",
+  "where": "Twist «luz» (miss) in a creature fight",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB265",
+  "text": "¡Eso, a gozar!",
+  "file": "audio/v183/W183_1_10.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "picotero (picó DJ)",
+  "where": "Twist «pico» (win) in a creature fight",
+  "chars": 14,
+  "status": "ok"
+ },
+ {
+  "id": "VB270",
+  "text": "¡Buenas! Vea, hágame un favorcito: ¿cómo llego a la Ciudad Amurallada?",
+  "file": "audio/v183/W183_1_11.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Paisa tourist",
+  "where": "Visitor «paisa» (line)",
+  "chars": 70,
+  "status": "ok"
+ },
+ {
+  "id": "VB271",
+  "text": "¡Ay, tan querido! Mil gracias, pues.",
+  "file": "audio/v183/W183_1_12.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Paisa tourist",
+  "where": "Visitor «paisa» (win)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB272",
+  "text": "¿Cómo así? No le entendí. Bueno, chao, pues.",
+  "file": "audio/v183/W183_1_13.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Paisa tourist",
+  "where": "Visitor «paisa» (miss)",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB320",
+  "text": "¡Tinto, tinto, tintico!",
+  "file": "audio/v183/W183_1_14.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Tintero",
+  "where": "World map NPC talk (NPCS id ct_tintero)",
+  "chars": 23,
+  "status": "ok"
+ },
+ {
+  "id": "VB321",
+  "text": "¡Moto, moto! Te llevo a donde sea.",
+  "file": "audio/v183/W183_1_15.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Mototaxista",
+  "where": "World map NPC talk (NPCS id ct_moto)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB322",
+  "text": "¡Agua de coco, bien fría!",
+  "file": "audio/v183/W183_1_16.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Vendedor de coco",
+  "where": "World map NPC talk (NPCS id ct_coco)",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB323",
+  "text": "¿Tour por la ciudad? ¡El mejor precio!",
+  "file": "audio/v183/W183_1_17.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Guía turístico",
+  "where": "World map NPC talk (NPCS id ct_guia)",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB324",
+  "text": "Pinto la historia del barrio en las paredes.",
+  "file": "audio/v183/W183_1_18.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Muralista",
+  "where": "World map NPC talk (NPCS id ct_muralista)",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB325",
+  "text": "El mar está bravo hoy, pero se pescó bien.",
+  "file": "audio/v183/W183_1_19.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Pescador",
+  "where": "World map NPC talk (NPCS id ct_pescador)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB326",
+  "text": "¡Vueltiao original de Tuchín!",
+  "file": "audio/v183/W183_1_20.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Vendedor de sombreros",
+  "where": "World map NPC talk (NPCS id ct_sombrerero)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB327",
+  "text": "¡Suena el picó, mi llave!",
+  "file": "audio/v183/W183_1_21.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Músico de champeta",
+  "where": "World map NPC talk (NPCS id ct_champeta)",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB329",
+  "text": "¡Centro, Bazurto, Manga! ¡Súbase, que hay puesto!",
+  "file": "audio/v183/W183_1_22.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ayudante de buseta · Barrio",
+  "where": "World map NPC talk (NPCS id st98_0)",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB330",
+  "text": "¡Lancha, lancha! ¡Ya salimos!",
+  "file": "audio/v183/W183_1_23.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Lanchero · Manga",
+  "where": "World map NPC talk (NPCS id st98_7)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB334",
+  "text": "¡Embolada, embolada! ¿Le embolo los zapatos, mi llave?",
+  "file": "audio/v183/W183_1_24.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wilfrido",
+  "where": "World map NPC talk (NPCS id b129_t4)",
+  "chars": 54,
+  "status": "ok"
+ },
+ {
+  "id": "VB335",
+  "text": "¡Paseo en coche por la Ciudad Amurallada! Lucero y yo lo llevamos.",
+  "file": "audio/v183/W183_1_25.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ramiro",
+  "where": "World map NPC talk (NPCS id b129_t5)",
+  "chars": 66,
+  "status": "ok"
+ },
+ {
+  "id": "VB336",
+  "text": "¡Esta noche hay verbena, mi gente! El picó está listo.",
+  "file": "audio/v183/W183_1_26.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El Rey",
+  "where": "World map NPC talk (NPCS id b129_t6)",
+  "chars": 54,
+  "status": "ok"
+ },
+ {
+  "id": "VB338",
+  "text": "¡Epa! Arrímate al picó, que aquí se oye cómo hablamos en la Costa.",
+  "file": "audio/v183/W183_1_27.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wílmer, el del picó",
+  "where": "World map NPC talk (NPCS id e2_pico164)",
+  "chars": 66,
+  "status": "ok"
+ },
+ {
+  "id": "VB388",
+  "text": "¿Eso es pa' ti o es un encargo, mi llave?",
+  "file": "audio/v183/W183_1_28.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison asks «¿es un encargo?»",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB394",
+  "text": "¿Viste mi bafle nuevo? Ya casi completo el picó.",
+  "file": "audio/v183/W183_1_29.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison Cliente fijo 2 talk (y_pico)",
+  "chars": 48,
+  "status": "ok"
+ },
+ {
+  "id": "VB395",
+  "text": "El sábado hay verbena en el barrio. ¿Vas a ir?",
+  "file": "audio/v183/W183_1_30.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison Cliente fijo 3 talk (y_fiesta)",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB400",
+  "text": "avioncito",
+  "file": "audio/v183/W183_1_31.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · la ñapa (Yeison)",
+  "chars": 9,
+  "status": "ok"
+ },
+ {
+  "id": "VB426",
+  "text": "¿Qué más, mi llave? Mira lo que me llegó.",
+  "file": "audio/v183/W183_1_32.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (hi)",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB427",
+  "text": "Eso te queda bacano, ¿oíste?",
+  "file": "audio/v183/W183_1_33.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (hi)",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB428",
+  "text": "Mira la oferta de hoy, mi llave. Está regalada.",
+  "file": "audio/v183/W183_1_34.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (of)",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB429",
+  "text": "¡Bacano, mi llave! Toma.",
+  "file": "audio/v183/W183_1_35.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (ok)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB430",
+  "text": "Algún día voy a tener mi propio picó, el más grande de Getsemaní. ¡Vas a ver!",
+  "file": "audio/v183/W183_1_36.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 77,
+  "status": "ok"
+ },
+ {
+  "id": "VB431",
+  "text": "Un picó es un equipo de sonido gigante, pintado a mano. En las fiestas suena hasta el amanecer.",
+  "file": "audio/v183/W183_1_37.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 95,
+  "status": "ok"
+ },
+ {
+  "id": "VB432",
+  "text": "Esta gorra la traje de Barranquilla, pero no le digas a nadie que soy del Junior.",
+  "file": "audio/v183/W183_1_38.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 81,
+  "status": "ok"
+ },
+ {
+  "id": "VB433",
+  "text": "¿Bailas champeta? Tranquilo, yo te enseño. Es fácil: suelta la cadera.",
+  "file": "audio/v183/W183_1_39.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 70,
+  "status": "ok"
+ },
+ {
+  "id": "VB434",
+  "text": "Aquí en la Torre del Reloj pasa todo el mundo: turistas, vendedores, enamorados…",
+  "file": "audio/v183/W183_1_40.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 80,
+  "status": "ok"
+ },
+ {
+  "id": "VB435",
+  "text": "Con lo que venda hoy, ya casi completo pa' un bafle. ¡Poquito a poquito!",
+  "file": "audio/v183/W183_1_41.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk)",
+  "chars": 72,
+  "status": "ok"
+ },
+ {
+  "id": "VB436",
+  "text": "Eres mi cliente número uno, mi llave. Te voy a mandar un saludo desde mi picó.",
+  "file": "audio/v183/W183_1_42.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk2)",
+  "chars": 78,
+  "status": "ok"
+ },
+ {
+  "id": "VB437",
+  "text": "Oye, cuando tenga el picó, tú vas a ser el primero en la fiesta. ¡De una!",
+  "file": "audio/v183/W183_1_43.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (talk3)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB438",
+  "text": "¡Tienes las tres calcomanías de El Gran Getsemaní! Eres más picotero que yo, mi llave.",
+  "file": "audio/v183/W183_1_44.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Yeison",
+  "where": "La Tienda · Yeison (heart)",
+  "chars": 86,
+  "status": "ok"
+ },
+ {
+  "id": "VB509",
+  "text": "¡Una alegría de Seño Petrona! ¡Qué nota, hermano!",
+  "file": "audio/v183/W183_1_45.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wilfrido",
+  "where": "El trueque de Bazurto step 4 line 0",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB510",
+  "text": "Mira lo que encontré: una herradura. Es de Lucero, el caballo de Ramiro el cochero.",
+  "file": "audio/v183/W183_1_46.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wilfrido",
+  "where": "El trueque de Bazurto step 4 line 1",
+  "chars": 83,
+  "status": "ok"
+ },
+ {
+  "id": "VB511",
+  "text": "Y llévate esta hoja vieja que tenía en el cajón. Ramiro está en la Plaza de la Aduana.",
+  "file": "audio/v183/W183_1_47.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wilfrido",
+  "where": "El trueque de Bazurto step 4 line 2",
+  "chars": 86,
+  "status": "ok"
+ },
+ {
+  "id": "VB512",
+  "text": "¿Sabes dónde queda la Plaza de la Aduana?",
+  "file": "audio/v183/W183_1_48.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Wilfrido",
+  "where": "El trueque de Bazurto step 4 ask",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB513",
+  "text": "¡La herradura de Lucero! Hombe, gracias. Sin ella no camina.",
+  "file": "audio/v183/W183_1_49.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ramiro",
+  "where": "El trueque de Bazurto step 5 line 0",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB514",
+  "text": "Te la cambio por esta placa de champeta. Alguien la dejó en el coche.",
+  "file": "audio/v183/W183_1_50.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ramiro",
+  "where": "El trueque de Bazurto step 5 line 1",
+  "chars": 69,
+  "status": "ok"
+ },
+ {
+  "id": "VB515",
+  "text": "Llévasela a El Rey, el del picó. Ah, y toma esta hoja: estaba debajo del asiento.",
+  "file": "audio/v183/W183_1_51.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ramiro",
+  "where": "El trueque de Bazurto step 5 line 2",
+  "chars": 81,
+  "status": "ok"
+ },
+ {
+  "id": "VB516",
+  "text": "¿Damos una vuelta en coche?",
+  "file": "audio/v183/W183_1_52.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Ramiro",
+  "where": "El trueque de Bazurto step 5 ask",
+  "chars": 27,
+  "status": "ok"
+ },
+ {
+  "id": "VB517",
+  "text": "¡Eche, una placa de champeta vieja! ¡Esto es oro, mi llave!",
+  "file": "audio/v183/W183_1_53.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El Rey",
+  "where": "El trueque de Bazurto step 6 line 0",
+  "chars": 59,
+  "status": "ok"
+ },
+ {
+  "id": "VB518",
+  "text": "Te la cambio por esta placa de porro. Aquí nadie me la pide.",
+  "file": "audio/v183/W183_1_54.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El Rey",
+  "where": "El trueque de Bazurto step 6 line 1",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB519",
+  "text": "Don Eliécer, el artesano de Tuchín, sí es porrero. Está en Las Bóvedas.",
+  "file": "audio/v183/W183_1_55.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El Rey",
+  "where": "El trueque de Bazurto step 6 line 2",
+  "chars": 71,
+  "status": "ok"
+ },
+ {
+  "id": "VB520",
+  "text": "¿Cómo suena el picó?",
+  "file": "audio/v183/W183_1_56.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "El Rey",
+  "where": "El trueque de Bazurto step 6 ask",
+  "chars": 20,
+  "status": "ok"
+ },
+ {
+  "id": "VB529",
+  "text": "¡Rápido, que voy de afán!",
+  "file": "audio/v183/W183_1_57.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Las Tierras street foe (trait «afan»)",
+  "where": "Las Tierras encounter trait line",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB530",
+  "text": "¡Aquí con la bulla del mercado!",
+  "file": "audio/v183/W183_1_58.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Las Tierras street foe (trait «ruido»)",
+  "where": "Las Tierras encounter trait line",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB531",
+  "text": "Yo repito lo que ya te dije, ¿oíste?",
+  "file": "audio/v183/W183_1_59.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Las Tierras street foe (trait «eco»)",
+  "where": "Las Tierras encounter trait line",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB532",
+  "text": "¡Somos dos, mi llave!",
+  "file": "audio/v183/W183_1_60.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Las Tierras street foe (trait «doble»)",
+  "where": "Las Tierras encounter trait line",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB533",
+  "text": "¿Pa' dónde va, mi llave? Ya salimos.",
+  "file": "audio/v183/W183_1_61.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "speaker": "Lanchero",
+  "where": "Lancha stop (ASK98.lan)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB023",
+  "text": "¡Ay, mijo! Está flaquito. ¿Ya comió?",
+  "file": "audio/v183/W183_1_62.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "World map NPC talk (NPCS id lee)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB024",
+  "text": "En esta familia primero se come y después se habla. Y se habla tres horas.",
+  "file": "audio/v183/W183_1_63.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "World map NPC talk (NPCS id lee)",
+  "chars": 74,
+  "status": "ok"
+ },
+ {
+  "id": "VB133",
+  "text": "¡Ay, mijo! Ven acá, que yo te curo.",
+  "file": "audio/v183/W183_1_64.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza perk bark in fights (tachi)",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB151",
+  "text": "¡Cocadas del Portal! Ay, no, me vas a engordar. ¡Gracias, mijo!",
+  "file": "audio/v183/W183_1_65.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza gift reaction (tachi, love)",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB152",
+  "text": "¡Ay, qué bello! Gracias, mijo.",
+  "file": "audio/v183/W183_1_66.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza gift reaction (tachi, like)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB153",
+  "text": "¿Y esto? Bueno, gracias, mijo.",
+  "file": "audio/v183/W183_1_67.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza gift reaction (tachi, meh)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB159",
+  "text": "Mi abanico de los quince. Para que no te mueras del calor.",
+  "file": "audio/v183/W183_1_68.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza keepsake (El abanico de Tía Tachi)",
+  "chars": 58,
+  "status": "ok"
+ },
+ {
+  "id": "VB165",
+  "text": "¡Ay, qué rico! Ven, dame un abrazo bien apretado.",
+  "file": "audio/v183/W183_1_69.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza dish (arroz con coco y pescado frito)",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB196",
+  "text": "¡Ven acá, ven acá! ¿Ya te contaron lo de la vecina?",
+  "file": "audio/v183/W183_1_70.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) line 1",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB197",
+  "text": "Que se fue pa' Barranquilla con el novio y no le dijo a nadie, ¡a nadie!",
+  "file": "audio/v183/W183_1_71.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) line 2",
+  "chars": 72,
+  "status": "ok"
+ },
+ {
+  "id": "VB198",
+  "text": "Y la mamá, ¡ay, Dios mío!, llorando en la puerta toda la tarde.",
+  "file": "audio/v183/W183_1_72.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) line 3",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB199",
+  "text": "Pero eso no lo sabes por mí, ¿oíste? Yo no dije nada.",
+  "file": "audio/v183/W183_1_73.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) line 4",
+  "chars": 53,
+  "status": "ok"
+ },
+ {
+  "id": "VB200",
+  "text": "¡Ajá! Por eso me caes bien: tú sí escuchas.",
+  "file": "audio/v183/W183_1_74.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) reaction to reply 0",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB201",
+  "text": "¡Así me gusta! Calladito.",
+  "file": "audio/v183/W183_1_75.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) reaction to reply 1",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB202",
+  "text": "¡Ay, perdón, mijo! Es que el chisme no espera.",
+  "file": "audio/v183/W183_1_76.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El chisme de Tía Tachi» (tachi2) reaction to reply 2",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB203",
+  "text": "Este abanico me lo regaló mi mamá cuando cumplí quince.",
+  "file": "audio/v183/W183_1_77.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) line 1",
+  "chars": 55,
+  "status": "ok"
+ },
+ {
+  "id": "VB204",
+  "text": "Mira esta foto de la fiesta. ¡Yo bailé toda la noche!",
+  "file": "audio/v183/W183_1_78.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) line 2",
+  "chars": 53,
+  "status": "ok"
+ },
+ {
+  "id": "VB205",
+  "text": "Todo el mundo dice que hablo rápido. ¡Mentira! Ustedes escuchan lento.",
+  "file": "audio/v183/W183_1_79.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) line 3",
+  "chars": 70,
+  "status": "ok"
+ },
+ {
+  "id": "VB206",
+  "text": "Pero contigo hablo más despacito, porque te quiero, ¿sí?",
+  "file": "audio/v183/W183_1_80.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) line 4",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB207",
+  "text": "¡Ay, mijo! Me vas a hacer llorar.",
+  "file": "audio/v183/W183_1_81.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) reaction to reply 0",
+  "chars": 33,
+  "status": "ok"
+ },
+ {
+  "id": "VB208",
+  "text": "¿Verdad? Estaba flaquita.",
+  "file": "audio/v183/W183_1_82.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) reaction to reply 1",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB209",
+  "text": "¡Eso es! Así se aprende, a lo costeño.",
+  "file": "audio/v183/W183_1_83.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Confianza heart scene «El abanico de los quince» (tachi4) reaction to reply 2",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB312",
+  "text": "Mijo, ¿me quiere preguntar algo?",
+  "file": "audio/v183/W183_1_84.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Islas «Preguntas básicas» (preguntas) line 1 (Escucha phase)",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB315",
+  "text": "Soy de Cartagena, pero vivo en Florida.",
+  "file": "audio/v183/W183_1_85.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Islas «Preguntas básicas» (preguntas) line 5 (Escucha phase)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB317",
+  "text": "Me gusta cocinar y ir a misa los domingos.",
+  "file": "audio/v183/W183_1_86.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Islas «Preguntas básicas» (preguntas) line 7 (Escucha phase)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB352",
+  "text": "Mijo, tráeme un agua de panela con limón de donde Seño Nelly. ¡Qué calor!",
+  "file": "audio/v183/W183_1_87.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Mandado de la familia request (el agua de panela)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB353",
+  "text": "A mí me encantan las alegrías, mijo. ¿Me traes unas de donde Seño Dionisia?",
+  "file": "audio/v183/W183_1_88.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Mandado de la familia request (las alegrías)",
+  "chars": 75,
+  "status": "ok"
+ },
+ {
+  "id": "VB354",
+  "text": "Mijo, ¿me traes un rosario de la Candelaria? Seño Nelly los vende.",
+  "file": "audio/v183/W183_1_89.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Mandado de la familia request (el rosario)",
+  "chars": 66,
+  "status": "ok"
+ },
+ {
+  "id": "VB366",
+  "text": "¡Ay, mijo, gracias! Aquí te espero.",
+  "file": "audio/v183/W183_1_90.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Mandado accepted (tachi)",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB372",
+  "text": "¡Qué juicioso, mijo! Toma la plata y quédate con las vueltas.",
+  "file": "audio/v183/W183_1_91.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Mandado delivered, pays you (tachi)",
+  "chars": 61,
+  "status": "ok"
+ },
+ {
+  "id": "VB378",
+  "text": "¿Y ese paquete, mijo?",
+  "file": "audio/v183/W183_1_92.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "big gift arrives (tachi)",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB383",
+  "text": "¡Una atarraya nueva! Ay, mijo, con esto saco más pescado que Chepe.",
+  "file": "audio/v183/W183_1_93.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "big gift thanks (tachi)",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB488",
+  "text": "¡Ay, mijo, tú sí sabes! Gracias, mi amor.",
+  "file": "audio/v183/W183_1_94.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La Tienda gift reaction (tachi, ok)",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB489",
+  "text": "¡Gracias, mijo!",
+  "file": "audio/v183/W183_1_95.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La Tienda gift reaction (tachi, meh)",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB493",
+  "text": "¡Ajá, mijo! Tráeme lo que saques del mar, que esta vitrina está muy solita.",
+  "file": "audio/v183/W183_1_96.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La vitrina de Tía Tachi (idle)",
+  "chars": 75,
+  "status": "ok"
+ },
+ {
+  "id": "VB494",
+  "text": "¡Cinco ya! Toma, mijo, esta caña de bambú de las de antes, de las buenas. Con una así sacaban sábalos en la bahía. ¡Cuídamela!",
+  "file": "audio/v183/W183_1_97.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La vitrina de Tía Tachi (gift at 5 fish)",
+  "chars": 126,
+  "status": "ok"
+ },
+ {
+  "id": "VB495",
+  "text": "¡Diez! Ajá, ya te ganaste mi secreto: carnada fina de camarón de Bazurto. No se lo digas a nadie, ¿oíste?",
+  "file": "audio/v183/W183_1_98.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La vitrina de Tía Tachi (gift at 10 fish)",
+  "chars": 105,
+  "status": "ok"
+ },
+ {
+  "id": "VB496",
+  "text": "¡Quince! ¡La vitrina está llenita! Te voy a poner en una foto al lado del sábalo, pa' que todo el barrio sepa quién es el pescador de esta familia.",
+  "file": "audio/v183/W183_1_99.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "La vitrina de Tía Tachi (gift at 15 fish)",
+  "chars": 147,
+  "status": "ok"
+ },
+ {
+  "id": "VB640",
+  "text": "Muy bien, gracias a Dios. ¿Y usted?",
+  "file": "audio/v183/W183_1_100.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "speaker": "Tía Tachi",
+  "where": "Islas «Preguntas» (preguntas), Tía Tachi line",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB266",
+  "text": "¡Ay, me equivoqué! No son ocho, son diez mil las dos.",
+  "file": "audio/v183/W183_1_101.mp3",
+  "voice": "dryRqjCZ4tHBu41j2zXc",
+  "speaker": "Seño Yolanda",
+  "where": "Twist «precio» (q) in a creature fight",
+  "chars": 53,
+  "status": "ok"
+ },
+ {
+  "id": "VB267",
+  "text": "¡Ajá! Usted sí está pilas.",
+  "file": "audio/v183/W183_1_102.mp3",
+  "voice": "dryRqjCZ4tHBu41j2zXc",
+  "speaker": "Seño Yolanda",
+  "where": "Twist «precio» (win) in a creature fight",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB268",
+  "text": "¡Ey, mi amor, que son diez mil!",
+  "file": "audio/v183/W183_1_103.mp3",
+  "voice": "dryRqjCZ4tHBu41j2zXc",
+  "speaker": "Seño Yolanda",
+  "where": "Twist «precio» (miss) in a creature fight",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB269",
+  "text": "Ocho mil las dos, mi amor.",
+  "file": "audio/v183/W183_1_104.mp3",
+  "voice": "dryRqjCZ4tHBu41j2zXc",
+  "speaker": "Seño Yolanda",
+  "where": "Twist «precio» telegraph",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB342",
+  "text": "¡A la orden! En este puesto se cazan palabras. ¿Cuáles ya son suyas?",
+  "file": "audio/v183/W183_1_105.mp3",
+  "voice": "dryRqjCZ4tHBu41j2zXc",
+  "speaker": "Seño Yolanda",
+  "where": "World map NPC talk (NPCS id e2_puesto164)",
+  "chars": 68,
+  "status": "ok"
+ }
+]

@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "VB001",
+  "text": "Mucho gusto, señorita Rina. Gracias por recibirme.",
+  "file": "W183_3_01.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene parents#0 «Almuerzo con la familia de Emily» (right reply, plays after the pick)",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB002",
+  "text": "¡Está delicioso, señorita Rina! Muchas gracias.",
+  "file": "W183_3_02.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene parents#2 «Almuerzo con la familia de Emily» (right reply, plays after the pick)",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB003",
+  "text": "En la casa de la familia de mi novia, en Manga.",
+  "file": "W183_3_03.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene f_air#2 «Aeropuerto Rafael Núñez» (right reply, plays after the pick)",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB004",
+  "text": "Sí, señorita Rina, con él habla. ¿Cómo está?",
+  "file": "W183_3_04.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene llamada#0 «Una llamada de la señorita Rina» (right reply, plays after the pick)",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB005",
+  "text": "Igualmente, señorita Rina. Chao, que esté muy bien.",
+  "file": "W183_3_05.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene llamada#4 «Una llamada de la señorita Rina» (right reply, plays after the pick)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB006",
+  "text": "Muchas gracias, señorita Rina. ¡Qué casa tan bonita!",
+  "file": "W183_3_06.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene c_almuerzo#0 «Almuerzo en la casa de la familia» (right reply, plays after the pick)",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB007",
+  "text": "Sí, señorita Rina. ¿Dónde pongo las velas?",
+  "file": "W183_3_07.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene ev_velitas#0 «Noche de Velitas» (right reply, plays after the pick)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB009",
+  "text": "Mucho gusto, señorita Rina. Soy el novio de Emily.",
+  "file": "W183_3_08.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_0#0 «⚔️ El Eco · Conociendo a la señorita Rina» (right reply, plays after the pick)",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB010",
+  "text": "¡Muchas gracias, señorita Rina! Muy amable.",
+  "file": "W183_3_09.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_0#4 «⚔️ El Eco · Conociendo a la señorita Rina» (right reply, plays after the pick)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB011",
+  "text": "Trabajo con computadores y ayudo a la gente.",
+  "file": "W183_3_10.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_9#1 «⚔️ Contraseña Olvidada · Un día con Fredo» (right reply, plays after the pick)",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB013",
+  "text": "Trabajo con computadores y redes.",
+  "file": "W183_3_11.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_11#0 «⚔️ El Servidor Caído · Tari y la Fuerza Aérea» (right reply, plays after the pick)",
+  "chars": 33,
+  "status": "ok"
+ },
+ {
+  "id": "VB014",
+  "text": "Es para la señorita Rina.",
+  "file": "W183_3_12.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_18#0 «⚔️ Bug de Red · El regalo para la señorita Rina» (right reply, plays after the pick)",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB016",
+  "text": "Gracias, señorita Rina. Me siento en casa.",
+  "file": "W183_3_13.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_19#4 «⚔️ Los Nervios · La familia de Emily» (right reply, plays after the pick)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB017",
+  "text": "¡Dale! Tú tocas la guitarra y yo canto.",
+  "file": "W183_3_14.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Scene boss_20#4 «⚔️ El Desvelo · Fredo y tu música» (right reply, plays after the pick)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB068",
+  "text": "Bien, gracias a Dios. ¿Y usted, señorita Rina?",
+  "file": "W183_3_15.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 1",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB069",
+  "text": "Me fue bien, gracias.",
+  "file": "W183_3_16.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 1",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB070",
+  "text": "Bien. Mucho trabajo, pero bien.",
+  "file": "W183_3_17.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 1",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB071",
+  "text": "¡Ajá! Todo bien, ¿y ustedes?",
+  "file": "W183_3_18.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 1",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB072",
+  "text": "Todavía no.",
+  "file": "W183_3_19.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 4",
+  "chars": 11,
+  "status": "ok"
+ },
+ {
+  "id": "VB073",
+  "text": "Un poquito más, por favor.",
+  "file": "W183_3_20.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 4",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB074",
+  "text": "Le quedó delicioso, señorita Rina.",
+  "file": "W183_3_21.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 4",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB075",
+  "text": "Mucha hamburguesa, jaja. Pero la comida colombiana es otro nivel.",
+  "file": "W183_3_22.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 4",
+  "chars": 65,
+  "status": "ok"
+ },
+ {
+  "id": "VB076",
+  "text": "Todo. Es inteligente, linda, y me tiene paciencia.",
+  "file": "W183_3_23.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 5",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB077",
+  "text": "Mucho, Baye. Voy en serio con ella.",
+  "file": "W183_3_24.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 5",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB078",
+  "text": "¡Uy, sí! ¡Qué calor!",
+  "file": "W183_3_25.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 8",
+  "chars": 20,
+  "status": "ok"
+ },
+ {
+  "id": "VB079",
+  "text": "Hace frío.",
+  "file": "W183_3_26.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 8",
+  "chars": 10,
+  "status": "ok"
+ },
+ {
+  "id": "VB080",
+  "text": "No, ¿cómo quedó?",
+  "file": "W183_3_27.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 8",
+  "chars": 16,
+  "status": "ok"
+ },
+ {
+  "id": "VB081",
+  "text": "Es un Pixel. ¡Me encanta!",
+  "file": "W183_3_28.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 8",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB082",
+  "text": "Sí, hago beats.",
+  "file": "W183_3_29.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 11",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB083",
+  "text": "Lofi, música tranquila.",
+  "file": "W183_3_30.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 11",
+  "chars": 23,
+  "status": "ok"
+ },
+ {
+  "id": "VB084",
+  "text": "¡Quiero aprender! Enséñame.",
+  "file": "W183_3_31.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 11",
+  "chars": 27,
+  "status": "ok"
+ },
+ {
+  "id": "VB085",
+  "text": "Bueno, pero no se rían, jaja.",
+  "file": "W183_3_32.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 11",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB086",
+  "text": "Estoy en la Fuerza Aérea.",
+  "file": "W183_3_33.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 12",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB087",
+  "text": "No puedo contar mucho, pero me gusta.",
+  "file": "W183_3_34.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 12",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB088",
+  "text": "Sí, muchas horas. Llego molido.",
+  "file": "W183_3_35.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 12",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB089",
+  "text": "Sí, los dos estamos en la Fuerza Aérea.",
+  "file": "W183_3_36.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 12",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB091",
+  "text": "Bien, gracias a Dios. Le manda saludos.",
+  "file": "W183_3_37.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 13",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB092",
+  "text": "¡Claro! Les hablo mucho de ustedes.",
+  "file": "W183_3_38.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 13",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB093",
+  "text": "Voy a trabajar.",
+  "file": "W183_3_39.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 15",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB094",
+  "text": "De pronto. Cuadremos.",
+  "file": "W183_3_40.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 15",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB095",
+  "text": "Pronto, se lo prometo.",
+  "file": "W183_3_41.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 15",
+  "chars": 22,
+  "status": "ok"
+ },
+ {
+  "id": "VB096",
+  "text": "Es muy parecido a ser católico. Le cuento...",
+  "file": "W183_3_42.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 17",
+  "chars": 44,
+  "status": "ok"
+ },
+ {
+  "id": "VB097",
+  "text": "Somos muy parecidos. La diferencia más grande es lo del papa.",
+  "file": "W183_3_43.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 17",
+  "chars": 61,
+  "status": "ok"
+ },
+ {
+  "id": "VB098",
+  "text": "¡Claro! La queremos mucho. La llamamos la Madre de Dios.",
+  "file": "W183_3_44.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 17",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB099",
+  "text": "Con mucho gusto.",
+  "file": "W183_3_45.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 17",
+  "chars": 16,
+  "status": "ok"
+ },
+ {
+  "id": "VB100",
+  "text": "En enero.",
+  "file": "W183_3_46.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 19",
+  "chars": 9,
+  "status": "ok"
+ },
+ {
+  "id": "VB101",
+  "text": "Con Emily y Tari.",
+  "file": "W183_3_47.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 19",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB102",
+  "text": "No, va a ser mi primera vez.",
+  "file": "W183_3_48.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 19",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB103",
+  "text": "Lo que diga Emily, jaja.",
+  "file": "W183_3_49.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 19",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB104",
+  "text": "Bien, gracias a Dios. Emily está aquí conmigo.",
+  "file": "W183_3_50.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 21",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB105",
+  "text": "Igualmente. Que Dios la bendiga. ¡Chao!",
+  "file": "W183_3_51.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 21",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB106",
+  "text": "Mucho gusto, Baye. Por fin lo conozco. Es un honor.",
+  "file": "W183_3_52.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 23",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB107",
+  "text": "Largo, pero bien. Gracias por preguntar.",
+  "file": "W183_3_53.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 23",
+  "chars": 40,
+  "status": "ok"
+ },
+ {
+  "id": "VB108",
+  "text": "Todavía no sabemos. ¿Usted qué nos recomienda?",
+  "file": "W183_3_54.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 23",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB109",
+  "text": "Sí. Gracias por el cariño. ¡Por la familia!",
+  "file": "W183_3_55.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 23",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB110",
+  "text": "Tranquilo, Baye, yo se la cuido. Gracias por todo.",
+  "file": "W183_3_56.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "La Campaña · Escucha (family talk, your line) day 23",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB113",
+  "text": "Sí, ayer. ¡Con este calor!",
+  "file": "W183_3_57.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Tu vida · your reply to Baye (video call)",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB116",
+  "text": "¡Claro que me provoca! Ya le dije a Tari que me apunto.",
+  "file": "W183_3_58.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Tu vida · your reply to Baye (video call)",
+  "chars": 55,
+  "status": "ok"
+ },
+ {
+  "id": "VB128",
+  "text": "Gracias por hacerme sentir como uno más de la familia.",
+  "file": "W183_3_59.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "El brindis line 2 «Agradece»",
+  "chars": 54,
+  "status": "ok"
+ },
+ {
+  "id": "VB129",
+  "text": "Señorita Rina, Baye: gracias por su cariño y por recibirme en su familia.",
+  "file": "W183_3_60.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "El brindis line 3 «La señorita Rina y Baye»",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB289",
+  "text": "Buenas tardes, señorita Rina. Mucho gusto.",
+  "file": "W183_3_61.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Me presento» (presento) line 2 (Escucha phase)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB291",
+  "text": "Sí, soy yo. Soy el novio de Emily.",
+  "file": "W183_3_62.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Me presento» (presento) line 4 (Escucha phase)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB293",
+  "text": "Un poquito. Estoy aprendiendo.",
+  "file": "W183_3_63.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Me presento» (presento) line 6 (Escucha phase)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB295",
+  "text": "Muchas gracias. Usted es muy amable.",
+  "file": "W183_3_64.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Me presento» (presento) line 8 (Escucha phase)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB297",
+  "text": "Por Emily y por la familia.",
+  "file": "W183_3_65.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Por qué aprendo español» (porque) line 2 (Escucha phase)",
+  "chars": 27,
+  "status": "ok"
+ },
+ {
+  "id": "VB299",
+  "text": "Sí. Quiero hablar con todos ustedes.",
+  "file": "W183_3_66.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Por qué aprendo español» (porque) line 4 (Escucha phase)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB301",
+  "text": "Un poco, pero me gusta mucho.",
+  "file": "W183_3_67.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Por qué aprendo español» (porque) line 6 (Escucha phase)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB303",
+  "text": "Gracias, hermano. Poco a poco.",
+  "file": "W183_3_68.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Por qué aprendo español» (porque) line 8 (Escucha phase)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB305",
+  "text": "Me gustan los videojuegos.",
+  "file": "W183_3_69.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Lo que me gusta» (gusta) line 2 (Escucha phase)",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB307",
+  "text": "Elden Ring y Pokémon. ¿Y tú?",
+  "file": "W183_3_70.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Lo que me gusta» (gusta) line 4 (Escucha phase)",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB309",
+  "text": "Me encanta la música. Y la comida de aquí.",
+  "file": "W183_3_71.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Lo que me gusta» (gusta) line 6 (Escucha phase)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB311",
+  "text": "¡Qué rico! ¡Dale!",
+  "file": "W183_3_72.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Lo que me gusta» (gusta) line 8 (Escucha phase)",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB313",
+  "text": "Sí. ¿Cómo está usted, Tía Tachi?",
+  "file": "W183_3_73.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Preguntas básicas» (preguntas) line 2 (Escucha phase)",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB314",
+  "text": "Bien, gracias. ¿De dónde es usted?",
+  "file": "W183_3_74.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Preguntas básicas» (preguntas) line 4 (Escucha phase)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB316",
+  "text": "¿Y qué le gusta hacer?",
+  "file": "W183_3_75.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Preguntas básicas» (preguntas) line 6 (Escucha phase)",
+  "chars": 22,
+  "status": "ok"
+ },
+ {
+  "id": "VB318",
+  "text": "Perdón, ¿me lo repite más despacio?",
+  "file": "W183_3_76.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Islas «Preguntas básicas» (preguntas) line 8 (Escucha phase)",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB534",
+  "text": "No, señora, soy de Estados Unidos.",
+  "file": "W183_3_77.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Hicotea natural reply (after the right pick)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB535",
+  "text": "Tranquilo, que yo no doy papaya.",
+  "file": "W183_3_78.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "speaker": "player",
+  "where": "Caimancito natural reply (after the right pick)",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB008",
+  "text": "Hoy rezamos la novena en la casa de la familia. Después hay natilla y buñuelos.",
+  "file": "W183_3_79.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Scene ev_novena#0 «Novena de Aguinaldos»",
+  "chars": 79,
+  "status": "ok"
+ },
+ {
+  "id": "VB025",
+  "text": "Soy el hermano chiquito de Emily. ¿Tú juegas FIFA? ¡Qué nota!",
+  "file": "W183_3_80.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "World map NPC talk (NPCS id torres)",
+  "chars": 61,
+  "status": "ok"
+ },
+ {
+  "id": "VB026",
+  "text": "Mi hermano Tari dice que es el mejor jugador de la familia. Mentira.",
+  "file": "W183_3_81.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "World map NPC talk (NPCS id torres)",
+  "chars": 68,
+  "status": "ok"
+ },
+ {
+  "id": "VB027",
+  "text": "Si le dices «mi llave» a mi papá, le cuento a todo el mundo.",
+  "file": "W183_3_82.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "World map NPC talk (NPCS id torres)",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB033",
+  "text": "La señorita Rina está preparando sancocho para el domingo. Ve con hambre.",
+  "file": "W183_3_83.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "barrio rumour (bank O)",
+  "where": "Las Tierras barrio rumour fin#42",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB037",
+  "text": "¡Eeey! ¡Llegaste!",
+  "file": "W183_3_84.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Creature fight question (Spanish-first slab «Fredo dice:»)",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB052",
+  "text": "¡El Junior ganó cinco a cero!",
+  "file": "W183_3_85.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Creature fight question (Spanish-first slab «Fredo dice:»)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB056",
+  "text": "¿Qué es la que hay?",
+  "file": "W183_3_86.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Creature fight question (Spanish-first slab «Fredo dice:»)",
+  "chars": 19,
+  "status": "ok"
+ },
+ {
+  "id": "VB058",
+  "text": "Hoy hay que hacer tarea toda la tarde.",
+  "file": "W183_3_87.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Un pelao",
+  "where": "Creature fight question (Spanish-first slab «Un pelao dice:»)",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB064",
+  "text": "Lo' pelao' 'tán en la playa.",
+  "file": "W183_3_88.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Creature fight question (Spanish-first slab «Fredo dice:»)",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB117",
+  "text": "¿Qué más, hermano? ¿Todo bien?",
+  "file": "W183_3_89.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Tu vida · family talk (TALK)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB118",
+  "text": "¡Oye, hermano! ¿Jugamos fútbol?",
+  "file": "W183_3_90.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Tu vida · family talk (TALK)",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB120",
+  "text": "Erda, hermano, ya hablas más costeño que yo. ¿Quién te enseñó?",
+  "file": "W183_3_91.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Tu vida · family talk (TALK)",
+  "chars": 62,
+  "status": "ok"
+ },
+ {
+  "id": "VB122",
+  "text": "¡Ajá, hermano! Bienvenido al combo.",
+  "file": "W183_3_92.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Tu vida · trust moment (MOMENT)",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB125",
+  "text": "Hermano, al principio pensé que eras otro gringo más. Pero te esforzaste, aprendiste, y ahora hasta bailas champeta. Para mí ya eres como un hermano.",
+  "file": "W183_3_93.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Family memory (V_mem_fredo, boss memories)",
+  "chars": 149,
+  "status": "ok"
+ },
+ {
+  "id": "VB131",
+  "text": "Tranqui, esa la contesto yo.",
+  "file": "W183_3_94.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza perk bark in fights (fredo)",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB148",
+  "text": "¿Boletas para el Junior? ¡No te lo puedo creer! ¡Eres el mejor!",
+  "file": "W183_3_95.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza gift reaction (fredo, love)",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB149",
+  "text": "¡Uy, chévere! Gracias, hermano.",
+  "file": "W183_3_96.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza gift reaction (fredo, like)",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB150",
+  "text": "Ah… gracias.",
+  "file": "W183_3_97.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza gift reaction (fredo, meh)",
+  "chars": 12,
+  "status": "ok"
+ },
+ {
+  "id": "VB158",
+  "text": "¡Toma, mi camiseta! Ahora eres del Junior, hermano.",
+  "file": "W183_3_98.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza keepsake (La camiseta del Junior de Fredo)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB164",
+  "text": "¡Uf, qué rico! Gracias, hermano. ¡Abrazo!",
+  "file": "W183_3_99.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza dish (patacón con todo)",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB210",
+  "text": "¡Ey, hermano! ¿Tú juegas o qué?",
+  "file": "W183_3_100.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) line 1",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB211",
+  "text": "Yo soy del Junior, a muerte. Tari es del Real Cartagena, pobrecito.",
+  "file": "W183_3_101.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) line 2",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB212",
+  "text": "Algún día quiero jugar en Europa, como Luis Díaz.",
+  "file": "W183_3_102.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) line 3",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB213",
+  "text": "Pero no le digas a mi mamá: ella quiere que sea médico.",
+  "file": "W183_3_103.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) line 4",
+  "chars": 55,
+  "status": "ok"
+ },
+ {
+  "id": "VB214",
+  "text": "¡Eso, hermano! ¡A jugar!",
+  "file": "W183_3_104.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) reaction to reply 0",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB215",
+  "text": "Bacano. Tú sí eres de confianza.",
+  "file": "W183_3_105.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) reaction to reply 1",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB216",
+  "text": "¡¿Qué?! ¡Lucho, el guajiro! ¡El mejor de Colombia, hermano!",
+  "file": "W183_3_106.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Fútbol en la cancha» (fredo2) reaction to reply 2",
+  "chars": 59,
+  "status": "ok"
+ },
+ {
+  "id": "VB217",
+  "text": "¡Esa canción es mi favorita! ¿Sabes bailar champeta?",
+  "file": "W183_3_107.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) line 1",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB218",
+  "text": "Mira: rodillas sueltas, la cadera así… ¡y sonríe, que no es un examen!",
+  "file": "W183_3_108.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) line 2",
+  "chars": 70,
+  "status": "ok"
+ },
+ {
+  "id": "VB219",
+  "text": "Los viejos dicen que la champeta es pura bulla. ¡Pero en las fiestas son los primeros en bailar!",
+  "file": "W183_3_109.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) line 3",
+  "chars": 96,
+  "status": "ok"
+ },
+ {
+  "id": "VB220",
+  "text": "Ahora sí: tú y yo, Champeta Doble. ¡Vamos!",
+  "file": "W183_3_110.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) line 4",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB221",
+  "text": "¡Así, así! ¡Tienes el tumbao!",
+  "file": "W183_3_111.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) reaction to reply 0",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB222",
+  "text": "¡Jajaja! Eso sí es verdad.",
+  "file": "W183_3_112.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) reaction to reply 1",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB223",
+  "text": "¿Pena? Aquí nadie te mira, hermano. ¡Dale!",
+  "file": "W183_3_113.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Confianza heart scene «Champeta en la calle» (fredo4) reaction to reply 2",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB253",
+  "text": "¡Ey, hermano! Ven, cuéntame algo.",
+  "file": "W183_3_114.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Aprender en el mapa · family talk opener (fredo)",
+  "chars": 33,
+  "status": "ok"
+ },
+ {
+  "id": "VB280",
+  "text": "¡Volví, gringo! Mira cómo creció mi Tití.",
+  "file": "W183_3_115.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "Rival 2 El Pelao (intro)",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB281",
+  "text": "¡Uy, esa no te la esperabas!",
+  "file": "W183_3_116.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "Rival 2 El Pelao (mid)",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB282",
+  "text": "¡Erda, otra vez! Bueno, desde hoy te echo una mano.",
+  "file": "W183_3_117.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "Rival 2 El Pelao (win)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB283",
+  "text": "¡Te dije que la próxima te ganaba!",
+  "file": "W183_3_118.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "Rival 2 El Pelao (lose)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB285",
+  "text": "¡Ahora sí me puse serio!",
+  "file": "W183_3_119.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "El Pelao, last creature low",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB286",
+  "text": "¡Esa no es, gringo!",
+  "file": "W183_3_120.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "El Pelao",
+  "where": "El Pelao ally hint (X)",
+  "chars": 19,
+  "status": "ok"
+ },
+ {
+  "id": "VB287",
+  "text": "No des papaya, mijo.",
+  "file": "W183_3_121.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Caimancito",
+  "where": "Night creature Caimancito invite line",
+  "chars": 20,
+  "status": "ok"
+ },
+ {
+  "id": "VB304",
+  "text": "Hermano, ¿qué te gusta hacer?",
+  "file": "W183_3_122.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Islas «Lo que me gusta» (gusta) line 1 (Escucha phase)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB306",
+  "text": "¿Sí? ¿Cuál es tu favorito?",
+  "file": "W183_3_123.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Islas «Lo que me gusta» (gusta) line 3 (Escucha phase)",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB308",
+  "text": "A mí me gusta el fútbol. ¿Y te gusta la música?",
+  "file": "W183_3_124.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Islas «Lo que me gusta» (gusta) line 5 (Escucha phase)",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB310",
+  "text": "¡Eso! Mañana comemos arepa de huevo.",
+  "file": "W183_3_125.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Islas «Lo que me gusta» (gusta) line 7 (Escucha phase)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB343",
+  "text": "Oye, hermano, ¿jugamos fútbol mañana en la tarde?",
+  "file": "W183_3_126.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Tu vida event «💬 Fredo te escribe» (EVS)",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB361",
+  "text": "Hermano, ¿me compras un balón de microfútbol donde Yeison? Esta tarde hay partido en la cancha.",
+  "file": "W183_3_127.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Mandado de la familia request (el balón)",
+  "chars": 95,
+  "status": "ok"
+ },
+ {
+  "id": "VB362",
+  "text": "Hermano, tráeme un quibbe de donde Seño Nelly, ¿sí? Después te lo pago.",
+  "file": "W183_3_128.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Mandado de la familia request (el quibbe)",
+  "chars": 71,
+  "status": "ok"
+ },
+ {
+  "id": "VB363",
+  "text": "Hermano, ¡qué calor! Tráeme un vaso de frutas de donde Seño Dionisia.",
+  "file": "W183_3_129.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Mandado de la familia request (el vaso de frutas)",
+  "chars": 69,
+  "status": "ok"
+ },
+ {
+  "id": "VB369",
+  "text": "¡Uy, gracias, hermano!",
+  "file": "W183_3_130.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Mandado accepted (fredo)",
+  "chars": 22,
+  "status": "ok"
+ },
+ {
+  "id": "VB375",
+  "text": "¡Uy, qué nota, hermano! Ahí está la plata. Quédate con las vueltas.",
+  "file": "W183_3_131.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "Mandado delivered, pays you (fredo)",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB386",
+  "text": "¡Qué nota, hermano! Con estos guayos meto tres goles el sábado.",
+  "file": "W183_3_132.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "big gift thanks (fredo)",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB491",
+  "text": "¡Uy, qué nota! Gracias, hermano.",
+  "file": "W183_3_133.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "La Tienda gift reaction (fredo, ok)",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB492",
+  "text": "Ah… gracias, hermano.",
+  "file": "W183_3_134.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "speaker": "Fredo",
+  "where": "La Tienda gift reaction (fredo, meh)",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB012",
+  "text": "Hermano, ¿qué haces exactamente en la Fuerza Aérea?",
+  "file": "W183_3_135.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Scene boss_11#0 «⚔️ El Servidor Caído · Tari y la Fuerza Aérea»",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB029",
+  "text": "¡Eso, hermano!",
+  "file": "W183_3_136.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari (bark bank L)",
+  "where": "Las Tierras / road72 hit bark L.ok#0",
+  "chars": 14,
+  "status": "ok"
+ },
+ {
+  "id": "VB030",
+  "text": "¡Bien, hermano!",
+  "file": "W183_3_137.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari (bark bank L)",
+  "where": "Las Tierras / road72 hit bark L.ok#4",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB031",
+  "text": "¡De una, hermano!",
+  "file": "W183_3_138.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari (bark bank L)",
+  "where": "Las Tierras / road72 hit bark L.ok#6",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB032",
+  "text": "¿Qué? No, hermano.",
+  "file": "W183_3_139.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari (bark bank L)",
+  "where": "Las Tierras / road72 hit bark L.no#0",
+  "chars": 18,
+  "status": "ok"
+ },
+ {
+  "id": "VB038",
+  "text": "¿Vamos a la playa?",
+  "file": "W183_3_140.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 18,
+  "status": "ok"
+ },
+ {
+  "id": "VB043",
+  "text": "Mira, me compré un sombrero vueltiao.",
+  "file": "W183_3_141.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB045",
+  "text": "Quiero la camisa roja.",
+  "file": "W183_3_142.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 22,
+  "status": "ok"
+ },
+ {
+  "id": "VB046",
+  "text": "El banano todavía está verde.",
+  "file": "W183_3_143.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB051",
+  "text": "¿Nos vemos a las tres y media?",
+  "file": "W183_3_144.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB060",
+  "text": "Este jugo de corozo está buenísimo, ¿sí o qué?",
+  "file": "W183_3_145.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB062",
+  "text": "¡Uy, perdón! Se me cayó tu tinto.",
+  "file": "W183_3_146.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 33,
+  "status": "ok"
+ },
+ {
+  "id": "VB065",
+  "text": "Son diez para las nueve.",
+  "file": "W183_3_147.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Creature fight question (Spanish-first slab «Tari dice:»)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB119",
+  "text": "¿Qué más, hermano? ¿Vamos por una cerveza?",
+  "file": "W183_3_148.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Tu vida · family talk (TALK)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB123",
+  "text": "Oye, hermano, tu español ya suena costeño. ¡Bacano!",
+  "file": "W183_3_149.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Tu vida · trust moment (MOMENT)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB124",
+  "text": "Trabajo en ciberseguridad, hermano. Si algún día te hackean, me llamas.",
+  "file": "W183_3_150.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Tu vida · trust moment (MOMENT)",
+  "chars": 71,
+  "status": "ok"
+ },
+ {
+  "id": "VB126",
+  "text": "Hermano, tú y yo tenemos algo en común: servimos a nuestros países y queremos a la misma persona, mi hermana. Cuenta conmigo siempre.",
+  "file": "W183_3_151.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Family memory (V_mem_tari, boss memories)",
+  "chars": 133,
+  "status": "ok"
+ },
+ {
+  "id": "VB127",
+  "text": "¡Salud, hermano! Eso merece otra ronda.",
+  "file": "W183_3_152.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "El brindis (La Ruta finale) dialog after the toast",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB134",
+  "text": "¡Dale, hermano, con toda!",
+  "file": "W183_3_153.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza perk bark in fights (tari)",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB145",
+  "text": "¡Un balón nuevo! El domingo lo estrenamos, hermano.",
+  "file": "W183_3_154.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza gift reaction (tari, love)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB146",
+  "text": "Bacano, hermano. Gracias.",
+  "file": "W183_3_155.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza gift reaction (tari, like)",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB147",
+  "text": "Gracias, hermano.",
+  "file": "W183_3_156.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza gift reaction (tari, meh)",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB157",
+  "text": "Mis guayos de la suerte. Tú los vas a necesitar más que yo.",
+  "file": "W183_3_157.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza keepsake (Los guayos viejos de Tari)",
+  "chars": 59,
+  "status": "ok"
+ },
+ {
+  "id": "VB163",
+  "text": "Esto sí es comida, hermano. ¡Abrazo!",
+  "file": "W183_3_158.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza dish (mote de queso)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB224",
+  "text": "Oye, ven acá. Quiero hablar contigo un momento.",
+  "file": "W183_3_159.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) line 1",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB225",
+  "text": "Emily es mi hermanita. Yo la cuido desde que era así de chiquita.",
+  "file": "W183_3_160.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) line 2",
+  "chars": 65,
+  "status": "ok"
+ },
+ {
+  "id": "VB226",
+  "text": "Pero te veo aprendiendo español por ella… y eso me gusta.",
+  "file": "W183_3_161.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) line 3",
+  "chars": 57,
+  "status": "ok"
+ },
+ {
+  "id": "VB227",
+  "text": "Bienvenido a la familia, hermano. Pero pórtate bien, ¿oíste?",
+  "file": "W183_3_162.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) line 4",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB228",
+  "text": "Eso es lo que quería oír.",
+  "file": "W183_3_163.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) reaction to reply 0",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB229",
+  "text": "Aquí la puerta siempre está abierta.",
+  "file": "W183_3_164.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) reaction to reply 1",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB230",
+  "text": "Jajá… mejor ni preguntes.",
+  "file": "W183_3_165.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Tari en la puerta» (tari2) reaction to reply 2",
+  "chars": 25,
+  "status": "ok"
+ },
+ {
+  "id": "VB231",
+  "text": "Con estos guayos jugué mi primer torneo. Tenía doce años.",
+  "file": "W183_3_166.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) line 1",
+  "chars": 57,
+  "status": "ok"
+ },
+ {
+  "id": "VB232",
+  "text": "Mi papá venía a todos los partidos, aunque trabajaba todo el día.",
+  "file": "W183_3_167.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) line 2",
+  "chars": 65,
+  "status": "ok"
+ },
+ {
+  "id": "VB233",
+  "text": "Ahora él está lejos y lo extraño mucho.",
+  "file": "W183_3_168.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) line 3",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB234",
+  "text": "Por eso me gusta que tú hables con él. Él te tiene cariño, ¿sabes?",
+  "file": "W183_3_169.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) line 4",
+  "chars": 66,
+  "status": "ok"
+ },
+ {
+  "id": "VB235",
+  "text": "Se lo voy a decir. Se va a poner feliz.",
+  "file": "W183_3_170.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) reaction to reply 0",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB236",
+  "text": "Los domingos, con los amigos. ¡Vente!",
+  "file": "W183_3_171.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) reaction to reply 1",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB237",
+  "text": "Muchísima, hermano. Muchísima.",
+  "file": "W183_3_172.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Confianza heart scene «Los guayos de Tari» (tari4) reaction to reply 2",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB296",
+  "text": "Oye, hermano, ¿y por qué estás aprendiendo español?",
+  "file": "W183_3_173.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Islas «Por qué aprendo español» (porque) line 1 (Escucha phase)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB298",
+  "text": "¿En serio? ¡Qué chévere!",
+  "file": "W183_3_174.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Islas «Por qué aprendo español» (porque) line 3 (Escucha phase)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB300",
+  "text": "¿Y es difícil?",
+  "file": "W183_3_175.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Islas «Por qué aprendo español» (porque) line 5 (Escucha phase)",
+  "chars": 14,
+  "status": "ok"
+ },
+ {
+  "id": "VB302",
+  "text": "Tranquilo, hermano. Vas bien.",
+  "file": "W183_3_176.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Islas «Por qué aprendo español» (porque) line 7 (Escucha phase)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB358",
+  "text": "Hermano, ¿me consigues un llavero de avioncito donde Yeison? Pa' las llaves del carro.",
+  "file": "W183_3_177.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Mandado de la familia request (el llavero)",
+  "chars": 86,
+  "status": "ok"
+ },
+ {
+  "id": "VB359",
+  "text": "Hermano, se nos pinchó el balón. ¿Me traes uno de donde Yeison?",
+  "file": "W183_3_178.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Mandado de la familia request (el balón)",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB360",
+  "text": "Hermano, ¿me traes un quibbe de donde Seño Nelly? Me muero de hambre.",
+  "file": "W183_3_179.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Mandado de la familia request (el quibbe)",
+  "chars": 69,
+  "status": "ok"
+ },
+ {
+  "id": "VB368",
+  "text": "¡Bacano, hermano! Gracias.",
+  "file": "W183_3_180.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Mandado accepted (tari)",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB374",
+  "text": "¡Bacano, hermano! Toma la plata, y las vueltas pa' ti.",
+  "file": "W183_3_181.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "Mandado delivered, pays you (tari)",
+  "chars": 54,
+  "status": "ok"
+ },
+ {
+  "id": "VB380",
+  "text": "¿Y ese paquete, hermano?",
+  "file": "W183_3_182.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "big gift arrives (tari)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB385",
+  "text": "¡Uy, hermano, un reloj de aviador! Bacanísimo.",
+  "file": "W183_3_183.mp3",
+  "voice": "LAVrBh3I6l6Gchfdid84",
+  "speaker": "Tari",
+  "where": "big gift thanks (tari)",
+  "chars": 46,
+  "status": "ok"
+ }
+]

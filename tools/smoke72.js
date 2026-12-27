@@ -48,7 +48,7 @@ const LIVE = `(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const R={
   F.hp=1;const q2=F.q;document.querySelector('#tz-root .opt[data-k="'+q2.opts.indexOf(q2.ans)+'"]').click();await sl(150);const p0=Z.pesos;document.getElementById("tzBack").click();await sl(400);
   R.flee={title:(document.querySelector("#tz-root h1")||{}).textContent,pay:Z.pesos-p0,debrief:/escapó/.test(document.getElementById("tz-root").innerText)};
   Z.rf72=true;const ag=document.getElementById("tzAgain");if(ag)ag.click();await sl(800);R.rf={btn:!!document.getElementById("tzRv"),opts:document.querySelectorAll("#tz-root .opt").length};Z.rf72=false}
- {Z.clr.getse=Math.max(Z.clr.getse||0,3);TZdebug.startRonda73("getse");await sl(900);const G=TZdebug.F;R.ronda={on:!!(G&&G.ronda&&G.q),name:G&&G.name,trait:G&&G.trait,sub:(document.querySelector(".tz-sub")||{}).textContent}}
+ {Z.clr.getse=Math.max(Z.clr.getse||0,3);TZdebug.startRonda73("getse");for(let i=0;i<32;i++){await sl(250);const g=TZdebug.F;if(g&&g.q)break}const G=TZdebug.F;R.ronda={on:!!(G&&G.ronda&&G.q),name:G&&G.name,trait:G&&G.trait,sub:(document.querySelector(".tz-sub")||{}).textContent}}
  R.decks=TZdebug.REG.every(r=>["foe","elite"].every(k=>{const v=TZdebug.deckOf(r,k).map(x=>x.voice);return new Set(v).size===v.length}));
  R.typing=document.querySelectorAll('input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([readonly]),textarea:not([readonly])').length;
  R.screens=(window.HZscreens72||[]).filter(e=>!e.cause).length;R.nScreens=(window.HZscreens72||[]).length;

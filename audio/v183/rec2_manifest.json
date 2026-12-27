@@ -1,0 +1,1382 @@
+[
+ {
+  "id": "VB275",
+  "text": "Ajá, ¿y tú qué haces por aquí tan solo?",
+  "file": "W183_2_01.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eusebio",
+  "where": "Visitor «eusebio» (talk)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB276",
+  "text": "En este monte vive una que camina despacito y nunca tiene afán.",
+  "file": "W183_2_02.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eusebio",
+  "where": "Visitor «eusebio» (talk)",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB277",
+  "text": "A ver, adivina: lleva la casa encima y nunca tiene afán. ¿Quién es?",
+  "file": "W183_2_03.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eusebio",
+  "where": "Visitor «eusebio» (line)",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB278",
+  "text": "¡Eso! Sigue el caminito de piedras y la encuentras.",
+  "file": "W183_2_04.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eusebio",
+  "where": "Visitor «eusebio» (win)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB279",
+  "text": "Nombe, piénsalo otra vez. Camina despacito…",
+  "file": "W183_2_05.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eusebio",
+  "where": "Visitor «eusebio» (miss)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB332",
+  "text": "¡Mango biche, mango maduro! A la orden, mi llave.",
+  "file": "W183_2_06.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ever",
+  "where": "World map NPC talk (NPCS id b129_t2)",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB337",
+  "text": "Sombreros vueltiaos, abanicos y mochilas de caña flecha. Todo hecho a mano.",
+  "file": "W183_2_07.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eliécer",
+  "where": "World map NPC talk (NPCS id b129_t7)",
+  "chars": 75,
+  "status": "ok"
+ },
+ {
+  "id": "VB340",
+  "text": "Aquí en la muralla se piensa sabroso. Piénsalo en español, sin afán.",
+  "file": "W183_2_08.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Abel",
+  "where": "World map NPC talk (NPCS id e2_banco164)",
+  "chars": 68,
+  "status": "ok"
+ },
+ {
+  "id": "VB341",
+  "text": "Siéntate a la mesa, que te cuento cómo vas.",
+  "file": "W183_2_09.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Cayetano",
+  "where": "World map NPC talk (NPCS id e2_domino164)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB392",
+  "text": "¿Y Tachi qué? ¿Allá en Florida sigue pescando?",
+  "file": "W183_2_10.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe Cliente fijo 2 talk (c_tachi)",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB393",
+  "text": "Mañana el pargo llega a las cinco. ¿Usted madruga?",
+  "file": "W183_2_11.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe Cliente fijo 3 talk (c_madrugar)",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB399",
+  "text": "mojarra",
+  "file": "W183_2_12.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · la ñapa (Don Chepe)",
+  "chars": 7,
+  "status": "ok"
+ },
+ {
+  "id": "VB414",
+  "text": "¡Eche, llegó el pelao! ¿Qué va a llevar?",
+  "file": "W183_2_13.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (hi)",
+  "chars": 40,
+  "status": "ok"
+ },
+ {
+  "id": "VB415",
+  "text": "Fresquecito, del día. Eso no lo consigue en Bocagrande.",
+  "file": "W183_2_14.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (hi)",
+  "chars": 55,
+  "status": "ok"
+ },
+ {
+  "id": "VB416",
+  "text": "¡Mire la oferta de hoy, pelao! ¡Barato, barato!",
+  "file": "W183_2_15.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (of)",
+  "chars": 47,
+  "status": "ok"
+ },
+ {
+  "id": "VB417",
+  "text": "¡Eso es, pelao! Tenga.",
+  "file": "W183_2_16.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (ok)",
+  "chars": 22,
+  "status": "ok"
+ },
+ {
+  "id": "VB418",
+  "text": "Tachi y yo pescamos juntos desde pelaos. Ella saca más que yo, pero no le diga a nadie.",
+  "file": "W183_2_17.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 87,
+  "status": "ok"
+ },
+ {
+  "id": "VB419",
+  "text": "¿Oye esa champeta? Eso es pa' que el pescado llegue contento.",
+  "file": "W183_2_18.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 61,
+  "status": "ok"
+ },
+ {
+  "id": "VB420",
+  "text": "La sardina es la mejor carnada. El pargo no se le resiste.",
+  "file": "W183_2_19.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 58,
+  "status": "ok"
+ },
+ {
+  "id": "VB421",
+  "text": "En Bazurto se grita pa' vender. Si uno habla pasito, nadie le compra.",
+  "file": "W183_2_20.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 69,
+  "status": "ok"
+ },
+ {
+  "id": "VB422",
+  "text": "Madrugue, pelao. El mejor pescado llega a las cinco de la mañana.",
+  "file": "W183_2_21.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 65,
+  "status": "ok"
+ },
+ {
+  "id": "VB423",
+  "text": "Cuando hay mucha brisa, el mar se pone bravo. Ese día mejor quédese en la casa.",
+  "file": "W183_2_22.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk)",
+  "chars": 79,
+  "status": "ok"
+ },
+ {
+  "id": "VB424",
+  "text": "Ya usted es de los míos, pelao. Un día le cuento dónde pican los róbalos.",
+  "file": "W183_2_23.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk2)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB425",
+  "text": "Hasta Tachi me preguntó por usted. Le dije que ya es pescador de Bazurto.",
+  "file": "W183_2_24.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · Don Chepe (talk3)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB451",
+  "text": "¡Buenas, joven! Pase, pase, pero no toque ese cable.",
+  "file": "W183_2_25.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (hi)",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB452",
+  "text": "Bienvenido a mi cacharrería. Aquí todo funciona… casi siempre.",
+  "file": "W183_2_26.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (hi)",
+  "chars": 62,
+  "status": "ok"
+ },
+ {
+  "id": "VB453",
+  "text": "Hoy le tengo un invento nuevecito, joven.",
+  "file": "W183_2_27.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (of)",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB454",
+  "text": "¡Eso, joven! Usted habla mejor que mi radio. Tenga.",
+  "file": "W183_2_28.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (ok)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB455",
+  "text": "Yo inventé un ventilador que funciona con la brisa. El problema es que cuando hay brisa, no hace falta.",
+  "file": "W183_2_29.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 103,
+  "status": "ok"
+ },
+ {
+  "id": "VB456",
+  "text": "Mi señora dice que tengo más cacharros que años. Y tengo setenta y dos.",
+  "file": "W183_2_30.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 71,
+  "status": "ok"
+ },
+ {
+  "id": "VB457",
+  "text": "Ese radio era de mi papá. Todavía coge la emisora de champeta, pero solo los domingos.",
+  "file": "W183_2_31.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 86,
+  "status": "ok"
+ },
+ {
+  "id": "VB458",
+  "text": "Los ajíes no son pa' comer, joven: son pa' ponerle picante a las peleas. Entre más pica, más paga.",
+  "file": "W183_2_32.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 98,
+  "status": "ok"
+ },
+ {
+  "id": "VB459",
+  "text": "En la plaza juego dominó con Don Eusebio. Canta las fichas más duro que un picó.",
+  "file": "W183_2_33.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 80,
+  "status": "ok"
+ },
+ {
+  "id": "VB460",
+  "text": "Esta bici la armé con tres bicis viejas. Por eso tiene tres timbres.",
+  "file": "W183_2_34.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk)",
+  "chars": 68,
+  "status": "ok"
+ },
+ {
+  "id": "VB461",
+  "text": "Usted ya es cliente fijo, joven. Le voy a mostrar mi invento secreto… cuando lo termine.",
+  "file": "W183_2_35.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk2)",
+  "chars": 88,
+  "status": "ok"
+ },
+ {
+  "id": "VB462",
+  "text": "Mijo, usted ya es como mi aprendiz. Eso sí: cuidado con los cables.",
+  "file": "W183_2_36.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ruperto",
+  "where": "La Tienda · Don Ruperto (talk3)",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB472",
+  "text": "¡Buenas, mijo! Pase, pase, que aquí se arregla todo.",
+  "file": "W183_2_37.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (hi)",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB473",
+  "text": "Ajá, ¿y ahora qué se le dañó? Tranquilo, que Lucho se lo deja como nuevo.",
+  "file": "W183_2_38.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (hi)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB474",
+  "text": "¡Eche, qué calor! Siéntese ahí, que el abanico sí sirve.",
+  "file": "W183_2_39.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (hi)",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB475",
+  "text": "Treinta años arreglando vainas en Getsemaní, mijo. Esto es pan comido.",
+  "file": "W183_2_40.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (hi)",
+  "chars": 70,
+  "status": "ok"
+ },
+ {
+  "id": "VB476",
+  "text": "¡Eso, mijo! Usted habla bien bonito.",
+  "file": "W183_2_41.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (ok)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB477",
+  "text": "¡Ajá, así mismo! Ya se lo hago.",
+  "file": "W183_2_42.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (ok)",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB478",
+  "text": "¡Ombe, qué bien! Hasta parece de aquí.",
+  "file": "W183_2_43.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (ok)",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB479",
+  "text": "A los animalitos también hay que consentirlos, mijo.",
+  "file": "W183_2_44.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (pets)",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB480",
+  "text": "Usted todavía no tiene mascota. Vaya al pasillo de mascotas de La Tienda.",
+  "file": "W183_2_45.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (nopet)",
+  "chars": 73,
+  "status": "ok"
+ },
+ {
+  "id": "VB481",
+  "text": "Aquí le mejoro sus cosas pa' la pelea. Se mejora una vez y queda pa' siempre.",
+  "file": "W183_2_46.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (items)",
+  "chars": 77,
+  "status": "ok"
+ },
+ {
+  "id": "VB482",
+  "text": "Las armas, las chaquetas y los amuletos se mejoran en «Equipo y estilo»: Mk II y Mk III. Allá tiene todo.",
+  "file": "W183_2_47.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (gear)",
+  "chars": 105,
+  "status": "ok"
+ },
+ {
+  "id": "VB483",
+  "text": "Listo, quedó como nuevo.",
+  "file": "W183_2_48.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (doneI)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB484",
+  "text": "Mire cómo se pone de contento el animalito.",
+  "file": "W183_2_49.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Maestro Lucho",
+  "where": "El taller de Maestro Lucho (doneP)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB501",
+  "text": "¡Erda, mi almuerzo! Seño Edelmira nunca se olvida de mí.",
+  "file": "W183_2_50.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ever",
+  "where": "El trueque de Bazurto step 2 line 0",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB502",
+  "text": "Te la cambio por este mango biche con sal y limón.",
+  "file": "W183_2_51.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ever",
+  "where": "El trueque de Bazurto step 2 line 1",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB503",
+  "text": "Llévaselo a Seño Petrona, la palenquera. Le encanta el mango biche.",
+  "file": "W183_2_52.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ever",
+  "where": "El trueque de Bazurto step 2 line 2",
+  "chars": 67,
+  "status": "ok"
+ },
+ {
+  "id": "VB504",
+  "text": "¿Hacemos el cambio?",
+  "file": "W183_2_53.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Ever",
+  "where": "El trueque de Bazurto step 2 ask",
+  "chars": 19,
+  "status": "ok"
+ },
+ {
+  "id": "VB521",
+  "text": "¿Una placa de porro? ¡Ay, hombe, me acordé de mi tierra!",
+  "file": "W183_2_54.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eliécer",
+  "where": "El trueque de Bazurto step 7 line 0",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB522",
+  "text": "Este sombrero vueltiao lo tejí yo, con caña flecha. Tiene veintiuna vueltas.",
+  "file": "W183_2_55.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eliécer",
+  "where": "El trueque de Bazurto step 7 line 1",
+  "chars": 76,
+  "status": "ok"
+ },
+ {
+  "id": "VB523",
+  "text": "Te lo regalo. Póntelo con orgullo, mijo.",
+  "file": "W183_2_56.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eliécer",
+  "where": "El trueque de Bazurto step 7 line 2",
+  "chars": 40,
+  "status": "ok"
+ },
+ {
+  "id": "VB524",
+  "text": "¿Cómo te queda?",
+  "file": "W183_2_57.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "speaker": "Don Eliécer",
+  "where": "El trueque de Bazurto step 7 ask",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB018",
+  "text": "¡Hola, mi amor! Camina con la cruceta. Con A hablas, lees letreros y abres puertas.",
+  "file": "W183_2_58.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "World map NPC talk (NPCS id boone)",
+  "chars": 83,
+  "status": "ok"
+ },
+ {
+  "id": "VB019",
+  "text": "Empieza por La Caseta, abajo a la izquierda. Gánale a El Eco y ya sabes cómo es la vaina.",
+  "file": "W183_2_59.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "World map NPC talk (NPCS id boone)",
+  "chars": 89,
+  "status": "ok"
+ },
+ {
+  "id": "VB020",
+  "text": "Del monte alto salen duendes. Cada uno es una ronda de práctica.",
+  "file": "W183_2_60.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "World map NPC talk (NPCS id boone)",
+  "chars": 64,
+  "status": "ok"
+ },
+ {
+  "id": "VB021",
+  "text": "¡Yalla, amor! Vamos, que se nos hace tarde.",
+  "file": "W183_2_61.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "World map NPC talk (NPCS id boone)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB022",
+  "text": "Habibi, mi tía Tachi hizo quibbe. ¡Ven a probarlo!",
+  "file": "W183_2_62.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "World map NPC talk (NPCS id boone)",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB039",
+  "text": "¿Tienes hambre?",
+  "file": "W183_2_63.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 15,
+  "status": "ok"
+ },
+ {
+  "id": "VB041",
+  "text": "Ahí viene la abuela. Salúdala.",
+  "file": "W183_2_64.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB047",
+  "text": "Mis zapatos negros están en la puerta.",
+  "file": "W183_2_65.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB049",
+  "text": "Ay, tengo sueño.",
+  "file": "W183_2_66.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 16,
+  "status": "ok"
+ },
+ {
+  "id": "VB050",
+  "text": "Cuidado, que el tinto está caliente.",
+  "file": "W183_2_67.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB057",
+  "text": "Quédate a comer. Hay arroz con coco.",
+  "file": "W183_2_68.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB063",
+  "text": "Mi tía Tachi viene de Florida la otra semana.",
+  "file": "W183_2_69.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Creature fight question (Spanish-first slab «Emily dice:»)",
+  "chars": 45,
+  "status": "ok"
+ },
+ {
+  "id": "VB130",
+  "text": "Esa no es, mi amor.",
+  "file": "W183_2_70.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza perk bark in fights (emily)",
+  "chars": 19,
+  "status": "ok"
+ },
+ {
+  "id": "VB136",
+  "text": "¡Chocolatinas Jet! ¿Te acordaste de mi álbum? Te quiero.",
+  "file": "W183_2_71.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza gift reaction (emily, love)",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB137",
+  "text": "¡Ay, qué lindo! Gracias, mi amor.",
+  "file": "W183_2_72.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza gift reaction (emily, like)",
+  "chars": 33,
+  "status": "ok"
+ },
+ {
+  "id": "VB138",
+  "text": "Gracias, mi amor.",
+  "file": "W183_2_73.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza gift reaction (emily, meh)",
+  "chars": 17,
+  "status": "ok"
+ },
+ {
+  "id": "VB154",
+  "text": "Mi pulsera. Para que me lleves contigo.",
+  "file": "W183_2_74.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza keepsake (La pulsera de Emily)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB160",
+  "text": "Mmm… sabe a mi infancia. Ven, abrázame.",
+  "file": "W183_2_75.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza dish (mango biche con sal y limón)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB238",
+  "text": "¿Sabes por qué te traje aquí? Es mi sitio favorito de Cartagena.",
+  "file": "W183_2_76.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) line 1",
+  "chars": 64,
+  "status": "ok"
+ },
+ {
+  "id": "VB239",
+  "text": "De niña venía con mi papá a ver el sol meterse en el mar.",
+  "file": "W183_2_77.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) line 2",
+  "chars": 57,
+  "status": "ok"
+ },
+ {
+  "id": "VB240",
+  "text": "Me pone feliz que estés aprendiendo. Mi familia lo nota, ¿sabes?",
+  "file": "W183_2_78.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) line 3",
+  "chars": 64,
+  "status": "ok"
+ },
+ {
+  "id": "VB241",
+  "text": "Mi mamá ya me preguntó cuándo vuelves.",
+  "file": "W183_2_79.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) line 4",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB242",
+  "text": "Ay, mi amor… gracias.",
+  "file": "W183_2_80.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) reaction to reply 0",
+  "chars": 21,
+  "status": "ok"
+ },
+ {
+  "id": "VB243",
+  "text": "¿Verdad? Ahora también es tuyo.",
+  "file": "W183_2_81.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) reaction to reply 1",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB244",
+  "text": "¡Sí! Ya te quiere, bobo.",
+  "file": "W183_2_82.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «Atardecer en la muralla» (emily2) reaction to reply 2",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB245",
+  "text": "Al principio me daba miedo presentarte a mi familia.",
+  "file": "W183_2_83.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) line 1",
+  "chars": 52,
+  "status": "ok"
+ },
+ {
+  "id": "VB246",
+  "text": "Mi familia es grande, bullosa… y habla rapidísimo.",
+  "file": "W183_2_84.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) line 2",
+  "chars": 50,
+  "status": "ok"
+ },
+ {
+  "id": "VB247",
+  "text": "Pero tú no te rendiste. Hasta Tía Tachi dice que le entiendes.",
+  "file": "W183_2_85.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) line 3",
+  "chars": 62,
+  "status": "ok"
+ },
+ {
+  "id": "VB248",
+  "text": "En la próxima cena familiar, quiero que tú hagas el brindis.",
+  "file": "W183_2_86.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) line 4",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB249",
+  "text": "¡Ese es mi amor!",
+  "file": "W183_2_87.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) reaction to reply 0",
+  "chars": 16,
+  "status": "ok"
+ },
+ {
+  "id": "VB250",
+  "text": "Los nervios son normales. Yo te ayudo.",
+  "file": "W183_2_88.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) reaction to reply 1",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB251",
+  "text": "Entonces todos se ríen contigo, no de ti.",
+  "file": "W183_2_89.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Confianza heart scene «El brindis» (emily4) reaction to reply 2",
+  "chars": 41,
+  "status": "ok"
+ },
+ {
+  "id": "VB252",
+  "text": "¡Mi amor! Ven, hablemos un ratico.",
+  "file": "W183_2_90.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Aprender en el mapa · family talk opener (emily)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB254",
+  "text": "Toma mi celular, mi mamá está en videollamada desde Florida.",
+  "file": "W183_2_91.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Aprender en el mapa · family talk opener (rina)",
+  "chars": 60,
+  "status": "ok"
+ },
+ {
+  "id": "VB255",
+  "text": "Toma, mi tía Tachi te quiere saludar desde Florida. ¡Ella habla rapidísimo!",
+  "file": "W183_2_92.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Aprender en el mapa · family talk opener (tachi)",
+  "chars": 75,
+  "status": "ok"
+ },
+ {
+  "id": "VB256",
+  "text": "Toma, mi papá está en la llamada. Salúdalo.",
+  "file": "W183_2_93.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Aprender en el mapa · family talk opener (baye)",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB257",
+  "text": "Toma, Tari está en la llamada. Dice que te pongas pilas.",
+  "file": "W183_2_94.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Aprender en el mapa · family talk opener (tari)",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB284",
+  "text": "¡Uy, mira! Este viene con colores de feria.",
+  "file": "W183_2_95.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Feria-coloured wild creature appears",
+  "chars": 43,
+  "status": "ok"
+ },
+ {
+  "id": "VB355",
+  "text": "Mi amor, ¿me compras una manilla de chaquiras donde Yeison? Las de la Torre del Reloj son las más lindas.",
+  "file": "W183_2_96.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Mandado de la familia request (la manilla)",
+  "chars": 105,
+  "status": "ok"
+ },
+ {
+  "id": "VB356",
+  "text": "Amor, me provocan unas alegrías. ¿Me traes unas de donde Seño Dionisia?",
+  "file": "W183_2_97.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Mandado de la familia request (las alegrías)",
+  "chars": 71,
+  "status": "ok"
+ },
+ {
+  "id": "VB357",
+  "text": "Mi amor, tráeme un mango biche con sal y limón de donde Seño Dionisia, porfa.",
+  "file": "W183_2_98.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Mandado de la familia request (el mango biche)",
+  "chars": 77,
+  "status": "ok"
+ },
+ {
+  "id": "VB367",
+  "text": "¡Gracias, mi amor! Eres un sol.",
+  "file": "W183_2_99.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Mandado accepted (emily)",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB373",
+  "text": "¡Gracias, mi amor! Toma, y quédate con las vueltas.",
+  "file": "W183_2_100.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "Mandado delivered, pays you (emily)",
+  "chars": 51,
+  "status": "ok"
+ },
+ {
+  "id": "VB379",
+  "text": "¿Y ese paquete, mi amor?",
+  "file": "W183_2_101.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "big gift arrives (emily)",
+  "chars": 24,
+  "status": "ok"
+ },
+ {
+  "id": "VB384",
+  "text": "¡Mi amor, una mochila wayuu! Está lindísima. La estreno mañana mismo.",
+  "file": "W183_2_102.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "big gift thanks (emily)",
+  "chars": 69,
+  "status": "ok"
+ },
+ {
+  "id": "VB490",
+  "text": "¡Ay, mi amor, qué detalle! Me encanta.",
+  "file": "W183_2_103.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "speaker": "Emily",
+  "where": "La Tienda gift reaction (emily, ok)",
+  "chars": 38,
+  "status": "ok"
+ },
+ {
+  "id": "VB015",
+  "text": "A ver, adivina: Tari es el mayor. ¿Cuántos años crees que tiene?",
+  "file": "W183_2_104.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Scene boss_19#1 «⚔️ Los Nervios · La familia de Emily»",
+  "chars": 64,
+  "status": "ok"
+ },
+ {
+  "id": "VB028",
+  "text": "¡Qué bien habla este muchacho!",
+  "file": "W183_2_105.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina (bark bank N)",
+  "where": "Las Tierras / road72 hit bark N.ok#2",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB132",
+  "text": "Tranquilo, mijo, yo te guardo la plata.",
+  "file": "W183_2_106.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza perk bark in fights (rina)",
+  "chars": 39,
+  "status": "ok"
+ },
+ {
+  "id": "VB139",
+  "text": "¡Girasoles! Mis flores favoritas. Ay, mijo, qué detalle.",
+  "file": "W183_2_107.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza gift reaction (rina, love)",
+  "chars": 56,
+  "status": "ok"
+ },
+ {
+  "id": "VB140",
+  "text": "Qué detalle tan lindo. Gracias, mijo.",
+  "file": "W183_2_108.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza gift reaction (rina, like)",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB141",
+  "text": "Gracias, mijo. Muy amable.",
+  "file": "W183_2_109.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza gift reaction (rina, meh)",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB155",
+  "text": "Este rosario era de mi mamá. Cuídalo, ¿sí?",
+  "file": "W183_2_110.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza keepsake (El rosario de la señorita Rina)",
+  "chars": 42,
+  "status": "ok"
+ },
+ {
+  "id": "VB161",
+  "text": "Ay, mijo, ven acá. Un abrazo.",
+  "file": "W183_2_111.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza dish (arepa de huevo)",
+  "chars": 29,
+  "status": "ok"
+ },
+ {
+  "id": "VB166",
+  "text": "¡Hola, mijo! ¿Me ves bien? Aquí hace un calor horrible.",
+  "file": "W183_2_112.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) line 1 · video call",
+  "chars": 55,
+  "status": "ok"
+ },
+ {
+  "id": "VB167",
+  "text": "Pero no es el calor de Cartagena, ¿oíste? Allá el calor tiene brisa.",
+  "file": "W183_2_113.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) line 2 · video call",
+  "chars": 68,
+  "status": "ok"
+ },
+ {
+  "id": "VB168",
+  "text": "Todas las tardes salgo aquí con mi café y rezo un rosario por mis hijos.",
+  "file": "W183_2_114.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) line 3 · video call",
+  "chars": 72,
+  "status": "ok"
+ },
+ {
+  "id": "VB169",
+  "text": "Y ahora también rezo por ti.",
+  "file": "W183_2_115.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) line 4 · video call",
+  "chars": 28,
+  "status": "ok"
+ },
+ {
+  "id": "VB170",
+  "text": "Ay, qué lindo. Dios te bendiga, mijo.",
+  "file": "W183_2_116.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) reaction to reply 0",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB171",
+  "text": "Todos los días, mijo. Pero donde está la familia, está mi casa.",
+  "file": "W183_2_117.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) reaction to reply 1",
+  "chars": 63,
+  "status": "ok"
+ },
+ {
+  "id": "VB172",
+  "text": "¡Jajá! Ya hablas como costeño, mijo.",
+  "file": "W183_2_118.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «El balcón en Florida» (rina2) reaction to reply 2",
+  "chars": 36,
+  "status": "ok"
+ },
+ {
+  "id": "VB173",
+  "text": "Ven, mijo, te voy a enseñar la arepa de huevo.",
+  "file": "W183_2_119.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) line 1",
+  "chars": 46,
+  "status": "ok"
+ },
+ {
+  "id": "VB174",
+  "text": "Primero la arepa se fríe, después se abre con cuidado…",
+  "file": "W183_2_120.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) line 2",
+  "chars": 54,
+  "status": "ok"
+ },
+ {
+  "id": "VB175",
+  "text": "…le metes el huevo y otra vez al aceite. ¡Cuidado, que quema!",
+  "file": "W183_2_121.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) line 3",
+  "chars": 61,
+  "status": "ok"
+ },
+ {
+  "id": "VB176",
+  "text": "Mi mamá me la enseñó a mí, y yo se la enseñé a Emily.",
+  "file": "W183_2_122.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) line 4",
+  "chars": 53,
+  "status": "ok"
+ },
+ {
+  "id": "VB177",
+  "text": "Ahora te toca a ti. Esta receta es de la familia.",
+  "file": "W183_2_123.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) line 5",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB178",
+  "text": "Tú ya eres de la familia, mijo.",
+  "file": "W183_2_124.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) reaction to reply 0",
+  "chars": 31,
+  "status": "ok"
+ },
+ {
+  "id": "VB179",
+  "text": "¡Claro! Las veces que quieras.",
+  "file": "W183_2_125.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) reaction to reply 1",
+  "chars": 30,
+  "status": "ok"
+ },
+ {
+  "id": "VB180",
+  "text": "Espérate a que la pruebes.",
+  "file": "W183_2_126.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Confianza heart scene «La receta de la arepa de huevo» (rina4) reaction to reply 2",
+  "chars": 26,
+  "status": "ok"
+ },
+ {
+  "id": "VB288",
+  "text": "¡Ay, bienvenido, mijo! Pase, pase.",
+  "file": "W183_2_127.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Islas «Me presento» (presento) line 1 (Escucha phase)",
+  "chars": 34,
+  "status": "ok"
+ },
+ {
+  "id": "VB290",
+  "text": "El gusto es mío. ¿Usted es el novio de Emily?",
+  "file": "W183_2_128.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Islas «Me presento» (presento) line 3 (Escucha phase)",
+  "chars": 45,
+  "status": "ok"
+ },
+ {
+  "id": "VB292",
+  "text": "¡Qué bueno! ¿Y usted habla español?",
+  "file": "W183_2_129.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Islas «Me presento» (presento) line 5 (Escucha phase)",
+  "chars": 35,
+  "status": "ok"
+ },
+ {
+  "id": "VB294",
+  "text": "Ah, muy bien. Aquí lo ayudamos, mijo.",
+  "file": "W183_2_130.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Islas «Me presento» (presento) line 7 (Escucha phase)",
+  "chars": 37,
+  "status": "ok"
+ },
+ {
+  "id": "VB346",
+  "text": "Mijo, ¿me haces un favor? Cómprame un rosario de la Candelaria donde Seño Nelly y me lo mandas a Florida.",
+  "file": "W183_2_131.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Mandado de la familia request (el rosario) · by message",
+  "chars": 105,
+  "status": "ok"
+ },
+ {
+  "id": "VB347",
+  "text": "Mijo, ¿me mandas una estampita de San Charbel? Seño Nelly las vende. La mía ya está viejita.",
+  "file": "W183_2_132.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Mandado de la familia request (la estampita) · by message",
+  "chars": 92,
+  "status": "ok"
+ },
+ {
+  "id": "VB348",
+  "text": "Ay, mijo, extraño los dulces de Cartagena. ¿Me mandas unas alegrías de donde Seño Dionisia?",
+  "file": "W183_2_133.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Mandado de la familia request (las alegrías) · by message",
+  "chars": 91,
+  "status": "ok"
+ },
+ {
+  "id": "VB364",
+  "text": "Gracias, mijo. Dios te lo pague.",
+  "file": "W183_2_134.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Mandado accepted (rina)",
+  "chars": 32,
+  "status": "ok"
+ },
+ {
+  "id": "VB370",
+  "text": "Gracias, mijo. Ahí te mandé la plata. Quédate con las vueltas.",
+  "file": "W183_2_135.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "Mandado delivered, pays you (rina)",
+  "chars": 62,
+  "status": "ok"
+ },
+ {
+  "id": "VB376",
+  "text": "¡Mijo, me llegó un paquete de Cartagena! ¿Y esto?",
+  "file": "W183_2_136.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "big gift arrives (rina)",
+  "chars": 49,
+  "status": "ok"
+ },
+ {
+  "id": "VB381",
+  "text": "¡Ay, mijo! La Virgen de la Candelaria aquí en mi casa de Florida. Dios te lo pague, de verdad.",
+  "file": "W183_2_137.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "big gift thanks (rina)",
+  "chars": 94,
+  "status": "ok"
+ },
+ {
+  "id": "VB485",
+  "text": "¡Ay, mijo, qué cosa tan linda! Dios te lo pague.",
+  "file": "W183_2_138.mp3",
+  "voice": "lwdhRScZZDhJwqDafsVP",
+  "speaker": "Señorita Rina",
+  "where": "La Tienda gift reaction (rina, ok)",
+  "chars": 48,
+  "status": "ok"
+ }
+]
