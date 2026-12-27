@@ -14,7 +14,7 @@
    RELEASE is the one constant to bump each ship ('1.52' next; an old-style 's152' still shows as 1.52).
    Usage: node tools/fx150safe.js [page.html] */
 const fs = require('fs');
-const RELEASE = '1.54';
+const RELEASE = '1.55';
 const VERSION = String(RELEASE).replace(/^s(\d)(\d\d)$/, '$1.$2');
 
 /* nested defaults for old or partial saves: key -> object of defaults. Only fills what is missing (never overwrites). */
