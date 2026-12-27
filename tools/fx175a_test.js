@@ -166,7 +166,7 @@ const D = JSON.parse(DATA);
       await P(0);await P(0);const k=HZisl175a.state().k,s1=v().dataset.scr;await P(1);await w(300);const s2=v()&&v().dataset.scr,f2=document.activeElement&&document.activeElement.dataset.f175a;
       await P(1);await w(900);return JSON.stringify({k,s1,s2,f2,menu:!!document.querySelector("#m164"),isl:!!v()})})()`);
     check('L16 B in the middle of an island goes back to the Islas list (focus on that island), B again goes to the ☰ menu', bm.k === 2 && bm.s1 === 'isl' && bm.s2 === 'hub' && bm.f2 === 'i0' && bm.menu && !bm.isl, bm);
-    const au = await J(`(async()=>{const all=[];HZisl175a.data.islands.forEach(I=>I.lines.forEach(l=>all.push([l.es,!!l.clip,!!(window.HZvoiced&&HZvoiced(l.es))])));
+    const au = await J(`(async()=>{const all=[];HZisl175a.data.islands.forEach(I=>I.lines.forEach(l=>all.push([l.vk||l.es,!!l.clip,!!(window.HZvoiced&&HZvoiced(l.vk||l.es))])));
       return JSON.stringify({played:__play,voiced:all.filter(x=>x[2]).map(x=>x[0]),optIn:all.filter(x=>x[1]).map(x=>[x[0],x[2]])})})()`);
     check('L17 audio: Escucha played no clip that the data has not opted in (an exact-text clip in another speaker\'s voice stays silent); every opted-in line has a clip',
       Array.isArray(au.played) && au.played.every(l => au.optIn.some(o => o[0] === l[0])) && au.optIn.every(o => o[1]), au);

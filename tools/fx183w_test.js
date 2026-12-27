@@ -45,6 +45,8 @@ const R = X.lines(), L = R.lines;
 
 /* ---- static checks on the built page ---- */
 const s = fs.readFileSync(file, 'utf8');
+/* fx184w (the next step) gives Tía Tachi's Islas line her own clip */
+const V184 = s.includes('<meta name="fx184w" content="applied">');
 {
   check('S1 marker present', cnt(s, X.MARK) === 1);
   const bad = [];
@@ -77,13 +79,13 @@ const s = fs.readFileSync(file, 'utf8');
   const hooks = X.PLAY.filter(([a, b]) => cnt(s, b.slice(-70)) !== 1).map(([a]) => String(a).slice(0, 50));
   check('S10 every screen hook is in the page', !hooks.length, hooks);
   const isl = L.filter(e => /^Islas /.test(e.where)), ii = s.indexOf(X.ISL_A), D = s.slice(ii, s.indexOf(';\n', ii));
-  check('S11 Islas: 31 recorded lines carry clip:true; Tía Tachi\'s «Muy bien, gracias a Dios. ¿Y usted?» does not', isl.length === 31 &&
-    isl.every(e => cnt(D, '"es":' + Q(e.text) + ',"clip":true,') === 1) && !D.includes('"es":"Muy bien, gracias a Dios. ¿Y usted?","clip":true'));
+  check('S11 Islas: 31 recorded lines carry clip:true; Tía Tachi\'s «Muy bien, gracias a Dios. ¿Y usted?» ' + (V184 ? 'has her own clip (fx184w)' : 'does not'), isl.length === 31 &&
+    isl.every(e => cnt(D, '"es":' + Q(e.text) + ',"clip":true,') === 1) && D.includes('"es":"Muy bien, gracias a Dios. ¿Y usted?","clip":true') === V184 && (!V184 || D.includes('"es":"Muy bien, gracias a Dios. ¿Y usted?","clip":true,"vk":"Muy bien, gracias a Dios. ¿Y usted? · Tía Tachi"')));
   const mi = s.indexOf('const MINE=new Set(['), MINE = JSON.parse(s.slice(mi + 'const MINE=new Set('.length, s.indexOf(']);', mi) + 1));
   check('S12 the two Tu vida replies to Baye are player lines (MINE)', ['Sí, ayer. ¡Con este calor!', '¡Claro que me provoca! Ya le dije a Tari que me apunto.'].every(t => MINE.includes(t)));
   check('S13 the ci2 fill maps sentence 1 and sentence 5', /HZcifill183w/.test(s) && /"ci2":\{"0":"W183_0_\d+\.mp3","18\.6":"W183_0_\d+\.mp3"\}/.test(s));
   const skipBad = R.skipped.filter(e => cnt(s, X.TAG(e.file)) || cnt(s, Q(e.file))).map(e => e.file);
-  check('S14 clips not used stay out of the page', !skipBad.length, skipBad);
+  check('S14 v183 clips not used stay out of the page', !skipBad.length, skipBad);
   check('S15 the shared key still plays the player clip', s.includes('"Muy bien, gracias a Dios. ¿Y usted?":["V_me4_h.mp3",22.64,25.12]'));
   check('S16 every new tag fits the AppImage splitter pattern', L.every(e => new RegExp(X.TAG(e.file).replace(/[.]/g, '\\.') + '[A-Za-z0-9+/=]+</script>').test(s.slice(s.indexOf(X.TAG(e.file)), s.indexOf(X.TAG(e.file)) + 400000))));
 }
@@ -132,7 +134,7 @@ const s = fs.readFileSync(file, 'utf8');
     const ne = L.filter(e => e.speaker === 'Seño Nelly').map(e => e.file), g5 = files(await played(1800));
     check('H8 La Tienda plays Seño Nelly\'s greeting at her stall', g5.some(x => ne.includes(x)), g5);
     const isl = await J(`JSON.stringify((()=>{const I0=window.ISL175A||{},I=Array.isArray(I0)?I0:(I0.islands||[]);let n=0;I.forEach(x=>(x.lines||[]).forEach(l=>{if(l.clip===true&&window.HZvoiced(l.es))n++}));return n})())`);
-    check('H9 live Islas data: 31 lines with a clip', isl === 31, isl);
+    check('H9 live Islas data: ' + (V184 ? 32 : 31) + ' lines with a clip', isl === (V184 ? 32 : 31), isl);
     const ci = await J(`typeof window.HZcifill183w`);
     check('H10 the ci2 fill is installed', ci === 'function', ci);
     check('H11 no page exceptions', !C.exc.length, C.exc.slice(0, 3));

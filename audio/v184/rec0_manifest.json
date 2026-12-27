@@ -1,0 +1,542 @@
+[
+ {
+  "id": "VB398",
+  "text": "¡Y tenga su ñapa, mijo: un agua de panela pa'l calor!",
+  "file": "audio/v184/W184_0_001.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Seño Nelly",
+  "where": "La Tienda · la ñapa (Seño Nelly)",
+  "status": "ok"
+ },
+ {
+  "id": "VB401",
+  "text": "Y su ñapa, mi amor: un mango biche bien saladito.",
+  "file": "audio/v184/W184_0_002.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Seño Dionisia",
+  "where": "La Tienda · la ñapa (Seño Dionisia)",
+  "status": "ok"
+ },
+ {
+  "id": "VB538",
+  "text": "¡A la orden, mijo! La fila de La Cafetería le da la vuelta a la cuadra. Métase detrás del mostrador y ayúdeme.",
+  "file": "audio/v184/W184_0_003.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Rosa",
+  "where": "World map NPC talk (NPCS id marsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB539",
+  "text": "Cobre lo justo, escoja la palabra justa y que nadie se canse de esperar.",
+  "file": "audio/v184/W184_0_004.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Rosa",
+  "where": "World map NPC talk (NPCS id marsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB540",
+  "text": "Lo que fallas vuelve como un eco, justo antes de que se te olvide. Si lo recuerdas una semana seguida, se cura.",
+  "file": "audio/v184/W184_0_005.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Dra. Valencia",
+  "where": "World map NPC talk (NPCS id hayes)",
+  "status": "ok"
+ },
+ {
+  "id": "VB541",
+  "text": "Eso se llama repaso espaciado. Es la forma más comprobada de que algo se te quede.",
+  "file": "audio/v184/W184_0_006.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Dra. Valencia",
+  "where": "World map NPC talk (NPCS id hayes)",
+  "status": "ok"
+ },
+ {
+  "id": "VB544",
+  "text": "Las terminaciones van en orden: yo, tú, él, nosotros, ellos. Repítelas aquí hasta que salgan solitas.",
+  "file": "audio/v184/W184_0_007.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Lucía",
+  "where": "World map NPC talk (NPCS id tate)",
+  "status": "ok"
+ },
+ {
+  "id": "VB545",
+  "text": "En la hojita de repaso tienes todas las terminaciones que no se te pueden olvidar.",
+  "file": "audio/v184/W184_0_008.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Lucía",
+  "where": "World map NPC talk (NPCS id tate)",
+  "status": "ok"
+ },
+ {
+  "id": "VB546",
+  "text": "El Examen lo revisa todo, mijo: cada capítulo y la Sobremesa.",
+  "file": "audio/v184/W184_0_009.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Abuela Carmen",
+  "where": "World map NPC talk (NPCS id bell)",
+  "status": "ok"
+ },
+ {
+  "id": "VB547",
+  "text": "No apunte a pasar. Apunte a 90, pa' que llegue listo a Cartagena.",
+  "file": "audio/v184/W184_0_010.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Abuela Carmen",
+  "where": "World map NPC talk (NPCS id bell)",
+  "status": "ok"
+ },
+ {
+  "id": "VB550",
+  "text": "Yo atiendo el pasillo de mascotas en La Tienda. Hay unos chiquitos buscando casa.",
+  "file": "audio/v184/W184_0_011.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Valentina",
+  "where": "World map NPC talk (NPCS id kennel)",
+  "status": "ok"
+ },
+ {
+  "id": "VB551",
+  "text": "Rex aguanta un golpe por ti, Whiskers encuentra plata, el ganso te sube el progreso y el halcón afina tus golpes críticos.",
+  "file": "audio/v184/W184_0_012.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Valentina",
+  "where": "World map NPC talk (NPCS id kennel)",
+  "status": "ok"
+ },
+ {
+  "id": "VB552",
+  "text": "Párate frente a tu mascota y dale A. Tiene cosas que contarte.",
+  "file": "audio/v184/W184_0_013.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Valentina",
+  "where": "World map NPC talk (NPCS id kennel)",
+  "status": "ok"
+ },
+ {
+  "id": "VB557",
+  "text": "Yo soy la vecina. Desde esta ventana lo veo todo, mijo.",
+  "file": "audio/v184/W184_0_014.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Señora Inés",
+  "where": "World map NPC talk (NPCS id shah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB558",
+  "text": "¿Ya conoció a la familia de Emily? ¡Qué emoción!",
+  "file": "audio/v184/W184_0_015.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Señora Inés",
+  "where": "World map NPC talk (NPCS id shah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB566",
+  "text": "Locutora de la emisora del barrio. Hoy: cien por ciento de probabilidad de estudiar.",
+  "file": "audio/v184/W184_0_016.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Laura",
+  "where": "World map NPC talk (NPCS id zhao)",
+  "status": "ok"
+ },
+ {
+  "id": "VB567",
+  "text": "Pon radio en español en el carro. El oído aprende antes que la boca.",
+  "file": "audio/v184/W184_0_017.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Laura",
+  "where": "World map NPC talk (NPCS id zhao)",
+  "status": "ok"
+ },
+ {
+  "id": "VB570",
+  "text": "Enfermera de la clínica. ¡De buenas usted! Yo hago visitas a domicilio.",
+  "file": "audio/v184/W184_0_018.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Enfermera Paola",
+  "where": "World map NPC talk (NPCS id grant)",
+  "status": "ok"
+ },
+ {
+  "id": "VB571",
+  "text": "«Me duele la cabeza»: apréndasela antes de que la necesite.",
+  "file": "audio/v184/W184_0_019.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Enfermera Paola",
+  "where": "World map NPC talk (NPCS id grant)",
+  "status": "ok"
+ },
+ {
+  "id": "VB574",
+  "text": "Entrenadora de La Cancha. Quince preguntas, y las opciones no salen hasta que digas la tuya.",
+  "file": "audio/v184/W184_0_020.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Entrenadora Natalia",
+  "where": "World map NPC talk (NPCS id kowalski)",
+  "status": "ok"
+ },
+ {
+  "id": "VB575",
+  "text": "Lo que falles vuelve tres preguntas después. Acierta ahí, y otra vez mañana, y ya es tuyo.",
+  "file": "audio/v184/W184_0_021.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Entrenadora Natalia",
+  "where": "World map NPC talk (NPCS id kowalski)",
+  "status": "ok"
+ },
+ {
+  "id": "VB578",
+  "text": "Aquí en El Chequeo te muestro clarito lo que sabes y lo que no.",
+  "file": "audio/v184/W184_0_022.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doctora Ramos",
+  "where": "World map NPC talk (NPCS id romero)",
+  "status": "ok"
+ },
+ {
+  "id": "VB579",
+  "text": "En el Mapa de lo que sabes, rojo es pa' practicar y verde es que ya es tuyo.",
+  "file": "audio/v184/W184_0_023.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doctora Ramos",
+  "where": "World map NPC talk (NPCS id romero)",
+  "status": "ok"
+ },
+ {
+  "id": "VB580",
+  "text": "Cuido la capilla. Ven antes de dormir y repasa lo que fallaste hoy.",
+  "file": "audio/v184/W184_0_024.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Hermana Clara",
+  "where": "World map NPC talk (NPCS id kim)",
+  "status": "ok"
+ },
+ {
+  "id": "VB581",
+  "text": "El sueño lo fija. Madrugada lo comprueba en la mañana.",
+  "file": "audio/v184/W184_0_025.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Hermana Clara",
+  "where": "World map NPC talk (NPCS id kim)",
+  "status": "ok"
+ },
+ {
+  "id": "VB600",
+  "text": "¡Hola, mi amor! Ven, que mi mamá ya está preguntando por ti.",
+  "file": "audio/v184/W184_0_026.mp3",
+  "voice": "ZBwnRDv8bTJaHNXcXHiA",
+  "voice_name": "Iris My Love",
+  "speaker": "Emily",
+  "where": "Amigos page · neighbour line (boone)",
+  "status": "ok"
+ },
+ {
+  "id": "VB602",
+  "text": "¡A la orden, mijo! La cafetería está llena hoy. ¿Me echas una mano?",
+  "file": "audio/v184/W184_0_027.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Rosa",
+  "where": "Amigos page · neighbour line (marsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB603",
+  "text": "Las palabras te vuelven justo antes de que se te olviden. Así se quedan.",
+  "file": "audio/v184/W184_0_028.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Dra. Valencia",
+  "where": "Amigos page · neighbour line (hayes)",
+  "status": "ok"
+ },
+ {
+  "id": "VB605",
+  "text": "Despacio se llega lejos. Una frase bien dicha vale más que diez a medias.",
+  "file": "audio/v184/W184_0_029.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doña Lucía",
+  "where": "Amigos page · neighbour line (tate)",
+  "status": "ok"
+ },
+ {
+  "id": "VB606",
+  "text": "Venga, mijo, siéntese aquí conmigo un ratico.",
+  "file": "audio/v184/W184_0_030.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Abuela Carmen",
+  "where": "Amigos page · neighbour line (bell)",
+  "status": "ok"
+ },
+ {
+  "id": "VB607",
+  "text": "Yo aprendo inglés y tú español. A ver quién habla mejor en diciembre.",
+  "file": "audio/v184/W184_0_031.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "voice_name": "Orozco (Fredo/cousins, O)",
+  "speaker": "Primo Camilo",
+  "where": "Amigos page · neighbour line (vega)",
+  "status": "ok"
+ },
+ {
+  "id": "VB609",
+  "text": "Los animalitos de la tienda están buscando casa. ¿Ya conociste a Xolo?",
+  "file": "audio/v184/W184_0_032.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Valentina",
+  "where": "Amigos page · neighbour line (kennel)",
+  "status": "ok"
+ },
+ {
+  "id": "VB611",
+  "text": "¡Ay, mijo, usted está flaquito! ¿Ya comió?",
+  "file": "audio/v184/W184_0_033.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "Grandma Aurora",
+  "speaker": "Tía Tachi",
+  "where": "Amigos page · neighbour line (lee)",
+  "status": "ok"
+ },
+ {
+  "id": "VB612",
+  "text": "¿Tú juegas FIFA? ¡Qué nota! Ahorita echamos un partido.",
+  "file": "audio/v184/W184_0_034.mp3",
+  "voice": "MFczlrjgpEos5t8Rwlto",
+  "voice_name": "Orozco (Fredo/cousins, O)",
+  "speaker": "Fredo",
+  "where": "Amigos page · neighbour line (torres)",
+  "status": "ok"
+ },
+ {
+  "id": "VB614",
+  "text": "Yo desde esta ventana lo veo todo, mijo. ¿Ya conociste a la familia de Emily?",
+  "file": "audio/v184/W184_0_035.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Señora Inés",
+  "where": "Amigos page · neighbour line (shah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB619",
+  "text": "En la emisora del barrio hoy suena pura champeta. ¡Súbele!",
+  "file": "audio/v184/W184_0_036.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Laura",
+  "where": "Amigos page · neighbour line (zhao)",
+  "status": "ok"
+ },
+ {
+  "id": "VB621",
+  "text": "«Me duele la cabeza»: apréndetela antes de que la necesites.",
+  "file": "audio/v184/W184_0_037.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Enfermera Paola",
+  "where": "Amigos page · neighbour line (grant)",
+  "status": "ok"
+ },
+ {
+  "id": "VB623",
+  "text": "Lo que fallas te vuelve a salir en un ratico. Si lo aciertas ahí y otra vez mañana, ya es tuyo.",
+  "file": "audio/v184/W184_0_038.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Entrenadora Natalia",
+  "where": "Amigos page · neighbour line (kowalski)",
+  "status": "ok"
+ },
+ {
+  "id": "VB625",
+  "text": "Te muestro lo que ya sabes y lo que te falta. Sin regaños.",
+  "file": "audio/v184/W184_0_039.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Doctora Ramos",
+  "where": "Amigos page · neighbour line (romero)",
+  "status": "ok"
+ },
+ {
+  "id": "VB626",
+  "text": "Pasa antes de dormir y repasa lo de hoy. El sueño lo guarda.",
+  "file": "audio/v184/W184_0_040.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "Hermana Clara",
+  "where": "Amigos page · neighbour line (kim)",
+  "status": "ok"
+ },
+ {
+  "id": "VB627",
+  "text": "Poco a poco se va lejos.",
+  "file": "audio/v184/W184_0_041.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB628",
+  "text": "Aquí todos te hablamos en español, ¿listo?",
+  "file": "audio/v184/W184_0_042.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB629",
+  "text": "Si no entiendes, di: «¿Me repite, por favor?»",
+  "file": "audio/v184/W184_0_043.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB630",
+  "text": "¡Qué nota! Ya suenas más costeño.",
+  "file": "audio/v184/W184_0_044.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB631",
+  "text": "Escucha primero, después hablas.",
+  "file": "audio/v184/W184_0_045.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB632",
+  "text": "Aquí uno aprende equivocándose, mijo.",
+  "file": "audio/v184/W184_0_046.mp3",
+  "voice": "heUagVbSyc7SphaYWFT3",
+  "voice_name": "Claudia Isabel",
+  "speaker": "barrio NPC (El Director bark)",
+  "where": "El Director bark near any NPC",
+  "status": "ok"
+ },
+ {
+  "id": "VB633",
+  "text": "¡Métete pa' dentro, rápido!",
+  "file": "audio/v184/W184_0_047.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Twist «aguacero» right reply (optional, tw172a_lines.md)",
+  "status": "ok"
+ },
+ {
+  "id": "VB634",
+  "text": "Tranquilo, que ya mismo vuelve.",
+  "file": "audio/v184/W184_0_048.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Twist «luz» right reply (optional, tw172a_lines.md)",
+  "status": "ok"
+ },
+ {
+  "id": "VB635",
+  "text": "¡Erda, qué bacano!",
+  "file": "audio/v184/W184_0_049.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Twist «pico» right reply (optional, tw172a_lines.md)",
+  "status": "ok"
+ },
+ {
+  "id": "VB636",
+  "text": "Tome, diez mil.",
+  "file": "audio/v184/W184_0_050.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Twist «precio» right reply (optional, tw172a_lines.md)",
+  "status": "ok"
+ },
+ {
+  "id": "VB637",
+  "text": "Siga derecho y voltee a la izquierda.",
+  "file": "audio/v184/W184_0_051.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Visitor «paisa» right reply (optional)",
+  "status": "ok"
+ },
+ {
+  "id": "VB638",
+  "text": "Sí, regáleme uno, por favor.",
+  "file": "audio/v184/W184_0_052.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Visitor «tintera» right reply (optional)",
+  "status": "ok"
+ },
+ {
+  "id": "VB639",
+  "text": "La hicotea",
+  "file": "audio/v184/W184_0_053.mp3",
+  "voice": "Mj3DqkaO7pGoLz6e6049",
+  "voice_name": "Empa's Voice",
+  "speaker": "player",
+  "where": "Visitor «eusebio» right reply (optional)",
+  "status": "ok"
+ },
+ {
+  "id": "VB640",
+  "text": "Muy bien, gracias a Dios. ¿Y usted?",
+  "file": "audio/v184/W184_0_054.mp3",
+  "voice": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "Grandma Aurora",
+  "speaker": "Tía Tachi",
+  "where": "Islas «Preguntas» (preguntas), Tía Tachi line",
+  "status": "ok"
+ }
+]

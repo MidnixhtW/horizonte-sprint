@@ -1,0 +1,552 @@
+[
+ {
+  "id": "VB399",
+  "text": "¡Eche, pelao, ahí le va su ñapa: una mojarrita frita!",
+  "file": "audio/v184/W184_1_001.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Don Chepe",
+  "where": "La Tienda · la ñapa (Don Chepe)",
+  "status": "ok"
+ },
+ {
+  "id": "VB400",
+  "text": "¡Y de ñapa, mi llave, un llavero de avioncito!",
+  "file": "audio/v184/W184_1_002.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Yeison",
+  "where": "La Tienda · la ñapa (Yeison)",
+  "status": "ok"
+ },
+ {
+  "id": "VB536",
+  "text": "¿Qué más, mi llave? El monte está lleno de duendes hoy.",
+  "file": "audio/v184/W184_1_003.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Andrés",
+  "where": "World map NPC talk (NPCS id rivera)",
+  "status": "ok"
+ },
+ {
+  "id": "VB537",
+  "text": "Pelea en el monte. Con cinco victorias te doy algo bueno. ¡De una!",
+  "file": "audio/v184/W184_1_004.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Andrés",
+  "where": "World map NPC talk (NPCS id rivera)",
+  "status": "ok"
+ },
+ {
+  "id": "VB542",
+  "text": "Consejo de sobremesa: primero el respeto. Usted con los mayores, cariño con todos.",
+  "file": "audio/v184/W184_1_005.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Padre Juan",
+  "where": "World map NPC talk (NPCS id ruiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB543",
+  "text": "Quédese en la mesa, pregunte y celébrele la comida. Pararse de la mesa antes de tiempo dice más que cualquier palabra.",
+  "file": "audio/v184/W184_1_006.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Padre Juan",
+  "where": "World map NPC talk (NPCS id ruiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB548",
+  "text": "Aquí en la Costa decimos «¡ajá!» y «mi llave». En Bogotá dicen «sumercé». Apréndete los dos y todo el mundo te va a querer.",
+  "file": "audio/v184/W184_1_007.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "World map NPC talk (NPCS id vet)",
+  "status": "ok"
+ },
+ {
+  "id": "VB549",
+  "text": "En Colombia, pa' hablarle a varios se dice «ustedes». Siempre.",
+  "file": "audio/v184/W184_1_008.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "World map NPC talk (NPCS id vet)",
+  "status": "ok"
+ },
+ {
+  "id": "VB553",
+  "text": "En el edificio decimos: «déjeme revisar». Con los jefes, siempre usted.",
+  "file": "audio/v184/W184_1_009.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Celador Ríos",
+  "where": "World map NPC talk (NPCS id cook)",
+  "status": "ok"
+ },
+ {
+  "id": "VB554",
+  "text": "Yo me crié en Cali. Si me entiendes a mí, le entiendes a cualquiera.",
+  "file": "audio/v184/W184_1_010.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Celador Ríos",
+  "where": "World map NPC talk (NPCS id cook)",
+  "status": "ok"
+ },
+ {
+  "id": "VB555",
+  "text": "Trabajo en sistemas en la Alcaldía. Necesito el correo funcionando antes de la reunión de las ocho.",
+  "file": "audio/v184/W184_1_011.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Ingeniero Ortega",
+  "where": "World map NPC talk (NPCS id brooks)",
+  "status": "ok"
+ },
+ {
+  "id": "VB556",
+  "text": "Usted, señor Ríos. En el trabajo, siempre usted.",
+  "file": "audio/v184/W184_1_012.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Ingeniero Ortega",
+  "where": "World map NPC talk (NPCS id brooks)",
+  "status": "ok"
+ },
+ {
+  "id": "VB559",
+  "text": "Taxista, treinta años en Cartagena. ¿Pa' dónde va?",
+  "file": "audio/v184/W184_1_013.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Don Álvaro",
+  "where": "World map NPC talk (NPCS id rollins)",
+  "status": "ok"
+ },
+ {
+  "id": "VB560",
+  "text": "Dígame a dónde va con «para», no con «por». «Por» es que quiere dar vueltas y ya.",
+  "file": "audio/v184/W184_1_014.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Don Álvaro",
+  "where": "World map NPC talk (NPCS id rollins)",
+  "status": "ok"
+ },
+ {
+  "id": "VB561",
+  "text": "Piloto de avión. Cartagena–Miami, ida y vuelta, toda la semana.",
+  "file": "audio/v184/W184_1_015.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Piloto Mejía",
+  "where": "World map NPC talk (NPCS id walsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB562",
+  "text": "Su acento es mejor de lo que cree. Siga hablando.",
+  "file": "audio/v184/W184_1_016.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Piloto Mejía",
+  "where": "World map NPC talk (NPCS id walsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB563",
+  "text": "Profesor de salsa. Uno, dos, tres... cinco, seis, siete.",
+  "file": "audio/v184/W184_1_017.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Profe Diego",
+  "where": "World map NPC talk (NPCS id mensah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB564",
+  "text": "El español es como la salsa: si piensas cada paso, te enredas. Practica hasta que los pies se lo sepan.",
+  "file": "audio/v184/W184_1_018.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Profe Diego",
+  "where": "World map NPC talk (NPCS id mensah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB565",
+  "text": "Sirvo en la Divina Liturgia los domingos. Que Dios lo bendiga.",
+  "file": "audio/v184/W184_1_019.mp3",
+  "voice": "BkyWsgIYNaGfKkrc5JgH",
+  "voice_name": "Orthodox priest voice (M)",
+  "speaker": "Diácono Esteban",
+  "where": "World map NPC talk (NPCS id cole)",
+  "status": "ok"
+ },
+ {
+  "id": "VB568",
+  "text": "Cocinero. Veinte años haciendo posta negra.",
+  "file": "audio/v184/W184_1_020.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Chef Ortiz",
+  "where": "World map NPC talk (NPCS id ortiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB569",
+  "text": "Come comida de verdad antes de un día largo de español. El cerebro funciona con arepa.",
+  "file": "audio/v184/W184_1_021.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Chef Ortiz",
+  "where": "World map NPC talk (NPCS id ortiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB572",
+  "text": "Yo manejo el museíto de historia. Pregúnteme por Bolívar un día de estos.",
+  "file": "audio/v184/W184_1_022.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Don Gustavo",
+  "where": "World map NPC talk (NPCS id hale)",
+  "status": "ok"
+ },
+ {
+  "id": "VB573",
+  "text": "Toda historia del pasado baila con dos tiempos: lo que pasó y cómo eran las cosas.",
+  "file": "audio/v184/W184_1_023.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Don Gustavo",
+  "where": "World map NPC talk (NPCS id hale)",
+  "status": "ok"
+ },
+ {
+  "id": "VB576",
+  "text": "Yo manejo las cámaras en El Concurso. Xolo presenta; yo llevo los puntos.",
+  "file": "audio/v184/W184_1_024.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Felipe",
+  "where": "World map NPC talk (NPCS id adeyemi)",
+  "status": "ok"
+ },
+ {
+  "id": "VB577",
+  "text": "Las casillas de $400 son las preguntas que más fallas. Ahí está la plata.",
+  "file": "audio/v184/W184_1_025.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Felipe",
+  "where": "World map NPC talk (NPCS id adeyemi)",
+  "status": "ok"
+ },
+ {
+  "id": "VB582",
+  "text": "¡Súbale, que esa es la que me gusta!",
+  "file": "audio/v184/W184_1_026.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "barrio crowd (picó «El Pelao Sound»)",
+  "where": "Tu rincón · picó crowd shout",
+  "status": "ok"
+ },
+ {
+  "id": "VB583",
+  "text": "¡Eche, El Pelao Sound sí suena bacano!",
+  "file": "audio/v184/W184_1_027.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "barrio crowd (picó «El Pelao Sound»)",
+  "where": "Tu rincón · picó crowd shout",
+  "status": "ok"
+ },
+ {
+  "id": "VB584",
+  "text": "¡Ajá, a bailar todo el mundo, que esto se prendió!",
+  "file": "audio/v184/W184_1_028.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "barrio crowd (picó «El Pelao Sound»)",
+  "where": "Tu rincón · picó crowd shout",
+  "status": "ok"
+ },
+ {
+  "id": "VB585",
+  "text": "¡Ahí le va!",
+  "file": "audio/v184/W184_1_029.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (play)",
+  "status": "ok"
+ },
+ {
+  "id": "VB586",
+  "text": "Tome, mijo.",
+  "file": "audio/v184/W184_1_030.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (play)",
+  "status": "ok"
+ },
+ {
+  "id": "VB587",
+  "text": "¿Y ahora qué, sobrino?",
+  "file": "audio/v184/W184_1_031.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (play)",
+  "status": "ok"
+ },
+ {
+  "id": "VB588",
+  "text": "Esa sí me la sabía.",
+  "file": "audio/v184/W184_1_032.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (play)",
+  "status": "ok"
+ },
+ {
+  "id": "VB589",
+  "text": "¡Doble! Agárrese.",
+  "file": "audio/v184/W184_1_033.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (double)",
+  "status": "ok"
+ },
+ {
+  "id": "VB590",
+  "text": "Me toca robar. ¡Qué pereza!",
+  "file": "audio/v184/W184_1_034.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (draw)",
+  "status": "ok"
+ },
+ {
+  "id": "VB591",
+  "text": "Paso. No me mire así.",
+  "file": "audio/v184/W184_1_035.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (pass)",
+  "status": "ok"
+ },
+ {
+  "id": "VB592",
+  "text": "¿Paso? ¡Jajaja!",
+  "file": "audio/v184/W184_1_036.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (youPass)",
+  "status": "ok"
+ },
+ {
+  "id": "VB593",
+  "text": "¡Dominó! Pague, pues.",
+  "file": "audio/v184/W184_1_037.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (aiRound)",
+  "status": "ok"
+ },
+ {
+  "id": "VB594",
+  "text": "¡Ay, no! Me ganó el sobrino.",
+  "file": "audio/v184/W184_1_038.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (youRound)",
+  "status": "ok"
+ },
+ {
+  "id": "VB595",
+  "text": "¡Capicúa! Eso fue de película.",
+  "file": "audio/v184/W184_1_039.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (capicua)",
+  "status": "ok"
+ },
+ {
+  "id": "VB596",
+  "text": "¡Tranque! Contemos puntos.",
+  "file": "audio/v184/W184_1_040.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (tranque)",
+  "status": "ok"
+ },
+ {
+  "id": "VB597",
+  "text": "Usted es un berraco. La revancha mañana.",
+  "file": "audio/v184/W184_1_041.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (youMatch)",
+  "status": "ok"
+ },
+ {
+  "id": "VB598",
+  "text": "Otra vez será, mijo. Practique.",
+  "file": "audio/v184/W184_1_042.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (aiMatch)",
+  "status": "ok"
+ },
+ {
+  "id": "VB599",
+  "text": "Siéntese, sobrino. Le enseño a jugar como un costeño.",
+  "file": "audio/v184/W184_1_043.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Dominó arcade (start)",
+  "status": "ok"
+ },
+ {
+  "id": "VB601",
+  "text": "¡Ajá, mi llave! Esta noche hay picó en el barrio. ¿Vamos?",
+  "file": "audio/v184/W184_1_044.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Andrés",
+  "where": "Amigos page · neighbour line (rivera)",
+  "status": "ok"
+ },
+ {
+  "id": "VB604",
+  "text": "Que Dios te bendiga, hijo. En la mesa, primero el respeto y después la confianza.",
+  "file": "audio/v184/W184_1_045.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Padre Juan",
+  "where": "Amigos page · neighbour line (ruiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB608",
+  "text": "Aquí en la costa decimos «ajá» pa' todo. Siéntate, que armamos un dominó.",
+  "file": "audio/v184/W184_1_046.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Tío Jairo",
+  "where": "Amigos page · neighbour line (vet)",
+  "status": "ok"
+ },
+ {
+  "id": "VB610",
+  "text": "Yo soy de Cali. Si me entiendes a mí, le entiendes a cualquiera.",
+  "file": "audio/v184/W184_1_047.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Celador Ríos",
+  "where": "Amigos page · neighbour line (cook)",
+  "status": "ok"
+ },
+ {
+  "id": "VB613",
+  "text": "Hoy hay mucho trabajo, pero un tinto no se le niega a nadie.",
+  "file": "audio/v184/W184_1_048.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Ingeniero Ortega",
+  "where": "Amigos page · neighbour line (brooks)",
+  "status": "ok"
+ },
+ {
+  "id": "VB615",
+  "text": "Treinta años de taxista en Cartagena. ¿Pa' dónde vamos?",
+  "file": "audio/v184/W184_1_049.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Don Álvaro",
+  "where": "Amigos page · neighbour line (rollins)",
+  "status": "ok"
+ },
+ {
+  "id": "VB616",
+  "text": "Tu acento está mejor de lo que crees. Sigue hablando.",
+  "file": "audio/v184/W184_1_050.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Piloto Mejía",
+  "where": "Amigos page · neighbour line (walsh)",
+  "status": "ok"
+ },
+ {
+  "id": "VB617",
+  "text": "La salsa es como el español: si piensas cada paso, te enredas. Uno, dos, tres…",
+  "file": "audio/v184/W184_1_051.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Profe Diego",
+  "where": "Amigos page · neighbour line (mensah)",
+  "status": "ok"
+ },
+ {
+  "id": "VB618",
+  "text": "Que Dios te bendiga. El domingo te espero en la Liturgia.",
+  "file": "audio/v184/W184_1_052.mp3",
+  "voice": "BkyWsgIYNaGfKkrc5JgH",
+  "voice_name": "Orthodox priest voice (M)",
+  "speaker": "Diácono Esteban",
+  "where": "Amigos page · neighbour line (cole)",
+  "status": "ok"
+ },
+ {
+  "id": "VB620",
+  "text": "Veinte años haciendo posta negra. Ven, pruébala.",
+  "file": "audio/v184/W184_1_053.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Chef Ortiz",
+  "where": "Amigos page · neighbour line (ortiz)",
+  "status": "ok"
+ },
+ {
+  "id": "VB622",
+  "text": "Pregúntame por Bolívar cuando quieras; tengo historias pa' rato.",
+  "file": "audio/v184/W184_1_054.mp3",
+  "voice": "Y4HwpMNrBWN5dFKi5Lw8",
+  "voice_name": "elder/priest voice (K)",
+  "speaker": "Don Gustavo",
+  "where": "Amigos page · neighbour line (hale)",
+  "status": "ok"
+ },
+ {
+  "id": "VB624",
+  "text": "Yo manejo las cámaras en la noche de preguntas. Xolo es el presentador.",
+  "file": "audio/v184/W184_1_055.mp3",
+  "voice": "SsO7anq9lnFq4QW8bfch",
+  "voice_name": "taxi/vendor voice (A)",
+  "speaker": "Felipe",
+  "where": "Amigos page · neighbour line (adeyemi)",
+  "status": "ok"
+ }
+]

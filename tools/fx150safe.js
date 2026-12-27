@@ -1,4 +1,4 @@
-﻿/* fx150safe (s138, Phase 0 "trust"): error net, save guard, old-save defaults, version line, restore row. Runs after fx147text.
+/* fx150safe (s138, Phase 0 "trust"): error net, save guard, old-save defaults, version line, restore row. Runs after fx147text.
    head  <script id="fx150head">  runs BEFORE the runtime reads the save:
      1 save guard: a save that does not parse (or is not an object) is kept as horizonteSprint1.bad (one older copy as .bad0), never overwritten here;
        one rolling daily backup horizonteSprint1.bak (+ .bakday), skipped while a damaged save is unresolved and never replacing a richer copy;
@@ -14,7 +14,7 @@
    RELEASE is the one constant to bump each ship ('1.52' next; an old-style 's152' still shows as 1.52).
    Usage: node tools/fx150safe.js [page.html] */
 const fs = require('fs');
-const RELEASE = '1.53';
+const RELEASE = '1.54';
 const VERSION = String(RELEASE).replace(/^s(\d)(\d\d)$/, '$1.$2');
 
 /* nested defaults for old or partial saves: key -> object of defaults. Only fills what is missing (never overwrites). */
