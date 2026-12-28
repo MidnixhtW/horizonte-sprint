@@ -1,0 +1,7 @@
+Painted source sheets (originals; do not edit).
+Background: flat magenta (about 251,2,252) in heroEmilyPort, heroWalk, emilyWalk, portA-D. npcA-D already have a real alpha channel.
+heroEmilyPort: left = Emily (id boone), right = the player.
+heroWalk, emilyWalk: 4 x 4. Rows are right, down, up, left; columns stand, step, pass, step. Emily's step frames in columns 2 and 4 are close to each other.
+npcA-D 6 x 2 and portA-D 4 x 3, both in the id order given in out/briefs/arte186.md and the art brief.
+portA-D and heroEmilyPort figures are cut flat at the bottom edge on purpose; rows sit close together, so split by grid as well as by connected parts.
+npcB row 1 figure 3: paint over the small brand mark on the laptop lid.

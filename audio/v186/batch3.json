@@ -1,0 +1,784 @@
+[
+ {
+  "ids": [
+   "A004"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Encontré una cuerda rota. El farol cayó cerca de la plaza, entre la cafetería y la Casa de la Cultura. ¿Lo buscas?",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 1,
+  "file": "A186_004.mp3"
+ },
+ {
+  "ids": [
+   "A010"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Que pudimos ayudarnos unos a otros.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_010.mp3"
+ },
+ {
+  "ids": [
+   "A016"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "Un tinto sin azúcar y una arepa, por favor.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 1,
+  "file": "A186_016.mp3"
+ },
+ {
+  "ids": [
+   "A022"
+  ],
+  "speakers": [
+   "Valentina"
+  ],
+  "text": "Dos aguas y una arepa para llevar.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_022.mp3"
+ },
+ {
+  "ids": [
+   "A028"
+  ],
+  "speakers": [
+   "Primo Camilo"
+  ],
+  "text": "Bueno, te rebajo un peso en cada cosa.",
+  "voice_id": "MFczlrjgpEos5t8Rwlto",
+  "priority": 1,
+  "file": "A186_028.mp3"
+ },
+ {
+  "ids": [
+   "A034"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Me gustaría cocinar algo contigo.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_034.mp3"
+ },
+ {
+  "ids": [
+   "A040"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "¿Y tú, cómo estás?",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 1,
+  "file": "A186_040.mp3"
+ },
+ {
+  "ids": [
+   "A046"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "¿Trajiste la caña?",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 1,
+  "file": "A186_046.mp3"
+ },
+ {
+  "ids": [
+   "A052"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "¡Qué bueno hablar contigo! Nos vemos pronto.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 1,
+  "file": "A186_052.mp3"
+ },
+ {
+  "ids": [
+   "A058"
+  ],
+  "speakers": [
+   "Doña Rosa"
+  ],
+  "text": "Pruebe una arepa con queso, está calientica.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_058.mp3"
+ },
+ {
+  "ids": [
+   "A064"
+  ],
+  "speakers": [
+   "Abuela Carmen"
+  ],
+  "text": "Eso me alegra. La comida hecha en casa sabe mejor.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_064.mp3"
+ },
+ {
+  "ids": [
+   "A071"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "Cada objeto guarda una historia. ¿Qué busca?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_070.mp3"
+ },
+ {
+  "ids": [
+   "A077"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "La gente de aquí guardaba sus recuerdos en libros.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_076.mp3"
+ },
+ {
+  "ids": [
+   "A084"
+  ],
+  "speakers": [
+   "Valentina"
+  ],
+  "text": "¿Llevas agua?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_082.mp3"
+ },
+ {
+  "ids": [
+   "A090"
+  ],
+  "speakers": [
+   "Valentina"
+  ],
+  "text": "¡Qué bueno hablar contigo! Nos vemos pronto.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_088.mp3"
+ },
+ {
+  "ids": [
+   "A096"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Eso vale mucho, sobrino.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 1,
+  "file": "A186_094.mp3"
+ },
+ {
+  "ids": [
+   "A102"
+  ],
+  "speakers": [
+   "Primo Camilo"
+  ],
+  "text": "Tenemos huevos, queso y limón.",
+  "voice_id": "MFczlrjgpEos5t8Rwlto",
+  "priority": 1,
+  "file": "A186_100.mp3"
+ },
+ {
+  "ids": [
+   "A108"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Estoy bien, gracias.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_106.mp3"
+ },
+ {
+  "ids": [
+   "A114"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Está bien, gracias.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_112.mp3"
+ },
+ {
+  "ids": [
+   "A120"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Cuéntame más.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_118.mp3"
+ },
+ {
+  "ids": [
+   "A126"
+  ],
+  "speakers": [
+   "Primo Camilo"
+  ],
+  "text": "Necesito dos panes, dos aguas y un mango. No gastes más de veinte pesos.",
+  "voice_id": "MFczlrjgpEos5t8Rwlto",
+  "priority": 2,
+  "file": "A186_124.mp3"
+ },
+ {
+  "ids": [
+   "A132"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Ahí vamos, poco a poco. ¿Y tú?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_130.mp3"
+ },
+ {
+  "ids": [
+   "A138"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Todo bien, gracias a Dios. ¿Y usted?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_136.mp3"
+ },
+ {
+  "ids": [
+   "A144"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Gracias, doctora. Lo voy a hacer.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_142.mp3"
+ },
+ {
+  "ids": [
+   "A150"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Un poquito, sí.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_148.mp3"
+ },
+ {
+  "ids": [
+   "A156",
+   "A174"
+  ],
+  "speakers": [
+   "Andrés",
+   "Celador Ríos"
+  ],
+  "text": "¡Buenas! Gracias por echarme una mano el otro día. ¿Cómo va todo?",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_154.mp3"
+ },
+ {
+  "ids": [
+   "A168"
+  ],
+  "speakers": [
+   "Primo Camilo"
+  ],
+  "text": "¡Buenas! Gracias por echarme una mano el otro día. ¿Cómo va todo?",
+  "voice_id": "MFczlrjgpEos5t8Rwlto",
+  "priority": 2,
+  "file": "A186_160.mp3"
+ },
+ {
+  "ids": [
+   "A177"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "Amor, mira esta carta. La encontré cerca de la plaza. Tenía un nombre aquí, pero ya no está. ¿Me ayudas a averiguar de quién es?",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_166.mp3"
+ },
+ {
+  "ids": [
+   "A183"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "Sí, esta mañana. Ahora toca averiguar de quién es.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_172.mp3"
+ },
+ {
+  "ids": [
+   "A189"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Conoce al dueño de la carta?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_178.mp3"
+ },
+ {
+  "ids": [
+   "A195"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "No hace falta. Llévale solo la carta a Carmen, por favor.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_184.mp3"
+ },
+ {
+  "ids": [
+   "A201"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Cuándo se perdió el nombre?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_190.mp3"
+ },
+ {
+  "ids": [
+   "A207"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "Le dicen El Olvido. Baye sabe más de él. Llámelo.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_196.mp3"
+ },
+ {
+  "ids": [
+   "A213"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Qué está pasando?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_202.mp3"
+ },
+ {
+  "ids": [
+   "A219"
+  ],
+  "speakers": [
+   "Doña Rosa"
+  ],
+  "text": "Me dejaron esta cuenta: dos tintos y tres arepas. Pero el muchacho juraba que solo había pedido un tinto. ¿Me ayuda a aclarar la cosa?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_208.mp3"
+ },
+ {
+  "ids": [
+   "A225"
+  ],
+  "speakers": [
+   "Doña Rosa"
+  ],
+  "text": "Sí, pero de pronto le cobraron de más. Pregúntele a Camilo qué pidió.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_214.mp3"
+ },
+ {
+  "ids": [
+   "A231"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Pagaste antes de ver el recibo?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_220.mp3"
+ },
+ {
+  "ids": [
+   "A237"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "Hace apenas un rato. Si salimos ahora, la alcanzamos.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_226.mp3"
+ },
+ {
+  "ids": [
+   "A243"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Voy a correr detrás de él.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_232.mp3"
+ },
+ {
+  "ids": [
+   "A249"
+  ],
+  "speakers": [
+   "Dra. Valencia"
+  ],
+  "text": "Eso es. Que no coma mucho de un solo golpe.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_238.mp3"
+ },
+ {
+  "ids": [
+   "A255"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¡Qué bueno! Yo lo llevo a su casa.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_244.mp3"
+ },
+ {
+  "ids": [
+   "A261"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Hijo, vino una vecina muy preocupada. Ya no recuerda cómo saludar a la familia. A veces una palabra sencilla nos acerca más que un discurso.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_250.mp3"
+ },
+ {
+  "ids": [
+   "A267"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Claro, pero primero es mejor escucharla a ella.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_256.mp3"
+ },
+ {
+  "ids": [
+   "A273"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Cuándo se van a ir?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_262.mp3"
+ },
+ {
+  "ids": [
+   "A279"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "Poco a poco. Lo importante es que puedas hablar con la familia.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_268.mp3"
+ },
+ {
+  "ids": [
+   "A285"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Necesitamos llamar a Andrés?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_274.mp3"
+ },
+ {
+  "ids": [
+   "A291"
+  ],
+  "speakers": [
+   "Abuela Carmen"
+  ],
+  "text": "Venga, mijo, siéntese aquí. Le voy a contar una historia.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_280.mp3"
+ },
+ {
+  "ids": [
+   "A297"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Gracias por estar conmigo. ¡Vamos a seguir!",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_286.mp3"
+ },
+ {
+  "ids": [
+   "A303"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "¿Dónde está la carta?",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_292.mp3"
+ },
+ {
+  "ids": [
+   "A309"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "Necesita agua y comida.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_298.mp3"
+ },
+ {
+  "ids": [
+   "A315"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "Se protege detrás de su escudo.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_304.mp3"
+ },
+ {
+  "ids": [
+   "A321"
+  ],
+  "speakers": [
+   "Doña Rosa"
+  ],
+  "text": "¡Ay, mi botella! Muchas gracias por traérmela, mijo.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_310.mp3"
+ },
+ {
+  "ids": [
+   "A327"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Voy a buscarlos.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_316.mp3"
+ },
+ {
+  "ids": [
+   "A335"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Aquí tiene.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_322.mp3"
+ },
+ {
+  "ids": [
+   "A341"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "Primero la campana. Después el libro. Al final, el mapa.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_328.mp3"
+ },
+ {
+  "ids": [
+   "A347"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Buenas, muchacho. Emily me ha hablado de usted.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_334.mp3"
+ },
+ {
+  "ids": [
+   "A353"
+  ],
+  "speakers": [
+   "Dra. Valencia"
+  ],
+  "text": "No se castigue por equivocarse. A todos se nos escapa una palabra.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 3,
+  "file": "A186_340.mp3"
+ },
+ {
+  "ids": [
+   "A359"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "Los verbos parecen difíciles hasta que uno empieza a usarlos de verdad.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 3,
+  "file": "A186_346.mp3"
+ },
+ {
+  "ids": [
+   "A365"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Por estos lados vas a oír «ajá», «mi llave» y «¿qué más?». No son adornos: así saludamos.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 3,
+  "file": "A186_352.mp3"
+ },
+ {
+  "ids": [
+   "A371"
+  ],
+  "speakers": [
+   "Celador Ríos"
+  ],
+  "text": "Buenas. En este edificio se trabaja en equipo y se habla claro.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 3,
+  "file": "A186_358.mp3"
+ },
+ {
+  "ids": [
+   "A377"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "¡Eso era! Me contaron que ya lo hiciste. Gracias por echarme una mano.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 3,
+  "file": "A186_364.mp3"
+ },
+ {
+  "ids": [
+   "A383"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "¡Eso era! Me contaron que ya lo hizo. Gracias por echarme una mano.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_370.mp3"
+ },
+ {
+  "ids": [
+   "A392"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "¡Eso era! Me contaron que ya lo hizo. Gracias por echarme una mano.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 3,
+  "file": "A186_376.mp3"
+ },
+ {
+  "ids": [
+   "A405"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Buenas, mijo. Me alegra que llame. ¿Cómo va todo?",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_382.mp3"
+ },
+ {
+  "ids": [
+   "A411"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Mijo, ya hablé con Jairo y le va a prestar la bici. Pero no me lea el correo de los vecinos, ¿oyó?",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_388.mp3"
+ }
+]

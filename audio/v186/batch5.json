@@ -1,0 +1,794 @@
+[
+ {
+  "ids": [
+   "A006"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Ya escuchamos a todos. A veces acusamos a alguien antes de escuchar. ¿Qué cree usted que pasó con el farol?",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 1,
+  "file": "A186_006.mp3"
+ },
+ {
+  "ids": [
+   "A012"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Yo no lo vi, mijo, pero Jairo me llamó esa noche. Me contó que la cuerda se reventó y que los nudos seguían amarrados. O sea que nadie la soltó.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 1,
+  "file": "A186_012.mp3"
+ },
+ {
+  "ids": [
+   "A018"
+  ],
+  "speakers": [
+   "Don Álvaro"
+  ],
+  "text": "Solo un agua y un pan, gracias.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 1,
+  "file": "A186_018.mp3"
+ },
+ {
+  "ids": [
+   "A024"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Necesito dos velas y una cuerda. Tengo veinticuatro pesos, ¿me haces un descuento?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_024.mp3"
+ },
+ {
+  "ids": [
+   "A030"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Al muelle. Quiero ver el mar.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_030.mp3"
+ },
+ {
+  "ids": [
+   "A036"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "¿Tenemos queso?",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 1,
+  "file": "A186_036.mp3"
+ },
+ {
+  "ids": [
+   "A042"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "¡Qué bueno hablar contigo! Nos vemos pronto.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 1,
+  "file": "A186_042.mp3"
+ },
+ {
+  "ids": [
+   "A048"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Caminemos por el barrio.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_048.mp3"
+ },
+ {
+  "ids": [
+   "A054"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Un tintico, por favor.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_054.mp3"
+ },
+ {
+  "ids": [
+   "A060"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Sí, muchas gracias.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_060.mp3"
+ },
+ {
+  "ids": [
+   "A066"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Claro, abuela.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_066.mp3"
+ },
+ {
+  "ids": [
+   "A073"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "Busque la inscripción: le da una pista sobre tres objetos.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 1,
+  "file": "A186_072.mp3"
+ },
+ {
+  "ids": [
+   "A079"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Sí, mucho.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_078.mp3"
+ },
+ {
+  "ids": [
+   "A086"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Prefiero cocinar algo hoy.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_084.mp3"
+ },
+ {
+  "ids": [
+   "A092"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Quisiera aprender cómo funciona.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_090.mp3"
+ },
+ {
+  "ids": [
+   "A098"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Todo bien, gracias.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_096.mp3"
+ },
+ {
+  "ids": [
+   "A104"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Un poquito de cada cosa.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_102.mp3"
+ },
+ {
+  "ids": [
+   "A110"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Dios lo bendiga. ¿Cómo va su día?",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 1,
+  "file": "A186_108.mp3"
+ },
+ {
+  "ids": [
+   "A116"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Que encuentre paz y descanso, hijo.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 1,
+  "file": "A186_114.mp3"
+ },
+ {
+  "ids": [
+   "A122"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¡Hasta luego!",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 1,
+  "file": "A186_120.mp3"
+ },
+ {
+  "ids": [
+   "A128"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Bien, amor. ¿Y a ti?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_126.mp3"
+ },
+ {
+  "ids": [
+   "A134"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Sí, señora, ya comí. Gracias.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_132.mp3"
+ },
+ {
+  "ids": [
+   "A140"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Está bien, gracias, Padre.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_138.mp3"
+ },
+ {
+  "ids": [
+   "A146"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¡Qué bueno! ¿Qué compraste?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_144.mp3"
+ },
+ {
+  "ids": [
+   "A152"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "¡Buenas, mijo! Gracias por llamar otra vez. ¿Cómo va todo por allá?",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 2,
+  "file": "A186_150.mp3"
+ },
+ {
+  "ids": [
+   "A158",
+   "A160",
+   "A164",
+   "A166",
+   "A172"
+  ],
+  "speakers": [
+   "Doña Rosa",
+   "Dra. Valencia",
+   "Doña Lucía",
+   "Abuela Carmen",
+   "Valentina"
+  ],
+  "text": "¡Buenas! Gracias por echarme una mano el otro día. ¿Cómo va todo?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_156.mp3"
+ },
+ {
+  "ids": [
+   "A171"
+  ],
+  "speakers": [
+   "Valentina"
+  ],
+  "text": "¡Qué alegría verte! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_162.mp3"
+ },
+ {
+  "ids": [
+   "A179"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "La encontré cerca del café, donde venden el tinto. Pregúntale a Rosa.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_168.mp3"
+ },
+ {
+  "ids": [
+   "A185"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Sabe dónde está Jairo?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_174.mp3"
+ },
+ {
+  "ids": [
+   "A191"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Esa letra es de Carmen. Ella escribe los nombres de la familia en un cuaderno. Llévale la carta y dile que ya apareció.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_180.mp3"
+ },
+ {
+  "ids": [
+   "A197"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Todavía no le he dicho nada. Mejor se la llevas tú.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_186.mp3"
+ },
+ {
+  "ids": [
+   "A203"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Busca a su hermana?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_192.mp3"
+ },
+ {
+  "ids": [
+   "A209"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "No, solo esta página. Me intriga ese dibujo.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_198.mp3"
+ },
+ {
+  "ids": [
+   "A215"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Esa sombra es peligrosa?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_204.mp3"
+ },
+ {
+  "ids": [
+   "A221"
+  ],
+  "speakers": [
+   "Doña Rosa"
+  ],
+  "text": "Un tinto sin azúcar, según él. Fue Camilo; hable con él.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_210.mp3"
+ },
+ {
+  "ids": [
+   "A227"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Entonces, ¿no pediste las arepas?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_216.mp3"
+ },
+ {
+  "ids": [
+   "A233"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "Llave, vi una cosa rara por el monte. Llevaba papeles manchados. Si la encontramos, podemos devolverle a Rosa su cuenta.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_222.mp3"
+ },
+ {
+  "ids": [
+   "A239"
+  ],
+  "speakers": [
+   "Andrés"
+  ],
+  "text": "Para el monte. Ven, vamos juntos.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_228.mp3"
+ },
+ {
+  "ids": [
+   "A245"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Tiene hambre?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_234.mp3"
+ },
+ {
+  "ids": [
+   "A251"
+  ],
+  "speakers": [
+   "Dra. Valencia"
+  ],
+  "text": "Sí. También necesita agua y comida. Avísele a Carmen.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_240.mp3"
+ },
+ {
+  "ids": [
+   "A257"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿El dueño sabe que está aquí?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_246.mp3"
+ },
+ {
+  "ids": [
+   "A263"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Con paciencia. Empiece por saludarla y escucharla.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_252.mp3"
+ },
+ {
+  "ids": [
+   "A269"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Cómo les fue? ¿Todo bien?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_258.mp3"
+ },
+ {
+  "ids": [
+   "A275"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "¿Viste lo que pasó? Carmen volvió a sonreír. No fue por una medalla ni por un examen. Fue porque la escuchaste.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_264.mp3"
+ },
+ {
+  "ids": [
+   "A281"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "El examen está bien, amor, pero no es lo único.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 2,
+  "file": "A186_270.mp3"
+ },
+ {
+  "ids": [
+   "A287"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "¿Vio el cuaderno completo?",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_276.mp3"
+ },
+ {
+  "ids": [
+   "A293"
+  ],
+  "speakers": [
+   "Abuela Carmen"
+  ],
+  "text": "Hoy mismo. Ay, mijo, qué alegría tener los nombres de vuelta.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_282.mp3"
+ },
+ {
+  "ids": [
+   "A299"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "Quiero volver a casa un rato.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_288.mp3"
+ },
+ {
+  "ids": [
+   "A305"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "¿Me ayuda?",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_294.mp3"
+ },
+ {
+  "ids": [
+   "A311"
+  ],
+  "speakers": [
+   "Narrador"
+  ],
+  "text": "Quiero seguir aprendiendo.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 2,
+  "file": "A186_300.mp3"
+ },
+ {
+  "ids": [
+   "A317"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "No quiero pelear. Hablemos.",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_306.mp3"
+ },
+ {
+  "ids": [
+   "A323"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "¡Ah, mi cuaderno! Gracias por traérmelo, sobrino.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 2,
+  "file": "A186_312.mp3"
+ },
+ {
+  "ids": [
+   "A329",
+   "A331",
+   "A333"
+  ],
+  "speakers": [
+   "Abuela Carmen",
+   "Doña Rosa",
+   "Doña Lucía"
+  ],
+  "text": "¿Cómo le fue con mi encargo?",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 2,
+  "file": "A186_318.mp3"
+ },
+ {
+  "ids": [
+   "A337"
+  ],
+  "speakers": [
+   "player"
+  ],
+  "text": "De nada",
+  "voice_id": "Mj3DqkaO7pGoLz6e6049",
+  "priority": 2,
+  "file": "A186_324.mp3"
+ },
+ {
+  "ids": [
+   "A343"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "La ciudad parece tranquila, pero cada esquina tiene su historia.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 3,
+  "file": "A186_330.mp3"
+ },
+ {
+  "ids": [
+   "A349"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Cuando tenga cuatro medallas, llámeme y me cuenta. Quiero ver de qué es capaz.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_336.mp3"
+ },
+ {
+  "ids": [
+   "A355"
+  ],
+  "speakers": [
+   "Dra. Valencia"
+  ],
+  "text": "La memoria se fortalece con paciencia, no con regaños.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 3,
+  "file": "A186_342.mp3"
+ },
+ {
+  "ids": [
+   "A361"
+  ],
+  "speakers": [
+   "Doña Lucía"
+  ],
+  "text": "Equivóquese conmigo. Para eso estamos aquí.",
+  "voice_id": "heUagVbSyc7SphaYWFT3",
+  "priority": 3,
+  "file": "A186_348.mp3"
+ },
+ {
+  "ids": [
+   "A367"
+  ],
+  "speakers": [
+   "Tío Jairo"
+  ],
+  "text": "Ven más seguido. Te voy enseñando cómo habla la gente de verdad.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 3,
+  "file": "A186_354.mp3"
+ },
+ {
+  "ids": [
+   "A373"
+  ],
+  "speakers": [
+   "Celador Ríos"
+  ],
+  "text": "Cuando esté listo, hablamos. Y no me venga con miedo a equivocarse.",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "priority": 3,
+  "file": "A186_360.mp3"
+ },
+ {
+  "ids": [
+   "A379"
+  ],
+  "speakers": [
+   "Emily"
+  ],
+  "text": "Gracias, amor. Yo sabía que podía contar contigo.",
+  "voice_id": "ZBwnRDv8bTJaHNXcXHiA",
+  "priority": 3,
+  "file": "A186_366.mp3"
+ },
+ {
+  "ids": [
+   "A385"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Así me gusta. Cuando uno cumple su palabra, se gana el respeto.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_372.mp3"
+ },
+ {
+  "ids": [
+   "A394"
+  ],
+  "speakers": [
+   "Padre Juan"
+  ],
+  "text": "Así me gusta. Cuando uno cumple su palabra, se gana el respeto.",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "priority": 3,
+  "file": "A186_378.mp3"
+ },
+ {
+  "ids": [
+   "A407"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Buenas tardes, mijo. ¿Cómo le ha ido?",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_384.mp3"
+ },
+ {
+  "ids": [
+   "A413"
+  ],
+  "speakers": [
+   "Baye"
+  ],
+  "text": "Usted ya es uno más de la familia. Bienvenido, mijo.",
+  "voice_id": "XcXHoiygRdQvgfZ3z16a",
+  "priority": 3,
+  "file": "A186_390.mp3"
+ }
+]
