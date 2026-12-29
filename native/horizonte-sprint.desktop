@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Horizonte Sprint: Horizonte Dorado
+Comment=Spanish-learning adventure RPG
+Exec=AppRun
+Icon=horizonte-sprint
+Categories=Game;RolePlaying;
+Terminal=false
+StartupNotify=true

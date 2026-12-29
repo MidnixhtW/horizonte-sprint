@@ -1,0 +1,5892 @@
+{
+ "¡Tinto, tinto! ¿Le provoca un tintico, mi amor?": [
+  "V88_n1.mp3",
+  0,
+  null
+ ],
+ "Claro que sí. ¿Lo quiere con azúcar o sin azúcar, o con lechita, o cómo es la vaina?": [
+  "V88_n2.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, mi amor. ¿Con azúcar... o sin azúcar?": [
+  "V88_n3.mp3",
+  0,
+  null
+ ],
+ "Mil quinientos, nada más.": [
+  "V88_n4.mp3",
+  0,
+  null
+ ],
+ "Allá al fondo, en la tienda de la esquina. ¡Con mucho gusto!": [
+  "V88_n5.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Me regala un tinto, por favor?": [
+  "V88_p1.mp3",
+  0,
+  null
+ ],
+ "Qué pena, no le entendí. ¿Me repite más despacio?": [
+  "V88_p2.mp3",
+  0,
+  null
+ ],
+ "Sin azúcar, por favor. ¿Cuánto vale?": [
+  "V88_p3.mp3",
+  0,
+  null
+ ],
+ "Listo, aquí tiene. ¿Y dónde queda el baño?": [
+  "V88_p4.mp3",
+  0,
+  null
+ ],
+ "¡Muchas gracias! Que le vaya bien.": [
+  "V88_p5.mp3",
+  0,
+  null
+ ],
+ "Buenas. Yo soy Rosa, la vecina.": [
+  "W183_0_01.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mi pie!": [
+  "W183_0_02.mp3",
+  0,
+  null
+ ],
+ "¿Y usted de dónde es?": [
+  "W183_0_03.mp3",
+  0,
+  null
+ ],
+ "Bueno, me voy. Hasta luego.": [
+  "W183_0_04.mp3",
+  0,
+  null
+ ],
+ "¿Y cómo está la familia?": [
+  "W183_0_05.mp3",
+  0,
+  null
+ ],
+ "Dios me lo bendiga, mijo.": [
+  "W183_0_06.mp3",
+  0,
+  null
+ ],
+ "¿Usted va a misa?": [
+  "W183_0_07.mp3",
+  0,
+  null
+ ],
+ "Siga, siga, está en su casa.": [
+  "W183_0_08.mp3",
+  0,
+  null
+ ],
+ "¡Se vino el aguacero! ¿Qué haces?": [
+  "W183_0_09.mp3",
+  0,
+  null
+ ],
+ "¡Se salvaron del aguacero!": [
+  "W183_0_10.mp3",
+  0,
+  null
+ ],
+ "¡Uy, quedaste ensopado!": [
+  "W183_0_11.mp3",
+  0,
+  null
+ ],
+ "¡Llegó el picó a la esquina! ¿Qué gritas?": [
+  "W183_0_12.mp3",
+  0,
+  null
+ ],
+ "Tome, mi amor. Este se lo regalo.": [
+  "W183_0_13.mp3",
+  0,
+  null
+ ],
+ "Ay, no le entendí. ¡Tinto, tinto!": [
+  "W183_0_14.mp3",
+  0,
+  null
+ ],
+ "¡Mango, piña, patilla! ¡A la orden, mi amor!": [
+  "W183_0_15.mp3",
+  0,
+  null
+ ],
+ "¡Ay, el novio de Emily! Saludos a la familia.": [
+  "W183_0_16.mp3",
+  0,
+  null
+ ],
+ "¡Mojarra frita, pargo rojo, bocachico! A la orden, mi amor.": [
+  "W183_0_17.mp3",
+  0,
+  null
+ ],
+ "¡Cocadas, alegrías, caballitos! ¿Qué te provoca, cariño?": [
+  "W183_0_18.mp3",
+  0,
+  null
+ ],
+ "Siéntate en la terraza, mijo, que ya va a empezar el cuento en la radio.": [
+  "W183_0_19.mp3",
+  0,
+  null
+ ],
+ "Esta es la casa de la familia en Cartagena. La mamá de Emily es la señorita Rina.": [
+  "W183_0_20.mp3",
+  0,
+  null
+ ],
+ "Todos están en la casa de la familia.": [
+  "W183_0_21.mp3",
+  0,
+  null
+ ],
+ "¿Y eso es pa' usted o es un encargo, mijo?": [
+  "W183_0_22.mp3",
+  0,
+  null
+ ],
+ "¿Y eso pa' quién es, mi amor? ¿Es un encargo?": [
+  "W183_0_23.mp3",
+  0,
+  null
+ ],
+ "¿Me paga ahora o se lo apunto en el cuaderno?": [
+  "W183_0_24.mp3",
+  0,
+  null
+ ],
+ "¿Y cómo está la señorita Rina? Salúdemela, ¿oyó?": [
+  "W183_0_25.mp3",
+  0,
+  null
+ ],
+ "¿Usted es de dulce o de salado, mijo?": [
+  "W183_0_26.mp3",
+  0,
+  null
+ ],
+ "Mi amor, ¿y usted ya tiene novia aquí en Cartagena?": [
+  "W183_0_27.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mijo! ¿Qué le provoca hoy?": [
+  "W183_0_30.mp3",
+  0,
+  null
+ ],
+ "Entre, entre, que afuera está haciendo un calor que no se aguanta.": [
+  "W183_0_31.mp3",
+  0,
+  null
+ ],
+ "Hoy le tengo algo bien barato, mire.": [
+  "W183_0_32.mp3",
+  0,
+  null
+ ],
+ "¡Ay, qué bien habla, mijo! Tenga.": [
+  "W183_0_33.mp3",
+  0,
+  null
+ ],
+ "Esa estampita de San Charbel me la trajo una vecina libanesa. Él me cuida la tienda.": [
+  "W183_0_34.mp3",
+  0,
+  null
+ ],
+ "Aquí todo el barrio me debe, mijo. Yo fío, pero apunto todo en mi cuaderno.": [
+  "W183_0_35.mp3",
+  0,
+  null
+ ],
+ "¿Usted ya probó el bollo limpio con queso costeño? Eso es desayuno de rey.": [
+  "W183_0_36.mp3",
+  0,
+  null
+ ],
+ "Con este calor, un agua de panela con limón bien fría le quita hasta la pereza.": [
+  "W183_0_37.mp3",
+  0,
+  null
+ ],
+ "Mi nieto dice que usted habla bonito el español. Siga así, mijo.": [
+  "W183_0_38.mp3",
+  0,
+  null
+ ],
+ "Los domingos cierro temprano pa' ir a misa. Después me siento en la terraza a ver pasar la gente.": [
+  "W183_0_39.mp3",
+  0,
+  null
+ ],
+ "Usted ya es cliente fijo, mijo. Ahora le guardo las cosas buenas debajo del mostrador.": [
+  "W183_0_40.mp3",
+  0,
+  null
+ ],
+ "Mijo, usted ya es como de la familia. Hasta lo apunté en mi cuaderno, pero sin deuda.": [
+  "W183_0_41.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mi amor! ¿Qué le vendo hoy? Todo está fresquecito.": [
+  "W183_0_42.mp3",
+  0,
+  null
+ ],
+ "Venga, mijo, acérquese, que la ponchera está llenita.": [
+  "W183_0_43.mp3",
+  0,
+  null
+ ],
+ "Mire, mi amor: hoy le tengo una oferta, ¿oyó?": [
+  "W183_0_44.mp3",
+  0,
+  null
+ ],
+ "¡Eso, mi amor! Usted habla bonito. Tenga.": [
+  "W183_0_45.mp3",
+  0,
+  null
+ ],
+ "Yo vengo de San Basilio de Palenque. Allá también hablamos palenquero, mi amor.": [
+  "W183_0_46.mp3",
+  0,
+  null
+ ],
+ "Esta ponchera la cargo en la cabeza desde que era una pelaíta.": [
+  "W183_0_47.mp3",
+  0,
+  null
+ ],
+ "El mango biche se come con sal y limón. Así es que sabe.": [
+  "W183_0_48.mp3",
+  0,
+  null
+ ],
+ "Las alegrías las hace mi hermana con millo, coco y panela.": [
+  "W183_0_49.mp3",
+  0,
+  null
+ ],
+ "Los turistas me piden fotos. Yo les digo: primero compre, mi amor, y después la foto.": [
+  "W183_0_50.mp3",
+  0,
+  null
+ ],
+ "Aquí en la Plaza de Santo Domingo, de noche, la gente come, baila y se enamora.": [
+  "W183_0_51.mp3",
+  0,
+  null
+ ],
+ "Usted ya es cliente fijo, mijo. Yo misma le escojo las frutas más bonitas.": [
+  "W183_0_52.mp3",
+  0,
+  null
+ ],
+ "Mi amor, la próxima vez que vaya a Palenque, usted se viene conmigo. ¡Allá lo esperan!": [
+  "W183_0_53.mp3",
+  0,
+  null
+ ],
+ "¡Buenas, mi amor! Cada caja dice lo que trae. Mire bien antes de comprar.": [
+  "W183_0_54.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! Aquí lo que dice la caja es lo que trae, mi amor.": [
+  "W183_0_55.mp3",
+  0,
+  null
+ ],
+ "Mire, hoy las cajas llegaron recién armadas.": [
+  "W183_0_56.mp3",
+  0,
+  null
+ ],
+ "¡Eso, mi amor! Tenga.": [
+  "W183_0_57.mp3",
+  0,
+  null
+ ],
+ "Yo vendo en Bazurto desde que era una pelada.": [
+  "W183_0_58.mp3",
+  0,
+  null
+ ],
+ "Las cajas las armo yo misma, con lo que me sobra del puesto.": [
+  "W183_0_59.mp3",
+  0,
+  null
+ ],
+ "Si le salen muchas comunes, tranquilo: después de cuatro seguidas, la otra es mejor.": [
+  "W183_0_60.mp3",
+  0,
+  null
+ ],
+ "Aquí se paga con lo que uno se gana jugando. Nada más.": [
+  "W183_0_61.mp3",
+  0,
+  null
+ ],
+ "Usted ya es cliente fijo, mi amor. Siga practicando, que se le nota.": [
+  "W183_0_62.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mi amor! ¿Tú eres el novio de Emily? ¡Qué bueno conocerte!": [
+  "W183_0_63.mp3",
+  0,
+  null
+ ],
+ "¿Me haces un mandado? Llévale esta mojarra frita a Don Ever, el del mango.": [
+  "W183_0_64.mp3",
+  0,
+  null
+ ],
+ "Te la envuelvo en esta hoja vieja. Era de una guía de Cartagena del 85.": [
+  "W183_0_65.mp3",
+  0,
+  null
+ ],
+ "¿Me haces el favor?": [
+  "W183_0_66.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mango biche! Tú sí sabes lo que es bueno, cariño.": [
+  "W183_0_67.mp3",
+  0,
+  null
+ ],
+ "Te lo cambio por una alegría: millo, coco y panela. ¡Yo misma las hago!": [
+  "W183_0_68.mp3",
+  0,
+  null
+ ],
+ "Wilfrido, el embolador del Parque del Centenario, se muere por mis alegrías.": [
+  "W183_0_69.mp3",
+  0,
+  null
+ ],
+ "¿Te provoca una para ti también?": [
+  "W183_0_70.mp3",
+  0,
+  null
+ ],
+ "¡Erda, mírate! ¡Pareces un costeño de verdad!": [
+  "W183_0_71.mp3",
+  0,
+  null
+ ],
+ "Todo eso por una mojarra frita. Así es el barrio: una cosa lleva a la otra.": [
+  "W183_0_72.mp3",
+  0,
+  null
+ ],
+ "Toma, pa' la gaseosa. Te lo ganaste.": [
+  "W183_0_73.mp3",
+  0,
+  null
+ ],
+ "¿Te gustó el mandado?": [
+  "W183_0_74.mp3",
+  0,
+  null
+ ],
+ "¿Y qué van a comer hoy por allá?": [
+  "W183_0_75.mp3",
+  0,
+  null
+ ],
+ "¿Ya te tomaste una cerveza bien fría con ese calor?": [
+  "W183_0_76.mp3",
+  0,
+  null
+ ],
+ "Cuando yo era joven, todo era muy diferente.": [
+  "W183_0_77.mp3",
+  0,
+  null
+ ],
+ "Tari dice que te va a llevar a pescar a Bocachica. ¿Te provoca?": [
+  "W183_0_78.mp3",
+  0,
+  null
+ ],
+ "¡Eso, mijo! Prende la cámara, que el dominó no se juega solo.": [
+  "W183_0_79.mp3",
+  0,
+  null
+ ],
+ "¡Yalla, mijo! ¡Otra vez!": [
+  "W183_0_80.mp3",
+  0,
+  null
+ ],
+ "¡Café con cardamomo! Como lo hacía mi mamá. Gracias, mijo.": [
+  "W183_0_81.mp3",
+  0,
+  null
+ ],
+ "Muy amable, mijo. Gracias.": [
+  "W183_0_82.mp3",
+  0,
+  null
+ ],
+ "Gracias, gracias. Muy amable.": [
+  "W183_0_83.mp3",
+  0,
+  null
+ ],
+ "Te la mandé por WhatsApp. Es de mi abuela; ahora es tuya.": [
+  "W183_0_84.mp3",
+  0,
+  null
+ ],
+ "¡Sahtein! Buen provecho, mijo. Te mando un abrazo.": [
+  "W183_0_85.mp3",
+  0,
+  null
+ ],
+ "¡Buenos días, mijo! Ve y sírvete un tinto, que yo te espero.": [
+  "W183_0_86.mp3",
+  0,
+  null
+ ],
+ "Mi mamá hacía el café con cardamomo, ¿sabías?": [
+  "W183_0_87.mp3",
+  0,
+  null
+ ],
+ "Cuando yo era pelao, ese olor me despertaba todas las mañanas.": [
+  "W183_0_88.mp3",
+  0,
+  null
+ ],
+ "Tú con tu tinto, yo con el mío. Y el corazón, con la familia.": [
+  "W183_0_89.mp3",
+  0,
+  null
+ ],
+ "¡Inshallah! Te mando la receta.": [
+  "W183_0_90.mp3",
+  0,
+  null
+ ],
+ "La próxima vez, con cardamomo.": [
+  "W183_0_91.mp3",
+  0,
+  null
+ ],
+ "Mucho, mijo. Pero donde está la familia, está el corazón.": [
+  "W183_0_92.mp3",
+  0,
+  null
+ ],
+ "Esto es kibbeh. En Cartagena le dicen quibbe, ¿sabías?": [
+  "W183_0_93.mp3",
+  0,
+  null
+ ],
+ "Los libaneses llegaron a la costa colombiana hace más de cien años.": [
+  "W183_0_94.mp3",
+  0,
+  null
+ ],
+ "Trajeron el quibbe, el arroz con fideos… y la fe maronita.": [
+  "W183_0_95.mp3",
+  0,
+  null
+ ],
+ "Fíjate bien, mijo. Así, con el dedo, le haces el hueco.": [
+  "W183_0_96.mp3",
+  0,
+  null
+ ],
+ "Ahora tú con tu masa, que yo te miro. ¡Eso! Tienes manos de libanés.": [
+  "W183_0_97.mp3",
+  0,
+  null
+ ],
+ "Las recetas de la familia se enseñan así, mijo, aunque sea por el celular.": [
+  "W183_0_98.mp3",
+  0,
+  null
+ ],
+ "Perfecto. Un poquito más fino.": [
+  "W183_0_99.mp3",
+  0,
+  null
+ ],
+ "Espera a que salga del aceite.": [
+  "W183_0_100.mp3",
+  0,
+  null
+ ],
+ "Mijo, se me acabó el café de Colombia. ¿Me mandas una libra de donde Seño Nelly?": [
+  "W183_0_101.mp3",
+  0,
+  null
+ ],
+ "¿Me haces un mandado, mijo? Cómprame una estampita de San Charbel donde Seño Nelly y me la mandas.": [
+  "W183_0_102.mp3",
+  0,
+  null
+ ],
+ "Mijo, mándame un llavero de avioncito de donde Yeison, pa' acordarme de Cartagena.": [
+  "W183_0_103.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Me avisas cuando lo mandes.": [
+  "W183_0_104.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Ya te mandé la plata, y las vueltas son tuyas.": [
+  "W183_0_105.mp3",
+  0,
+  null
+ ],
+ "Mijo, me llegó un paquete de Cartagena. ¿Lo mandaste tú?": [
+  "W183_0_106.mp3",
+  0,
+  null
+ ],
+ "¡Un radio, mijo! Ahora oigo música costeña todas las mañanas.": [
+  "W183_0_107.mp3",
+  0,
+  null
+ ],
+ "¡Qué buen detalle, mijo! Gracias.": [
+  "W183_0_108.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo.": [
+  "W183_0_109.mp3",
+  0,
+  null
+ ],
+ "¡A la orden! ¿Qué le provoca?": [
+  "W183_1_01.mp3",
+  0,
+  null
+ ],
+ "¡A la orden! Mangos, aguacates, bananos…": [
+  "W183_1_02.mp3",
+  0,
+  null
+ ],
+ "Siga derecho dos cuadras y ahí voltee a la derecha.": [
+  "W183_1_03.mp3",
+  0,
+  null
+ ],
+ "El baño queda a la derecha.": [
+  "W183_1_04.mp3",
+  0,
+  null
+ ],
+ "¿Pa' dónde va?": [
+  "W183_1_05.mp3",
+  0,
+  null
+ ],
+ "Rápido, que tengo afán.": [
+  "W183_1_06.mp3",
+  0,
+  null
+ ],
+ "¡Erda, se fue la luz! ¿Y ahora?": [
+  "W183_1_07.mp3",
+  0,
+  null
+ ],
+ "¡Volvió la luz y el rival quedó encandilado!": [
+  "W183_1_08.mp3",
+  0,
+  null
+ ],
+ "¡Sin luz no hay aire, mi llave!": [
+  "W183_1_09.mp3",
+  0,
+  null
+ ],
+ "¡Eso, a gozar!": [
+  "W183_1_10.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! Vea, hágame un favorcito: ¿cómo llego a la Ciudad Amurallada?": [
+  "W183_1_11.mp3",
+  0,
+  null
+ ],
+ "¡Ay, tan querido! Mil gracias, pues.": [
+  "W183_1_12.mp3",
+  0,
+  null
+ ],
+ "¿Cómo así? No le entendí. Bueno, chao, pues.": [
+  "W183_1_13.mp3",
+  0,
+  null
+ ],
+ "¡Tinto, tinto, tintico!": [
+  "W183_1_14.mp3",
+  0,
+  null
+ ],
+ "¡Moto, moto! Te llevo a donde sea.": [
+  "W183_1_15.mp3",
+  0,
+  null
+ ],
+ "¡Agua de coco, bien fría!": [
+  "W183_1_16.mp3",
+  0,
+  null
+ ],
+ "¿Tour por la ciudad? ¡El mejor precio!": [
+  "W183_1_17.mp3",
+  0,
+  null
+ ],
+ "Pinto la historia del barrio en las paredes.": [
+  "W183_1_18.mp3",
+  0,
+  null
+ ],
+ "El mar está bravo hoy, pero se pescó bien.": [
+  "W183_1_19.mp3",
+  0,
+  null
+ ],
+ "¡Vueltiao original de Tuchín!": [
+  "W183_1_20.mp3",
+  0,
+  null
+ ],
+ "¡Suena el picó, mi llave!": [
+  "W183_1_21.mp3",
+  0,
+  null
+ ],
+ "¡Centro, Bazurto, Manga! ¡Súbase, que hay puesto!": [
+  "W183_1_22.mp3",
+  0,
+  null
+ ],
+ "¡Lancha, lancha! ¡Ya salimos!": [
+  "W183_1_23.mp3",
+  0,
+  null
+ ],
+ "¡Embolada, embolada! ¿Le embolo los zapatos, mi llave?": [
+  "W183_1_24.mp3",
+  0,
+  null
+ ],
+ "¡Paseo en coche por la Ciudad Amurallada! Lucero y yo lo llevamos.": [
+  "W183_1_25.mp3",
+  0,
+  null
+ ],
+ "¡Esta noche hay verbena, mi gente! El picó está listo.": [
+  "W183_1_26.mp3",
+  0,
+  null
+ ],
+ "¡Epa! Arrímate al picó, que aquí se oye cómo hablamos en la Costa.": [
+  "W183_1_27.mp3",
+  0,
+  null
+ ],
+ "¿Eso es pa' ti o es un encargo, mi llave?": [
+  "W183_1_28.mp3",
+  0,
+  null
+ ],
+ "¿Viste mi bafle nuevo? Ya casi completo el picó.": [
+  "W183_1_29.mp3",
+  0,
+  null
+ ],
+ "El sábado hay verbena en el barrio. ¿Vas a ir?": [
+  "W183_1_30.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, mi llave? Mira lo que me llegó.": [
+  "W183_1_32.mp3",
+  0,
+  null
+ ],
+ "Eso te queda bacano, ¿oíste?": [
+  "W183_1_33.mp3",
+  0,
+  null
+ ],
+ "Mira la oferta de hoy, mi llave. Está regalada.": [
+  "W183_1_34.mp3",
+  0,
+  null
+ ],
+ "¡Bacano, mi llave! Toma.": [
+  "W183_1_35.mp3",
+  0,
+  null
+ ],
+ "Algún día voy a tener mi propio picó, el más grande de Getsemaní. ¡Vas a ver!": [
+  "W183_1_36.mp3",
+  0,
+  null
+ ],
+ "Un picó es un equipo de sonido gigante, pintado a mano. En las fiestas suena hasta el amanecer.": [
+  "W183_1_37.mp3",
+  0,
+  null
+ ],
+ "Esta gorra la traje de Barranquilla, pero no le digas a nadie que soy del Junior.": [
+  "W183_1_38.mp3",
+  0,
+  null
+ ],
+ "¿Bailas champeta? Tranquilo, yo te enseño. Es fácil: suelta la cadera.": [
+  "W183_1_39.mp3",
+  0,
+  null
+ ],
+ "Aquí en la Torre del Reloj pasa todo el mundo: turistas, vendedores, enamorados…": [
+  "W183_1_40.mp3",
+  0,
+  null
+ ],
+ "Con lo que venda hoy, ya casi completo pa' un bafle. ¡Poquito a poquito!": [
+  "W183_1_41.mp3",
+  0,
+  null
+ ],
+ "Eres mi cliente número uno, mi llave. Te voy a mandar un saludo desde mi picó.": [
+  "W183_1_42.mp3",
+  0,
+  null
+ ],
+ "Oye, cuando tenga el picó, tú vas a ser el primero en la fiesta. ¡De una!": [
+  "W183_1_43.mp3",
+  0,
+  null
+ ],
+ "¡Tienes las tres calcomanías de El Gran Getsemaní! Eres más picotero que yo, mi llave.": [
+  "W183_1_44.mp3",
+  0,
+  null
+ ],
+ "¡Una alegría de Seño Petrona! ¡Qué nota, hermano!": [
+  "W183_1_45.mp3",
+  0,
+  null
+ ],
+ "Mira lo que encontré: una herradura. Es de Lucero, el caballo de Ramiro el cochero.": [
+  "W183_1_46.mp3",
+  0,
+  null
+ ],
+ "Y llévate esta hoja vieja que tenía en el cajón. Ramiro está en la Plaza de la Aduana.": [
+  "W183_1_47.mp3",
+  0,
+  null
+ ],
+ "¿Sabes dónde queda la Plaza de la Aduana?": [
+  "W183_1_48.mp3",
+  0,
+  null
+ ],
+ "¡La herradura de Lucero! Hombe, gracias. Sin ella no camina.": [
+  "W183_1_49.mp3",
+  0,
+  null
+ ],
+ "Te la cambio por esta placa de champeta. Alguien la dejó en el coche.": [
+  "W183_1_50.mp3",
+  0,
+  null
+ ],
+ "Llévasela a El Rey, el del picó. Ah, y toma esta hoja: estaba debajo del asiento.": [
+  "W183_1_51.mp3",
+  0,
+  null
+ ],
+ "¿Damos una vuelta en coche?": [
+  "W183_1_52.mp3",
+  0,
+  null
+ ],
+ "¡Eche, una placa de champeta vieja! ¡Esto es oro, mi llave!": [
+  "W183_1_53.mp3",
+  0,
+  null
+ ],
+ "Te la cambio por esta placa de porro. Aquí nadie me la pide.": [
+  "W183_1_54.mp3",
+  0,
+  null
+ ],
+ "Don Eliécer, el artesano de Tuchín, sí es porrero. Está en Las Bóvedas.": [
+  "W183_1_55.mp3",
+  0,
+  null
+ ],
+ "¿Cómo suena el picó?": [
+  "W183_1_56.mp3",
+  0,
+  null
+ ],
+ "¡Rápido, que voy de afán!": [
+  "W183_1_57.mp3",
+  0,
+  null
+ ],
+ "¡Aquí con la bulla del mercado!": [
+  "W183_1_58.mp3",
+  0,
+  null
+ ],
+ "Yo repito lo que ya te dije, ¿oíste?": [
+  "W183_1_59.mp3",
+  0,
+  null
+ ],
+ "¡Somos dos, mi llave!": [
+  "W183_1_60.mp3",
+  0,
+  null
+ ],
+ "¿Pa' dónde va, mi llave? Ya salimos.": [
+  "W183_1_61.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! Está flaquito. ¿Ya comió?": [
+  "W183_1_62.mp3",
+  0,
+  null
+ ],
+ "En esta familia primero se come y después se habla. Y se habla tres horas.": [
+  "W183_1_63.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! Ven acá, que yo te curo.": [
+  "W183_1_64.mp3",
+  0,
+  null
+ ],
+ "¡Cocadas del Portal! Ay, no, me vas a engordar. ¡Gracias, mijo!": [
+  "W183_1_65.mp3",
+  0,
+  null
+ ],
+ "¡Ay, qué bello! Gracias, mijo.": [
+  "W183_1_66.mp3",
+  0,
+  null
+ ],
+ "¿Y esto? Bueno, gracias, mijo.": [
+  "W183_1_67.mp3",
+  0,
+  null
+ ],
+ "Mi abanico de los quince. Para que no te mueras del calor.": [
+  "W183_1_68.mp3",
+  0,
+  null
+ ],
+ "¡Ay, qué rico! Ven, dame un abrazo bien apretado.": [
+  "W183_1_69.mp3",
+  0,
+  null
+ ],
+ "¡Ven acá, ven acá! ¿Ya te contaron lo de la vecina?": [
+  "W183_1_70.mp3",
+  0,
+  null
+ ],
+ "Que se fue pa' Barranquilla con el novio y no le dijo a nadie, ¡a nadie!": [
+  "W183_1_71.mp3",
+  0,
+  null
+ ],
+ "Y la mamá, ¡ay, Dios mío!, llorando en la puerta toda la tarde.": [
+  "W183_1_72.mp3",
+  0,
+  null
+ ],
+ "Pero eso no lo sabes por mí, ¿oíste? Yo no dije nada.": [
+  "W183_1_73.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! Por eso me caes bien: tú sí escuchas.": [
+  "W183_1_74.mp3",
+  0,
+  null
+ ],
+ "¡Así me gusta! Calladito.": [
+  "W183_1_75.mp3",
+  0,
+  null
+ ],
+ "¡Ay, perdón, mijo! Es que el chisme no espera.": [
+  "W183_1_76.mp3",
+  0,
+  null
+ ],
+ "Este abanico me lo regaló mi mamá cuando cumplí quince.": [
+  "W183_1_77.mp3",
+  0,
+  null
+ ],
+ "Mira esta foto de la fiesta. ¡Yo bailé toda la noche!": [
+  "W183_1_78.mp3",
+  0,
+  null
+ ],
+ "Todo el mundo dice que hablo rápido. ¡Mentira! Ustedes escuchan lento.": [
+  "W183_1_79.mp3",
+  0,
+  null
+ ],
+ "Pero contigo hablo más despacito, porque te quiero, ¿sí?": [
+  "W183_1_80.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! Me vas a hacer llorar.": [
+  "W183_1_81.mp3",
+  0,
+  null
+ ],
+ "¿Verdad? Estaba flaquita.": [
+  "W183_1_82.mp3",
+  0,
+  null
+ ],
+ "¡Eso es! Así se aprende, a lo costeño.": [
+  "W183_1_83.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿me quiere preguntar algo?": [
+  "W183_1_84.mp3",
+  0,
+  null
+ ],
+ "Soy de Cartagena, pero vivo en Florida.": [
+  "W183_1_85.mp3",
+  0,
+  null
+ ],
+ "Me gusta cocinar y ir a misa los domingos.": [
+  "W183_1_86.mp3",
+  0,
+  null
+ ],
+ "Mijo, tráeme un agua de panela con limón de donde Seño Nelly. ¡Qué calor!": [
+  "W183_1_87.mp3",
+  0,
+  null
+ ],
+ "A mí me encantan las alegrías, mijo. ¿Me traes unas de donde Seño Dionisia?": [
+  "W183_1_88.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿me traes un rosario de la Candelaria? Seño Nelly los vende.": [
+  "W183_1_89.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo, gracias! Aquí te espero.": [
+  "W183_1_90.mp3",
+  0,
+  null
+ ],
+ "¡Qué juicioso, mijo! Toma la plata y quédate con las vueltas.": [
+  "W183_1_91.mp3",
+  0,
+  null
+ ],
+ "¿Y ese paquete, mijo?": [
+  "W183_1_92.mp3",
+  0,
+  null
+ ],
+ "¡Una atarraya nueva! Ay, mijo, con esto saco más pescado que Chepe.": [
+  "W183_1_93.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo, tú sí sabes! Gracias, mi amor.": [
+  "W183_1_94.mp3",
+  0,
+  null
+ ],
+ "¡Gracias, mijo!": [
+  "W183_1_95.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mijo! Tráeme lo que saques del mar, que esta vitrina está muy solita.": [
+  "W183_1_96.mp3",
+  0,
+  null
+ ],
+ "¡Cinco ya! Toma, mijo, esta caña de bambú de las de antes, de las buenas. Con una así sacaban sábalos en la bahía. ¡Cuídamela!": [
+  "W183_1_97.mp3",
+  0,
+  null
+ ],
+ "¡Diez! Ajá, ya te ganaste mi secreto: carnada fina de camarón de Bazurto. No se lo digas a nadie, ¿oíste?": [
+  "W183_1_98.mp3",
+  0,
+  null
+ ],
+ "¡Quince! ¡La vitrina está llenita! Te voy a poner en una foto al lado del sábalo, pa' que todo el barrio sepa quién es el pescador de esta familia.": [
+  "W183_1_99.mp3",
+  0,
+  null
+ ],
+ "¡Ay, me equivoqué! No son ocho, son diez mil las dos.": [
+  "W183_1_101.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! Usted sí está pilas.": [
+  "W183_1_102.mp3",
+  0,
+  null
+ ],
+ "¡Ey, mi amor, que son diez mil!": [
+  "W183_1_103.mp3",
+  0,
+  null
+ ],
+ "Ocho mil las dos, mi amor.": [
+  "W183_1_104.mp3",
+  0,
+  null
+ ],
+ "¡A la orden! En este puesto se cazan palabras. ¿Cuáles ya son suyas?": [
+  "W183_1_105.mp3",
+  0,
+  null
+ ],
+ "Ajá, ¿y tú qué haces por aquí tan solo?": [
+  "W183_2_01.mp3",
+  0,
+  null
+ ],
+ "En este monte vive una que camina despacito y nunca tiene afán.": [
+  "W183_2_02.mp3",
+  0,
+  null
+ ],
+ "A ver, adivina: lleva la casa encima y nunca tiene afán. ¿Quién es?": [
+  "W183_2_03.mp3",
+  0,
+  null
+ ],
+ "¡Eso! Sigue el caminito de piedras y la encuentras.": [
+  "W183_2_04.mp3",
+  0,
+  null
+ ],
+ "Nombe, piénsalo otra vez. Camina despacito…": [
+  "W183_2_05.mp3",
+  0,
+  null
+ ],
+ "¡Mango biche, mango maduro! A la orden, mi llave.": [
+  "W183_2_06.mp3",
+  0,
+  null
+ ],
+ "Sombreros vueltiaos, abanicos y mochilas de caña flecha. Todo hecho a mano.": [
+  "W183_2_07.mp3",
+  0,
+  null
+ ],
+ "Aquí en la muralla se piensa sabroso. Piénsalo en español, sin afán.": [
+  "W183_2_08.mp3",
+  0,
+  null
+ ],
+ "Siéntate a la mesa, que te cuento cómo vas.": [
+  "W183_2_09.mp3",
+  0,
+  null
+ ],
+ "¿Y Tachi qué? ¿Allá en Florida sigue pescando?": [
+  "W183_2_10.mp3",
+  0,
+  null
+ ],
+ "Mañana el pargo llega a las cinco. ¿Usted madruga?": [
+  "W183_2_11.mp3",
+  0,
+  null
+ ],
+ "¡Eche, llegó el pelao! ¿Qué va a llevar?": [
+  "W183_2_13.mp3",
+  0,
+  null
+ ],
+ "Fresquecito, del día. Eso no lo consigue en Bocagrande.": [
+  "W183_2_14.mp3",
+  0,
+  null
+ ],
+ "¡Mire la oferta de hoy, pelao! ¡Barato, barato!": [
+  "W183_2_15.mp3",
+  0,
+  null
+ ],
+ "¡Eso es, pelao! Tenga.": [
+  "W183_2_16.mp3",
+  0,
+  null
+ ],
+ "Tachi y yo pescamos juntos desde pelaos. Ella saca más que yo, pero no le diga a nadie.": [
+  "W183_2_17.mp3",
+  0,
+  null
+ ],
+ "¿Oye esa champeta? Eso es pa' que el pescado llegue contento.": [
+  "W183_2_18.mp3",
+  0,
+  null
+ ],
+ "La sardina es la mejor carnada. El pargo no se le resiste.": [
+  "W183_2_19.mp3",
+  0,
+  null
+ ],
+ "En Bazurto se grita pa' vender. Si uno habla pasito, nadie le compra.": [
+  "W183_2_20.mp3",
+  0,
+  null
+ ],
+ "Madrugue, pelao. El mejor pescado llega a las cinco de la mañana.": [
+  "W183_2_21.mp3",
+  0,
+  null
+ ],
+ "Cuando hay mucha brisa, el mar se pone bravo. Ese día mejor quédese en la casa.": [
+  "W183_2_22.mp3",
+  0,
+  null
+ ],
+ "Ya usted es de los míos, pelao. Un día le cuento dónde pican los róbalos.": [
+  "W183_2_23.mp3",
+  0,
+  null
+ ],
+ "Hasta Tachi me preguntó por usted. Le dije que ya es pescador de Bazurto.": [
+  "W183_2_24.mp3",
+  0,
+  null
+ ],
+ "¡Buenas, joven! Pase, pase, pero no toque ese cable.": [
+  "W183_2_25.mp3",
+  0,
+  null
+ ],
+ "Bienvenido a mi cacharrería. Aquí todo funciona… casi siempre.": [
+  "W183_2_26.mp3",
+  0,
+  null
+ ],
+ "Hoy le tengo un invento nuevecito, joven.": [
+  "W183_2_27.mp3",
+  0,
+  null
+ ],
+ "¡Eso, joven! Usted habla mejor que mi radio. Tenga.": [
+  "W183_2_28.mp3",
+  0,
+  null
+ ],
+ "Yo inventé un ventilador que funciona con la brisa. El problema es que cuando hay brisa, no hace falta.": [
+  "W183_2_29.mp3",
+  0,
+  null
+ ],
+ "Mi señora dice que tengo más cacharros que años. Y tengo setenta y dos.": [
+  "W183_2_30.mp3",
+  0,
+  null
+ ],
+ "Ese radio era de mi papá. Todavía coge la emisora de champeta, pero solo los domingos.": [
+  "W183_2_31.mp3",
+  0,
+  null
+ ],
+ "Los ajíes no son pa' comer, joven: son pa' ponerle picante a las peleas. Entre más pica, más paga.": [
+  "W183_2_32.mp3",
+  0,
+  null
+ ],
+ "En la plaza juego dominó con Don Eusebio. Canta las fichas más duro que un picó.": [
+  "W183_2_33.mp3",
+  0,
+  null
+ ],
+ "Esta bici la armé con tres bicis viejas. Por eso tiene tres timbres.": [
+  "W183_2_34.mp3",
+  0,
+  null
+ ],
+ "Usted ya es cliente fijo, joven. Le voy a mostrar mi invento secreto… cuando lo termine.": [
+  "W183_2_35.mp3",
+  0,
+  null
+ ],
+ "Mijo, usted ya es como mi aprendiz. Eso sí: cuidado con los cables.": [
+  "W183_2_36.mp3",
+  0,
+  null
+ ],
+ "¡Buenas, mijo! Pase, pase, que aquí se arregla todo.": [
+  "W183_2_37.mp3",
+  0,
+  null
+ ],
+ "Ajá, ¿y ahora qué se le dañó? Tranquilo, que Lucho se lo deja como nuevo.": [
+  "W183_2_38.mp3",
+  0,
+  null
+ ],
+ "¡Eche, qué calor! Siéntese ahí, que el abanico sí sirve.": [
+  "W183_2_39.mp3",
+  0,
+  null
+ ],
+ "Treinta años arreglando vainas en Getsemaní, mijo. Esto es pan comido.": [
+  "W183_2_40.mp3",
+  0,
+  null
+ ],
+ "¡Eso, mijo! Usted habla bien bonito.": [
+  "W183_2_41.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, así mismo! Ya se lo hago.": [
+  "W183_2_42.mp3",
+  0,
+  null
+ ],
+ "¡Ombe, qué bien! Hasta parece de aquí.": [
+  "W183_2_43.mp3",
+  0,
+  null
+ ],
+ "A los animalitos también hay que consentirlos, mijo.": [
+  "W183_2_44.mp3",
+  0,
+  null
+ ],
+ "Usted todavía no tiene mascota. Vaya al pasillo de mascotas de La Tienda.": [
+  "W183_2_45.mp3",
+  0,
+  null
+ ],
+ "Aquí le mejoro sus cosas pa' la pelea. Se mejora una vez y queda pa' siempre.": [
+  "W183_2_46.mp3",
+  0,
+  null
+ ],
+ "Las armas, las chaquetas y los amuletos se mejoran en «Equipo y estilo»: Mk II y Mk III. Allá tiene todo.": [
+  "W183_2_47.mp3",
+  0,
+  null
+ ],
+ "Listo, quedó como nuevo.": [
+  "W183_2_48.mp3",
+  0,
+  null
+ ],
+ "Mire cómo se pone de contento el animalito.": [
+  "W183_2_49.mp3",
+  0,
+  null
+ ],
+ "¡Erda, mi almuerzo! Seño Edelmira nunca se olvida de mí.": [
+  "W183_2_50.mp3",
+  0,
+  null
+ ],
+ "Te la cambio por este mango biche con sal y limón.": [
+  "W183_2_51.mp3",
+  0,
+  null
+ ],
+ "Llévaselo a Seño Petrona, la palenquera. Le encanta el mango biche.": [
+  "W183_2_52.mp3",
+  0,
+  null
+ ],
+ "¿Hacemos el cambio?": [
+  "W183_2_53.mp3",
+  0,
+  null
+ ],
+ "¿Una placa de porro? ¡Ay, hombe, me acordé de mi tierra!": [
+  "W183_2_54.mp3",
+  0,
+  null
+ ],
+ "Este sombrero vueltiao lo tejí yo, con caña flecha. Tiene veintiuna vueltas.": [
+  "W183_2_55.mp3",
+  0,
+  null
+ ],
+ "Te lo regalo. Póntelo con orgullo, mijo.": [
+  "W183_2_56.mp3",
+  0,
+  null
+ ],
+ "¿Cómo te queda?": [
+  "W183_2_57.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mi amor! Camina con la cruceta. Con A hablas, lees letreros y abres puertas.": [
+  "W183_2_58.mp3",
+  0,
+  null
+ ],
+ "Empieza por La Caseta, abajo a la izquierda. Gánale a El Eco y ya sabes cómo es la vaina.": [
+  "W183_2_59.mp3",
+  0,
+  null
+ ],
+ "Del monte alto salen duendes. Cada uno es una ronda de práctica.": [
+  "W183_2_60.mp3",
+  0,
+  null
+ ],
+ "¡Yalla, amor! Vamos, que se nos hace tarde.": [
+  "W183_2_61.mp3",
+  0,
+  null
+ ],
+ "Habibi, mi tía Tachi hizo quibbe. ¡Ven a probarlo!": [
+  "W183_2_62.mp3",
+  0,
+  null
+ ],
+ "¿Tienes hambre?": [
+  "W183_2_63.mp3",
+  0,
+  null
+ ],
+ "Ahí viene la abuela. Salúdala.": [
+  "W183_2_64.mp3",
+  0,
+  null
+ ],
+ "Mis zapatos negros están en la puerta.": [
+  "W183_2_65.mp3",
+  0,
+  null
+ ],
+ "Ay, tengo sueño.": [
+  "W183_2_66.mp3",
+  0,
+  null
+ ],
+ "Cuidado, que el tinto está caliente.": [
+  "W183_2_67.mp3",
+  0,
+  null
+ ],
+ "Quédate a comer. Hay arroz con coco.": [
+  "W183_2_68.mp3",
+  0,
+  null
+ ],
+ "Mi tía Tachi viene de Florida la otra semana.": [
+  "W183_2_69.mp3",
+  0,
+  null
+ ],
+ "Esa no es, mi amor.": [
+  "W183_2_70.mp3",
+  0,
+  null
+ ],
+ "¡Chocolatinas Jet! ¿Te acordaste de mi álbum? Te quiero.": [
+  "W183_2_71.mp3",
+  0,
+  null
+ ],
+ "¡Ay, qué lindo! Gracias, mi amor.": [
+  "W183_2_72.mp3",
+  0,
+  null
+ ],
+ "Gracias, mi amor.": [
+  "W183_2_73.mp3",
+  0,
+  null
+ ],
+ "Mi pulsera. Para que me lleves contigo.": [
+  "W183_2_74.mp3",
+  0,
+  null
+ ],
+ "Mmm… sabe a mi infancia. Ven, abrázame.": [
+  "W183_2_75.mp3",
+  0,
+  null
+ ],
+ "¿Sabes por qué te traje aquí? Es mi sitio favorito de Cartagena.": [
+  "W183_2_76.mp3",
+  0,
+  null
+ ],
+ "De niña venía con mi papá a ver el sol meterse en el mar.": [
+  "W183_2_77.mp3",
+  0,
+  null
+ ],
+ "Me pone feliz que estés aprendiendo. Mi familia lo nota, ¿sabes?": [
+  "W183_2_78.mp3",
+  0,
+  null
+ ],
+ "Mi mamá ya me preguntó cuándo vuelves.": [
+  "W183_2_79.mp3",
+  0,
+  null
+ ],
+ "Ay, mi amor… gracias.": [
+  "W183_2_80.mp3",
+  0,
+  null
+ ],
+ "¿Verdad? Ahora también es tuyo.": [
+  "W183_2_81.mp3",
+  0,
+  null
+ ],
+ "¡Sí! Ya te quiere, bobo.": [
+  "W183_2_82.mp3",
+  0,
+  null
+ ],
+ "Al principio me daba miedo presentarte a mi familia.": [
+  "W183_2_83.mp3",
+  0,
+  null
+ ],
+ "Mi familia es grande, bullosa… y habla rapidísimo.": [
+  "W183_2_84.mp3",
+  0,
+  null
+ ],
+ "Pero tú no te rendiste. Hasta Tía Tachi dice que le entiendes.": [
+  "W183_2_85.mp3",
+  0,
+  null
+ ],
+ "En la próxima cena familiar, quiero que tú hagas el brindis.": [
+  "W183_2_86.mp3",
+  0,
+  null
+ ],
+ "¡Ese es mi amor!": [
+  "W183_2_87.mp3",
+  0,
+  null
+ ],
+ "Los nervios son normales. Yo te ayudo.": [
+  "W183_2_88.mp3",
+  0,
+  null
+ ],
+ "Entonces todos se ríen contigo, no de ti.": [
+  "W183_2_89.mp3",
+  0,
+  null
+ ],
+ "¡Mi amor! Ven, hablemos un ratico.": [
+  "W183_2_90.mp3",
+  0,
+  null
+ ],
+ "Toma mi celular, mi mamá está en videollamada desde Florida.": [
+  "W183_2_91.mp3",
+  0,
+  null
+ ],
+ "Toma, mi tía Tachi te quiere saludar desde Florida. ¡Ella habla rapidísimo!": [
+  "W183_2_92.mp3",
+  0,
+  null
+ ],
+ "Toma, mi papá está en la llamada. Salúdalo.": [
+  "W183_2_93.mp3",
+  0,
+  null
+ ],
+ "Toma, Tari está en la llamada. Dice que te pongas pilas.": [
+  "W183_2_94.mp3",
+  0,
+  null
+ ],
+ "¡Uy, mira! Este viene con colores de feria.": [
+  "W183_2_95.mp3",
+  0,
+  null
+ ],
+ "Mi amor, ¿me compras una manilla de chaquiras donde Yeison? Las de la Torre del Reloj son las más lindas.": [
+  "W183_2_96.mp3",
+  0,
+  null
+ ],
+ "Amor, me provocan unas alegrías. ¿Me traes unas de donde Seño Dionisia?": [
+  "W183_2_97.mp3",
+  0,
+  null
+ ],
+ "Mi amor, tráeme un mango biche con sal y limón de donde Seño Dionisia, porfa.": [
+  "W183_2_98.mp3",
+  0,
+  null
+ ],
+ "¡Gracias, mi amor! Eres un sol.": [
+  "W183_2_99.mp3",
+  0,
+  null
+ ],
+ "¡Gracias, mi amor! Toma, y quédate con las vueltas.": [
+  "W183_2_100.mp3",
+  0,
+  null
+ ],
+ "¿Y ese paquete, mi amor?": [
+  "W183_2_101.mp3",
+  0,
+  null
+ ],
+ "¡Mi amor, una mochila wayuu! Está lindísima. La estreno mañana mismo.": [
+  "W183_2_102.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mi amor, qué detalle! Me encanta.": [
+  "W183_2_103.mp3",
+  0,
+  null
+ ],
+ "A ver, adivina: Tari es el mayor. ¿Cuántos años crees que tiene?": [
+  "W183_2_104.mp3",
+  0,
+  null
+ ],
+ "¡Qué bien habla este muchacho!": [
+  "W183_2_105.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, mijo, yo te guardo la plata.": [
+  "W183_2_106.mp3",
+  0,
+  null
+ ],
+ "¡Girasoles! Mis flores favoritas. Ay, mijo, qué detalle.": [
+  "W183_2_107.mp3",
+  0,
+  null
+ ],
+ "Qué detalle tan lindo. Gracias, mijo.": [
+  "W183_2_108.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Muy amable.": [
+  "W183_2_109.mp3",
+  0,
+  null
+ ],
+ "Este rosario era de mi mamá. Cuídalo, ¿sí?": [
+  "W183_2_110.mp3",
+  0,
+  null
+ ],
+ "Ay, mijo, ven acá. Un abrazo.": [
+  "W183_2_111.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mijo! ¿Me ves bien? Aquí hace un calor horrible.": [
+  "W183_2_112.mp3",
+  0,
+  null
+ ],
+ "Pero no es el calor de Cartagena, ¿oíste? Allá el calor tiene brisa.": [
+  "W183_2_113.mp3",
+  0,
+  null
+ ],
+ "Todas las tardes salgo aquí con mi café y rezo un rosario por mis hijos.": [
+  "W183_2_114.mp3",
+  0,
+  null
+ ],
+ "Y ahora también rezo por ti.": [
+  "W183_2_115.mp3",
+  0,
+  null
+ ],
+ "Ay, qué lindo. Dios te bendiga, mijo.": [
+  "W183_2_116.mp3",
+  0,
+  null
+ ],
+ "Todos los días, mijo. Pero donde está la familia, está mi casa.": [
+  "W183_2_117.mp3",
+  0,
+  null
+ ],
+ "¡Jajá! Ya hablas como costeño, mijo.": [
+  "W183_2_118.mp3",
+  0,
+  null
+ ],
+ "Ven, mijo, te voy a enseñar la arepa de huevo.": [
+  "W183_2_119.mp3",
+  0,
+  null
+ ],
+ "Primero la arepa se fríe, después se abre con cuidado…": [
+  "W183_2_120.mp3",
+  0,
+  null
+ ],
+ "…le metes el huevo y otra vez al aceite. ¡Cuidado, que quema!": [
+  "W183_2_121.mp3",
+  0,
+  null
+ ],
+ "Mi mamá me la enseñó a mí, y yo se la enseñé a Emily.": [
+  "W183_2_122.mp3",
+  0,
+  null
+ ],
+ "Ahora te toca a ti. Esta receta es de la familia.": [
+  "W183_2_123.mp3",
+  0,
+  null
+ ],
+ "Tú ya eres de la familia, mijo.": [
+  "W183_2_124.mp3",
+  0,
+  null
+ ],
+ "¡Claro! Las veces que quieras.": [
+  "W183_2_125.mp3",
+  0,
+  null
+ ],
+ "Espérate a que la pruebes.": [
+  "W183_2_126.mp3",
+  0,
+  null
+ ],
+ "¡Ay, bienvenido, mijo! Pase, pase.": [
+  "W183_2_127.mp3",
+  0,
+  null
+ ],
+ "El gusto es mío. ¿Usted es el novio de Emily?": [
+  "W183_2_128.mp3",
+  0,
+  null
+ ],
+ "¡Qué bueno! ¿Y usted habla español?": [
+  "W183_2_129.mp3",
+  0,
+  null
+ ],
+ "Ah, muy bien. Aquí lo ayudamos, mijo.": [
+  "W183_2_130.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿me haces un favor? Cómprame un rosario de la Candelaria donde Seño Nelly y me lo mandas a Florida.": [
+  "W183_2_131.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿me mandas una estampita de San Charbel? Seño Nelly las vende. La mía ya está viejita.": [
+  "W183_2_132.mp3",
+  0,
+  null
+ ],
+ "Ay, mijo, extraño los dulces de Cartagena. ¿Me mandas unas alegrías de donde Seño Dionisia?": [
+  "W183_2_133.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Dios te lo pague.": [
+  "W183_2_134.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Ahí te mandé la plata. Quédate con las vueltas.": [
+  "W183_2_135.mp3",
+  0,
+  null
+ ],
+ "¡Mijo, me llegó un paquete de Cartagena! ¿Y esto?": [
+  "W183_2_136.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! La Virgen de la Candelaria aquí en mi casa de Florida. Dios te lo pague, de verdad.": [
+  "W183_2_137.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo, qué cosa tan linda! Dios te lo pague.": [
+  "W183_2_138.mp3",
+  0,
+  null
+ ],
+ "Mucho gusto, señorita Rina. Gracias por recibirme.": [
+  "W183_3_01.mp3",
+  0,
+  null
+ ],
+ "¡Está delicioso, señorita Rina! Muchas gracias.": [
+  "W183_3_02.mp3",
+  0,
+  null
+ ],
+ "En la casa de la familia de mi novia, en Manga.": [
+  "W183_3_03.mp3",
+  0,
+  null
+ ],
+ "Sí, señorita Rina, con él habla. ¿Cómo está?": [
+  "W183_3_04.mp3",
+  0,
+  null
+ ],
+ "Igualmente, señorita Rina. Chao, que esté muy bien.": [
+  "W183_3_05.mp3",
+  0,
+  null
+ ],
+ "Muchas gracias, señorita Rina. ¡Qué casa tan bonita!": [
+  "W183_3_06.mp3",
+  0,
+  null
+ ],
+ "Sí, señorita Rina. ¿Dónde pongo las velas?": [
+  "W183_3_07.mp3",
+  0,
+  null
+ ],
+ "Mucho gusto, señorita Rina. Soy el novio de Emily.": [
+  "W183_3_08.mp3",
+  0,
+  null
+ ],
+ "¡Muchas gracias, señorita Rina! Muy amable.": [
+  "W183_3_09.mp3",
+  0,
+  null
+ ],
+ "Trabajo con computadores y ayudo a la gente.": [
+  "W183_3_10.mp3",
+  0,
+  null
+ ],
+ "Trabajo con computadores y redes.": [
+  "W183_3_11.mp3",
+  0,
+  null
+ ],
+ "Es para la señorita Rina.": [
+  "W183_3_12.mp3",
+  0,
+  null
+ ],
+ "Gracias, señorita Rina. Me siento en casa.": [
+  "W183_3_13.mp3",
+  0,
+  null
+ ],
+ "¡Dale! Tú tocas la guitarra y yo canto.": [
+  "W183_3_14.mp3",
+  0,
+  null
+ ],
+ "Bien, gracias a Dios. ¿Y usted, señorita Rina?": [
+  "W183_3_15.mp3",
+  0,
+  null
+ ],
+ "Me fue bien, gracias.": [
+  "W183_3_16.mp3",
+  0,
+  null
+ ],
+ "Bien. Mucho trabajo, pero bien.": [
+  "W183_3_17.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! Todo bien, ¿y ustedes?": [
+  "W183_3_18.mp3",
+  0,
+  null
+ ],
+ "Todavía no.": [
+  "W183_3_19.mp3",
+  0,
+  null
+ ],
+ "Un poquito más, por favor.": [
+  "W183_3_20.mp3",
+  0,
+  null
+ ],
+ "Le quedó delicioso, señorita Rina.": [
+  "W183_3_21.mp3",
+  0,
+  null
+ ],
+ "Mucha hamburguesa, jaja. Pero la comida colombiana es otro nivel.": [
+  "W183_3_22.mp3",
+  0,
+  null
+ ],
+ "Todo. Es inteligente, linda, y me tiene paciencia.": [
+  "W183_3_23.mp3",
+  0,
+  null
+ ],
+ "Mucho, Baye. Voy en serio con ella.": [
+  "W183_3_24.mp3",
+  0,
+  null
+ ],
+ "¡Uy, sí! ¡Qué calor!": [
+  "W183_3_25.mp3",
+  0,
+  null
+ ],
+ "Hace frío.": [
+  "W183_3_26.mp3",
+  0,
+  null
+ ],
+ "No, ¿cómo quedó?": [
+  "W183_3_27.mp3",
+  0,
+  null
+ ],
+ "Es un Pixel. ¡Me encanta!": [
+  "W183_3_28.mp3",
+  0,
+  null
+ ],
+ "Sí, hago beats.": [
+  "W183_3_29.mp3",
+  0,
+  null
+ ],
+ "Lofi, música tranquila.": [
+  "W183_3_30.mp3",
+  0,
+  null
+ ],
+ "¡Quiero aprender! Enséñame.": [
+  "W183_3_31.mp3",
+  0,
+  null
+ ],
+ "Bueno, pero no se rían, jaja.": [
+  "W183_3_32.mp3",
+  0,
+  null
+ ],
+ "Estoy en la Fuerza Aérea.": [
+  "W183_3_33.mp3",
+  0,
+  null
+ ],
+ "No puedo contar mucho, pero me gusta.": [
+  "W183_3_34.mp3",
+  0,
+  null
+ ],
+ "Sí, muchas horas. Llego molido.": [
+  "W183_3_35.mp3",
+  0,
+  null
+ ],
+ "Sí, los dos estamos en la Fuerza Aérea.": [
+  "W183_3_36.mp3",
+  0,
+  null
+ ],
+ "Bien, gracias a Dios. Le manda saludos.": [
+  "W183_3_37.mp3",
+  0,
+  null
+ ],
+ "¡Claro! Les hablo mucho de ustedes.": [
+  "W183_3_38.mp3",
+  0,
+  null
+ ],
+ "Voy a trabajar.": [
+  "W183_3_39.mp3",
+  0,
+  null
+ ],
+ "De pronto. Cuadremos.": [
+  "W183_3_40.mp3",
+  0,
+  null
+ ],
+ "Pronto, se lo prometo.": [
+  "W183_3_41.mp3",
+  0,
+  null
+ ],
+ "Es muy parecido a ser católico. Le cuento...": [
+  "W183_3_42.mp3",
+  0,
+  null
+ ],
+ "Somos muy parecidos. La diferencia más grande es lo del papa.": [
+  "W183_3_43.mp3",
+  0,
+  null
+ ],
+ "¡Claro! La queremos mucho. La llamamos la Madre de Dios.": [
+  "W183_3_44.mp3",
+  0,
+  null
+ ],
+ "Con mucho gusto.": [
+  "W183_3_45.mp3",
+  0,
+  null
+ ],
+ "En enero.": [
+  "W183_3_46.mp3",
+  0,
+  null
+ ],
+ "Con Emily y Tari.": [
+  "W183_3_47.mp3",
+  0,
+  null
+ ],
+ "No, va a ser mi primera vez.": [
+  "W183_3_48.mp3",
+  0,
+  null
+ ],
+ "Lo que diga Emily, jaja.": [
+  "W183_3_49.mp3",
+  0,
+  null
+ ],
+ "Bien, gracias a Dios. Emily está aquí conmigo.": [
+  "W183_3_50.mp3",
+  0,
+  null
+ ],
+ "Igualmente. Que Dios la bendiga. ¡Chao!": [
+  "W183_3_51.mp3",
+  0,
+  null
+ ],
+ "Mucho gusto, Baye. Por fin lo conozco. Es un honor.": [
+  "W183_3_52.mp3",
+  0,
+  null
+ ],
+ "Largo, pero bien. Gracias por preguntar.": [
+  "W183_3_53.mp3",
+  0,
+  null
+ ],
+ "Todavía no sabemos. ¿Usted qué nos recomienda?": [
+  "W183_3_54.mp3",
+  0,
+  null
+ ],
+ "Sí. Gracias por el cariño. ¡Por la familia!": [
+  "W183_3_55.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, Baye, yo se la cuido. Gracias por todo.": [
+  "W183_3_56.mp3",
+  0,
+  null
+ ],
+ "Sí, ayer. ¡Con este calor!": [
+  "W183_3_57.mp3",
+  0,
+  null
+ ],
+ "¡Claro que me provoca! Ya le dije a Tari que me apunto.": [
+  "W183_3_58.mp3",
+  0,
+  null
+ ],
+ "Gracias por hacerme sentir como uno más de la familia.": [
+  "W183_3_59.mp3",
+  0,
+  null
+ ],
+ "Señorita Rina, Baye: gracias por su cariño y por recibirme en su familia.": [
+  "W183_3_60.mp3",
+  0,
+  null
+ ],
+ "Buenas tardes, señorita Rina. Mucho gusto.": [
+  "W183_3_61.mp3",
+  0,
+  null
+ ],
+ "Sí, soy yo. Soy el novio de Emily.": [
+  "W183_3_62.mp3",
+  0,
+  null
+ ],
+ "Un poquito. Estoy aprendiendo.": [
+  "W183_3_63.mp3",
+  0,
+  null
+ ],
+ "Muchas gracias. Usted es muy amable.": [
+  "W183_3_64.mp3",
+  0,
+  null
+ ],
+ "Por Emily y por la familia.": [
+  "W183_3_65.mp3",
+  0,
+  null
+ ],
+ "Sí. Quiero hablar con todos ustedes.": [
+  "W183_3_66.mp3",
+  0,
+  null
+ ],
+ "Un poco, pero me gusta mucho.": [
+  "W183_3_67.mp3",
+  0,
+  null
+ ],
+ "Gracias, hermano. Poco a poco.": [
+  "W183_3_68.mp3",
+  0,
+  null
+ ],
+ "Me gustan los videojuegos.": [
+  "W183_3_69.mp3",
+  0,
+  null
+ ],
+ "Elden Ring y Pokémon. ¿Y tú?": [
+  "W183_3_70.mp3",
+  0,
+  null
+ ],
+ "Me encanta la música. Y la comida de aquí.": [
+  "W183_3_71.mp3",
+  0,
+  null
+ ],
+ "¡Qué rico! ¡Dale!": [
+  "W183_3_72.mp3",
+  0,
+  null
+ ],
+ "Sí. ¿Cómo está usted, Tía Tachi?": [
+  "W183_3_73.mp3",
+  0,
+  null
+ ],
+ "Bien, gracias. ¿De dónde es usted?": [
+  "W183_3_74.mp3",
+  0,
+  null
+ ],
+ "¿Y qué le gusta hacer?": [
+  "W183_3_75.mp3",
+  0,
+  null
+ ],
+ "Perdón, ¿me lo repite más despacio?": [
+  "W183_3_76.mp3",
+  0,
+  null
+ ],
+ "No, señora, soy de Estados Unidos.": [
+  "W183_3_77.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, que yo no doy papaya.": [
+  "W183_3_78.mp3",
+  0,
+  null
+ ],
+ "Hoy rezamos la novena en la casa de la familia. Después hay natilla y buñuelos.": [
+  "W183_3_79.mp3",
+  0,
+  null
+ ],
+ "Soy el hermano chiquito de Emily. ¿Tú juegas FIFA? ¡Qué nota!": [
+  "W183_3_80.mp3",
+  0,
+  null
+ ],
+ "Mi hermano Tari dice que es el mejor jugador de la familia. Mentira.": [
+  "W183_3_81.mp3",
+  0,
+  null
+ ],
+ "Si le dices «mi llave» a mi papá, le cuento a todo el mundo.": [
+  "W183_3_82.mp3",
+  0,
+  null
+ ],
+ "La señorita Rina está preparando sancocho para el domingo. Ve con hambre.": [
+  "W183_3_83.mp3",
+  0,
+  null
+ ],
+ "¡Eeey! ¡Llegaste!": [
+  "W183_3_84.mp3",
+  0,
+  null
+ ],
+ "¡El Junior ganó cinco a cero!": [
+  "W183_3_85.mp3",
+  0,
+  null
+ ],
+ "¿Qué es la que hay?": [
+  "W183_3_86.mp3",
+  0,
+  null
+ ],
+ "Hoy hay que hacer tarea toda la tarde.": [
+  "W183_3_87.mp3",
+  0,
+  null
+ ],
+ "Lo' pelao' 'tán en la playa.": [
+  "W183_3_88.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, hermano? ¿Todo bien?": [
+  "W183_3_89.mp3",
+  0,
+  null
+ ],
+ "¡Oye, hermano! ¿Jugamos fútbol?": [
+  "W183_3_90.mp3",
+  0,
+  null
+ ],
+ "Erda, hermano, ya hablas más costeño que yo. ¿Quién te enseñó?": [
+  "W183_3_91.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, hermano! Bienvenido al combo.": [
+  "W183_3_92.mp3",
+  0,
+  null
+ ],
+ "Hermano, al principio pensé que eras otro gringo más. Pero te esforzaste, aprendiste, y ahora hasta bailas champeta. Para mí ya eres como un hermano.": [
+  "W183_3_93.mp3",
+  0,
+  null
+ ],
+ "Tranqui, esa la contesto yo.": [
+  "W183_3_94.mp3",
+  0,
+  null
+ ],
+ "¿Boletas para el Junior? ¡No te lo puedo creer! ¡Eres el mejor!": [
+  "W183_3_95.mp3",
+  0,
+  null
+ ],
+ "¡Uy, chévere! Gracias, hermano.": [
+  "W183_3_96.mp3",
+  0,
+  null
+ ],
+ "Ah… gracias.": [
+  "W183_3_97.mp3",
+  0,
+  null
+ ],
+ "¡Toma, mi camiseta! Ahora eres del Junior, hermano.": [
+  "W183_3_98.mp3",
+  0,
+  null
+ ],
+ "¡Uf, qué rico! Gracias, hermano. ¡Abrazo!": [
+  "W183_3_99.mp3",
+  0,
+  null
+ ],
+ "¡Ey, hermano! ¿Tú juegas o qué?": [
+  "W183_3_100.mp3",
+  0,
+  null
+ ],
+ "Yo soy del Junior, a muerte. Tari es del Real Cartagena, pobrecito.": [
+  "W183_3_101.mp3",
+  0,
+  null
+ ],
+ "Algún día quiero jugar en Europa, como Luis Díaz.": [
+  "W183_3_102.mp3",
+  0,
+  null
+ ],
+ "Pero no le digas a mi mamá: ella quiere que sea médico.": [
+  "W183_3_103.mp3",
+  0,
+  null
+ ],
+ "¡Eso, hermano! ¡A jugar!": [
+  "W183_3_104.mp3",
+  0,
+  null
+ ],
+ "Bacano. Tú sí eres de confianza.": [
+  "W183_3_105.mp3",
+  0,
+  null
+ ],
+ "¡¿Qué?! ¡Lucho, el guajiro! ¡El mejor de Colombia, hermano!": [
+  "W183_3_106.mp3",
+  0,
+  null
+ ],
+ "¡Esa canción es mi favorita! ¿Sabes bailar champeta?": [
+  "W183_3_107.mp3",
+  0,
+  null
+ ],
+ "Mira: rodillas sueltas, la cadera así… ¡y sonríe, que no es un examen!": [
+  "W183_3_108.mp3",
+  0,
+  null
+ ],
+ "Los viejos dicen que la champeta es pura bulla. ¡Pero en las fiestas son los primeros en bailar!": [
+  "W183_3_109.mp3",
+  0,
+  null
+ ],
+ "Ahora sí: tú y yo, Champeta Doble. ¡Vamos!": [
+  "W183_3_110.mp3",
+  0,
+  null
+ ],
+ "¡Así, así! ¡Tienes el tumbao!": [
+  "W183_3_111.mp3",
+  0,
+  null
+ ],
+ "¡Jajaja! Eso sí es verdad.": [
+  "W183_3_112.mp3",
+  0,
+  null
+ ],
+ "¿Pena? Aquí nadie te mira, hermano. ¡Dale!": [
+  "W183_3_113.mp3",
+  0,
+  null
+ ],
+ "¡Ey, hermano! Ven, cuéntame algo.": [
+  "W183_3_114.mp3",
+  0,
+  null
+ ],
+ "¡Volví, gringo! Mira cómo creció mi Tití.": [
+  "W183_3_115.mp3",
+  0,
+  null
+ ],
+ "¡Uy, esa no te la esperabas!": [
+  "W183_3_116.mp3",
+  0,
+  null
+ ],
+ "¡Erda, otra vez! Bueno, desde hoy te echo una mano.": [
+  "W183_3_117.mp3",
+  0,
+  null
+ ],
+ "¡Te dije que la próxima te ganaba!": [
+  "W183_3_118.mp3",
+  0,
+  null
+ ],
+ "¡Ahora sí me puse serio!": [
+  "W183_3_119.mp3",
+  0,
+  null
+ ],
+ "¡Esa no es, gringo!": [
+  "W183_3_120.mp3",
+  0,
+  null
+ ],
+ "No des papaya, mijo.": [
+  "W183_3_121.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¿qué te gusta hacer?": [
+  "W183_3_122.mp3",
+  0,
+  null
+ ],
+ "¿Sí? ¿Cuál es tu favorito?": [
+  "W183_3_123.mp3",
+  0,
+  null
+ ],
+ "A mí me gusta el fútbol. ¿Y te gusta la música?": [
+  "W183_3_124.mp3",
+  0,
+  null
+ ],
+ "¡Eso! Mañana comemos arepa de huevo.": [
+  "W183_3_125.mp3",
+  0,
+  null
+ ],
+ "Oye, hermano, ¿jugamos fútbol mañana en la tarde?": [
+  "W183_3_126.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¿me compras un balón de microfútbol donde Yeison? Esta tarde hay partido en la cancha.": [
+  "W183_3_127.mp3",
+  0,
+  null
+ ],
+ "Hermano, tráeme un quibbe de donde Seño Nelly, ¿sí? Después te lo pago.": [
+  "W183_3_128.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¡qué calor! Tráeme un vaso de frutas de donde Seño Dionisia.": [
+  "W183_3_129.mp3",
+  0,
+  null
+ ],
+ "¡Uy, gracias, hermano!": [
+  "W183_3_130.mp3",
+  0,
+  null
+ ],
+ "¡Uy, qué nota, hermano! Ahí está la plata. Quédate con las vueltas.": [
+  "W183_3_131.mp3",
+  0,
+  null
+ ],
+ "¡Qué nota, hermano! Con estos guayos meto tres goles el sábado.": [
+  "W183_3_132.mp3",
+  0,
+  null
+ ],
+ "¡Uy, qué nota! Gracias, hermano.": [
+  "W183_3_133.mp3",
+  0,
+  null
+ ],
+ "Ah… gracias, hermano.": [
+  "W183_3_134.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¿qué haces exactamente en la Fuerza Aérea?": [
+  "W183_3_135.mp3",
+  0,
+  null
+ ],
+ "¡Eso, hermano!": [
+  "W183_3_136.mp3",
+  0,
+  null
+ ],
+ "¡Bien, hermano!": [
+  "W183_3_137.mp3",
+  0,
+  null
+ ],
+ "¡De una, hermano!": [
+  "W183_3_138.mp3",
+  0,
+  null
+ ],
+ "¿Qué? No, hermano.": [
+  "W183_3_139.mp3",
+  0,
+  null
+ ],
+ "¿Vamos a la playa?": [
+  "W183_3_140.mp3",
+  0,
+  null
+ ],
+ "Mira, me compré un sombrero vueltiao.": [
+  "W183_3_141.mp3",
+  0,
+  null
+ ],
+ "Quiero la camisa roja.": [
+  "W183_3_142.mp3",
+  0,
+  null
+ ],
+ "El banano todavía está verde.": [
+  "W183_3_143.mp3",
+  0,
+  null
+ ],
+ "¿Nos vemos a las tres y media?": [
+  "W183_3_144.mp3",
+  0,
+  null
+ ],
+ "Este jugo de corozo está buenísimo, ¿sí o qué?": [
+  "W183_3_145.mp3",
+  0,
+  null
+ ],
+ "¡Uy, perdón! Se me cayó tu tinto.": [
+  "W183_3_146.mp3",
+  0,
+  null
+ ],
+ "Son diez para las nueve.": [
+  "W183_3_147.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, hermano? ¿Vamos por una cerveza?": [
+  "W183_3_148.mp3",
+  0,
+  null
+ ],
+ "Oye, hermano, tu español ya suena costeño. ¡Bacano!": [
+  "W183_3_149.mp3",
+  0,
+  null
+ ],
+ "Trabajo en ciberseguridad, hermano. Si algún día te hackean, me llamas.": [
+  "W183_3_150.mp3",
+  0,
+  null
+ ],
+ "Hermano, tú y yo tenemos algo en común: servimos a nuestros países y queremos a la misma persona, mi hermana. Cuenta conmigo siempre.": [
+  "W183_3_151.mp3",
+  0,
+  null
+ ],
+ "¡Salud, hermano! Eso merece otra ronda.": [
+  "W183_3_152.mp3",
+  0,
+  null
+ ],
+ "¡Dale, hermano, con toda!": [
+  "W183_3_153.mp3",
+  0,
+  null
+ ],
+ "¡Un balón nuevo! El domingo lo estrenamos, hermano.": [
+  "W183_3_154.mp3",
+  0,
+  null
+ ],
+ "Bacano, hermano. Gracias.": [
+  "W183_3_155.mp3",
+  0,
+  null
+ ],
+ "Gracias, hermano.": [
+  "W183_3_156.mp3",
+  0,
+  null
+ ],
+ "Mis guayos de la suerte. Tú los vas a necesitar más que yo.": [
+  "W183_3_157.mp3",
+  0,
+  null
+ ],
+ "Esto sí es comida, hermano. ¡Abrazo!": [
+  "W183_3_158.mp3",
+  0,
+  null
+ ],
+ "Oye, ven acá. Quiero hablar contigo un momento.": [
+  "W183_3_159.mp3",
+  0,
+  null
+ ],
+ "Emily es mi hermanita. Yo la cuido desde que era así de chiquita.": [
+  "W183_3_160.mp3",
+  0,
+  null
+ ],
+ "Pero te veo aprendiendo español por ella… y eso me gusta.": [
+  "W183_3_161.mp3",
+  0,
+  null
+ ],
+ "Bienvenido a la familia, hermano. Pero pórtate bien, ¿oíste?": [
+  "W183_3_162.mp3",
+  0,
+  null
+ ],
+ "Eso es lo que quería oír.": [
+  "W183_3_163.mp3",
+  0,
+  null
+ ],
+ "Aquí la puerta siempre está abierta.": [
+  "W183_3_164.mp3",
+  0,
+  null
+ ],
+ "Jajá… mejor ni preguntes.": [
+  "W183_3_165.mp3",
+  0,
+  null
+ ],
+ "Con estos guayos jugué mi primer torneo. Tenía doce años.": [
+  "W183_3_166.mp3",
+  0,
+  null
+ ],
+ "Mi papá venía a todos los partidos, aunque trabajaba todo el día.": [
+  "W183_3_167.mp3",
+  0,
+  null
+ ],
+ "Ahora él está lejos y lo extraño mucho.": [
+  "W183_3_168.mp3",
+  0,
+  null
+ ],
+ "Por eso me gusta que tú hables con él. Él te tiene cariño, ¿sabes?": [
+  "W183_3_169.mp3",
+  0,
+  null
+ ],
+ "Se lo voy a decir. Se va a poner feliz.": [
+  "W183_3_170.mp3",
+  0,
+  null
+ ],
+ "Los domingos, con los amigos. ¡Vente!": [
+  "W183_3_171.mp3",
+  0,
+  null
+ ],
+ "Muchísima, hermano. Muchísima.": [
+  "W183_3_172.mp3",
+  0,
+  null
+ ],
+ "Oye, hermano, ¿y por qué estás aprendiendo español?": [
+  "W183_3_173.mp3",
+  0,
+  null
+ ],
+ "¿En serio? ¡Qué chévere!": [
+  "W183_3_174.mp3",
+  0,
+  null
+ ],
+ "¿Y es difícil?": [
+  "W183_3_175.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, hermano. Vas bien.": [
+  "W183_3_176.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¿me consigues un llavero de avioncito donde Yeison? Pa' las llaves del carro.": [
+  "W183_3_177.mp3",
+  0,
+  null
+ ],
+ "Hermano, se nos pinchó el balón. ¿Me traes uno de donde Yeison?": [
+  "W183_3_178.mp3",
+  0,
+  null
+ ],
+ "Hermano, ¿me traes un quibbe de donde Seño Nelly? Me muero de hambre.": [
+  "W183_3_179.mp3",
+  0,
+  null
+ ],
+ "¡Bacano, hermano! Gracias.": [
+  "W183_3_180.mp3",
+  0,
+  null
+ ],
+ "¡Bacano, hermano! Toma la plata, y las vueltas pa' ti.": [
+  "W183_3_181.mp3",
+  0,
+  null
+ ],
+ "¿Y ese paquete, hermano?": [
+  "W183_3_182.mp3",
+  0,
+  null
+ ],
+ "¡Uy, hermano, un reloj de aviador! Bacanísimo.": [
+  "W183_3_183.mp3",
+  0,
+  null
+ ],
+ "¡Y tenga su ñapa, mijo: un agua de panela pa'l calor!": [
+  "W184_0_001.mp3",
+  0,
+  null
+ ],
+ "Y su ñapa, mi amor: un mango biche bien saladito.": [
+  "W184_0_002.mp3",
+  0,
+  null
+ ],
+ "¡A la orden, mijo! La fila de La Cafetería le da la vuelta a la cuadra. Métase detrás del mostrador y ayúdeme.": [
+  "W184_0_003.mp3",
+  0,
+  null
+ ],
+ "Cobre lo justo, escoja la palabra justa y que nadie se canse de esperar.": [
+  "W184_0_004.mp3",
+  0,
+  null
+ ],
+ "Lo que fallas vuelve como un eco, justo antes de que se te olvide. Si lo recuerdas una semana seguida, se cura.": [
+  "W184_0_005.mp3",
+  0,
+  null
+ ],
+ "Eso se llama repaso espaciado. Es la forma más comprobada de que algo se te quede.": [
+  "W184_0_006.mp3",
+  0,
+  null
+ ],
+ "Las terminaciones van en orden: yo, tú, él, nosotros, ellos. Repítelas aquí hasta que salgan solitas.": [
+  "W184_0_007.mp3",
+  0,
+  null
+ ],
+ "En la hojita de repaso tienes todas las terminaciones que no se te pueden olvidar.": [
+  "W184_0_008.mp3",
+  0,
+  null
+ ],
+ "El Examen lo revisa todo, mijo: cada capítulo y la Sobremesa.": [
+  "W184_0_009.mp3",
+  0,
+  null
+ ],
+ "No apunte a pasar. Apunte a 90, pa' que llegue listo a Cartagena.": [
+  "W184_0_010.mp3",
+  0,
+  null
+ ],
+ "Yo atiendo el pasillo de mascotas en La Tienda. Hay unos chiquitos buscando casa.": [
+  "W184_0_011.mp3",
+  0,
+  null
+ ],
+ "Rex aguanta un golpe por ti, Whiskers encuentra plata, el ganso te sube el progreso y el halcón afina tus golpes críticos.": [
+  "W184_0_012.mp3",
+  0,
+  null
+ ],
+ "Párate frente a tu mascota y dale A. Tiene cosas que contarte.": [
+  "W184_0_013.mp3",
+  0,
+  null
+ ],
+ "Yo soy la vecina. Desde esta ventana lo veo todo, mijo.": [
+  "W184_0_014.mp3",
+  0,
+  null
+ ],
+ "¿Ya conoció a la familia de Emily? ¡Qué emoción!": [
+  "W184_0_015.mp3",
+  0,
+  null
+ ],
+ "Locutora de la emisora del barrio. Hoy: cien por ciento de probabilidad de estudiar.": [
+  "W184_0_016.mp3",
+  0,
+  null
+ ],
+ "Pon radio en español en el carro. El oído aprende antes que la boca.": [
+  "W184_0_017.mp3",
+  0,
+  null
+ ],
+ "Enfermera de la clínica. ¡De buenas usted! Yo hago visitas a domicilio.": [
+  "W184_0_018.mp3",
+  0,
+  null
+ ],
+ "«Me duele la cabeza»: apréndasela antes de que la necesite.": [
+  "W184_0_019.mp3",
+  0,
+  null
+ ],
+ "Entrenadora de La Cancha. Quince preguntas, y las opciones no salen hasta que digas la tuya.": [
+  "W184_0_020.mp3",
+  0,
+  null
+ ],
+ "Lo que falles vuelve tres preguntas después. Acierta ahí, y otra vez mañana, y ya es tuyo.": [
+  "W184_0_021.mp3",
+  0,
+  null
+ ],
+ "Aquí en El Chequeo te muestro clarito lo que sabes y lo que no.": [
+  "W184_0_022.mp3",
+  0,
+  null
+ ],
+ "En el Mapa de lo que sabes, rojo es pa' practicar y verde es que ya es tuyo.": [
+  "W184_0_023.mp3",
+  0,
+  null
+ ],
+ "Cuido la capilla. Ven antes de dormir y repasa lo que fallaste hoy.": [
+  "W184_0_024.mp3",
+  0,
+  null
+ ],
+ "El sueño lo fija. Madrugada lo comprueba en la mañana.": [
+  "W184_0_025.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mi amor! Ven, que mi mamá ya está preguntando por ti.": [
+  "W184_0_026.mp3",
+  0,
+  null
+ ],
+ "¡A la orden, mijo! La cafetería está llena hoy. ¿Me echas una mano?": [
+  "W184_0_027.mp3",
+  0,
+  null
+ ],
+ "Las palabras te vuelven justo antes de que se te olviden. Así se quedan.": [
+  "W184_0_028.mp3",
+  0,
+  null
+ ],
+ "Despacio se llega lejos. Una frase bien dicha vale más que diez a medias.": [
+  "W184_0_029.mp3",
+  0,
+  null
+ ],
+ "Venga, mijo, siéntese aquí conmigo un ratico.": [
+  "W184_0_030.mp3",
+  0,
+  null
+ ],
+ "Yo aprendo inglés y tú español. A ver quién habla mejor en diciembre.": [
+  "W184_0_031.mp3",
+  0,
+  null
+ ],
+ "Los animalitos de la tienda están buscando casa. ¿Ya conociste a Xolo?": [
+  "W184_0_032.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo, usted está flaquito! ¿Ya comió?": [
+  "W184_0_033.mp3",
+  0,
+  null
+ ],
+ "¿Tú juegas FIFA? ¡Qué nota! Ahorita echamos un partido.": [
+  "W184_0_034.mp3",
+  0,
+  null
+ ],
+ "Yo desde esta ventana lo veo todo, mijo. ¿Ya conociste a la familia de Emily?": [
+  "W184_0_035.mp3",
+  0,
+  null
+ ],
+ "En la emisora del barrio hoy suena pura champeta. ¡Súbele!": [
+  "W184_0_036.mp3",
+  0,
+  null
+ ],
+ "«Me duele la cabeza»: apréndetela antes de que la necesites.": [
+  "W184_0_037.mp3",
+  0,
+  null
+ ],
+ "Lo que fallas te vuelve a salir en un ratico. Si lo aciertas ahí y otra vez mañana, ya es tuyo.": [
+  "W184_0_038.mp3",
+  0,
+  null
+ ],
+ "Te muestro lo que ya sabes y lo que te falta. Sin regaños.": [
+  "W184_0_039.mp3",
+  0,
+  null
+ ],
+ "Pasa antes de dormir y repasa lo de hoy. El sueño lo guarda.": [
+  "W184_0_040.mp3",
+  0,
+  null
+ ],
+ "Poco a poco se va lejos.": [
+  "W184_0_041.mp3",
+  0,
+  null
+ ],
+ "Aquí todos te hablamos en español, ¿listo?": [
+  "W184_0_042.mp3",
+  0,
+  null
+ ],
+ "Si no entiendes, di: «¿Me repite, por favor?»": [
+  "W184_0_043.mp3",
+  0,
+  null
+ ],
+ "¡Qué nota! Ya suenas más costeño.": [
+  "W184_0_044.mp3",
+  0,
+  null
+ ],
+ "Escucha primero, después hablas.": [
+  "W184_0_045.mp3",
+  0,
+  null
+ ],
+ "Aquí uno aprende equivocándose, mijo.": [
+  "W184_0_046.mp3",
+  0,
+  null
+ ],
+ "¡Métete pa' dentro, rápido!": [
+  "W184_0_047.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, que ya mismo vuelve.": [
+  "W184_0_048.mp3",
+  0,
+  null
+ ],
+ "¡Erda, qué bacano!": [
+  "W184_0_049.mp3",
+  0,
+  null
+ ],
+ "Tome, diez mil.": [
+  "W184_0_050.mp3",
+  0,
+  null
+ ],
+ "Siga derecho y voltee a la izquierda.": [
+  "W184_0_051.mp3",
+  0,
+  null
+ ],
+ "Sí, regáleme uno, por favor.": [
+  "W184_0_052.mp3",
+  0,
+  null
+ ],
+ "La hicotea": [
+  "W184_0_053.mp3",
+  0,
+  null
+ ],
+ "¡Eche, pelao, ahí le va su ñapa: una mojarrita frita!": [
+  "W184_1_001.mp3",
+  0,
+  null
+ ],
+ "¡Y de ñapa, mi llave, un llavero de avioncito!": [
+  "W184_1_002.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, mi llave? El monte está lleno de duendes hoy.": [
+  "W184_1_003.mp3",
+  0,
+  null
+ ],
+ "Pelea en el monte. Con cinco victorias te doy algo bueno. ¡De una!": [
+  "W184_1_004.mp3",
+  0,
+  null
+ ],
+ "Consejo de sobremesa: primero el respeto. Usted con los mayores, cariño con todos.": [
+  "W184_1_005.mp3",
+  0,
+  null
+ ],
+ "Quédese en la mesa, pregunte y celébrele la comida. Pararse de la mesa antes de tiempo dice más que cualquier palabra.": [
+  "W184_1_006.mp3",
+  0,
+  null
+ ],
+ "Aquí en la Costa decimos «¡ajá!» y «mi llave». En Bogotá dicen «sumercé». Apréndete los dos y todo el mundo te va a querer.": [
+  "W184_1_007.mp3",
+  0,
+  null
+ ],
+ "En Colombia, pa' hablarle a varios se dice «ustedes». Siempre.": [
+  "W184_1_008.mp3",
+  0,
+  null
+ ],
+ "En el edificio decimos: «déjeme revisar». Con los jefes, siempre usted.": [
+  "W184_1_009.mp3",
+  0,
+  null
+ ],
+ "Yo me crié en Cali. Si me entiendes a mí, le entiendes a cualquiera.": [
+  "W184_1_010.mp3",
+  0,
+  null
+ ],
+ "Trabajo en sistemas en la Alcaldía. Necesito el correo funcionando antes de la reunión de las ocho.": [
+  "W184_1_011.mp3",
+  0,
+  null
+ ],
+ "Usted, señor Ríos. En el trabajo, siempre usted.": [
+  "W184_1_012.mp3",
+  0,
+  null
+ ],
+ "Taxista, treinta años en Cartagena. ¿Pa' dónde va?": [
+  "W184_1_013.mp3",
+  0,
+  null
+ ],
+ "Dígame a dónde va con «para», no con «por». «Por» es que quiere dar vueltas y ya.": [
+  "W184_1_014.mp3",
+  0,
+  null
+ ],
+ "Piloto de avión. Cartagena–Miami, ida y vuelta, toda la semana.": [
+  "W184_1_015.mp3",
+  0,
+  null
+ ],
+ "Su acento es mejor de lo que cree. Siga hablando.": [
+  "W184_1_016.mp3",
+  0,
+  null
+ ],
+ "Profesor de salsa. Uno, dos, tres... cinco, seis, siete.": [
+  "W184_1_017.mp3",
+  0,
+  null
+ ],
+ "El español es como la salsa: si piensas cada paso, te enredas. Practica hasta que los pies se lo sepan.": [
+  "W184_1_018.mp3",
+  0,
+  null
+ ],
+ "Sirvo en la Divina Liturgia los domingos. Que Dios lo bendiga.": [
+  "W184_1_019.mp3",
+  0,
+  null
+ ],
+ "Cocinero. Veinte años haciendo posta negra.": [
+  "W184_1_020.mp3",
+  0,
+  null
+ ],
+ "Come comida de verdad antes de un día largo de español. El cerebro funciona con arepa.": [
+  "W184_1_021.mp3",
+  0,
+  null
+ ],
+ "Yo manejo el museíto de historia. Pregúnteme por Bolívar un día de estos.": [
+  "W184_1_022.mp3",
+  0,
+  null
+ ],
+ "Toda historia del pasado baila con dos tiempos: lo que pasó y cómo eran las cosas.": [
+  "W184_1_023.mp3",
+  0,
+  null
+ ],
+ "Yo manejo las cámaras en El Concurso. Xolo presenta; yo llevo los puntos.": [
+  "W184_1_024.mp3",
+  0,
+  null
+ ],
+ "Las casillas de $400 son las preguntas que más fallas. Ahí está la plata.": [
+  "W184_1_025.mp3",
+  0,
+  null
+ ],
+ "¡Súbale, que esa es la que me gusta!": [
+  "W184_1_026.mp3",
+  0,
+  null
+ ],
+ "¡Eche, El Pelao Sound sí suena bacano!": [
+  "W184_1_027.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, a bailar todo el mundo, que esto se prendió!": [
+  "W184_1_028.mp3",
+  0,
+  null
+ ],
+ "¡Ahí le va!": [
+  "W184_1_029.mp3",
+  0,
+  null
+ ],
+ "Tome, mijo.": [
+  "W184_1_030.mp3",
+  0,
+  null
+ ],
+ "¿Y ahora qué, sobrino?": [
+  "W184_1_031.mp3",
+  0,
+  null
+ ],
+ "Esa sí me la sabía.": [
+  "W184_1_032.mp3",
+  0,
+  null
+ ],
+ "¡Doble! Agárrese.": [
+  "W184_1_033.mp3",
+  0,
+  null
+ ],
+ "Me toca robar. ¡Qué pereza!": [
+  "W184_1_034.mp3",
+  0,
+  null
+ ],
+ "Paso. No me mire así.": [
+  "W184_1_035.mp3",
+  0,
+  null
+ ],
+ "¿Paso? ¡Jajaja!": [
+  "W184_1_036.mp3",
+  0,
+  null
+ ],
+ "¡Dominó! Pague, pues.": [
+  "W184_1_037.mp3",
+  0,
+  null
+ ],
+ "¡Ay, no! Me ganó el sobrino.": [
+  "W184_1_038.mp3",
+  0,
+  null
+ ],
+ "¡Capicúa! Eso fue de película.": [
+  "W184_1_039.mp3",
+  0,
+  null
+ ],
+ "¡Tranque! Contemos puntos.": [
+  "W184_1_040.mp3",
+  0,
+  null
+ ],
+ "Usted es un berraco. La revancha mañana.": [
+  "W184_1_041.mp3",
+  0,
+  null
+ ],
+ "Otra vez será, mijo. Practique.": [
+  "W184_1_042.mp3",
+  0,
+  null
+ ],
+ "Siéntese, sobrino. Le enseño a jugar como un costeño.": [
+  "W184_1_043.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mi llave! Esta noche hay picó en el barrio. ¿Vamos?": [
+  "W184_1_044.mp3",
+  0,
+  null
+ ],
+ "Que Dios te bendiga, hijo. En la mesa, primero el respeto y después la confianza.": [
+  "W184_1_045.mp3",
+  0,
+  null
+ ],
+ "Aquí en la costa decimos «ajá» pa' todo. Siéntate, que armamos un dominó.": [
+  "W184_1_046.mp3",
+  0,
+  null
+ ],
+ "Yo soy de Cali. Si me entiendes a mí, le entiendes a cualquiera.": [
+  "W184_1_047.mp3",
+  0,
+  null
+ ],
+ "Hoy hay mucho trabajo, pero un tinto no se le niega a nadie.": [
+  "W184_1_048.mp3",
+  0,
+  null
+ ],
+ "Treinta años de taxista en Cartagena. ¿Pa' dónde vamos?": [
+  "W184_1_049.mp3",
+  0,
+  null
+ ],
+ "Tu acento está mejor de lo que crees. Sigue hablando.": [
+  "W184_1_050.mp3",
+  0,
+  null
+ ],
+ "La salsa es como el español: si piensas cada paso, te enredas. Uno, dos, tres…": [
+  "W184_1_051.mp3",
+  0,
+  null
+ ],
+ "Que Dios te bendiga. El domingo te espero en la Liturgia.": [
+  "W184_1_052.mp3",
+  0,
+  null
+ ],
+ "Veinte años haciendo posta negra. Ven, pruébala.": [
+  "W184_1_053.mp3",
+  0,
+  null
+ ],
+ "Pregúntame por Bolívar cuando quieras; tengo historias pa' rato.": [
+  "W184_1_054.mp3",
+  0,
+  null
+ ],
+ "Yo manejo las cámaras en la noche de preguntas. Xolo es el presentador.": [
+  "W184_1_055.mp3",
+  0,
+  null
+ ],
+ "¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?": [
+  "A186_001.mp3",
+  0,
+  null
+ ],
+ "El viento rompió la cuerda. Camilo estaba ayudando.": [
+  "A186_007.mp3",
+  0,
+  null
+ ],
+ "El viento estaba fuerte. Encontré una vela apagada detrás de la iglesia. Camilo estaba ayudando a recoger las mesas.": [
+  "A186_013.mp3",
+  0,
+  null
+ ],
+ "Dos arepas y un tinto, sin leche.": [
+  "A186_019.mp3",
+  0,
+  null
+ ],
+ "¿Me dejas todo un poquito más barato?": [
+  "A186_025.mp3",
+  0,
+  null
+ ],
+ "¡Me encanta! Vamos antes de que haga mucho calor.": [
+  "A186_031.mp3",
+  0,
+  null
+ ],
+ "Voy a mirar en la despensa.": [
+  "A186_037.mp3",
+  0,
+  null
+ ],
+ "Ajá, mi llave, ¿qué hacemos esta tarde?": [
+  "A186_043.mp3",
+  0,
+  null
+ ],
+ "¡Listo! Te voy a mostrar mis rincones favoritos.": [
+  "A186_049.mp3",
+  0,
+  null
+ ],
+ "Con mucho gusto, recién hecho.": [
+  "A186_055.mp3",
+  0,
+  null
+ ],
+ "¡Qué bueno hablar con usted! Nos vemos pronto.": [
+  "A186_061.mp3",
+  0,
+  null
+ ],
+ "Sí, comí muy bien.": [
+  "A186_067.mp3",
+  0,
+  null
+ ],
+ "¿Encontró la campana?": [
+  "A186_073.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! ¿Te provoca salir a caminar un rato?": [
+  "A186_079.mp3",
+  0,
+  null
+ ],
+ "Dale, una buena comida siempre cae bien.": [
+  "A186_085.mp3",
+  0,
+  null
+ ],
+ "Mira las herramientas y fíjate en las piezas.": [
+  "A186_091.mp3",
+  0,
+  null
+ ],
+ "¡Qué bueno hablar contigo! Nos vemos pronto.": [
+  "A186_097.mp3",
+  0,
+  null
+ ],
+ "Solo estoy mirando.": [
+  "A186_103.mp3",
+  0,
+  null
+ ],
+ "Bien, gracias a Dios.": [
+  "A186_109.mp3",
+  0,
+  null
+ ],
+ "¿Quiere quedarse un rato?": [
+  "A186_115.mp3",
+  0,
+  null
+ ],
+ "¿Me acompañas?": [
+  "A186_121.mp3",
+  0,
+  null
+ ],
+ "¿Le provoca un tintico? Está recién hecho.": [
+  "A186_127.mp3",
+  0,
+  null
+ ],
+ "Tengo trabajo en el taller. Siempre hay algo que arreglar.": [
+  "A186_133.mp3",
+  0,
+  null
+ ],
+ "¡Hola! Hoy escuché una historia muy bonita.": [
+  "A186_139.mp3",
+  0,
+  null
+ ],
+ "Los perritos están descansando a la sombra.": [
+  "A186_145.mp3",
+  0,
+  null
+ ],
+ "¡Amor, qué alegría verte! No se me olvida lo que hiciste por el barrio. ¿Cómo te ha ido?": [
+  "A186_151.mp3",
+  0,
+  null
+ ],
+ "¡Qué alegría verlo! No se me olvida lo que hizo por nosotros. ¿Cómo le ha ido?": [
+  "A186_157.mp3",
+  0,
+  null
+ ],
+ "¿Sabes quién la escribió?": [
+  "A186_169.mp3",
+  0,
+  null
+ ],
+ "Al otro lado de la plaza. Tiene puesta una camisa gris; seguro lo reconoce.": [
+  "A186_175.mp3",
+  0,
+  null
+ ],
+ "Se la llevo a Carmen. Muchas gracias.": [
+  "A186_181.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¡esa es mi carta! Mi cuaderno también amaneció raro. El nombre de mi hermana desapareció. ¿Qué vamos a hacer?": [
+  "A186_187.mp3",
+  0,
+  null
+ ],
+ "Ella está lejos. Lo que se perdió fue su nombre en el papel.": [
+  "A186_193.mp3",
+  0,
+  null
+ ],
+ "¿Baye ya sabe lo de Carmen?": [
+  "A186_199.mp3",
+  0,
+  null
+ ],
+ "No lo sé, pero creo que ya lo descubrió. Prepárese.": [
+  "A186_205.mp3",
+  0,
+  null
+ ],
+ "¿Quién se robó las arepas?": [
+  "A186_211.mp3",
+  0,
+  null
+ ],
+ "Exacto. Y el papel tenía una mancha oscura en la esquina.": [
+  "A186_217.mp3",
+  0,
+  null
+ ],
+ "Vamos juntos. Yo te acompaño.": [
+  "A186_223.mp3",
+  0,
+  null
+ ],
+ "Encontré a este perrito temblando. No tiene collar. Si nos acercamos demasiado rápido, sale corriendo.": [
+  "A186_229.mp3",
+  0,
+  null
+ ],
+ "Sí. Acércate despacio y deja que te huela la mano.": [
+  "A186_235.mp3",
+  0,
+  null
+ ],
+ "¿Hay que llevarlo al veterinario?": [
+  "A186_241.mp3",
+  0,
+  null
+ ],
+ "Todavía no. Llevémoslo a su casa. Tome, por haberlo cuidado.": [
+  "A186_247.mp3",
+  0,
+  null
+ ],
+ "¿La conoce desde hace mucho?": [
+  "A186_253.mp3",
+  0,
+  null
+ ],
+ "¡Eso mismo! Así preguntaba mi mamá.": [
+  "A186_259.mp3",
+  0,
+  null
+ ],
+ "Quiero seguir aprendiendo para hablar con tu familia.": [
+  "A186_265.mp3",
+  0,
+  null
+ ],
+ "Miré con calma las fotos que me mandó. El Olvido escondió los nombres entre las páginas de Carmen. Pero la última sombra sigue por allá, cuidando lo que se robó.": [
+  "A186_271.mp3",
+  0,
+  null
+ ],
+ "Casi. En las fotos faltan los nombres de las últimas páginas.": [
+  "A186_277.mp3",
+  0,
+  null
+ ],
+ "¿Su hermana vendrá de visita?": [
+  "A186_283.mp3",
+  0,
+  null
+ ],
+ "Claro, amor. Nos ganamos un descanso. Mañana seguimos.": [
+  "A186_289.mp3",
+  0,
+  null
+ ],
+ "El recibo está debajo de la taza.": [
+  "A186_295.mp3",
+  0,
+  null
+ ],
+ "Estoy listo.": [
+  "A186_301.mp3",
+  0,
+  null
+ ],
+ "Encontré estas flores para Carmen. ¿Puedes llevárselas?": [
+  "A186_307.mp3",
+  0,
+  null
+ ],
+ "Claro, yo me encargo.": [
+  "A186_313.mp3",
+  0,
+  null
+ ],
+ "¿Me trae un pescado fresco del muelle?": [
+  "A186_319.mp3",
+  0,
+  null
+ ],
+ "Para la arepa necesito harina de maíz, queso y agua.": [
+  "A186_325.mp3",
+  0,
+  null
+ ],
+ "Vamos a La Caseta. Quiero que conozcas este lugar como si fuera tuyo.": [
+  "A186_331.mp3",
+  0,
+  null
+ ],
+ "¡A la orden, mijo! Hoy tengo la cafetería llena y dos manos no me alcanzan.": [
+  "A186_337.mp3",
+  0,
+  null
+ ],
+ "En esta casa, la sobremesa importa tanto como la comida.": [
+  "A186_343.mp3",
+  0,
+  null
+ ],
+ "Mijo, no me venga con un sesenta diciendo que todo salió bien.": [
+  "A186_349.mp3",
+  0,
+  null
+ ],
+ "¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.": [
+  "A186_355.mp3",
+  0,
+  null
+ ],
+ "Soy Camilo, el primo de Emily. Tú aprendes español y yo inglés. A ver quién llega más lejos.": [
+  "A186_361.mp3",
+  0,
+  null
+ ],
+ "¡Eso era! Me contaron que ya lo hiciste. Gracias por echarme una mano.": [
+  "A186_367.mp3",
+  0,
+  null
+ ],
+ "¡Eso era! Me contaron que ya lo hizo. Gracias por echarme una mano.": [
+  "A186_373.mp3",
+  0,
+  null
+ ],
+ "¡Qué gusto oírlo, mijo! ¿Cómo me le va?": [
+  "A186_385.mp3",
+  0,
+  null
+ ],
+ "¡Claro! Vamos a ayudar a Rosa.": [
+  "A186_002.mp3",
+  0,
+  null
+ ],
+ "No estoy seguro; mejor revisemos la cuerda.": [
+  "A186_008.mp3",
+  0,
+  null
+ ],
+ "Camilo vino a traerme pan antes de que se cayera el farol. No creo que haya sido él. Vi las ramas moverse muchísimo.": [
+  "A186_014.mp3",
+  0,
+  null
+ ],
+ "Un café con leche y un pan, por favor.": [
+  "A186_020.mp3",
+  0,
+  null
+ ],
+ "¿Tienes algo más económico?": [
+  "A186_026.mp3",
+  0,
+  null
+ ],
+ "¿Ya viste los barcos?": [
+  "A186_032.mp3",
+  0,
+  null
+ ],
+ "Solo quería saber cómo estás.": [
+  "A186_038.mp3",
+  0,
+  null
+ ],
+ "Vamos a pescar al muelle.": [
+  "A186_044.mp3",
+  0,
+  null
+ ],
+ "¿Vamos por aquí?": [
+  "A186_050.mp3",
+  0,
+  null
+ ],
+ "¿Con azúcar?": [
+  "A186_056.mp3",
+  0,
+  null
+ ],
+ "Venga a sentarse, mijo. ¿Ya comió?": [
+  "A186_062.mp3",
+  0,
+  null
+ ],
+ "Menos mal. Cuídese mucho, ¿oyó?": [
+  "A186_068.mp3",
+  0,
+  null
+ ],
+ "La voy a buscar.": [
+  "A186_074.mp3",
+  0,
+  null
+ ],
+ "Sí, vamos a caminar.": [
+  "A186_080.mp3",
+  0,
+  null
+ ],
+ "¿Qué vas a preparar?": [
+  "A186_086.mp3",
+  0,
+  null
+ ],
+ "¿Me alcanzas la caja?": [
+  "A186_092.mp3",
+  0,
+  null
+ ],
+ "¿Qué buscas en el mercado hoy?": [
+  "A186_098.mp3",
+  0,
+  null
+ ],
+ "Tranquilo, mira lo que quieras.": [
+  "A186_104.mp3",
+  0,
+  null
+ ],
+ "Me alegra verlo con ánimo.": [
+  "A186_110.mp3",
+  0,
+  null
+ ],
+ "Sí, gracias, Padre.": [
+  "A186_116.mp3",
+  0,
+  null
+ ],
+ "Hasta luego, nos vemos": [
+  "A186_122.mp3",
+  0,
+  null
+ ],
+ "Sí, gracias. Sin azúcar.": [
+  "A186_128.mp3",
+  0,
+  null
+ ],
+ "¿Le ayudo con algo?": [
+  "A186_134.mp3",
+  0,
+  null
+ ],
+ "¿Ah, sí? ¿De qué se trata?": [
+  "A186_140.mp3",
+  0,
+  null
+ ],
+ "¡Qué lindos! ¿Cómo se llaman?": [
+  "A186_146.mp3",
+  0,
+  null
+ ],
+ "¡Hola, amor! Gracias por echarme una mano el otro día. ¿Cómo va todo?": [
+  "A186_152.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! Gracias por echarme una mano el otro día. ¿Cómo va todo?": [
+  "A186_158.mp3",
+  0,
+  null
+ ],
+ "Muy bien, gracias. ¿Y tú?": [
+  "A186_164.mp3",
+  0,
+  null
+ ],
+ "Todavía no. La encontré al lado del café; pregúntale a Rosa.": [
+  "A186_170.mp3",
+  0,
+  null
+ ],
+ "¿A qué hora vino Jairo?": [
+  "A186_176.mp3",
+  0,
+  null
+ ],
+ "Eso, sobrino. Y no te me pierdas por ahí.": [
+  "A186_182.mp3",
+  0,
+  null
+ ],
+ "No se preocupe, abuela. Yo la ayudo.": [
+  "A186_188.mp3",
+  0,
+  null
+ ],
+ "Los nombres no se borraron solos. Encontré una página junto al camino. Tiene dibujada una sombra. ¿Puede mandarle una foto a Baye?": [
+  "A186_194.mp3",
+  0,
+  null
+ ],
+ "Todavía no. Llámelo y mándele la foto, por favor.": [
+  "A186_200.mp3",
+  0,
+  null
+ ],
+ "¿Es la misma sombra del dibujo?": [
+  "A186_206.mp3",
+  0,
+  null
+ ],
+ "No sabemos si alguien se robó algo, mijo. Pregunte primero.": [
+  "A186_212.mp3",
+  0,
+  null
+ ],
+ "¿Pediste tres cafés?": [
+  "A186_218.mp3",
+  0,
+  null
+ ],
+ "¡De una! Ojo con esa cosa; parece que no le gusta que la sigan.": [
+  "A186_224.mp3",
+  0,
+  null
+ ],
+ "Voy a acercarme despacio.": [
+  "A186_230.mp3",
+  0,
+  null
+ ],
+ "Está un poco débil, pero no está herido. Necesita agua y algo de comer. ¿Puede avisarle a Carmen?": [
+  "A186_236.mp3",
+  0,
+  null
+ ],
+ "No hace falta, está estable. Con agua y comida estará mejor.": [
+  "A186_242.mp3",
+  0,
+  null
+ ],
+ "¿Puedo quedarme con él?": [
+  "A186_248.mp3",
+  0,
+  null
+ ],
+ "Desde hace años. Escúchela con calma. Carmen puede enseñarle cómo.": [
+  "A186_254.mp3",
+  0,
+  null
+ ],
+ "¿A qué hora llegaron?": [
+  "A186_260.mp3",
+  0,
+  null
+ ],
+ "Y ellos tienen muchas ganas de hablar contigo, amor.": [
+  "A186_266.mp3",
+  0,
+  null
+ ],
+ "Estoy listo. Vamos a recuperar los nombres.": [
+  "A186_272.mp3",
+  0,
+  null
+ ],
+ "¡Volvieron! Mire, aquí está el nombre de mi hermana. Ya puedo volver a escribirle.": [
+  "A186_278.mp3",
+  0,
+  null
+ ],
+ "Ojalá, mijo. Primero quiero escribirle.": [
+  "A186_284.mp3",
+  0,
+  null
+ ],
+ "¿Ya terminó todo?": [
+  "A186_290.mp3",
+  0,
+  null
+ ],
+ "Pedí un tinto sin azúcar.": [
+  "A186_296.mp3",
+  0,
+  null
+ ],
+ "Me alegra que pueda escribirle.": [
+  "A186_302.mp3",
+  0,
+  null
+ ],
+ "¡Qué detalle! Muchísimas gracias por traerme esto.": [
+  "A186_308.mp3",
+  0,
+  null
+ ],
+ "Ahora no puedo.": [
+  "A186_314.mp3",
+  0,
+  null
+ ],
+ "Hay una caja olvidada en el taller. ¿Me la trae? No quiero que se pierda ese recuerdo.": [
+  "A186_320.mp3",
+  0,
+  null
+ ],
+ "Necesito pescado fresco, limón y agua.": [
+  "A186_326.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.": [
+  "A186_332.mp3",
+  0,
+  null
+ ],
+ "Si me ayuda detrás del mostrador, le guardo algo recién hecho.": [
+  "A186_338.mp3",
+  0,
+  null
+ ],
+ "Escuche primero. Pregunte con cariño. Y si le ofrecen más, no diga que no antes de probar.": [
+  "A186_344.mp3",
+  0,
+  null
+ ],
+ "Quiero que pueda conversar con la familia sin esconderse detrás de una traducción.": [
+  "A186_350.mp3",
+  0,
+  null
+ ],
+ "Cada uno tiene su carácter. Rex es valiente; el gato, un interesado; y el ganso... bueno, el ganso es el ganso.": [
+  "A186_356.mp3",
+  0,
+  null
+ ],
+ "Bueno, hoy me ganaste. No te acostumbres.": [
+  "A186_362.mp3",
+  0,
+  null
+ ],
+ "¡Qué buena noticia! Cumpliste lo que te pedí. Te lo agradezco de corazón.": [
+  "A186_368.mp3",
+  0,
+  null
+ ],
+ "¡Qué buena noticia! Cumplió lo que le pedí. Se lo agradezco de corazón.": [
+  "A186_374.mp3",
+  0,
+  null
+ ],
+ "Se le nota el liderazgo, mijo. La gente lo sigue.": [
+  "A186_386.mp3",
+  0,
+  null
+ ],
+ "Primero quiero saber qué pasó con el farol.": [
+  "A186_003.mp3",
+  0,
+  null
+ ],
+ "¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?": [
+  "A186_009.mp3",
+  0,
+  null
+ ],
+ "Gracias. No se me va a olvidar.": [
+  "A186_015.mp3",
+  0,
+  null
+ ],
+ "Un tinto con azúcar, nada más.": [
+  "A186_021.mp3",
+  0,
+  null
+ ],
+ "Claro, mi llave. Te rebajo dos pesos en cada cosa.": [
+  "A186_027.mp3",
+  0,
+  null
+ ],
+ "Sí, son preciosos.": [
+  "A186_033.mp3",
+  0,
+  null
+ ],
+ "Mucho mejor ahora que estás aquí.": [
+  "A186_039.mp3",
+  0,
+  null
+ ],
+ "De una. Mira bien el agua antes de jalar la línea.": [
+  "A186_045.mp3",
+  0,
+  null
+ ],
+ "Sí, vamos.": [
+  "A186_051.mp3",
+  0,
+  null
+ ],
+ "¿Qué me recomienda para comer?": [
+  "A186_057.mp3",
+  0,
+  null
+ ],
+ "Todavía no, pero voy a cocinar.": [
+  "A186_063.mp3",
+  0,
+  null
+ ],
+ "¿Quiere sentarse un rato?": [
+  "A186_069.mp3",
+  0,
+  null
+ ],
+ "Quiero escuchar una historia.": [
+  "A186_075.mp3",
+  0,
+  null
+ ],
+ "¡Vamos! Podemos descansar bajo los árboles.": [
+  "A186_081.mp3",
+  0,
+  null
+ ],
+ "Algo con queso.": [
+  "A186_087.mp3",
+  0,
+  null
+ ],
+ "Solo vine a saludarlo.": [
+  "A186_093.mp3",
+  0,
+  null
+ ],
+ "Quisiera comprar algo para cocinar.": [
+  "A186_099.mp3",
+  0,
+  null
+ ],
+ "¿Te ayudo a encontrar algo?": [
+  "A186_105.mp3",
+  0,
+  null
+ ],
+ "¿Cómo está su familia?": [
+  "A186_111.mp3",
+  0,
+  null
+ ],
+ "¿Necesita ayuda?": [
+  "A186_123.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, mi llave? ¿Cómo va la cosa?": [
+  "A186_129.mp3",
+  0,
+  null
+ ],
+ "Buenas, mijo. Aquí me agarra con el tinto en la mano. ¿Cómo va todo por allá?": [
+  "A186_135.mp3",
+  0,
+  null
+ ],
+ "Cuídese mucho. Tome bastante agua con este calor.": [
+  "A186_141.mp3",
+  0,
+  null
+ ],
+ "Buenas. Hoy trajeron un almuerzo buenísimo. ¿Tiene hambre?": [
+  "A186_147.mp3",
+  0,
+  null
+ ],
+ "¡Qué alegría verte! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?": [
+  "A186_153.mp3",
+  0,
+  null
+ ],
+ "Hasta luego.": [
+  "A186_165.mp3",
+  0,
+  null
+ ],
+ "¿La encontraste hoy?": [
+  "A186_171.mp3",
+  0,
+  null
+ ],
+ "Como a las ocho. Ahora está al otro lado de la plaza. Pregúntele a él.": [
+  "A186_177.mp3",
+  0,
+  null
+ ],
+ "¿Le llevo también el cuaderno?": [
+  "A186_183.mp3",
+  0,
+  null
+ ],
+ "Gracias, mijo. Pregúntele a Lucía; ella conoce esas historias.": [
+  "A186_189.mp3",
+  0,
+  null
+ ],
+ "Sí. ¿Qué significa la sombra?": [
+  "A186_195.mp3",
+  0,
+  null
+ ],
+ "Ya vi la foto. Esa sombra es El Olvido: se alimenta de lo que dejamos de recordar. Espere... ¿qué suena por ahí?": [
+  "A186_201.mp3",
+  0,
+  null
+ ],
+ "Puede ser. Observe bien antes de acercarse.": [
+  "A186_207.mp3",
+  0,
+  null
+ ],
+ "¿Él ya pagó la cuenta?": [
+  "A186_213.mp3",
+  0,
+  null
+ ],
+ "No, solo uno.": [
+  "A186_219.mp3",
+  0,
+  null
+ ],
+ "¿La viste esta mañana?": [
+  "A186_225.mp3",
+  0,
+  null
+ ],
+ "Así, tranquilo. Ya te está oliendo la mano.": [
+  "A186_231.mp3",
+  0,
+  null
+ ],
+ "Claro, necesita agua y comida.": [
+  "A186_237.mp3",
+  0,
+  null
+ ],
+ "¡Ese es el perrito del vecino! Siempre viene por aquí. Ya sé dónde vive. Gracias por cuidarlo, mijo.": [
+  "A186_243.mp3",
+  0,
+  null
+ ],
+ "Ay, mijo, pero su dueño debe estar buscándolo.": [
+  "A186_249.mp3",
+  0,
+  null
+ ],
+ "¿Puedo hablar con su familia?": [
+  "A186_255.mp3",
+  0,
+  null
+ ],
+ "Eso pregunta la hora. Quiero saber cómo les fue.": [
+  "A186_261.mp3",
+  0,
+  null
+ ],
+ "Quiero aprender más palabras difíciles.": [
+  "A186_267.mp3",
+  0,
+  null
+ ],
+ "Bien. Recuerde: no todos los golpes son iguales. Observe antes de actuar.": [
+  "A186_273.mp3",
+  0,
+  null
+ ],
+ "Mira el barrio, amor. Ya no eres un extraño. Todavía nos quedan muchas historias, pero ahora puedes empezar a vivirlas.": [
+  "A186_285.mp3",
+  0,
+  null
+ ],
+ "Esta historia sí. Todavía hay mucho por descubrir.": [
+  "A186_291.mp3",
+  0,
+  null
+ ],
+ "Vamos juntos.": [
+  "A186_297.mp3",
+  0,
+  null
+ ],
+ "Se prepara para embestir.": [
+  "A186_303.mp3",
+  0,
+  null
+ ],
+ "Rosa dejó la botella de agua aquí. ¿Se la puede llevar a la cafetería?": [
+  "A186_309.mp3",
+  0,
+  null
+ ],
+ "Hay tres faroles por ahí: cerca de la plaza, de la iglesia y del taller. ¿Me ayudas a buscarlos?": [
+  "A186_315.mp3",
+  0,
+  null
+ ],
+ "Claro, con gusto.": [
+  "A186_321.mp3",
+  0,
+  null
+ ],
+ "Me hace falta harina de maíz, un huevo y agua.": [
+  "A186_327.mp3",
+  0,
+  null
+ ],
+ "Échame una mano con cinco peleas y después nos tomamos un tinto. Yo invito.": [
+  "A186_333.mp3",
+  0,
+  null
+ ],
+ "Eso sí: aquí el cliente siempre tiene la razón... hasta que pide el café sin café.": [
+  "A186_339.mp3",
+  0,
+  null
+ ],
+ "El respeto abre puertas; la calidez hace que lo inviten a quedarse.": [
+  "A186_345.mp3",
+  0,
+  null
+ ],
+ "Haga las cosas con calma, pero hágalas bien. Yo sé que puede.": [
+  "A186_351.mp3",
+  0,
+  null
+ ],
+ "Acércate a tu mascota cuando quieras. Ella también tiene algo que decir.": [
+  "A186_357.mp3",
+  0,
+  null
+ ],
+ "Vas mejorando, pero todavía te falta. ¡Ponte las pilas!": [
+  "A186_363.mp3",
+  0,
+  null
+ ],
+ "Así me gusta. Cuando uno cumple su palabra, se gana el respeto.": [
+  "A186_369.mp3",
+  0,
+  null
+ ],
+ "¡Amor! Don Rafael, el vecino, nos invitó a almorzar. Mi mamá también va. ¿Vamos? A ellos háblales de usted.": [
+  "A186_381.mp3",
+  0,
+  null
+ ],
+ "Con ese español, ya puede liderar hasta la reunión familiar.": [
+  "A186_387.mp3",
+  0,
+  null
+ ],
+ "Encontré una cuerda rota. El farol cayó cerca de la plaza, entre la cafetería y la Casa de la Cultura. ¿Lo buscas?": [
+  "A186_004.mp3",
+  0,
+  null
+ ],
+ "Que pudimos ayudarnos unos a otros.": [
+  "A186_010.mp3",
+  0,
+  null
+ ],
+ "Un tinto sin azúcar y una arepa, por favor.": [
+  "A186_016.mp3",
+  0,
+  null
+ ],
+ "Dos aguas y una arepa para llevar.": [
+  "A186_022.mp3",
+  0,
+  null
+ ],
+ "Bueno, te rebajo un peso en cada cosa.": [
+  "A186_028.mp3",
+  0,
+  null
+ ],
+ "Me gustaría cocinar algo contigo.": [
+  "A186_034.mp3",
+  0,
+  null
+ ],
+ "¿Y tú, cómo estás?": [
+  "A186_040.mp3",
+  0,
+  null
+ ],
+ "¿Trajiste la caña?": [
+  "A186_046.mp3",
+  0,
+  null
+ ],
+ "Pruebe una arepa con queso, está calientica.": [
+  "A186_058.mp3",
+  0,
+  null
+ ],
+ "Eso me alegra. La comida hecha en casa sabe mejor.": [
+  "A186_064.mp3",
+  0,
+  null
+ ],
+ "Cada objeto guarda una historia. ¿Qué busca?": [
+  "A186_070.mp3",
+  0,
+  null
+ ],
+ "La gente de aquí guardaba sus recuerdos en libros.": [
+  "A186_076.mp3",
+  0,
+  null
+ ],
+ "¿Llevas agua?": [
+  "A186_082.mp3",
+  0,
+  null
+ ],
+ "Eso vale mucho, sobrino.": [
+  "A186_094.mp3",
+  0,
+  null
+ ],
+ "Tenemos huevos, queso y limón.": [
+  "A186_100.mp3",
+  0,
+  null
+ ],
+ "Estoy bien, gracias.": [
+  "A186_106.mp3",
+  0,
+  null
+ ],
+ "Está bien, gracias.": [
+  "A186_112.mp3",
+  0,
+  null
+ ],
+ "Cuéntame más.": [
+  "A186_118.mp3",
+  0,
+  null
+ ],
+ "Necesito dos panes, dos aguas y un mango. No gastes más de veinte pesos.": [
+  "A186_124.mp3",
+  0,
+  null
+ ],
+ "Ahí vamos, poco a poco. ¿Y tú?": [
+  "A186_130.mp3",
+  0,
+  null
+ ],
+ "Todo bien, gracias a Dios. ¿Y usted?": [
+  "A186_136.mp3",
+  0,
+  null
+ ],
+ "Gracias, doctora. Lo voy a hacer.": [
+  "A186_142.mp3",
+  0,
+  null
+ ],
+ "Un poquito, sí.": [
+  "A186_148.mp3",
+  0,
+  null
+ ],
+ "Amor, mira esta carta. La encontré cerca de la plaza. Tenía un nombre aquí, pero ya no está. ¿Me ayudas a averiguar de quién es?": [
+  "A186_166.mp3",
+  0,
+  null
+ ],
+ "Sí, esta mañana. Ahora toca averiguar de quién es.": [
+  "A186_172.mp3",
+  0,
+  null
+ ],
+ "¿Conoce al dueño de la carta?": [
+  "A186_178.mp3",
+  0,
+  null
+ ],
+ "No hace falta. Llévale solo la carta a Carmen, por favor.": [
+  "A186_184.mp3",
+  0,
+  null
+ ],
+ "¿Cuándo se perdió el nombre?": [
+  "A186_190.mp3",
+  0,
+  null
+ ],
+ "Le dicen El Olvido. Baye sabe más de él. Llámelo.": [
+  "A186_196.mp3",
+  0,
+  null
+ ],
+ "¿Qué está pasando?": [
+  "A186_202.mp3",
+  0,
+  null
+ ],
+ "Me dejaron esta cuenta: dos tintos y tres arepas. Pero el muchacho juraba que solo había pedido un tinto. ¿Me ayuda a aclarar la cosa?": [
+  "A186_208.mp3",
+  0,
+  null
+ ],
+ "Sí, pero de pronto le cobraron de más. Pregúntele a Camilo qué pidió.": [
+  "A186_214.mp3",
+  0,
+  null
+ ],
+ "¿Pagaste antes de ver el recibo?": [
+  "A186_220.mp3",
+  0,
+  null
+ ],
+ "Hace apenas un rato. Si salimos ahora, la alcanzamos.": [
+  "A186_226.mp3",
+  0,
+  null
+ ],
+ "Voy a correr detrás de él.": [
+  "A186_232.mp3",
+  0,
+  null
+ ],
+ "Eso es. Que no coma mucho de un solo golpe.": [
+  "A186_238.mp3",
+  0,
+  null
+ ],
+ "¡Qué bueno! Yo lo llevo a su casa.": [
+  "A186_244.mp3",
+  0,
+  null
+ ],
+ "Hijo, vino una vecina muy preocupada. Ya no recuerda cómo saludar a la familia. A veces una palabra sencilla nos acerca más que un discurso.": [
+  "A186_250.mp3",
+  0,
+  null
+ ],
+ "Claro, pero primero es mejor escucharla a ella.": [
+  "A186_256.mp3",
+  0,
+  null
+ ],
+ "¿Cuándo se van a ir?": [
+  "A186_262.mp3",
+  0,
+  null
+ ],
+ "Poco a poco. Lo importante es que puedas hablar con la familia.": [
+  "A186_268.mp3",
+  0,
+  null
+ ],
+ "¿Necesitamos llamar a Andrés?": [
+  "A186_274.mp3",
+  0,
+  null
+ ],
+ "Venga, mijo, siéntese aquí. Le voy a contar una historia.": [
+  "A186_280.mp3",
+  0,
+  null
+ ],
+ "Gracias por estar conmigo. ¡Vamos a seguir!": [
+  "A186_286.mp3",
+  0,
+  null
+ ],
+ "¿Dónde está la carta?": [
+  "A186_292.mp3",
+  0,
+  null
+ ],
+ "Necesita agua y comida.": [
+  "A186_298.mp3",
+  0,
+  null
+ ],
+ "Se protege detrás de su escudo.": [
+  "A186_304.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mi botella! Muchas gracias por traérmela, mijo.": [
+  "A186_310.mp3",
+  0,
+  null
+ ],
+ "Voy a buscarlos.": [
+  "A186_316.mp3",
+  0,
+  null
+ ],
+ "Aquí tiene.": [
+  "A186_322.mp3",
+  0,
+  null
+ ],
+ "Primero la campana. Después el libro. Al final, el mapa.": [
+  "A186_328.mp3",
+  0,
+  null
+ ],
+ "Buenas, muchacho. Emily me ha hablado de usted.": [
+  "A186_334.mp3",
+  0,
+  null
+ ],
+ "No se castigue por equivocarse. A todos se nos escapa una palabra.": [
+  "A186_340.mp3",
+  0,
+  null
+ ],
+ "Los verbos parecen difíciles hasta que uno empieza a usarlos de verdad.": [
+  "A186_346.mp3",
+  0,
+  null
+ ],
+ "Por estos lados vas a oír «ajá», «mi llave» y «¿qué más?». No son adornos: así saludamos.": [
+  "A186_352.mp3",
+  0,
+  null
+ ],
+ "Buenas. En este edificio se trabaja en equipo y se habla claro.": [
+  "A186_358.mp3",
+  0,
+  null
+ ],
+ "Buenas, mijo. Me alegra que llame. ¿Cómo va todo?": [
+  "A186_382.mp3",
+  0,
+  null
+ ],
+ "Mijo, ya hablé con Jairo y le va a prestar la bici. Pero no me lea el correo de los vecinos, ¿oyó?": [
+  "A186_388.mp3",
+  0,
+  null
+ ],
+ "Voy a buscar el farol.": [
+  "A186_005.mp3",
+  0,
+  null
+ ],
+ "Que encontré el valor para seguir adelante.": [
+  "A186_011.mp3",
+  0,
+  null
+ ],
+ "Café con leche y un poquito de azúcar.": [
+  "A186_017.mp3",
+  0,
+  null
+ ],
+ "Una arepa y un café sin azúcar ni leche.": [
+  "A186_023.mp3",
+  0,
+  null
+ ],
+ "¿Adónde vamos hoy, amor?": [
+  "A186_029.mp3",
+  0,
+  null
+ ],
+ "¡Qué rico! Hagamos una arepa en casa.": [
+  "A186_035.mp3",
+  0,
+  null
+ ],
+ "Estoy feliz de verte.": [
+  "A186_041.mp3",
+  0,
+  null
+ ],
+ "Sí, aquí está.": [
+  "A186_047.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿qué le provoca hoy?": [
+  "A186_053.mp3",
+  0,
+  null
+ ],
+ "¿Le guardo una?": [
+  "A186_059.mp3",
+  0,
+  null
+ ],
+ "¿Me hace compañía?": [
+  "A186_065.mp3",
+  0,
+  null
+ ],
+ "Quiero conocer la historia del barrio.": [
+  "A186_071.mp3",
+  0,
+  null
+ ],
+ "¿Le gustan los libros?": [
+  "A186_077.mp3",
+  0,
+  null
+ ],
+ "Sí, llevo suficiente.": [
+  "A186_083.mp3",
+  0,
+  null
+ ],
+ "¿Necesitas algo del taller, sobrino?": [
+  "A186_089.mp3",
+  0,
+  null
+ ],
+ "¿Todo bien en casa?": [
+  "A186_095.mp3",
+  0,
+  null
+ ],
+ "¿Cuánto necesitas?": [
+  "A186_101.mp3",
+  0,
+  null
+ ],
+ "Ha sido un día difícil.": [
+  "A186_113.mp3",
+  0,
+  null
+ ],
+ "Cuénteme más.": [
+  "A186_119.mp3",
+  0,
+  null
+ ],
+ "¿Cómo te ha ido hoy, amor?": [
+  "A186_125.mp3",
+  0,
+  null
+ ],
+ "Venga, mijo. ¿Ya comió algo?": [
+  "A186_131.mp3",
+  0,
+  null
+ ],
+ "Dios lo bendiga, hijo. ¿Cómo está su familia?": [
+  "A186_137.mp3",
+  0,
+  null
+ ],
+ "Hoy conseguí unas ofertas buenísimas en el mercado.": [
+  "A186_143.mp3",
+  0,
+  null
+ ],
+ "¡Qué alegría oírlo, mijo! Emily me contó lo que hizo por el barrio. ¿Cómo le ha ido?": [
+  "A186_149.mp3",
+  0,
+  null
+ ],
+ "Claro. ¿Dónde la encontraste?": [
+  "A186_167.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mijo! Esa carta estaba debajo de una taza. Antes de que se fuera la luz, oí a Jairo preguntar por ella.": [
+  "A186_173.mp3",
+  0,
+  null
+ ],
+ "No, mijo. De pronto Jairo sabe.": [
+  "A186_179.mp3",
+  0,
+  null
+ ],
+ "¿Carmen sabe que se perdió?": [
+  "A186_185.mp3",
+  0,
+  null
+ ],
+ "Esta mañana. Vaya a buscar a Lucía; ella puede ayudarnos.": [
+  "A186_191.mp3",
+  0,
+  null
+ ],
+ "¿Encontró el cuaderno entero?": [
+  "A186_197.mp3",
+  0,
+  null
+ ],
+ "Desde aquí no lo veo, pero lo oigo. No le dé la espalda.": [
+  "A186_203.mp3",
+  0,
+  null
+ ],
+ "¿Qué pidió el muchacho?": [
+  "A186_209.mp3",
+  0,
+  null
+ ],
+ "Yo estaba ahí. Pedí un tinto sin azúcar. El recibo también decía tres arepas. ¡Ni que tuviera tanta hambre!": [
+  "A186_215.mp3",
+  0,
+  null
+ ],
+ "Sí. El papel tenía una mancha oscura. Andrés estaba cerca.": [
+  "A186_221.mp3",
+  0,
+  null
+ ],
+ "¿Sabes para dónde se fue?": [
+  "A186_227.mp3",
+  0,
+  null
+ ],
+ "No, no; eso lo va a asustar más.": [
+  "A186_233.mp3",
+  0,
+  null
+ ],
+ "¿Necesita descansar?": [
+  "A186_239.mp3",
+  0,
+  null
+ ],
+ "Dios lo bendiga, mijo. Llévese esto; le puede servir.": [
+  "A186_245.mp3",
+  0,
+  null
+ ],
+ "Padre, ¿cómo puedo ayudarla?": [
+  "A186_251.mp3",
+  0,
+  null
+ ],
+ "Cuando llegue mi familia, quiero poder preguntarles cómo les fue. No me tiene que salir perfecto. Solo quiero que sepan que me importan.": [
+  "A186_257.mp3",
+  0,
+  null
+ ],
+ "Pero si apenas van a llegar, mijo. Mejor les pregunto cómo les fue.": [
+  "A186_263.mp3",
+  0,
+  null
+ ],
+ "Quiero terminar el examen primero.": [
+  "A186_269.mp3",
+  0,
+  null
+ ],
+ "No hace falta. Usted ya sabe cómo. Yo me quedo en la línea.": [
+  "A186_275.mp3",
+  0,
+  null
+ ],
+ "¿Cuándo le va a escribir?": [
+  "A186_281.mp3",
+  0,
+  null
+ ],
+ "¡Eso, mi vida! Vamos a casa.": [
+  "A186_287.mp3",
+  0,
+  null
+ ],
+ "No se preocupe.": [
+  "A186_293.mp3",
+  0,
+  null
+ ],
+ "¿Cómo les fue?": [
+  "A186_299.mp3",
+  0,
+  null
+ ],
+ "Baja la guardia y queda expuesto.": [
+  "A186_305.mp3",
+  0,
+  null
+ ],
+ "Jairo me prestó un cuaderno. ¿Puede devolvérselo?": [
+  "A186_311.mp3",
+  0,
+  null
+ ],
+ "¿Me prepara una arepa con queso, mijo?": [
+  "A186_317.mp3",
+  0,
+  null
+ ],
+ "Vuelvo luego.": [
+  "A186_323.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mi amor! Qué bueno que saliste a caminar conmigo.": [
+  "A186_329.mp3",
+  0,
+  null
+ ],
+ "Cada edificio guarda un reto. No se trata de correr: entre, observe y salga más sabio.": [
+  "A186_335.mp3",
+  0,
+  null
+ ],
+ "Lo importante es volver a encontrarla después de un rato, justo cuando parecía que se había ido.": [
+  "A186_341.mp3",
+  0,
+  null
+ ],
+ "No quiero que recite una tabla: quiero que pueda contarme qué hizo ayer y qué piensa hacer mañana.": [
+  "A186_347.mp3",
+  0,
+  null
+ ],
+ "Y acuérdate, sobrino: aquí, para hablarles a varios, decimos «ustedes». Siempre.": [
+  "A186_353.mp3",
+  0,
+  null
+ ],
+ "Crecí en Cali. Allá aprendí que una buena conversación puede resolver lo que una orden no consigue.": [
+  "A186_359.mp3",
+  0,
+  null
+ ],
+ "Buenas tardes, mijo. ¿Cómo está?": [
+  "A186_383.mp3",
+  0,
+  null
+ ],
+ "Mijo, déjese de tanto «señor». Dígame Baye, no más.": [
+  "A186_389.mp3",
+  0,
+  null
+ ],
+ "Ya escuchamos a todos. A veces acusamos a alguien antes de escuchar. ¿Qué cree usted que pasó con el farol?": [
+  "A186_006.mp3",
+  0,
+  null
+ ],
+ "Yo no lo vi, mijo, pero Jairo me llamó esa noche. Me contó que la cuerda se reventó y que los nudos seguían amarrados. O sea que nadie la soltó.": [
+  "A186_012.mp3",
+  0,
+  null
+ ],
+ "Solo un agua y un pan, gracias.": [
+  "A186_018.mp3",
+  0,
+  null
+ ],
+ "Necesito dos velas y una cuerda. Tengo veinticuatro pesos, ¿me haces un descuento?": [
+  "A186_024.mp3",
+  0,
+  null
+ ],
+ "Al muelle. Quiero ver el mar.": [
+  "A186_030.mp3",
+  0,
+  null
+ ],
+ "¿Tenemos queso?": [
+  "A186_036.mp3",
+  0,
+  null
+ ],
+ "Caminemos por el barrio.": [
+  "A186_048.mp3",
+  0,
+  null
+ ],
+ "Un tintico, por favor.": [
+  "A186_054.mp3",
+  0,
+  null
+ ],
+ "Sí, muchas gracias.": [
+  "A186_060.mp3",
+  0,
+  null
+ ],
+ "Claro, abuela.": [
+  "A186_066.mp3",
+  0,
+  null
+ ],
+ "Busque la inscripción: le da una pista sobre tres objetos.": [
+  "A186_072.mp3",
+  0,
+  null
+ ],
+ "Sí, mucho.": [
+  "A186_078.mp3",
+  0,
+  null
+ ],
+ "Prefiero cocinar algo hoy.": [
+  "A186_084.mp3",
+  0,
+  null
+ ],
+ "Quisiera aprender cómo funciona.": [
+  "A186_090.mp3",
+  0,
+  null
+ ],
+ "Todo bien, gracias.": [
+  "A186_096.mp3",
+  0,
+  null
+ ],
+ "Un poquito de cada cosa.": [
+  "A186_102.mp3",
+  0,
+  null
+ ],
+ "Dios lo bendiga. ¿Cómo va su día?": [
+  "A186_108.mp3",
+  0,
+  null
+ ],
+ "Que encuentre paz y descanso, hijo.": [
+  "A186_114.mp3",
+  0,
+  null
+ ],
+ "¡Hasta luego!": [
+  "A186_120.mp3",
+  0,
+  null
+ ],
+ "Bien, amor. ¿Y a ti?": [
+  "A186_126.mp3",
+  0,
+  null
+ ],
+ "Sí, señora, ya comí. Gracias.": [
+  "A186_132.mp3",
+  0,
+  null
+ ],
+ "Está bien, gracias, Padre.": [
+  "A186_138.mp3",
+  0,
+  null
+ ],
+ "¡Qué bueno! ¿Qué compraste?": [
+  "A186_144.mp3",
+  0,
+  null
+ ],
+ "¡Buenas, mijo! Gracias por llamar otra vez. ¿Cómo va todo por allá?": [
+  "A186_150.mp3",
+  0,
+  null
+ ],
+ "La encontré cerca del café, donde venden el tinto. Pregúntale a Rosa.": [
+  "A186_168.mp3",
+  0,
+  null
+ ],
+ "¿Sabe dónde está Jairo?": [
+  "A186_174.mp3",
+  0,
+  null
+ ],
+ "Esa letra es de Carmen. Ella escribe los nombres de la familia en un cuaderno. Llévale la carta y dile que ya apareció.": [
+  "A186_180.mp3",
+  0,
+  null
+ ],
+ "Todavía no le he dicho nada. Mejor se la llevas tú.": [
+  "A186_186.mp3",
+  0,
+  null
+ ],
+ "¿Busca a su hermana?": [
+  "A186_192.mp3",
+  0,
+  null
+ ],
+ "No, solo esta página. Me intriga ese dibujo.": [
+  "A186_198.mp3",
+  0,
+  null
+ ],
+ "¿Esa sombra es peligrosa?": [
+  "A186_204.mp3",
+  0,
+  null
+ ],
+ "Un tinto sin azúcar, según él. Fue Camilo; hable con él.": [
+  "A186_210.mp3",
+  0,
+  null
+ ],
+ "Entonces, ¿no pediste las arepas?": [
+  "A186_216.mp3",
+  0,
+  null
+ ],
+ "Llave, vi una cosa rara por el monte. Llevaba papeles manchados. Si la encontramos, podemos devolverle a Rosa su cuenta.": [
+  "A186_222.mp3",
+  0,
+  null
+ ],
+ "Para el monte. Ven, vamos juntos.": [
+  "A186_228.mp3",
+  0,
+  null
+ ],
+ "¿Tiene hambre?": [
+  "A186_234.mp3",
+  0,
+  null
+ ],
+ "Sí. También necesita agua y comida. Avísele a Carmen.": [
+  "A186_240.mp3",
+  0,
+  null
+ ],
+ "¿El dueño sabe que está aquí?": [
+  "A186_246.mp3",
+  0,
+  null
+ ],
+ "Con paciencia. Empiece por saludarla y escucharla.": [
+  "A186_252.mp3",
+  0,
+  null
+ ],
+ "¿Cómo les fue? ¿Todo bien?": [
+  "A186_258.mp3",
+  0,
+  null
+ ],
+ "¿Viste lo que pasó? Carmen volvió a sonreír. No fue por una medalla ni por un examen. Fue porque la escuchaste.": [
+  "A186_264.mp3",
+  0,
+  null
+ ],
+ "El examen está bien, amor, pero no es lo único.": [
+  "A186_270.mp3",
+  0,
+  null
+ ],
+ "¿Vio el cuaderno completo?": [
+  "A186_276.mp3",
+  0,
+  null
+ ],
+ "Hoy mismo. Ay, mijo, qué alegría tener los nombres de vuelta.": [
+  "A186_282.mp3",
+  0,
+  null
+ ],
+ "Quiero volver a casa un rato.": [
+  "A186_288.mp3",
+  0,
+  null
+ ],
+ "¿Me ayuda?": [
+  "A186_294.mp3",
+  0,
+  null
+ ],
+ "Quiero seguir aprendiendo.": [
+  "A186_300.mp3",
+  0,
+  null
+ ],
+ "No quiero pelear. Hablemos.": [
+  "A186_306.mp3",
+  0,
+  null
+ ],
+ "¡Ah, mi cuaderno! Gracias por traérmelo, sobrino.": [
+  "A186_312.mp3",
+  0,
+  null
+ ],
+ "¿Cómo le fue con mi encargo?": [
+  "A186_318.mp3",
+  0,
+  null
+ ],
+ "De nada": [
+  "A186_324.mp3",
+  0,
+  null
+ ],
+ "La ciudad parece tranquila, pero cada esquina tiene su historia.": [
+  "A186_330.mp3",
+  0,
+  null
+ ],
+ "Cuando tenga cuatro medallas, llámeme y me cuenta. Quiero ver de qué es capaz.": [
+  "A186_336.mp3",
+  0,
+  null
+ ],
+ "La memoria se fortalece con paciencia, no con regaños.": [
+  "A186_342.mp3",
+  0,
+  null
+ ],
+ "Equivóquese conmigo. Para eso estamos aquí.": [
+  "A186_348.mp3",
+  0,
+  null
+ ],
+ "Ven más seguido. Te voy enseñando cómo habla la gente de verdad.": [
+  "A186_354.mp3",
+  0,
+  null
+ ],
+ "Cuando esté listo, hablamos. Y no me venga con miedo a equivocarse.": [
+  "A186_360.mp3",
+  0,
+  null
+ ],
+ "Gracias, amor. Yo sabía que podía contar contigo.": [
+  "A186_366.mp3",
+  0,
+  null
+ ],
+ "Buenas tardes, mijo. ¿Cómo le ha ido?": [
+  "A186_384.mp3",
+  0,
+  null
+ ],
+ "Usted ya es uno más de la familia. Bienvenido, mijo.": [
+  "A186_390.mp3",
+  0,
+  null
+ ],
+ "Buenas, ¿cómo va todo?": [
+  "B186_001.mp3",
+  0,
+  null
+ ],
+ "¡Perfecto!": [
+  "B186_011.mp3",
+  0,
+  null
+ ],
+ "Casi. Mira el pedido.": [
+  "B186_012.mp3",
+  0,
+  null
+ ],
+ "¡Atacas!": [
+  "B186_013.mp3",
+  0,
+  null
+ ],
+ "Bloqueas y recuperas fuerza.": [
+  "B186_014.mp3",
+  0,
+  null
+ ],
+ "¡Esquivas y contraatacas!": [
+  "B186_015.mp3",
+  0,
+  null
+ ],
+ "Respiras y recuperas energía.": [
+  "B186_016.mp3",
+  0,
+  null
+ ],
+ "¡La embestida te alcanza!": [
+  "B186_017.mp3",
+  0,
+  null
+ ],
+ "El escudo frena tu golpe.": [
+  "B186_018.mp3",
+  0,
+  null
+ ],
+ "Detrás del escudo no te oye.": [
+  "B186_019.mp3",
+  0,
+  null
+ ],
+ "No venía ningún golpe. El escudo te empuja.": [
+  "B186_020.mp3",
+  0,
+  null
+ ],
+ "Se te fue la oportunidad.": [
+  "B186_021.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mi amor!": [
+  "B186_022.mp3",
+  0,
+  null
+ ],
+ "Buenas, mijo.": [
+  "B186_023.mp3",
+  0,
+  null
+ ],
+ "¡A la orden, mijo!": [
+  "B186_024.mp3",
+  0,
+  null
+ ],
+ "Buenas.": [
+  "B186_025.mp3",
+  0,
+  null
+ ],
+ "La paz del Señor, hijo.": [
+  "B186_026.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! ¿Listo?": [
+  "B186_027.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo lindo!": [
+  "B186_028.mp3",
+  0,
+  null
+ ],
+ "¡Primo! ¿Qué más?": [
+  "B186_029.mp3",
+  0,
+  null
+ ],
+ "¡Sobrino! ¿Una partidita?": [
+  "B186_030.mp3",
+  0,
+  null
+ ],
+ "¡Hola! Mira estos perritos.": [
+  "B186_031.mp3",
+  0,
+  null
+ ],
+ "¡Hola! ¿Qué más?": [
+  "B186_033.mp3",
+  0,
+  null
+ ],
+ "Rosa te espera en la cafetería.": [
+  "B186_040.mp3",
+  0,
+  null
+ ],
+ "Rosa vio algo; habla con ella.": [
+  "B186_041.mp3",
+  0,
+  null
+ ],
+ "Doña Rosa te da las gracias. Busca a Jairo.": [
+  "B186_042.mp3",
+  0,
+  null
+ ],
+ "Busca un destello dorado cerca de la plaza.": [
+  "B186_043.mp3",
+  0,
+  null
+ ],
+ "El farol está roto. Camilo tiene materiales para repararlo.": [
+  "B186_044.mp3",
+  0,
+  null
+ ],
+ "Ahora averigua por qué se cayó el farol.": [
+  "B186_045.mp3",
+  0,
+  null
+ ],
+ "La cuerda se reventó; nadie la soltó.": [
+  "B186_046.mp3",
+  0,
+  null
+ ],
+ "Había mucho viento.": [
+  "B186_047.mp3",
+  0,
+  null
+ ],
+ "Camilo estaba ayudando.": [
+  "B186_048.mp3",
+  0,
+  null
+ ],
+ "Cuéntale al Padre Juan lo que descubriste.": [
+  "B186_049.mp3",
+  0,
+  null
+ ],
+ "Andrés te espera. Hoy el guardián pondrá a prueba tu valor.": [
+  "B186_050.mp3",
+  0,
+  null
+ ],
+ "Los faroles están a salvo. Emily te espera.": [
+  "B186_051.mp3",
+  0,
+  null
+ ],
+ "¡El barrio celebra contigo! Ahora hay aventuras y encargos nuevos cada día.": [
+  "B186_052.mp3",
+  0,
+  null
+ ],
+ "¡Buen trabajo! El barrio se acuerda de ti.": [
+  "B186_053.mp3",
+  0,
+  null
+ ],
+ "El barrio te conoce un poco mejor.": [
+  "B186_054.mp3",
+  0,
+  null
+ ],
+ "Llévale las flores a la abuela Carmen.": [
+  "B186_055.mp3",
+  0,
+  null
+ ],
+ "Llévale la botella de agua a doña Rosa.": [
+  "B186_056.mp3",
+  0,
+  null
+ ],
+ "Llévale el cuaderno al tío Jairo.": [
+  "B186_057.mp3",
+  0,
+  null
+ ],
+ "Qué bonito está el barrio.": [
+  "B186_058.mp3",
+  0,
+  null
+ ],
+ "¿Cocinamos algo más tarde?": [
+  "B186_059.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mi llave!": [
+  "B186_060.mp3",
+  0,
+  null
+ ],
+ "Vamos con calma, la tarde es nuestra.": [
+  "B186_061.mp3",
+  0,
+  null
+ ],
+ "Mira las plantas, qué lindas.": [
+  "B186_062.mp3",
+  0,
+  null
+ ],
+ "Que no se te olvide tomar agua.": [
+  "B186_063.mp3",
+  0,
+  null
+ ],
+ "Sobre su encargo…": [
+  "B186_064.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! ¿Qué más? Escuche un cuento o juegue una escena y le enseño palabras nuevas.": [
+  "B186_065.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! ¿Qué más? Escucha un cuento o juega una escena y te enseño palabras nuevas.": [
+  "B186_067.mp3",
+  0,
+  null
+ ],
+ "¡Hola, mi amor! ¿Cómo vas?": [
+  "B186_071.mp3",
+  0,
+  null
+ ],
+ "¿Qué más, mi llave? ¿Todo bien?": [
+  "B186_072.mp3",
+  0,
+  null
+ ],
+ "¡A la orden, mijo! ¿Qué le provoca?": [
+  "B186_073.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Cómo se siente?": [
+  "B186_074.mp3",
+  0,
+  null
+ ],
+ "La paz del Señor, hijo. ¿Cómo está?": [
+  "B186_075.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! ¿Listo para hoy?": [
+  "B186_076.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo lindo! ¿Ya comió?": [
+  "B186_077.mp3",
+  0,
+  null
+ ],
+ "¡Sobrino! ¿Una partidita de dominó?": [
+  "B186_078.mp3",
+  0,
+  null
+ ],
+ "¡Hola! ¿Viste los perritos?": [
+  "B186_079.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Listo?": [
+  "B186_080.mp3",
+  0,
+  null
+ ],
+ "¿Qué más? ¿Cómo va todo?": [
+  "B186_084.mp3",
+  0,
+  null
+ ],
+ "Amor, ¿qué más? Cuéntame de tu día.": [
+  "B186_091.mp3",
+  0,
+  null
+ ],
+ "¿Qué hubo, llave? ¿Todo bien o qué?": [
+  "B186_092.mp3",
+  0,
+  null
+ ],
+ "¡A la orden! ¿Qué le provoca hoy, mijo?": [
+  "B186_093.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Cómo se siente hoy?": [
+  "B186_094.mp3",
+  0,
+  null
+ ],
+ "La paz del Señor, hijo. ¿Cómo va todo?": [
+  "B186_095.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! ¿Qué aprendió ayer?": [
+  "B186_096.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! ¿Ya comió? Venga, siéntese.": [
+  "B186_097.mp3",
+  0,
+  null
+ ],
+ "¡Ey, primo! ¿Qué hubo? ¿Todo bacano?": [
+  "B186_098.mp3",
+  0,
+  null
+ ],
+ "¡Sobrino! ¿Qué más? ¿Jugamos una?": [
+  "B186_099.mp3",
+  0,
+  null
+ ],
+ "¡Hola! ¿Qué más? Los perritos te extrañaron.": [
+  "B186_100.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Cómo va el español?": [
+  "B186_101.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mi llave! ¿Cómo va la vaina hoy?": [
+  "B186_102.mp3",
+  0,
+  null
+ ],
+ "Buenas, buenas. ¿Cómo ha seguido?": [
+  "B186_103.mp3",
+  0,
+  null
+ ],
+ "¡Buenas! A ver, cuénteme algo en español.": [
+  "B186_104.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo lindo! Venga, venga, que hay sancocho.": [
+  "B186_105.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, primo! ¿Y entonces?": [
+  "B186_106.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, sobrino! Siéntate, que te voy a ganar.": [
+  "B186_107.mp3",
+  0,
+  null
+ ],
+ "¡Ey! ¿Qué más? Ven, mira este perrito.": [
+  "B186_108.mp3",
+  0,
+  null
+ ],
+ "Buenas. ¿Qué me cuenta hoy?": [
+  "B186_109.mp3",
+  0,
+  null
+ ],
+ "Te escuché hablando con todo el barrio. ¡Qué orgullo!": [
+  "B186_110.mp3",
+  0,
+  null
+ ],
+ "¡Ey, mi llave! Ya te salen las palabras solas.": [
+  "B186_111.mp3",
+  0,
+  null
+ ],
+ "Ya lo oigo más suelto hablando, mijo. Así se aprende.": [
+  "B186_112.mp3",
+  0,
+  null
+ ],
+ "Oiga, ya pide como costeño. ¡Eso me gusta!": [
+  "B186_113.mp3",
+  0,
+  null
+ ],
+ "Lo vi practicando su español. ¡Muy bien, mijo!": [
+  "B186_114.mp3",
+  0,
+  null
+ ],
+ "¡Epa! Ya entiendes cuando hablo rápido. ¡Vas volando!": [
+  "B186_115.mp3",
+  0,
+  null
+ ],
+ "Ya habla como un costeño, mijo. ¡Dios me lo bendiga!": [
+  "B186_116.mp3",
+  0,
+  null
+ ],
+ "Ya le va cogiendo el tiro al taxi. ¡Eso es!": [
+  "B186_117.mp3",
+  0,
+  null
+ ],
+ "¡Ese español suena más sabroso cada día! ¿Otra posta negra?": [
+  "B186_118.mp3",
+  0,
+  null
+ ],
+ "Hijo, ¿nos acompaña a misa? Le enseño las respuestas para que participe.": [
+  "B186_119.mp3",
+  0,
+  null
+ ],
+ "¡Siga, siga! Hoy hay posta negra. ¿Le tomo el pedido?": [
+  "B186_120.mp3",
+  0,
+  null
+ ],
+ "¡Ajá! ¿Qué más?": [
+  "B186_121.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¡Dale, de una!": [
+  "cv02_01.mp3",
+  0,
+  null
+ ],
+ "Te dice: Espérate, no te entendí.": [
+  "cv02_02.mp3",
+  0,
+  null
+ ],
+ "Te dice: Más despacio, por favor.": [
+  "cv02_03.mp3",
+  0,
+  null
+ ],
+ "Te dice: Tranquilo, no pasa nada.": [
+  "cv02_04.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¿Qué más?": [
+  "cv02_05.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¡De una!": [
+  "cv02_06.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¿Cómo así?": [
+  "cv02_07.mp3",
+  0,
+  null
+ ],
+ "Te dice: Un momentico, déjame pensar.": [
+  "cv02_08.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¡Ajá! ¿Y entonces?": [
+  "cv02_09.mp3",
+  0,
+  null
+ ],
+ "Te dice: Estoy cansado.": [
+  "cv02_10.mp3",
+  0,
+  null
+ ],
+ "Te dice: Con permiso.": [
+  "cv02_11.mp3",
+  0,
+  null
+ ],
+ "Te dice: Depende.": [
+  "cv02_12.mp3",
+  0,
+  null
+ ],
+ "Te dice: Mmm, no sé.": [
+  "cv02_13.mp3",
+  0,
+  null
+ ],
+ "Te dice: Tienes razón.": [
+  "cv02_14.mp3",
+  0,
+  null
+ ],
+ "Te dice: Todo bien por acá.": [
+  "cv02_15.mp3",
+  0,
+  null
+ ],
+ "Te dice: ¡Ajá! ¿Y entonces? Pero no te quita el ojo.": [
+  "cv02_16.mp3",
+  0,
+  null
+ ],
+ "Te dice: Estoy cansado. Pero no te quita el ojo.": [
+  "cv02_17.mp3",
+  0,
+  null
+ ],
+ "Te dice: Tienes razón. Pero aprieta el puño.": [
+  "cv02_18.mp3",
+  0,
+  null
+ ],
+ "Te dice: Todo bien por acá. Pero aprieta el puño.": [
+  "cv02_19.mp3",
+  0,
+  null
+ ],
+ "¡Era una finta! Te golpea.": [
+  "cv02_20.mp3",
+  0,
+  null
+ ],
+ "Mi amor, te guardé unas frases para hoy. Cuando quieras, vamos.": [
+  "cv04_001.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo! Estás flaquito. ¿Ya comiste?": [
+  "cv14_01.mp3",
+  0,
+  null
+ ],
+ "¡Ay, mijo, estás flaquito! ¿Ya comiste?": [
+  "cv14_02.mp3",
+  0,
+  null
+ ],
+ "Mijo, ¿me quieres preguntar algo?": [
+  "cv14_03.mp3",
+  0,
+  null
+ ],
+ "Muy bien, gracias a Dios. ¿Y tú?": [
+  "cv14_04.mp3",
+  0,
+  null
+ ],
+ "¡Qué alegría verte, mijo! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?": [
+  "cv14_05.mp3",
+  0,
+  null
+ ],
+ "¡Ajá, mijo! ¿Qué más? Escucha un cuento o juega una escena y te enseño palabras nuevas.": [
+  "cv14_06.mp3",
+  0,
+  null
+ ],
+ "¿Cómo dijiste, mijito?": [
+  "cv14_07.mp3",
+  0,
+  null
+ ],
+ "No, no, escucha bien.": [
+  "cv14_08.mp3",
+  0,
+  null
+ ],
+ "Busca el mural al este del barrio, junto al camino.": [
+  "hd_exp_01.mp3",
+  0,
+  null
+ ],
+ "Ahora ve a la caja del taller, hacia el sur y el oeste.": [
+  "hd_exp_02.mp3",
+  0,
+  null
+ ],
+ "Termina junto a la fuente, hacia el norte y el este.": [
+  "hd_exp_03.mp3",
+  0,
+  null
+ ],
+ "Empieza en el árbol de mango, al norte del huerto.": [
+  "hd_exp_04.mp3",
+  0,
+  null
+ ],
+ "Sigue hacia el sureste hasta el pozo.": [
+  "hd_exp_05.mp3",
+  0,
+  null
+ ],
+ "Busca el puente de piedra más al sur.": [
+  "hd_exp_06.mp3",
+  0,
+  null
+ ],
+ "Busca la cruz junto al sendero principal.": [
+  "hd_exp_07.mp3",
+  0,
+  null
+ ],
+ "Ahora ve hacia el sureste, hasta la capillita.": [
+  "hd_exp_08.mp3",
+  0,
+  null
+ ],
+ "Las provisiones están en el refugio, más al sur.": [
+  "hd_exp_09.mp3",
+  0,
+  null
+ ],
+ "Ve al embarcadero, al norte de la costa.": [
+  "hd_exp_10.mp3",
+  0,
+  null
+ ],
+ "Sigue hacia el sureste hasta la playa de las conchas.": [
+  "hd_exp_11.mp3",
+  0,
+  null
+ ],
+ "El último farol está más al sur, cerca del malecón.": [
+  "hd_exp_12.mp3",
+  0,
+  null
+ ],
+ "¡Cuidado! Viene un golpe.": [
+  "hd_pelea_01.mp3",
+  0,
+  null
+ ],
+ "Se lanza hacia ti con rapidez.": [
+  "hd_pelea_02.mp3",
+  0,
+  null
+ ],
+ "¡Cuidado! Ataca por abajo.": [
+  "hd_pelea_03.mp3",
+  0,
+  null
+ ],
+ "El golpe viene por abajo. Apártate.": [
+  "hd_pelea_04.mp3",
+  0,
+  null
+ ],
+ "Levanta el escudo y se cubre.": [
+  "hd_pelea_05.mp3",
+  0,
+  null
+ ],
+ "Sigue protegido. No es momento de atacar.": [
+  "hd_pelea_06.mp3",
+  0,
+  null
+ ],
+ "Ve al taller, hacia el sur. La caja está afuera, cerca de la puerta. Trae las herramientas.": [
+  "hd_hombres_01.mp3",
+  0,
+  null
+ ],
+ "Entra al monte y sigue el camino hacia el este. Busca la cruz junto al sendero. Lee el letrero y trae la nota.": [
+  "hd_hombres_02.mp3",
+  0,
+  null
+ ],
+ "El refugio del bosque está más al sur. Busca la carreta y recoge las provisiones.": [
+  "hd_hombres_03.mp3",
+  0,
+  null
+ ],
+ "Cerca de la capillita del monte hay una llave. Recógela y vuelve.": [
+  "hd_hombres_04.mp3",
+  0,
+  null
+ ],
+ "El paquete está en el refugio, al sur. Tráelo cuando puedas.": [
+  "hd_hombres_05.mp3",
+  0,
+  null
+ ],
+ "Al sur del sendero está la capillita. Cerca de su entrada hay un farol apagado. Recógelo.": [
+  "hd_hombres_06.mp3",
+  0,
+  null
+ ],
+ "Sigue al este por el sendero. Busca la nota junto a la cruz.": [
+  "hd_hombres_07.mp3",
+  0,
+  null
+ ],
+ "Junto al pozo, al sur del camino principal, hay una cuerda. Tráemela, por favor.": [
+  "hd_mayores_01.mp3",
+  0,
+  null
+ ],
+ "La canasta está al lado del pozo, no dentro de la casa. Busca la canasta y tráemela.": [
+  "hd_mayores_02.mp3",
+  0,
+  null
+ ],
+ "Baja hacia el sur del huerto hasta el puente. Allí está la canasta.": [
+  "hd_mayores_03.mp3",
+  0,
+  null
+ ],
+ "Cruza hasta la costa. Cerca del embarcadero, junto al barril, encontrarás mi red.": [
+  "hd_mayores_04.mp3",
+  0,
+  null
+ ],
+ "En el malecón, en el extremo sur de la costa, está el último farol. Trae la llave que cuelga de él.": [
+  "hd_mayores_05.mp3",
+  0,
+  null
+ ],
+ "Al lado del embarcadero dejé provisiones. Recógelas y vuelve al mercado.": [
+  "hd_mayores_06.mp3",
+  0,
+  null
+ ],
+ "Sigue por la playa hacia el sur. Busca la caja de conchas y trae una concha a la plaza.": [
+  "hd_mayores_07.mp3",
+  0,
+  null
+ ],
+ "Busca las conchas en la playa, al sur del embarcadero.": [
+  "hd_mayores_08.mp3",
+  0,
+  null
+ ],
+ "Busca el mural. Está al este del barrio, junto al camino de piedra. Recoge la carta que dejé allí.": [
+  "hd_mujeres_01.mp3",
+  0,
+  null
+ ],
+ "Ve hacia el este de la plaza. En el mural dejé una nota. Tráemela.": [
+  "hd_mujeres_02.mp3",
+  0,
+  null
+ ],
+ "Busca el árbol de mango, al norte del huerto. Recoge la canasta que dejé bajo sus ramas.": [
+  "hd_mujeres_03.mp3",
+  0,
+  null
+ ],
+ "Sigue hacia el sur hasta el puente de piedra. Allí dejé un saquito de semillas.": [
+  "hd_mujeres_04.mp3",
+  0,
+  null
+ ],
+ "En el norte del huerto hay una canasta bajo el árbol de mango. Recoge la fruta.": [
+  "hd_mujeres_05.mp3",
+  0,
+  null
+ ],
+ "Necesito un papel, una cuerda y una vela, por favor.": [
+  "hd_camilo_01.mp3",
+  0,
+  null
+ ],
+ "Dos velas y una cuerda, por favor.": [
+  "hd_camilo_02.mp3",
+  0,
+  null
+ ],
+ "Solo una cuerda, nada más.": [
+  "hd_camilo_03.mp3",
+  0,
+  null
+ ],
+ "Una vela y una cuerda, sin papel.": [
+  "hd_camilo_04.mp3",
+  0,
+  null
+ ],
+ "Una vela con un papel para envolverla, por favor.": [
+  "hd_camilo_05.mp3",
+  0,
+  null
+ ],
+ "Dos papeles y una vela.": [
+  "hd_camilo_06.mp3",
+  0,
+  null
+ ]
+}

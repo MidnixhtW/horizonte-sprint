@@ -1,0 +1,364 @@
+{
+ "sites": [
+  {
+   "id": "fountain",
+   "name": "La fuente",
+   "x": 54,
+   "y": 14,
+   "gate": 0,
+   "art": "fountain"
+  },
+  {
+   "id": "mural",
+   "name": "El mural",
+   "x": 47,
+   "y": 24,
+   "gate": 0,
+   "art": "banner"
+  },
+  {
+   "id": "old_chest",
+   "name": "La caja del taller",
+   "x": 34,
+   "y": 32,
+   "gate": 0,
+   "art": "chest"
+  },
+  {
+   "id": "mango",
+   "name": "El árbol de mango",
+   "x": 61,
+   "y": 13,
+   "gate": 2,
+   "art": "tree"
+  },
+  {
+   "id": "orchard_well",
+   "name": "El pozo del huerto",
+   "x": 66,
+   "y": 21,
+   "gate": 2,
+   "art": "barrel"
+  },
+  {
+   "id": "orchard_bridge",
+   "name": "El puente de piedra",
+   "x": 71,
+   "y": 33,
+   "gate": 2,
+   "art": "sign"
+  },
+  {
+   "id": "trail_cross",
+   "name": "La cruz del sendero",
+   "x": 78,
+   "y": 14,
+   "gate": 5,
+   "art": "sign"
+  },
+  {
+   "id": "forest_shrine",
+   "name": "La capillita del monte",
+   "x": 83,
+   "y": 25,
+   "gate": 5,
+   "art": "sconce"
+  },
+  {
+   "id": "forest_camp",
+   "name": "El refugio del bosque",
+   "x": 88,
+   "y": 34,
+   "gate": 5,
+   "art": "cart"
+  },
+  {
+   "id": "coast_dock",
+   "name": "El embarcadero",
+   "x": 95,
+   "y": 15,
+   "gate": 9,
+   "art": "barrel"
+  },
+  {
+   "id": "coast_shell",
+   "name": "La playa de las conchas",
+   "x": 100,
+   "y": 28,
+   "gate": 9,
+   "art": "chest"
+  },
+  {
+   "id": "coast_lamp",
+   "name": "El farol del malecón",
+   "x": 103,
+   "y": 36,
+   "gate": 9,
+   "art": "streetlamp"
+  }
+ ],
+ "quests": [
+  {
+   "id": "mural_note",
+   "giver": "tate",
+   "title": "La carta perdida",
+   "gate": 0,
+   "site": "mural",
+   "line": "Busca el mural. Está al este del barrio, junto al camino de piedra. Recoge la carta que dejé allí.",
+   "en": "Find the mural east of the neighborhood, beside the stone road. Pick up the letter I left there.",
+   "item": "Carta de Lucía",
+   "cash": 28,
+   "xp": 25
+  },
+  {
+   "id": "workshop_box",
+   "giver": "cook",
+   "title": "El encargo del taller",
+   "gate": 1,
+   "site": "old_chest",
+   "line": "Ve al taller, hacia el sur. La caja está afuera, cerca de la puerta. Trae las herramientas.",
+   "en": "Go south to the workshop. The box is outside near the door. Bring the tools.",
+   "item": "Herramientas",
+   "cash": 35,
+   "xp": 30
+  },
+  {
+   "id": "mango_basket",
+   "giver": "ct_palenquera",
+   "title": "Mangos para la plaza",
+   "gate": 2,
+   "site": "mango",
+   "line": "Busca el árbol de mango, al norte del huerto. Recoge la canasta que dejé bajo sus ramas.",
+   "en": "Find the mango tree at the north of the orchard. Pick up the basket beneath its branches.",
+   "item": "Canasta de mangos",
+   "cash": 45,
+   "xp": 40
+  },
+  {
+   "id": "well_rope",
+   "giver": "ct_coco",
+   "title": "Una cuerda nueva",
+   "gate": 2,
+   "site": "orchard_well",
+   "line": "Junto al pozo, al sur del camino principal, hay una cuerda. Tráemela, por favor.",
+   "en": "Beside the well, south of the main road, there is a rope. Bring it to me, please.",
+   "item": "Cuerda",
+   "cash": 48,
+   "xp": 40
+  },
+  {
+   "id": "bridge_seed",
+   "giver": "ct_palenquera",
+   "title": "Semillas del puente",
+   "gate": 3,
+   "site": "orchard_bridge",
+   "line": "Sigue hacia el sur hasta el puente de piedra. Allí dejé un saquito de semillas.",
+   "en": "Follow the road south to the stone bridge. I left a small bag of seeds there.",
+   "item": "Semillas",
+   "cash": 55,
+   "xp": 45
+  },
+  {
+   "id": "trail_message",
+   "giver": "ct_guia",
+   "title": "La señal del monte",
+   "gate": 5,
+   "site": "trail_cross",
+   "line": "Entra al monte y sigue el camino hacia el este. Busca la cruz junto al sendero. Lee el letrero y trae la nota.",
+   "en": "Enter the woods and follow the path east. Find the cross beside the trail. Read the sign and bring the note.",
+   "item": "Nota del sendero",
+   "cash": 65,
+   "xp": 55
+  },
+  {
+   "id": "shrine_lantern",
+   "giver": "ct_muralista",
+   "title": "La luz del refugio",
+   "gate": 5,
+   "site": "forest_shrine",
+   "line": "Al sur del sendero está la capillita. Cerca de su entrada hay un farol apagado. Recógelo.",
+   "en": "South of the trail is the small chapel. An unlit lantern is near its entrance. Pick it up.",
+   "item": "Farol",
+   "cash": 68,
+   "xp": 55
+  },
+  {
+   "id": "camp_supply",
+   "giver": "ct_guia",
+   "title": "Provisiones del bosque",
+   "gate": 6,
+   "site": "forest_camp",
+   "line": "El refugio del bosque está más al sur. Busca la carreta y recoge las provisiones.",
+   "en": "The forest shelter is further south. Find the cart and collect the supplies.",
+   "item": "Provisiones",
+   "cash": 75,
+   "xp": 60
+  },
+  {
+   "id": "dock_net",
+   "giver": "ct_pescador",
+   "title": "La red del pescador",
+   "gate": 9,
+   "site": "coast_dock",
+   "line": "Cruza hasta la costa. Cerca del embarcadero, junto al barril, encontrarás mi red.",
+   "en": "Cross over to the coast. Near the jetty, beside the barrel, you will find my net.",
+   "item": "Red de pesca",
+   "cash": 85,
+   "xp": 65
+  },
+  {
+   "id": "shell_box",
+   "giver": "ct_sombrerero",
+   "title": "Recuerdo del mar",
+   "gate": 9,
+   "site": "coast_shell",
+   "line": "Sigue por la playa hacia el sur. Busca la caja de conchas y trae una concha a la plaza.",
+   "en": "Follow the beach south. Find the shell box and bring one shell to the square.",
+   "item": "Concha",
+   "cash": 90,
+   "xp": 70
+  },
+  {
+   "id": "lamplight",
+   "giver": "ct_pescador",
+   "title": "El último farol",
+   "gate": 9,
+   "site": "coast_lamp",
+   "line": "En el malecón, en el extremo sur de la costa, está el último farol. Trae la llave que cuelga de él.",
+   "en": "On the seawall at the southern end of the coast is the last lantern. Bring the key hanging from it.",
+   "item": "Llave del malecón",
+   "cash": 110,
+   "xp": 90
+  }
+ ],
+ "regions": [
+  {
+   "name": "El Barrio",
+   "x": 0,
+   "gate": 0
+  },
+  {
+   "name": "El Huerto",
+   "x": 56,
+   "gate": 2
+  },
+  {
+   "name": "El Sendero",
+   "x": 74,
+   "gate": 5
+  },
+  {
+   "name": "La Costa",
+   "x": 92,
+   "gate": 9
+  }
+ ],
+ "npcs": [
+  {
+   "id": "ct_palenquera",
+   "n": "Doña Mariela",
+   "x": 60,
+   "y": 17,
+   "c": "#DCAD76"
+  },
+  {
+   "id": "ct_coco",
+   "n": "Don Ramón",
+   "x": 67,
+   "y": 13,
+   "c": "#DCAD76"
+  },
+  {
+   "id": "ct_guia",
+   "n": "Nicolás",
+   "x": 77,
+   "y": 17,
+   "c": "#DCAD76"
+  },
+  {
+   "id": "ct_muralista",
+   "n": "Wílmer",
+   "x": 85,
+   "y": 22,
+   "c": "#DCAD76"
+  },
+  {
+   "id": "ct_pescador",
+   "n": "Don Mateo",
+   "x": 96,
+   "y": 17,
+   "c": "#DCAD76"
+  },
+  {
+   "id": "ct_sombrerero",
+   "n": "Don Julio",
+   "x": 100,
+   "y": 20,
+   "c": "#DCAD76"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "huerto",
+   "name": "El Vigía del Huerto",
+   "x": 69,
+   "y": 26,
+   "gate": 2,
+   "hp": 32,
+   "damage": 5,
+   "respect": 6,
+   "cash": 50,
+   "xp": 45,
+   "art": "g1",
+   "pattern": [
+    "charge",
+    "open",
+    "guard",
+    "sweep",
+    "open"
+   ]
+  },
+  {
+   "id": "sendero",
+   "name": "La Sombra del Sendero",
+   "x": 87,
+   "y": 16,
+   "gate": 5,
+   "hp": 45,
+   "damage": 8,
+   "respect": 8,
+   "cash": 85,
+   "xp": 70,
+   "art": "g2",
+   "pattern": [
+    "guard",
+    "sweep",
+    "open",
+    "feint",
+    "charge",
+    "open"
+   ]
+  },
+  {
+   "id": "costa",
+   "name": "El Guardián del Mar",
+   "x": 102,
+   "y": 15,
+   "gate": 9,
+   "hp": 62,
+   "damage": 9,
+   "respect": 10,
+   "cash": 150,
+   "xp": 110,
+   "art": "g3",
+   "pattern": [
+    "feint",
+    "guard",
+    "charge",
+    "open",
+    "sweep",
+    "open"
+   ]
+  }
+ ]
+}

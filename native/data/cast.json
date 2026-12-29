@@ -1,0 +1,907 @@
+{
+  "ids": {
+    "hero": {
+      "body": "characters:hero",
+      "portrait": "heroEmilyPort:hero",
+      "walk": "heroWalk"
+    },
+    "boone": {
+      "body": "characters:emily",
+      "portrait": "heroEmilyPort:emily",
+      "walk": "emilyWalk"
+    },
+    "rivera": {
+      "body": "characters:andres",
+      "portrait": "portraits:andres"
+    },
+    "okafor": {
+      "body": "characters:baye",
+      "portrait": "portraits:baye"
+    },
+    "marsh": {
+      "body": "characters:rosa",
+      "portrait": "portraits:rosa"
+    },
+    "hayes": {
+      "body": "characters:valencia",
+      "portrait": "portraits:valencia"
+    },
+    "ruiz": {
+      "body": "characters:padre",
+      "portrait": "portraits:padre"
+    },
+    "tate": {
+      "body": "characters:lucia",
+      "portrait": "portraits:lucia"
+    },
+    "bell": {
+      "body": "characters:carmen",
+      "portrait": "portraits:carmen"
+    },
+    "vega": {
+      "body": "characters:camilo",
+      "portrait": "portraits:camilo"
+    },
+    "vet": {
+      "body": "characters:jairo",
+      "portrait": "portraits:jairo"
+    },
+    "kennel": {
+      "body": "characters:valentina",
+      "portrait": "portraits:valentina"
+    },
+    "lee": {
+      "body": "npcA:lee",
+      "portrait": "portA:lee",
+      "tall": 1.003,
+      "spare": {
+        "body": "characters:carmen",
+        "portrait": "portraits:carmen",
+        "tint": {
+          "cloth": [
+            85,
+            165
+          ],
+          "hue": 318,
+          "skin": 1
+        }
+      }
+    },
+    "shah": {
+      "body": "npcA:shah",
+      "portrait": "portA:shah",
+      "tall": 0.975,
+      "spare": {
+        "body": "characters:carmen",
+        "portrait": "portraits:carmen",
+        "tint": {
+          "cloth": [
+            85,
+            165
+          ],
+          "hue": 185,
+          "skin": 0.8
+        }
+      }
+    },
+    "walsh": {
+      "body": "npcA:walsh",
+      "portrait": "portA:walsh",
+      "tall": 0.997,
+      "spare": {
+        "body": "characters:valencia",
+        "portrait": "portraits:valencia",
+        "tint": {
+          "cloth": [
+            165,
+            205
+          ],
+          "hue": 215,
+          "skin": 1.1
+        }
+      }
+    },
+    "zhao": {
+      "body": "npcA:zhao",
+      "portrait": "portA:zhao",
+      "tall": 1.028,
+      "spare": {
+        "body": "characters:valentina",
+        "portrait": "portraits:valentina",
+        "tint": {
+          "cloth": [
+            52,
+            95
+          ],
+          "hue": 45,
+          "skin": 1
+        }
+      }
+    },
+    "grant": {
+      "body": "npcA:grant",
+      "portrait": "portA:grant",
+      "tall": 1.031,
+      "spare": {
+        "body": "characters:valencia",
+        "portrait": "portraits:valencia",
+        "tint": {
+          "cloth": [
+            165,
+            205
+          ],
+          "hue": 172,
+          "skin": 0.62
+        }
+      }
+    },
+    "kowalski": {
+      "body": "npcA:kowalski",
+      "portrait": "portA:kowalski",
+      "tall": 1.028,
+      "spare": {
+        "body": "characters:valentina",
+        "portrait": "portraits:valentina",
+        "tint": {
+          "cloth": [
+            52,
+            95
+          ],
+          "hue": 20,
+          "skin": 1.1
+        }
+      }
+    },
+    "romero": {
+      "body": "npcA:romero",
+      "portrait": "portA:romero",
+      "tall": 1.016,
+      "spare": {
+        "body": "characters:valencia",
+        "portrait": "portraits:valencia",
+        "tint": {
+          "cloth": [
+            165,
+            205
+          ],
+          "hue": 192,
+          "skin": 0.85
+        }
+      }
+    },
+    "kim": {
+      "body": "npcA:kim",
+      "portrait": "portA:kim",
+      "tall": 0.981,
+      "spare": {
+        "body": "characters:lucia",
+        "portrait": "portraits:lucia",
+        "tint": {
+          "cloth": [
+            205,
+            250
+          ],
+          "hue": 262,
+          "skin": 1.1
+        }
+      }
+    },
+    "ct_palenquera": {
+      "body": "npcA:ct_palenquera",
+      "portrait": "portA:ct_palenquera",
+      "tall": 1.138,
+      "spare": {
+        "body": "characters:rosa",
+        "portrait": "portraits:rosa",
+        "tint": {
+          "cloth": [
+            340,
+            14
+          ],
+          "hue": 50,
+          "skin": 0.52
+        }
+      }
+    },
+    "ct_vecina": {
+      "body": "npcA:ct_vecina",
+      "portrait": "portA:ct_vecina",
+      "tall": 0.981,
+      "spare": {
+        "body": "characters:valentina",
+        "portrait": "portraits:valentina",
+        "tint": {
+          "cloth": [
+            52,
+            95
+          ],
+          "hue": 350,
+          "skin": 1
+        }
+      }
+    },
+    "b129_t1": {
+      "body": "npcA:b129_t1",
+      "portrait": "portA:b129_t1",
+      "tall": 0.991,
+      "spare": {
+        "body": "characters:rosa",
+        "portrait": "portraits:rosa",
+        "tint": {
+          "cloth": [
+            340,
+            14
+          ],
+          "hue": 214,
+          "skin": 0.52
+        }
+      }
+    },
+    "b129_t3": {
+      "body": "npcA:b129_t3",
+      "portrait": "portA:b129_t3",
+      "tall": 0.991,
+      "spare": {
+        "body": "characters:rosa",
+        "portrait": "portraits:rosa",
+        "tint": {
+          "cloth": [
+            340,
+            14
+          ],
+          "hue": 42,
+          "skin": 0.52
+        }
+      }
+    },
+    "cook": {
+      "body": "npcB:cook",
+      "portrait": "portB:cook",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 0,
+          "skin": 0.72
+        }
+      }
+    },
+    "torres": {
+      "body": "npcB:torres",
+      "portrait": "portB:torres",
+      "tall": 0.982,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 230,
+          "skin": 1.05
+        }
+      }
+    },
+    "brooks": {
+      "body": "npcB:brooks",
+      "portrait": "portB:brooks",
+      "tall": 0.998,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 222,
+          "skin": 0.55
+        }
+      }
+    },
+    "rollins": {
+      "body": "npcB:rollins",
+      "portrait": "portB:rollins",
+      "tall": 1.002,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 356,
+          "skin": 1.12
+        }
+      }
+    },
+    "mensah": {
+      "body": "npcB:mensah",
+      "portrait": "portB:mensah",
+      "tall": 0.998,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 235,
+          "skin": 0.5
+        }
+      }
+    },
+    "cole": {
+      "body": "npcB:cole",
+      "portrait": "portB:cole",
+      "tall": 0.998,
+      "spare": {
+        "body": "characters:padre",
+        "portrait": "portraits:padre",
+        "tint": {
+          "cloth": [
+            230,
+            330
+          ],
+          "hue": 220,
+          "skin": 1.05
+        }
+      }
+    },
+    "ortiz": {
+      "body": "npcB:ortiz",
+      "portrait": "portB:ortiz",
+      "tall": 1.071,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 200,
+          "skin": 0.85
+        }
+      }
+    },
+    "hale": {
+      "body": "npcB:hale",
+      "portrait": "portB:hale",
+      "tall": 0.982,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 28,
+          "skin": 1.12
+        }
+      }
+    },
+    "adeyemi": {
+      "body": "npcB:adeyemi",
+      "portrait": "portB:adeyemi",
+      "tall": 1.015,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 275,
+          "skin": 0.5
+        }
+      }
+    },
+    "ct_tintero": {
+      "body": "npcB:ct_tintero",
+      "portrait": "portB:ct_tintero",
+      "tall": 1.035,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 18,
+          "skin": 0.72
+        }
+      }
+    },
+    "ct_moto": {
+      "body": "npcB:ct_moto",
+      "portrait": "portB:ct_moto",
+      "tall": 1.005,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 215,
+          "skin": 0.66
+        }
+      }
+    },
+    "ct_coco": {
+      "body": "npcB:ct_coco",
+      "portrait": "portB:ct_coco",
+      "tall": 1.012,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 140,
+          "skin": 0.6
+        }
+      }
+    },
+    "ct_guia": {
+      "body": "npcC:ct_guia",
+      "portrait": "portC:ct_guia",
+      "tall": 0.981,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 46,
+          "skin": 1
+        }
+      }
+    },
+    "ct_muralista": {
+      "body": "npcC:ct_muralista",
+      "portrait": "portC:ct_muralista",
+      "tall": 1.005,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 285,
+          "skin": 0.75
+        }
+      }
+    },
+    "ct_pescador": {
+      "body": "npcC:ct_pescador",
+      "portrait": "portC:ct_pescador",
+      "tall": 1.073,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 200,
+          "skin": 0.62
+        }
+      }
+    },
+    "ct_sombrerero": {
+      "body": "npcC:ct_sombrerero",
+      "portrait": "portC:ct_sombrerero",
+      "tall": 0.975,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 38,
+          "skin": 0.9
+        }
+      }
+    },
+    "ct_champeta": {
+      "body": "npcC:ct_champeta",
+      "portrait": "portC:ct_champeta",
+      "tall": 1.019,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 26,
+          "skin": 0.5
+        }
+      }
+    },
+    "b129_t2": {
+      "body": "npcC:b129_t2",
+      "portrait": "portC:b129_t2",
+      "tall": 1.015,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 36,
+          "skin": 0.72
+        }
+      }
+    },
+    "b129_t4": {
+      "body": "npcC:b129_t4",
+      "portrait": "portC:b129_t4",
+      "tall": 0.931,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 218,
+          "skin": 0.55
+        }
+      }
+    },
+    "b129_t5": {
+      "body": "npcC:b129_t5",
+      "portrait": "portC:b129_t5",
+      "tall": 1.032,
+      "spare": {
+        "body": "characters:padre",
+        "portrait": "portraits:padre",
+        "tint": {
+          "cloth": [
+            230,
+            330
+          ],
+          "hue": 0,
+          "skin": 0.95
+        }
+      }
+    },
+    "b129_t6": {
+      "body": "npcC:b129_t6",
+      "portrait": "portC:b129_t6",
+      "tall": 0.988,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 4,
+          "skin": 0.62
+        }
+      }
+    },
+    "b129_t7": {
+      "body": "npcC:b129_t7",
+      "portrait": "portC:b129_t7",
+      "tall": 0.988,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 42,
+          "skin": 0.95
+        }
+      }
+    },
+    "e2_pico164": {
+      "body": "npcC:e2_pico164",
+      "portrait": "portC:e2_pico164",
+      "tall": 1.019,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 358,
+          "skin": 0.5
+        }
+      }
+    },
+    "e2_banco164": {
+      "body": "npcC:e2_banco164",
+      "portrait": "portC:e2_banco164",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 208,
+          "skin": 0.62
+        }
+      }
+    },
+    "e2_radio164": {
+      "body": "npcD:e2_radio164",
+      "portrait": "portD:e2_radio164",
+      "tall": 0.955,
+      "spare": {
+        "body": "characters:carmen",
+        "portrait": "portraits:carmen",
+        "tint": {
+          "cloth": [
+            85,
+            165
+          ],
+          "hue": 282,
+          "skin": 0.75
+        }
+      }
+    },
+    "e2_domino164": {
+      "body": "npcD:e2_domino164",
+      "portrait": "portD:e2_domino164",
+      "tall": 1.005,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 145,
+          "skin": 0.7
+        }
+      }
+    },
+    "e2_puesto164": {
+      "body": "npcD:e2_puesto164",
+      "portrait": "portD:e2_puesto164",
+      "tall": 1.022,
+      "spare": {
+        "body": "characters:rosa",
+        "portrait": "portraits:rosa",
+        "tint": {
+          "cloth": [
+            340,
+            14
+          ],
+          "hue": 32,
+          "skin": 0.55
+        }
+      }
+    },
+    "st98_0": {
+      "body": "npcD:st98_0",
+      "portrait": "portD:st98_0",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 50,
+          "skin": 0.72
+        }
+      }
+    },
+    "st98_1": {
+      "body": "npcD:st98_1",
+      "portrait": "portD:st98_1",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 50,
+          "skin": 0.55
+        }
+      }
+    },
+    "st98_2": {
+      "body": "npcD:st98_2",
+      "portrait": "portD:st98_2",
+      "tall": 0.988,
+      "spare": {
+        "body": "characters:valentina",
+        "portrait": "portraits:valentina",
+        "tint": {
+          "cloth": [
+            52,
+            95
+          ],
+          "hue": 50,
+          "skin": 0.8
+        }
+      }
+    },
+    "st98_3": {
+      "body": "npcD:st98_3",
+      "portrait": "portD:st98_3",
+      "tall": 1.022,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 50,
+          "skin": 0.8
+        }
+      }
+    },
+    "st98_4": {
+      "body": "npcD:st98_4",
+      "portrait": "portD:st98_4",
+      "tall": 1.015,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 54,
+          "skin": 0.5
+        }
+      }
+    },
+    "st98_5": {
+      "body": "npcD:st98_5",
+      "portrait": "portD:st98_5",
+      "tall": 1.025,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 52,
+          "skin": 0.95
+        }
+      }
+    },
+    "st98_7": {
+      "body": "npcD:st98_7",
+      "portrait": "portD:st98_7",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 24,
+          "skin": 0.72
+        }
+      }
+    },
+    "st98_8": {
+      "body": "npcD:st98_8",
+      "portrait": "portD:st98_8",
+      "tall": 1.042,
+      "spare": {
+        "body": "characters:jairo",
+        "portrait": "portraits:jairo",
+        "tint": {
+          "cloth": [
+            10,
+            26,
+            0.4
+          ],
+          "hue": 215,
+          "skin": 0.5
+        }
+      }
+    },
+    "st98_9": {
+      "body": "npcD:st98_9",
+      "portrait": "portD:st98_9",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:andres",
+        "portrait": "portraits:andres",
+        "tint": {
+          "cloth": [
+            200,
+            245
+          ],
+          "hue": 212,
+          "skin": 0.9
+        }
+      }
+    },
+    "st98_6": {
+      "body": "npcD:st98_0",
+      "portrait": "portD:st98_0",
+      "tall": 0.995,
+      "spare": {
+        "body": "characters:camilo",
+        "portrait": "portraits:camilo",
+        "tint": {
+          "cloth": [
+            335,
+            10
+          ],
+          "hue": 44,
+          "skin": 0.6
+        }
+      }
+    }
+  },
+  "guest": {
+    "body": "npcD:st98_4",
+    "portrait": "portD:st98_4",
+    "cloth": [
+      38,
+      60
+    ]
+  }
+}

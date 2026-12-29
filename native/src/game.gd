@@ -1,0 +1,1194 @@
+extends Node
+const Content = preload("res://src/content.gd")
+const Profile = preload("res://src/profile.gd")
+const WorldView = preload("res://src/world_view.gd")
+const UI = preload("res://src/interface.gd")
+const Living = preload("res://src/living.gd")
+const Journey = preload("res://src/journey.gd")
+const Family = preload("res://src/family.gd")
+const CARE = [
+	["Tu compañero tiene sed. ¿Qué haces?","Your companion is thirsty. What do you do?","Le doy agua fresca.","Le doy una manta.","Le cierro la puerta."],
+	["Hace mucho calor. Busca un lugar a la sombra.","It's very hot. Find shade.","Voy a la sombra.","Me quedo al sol.","Enciendo la estufa."],
+	["El plato está vacío. Es hora de comer.","The bowl is empty. Time to eat.","Le sirvo comida.","Guardo la correa.","Abro el libro."],
+	["Hay barro en sus patas. ¿Qué necesitas?","There's mud on its paws. What do you need?","Un paño limpio.","Una moneda.","Una cuchara."],
+	["Tu compañero está cansado. Deja que descanse.","Your companion is tired. Let it rest.","Lo dejo descansar.","Lo hago correr.","Lo despierto."],
+	["Se acerca una tormenta. Busca refugio.","A storm is coming. Find shelter.","Entro a un lugar cubierto.","Salgo bajo la lluvia.","Espero en el agua."],
+	["La veterinaria pide una cita para mañana.","The vet asks for an appointment tomorrow.","¿A qué hora podemos venir?","¿Dónde está el café?","¿Cuánto cuesta la camisa?"],
+	["Tu compañero tiene miedo del ruido.","Your companion is afraid of the noise.","Tranquilo, estoy aquí.","¡Corre más rápido!","¡Vete de aquí!"],
+	["Es tarde. Regresen juntos a casa.","It's late. Go home together.","Volvemos a casa.","Salimos del barrio.","Nos quedamos en la calle."],
+	["Busca un recipiente para el agua.","Find a container for water.","Busco un tazón.","Busco un sombrero.","Busco una lámpara."],
+	["Alguien te ofrece ayuda. Responde con cortesía.","Someone offers to help. Reply politely.","Muchas gracias por tu ayuda.","No me importa.","Déjame en paz."],
+	["Tu compañero está enfermo. ¿A quién llamas?","Your companion is ill. Who do you call?","A la veterinaria.","Al panadero.","Al carpintero."],
+	["Lleva a tu compañero por el camino seguro.","Take your companion along the safe path.","Vamos por el sendero.","Cruzamos sin mirar.","Nos metemos en el tráfico."],
+	["Un vecino pregunta cómo se llama tu compañero.","A neighbor asks what your companion is named.","Le digo su nombre.","Le digo la hora.","Le doy la dirección."],
+	["Antes de salir, revisa la puerta.","Before leaving, check the door.","Compruebo la puerta.","Compro una flor.","Sirvo café."],
+	["La veterinaria dice que necesita un lugar limpio.","The vet says your companion needs a clean place.","Limpio su espacio.","Dejo la basura allí.","Derramo agua en el suelo."],
+	["El refugio está demasiado frío.","The shelter is too cold.","Busco un sitio más cálido.","Abro todas las ventanas.","Pongo hielo en el suelo."],
+	["Ya ha comido, bebido y descansado.","They have eaten, drunk and rested.","Todo está bien.","No tiene agua.","Todavía no ha comido."]]
+const GOODS = {"tinto":"Tinto","leche":"Leche","azucar":"Azúcar","arepa":"Arepa","agua":"Agua","pan":"Pan","papel":"Papel","cuerda":"Cuerda","vela":"Vela"}
+const GOODS_EN = {"tinto":"Black coffee","leche":"Milk","azucar":"Sugar","arepa":"Corn cake","agua":"Water","pan":"Bread","papel":"Paper","cuerda":"Cord","vela":"Candle"}
+const CAT = ["fits","pets","gear","home","business"]
+const CAT_LABEL = ["Vestuario","Compañeros","Equipo","Mi casa","Inversiones"]
+var content
+var living
+var journey
+var family
+var last_answer_clean=false
+var settings_back="world"
+var leave_ask=0.0
+var tts_voice=""
+var profile
+var ambience: AudioStreamPlayer
+var motion_grace=0.0
+var route_wait=0.0
+var trigger_latch={}
+var map: Array
+var builds: Array
+var npcs: Array
+var view
+var ui
+var pos=Vector2(17,21)
+var pet_pos=Vector2(17,22)
+var room_id=""
+var room_data: Dictionary={}
+var return_pos=Vector2(17,21)
+var facing=1
+var moving=false
+var walk_phase=0.0
+var mode="world"
+var selected=0
+var dialog: Dictionary={}
+var dialog_callback: Callable
+var context: Dictionary={}
+var target: Dictionary={}
+var route_on=true
+var route: Array=[]
+var route_cell=Vector2i(-99,-99)
+var lantern_pos=Vector2i(8,13)
+var daily_spots: Array=[]
+var job: Dictionary={}
+var combat: Dictionary={}
+var care: Dictionary={}
+var review: Dictionary={}
+var category=0
+var shop_focus=0
+var shop_detail=false
+var shop_confirm=""
+var toast_text=""
+var toast_timer=0.0
+var cooldown=0.0
+var save_timer=0.0
+var voice: AudioStreamPlayer
+var music: AudioStreamPlayer
+var fx: AudioStreamPlayer
+var voice_end=-1.0
+var cached_voice_file=""
+var cached_voice:AudioStreamMP3
+var last_voice=""
+var music_name=""
+var focus_paused=false
+var gamepad_id=-1
+var test_mode=false
+var notice_timer=0.0
+var input_delay=0.0
+var npc_clock=0.0
+var stick_last=""
+var stick_repeat=0.0
+var npc_visual: Dictionary={}
+var npc_origin: Dictionary={}
+
+func _ready():
+	var args_at_start=OS.get_cmdline_user_args()
+	var visual_test="--visual-qa" in args_at_start
+	test_mode="--self-test" in args_at_start or visual_test
+	content=Content.new()
+	profile=Profile.new(content,test_mode)
+	if content.errors.size()>0 or content.world.is_empty():
+		push_error("Missing content: "+str(content.errors))
+		get_tree().quit(1)
+		return
+	add_inputs()
+	map=content.world.MAP.duplicate(true)
+	builds=content.world.BUILD.duplicate(true)
+	npcs=content.world.NPCS.duplicate(true)
+	for n in npcs:
+		npc_origin[n.id]=Vector2i(n.x,n.y);npc_visual[n.id]=Vector2(n.x,n.y)
+	add_home()
+	living=Living.new(self);living.build_world();journey=Journey.new(self);family=Family.new(self)
+	daily_spots=[{"id":"farol_1","p":Vector2i(8,13)},{"id":"farol_2","p":Vector2i(24,14)},{"id":"farol_3","p":Vector2i(30,21)}]
+	Engine.max_fps=int(profile.d.settings.get("fps",60))
+	# Explicitly keep the initial interaction within reach.
+	pos=Vector2(profile.d.x,profile.d.y)
+	if blocked(Vector2i(pos.round()),""): pos=Vector2(17,21)
+	pet_pos=pos+Vector2(0,1)
+	voice=AudioStreamPlayer.new(); voice.volume_db=-3; add_child(voice)
+	music=AudioStreamPlayer.new(); music.volume_db=-18; add_child(music)
+	fx=AudioStreamPlayer.new(); fx.volume_db=-9; add_child(fx)
+	ambience=AudioStreamPlayer.new();ambience.volume_db=-18;add_child(ambience)
+	voice.finished.connect(func(): voice_end=-1.0; if_music_volume())
+	music.finished.connect(func(): if not music_name.is_empty(): music.play())
+	ambience.finished.connect(func(): if ambience.stream!=null:ambience.play())
+	if not test_mode:
+		var args=OS.get_cmdline_user_args()
+		var idx=args.find("--import-save")
+		if idx>=0 and idx+1<args.size():
+			if not profile.import_legacy(args[idx+1]): announce("No se pudo importar la partida.",3)
+			pos=Vector2(profile.d.x,profile.d.y)
+	view=WorldView.new(); add_child(view); view.set_up(self)
+	ui=UI.new(); ui.game=self
+	var layer=CanvasLayer.new();layer.layer=10;add_child(layer);layer.add_child(ui)
+	# Resume an in-progress job if the save contains a valid checkpoint.
+	if not profile.d.activity.is_empty():
+		var saved=profile.d.activity.duplicate(true)
+		if saved.get("kind","") in ["cafe","market"]:
+			job=saved
+			if str(job.get("ticket","")).is_empty():job.ticket=profile.memory.begin(profile.d)
+			if profile.d.english:
+				job.help=true;job.full_help=true;job.assisted=true
+			enter_room("orderly" if saved.kind=="cafe" else "bx",true)
+			if not saved.get("story", false) and int(profile.d.daily.get(saved.kind,0))>=profile.d.day:
+				job={};profile.d.activity={}
+	# Normal launch is at a safe exterior position; no stranded activity UI.
+	refresh_route()
+	play_music("town")
+	if profile.d.chapter==0: announce("¡Bienvenido al barrio! Habla con Emily.",5)
+	if visual_test:call_deferred("run_visual_qa")
+	elif test_mode: call_deferred("run_self_test")
+	elif profile.d.activity.is_empty():mode="title";selected=0
+
+func add_inputs():
+	var keys={"hz_left":[KEY_A,KEY_LEFT],"hz_right":[KEY_D,KEY_RIGHT],"hz_up":[KEY_W,KEY_UP],"hz_down":[KEY_S,KEY_DOWN],"hz_a":[KEY_E,KEY_ENTER,KEY_SPACE],"hz_b":[KEY_ESCAPE,KEY_BACKSPACE],"hz_x":[KEY_X],"hz_y":[KEY_Y,KEY_TAB],"hz_lb":[KEY_Q],"hz_rb":[KEY_SHIFT],"hz_menu":[KEY_F1],"hz_prev":[KEY_Z],"hz_next":[KEY_C]}
+	var buttons={"hz_a":JOY_BUTTON_A,"hz_b":JOY_BUTTON_B,"hz_x":JOY_BUTTON_X,"hz_y":JOY_BUTTON_Y,"hz_lb":JOY_BUTTON_LEFT_SHOULDER,"hz_rb":JOY_BUTTON_RIGHT_SHOULDER,"hz_menu":JOY_BUTTON_START,"hz_up":JOY_BUTTON_DPAD_UP,"hz_down":JOY_BUTTON_DPAD_DOWN,"hz_left":JOY_BUTTON_DPAD_LEFT,"hz_right":JOY_BUTTON_DPAD_RIGHT}
+	for action in keys:
+		if not InputMap.has_action(action): InputMap.add_action(action,0.23)
+		for key in keys[action]:
+			var e=InputEventKey.new();e.physical_keycode=key;InputMap.action_add_event(action,e)
+		if buttons.has(action):
+			var e=InputEventJoypadButton.new();e.button_index=buttons[action];InputMap.action_add_event(action,e)
+	for spec in [["hz_left",JOY_AXIS_LEFT_X,-1.0],["hz_right",JOY_AXIS_LEFT_X,1.0],["hz_up",JOY_AXIS_LEFT_Y,-1.0],["hz_down",JOY_AXIS_LEFT_Y,1.0],["hz_prev",JOY_AXIS_TRIGGER_LEFT,1.0],["hz_next",JOY_AXIS_TRIGGER_RIGHT,1.0]]:
+		var e=InputEventJoypadMotion.new();e.axis=spec[1];e.axis_value=spec[2];InputMap.action_add_event(spec[0],e)
+
+func add_home():
+	for b in [{"id":"casa_hogar","n":"Mi casa","x":20,"y":32,"w":5,"h":4,"dx":22,"dy":32,"door":"top"},{"id":"casa_muelle","n":"El muelle","x":5,"y":35,"w":5,"h":4,"dx":7,"dy":35,"door":"top"}]:
+		builds.append(b)
+		for y in range(b.y,b.y+b.h):
+			for x in range(b.x,b.x+b.w): map[y][x]="B"
+		map[b.dy][b.dx]="D"
+
+func blocked(p: Vector2i, room: String="__current") -> bool:
+	if room=="__current": room=room_id
+	if room.is_empty():
+		if p.y<0 or p.y>=map.size() or p.x<0 or p.x>=map[0].size(): return true
+		if living!=null and living.locked(p):return true
+		if map[p.y][p.x] in ["#","B","W","~"]: return true
+		for n in npcs:
+			if int(n.x)==p.x and int(n.y)==p.y: return true
+		return false
+	if p.x<0 or p.y<0 or p.x>=int(room_data.w) or p.y>=int(room_data.h): return true
+	if room_data.get("style","")=="sand" and p.y>=int(room_data.h)-2: return true
+	for o in room_data.objects:
+		if not o.get("pass",false) and p.x>=int(o.x) and p.x<int(o.x)+int(o.get("w",1)) and p.y>=int(o.y) and p.y<int(o.y)+int(o.get("h",1)): return true
+	for a in room_data.actors:
+		if p==Vector2i(int(a.x),int(a.y)): return true
+	return false
+
+func _physics_process(delta):
+	if content==null or view==null: return
+	if mode!="world" or focus_paused or motion_grace>0:
+		moving=false
+		return
+	var input=Input.get_vector("hz_left","hz_right","hz_up","hz_down")
+	if input.length()<.15:
+		moving=false
+		return
+	var speed=234.0*(1+profile.bonus("speed"))
+	if Input.is_action_pressed("hz_rb"): speed*=1.53
+	var d=Vector2(input.x/80+input.y/40,-input.x/80+input.y/40)*speed*delta
+	move_grid(d)
+
+func move_grid(delta: Vector2):
+	var before=pos
+	var a=Vector2(pos.x+delta.x,pos.y)
+	if not blocked(Vector2i(a.round())): pos.x=a.x
+	a=Vector2(pos.x,pos.y+delta.y)
+	if not blocked(Vector2i(a.round())): pos.y=a.y
+	var travelled=pos-before
+	moving=travelled.length()>0.0001
+	if moving:
+		if absf(travelled.x)>absf(travelled.y): facing=0 if travelled.x>0 else 3
+		else: facing=1 if travelled.y>0 else 2
+		walk_phase+=travelled.length()*3.4
+		# Follow the last legal tile without blocking the player.
+		if pet_pos.distance_to(pos)>1.05:
+			var next=pet_pos.lerp(before,minf(1,travelled.length()*1.9))
+			if not blocked(Vector2i(next.round())): pet_pos=next
+			elif before.distance_to(pet_pos)>2.2: pet_pos=before
+		if pet_pos.distance_to(pos)>4: pet_pos=before
+		var cell=Vector2i(pos.round())
+		if cell!=route_cell:
+			route_cell=cell
+			var at=route.find(cell)
+			if at>=0:route=route.slice(at+1)
+			elif route_wait<=0:refresh_route();route_wait=.35
+	context=nearest()
+
+func _process(delta):
+	if ui==null: return
+	if not combat.is_empty():combat.impact=maxf(0,float(combat.get("impact",0))-delta)
+	toast_timer=maxf(0,toast_timer-delta)
+	cooldown=maxf(0,cooldown-delta)
+	input_delay=maxf(0,input_delay-delta)
+	notice_timer=maxf(0,notice_timer-delta)
+	leave_ask=maxf(0,leave_ask-delta)
+	motion_grace=maxf(0,motion_grace-delta);route_wait=maxf(0,route_wait-delta)
+	if voice.playing and voice_end>=0 and voice.get_playback_position()>=voice_end:
+		voice.stop();voice_end=-1; if_music_volume()
+	if mode=="world" and not focus_paused:
+		living.update(delta);update_neighbors(delta)
+		context=nearest()
+		update_ambience()
+		save_timer+=delta
+		if save_timer>=12.0:
+			save_timer=0
+			checkpoint()
+	if mode!="world" and not focus_paused:
+		var direction=""
+		for id in Input.get_connected_joypads():
+			var stick=Vector2(Input.get_joy_axis(id,JOY_AXIS_LEFT_X),Input.get_joy_axis(id,JOY_AXIS_LEFT_Y))
+			if stick.length()>.65:
+				direction=("hz_right" if stick.x>0 else "hz_left") if absf(stick.x)>absf(stick.y) else ("hz_down" if stick.y>0 else "hz_up")
+				break
+		stick_repeat=maxf(0,stick_repeat-delta)
+		if direction!="" and (direction!=stick_last or stick_repeat<=0):
+			handle(direction);stick_repeat=.35 if direction!=stick_last else .16
+		stick_last=direction
+	else:stick_last="";stick_repeat=0
+	if mode!="world" and ambience!=null and ambience.playing:ambience.stop()
+	if view!=null:view.visible=mode!="title"
+	ui.queue_redraw()
+
+func update_neighbors(delta: float):
+	if not room_id.is_empty() or profile.d.reduce_motion or test_mode:return
+	npc_clock+=delta
+	for n in npcs:
+		var dest=Vector2(n.x,n.y)
+		npc_visual[n.id]=Vector2(npc_visual.get(n.id,dest)).lerp(dest,minf(1.0,delta*7))
+	if npc_clock<2.5:return
+	npc_clock=0.0
+	var start=int(Time.get_ticks_msec()/2500)%npcs.size()
+	for z in range(3):
+		var n=npcs[(start+z)%npcs.size()]
+		var from=Vector2i(n.x,n.y)
+		if Vector2(from).distance_to(pos)<3.0:continue
+		var home=Vector2i(npc_origin[n.id])
+		var dirs=[Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1)]
+		var hour=int(profile.d.minute)/60
+		var roles=profile.memory.data.roles.get(n.id,[])
+		var schedule=0 if hour<7 else (1 if hour<12 else (2 if hour<18 else 3))
+		var bias=1 if "food" in roles else (2 if "trail" in roles else (3 if "care" in roles else 0))
+		var slot=posmod(schedule+bias+absi(hash(n.id)),4)
+		var goal=home+dirs[slot]*2
+		dirs.sort_custom(func(a,b):return (from+a-goal).length_squared()<(from+b-goal).length_squared())
+		for dir in dirs:
+			var candidate=from+dir
+			if (candidate-home).length()>2.0 or blocked(candidate,"") or Vector2(candidate).distance_to(pos)<2:continue
+			if (candidate-goal).length_squared()>(from-goal).length_squared():continue
+			n.x=candidate.x;n.y=candidate.y
+			break
+	refresh_route()
+
+func _notification(what):
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and profile!=null and not test_mode:
+		focus_paused=true;checkpoint()
+		if voice:voice.stream_paused=true
+		if music:music.stream_paused=true
+		if ambience:ambience.stream_paused=true
+	if what==NOTIFICATION_APPLICATION_FOCUS_IN and profile!=null:
+		input_delay=.15;motion_grace=.25;trigger_latch.clear()
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and profile!=null:
+		checkpoint()
+
+func checkpoint():
+	if room_id.is_empty():
+		profile.d.x=pos.x;profile.d.y=pos.y
+	else:
+		profile.d.x=return_pos.x;profile.d.y=return_pos.y
+	profile.d.room=""
+	profile.d.activity=job.duplicate(true)
+	if not profile.save(): announce(profile.error,3)
+
+func _input(event):
+	if ui==null:return
+	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
+		var key=str(event.device)+":"+str(event.axis)
+		if event.axis_value<.35:trigger_latch[key]=false
+		elif event.axis_value>.65 and not trigger_latch.get(key,false):
+			trigger_latch[key]=true
+			handle("hz_prev" if event.axis==JOY_AXIS_TRIGGER_LEFT else "hz_next")
+		return
+	if not event.is_pressed() or event.is_echo(): return
+	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
+	if event is InputEventJoypadButton: gamepad_id=event.device
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		ui.click(event.position)
+		return
+	for a in ["hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
+		if event.is_action_pressed(a):
+			if mode=="world" and a in ["hz_up","hz_down","hz_left","hz_right"]: return
+			handle(a)
+			get_viewport().set_input_as_handled()
+			return
+
+func handle(a: String):
+	if focus_paused:
+		focus_paused=false
+		if voice:voice.stream_paused=false
+		if music:music.stream_paused=false
+		if ambience:ambience.stream_paused=false
+		input_delay=.12
+		return
+	if input_delay>0: return
+	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
+	if a=="hz_lb":
+		if mode=="construct" and not journey.puzzle.get("help",false):return
+		if not last_voice.is_empty(): speak(last_voice)
+		return
+	if a=="hz_menu":
+		if mode in ["world","title"]: open_settings()
+		elif mode=="settings": close_settings()
+		elif mode=="combat" and not combat.finished: pause_battle(not combat.get("paused",false))
+		return
+	match mode:
+		"title":
+			if a=="hz_up" or a=="hz_down":selected=posmod(selected+(1 if a=="hz_down" else -1),3)
+			elif a=="hz_a":
+				if selected==0:close_overlay();motion_grace=.3
+				elif selected==1:open_settings()
+				else:checkpoint();get_tree().quit()
+		"map":
+			if a in ["hz_b","hz_prev"]:close_overlay()
+			elif a=="hz_a":route_on=true;close_overlay();refresh_route()
+		"construct":journey.input(a)
+		"family":family.input(a)
+		"restart":
+			if a=="hz_b":mode="settings";selected=8
+			elif a in ["hz_up","hz_down"]:selected=1-selected
+			elif a=="hz_a":
+				if selected==0:mode="settings";selected=8
+				else:restart_progress()
+		"expedition":
+			if a in ["hz_b","hz_next"]:close_overlay()
+			elif a in ["hz_up","hz_down"]:
+				var count=journey.routes.size() if journey.active().is_empty() else 3
+				selected=posmod(selected+(1 if a=="hz_down" else -1),count)
+			elif a=="hz_a":journey.menu_action(selected)
+		"contracts":
+			if a=="hz_b":close_overlay()
+			elif a in ["hz_up","hz_down"]:selected=posmod(selected+(1 if a=="hz_down" else -1),3)
+			elif a=="hz_a":living.contract_action(selected)
+		"skills":
+			if a=="hz_b":close_overlay()
+			elif a in ["hz_up","hz_down"]:selected=posmod(selected+(1 if a=="hz_down" else -1),3)
+			elif a=="hz_a":
+				if not living.train(selected):announce("No hay puntos disponibles o nivel máximo.")
+		"farm":
+			if a=="hz_b":close_overlay()
+			elif a in ["hz_up","hz_down"] and not living.menu.options.is_empty():selected=posmod(selected+(1 if a=="hz_down" else -1),living.menu.options.size())
+			elif a=="hz_a":living.farm_action(selected)
+		"world":
+			if a=="hz_a": interact()
+			elif a=="hz_prev":mode="map";selected=0
+			elif a=="hz_next":
+				if not journey.active().is_empty():journey.open()
+				else:living.open_contracts()
+			elif a=="hz_x":
+				route_on=not route_on;refresh_route()
+				announce("Ruta visible" if route_on else "Ruta oculta",1.4)
+			elif a=="hz_y":
+				if not job.is_empty():
+					if job.help and not job.get("full_help",false):job.full_help=true
+					else:job.help=not job.help;job.full_help=job.help
+					job.assisted=job.assisted or job.help;checkpoint()
+				else:open_journal()
+			elif a=="hz_b":
+				if not room_id.is_empty():
+					if not job.is_empty() and not job.get("tray",[]).is_empty():
+						job.tray.pop_back();checkpoint();announce("Quitaste el último ingrediente",1.5)
+					else: ask_leave()
+				else: open_settings()
+		"dialog":
+			if a=="hz_up": selected=posmod(selected-1,dialog.choices.size())
+			elif a=="hz_down": selected=posmod(selected+1,dialog.choices.size())
+			elif a=="hz_y":
+				dialog.help=true;dialog.full_help=true
+				if dialog.has("contract_reminder") and not profile.d.contract.is_empty():profile.d.contract.assisted=true;checkpoint()
+			elif a=="hz_a": choose_dialog(selected)
+			elif a=="hz_b": close_overlay()
+		"journal":
+			if a in ["hz_b","hz_y"]: close_overlay()
+			elif a=="hz_a":
+				match selected:
+					0: close_overlay();route_on=true;refresh_route()
+					1: open_shop()
+					2: start_care()
+					3: open_review()
+					4:mode="skills";selected=0
+					5:living.open_contracts()
+					6:mode="map";selected=0
+					7:open_settings()
+					8:journey.open()
+					9:journey.open_practice()
+					10:family.open()
+			elif a=="hz_down": selected=posmod(selected+1,11)
+			elif a=="hz_up": selected=posmod(selected-1,11)
+		"shop": shop_input(a)
+		"combat": battle_input(a)
+		"care":
+			if a=="hz_b": close_overlay()
+			elif a=="hz_up": selected=posmod(selected-1,3)
+			elif a=="hz_down": selected=posmod(selected+1,3)
+			elif a=="hz_y": care.help=true;care.full_help=true
+			elif a=="hz_a": care_answer(selected)
+		"review":
+			if a=="hz_b": close_overlay()
+			elif a=="hz_up": selected=posmod(selected-1,3)
+			elif a=="hz_down": selected=posmod(selected+1,3)
+			elif a=="hz_y": review.help=true;review.full_help=true;review.listen_only=false
+			elif a=="hz_a": review_answer(selected)
+		"settings":
+			if a=="hz_up": selected=posmod(selected-1,10)
+			elif a=="hz_down": selected=posmod(selected+1,10)
+			elif a=="hz_b": close_settings()
+			elif a=="hz_a": setting(selected)
+		"fish":
+			if a=="hz_b": close_overlay()
+			elif a=="hz_a": fish_cast()
+
+func close_overlay():
+	mode="world";selected=0;dialog={};dialog_callback=Callable();input_delay=.12;motion_grace=.18
+	if ui: ui.queue_redraw()
+
+func announce(text: String,seconds: float=2.5):
+	toast_text=text;toast_timer=seconds
+
+func reward(cash: int,xp: int):
+	profile.d.cash+=cash;profile.d.xp+=xp
+	announce("+%d pesos   +%d EXP"%[cash,xp],2.5)
+	sound("cash")
+	pulse(.25,.4,.08)
+
+func progress(cash=0,xp=0):
+	profile.d.chapter=mini(9,profile.d.chapter+1)
+	if cash>0 or xp>0: reward(cash,xp)
+	checkpoint();refresh_route()
+
+func open_dialog(id: String,line: String,en: String,choices: Array,correct: int,cb: Callable,key: String=""):
+	mode="dialog";selected=0
+	var opts=choices.duplicate();var answer=correct
+	if correct>=0 and correct<opts.size() and opts.size()>1:
+		var wanted=opts[correct];opts.shuffle();answer=opts.find(wanted)
+	var aid=profile.d.english or (profile.memory.scaffold(profile.d,key) if answer>=0 else profile.d.immersion)
+	dialog={"who":id,"line":line,"en":en,"choices":opts,"correct":answer,"key":key,"help":aid,"full_help":profile.d.english,"wrong":false,"ticket":profile.memory.begin(profile.d) if answer>=0 else ""}
+	if answer<0 and not key.is_empty():profile.memory.expose(profile.d,key,"dialogue")
+	dialog_callback=cb;input_delay=.1
+	speak(line)
+
+func choose_dialog(index: int):
+	if mode!="dialog" or index<0 or index>=dialog.choices.size(): return
+	if dialog.correct>=0 and index!=dialog.correct:
+		if not dialog.key.is_empty():profile.remember(dialog.key,false,dialog.help,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
+		dialog.wrong=true
+		announce(memory_feedback(dialog.key,"Casi. Escucha otra vez."),2.5);sound("no");pulse(.12,0,.06);checkpoint()
+		return
+	var cb=dialog_callback
+	var contract_offer=dialog.get("contract_offer","")
+	last_answer_clean=not dialog.help and not dialog.wrong
+	var role_menu=dialog.get("role_menu","");var who=dialog.who;var reminder=dialog.get("contract_reminder",false)
+	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
+	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,dialog.help or dialog.wrong,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
+	close_overlay();sound("ok");pulse(.13,.35,.06)
+	if cb.is_valid():cb.call()
+	if (not contract_offer.is_empty() or reminder) and index==1:living.greet(who)
+	elif not role_menu.is_empty():
+		if index==1:living.greet(who)
+		elif index==0:
+			match role_menu:
+				"cafe":start_cafe(false)
+				"market":start_market(false)
+				"battle":start_battle(false)
+				"kennel":open_shop(1)
+				"heal":profile.d.hp=max_health();announce("¡Que te mejores!")
+	checkpoint()
+
+func role_dialog(id:String,line:String,en:String,service:String,key:String):
+	open_dialog(id,line,en,[service,"Conversar","Hasta luego."],-1,Callable())
+	dialog.role_menu=key
+func talk(id: String):
+	if not job.is_empty() and id in ["marsh","vega"]:
+		speak(current_order().line);announce("Reúne los ingredientes y vuelve al mostrador.")
+		return
+	var ch=profile.d.chapter
+	if id=="boone" and ch==0:
+		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["¡Claro! Vamos a ayudar.","No sé dónde está el mar.","Quiero dormir todo el día."],0,func():progress(15,20),"invite")
+	elif id=="marsh" and ch>=1:
+		if ch>=2 and int(profile.d.daily.get("cafe",0))==profile.d.day:
+			living.greet(id)
+		elif ch>=2:role_dialog(id,"Si me ayuda detrás del mostrador, le guardo algo recién hecho.","If you help me behind the counter, I'll save you something fresh.","Preparar pedidos","cafe")
+		else:
+			open_dialog(id,"¡A la orden, mijo! Hoy tengo la cafetería llena y dos manos no me alcanzan.","At your service, dear! The café is full today and two hands aren't enough.",["Yo le ayudo. ¿Qué quieren los clientes?","Entonces vuelvo cuando haya clientes.","Qué bueno que hoy no hay trabajo."],0,func():start_cafe(ch==1),"cafe_offer")
+	elif id=="vet" and ch==2:
+		open_dialog(id,"Encontré una cuerda rota. El farol cayó cerca de la plaza, entre la cafetería y la Casa de la Cultura. ¿Lo buscas?","I found a broken rope. The lantern fell near the square, between the café and the Casa de la Cultura. Will you look for it?",["Voy a buscar el farol.","Voy a buscar la cuerda en el taller.","Voy a comprar un farol nuevo."],0,func():progress(12,15),"lantern_clue")
+	elif id=="vega" and ch>=4:
+		if ch>=5 and int(profile.d.daily.get("market",0))==profile.d.day:
+			living.greet(id)
+		elif ch>=5:role_dialog(id,"Hoy conseguí unas ofertas buenísimas en el mercado.","I got some great deals at the market today.","Preparar encargo","market")
+		else:
+			open_dialog(id,"¿Qué buscas en el mercado hoy?","What are you looking for at the market today?",["Papel, cuerda y una vela para el farol.","Pan, queso y un tinto para llevar.","Nada, solo vine a saludar."],0,func():start_market(ch==4),"market_offer")
+	elif ch==5 and id in ["rivera","bell"]:
+		if profile.d.clues.has(id):
+			living.greet(id)
+			return
+		var lines={"rivera":["El viento estaba fuerte. Encontré una vela apagada detrás de la iglesia. Camilo estaba ayudando a recoger las mesas.","The wind was strong. I found an unlit candle behind the church. Camilo was helping put away the tables.",["Había mucho viento y Camilo estaba ayudando.","No había viento y Camilo estaba dormido.","Camilo apagó la vela detrás de la iglesia."]],"bell":["Camilo vino a traerme pan antes de que se cayera el farol. No creo que haya sido él. Vi las ramas moverse muchísimo.","Camilo came to bring me bread before the lantern fell. I don't think it was him. I saw the branches moving a lot.",["Camilo no fue. El viento movía las ramas.","Camilo tumbó el farol con una rama.","Camilo llegó después de que cayó el farol."]]}
+		var l=lines[id]
+		open_dialog(id,l[0],l[1],l[2],0,func():
+			if not profile.d.clues.has(id):
+				profile.d.clues.append(id);reward(8,10)
+				if profile.d.clues.size()>=3:progress(12,20)
+			,"witness_"+id)
+	elif id=="ruiz" and ch==6:
+		open_dialog(id,"Ya escuchamos a todos. A veces acusamos a alguien antes de escuchar. ¿Qué cree usted que pasó con el farol?","We have heard everyone. Sometimes we accuse someone before listening. What do you think happened to the lantern?",["El viento rompió la cuerda. Camilo estaba ayudando.","Camilo soltó los nudos de la cuerda.","Alguien se llevó el farol para su casa."],0,func():progress(15,20),"padre")
+	elif id=="rivera" and (ch==7 or ch>=9):
+		if ch>=9 and int(profile.d.daily.get("battle",0))==profile.d.day:
+			living.greet(id)
+		elif ch>=9:role_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.","Practicar combate","battle")
+		else:
+			open_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.",["Vamos juntos. Yo te acompaño.","Qué bueno que el monte está tranquilo.","Entonces hoy vamos a la playa."],0,func():start_battle(ch==7),"guardian")
+	elif id=="boone" and ch==8:
+		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,func():progress(80,70);announce("¡La Noche de los Faroles! El barrio es tuyo.",5),"finale")
+	elif id=="kennel":
+		role_dialog(id,"¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.","Hi! These little animals need a companion, and you look like a good person.","Ver compañeros","kennel")
+	elif id=="hayes":
+		role_dialog(id,"Cuídese mucho. Tome bastante agua con este calor.","Take good care of yourself. Drink plenty of water in this heat.","Descansar / curar","heal")
+	else:
+		if not living.talk(id):living.greet(id)
+
+func near_point(p: Vector2,range_dist: float=1.65) -> bool:
+	return pos.distance_to(p)<=range_dist
+
+func nearest() -> Dictionary:
+	var candidates=[]
+	if room_id.is_empty():
+		for n in npcs:
+			candidates.append({"kind":"npc","id":n.id,"name":n.n,"p":Vector2(n.x,n.y)})
+		for b in builds:
+			if content.rooms.has(b.id) or b.id in ["fin","spire"]:
+				candidates.append({"kind":"enter","id":b.id,"name":b.n,"p":Vector2(b.dx,b.dy)})
+		if profile.d.chapter==3:
+			candidates.append({"kind":"lantern","id":"story","name":"Farol perdido","p":Vector2(lantern_pos)})
+		if profile.d.chapter>=9:
+			for f in daily_spots:
+				if not profile.d.daily.get("hunt_found",[]).has(f.id):
+					candidates.append({"kind":"lantern","id":f.id,"name":"Farol del barrio","p":Vector2(f.p)})
+		candidates.append_array(living.world_candidates())
+		for chest in content.world.CHESTS:
+			if not profile.d.chests.has(str(chest.id)):
+				candidates.append({"kind":"chest","id":str(chest.id),"name":"Cofre","p":Vector2(chest.x,chest.y)})
+	else:
+		for a in room_data.actors:
+			var n=npcs.filter(func(v):return v.id==a.id)
+			candidates.append({"kind":"npc","id":a.id,"name":n[0].n if not n.is_empty() else str(a.id),"p":Vector2(a.x,a.y)})
+		for o in room_data.objects:
+			if not str(o.get("action","")).is_empty():
+				var q=Vector2(clampf(pos.x,float(o.x),float(o.x)+float(o.get("w",1))-1),clampf(pos.y,float(o.y),float(o.y)+float(o.get("h",1))-1))
+				candidates.append({"kind":"object","id":o.action,"name":o.name,"p":q})
+	var best={}
+	var dist=1.7
+	for cand in candidates:
+		var dd=pos.distance_to(cand.p)
+		if dd<dist:
+			best=cand;dist=dd
+	return best
+
+func interact():
+	if mode!="world": return
+	var n=nearest()
+	if n.is_empty():
+		announce("Acércate a una persona o a un lugar.",1.5)
+		return
+	match n.kind:
+		"npc": talk(n.id)
+		"gate":announce("Esta región se abre al avanzar la historia.",2.8)
+		"site":
+			living.discover(n.id)
+			journey.visit(n.id)
+		"encounter":start_battle(false,n.id)
+		"trial":start_battle(false,n.id,true)
+		"enter":
+			if n.id=="fin": announce("La Plaza · Noche de los Faroles",2)
+			elif n.id=="spire": start_battle(profile.d.chapter==7) if profile.d.chapter>=7 else announce("Andrés te guiará cuando estés listo.")
+			else: enter_room(n.id)
+		"lantern":
+			if n.id=="story" and profile.d.chapter==3:profile.memory.expose(profile.d,"story_farol","exploration");progress(22,20)
+			elif profile.d.chapter>=9:
+				var found=profile.d.daily.get("hunt_found",[])
+				if not found.has(n.id):
+					found.append(n.id);profile.d.daily.hunt_found=found;reward(8,5)
+					if found.size()==daily_spots.size():reward(18,15)
+					checkpoint()
+		"chest":
+			if not profile.d.chests.has(n.id):
+				profile.d.chests.append(n.id);reward(12,6);checkpoint()
+		"object": room_action(n.id)
+
+func target_location() -> Vector2:
+	if not room_id.is_empty():
+		return Vector2(-999,-999)
+	if not profile.d.contract.is_empty():return living.route_goal()
+	if journey!=null and not journey.active().is_empty():return journey.goal()
+	if profile.d.chapter==3: return Vector2(lantern_pos)
+	if profile.d.chapter==5:
+		for id in ["rivera","bell"]:
+			if not profile.d.clues.has(id):
+				return npc_position(id)
+		return Vector2(-999,-999)
+	if profile.d.chapter<9:
+		var q=content.campaign.QUESTS_V[profile.d.chapter]
+		if q.has("npc"):return npc_position(q.npc)
+	return Vector2(-999,-999)
+
+func npc_position(id: String) -> Vector2:
+	for n in npcs:
+		if n.id==id:return Vector2(n.x,n.y)
+	return Vector2(-999,-999)
+
+func objective() -> String:
+	if not job.is_empty():
+		return "Prepara el pedido" if job.kind=="cafe" else "Reúne los materiales"
+	if journey!=null and not journey.active().is_empty():return str(journey.active().name)+" · "+str(int(profile.d.expedition.step)+1)+"/3"
+	if not profile.d.contract.is_empty():return str(living.active_quest().get("title","Encargo"))+(" · Regresa" if profile.d.contract.get("found",false) else " · Busca")
+	if family!=null and family.only_call_left():return "Llama a Baye"
+	if profile.d.chapter<9:
+		return str(content.campaign.QUESTS_V[profile.d.chapter].task)
+	return "Explora el barrio · Encargos diarios"
+
+func objective_en() -> String:
+	if not job.is_empty():return "Prepare the order" if job.kind=="cafe" else "Gather the supplies"
+	if journey!=null and not journey.active().is_empty():return "Expedition · read the clue (RT)"
+	if not profile.d.contract.is_empty():return "Return to your neighbor" if profile.d.contract.get("found",false) else "Find the item using your journal"
+	if family!=null and family.only_call_left():return "Call Baye · Y opens the journal"
+	if profile.d.chapter<9:return str(content.campaign.QUESTS_V[profile.d.chapter].taskEn)
+	return "Explore the neighborhood"
+
+func pathfind(start: Vector2i,dest: Vector2i, room: String="") -> Array:
+	var queue=[start]
+	var prev={start:start}
+	var head=0
+	var goal=Vector2i(-999,-999)
+	while head<queue.size() and head<7000:
+		var at: Vector2i=queue[head];head+=1
+		if abs(at.x-dest.x)+abs(at.y-dest.y)<=1:
+			goal=at;break
+		for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
+			var p=at+d
+			if not prev.has(p) and not blocked(p,room):
+				prev[p]=at;queue.append(p)
+	if goal.x==-999:return []
+	var out=[]
+	while goal!=start:
+		out.push_front(goal);goal=prev[goal]
+	return out
+
+func refresh_route():
+	if not route_on or not room_id.is_empty():route=[];return
+	var target=target_location()
+	if target.x==-999:route=[];return
+	route=pathfind(Vector2i(pos.round()),Vector2i(target))
+
+func enter_room(id: String,task=false):
+	if not content.rooms.has(id):return
+	if room_id.is_empty():return_pos=pos
+	room_id=id;room_data=content.rooms[id].duplicate(true)
+	if task and id in ["orderly","bx"]:room_data=work_room(id)
+	if id=="casa_hogar":
+		add_furniture()
+	pos=Vector2(room_data.spawn.x,room_data.spawn.y)
+	if blocked(Vector2i(pos.round())):
+		for y in range(int(room_data.h)):
+			for x in range(int(room_data.w)):
+				if not blocked(Vector2i(x,y)):
+					pos=Vector2(x,y);break
+			if not blocked(Vector2i(pos.round())):break
+	pet_pos=pos+Vector2(-1,0)
+	if blocked(Vector2i(pet_pos.round())):pet_pos=pos
+	view.rebuild();route=[];mode="world";checkpoint();context=nearest()
+
+func ask_leave():
+	# Leaving drops the current order, so it takes a second press.
+	if job.is_empty() or leave_ask>0:
+		leave_ask=0;leave_room();return
+	leave_ask=3.0;announce("Vas a perder este pedido. Otra vez para salir.",3)
+
+func leave_room():
+	if room_id.is_empty():return
+	room_id="";room_data={};job={};profile.d.activity={}
+	pos=return_pos
+	if blocked(Vector2i(pos.round()),""):pos=Vector2(17,21)
+	pet_pos=pos+Vector2(0,1)
+	mode="world";view.rebuild();checkpoint();refresh_route()
+
+func work_room(id: String) -> Dictionary:
+	var r=content.rooms[id].duplicate(true)
+	r.actors=[]
+	r.objects=[{"type":"counter","x":2,"y":0,"w":5,"h":1,"name":"Servir pedido" if id=="orderly" else "Pagar materiales","action":"deliver"},{"type":"door","x":9,"y":7,"name":"Salir","action":"exit","pass":true},{"type":"rug","x":3,"y":3,"w":4,"h":2,"pass":true,"name":"","action":""}]
+	var goods=["tinto","leche","azucar","arepa","agua","pan"] if id=="orderly" else ["papel","cuerda","vela"]
+	var slots=[Vector2i(1,2),Vector2i(1,4),Vector2i(1,6),Vector2i(8,1),Vector2i(8,3),Vector2i(8,5)]
+	for i in range(goods.size()):
+		var key=goods[i];var p=slots[i]
+		r.objects.append({"type":"barrel" if key=="agua" else "table","x":p.x,"y":p.y,"w":1,"h":1,"name":GOODS[key],"action":"pick:"+key})
+	r.actors=[{"id":"marsh" if id=="orderly" else "vega","x":4,"y":1}]
+	r.spawn={"x":7,"y":6}
+	return r
+
+func add_furniture():
+	var options={"rug":{"type":"rug","x":3,"y":4,"w":3,"h":2,"pass":true,"action":"","name":"Tapete"},"library":{"type":"shelf","x":0,"y":2,"name":"Libros","action":"legacy"},"garden":{"type":"plant","x":9,"y":1,"name":"Cosecha","action":"harvest"},"kitchen":{"type":"shelf","x":5,"y":0,"name":"Cocina equipada","action":""},"suite":{"type":"lamp","x":8,"y":5,"name":"Lámpara","action":""},"readinglamp":{"type":"lamp","x":1,"y":5,"name":"Lámpara de lectura","action":""},"herbbed":{"type":"plant","x":1,"y":1,"name":"Hierbas","action":"harvest"},"workbench":{"type":"desk","x":7,"y":1,"name":"Banco de trabajo","action":""}}
+	for key in options:
+		if profile.d.owned.has(key):
+			var o=options[key]
+			room_data.objects=room_data.objects.filter(func(v):return not(v.type==o.type and v.x==o.x and v.y==o.y))
+			room_data.objects.append(o)
+
+func room_action(action: String):
+	if action.begins_with("plot:"):
+		living.plot_action(int(action.substr(5)));return
+	if action=="farm_sell":living.sell();return
+	if action=="farm_cook":living.cook();return
+	if action.begins_with("pick:"):
+		if job.is_empty():return
+		if job.tray.size()<6:
+			job.tray.append(action.substr(5));sound("ok");pulse(.11,.15,.03);checkpoint()
+			announce("+"+GOODS[action.substr(5)],1)
+		return
+	match action:
+		"deliver": deliver()
+		"exit": ask_leave()
+		"cafe": start_cafe(profile.d.chapter==1) if profile.d.chapter>=1 else announce("Habla con Emily primero.")
+		"market": start_market(profile.d.chapter==4) if profile.d.chapter>=4 else announce("Camilo te espera más adelante.")
+		"comercio","pantry","decor","collection": open_shop(3 if action=="decor" else 0)
+		"rest": rest()
+		"fish": open_fish()
+		"cook": cook()
+		"harvest":
+			if int(profile.d.daily.get("harvest",0))==profile.d.day:announce("Vuelve mañana.")
+			else:profile.d.daily.harvest=profile.d.day;reward(12,5);checkpoint()
+		"treasure":
+			var key="room_"+room_id
+			if not profile.d.chests.has(key):profile.d.chests.append(key);reward(18,10);checkpoint()
+			else:announce("Ya lo encontraste.")
+		"clue","bell","book","map","legacy": open_review()
+		_: open_review()
+
+func order_pool(kind:String)->Array:
+	return profile.memory.data.market if kind=="market" else content.campaign.ORDERS
+func choose_order(kind:String,excluded:Array=[])->int:
+	var pool=order_pool(kind);var keys=[]
+	for i in range(pool.size()):
+		if not i in excluded:keys.append("order_"+pool[i].id)
+	if keys.is_empty():return 0
+	var ranked=profile.memory.rank(profile.d,keys)
+	for i in range(pool.size()):
+		if "order_"+pool[i].id==ranked[0]:return i
+	return 0
+func initial_orders(kind:String,count:int,story:bool)->Array:
+	var order_ids=[]
+	if story:order_ids.append(0)
+	while order_ids.size()<count:order_ids.append(choose_order(kind,order_ids))
+	return order_ids
+func prepare_job_prompt():
+	var key="order_"+current_order().id
+	job.help=profile.memory.scaffold(profile.d,key)
+	job.full_help=profile.d.english;job.assisted=job.help;job.wrong=false
+	job.ticket=profile.memory.begin(profile.d)
+func start_cafe(story: bool):
+	if not story and (profile.d.chapter<2 or int(profile.d.daily.get("cafe",0))==profile.d.day):
+		announce("Vuelve cuando haya otro encargo.");return
+	job={"kind":"cafe","story":story,"index":0,"orders":initial_orders("cafe",3 if story else 2,story),"tray":[],"help":profile.d.english,"assisted":profile.d.english,"wrong":false,"cash":0,"ticket":profile.memory.begin(profile.d)}
+	prepare_job_prompt();enter_room("orderly",true);checkpoint();speak(current_order().line)
+func start_market(story: bool):
+	if not story and (profile.d.chapter<5 or int(profile.d.daily.get("market",0))==profile.d.day):announce("No hay encargo del mercado.");return
+	job={"kind":"market","story":story,"index":0,"orders":initial_orders("market",2,story),"tray":[],"help":profile.d.english,"assisted":profile.d.english,"wrong":false,"cash":0,"ticket":profile.memory.begin(profile.d)}
+	prepare_job_prompt();enter_room("bx",true);checkpoint();speak(current_order().line)
+func current_order() -> Dictionary:
+	if job.is_empty():return {}
+	return order_pool(job.kind)[int(job.orders[int(job.index)])]
+func memory_feedback(key:String,fallback:String)->String:
+	var id=profile.memory.concept(key)
+	if id.is_empty():return fallback
+	return "Pista · "+profile.memory.label(id)+" = "+profile.memory.meaning(id)
+func deliver():
+	if job.is_empty():return
+	var order=current_order()
+	var given=job.tray.duplicate();given.sort()
+	var expected=order.items.duplicate();expected.sort()
+	var ok=given==expected
+	var key="order_"+str(order.get("id","market"))
+	if str(job.get("ticket","")).is_empty():job.ticket=profile.memory.begin(profile.d)
+	if not job.has("assisted"):job.assisted=job.help
+	if not ok:
+		profile.remember(key,false,job.help or job.assisted,job.kind,job.ticket);job.wrong=true
+		job.tray=[];sound("no");announce(memory_feedback(key,"Casi. Revisa el pedido."),3)
+		checkpoint();speak(order.line);return
+	profile.remember(key,true,job.help or job.assisted or job.wrong,job.kind,job.ticket)
+	job.cash+=10+int(profile.bonus("tip")) if job.kind=="cafe" else 13
+	job.index+=1;job.tray=[];job.help=profile.d.english;job.assisted=profile.d.english;job.wrong=false
+	if job.index>=job.orders.size():
+		var story=job.story
+		var kind=job.kind
+		var money=int(job.cash)+int(profile.bonus("job"))
+		if not story:profile.d.daily[kind]=profile.d.day
+		job={};profile.d.activity={}
+		if story:progress(money,25)
+		else:reward(money,20)
+		leave_room()
+		announce("¡Excelente trabajo! +%d pesos"%money,3)
+		return
+	else:
+		# Re-select the next physical order at the moment it is needed. The
+		# learner's last result is already in memory. Never repeat the exact
+		# order within the job, even if its concept is due.
+		var completed=job.orders.slice(0,int(job.index))
+		job.orders[int(job.index)]=choose_order(job.kind,completed)
+		prepare_job_prompt()
+		checkpoint();sound("ok");announce("¡Perfecto! El siguiente pedido.",2)
+		speak(current_order().line)
+
+func max_health() -> int: return 24+int(profile.bonus("hp"))+int(profile.d.meal)
+
+func start_battle(story: bool,encounter: String="",trial:bool=false):
+	var spec=living.encounter_index.get(encounter,{})
+	if not encounter.is_empty():
+		if spec.is_empty() or profile.d.chapter<int(spec.gate):announce("Este desafío no está disponible.");return
+		if trial:
+			if not profile.d.bosses.has(encounter) or int(profile.d.trial_days.get(encounter,0))>=profile.d.day:announce("El guardián descansa.");return
+		elif profile.d.bosses.has(encounter):announce("Este desafío no está disponible.");return
+	elif not story and (profile.d.chapter<9 or int(profile.d.daily.get("battle",0))==profile.d.day):
+		announce("El guardián descansa.");return
+	if not room_id.is_empty():leave_room()
+	var hp=int(spec.get("hp",28 if story else 25+int(profile.d.day)%8))
+	var trial_rank=mini(3,1+int(profile.d.trial_wins.get(encounter,0))/2) if trial else 0
+	if trial:hp+=8+trial_rank*5
+	combat={"story":story,"encounter":encounter,"trial":trial,"trial_rank":trial_rank,"discipline":0,"last_player_action":"","player_counts":{},"name":spec.get("name","El Guardián"),"art":spec.get("art","g3"),"enemy":hp,"max_enemy":hp,"hp":max_health(),"max_hp":max_health(),"energy":mini(4,1+int(profile.bonus("energy"))),"respect":0,"respect_goal":int(spec.get("respect",6))+2*trial_rank,"damage":int(spec.get("damage",5))+trial_rank,"pattern":spec.get("pattern",["charge","guard","open","charge","open","guard","open"]),"turn":0,"help":false,"paused":false,"message":"Lee la intención y responde.","intent":"charge","finished":false,"combo":0,"status":"","last_action":"","impact":0.0}
+	mode="combat";selected=0;cooldown=.2;play_music("battle");battle_tell()
+
+func battle_tell():
+	var pattern=combat.pattern
+	var intent=str(pattern[int(combat.turn)%pattern.size()])
+	var old=str(combat.get("intent",""))
+	# Preserve every attack/parley opportunity and the encounter's allowed
+	# actions. Only the defensive slots occasionally favor a due concept.
+	if intent!="open" and int(combat.turn)>0 and int(combat.turn)%2==0:
+		var alternatives=[]
+		for v in pattern:
+			if v!="open" and v!=old and not ("battle_"+v) in alternatives:alternatives.append("battle_"+v)
+		var preferred=profile.memory.rank(profile.d,alternatives)
+		if not preferred.is_empty() and profile.memory.priority(profile.d,preferred[0])>profile.memory.priority(profile.d,"battle_"+intent)+12:intent=str(preferred[0]).substr(7)
+	if combat.get("trial",false) and intent!="open" and int(combat.turn)>1:
+		var counts=combat.get("player_counts",{})
+		var target= "guard" if int(counts.get("dodge",0))>int(counts.get("focus",0)) else "charge"
+		if target in pattern and int(combat.turn)%3==1:intent=target
+	combat.intent=intent
+	var lines=profile.memory.data.battle_variants[intent]
+	var seen=combat.get("variants",{})
+	var ix=posmod(int(seen.get(intent,-1))+1,lines.size())
+	seen[intent]=ix;combat.variants=seen;combat.line=lines[ix];combat.key="battle_"+intent+"_"+str(ix)
+	combat.ticket=profile.memory.begin(profile.d);combat.help=profile.memory.scaffold(profile.d,combat.key);combat.full_help=profile.d.english
+	speak(battle_line()[0])
+func battle_line() -> Array:
+	return combat.get("line",["Se prepara para embestir.","They prepare to charge."])
+
+func pause_battle(on: bool):
+	combat.paused=on;selected=0;cooldown=.15
+
+func leave_battle():
+	combat={};close_overlay();play_music("town");checkpoint()
+
+func battle_input(a: String):
+	if combat.get("paused",false):
+		if a=="hz_b":pause_battle(false)
+		elif a in ["hz_up","hz_down"]:selected=1-selected
+		elif a=="hz_a":
+			if selected==0:pause_battle(false)
+			else:leave_battle()
+		return
+	if a=="hz_prev": combat.help=true;combat.full_help=true;return
+	if cooldown>0:return
+	if combat.finished:
+		if a in ["hz_a","hz_b"]:
+			if combat.hp<=0 and a=="hz_a":start_battle(combat.story,combat.encounter,combat.get("trial",false))
+			else:close_overlay();play_music("town")
+		return
+	var action={"hz_a":"strike","hz_b":"dodge","hz_x":"focus","hz_y":"parley"}.get(a,"")
+	if action.is_empty():return
+	battle_turn(action)
+
+func battle_turn(action: String):
+	if combat.finished:return
+	var intent=combat.intent
+	var counts=combat.player_counts
+	counts[action]=int(counts.get(action,0))+1
+	var good=(intent in ["charge","sweep"] and action=="dodge") or (intent in ["guard","feint"] and action=="focus") or (intent=="open" and action in ["strike","parley"])
+	profile.remember(combat.get("key","battle_"+intent),good,combat.help,"combat",combat.get("ticket",""))
+	combat.impact=.30;combat.last_action=action
+	if good:
+		combat.combo+=1
+		combat.discipline+=1
+		if combat.combo%3==0:sound("ok")
+		match action:
+			"dodge":combat.energy=mini(4,combat.energy+1);combat.status="Ágil";combat.message="¡Esquivaste! +1 energía"
+			"focus":combat.energy=mini(4,combat.energy+2);combat.hp=mini(int(combat.max_hp),combat.hp+2);combat.status="Concentrado";combat.message="Respiras. +2 energía, +2 vida"
+			"strike":
+				var hit=4+combat.energy*2+int(profile.bonus("attack"))+(2 if combat.combo>=3 else 0)
+				combat.enemy=maxi(0,combat.enemy-hit);combat.energy=0;combat.status="";combat.message="¡Buen golpe! −%d PV"%hit
+			"parley":combat.respect+=2+int(profile.bonus("calm"));combat.status="Sereno";combat.message="El guardián te escucha."
+		sound("ok" if action!="strike" else "hit");pulse(.33,.7,.12)
+	else:
+		combat.combo=0;combat.status="Vulnerable";combat.hp=maxi(0,combat.hp-combat.damage)
+		combat.message="El guardián responde. −%d PV"%combat.damage
+		announce(memory_feedback(combat.get("key","battle_"+intent),"Lee la intención."),2.5)
+		sound("hit");pulse(.65,.65,.17)
+	combat.turn+=1;cooldown=.36 if not profile.d.reduce_motion else .15
+	if combat.enemy<=0 or combat.respect>=combat.respect_goal:
+		combat.finished=true;profile.d.meal=0
+		var outcome="peace" if combat.respect>=combat.respect_goal else "victory"
+		combat.message="¡Ganaste su respeto!" if outcome=="peace" else "¡Victoria!"
+		if combat.story:profile.d.outcome=outcome;progress(45,45)
+		elif combat.get("trial",false):
+			var id=combat.encounter
+			profile.d.trial_days[id]=profile.d.day
+			profile.d.trial_wins[id]=int(profile.d.trial_wins.get(id,0))+1
+			var bonus=mini(18,int(combat.discipline)*2)
+			reward(30+combat.trial_rank*10+bonus,25+combat.trial_rank*5);checkpoint()
+		elif not combat.encounter.is_empty():
+			var spec=living.encounter_index[combat.encounter]
+			profile.d.bosses[combat.encounter]=outcome;reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
+		else:profile.d.daily.battle=profile.d.day;reward(34+int(profile.bonus("job")),30);checkpoint()
+		sound("win")
+	elif combat.hp<=0:
+		combat.finished=true;combat.message="Respira e inténtalo de nuevo."
+	else:battle_tell()
+	checkpoint()
+
+func open_journal():
+	mode="journal";selected=10 if family.only_call_left() else 0;input_delay=.09
+
+func open_shop(cat=0):
+	mode="shop";category=clampi(cat,0,4);shop_focus=0;shop_detail=false;shop_confirm="";input_delay=.1
+
+func shop_items() -> Array:
+	return content.catalog.filter(func(i):return i.cat==CAT[category])
+
+func shop_action(item: Dictionary) -> String:
+	if not profile.d.owned.has(item.id):return "buy"
+	if item.get("slot","")=="hat":return "remove" if profile.d.hat==item.id else "equip"
+	if item.cat=="fits":return "" if profile.d.fit==item.id else "equip"
+	if item.cat=="pets" and profile.d.pet!=item.id:return "equip"
+	if item.get("level",1)>profile.level(item.id):return "upgrade"
+	if item.cat=="pets" and profile.d.pet==item.id:return "remove"
+	return ""
+
+func shop_input(a: String):
+	var items=shop_items()
+	if items.is_empty():return
+	if a=="hz_b":
+		if not shop_confirm.is_empty():shop_confirm=""
+		elif shop_detail:shop_detail=false
+		else:close_overlay()
+		return
+	if not shop_confirm.is_empty():
+		if a=="hz_a":
+			var res=profile.buy(items[shop_focus].id,shop_confirm)
+			announce(res.msg,2);sound("cash" if res.ok else "no")
+			if res.ok:pulse(.2,.4,.08)
+			shop_confirm=""
+		return
+	if shop_detail:
+		var item=items[shop_focus]
+		if a=="hz_a":
+			var action=shop_action(item)
+			if action in ["buy","upgrade"]:shop_confirm=action
+			elif not action.is_empty():
+				var res=profile.buy(item.id,action);announce(res.msg)
+				if res.ok: sound("ok")
+		elif a=="hz_x" and profile.d.owned.has(item.id) and int(item.get("level",1))>profile.level(item.id):shop_confirm="upgrade"
+		elif a=="hz_y" and item.cat=="pets" and profile.d.pet==item.id:
+			profile.buy(item.id,"remove")
+		return
+	match a:
+		"hz_prev": category=posmod(category-1,5);shop_focus=0
+		"hz_next": category=posmod(category+1,5);shop_focus=0
+		"hz_right": shop_focus=posmod(shop_focus+1,items.size())
+		"hz_left": shop_focus=posmod(shop_focus-1,items.size())
+		"hz_up": shop_focus=posmod(shop_focus-3,items.size())
+		"hz_down": shop_focus=posmod(shop_focus+3,items.size())
+		"hz_a": shop_detail=true
+
+func start_care():
+	if profile.d.pet.is_empty():announce("Adopta y equipa un compañero primero.");close_overlay();return
+	if profile.d.care_day==profile.d.day:announce("¡Ya cuidaste a tu compañero hoy!");close_overlay();return
+	care={"index":0,"clean":0,"help":profile.d.english,"wrong":false,"order":[],"used":[]}
+	mode="care";care_question()
+
+func care_question():
+	var keys=[]
+	for no in range(CARE.size()):
+		if not no in care.used:keys.append("care_"+str(no))
+	var ordered=profile.memory.rank(profile.d,keys)
+	var no=int(str(ordered[0]).substr(5)) if not ordered.is_empty() else 0
+	care.used.append(no)
+	var q=CARE[no];var order=[0,1,2];order.shuffle()
+	care.id=no;care.q=q;care.order=order;care.help=profile.memory.scaffold(profile.d,"care_"+str(no));care.full_help=profile.d.english;care.wrong=false;care.ticket=profile.memory.begin(profile.d);selected=0
+
+func care_answer(i: int):
+	if not mode=="care" or i<0 or i>=care.order.size():return
+	var ok=care.order[i]==0
+	profile.remember("care_"+str(care.id),ok,care.help or care.wrong,"care",care.ticket)
+	if not ok:
+		care.wrong=true;announce(memory_feedback("care_"+str(care.id),"Casi. Prueba otra vez."));sound("no");checkpoint();return
+	if not care.help and not care.wrong:care.clean+=1
+	care.index+=1
+	if care.index>=3:
+		profile.d.care_day=profile.d.day;profile.d.pet_affinity[profile.d.pet]=mini(20,int(profile.d.pet_affinity.get(profile.d.pet,0))+1);reward(6+2*care.clean,8);checkpoint();close_overlay()
+	else:checkpoint();care_question();sound("ok")
+
+func open_review():
+	mode="review";selected=0;review={"index":0,"clean":0,"help":profile.d.english,"wrong":false,"queue":living.review_queue()};review_question()
+func review_question():
+	if review.queue.is_empty():close_overlay();return
+	var q=review.queue[int(review.index)]
+	review.q=q;review.options=living.options(q);review.help=profile.d.english;review.full_help=profile.d.english;review.wrong=false;review.ticket=profile.memory.begin(profile.d);selected=0
+	var row=profile.d.learn.get(q.id,{})
+	review.listen_only=profile.d.voice and not profile.d.english and maxi(int(row.get("stage",0)),int(profile.memory.row(profile.d,profile.memory.concept(q.id)).stage))>=2 and content.voices.has(q.line) and not test_mode
+	last_voice=""
+	if review.listen_only:speak(q.line)
+func review_answer(i: int):
+	if mode!="review" or i<0 or i>=review.options.size():return
+	var ok=review.options[i]==review.q.line
+	living.review_record(review.q.id,ok,review.help or review.wrong,review.ticket)
+	if not ok:review.wrong=true;announce("Casi. Prueba otra vez.",2);sound("no");checkpoint();return
+	speak(review.q.line)
+	if not review.help and not review.wrong:review.clean+=1
+	review.index+=1
+	if review.index>=review.queue.size():
+		announce("¡Repaso completo! %d/%d sin ayuda."%[review.clean,review.queue.size()],3);checkpoint();close_overlay()
+	else:checkpoint();review_question();sound("ok")
+
+func rest():
+	profile.d.day+=1;profile.d.minute=480;profile.d.daily={};profile.d.hp=max_health()
+	job={};care={};combat={};daily_spots=[
+	{"id":"farol_1","p":Vector2i(8,13)},{"id":"farol_2","p":Vector2i(24,14)},{"id":"farol_3","p":Vector2i(30,21)}]
+	checkpoint();announce("Día %d · Descansaste"%profile.d.day,2.5)
+func cook():
+	open_dialog("marsh","¿Qué necesitas para preparar una arepa?","What do you need to make an arepa?",["Harina de maíz y agua.","Café y azúcar.","Una vela y papel."],0,func():profile.d.meal=4+int(profile.bonus("meal"));profile.d.hp=max_health();announce("¡Buen provecho! +%d PV para el próximo desafío."%profile.d.meal);checkpoint(),"cocinar")
+func open_fish():
+	if int(profile.d.daily.get("fish",0))==profile.d.day:announce("Has pescado hoy. Vuelve mañana.");return
+	profile.memory.expose(profile.d,"fish_water","home");mode="fish";selected=0;notice_timer=0;context.fish_start=Time.get_ticks_msec()/1000.0
+func fish_progress() -> float:
+	return fposmod((Time.get_ticks_msec()/1000.0-float(context.get("fish_start",0)))*.8,2.0)
+func fish_cast():
+	var p=fish_progress();p=2-p if p>1 else p
+	if absf(p-.62)<.17:
+		profile.d.fish+=1;profile.d.daily.fish=profile.d.day;reward(16+int(profile.bonus("fish")),8);checkpoint();close_overlay()
+	else:announce("¡Casi! Observa el movimiento.",1.5)
+func open_settings():
+	settings_back="title" if mode=="title" else "world"
+	mode="settings";selected=0
+func close_settings():
+	close_overlay()
+	if settings_back=="title":mode="title";selected=1
+func restart_progress():
+	if not profile.restart():announce(profile.error,3);mode="settings";selected=8;return
+	room_id="";room_data={};job={};combat={};care={};review={};journey.puzzle={};family.call={}
+	pos=Vector2(17,21);pet_pos=Vector2(17,22);return_pos=pos
+	view.rebuild();refresh_route();living.last_region=-1;close_overlay();mode="title"
+	announce("Empiezas de nuevo.",2.5)
+func setting(i: int):
+	match i:
+		0:
+			profile.d.english=not profile.d.english
+			if profile.d.english:
+				if not profile.d.expedition.is_empty():profile.d.expedition.assisted=true;profile.d.expedition.build_help=true
+				if not job.is_empty():
+					job.help=true;job.full_help=true;job.assisted=true
+				if not profile.d.contract.is_empty():profile.d.contract.assisted=true
+		1:profile.d.music=not profile.d.music;play_music("town",true);update_ambience()
+		2:profile.d.voice=not profile.d.voice
+		3:profile.d.reduce_motion=not profile.d.reduce_motion
+		4:profile.d.settings.rumble=not profile.d.settings.rumble
+		5:
+			profile.d.settings.fps=40 if int(profile.d.settings.fps)==60 else 60;Engine.max_fps=int(profile.d.settings.fps)
+		6:profile.d.immersion=not profile.d.immersion
+		7:
+			profile.d.settings.tts=not profile.d.settings.tts
+			if profile.d.settings.tts and not test_mode and DisplayServer.get_name()!="headless":
+				var voices=DisplayServer.tts_get_voices_for_language("es")
+				if voices.is_empty():announce("No hay voz española instalada. La voz grabada sigue disponible.");profile.d.settings.tts=false
+				else:tts_voice=voices[0];announce("Voz del sistema disponible para frases sin grabación.")
+			elif not profile.d.settings.tts and not test_mode and DisplayServer.get_name()!="headless":DisplayServer.tts_stop()
+		8:mode="restart";selected=0;return
+		9:checkpoint();get_tree().quit()
+	checkpoint()
+
+func speak(line: String):
+	last_voice=line
+	if voice==null or not profile.d.voice or test_mode or DisplayServer.get_name()=="headless":return
+	if not content.voices.has(line):
+		voice.stop();voice_end=-1; if_music_volume()
+		if profile.d.settings.get("tts",false):
+			if tts_voice.is_empty():
+				var voices=DisplayServer.tts_get_voices_for_language("es")
+				if not voices.is_empty():tts_voice=voices[0]
+			if not tts_voice.is_empty():DisplayServer.tts_speak(line,tts_voice,70,1.0,0.92,0,true)
+		return
+	if profile.d.settings.get("tts",false):DisplayServer.tts_stop()
+	var m=content.voices[line]
+	if cached_voice_file!=str(m[0]) or cached_voice==null:
+		cached_voice=AudioStreamMP3.load_from_file("res://assets/audio/"+str(m[0]));cached_voice_file=str(m[0])
+	if cached_voice==null:return
+	voice.stream=cached_voice;voice.play(float(m[1]));voice_end=float(m[2]) if m.size()>2 and m[2]!=null else -1.0
+	if_music_volume()
+func update_ambience():
+	if test_mode or DisplayServer.get_name()=="headless" or ambience==null:return
+	var rain=profile.d.music and mode=="world" and room_id.is_empty() and living.weather_now()=="Lluvia"
+	if rain and not ambience.playing and FileAccess.file_exists("res://assets/audio/rain_ambient.mp3"):
+		ambience.stream=AudioStreamMP3.load_from_file("res://assets/audio/rain_ambient.mp3")
+		if ambience.stream:ambience.stream.loop=true;ambience.play()
+	elif not rain and ambience.playing:ambience.stop()
+func if_music_volume():
+	if music:music.volume_db=-28 if voice and voice.playing else -18
+func play_music(name: String,force=false):
+	if music==null or test_mode or DisplayServer.get_name()=="headless":return
+	if not profile.d.music:music.stop();music_name="";return
+	if not force and name==music_name and music.playing:return
+	var stream=AudioStreamMP3.load_from_file("res://assets/audio/music_"+name+".mp3")
+	if stream:
+		music.stream=stream;music_name=name;music.play();if_music_volume()
+func sound(name: String):
+	if fx==null or test_mode or DisplayServer.get_name()=="headless":return
+	var p="res://assets/audio/music_"+name+".mp3"
+	if FileAccess.file_exists(p):
+		var stream=AudioStreamMP3.load_from_file(p)
+		if stream:fx.stream=stream;fx.play()
+func pulse(weak: float,strong: float,duration: float):
+	if test_mode or not profile.d.settings.get("rumble",true) or gamepad_id<0 or not Input.get_connected_joypads().has(gamepad_id):return
+	Input.start_joy_vibration(gamepad_id,weak,strong,duration)
+
+func run_self_test():
+	var runner=load("res://tests/self_test.gd").new()
+	await runner.run(self)
+
+func _exit_tree():
+	for player in [voice,music,fx,ambience]:
+		if is_instance_valid(player):
+			player.stop();player.stream=null
+
+func run_visual_qa():
+	await load("res://tests/visual_check.gd").new().run(self)

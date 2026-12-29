@@ -1,0 +1,786 @@
+{
+ "people": [
+  {
+   "id": "rina",
+   "name": "Señorita Rina",
+   "note": "La mamá de Emily · Florida",
+   "portrait": "",
+   "color": "#8c5a6b"
+  },
+  {
+   "id": "tachi",
+   "name": "Tía Tachi",
+   "note": "La tía de Emily · Florida",
+   "portrait": "portA:lee",
+   "color": "#6b5a8c"
+  },
+  {
+   "id": "baye",
+   "name": "Baye",
+   "note": "El papá de Emily · Por teléfono",
+   "portrait": "portraits:baye",
+   "color": "#5a728c"
+  },
+  {
+   "id": "tari",
+   "name": "Tari",
+   "note": "El hermano mayor de Emily",
+   "portrait": "",
+   "color": "#4f7a66"
+  },
+  {
+   "id": "fredo",
+   "name": "Fredo",
+   "note": "El hermano menor de Emily",
+   "portrait": "portB:torres",
+   "color": "#8c7a4f"
+  }
+ ],
+ "talks": [
+  {
+   "id": "rina_calor",
+   "who": "rina",
+   "gate": 1,
+   "title": "El calor de Florida",
+   "beats": [
+    {
+     "line": "¡Hola, mijo! ¿Me ves bien? Aquí hace un calor horrible.",
+     "en": "Hi, dear! Can you see me okay? It's horribly hot here.",
+     "choices": [
+      "Sí, señorita Rina, la veo bien. Aquí también hace calor.",
+      "No, señorita Rina, hoy no he comido.",
+      "Sí, señorita Rina, vivo cerca de la playa."
+     ]
+    },
+    {
+     "line": "Pero no es el calor de Cartagena, ¿oíste? Allá el calor tiene brisa.",
+     "en": "But it's not Cartagena heat, you hear? The heat there has a breeze.",
+     "choices": [
+      "Es verdad, aquí la brisa ayuda mucho.",
+      "Es verdad, aquí nunca hay brisa.",
+      "Es verdad, aquí hace mucho frío."
+     ]
+    },
+    {
+     "line": "Todas las tardes salgo aquí con mi café y rezo un rosario por mis hijos.",
+     "en": "Every afternoon I come out here with my coffee and pray a rosary for my children.",
+     "choices": [
+      "Qué bonito, café y rosario todas las tardes.",
+      "Qué bonito, trabaja todas las mañanas.",
+      "Qué bonito, sus hijos rezan por usted."
+     ]
+    },
+    {
+     "line": "Y ahora también rezo por ti.",
+     "en": "And now I pray for you too.",
+     "choices": [
+      "Muchas gracias, señorita Rina. Eso significa mucho para mí.",
+      "Con mucho gusto, señorita Rina. No es nada.",
+      "Perdón, señorita Rina. No vuelve a pasar."
+     ]
+    },
+    {
+     "line": "Ay, qué lindo. Dios te bendiga, mijo.",
+     "en": "Oh, how sweet. God bless you, dear.",
+     "choices": [
+      "Amén. Hasta luego, señorita Rina."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rina_arepa",
+   "who": "rina",
+   "gate": 2,
+   "title": "La arepa de huevo",
+   "beats": [
+    {
+     "line": "Ven, mijo, te voy a enseñar la arepa de huevo.",
+     "en": "Come, dear, I'm going to teach you the egg arepa.",
+     "choices": [
+      "¡Qué rico! ¿Qué hago primero?",
+      "¡Qué rico! Ya me la comí toda.",
+      "Gracias, pero no me gusta el café."
+     ]
+    },
+    {
+     "line": "Primero la arepa se fríe, después se abre con cuidado…",
+     "en": "First you fry the arepa, then you open it carefully…",
+     "choices": [
+      "Primero la frío y después la abro.",
+      "Primero la abro y después la frío.",
+      "Primero le pongo el huevo y después la frío."
+     ]
+    },
+    {
+     "line": "…le metes el huevo y otra vez al aceite. ¡Cuidado, que quema!",
+     "en": "…you put the egg in and back into the oil. Careful, it burns!",
+     "choices": [
+      "Listo. Tengo cuidado con el aceite caliente.",
+      "Listo. La saco y me la como sin huevo.",
+      "Listo. Espero a que el aceite esté frío."
+     ]
+    },
+    {
+     "line": "Mi mamá me la enseñó a mí, y yo se la enseñé a Emily.",
+     "en": "My mom taught it to me, and I taught it to Emily.",
+     "choices": [
+      "Entonces es una receta de la familia.",
+      "Entonces Emily se la enseñó a usted.",
+      "Entonces la receta es de un restaurante."
+     ]
+    },
+    {
+     "line": "Tú ya eres de la familia, mijo.",
+     "en": "You're part of the family now, dear.",
+     "choices": [
+      "Gracias, señorita Rina. De corazón."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rina_tari",
+   "who": "rina",
+   "gate": 4,
+   "title": "Adivina la edad",
+   "beats": [
+    {
+     "line": "A ver, adivina: Tari es el mayor. ¿Cuántos años crees que tiene?",
+     "en": "Let's see, guess: Tari is the oldest. How old do you think he is?",
+     "choices": [
+      "Creo que tiene veintitrés años.",
+      "Creo que es el menor de todos.",
+      "Creo que llega a las tres."
+     ]
+    },
+    {
+     "line": "¡Jajá! Ya hablas como costeño, mijo.",
+     "en": "Haha! You already talk like a costeño, dear.",
+     "choices": [
+      "Gracias. ¿Y usted extraña Cartagena?",
+      "Gracias. ¿Y usted cuándo nació?",
+      "No, señorita Rina. Tari es el menor."
+     ]
+    },
+    {
+     "line": "Todos los días, mijo. Pero donde está la familia, está mi casa.",
+     "en": "Every day, dear. But where the family is, that is my home.",
+     "choices": [
+      "Qué bonito. Su casa es la familia.",
+      "Qué triste. No extraña a nadie.",
+      "Qué bueno. Entonces vuelve mañana."
+     ]
+    },
+    {
+     "line": "Ay, mijo, ven acá. Un abrazo.",
+     "en": "Oh, dear, come here. A hug.",
+     "choices": [
+      "Un abrazo, señorita Rina."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tachi_comer",
+   "who": "tachi",
+   "gate": 1,
+   "title": "¿Ya comiste?",
+   "beats": [
+    {
+     "line": "¡Ay, mijo, estás flaquito! ¿Ya comiste?",
+     "en": "Oh, dear, you look skinny! Have you eaten?",
+     "choices": [
+      "Sí, Tía Tachi, ya comí. ¿Y usted cómo está?",
+      "Sí, Tía Tachi, ya dormí. ¿Y usted cómo está?",
+      "No, Tía Tachi, no estoy en la casa."
+     ]
+    },
+    {
+     "line": "Muy bien, gracias a Dios. ¿Y tú?",
+     "en": "Very well, thank God. And you?",
+     "choices": [
+      "Muy bien también, gracias.",
+      "Soy de Estados Unidos, gracias.",
+      "Son las dos de la tarde."
+     ]
+    },
+    {
+     "line": "En esta familia primero se come y después se habla. Y se habla tres horas.",
+     "en": "In this family, first we eat and then we talk. And we talk for three hours.",
+     "choices": [
+      "Entonces comemos primero y hablamos después.",
+      "Entonces hablamos primero y comemos después.",
+      "Entonces hablamos tres minutos."
+     ]
+    },
+    {
+     "line": "Soy de Cartagena, pero vivo en Florida.",
+     "en": "I'm from Cartagena, but I live in Florida.",
+     "choices": [
+      "Emily y yo vamos a visitarla pronto.",
+      "¿Y hace cuánto vive en Cartagena?",
+      "¿Y cuándo va a conocer Cartagena?"
+     ]
+    },
+    {
+     "line": "¡Ay, mijo, gracias! Aquí te espero.",
+     "en": "Oh, dear, thank you! I'll be waiting for you here.",
+     "choices": [
+      "Hasta pronto, Tía Tachi."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tachi_chisme",
+   "who": "tachi",
+   "gate": 3,
+   "title": "El chisme de la vecina",
+   "beats": [
+    {
+     "line": "¡Ven acá, ven acá! ¿Ya te contaron lo de la vecina?",
+     "en": "Come here, come here! Did they tell you about the neighbor?",
+     "choices": [
+      "No, Tía. ¿Qué pasó?",
+      "No, Tía. ¿Cuánto vale?",
+      "Sí, Tía. La conocí a usted."
+     ]
+    },
+    {
+     "line": "Que se fue pa' Barranquilla con el novio y no le dijo a nadie, ¡a nadie!",
+     "en": "She went off to Barranquilla with her boyfriend and told no one. No one!",
+     "choices": [
+      "¿En serio? ¿No le avisó a nadie?",
+      "¿En serio? ¿Se fue sola?",
+      "¿En serio? ¿Le avisó a todo el mundo?"
+     ]
+    },
+    {
+     "line": "Y la mamá, ¡ay, Dios mío!, llorando en la puerta toda la tarde.",
+     "en": "And her mom, oh my God, crying at the door all afternoon.",
+     "choices": [
+      "Pobre señora. Estaba muy triste.",
+      "Qué bueno. Estaba muy contenta.",
+      "Pobre señora. Se fue a Barranquilla también."
+     ]
+    },
+    {
+     "line": "Pero eso no lo sabes por mí, ¿oíste? Yo no dije nada.",
+     "en": "But you didn't hear it from me, okay? I said nothing.",
+     "choices": [
+      "Tranquila, Tía. No le cuento a nadie.",
+      "Listo, Tía. Se lo cuento a la vecina.",
+      "Claro, Tía. Digo que usted me contó."
+     ]
+    },
+    {
+     "line": "¡Ajá! Por eso me caes bien: tú sí escuchas.",
+     "en": "Aha! That's why I like you: you really listen.",
+     "choices": [
+      "Usted también me cae muy bien, Tía."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tachi_abanico",
+   "who": "tachi",
+   "gate": 5,
+   "title": "El abanico de los quince",
+   "beats": [
+    {
+     "line": "Este abanico me lo regaló mi mamá cuando cumplí quince.",
+     "en": "My mom gave me this fan when I turned fifteen.",
+     "choices": [
+      "¡Qué lindo! Fue su regalo de quince.",
+      "¡Qué lindo! Usted se lo regaló a su mamá.",
+      "¡Qué lindo! Lo compró la semana pasada."
+     ]
+    },
+    {
+     "line": "Mira esta foto de la fiesta. ¡Yo bailé toda la noche!",
+     "en": "Look at this photo of the party. I danced all night!",
+     "choices": [
+      "Se nota que le encanta bailar.",
+      "¿Por qué se fue temprano?",
+      "¿Entonces no le gusta bailar?"
+     ]
+    },
+    {
+     "line": "Todo el mundo dice que hablo rápido. ¡Mentira! Ustedes escuchan lento.",
+     "en": "Everyone says I talk fast. Lies! You all listen slowly.",
+     "choices": [
+      "Un poquito rápido sí habla, Tía.",
+      "Es verdad, usted habla muy lento, Tía.",
+      "Sí, Tía, usted escucha muy lento."
+     ]
+    },
+    {
+     "line": "Pero contigo hablo más despacito, porque te quiero, ¿sí?",
+     "en": "But with you I speak slower, because I love you, okay?",
+     "choices": [
+      "Gracias por la paciencia, Tía.",
+      "Hable más despacio, que no le entiendo.",
+      "No, Tía, no tengo hambre."
+     ]
+    },
+    {
+     "line": "¡Eso es! Así se aprende, a lo costeño.",
+     "en": "That's it! That's how you learn, costeño style.",
+     "choices": [
+      "¡A lo costeño, Tía! Hasta luego."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baye_tinto",
+   "who": "baye",
+   "gate": 1,
+   "title": "Un tinto a distancia",
+   "beats": [
+    {
+     "line": "¡Buenos días, mijo! Ve y sírvete un tinto, que yo te espero.",
+     "en": "Good morning, son! Go pour yourself a coffee, I'll wait.",
+     "choices": [
+      "Listo, ya tengo mi tinto.",
+      "Listo, ya le serví el tinto a usted.",
+      "Listo, ya apagué el teléfono."
+     ]
+    },
+    {
+     "line": "Mi mamá hacía el café con cardamomo, ¿sabías?",
+     "en": "My mom used to make coffee with cardamom, did you know?",
+     "choices": [
+      "No lo sabía. ¡Qué interesante!",
+      "Sí, lo quiero sin azúcar, por favor.",
+      "No, gracias, ya comí."
+     ]
+    },
+    {
+     "line": "Cuando yo era pelao, ese olor me despertaba todas las mañanas.",
+     "en": "When I was a kid, that smell woke me up every morning.",
+     "choices": [
+      "Qué lindo recuerdo de cuando era niño.",
+      "Qué lindo, así se despertó hoy.",
+      "Entonces usted no dormía en la casa."
+     ]
+    },
+    {
+     "line": "Tú con tu tinto, yo con el mío. Y el corazón, con la familia.",
+     "en": "You with your coffee, me with mine. And the heart, with the family.",
+     "choices": [
+      "¿Me manda la receta de su mamá?",
+      "¿Me manda la cuenta, por favor?",
+      "¿Me presta su tinto un momento?"
+     ]
+    },
+    {
+     "line": "¡Inshallah! Te mando la receta.",
+     "en": "Inshallah! I'll send you the recipe.",
+     "choices": [
+      "Muchas gracias, Baye. Que esté muy bien."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baye_quibbe",
+   "who": "baye",
+   "gate": 4,
+   "title": "Quibbe por videollamada",
+   "beats": [
+    {
+     "line": "Esto es kibbeh. En Cartagena le dicen quibbe, ¿sabías?",
+     "en": "This is kibbeh. In Cartagena they call it quibbe, did you know?",
+     "choices": [
+      "Entonces en Cartagena pido un quibbe.",
+      "Entonces en Cartagena no se come.",
+      "Entonces en Cartagena le dicen sancocho."
+     ]
+    },
+    {
+     "line": "Los libaneses llegaron a la costa colombiana hace más de cien años.",
+     "en": "The Lebanese arrived on the Colombian coast over a hundred years ago.",
+     "choices": [
+      "¡Hace más de un siglo!",
+      "¡Hace apenas diez años!",
+      "¡Van a llegar el próximo año!"
+     ]
+    },
+    {
+     "line": "Trajeron el quibbe, el arroz con fideos… y la fe maronita.",
+     "en": "They brought quibbe, rice with noodles… and the Maronite faith.",
+     "choices": [
+      "Trajeron su comida y también su fe.",
+      "Trajeron solamente la comida.",
+      "Se llevaron el arroz para su tierra."
+     ]
+    },
+    {
+     "line": "Fíjate bien, mijo. Así, con el dedo, le haces el hueco.",
+     "en": "Watch closely, son. Like this, with your finger, you make the hollow.",
+     "choices": [
+      "¿Así? Le hago el hueco con el dedo.",
+      "¿Así? Le hago el hueco con la cuchara.",
+      "¿Así? Le tapo el hueco con el dedo."
+     ]
+    },
+    {
+     "line": "Perfecto. Un poquito más fino.",
+     "en": "Perfect. A little thinner.",
+     "choices": [
+      "Listo, lo hago más delgado.",
+      "Listo, lo hago más grueso.",
+      "Listo, lo dejo igual."
+     ]
+    },
+    {
+     "line": "Las recetas de la familia se enseñan así, mijo, aunque sea por el celular.",
+     "en": "Family recipes are taught like this, son, even over the phone.",
+     "choices": [
+      "Gracias por enseñarme, Baye."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baye_pesca",
+   "who": "baye",
+   "gate": 6,
+   "title": "Otros tiempos",
+   "beats": [
+    {
+     "line": "¿Y qué van a comer hoy por allá?",
+     "en": "And what are you all going to eat over there today?",
+     "choices": [
+      "Vamos a comer pescado con patacones.",
+      "Ayer comimos pescado con patacones.",
+      "Vamos a la playa a las tres."
+     ]
+    },
+    {
+     "line": "Tari dice que te va a llevar a pescar a Bocachica. ¿Te provoca?",
+     "en": "Tari says he's going to take you fishing in Bocachica. Do you feel like it?",
+     "choices": [
+      "¡Sí, me provoca mucho!",
+      "Sí, un tinto, por favor.",
+      "Sí, ya fuimos la semana pasada."
+     ]
+    },
+    {
+     "line": "Cuando yo era joven, todo era muy diferente.",
+     "en": "When I was young, everything was very different.",
+     "choices": [
+      "¿Y extraña mucho esos tiempos?",
+      "¿Y cómo va a ser el próximo año?",
+      "¿Y usted qué va a hacer mañana?"
+     ]
+    },
+    {
+     "line": "Mucho, mijo. Pero donde está la familia, está el corazón.",
+     "en": "Very much, son. But where the family is, there is the heart.",
+     "choices": [
+      "Aquí lo queremos mucho, Baye."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fredo_junior",
+   "who": "fredo",
+   "gate": 1,
+   "title": "Del Junior a muerte",
+   "beats": [
+    {
+     "line": "¡Ey, hermano! ¿Tú juegas o qué?",
+     "en": "Hey, bro! Do you play or what?",
+     "choices": [
+      "¡Claro! Me gusta mucho el fútbol.",
+      "¡Claro! Me gusta mucho leer.",
+      "¡Claro! Me gusta mucho el arroz."
+     ]
+    },
+    {
+     "line": "Yo soy del Junior, a muerte. Tari es del Real Cartagena, pobrecito.",
+     "en": "I'm a die-hard Junior fan. Tari is a Real Cartagena fan, poor thing.",
+     "choices": [
+      "Entonces ustedes son de equipos diferentes.",
+      "Entonces los dos son del Junior.",
+      "Entonces a Tari no le gusta el fútbol."
+     ]
+    },
+    {
+     "line": "Algún día quiero jugar en Europa, como Luis Díaz.",
+     "en": "Someday I want to play in Europe, like Luis Díaz.",
+     "choices": [
+      "¡Tremendo sueño, hermano!",
+      "¿Y cuándo volviste de Europa?",
+      "¿Y cuántos años jugaste allá?"
+     ]
+    },
+    {
+     "line": "Pero no le digas a mi mamá: ella quiere que sea médico.",
+     "en": "But don't tell my mom: she wants me to be a doctor.",
+     "choices": [
+      "Tranquilo, hermano, no le digo nada.",
+      "Listo, hermano, ya mismo le cuento.",
+      "¿Tu mamá quiere ser médica?"
+     ]
+    },
+    {
+     "line": "Bacano. Tú sí eres de confianza.",
+     "en": "Cool. You're really someone to trust.",
+     "choices": [
+      "Para eso estamos, hermano."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fredo_champeta",
+   "who": "fredo",
+   "gate": 3,
+   "title": "Clase de champeta",
+   "beats": [
+    {
+     "line": "¡Esa canción es mi favorita! ¿Sabes bailar champeta?",
+     "en": "That song is my favorite! Do you know how to dance champeta?",
+     "choices": [
+      "Todavía no. ¿Me enseñas?",
+      "Todavía no. ¿La cantaste tú?",
+      "Sí, hablo un poco de inglés."
+     ]
+    },
+    {
+     "line": "Mira: rodillas sueltas, la cadera así… ¡y sonríe, que no es un examen!",
+     "en": "Look: loose knees, hips like this… and smile, it's not an exam!",
+     "choices": [
+      "Rodillas sueltas y una sonrisa. ¡Listo!",
+      "Rodillas quietas y muy serio. ¡Listo!",
+      "¿Y a qué hora es el examen?"
+     ]
+    },
+    {
+     "line": "Los viejos dicen que la champeta es pura bulla. ¡Pero en las fiestas son los primeros en bailar!",
+     "en": "Old folks say champeta is just noise. But at parties they are the first to dance!",
+     "choices": [
+      "¡O sea que sí les gusta!",
+      "¡O sea que nunca bailan!",
+      "¡O sea que no van a las fiestas!"
+     ]
+    },
+    {
+     "line": "¡Jajaja! Eso sí es verdad.",
+     "en": "Hahaha! That is so true.",
+     "choices": [
+      "¡Nos vemos en la fiesta, hermano!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fredo_gustos",
+   "who": "fredo",
+   "gate": 5,
+   "title": "¿Qué te gusta?",
+   "beats": [
+    {
+     "line": "Hermano, ¿qué te gusta hacer?",
+     "en": "Bro, what do you like to do?",
+     "choices": [
+      "Me gusta hacer deporte.",
+      "Me gustaría un tinto.",
+      "Me voy a las cinco."
+     ]
+    },
+    {
+     "line": "¿Sí? ¿Cuál es tu favorito?",
+     "en": "Yeah? What's your favorite?",
+     "choices": [
+      "El baloncesto.",
+      "Los domingos.",
+      "Con mis amigos."
+     ]
+    },
+    {
+     "line": "A mí me gusta el fútbol. ¿Y te gusta la música?",
+     "en": "I like soccer. And do you like music?",
+     "choices": [
+      "Sí, mucho. Y la comida costeña también.",
+      "Sí, juego todos los sábados.",
+      "Sí, me gusta más el fútbol."
+     ]
+    },
+    {
+     "line": "¡Eso! Mañana comemos arepa de huevo.",
+     "en": "That's it! Tomorrow we're having egg arepa.",
+     "choices": [
+      "¡De una, hermano!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tari_espanol",
+   "who": "tari",
+   "gate": 1,
+   "title": "¿Por qué español?",
+   "beats": [
+    {
+     "line": "Oye, hermano, ¿y por qué estás aprendiendo español?",
+     "en": "Hey, bro, so why are you learning Spanish?",
+     "choices": [
+      "Para hablar con la familia de Emily.",
+      "Desde hace dos meses.",
+      "En la casa de la abuela Carmen."
+     ]
+    },
+    {
+     "line": "¿Y es difícil?",
+     "en": "And is it hard?",
+     "choices": [
+      "Un poco, pero voy mejorando.",
+      "Un poco, pero vivo cerca.",
+      "Un poco, por la mañana."
+     ]
+    },
+    {
+     "line": "Tranquilo, hermano. Vas bien.",
+     "en": "Relax, bro. You're doing fine.",
+     "choices": [
+      "Gracias, hermano. Hablamos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tari_guayos",
+   "who": "tari",
+   "gate": 4,
+   "title": "Los guayos de la suerte",
+   "beats": [
+    {
+     "line": "Con estos guayos jugué mi primer torneo. Tenía doce años.",
+     "en": "I played my first tournament in these cleats. I was twelve.",
+     "choices": [
+      "Eras un niño todavía.",
+      "Eso fue el mes pasado.",
+      "Compraste doce guayos."
+     ]
+    },
+    {
+     "line": "Mi papá venía a todos los partidos, aunque trabajaba todo el día.",
+     "en": "My dad came to every match, even though he worked all day.",
+     "choices": [
+      "Nunca faltaba, aunque trabajaba mucho.",
+      "No iba porque trabajaba mucho.",
+      "Iba porque no tenía trabajo."
+     ]
+    },
+    {
+     "line": "Ahora él está lejos y lo extraño mucho.",
+     "en": "Now he's far away and I miss him a lot.",
+     "choices": [
+      "Te entiendo. Voy a llamarlo hoy.",
+      "Qué bueno que vive aquí al lado.",
+      "Entonces lo ves todos los días."
+     ]
+    },
+    {
+     "line": "Por eso me gusta que tú hables con él. Él te tiene cariño, ¿sabes?",
+     "en": "That's why I like that you talk with him. He's fond of you, you know?",
+     "choices": [
+      "Yo también le tengo mucho cariño.",
+      "Yo también tengo mucho calor.",
+      "Yo todavía no he hablado con él."
+     ]
+    },
+    {
+     "line": "Se lo voy a decir. Se va a poner feliz.",
+     "en": "I'm going to tell him. He'll be happy.",
+     "choices": [
+      "Gracias, hermano."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tari_familia",
+   "who": "tari",
+   "gate": 7,
+   "title": "Hablar en serio",
+   "beats": [
+    {
+     "line": "Oye, ven acá. Quiero hablar contigo un momento.",
+     "en": "Hey, come here. I want to talk with you for a moment.",
+     "choices": [
+      "Claro, hermano. Dime.",
+      "Claro, hermano. Ya comí.",
+      "Claro, hermano. Es a la derecha."
+     ]
+    },
+    {
+     "line": "Emily es mi hermanita. Yo la cuido desde que era así de chiquita.",
+     "en": "Emily is my little sister. I've looked after her since she was this tiny.",
+     "choices": [
+      "Se nota que la quieres mucho.",
+      "Entonces ella es mayor que tú.",
+      "¿Y cuándo la conociste?"
+     ]
+    },
+    {
+     "line": "Pero te veo aprendiendo español por ella… y eso me gusta.",
+     "en": "But I see you learning Spanish for her… and I like that.",
+     "choices": [
+      "Lo hago por ella y por ustedes.",
+      "Lo hago porque me pagan.",
+      "Ella está aprendiendo inglés."
+     ]
+    },
+    {
+     "line": "Bienvenido a la familia, hermano. Pero pórtate bien, ¿oíste?",
+     "en": "Welcome to the family, bro. But behave yourself, you hear?",
+     "choices": [
+      "Te lo prometo, hermano.",
+      "No, gracias, hermano.",
+      "Mañana te aviso, hermano."
+     ]
+    },
+    {
+     "line": "Eso es lo que quería oír.",
+     "en": "That's what I wanted to hear.",
+     "choices": [
+      "Un abrazo, hermano."
+     ]
+    }
+   ]
+  }
+ ],
+ "story": {
+  "id": "baye_farol",
+  "who": "baye",
+  "title": "Lo que supo Baye",
+  "beats": [
+   {
+    "line": "Buenas, mijo. Aquí me agarra con el tinto en la mano. ¿Cómo va todo por allá?",
+    "en": "Hello, son. You've caught me with a coffee in my hand. How is everything over there?",
+    "choices": [
+     "Bien, Baye. ¿Usted sabe qué pasó con el farol?",
+     "Bien, Baye. ¿Usted quiere comprar un farol?",
+     "Son las tres, Baye."
+    ]
+   },
+   {
+    "line": "Yo no lo vi, mijo, pero Jairo me llamó esa noche. Me contó que la cuerda se reventó y que los nudos seguían amarrados. O sea que nadie la soltó.",
+    "en": "I didn't see it, son, but Jairo called me that night. He told me the rope snapped and the knots were still tied. So nobody untied it.",
+    "choices": [
+     "La cuerda se reventó sola.",
+     "Alguien soltó los nudos.",
+     "Jairo soltó la cuerda."
+    ]
+   }
+  ]
+ }
+}

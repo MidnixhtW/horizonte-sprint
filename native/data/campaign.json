@@ -1,0 +1,214 @@
+{
+  "ORDERS": [
+    {
+      "id": "unsweet",
+      "line": "Un tinto sin azúcar y una arepa, por favor.",
+      "en": "A black coffee without sugar and one arepa, please.",
+      "items": [
+        "tinto",
+        "arepa"
+      ],
+      "hint": "Sin = without. Don't add sugar.",
+      "who": "Andrés"
+    },
+    {
+      "id": "milky",
+      "line": "Café con leche y un poquito de azúcar.",
+      "en": "Coffee with milk and a little sugar.",
+      "items": [
+        "tinto",
+        "leche",
+        "azucar"
+      ],
+      "hint": "Con = with. Coffee, milk and sugar.",
+      "who": "Carmen"
+    },
+    {
+      "id": "water",
+      "line": "Solo un agua y un pan, gracias.",
+      "en": "Just water and bread, thank you.",
+      "items": [
+        "agua",
+        "pan"
+      ],
+      "hint": "Solo = only.",
+      "who": "Don Álvaro"
+    },
+    {
+      "id": "two",
+      "line": "Dos arepas y un tinto, sin leche.",
+      "en": "Two arepas and a black coffee, no milk.",
+      "items": [
+        "arepa",
+        "arepa",
+        "tinto"
+      ],
+      "hint": "Dos = two.",
+      "who": "Lucía"
+    },
+    {
+      "id": "bread",
+      "line": "Un café con leche y un pan, por favor.",
+      "en": "A coffee with milk and bread, please.",
+      "items": [
+        "tinto",
+        "leche",
+        "pan"
+      ],
+      "hint": "Un pan = one bread.",
+      "who": "Jairo"
+    },
+    {
+      "id": "sweet",
+      "line": "Un tinto con azúcar, nada más.",
+      "en": "A black coffee with sugar, nothing else.",
+      "items": [
+        "tinto",
+        "azucar"
+      ],
+      "hint": "Nada más = nothing else.",
+      "who": "Camilo"
+    },
+    {
+      "id": "water2",
+      "line": "Dos aguas y una arepa para llevar.",
+      "en": "Two waters and one arepa to go.",
+      "items": [
+        "agua",
+        "agua",
+        "arepa"
+      ],
+      "hint": "Para llevar = to go.",
+      "who": "Valentina"
+    },
+    {
+      "id": "one",
+      "line": "Una arepa y un café sin azúcar ni leche.",
+      "en": "One arepa and coffee without sugar or milk.",
+      "items": [
+        "arepa",
+        "tinto"
+      ],
+      "hint": "Ni = nor.",
+      "who": "Padre Juan"
+    }
+  ],
+  "QUESTS_V": [
+    {
+      "title": "La invitación",
+      "en": "The invitation",
+      "npc": "boone",
+      "task": "Habla con Emily",
+      "taskEn": "Meet Emily",
+      "art": "bg_street"
+    },
+    {
+      "title": "Tres tintos y un secreto",
+      "en": "Three coffees and a secret",
+      "npc": "marsh",
+      "task": "Ayuda a Doña Rosa",
+      "taskEn": "Help Doña Rosa at the café",
+      "art": "bg_plaza"
+    },
+    {
+      "title": "La luz perdida",
+      "en": "The missing lantern",
+      "npc": "vet",
+      "task": "Busca a Tío Jairo",
+      "taskEn": "Find Tío Jairo",
+      "art": "bg_street"
+    },
+    {
+      "title": "La luz perdida",
+      "en": "The missing lantern",
+      "spot": "lantern",
+      "task": "Encuentra el farol",
+      "taskEn": "Find the missing lantern",
+      "art": "bg_plaza"
+    },
+    {
+      "title": "El trato justo",
+      "en": "The fair deal",
+      "npc": "vega",
+      "task": "Compra los materiales con Camilo",
+      "taskEn": "Buy supplies from Camilo",
+      "art": "bg_street"
+    },
+    {
+      "title": "Lo que vio el barrio",
+      "en": "What the barrio saw",
+      "task": "Escucha a los vecinos",
+      "taskEn": "Talk to the witnesses",
+      "art": "bg_family"
+    },
+    {
+      "title": "Lo que vio el barrio",
+      "en": "What the barrio saw",
+      "npc": "ruiz",
+      "task": "Habla con Padre Juan",
+      "taskEn": "Tell Padre Juan what happened",
+      "art": "bg_church"
+    },
+    {
+      "title": "El guardián de los faroles",
+      "en": "The lantern guardian",
+      "npc": "rivera",
+      "task": "Acompaña a Andrés",
+      "taskEn": "Meet Andrés for the lantern trial",
+      "art": "bg_spire"
+    },
+    {
+      "title": "La noche de los faroles",
+      "en": "Night of the lanterns",
+      "npc": "boone",
+      "task": "Celebra con Emily",
+      "taskEn": "Celebrate with Emily",
+      "art": "bg_plaza"
+    }
+  ],
+  "FOES": [
+    {
+      "name": "El Vigía",
+      "art": "g1",
+      "hp": 21,
+      "power": 5,
+      "intents": [
+        "charge",
+        "guard",
+        "open",
+        "charge",
+        "open"
+      ],
+      "desc": "rápido y orgulloso"
+    },
+    {
+      "name": "El Farolero",
+      "art": "g2",
+      "hp": 27,
+      "power": 6,
+      "intents": [
+        "guard",
+        "charge",
+        "guard",
+        "open",
+        "charge"
+      ],
+      "desc": "paciente y resistente"
+    },
+    {
+      "name": "El Guardián",
+      "art": "g3",
+      "hp": 34,
+      "power": 7,
+      "intents": [
+        "charge",
+        "guard",
+        "open",
+        "charge",
+        "guard",
+        "open"
+      ],
+      "desc": "protege la luz de la plaza"
+    }
+  ]
+}

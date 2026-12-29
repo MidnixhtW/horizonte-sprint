@@ -1,0 +1,130 @@
+[
+ {
+  "id": "barrio",
+  "name": "Las huellas del barrio",
+  "en": "Traces of the neighborhood",
+  "gate": 0,
+  "badge": "Bronce · Barrio",
+  "cash": 44,
+  "xp": 60,
+  "steps": [
+   {
+    "site": "mural",
+    "line": "Busca el mural al este del barrio, junto al camino.",
+    "en": "Find the mural on the east side of the neighborhood, beside the road.",
+    "concept": "v4_behind",
+    "clue_key": "route_clue_barrio_0"
+   },
+   {
+    "site": "old_chest",
+    "line": "Ahora ve a la caja del taller, hacia el sur y el oeste.",
+    "en": "Now go to the workshop chest, to the south and west.",
+    "concept": "v4_inside",
+    "clue_key": "route_clue_barrio_1"
+   },
+   {
+    "site": "fountain",
+    "line": "Termina junto a la fuente, hacia el norte y el este.",
+    "en": "Finish beside the fountain, to the north and east.",
+    "concept": "v4_corner",
+    "clue_key": "route_clue_barrio_2"
+   }
+  ]
+ },
+ {
+  "id": "huerto",
+  "name": "La cosecha perdida",
+  "en": "The lost harvest",
+  "gate": 2,
+  "badge": "Verde · Huerto",
+  "cash": 76,
+  "xp": 82,
+  "steps": [
+   {
+    "site": "mango",
+    "line": "Empieza en el árbol de mango, al norte del huerto.",
+    "en": "Start at the mango tree, in the north of the orchard.",
+    "concept": "v4_tree",
+    "clue_key": "route_clue_huerto_0"
+   },
+   {
+    "site": "orchard_well",
+    "line": "Sigue hacia el sureste hasta el pozo.",
+    "en": "Continue southeast to the well.",
+    "concept": "v4_well",
+    "clue_key": "route_clue_huerto_1"
+   },
+   {
+    "site": "orchard_bridge",
+    "line": "Busca el puente de piedra más al sur.",
+    "en": "Find the stone bridge farther south.",
+    "concept": "v4_bridge",
+    "clue_key": "route_clue_huerto_2"
+   }
+  ]
+ },
+ {
+  "id": "sendero",
+  "name": "El camino de la memoria",
+  "en": "The memory trail",
+  "gate": 5,
+  "badge": "Ámbar · Sendero",
+  "cash": 108,
+  "xp": 100,
+  "steps": [
+   {
+    "site": "trail_cross",
+    "line": "Busca la cruz junto al sendero principal.",
+    "en": "Find the cross beside the main forest trail.",
+    "concept": "v4_straight",
+    "clue_key": "route_clue_sendero_0"
+   },
+   {
+    "site": "forest_shrine",
+    "line": "Ahora ve hacia el sureste, hasta la capillita.",
+    "en": "Now head southeast, to the little chapel.",
+    "concept": "v4_safe",
+    "clue_key": "route_clue_sendero_1"
+   },
+   {
+    "site": "forest_camp",
+    "line": "Las provisiones están en el refugio, más al sur.",
+    "en": "The supplies are in the shelter, farther south.",
+    "concept": "v4_return",
+    "clue_key": "route_clue_sendero_2"
+   }
+  ]
+ },
+ {
+  "id": "costa",
+  "name": "La luz del malecón",
+  "en": "The light on the seawall",
+  "gate": 9,
+  "badge": "Oro · Costa",
+  "cash": 152,
+  "xp": 146,
+  "steps": [
+   {
+    "site": "coast_dock",
+    "line": "Ve al embarcadero, al norte de la costa.",
+    "en": "Go to the jetty, in the north of the coast.",
+    "concept": "v4_fish",
+    "clue_key": "route_clue_costa_0"
+   },
+   {
+    "site": "coast_shell",
+    "line": "Sigue hacia el sureste hasta la playa de las conchas.",
+    "en": "Continue southeast to the shell beach.",
+    "concept": "v4_find",
+    "clue_key": "route_clue_costa_1"
+   },
+   {
+    "site": "coast_lamp",
+    "line": "El último farol está más al sur, cerca del malecón.",
+    "en": "The last lantern is farther south, near the seawall.",
+    "concept": "v4_wind",
+    "clue_key": "route_clue_costa_2"
+   }
+  ]
+ }
+]

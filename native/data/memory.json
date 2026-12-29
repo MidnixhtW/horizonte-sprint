@@ -1,0 +1,6879 @@
+{
+ "concepts": {
+  "greeting": {
+   "es": "saludar",
+   "en": "greet"
+  },
+  "origin": {
+   "es": "¿de dónde?",
+   "en": "where from?"
+  },
+  "farewell": {
+   "es": "hasta luego",
+   "en": "see you later"
+  },
+  "wellbeing": {
+   "es": "¿cómo estás?",
+   "en": "how are you?"
+  },
+  "welcome": {
+   "es": "siga / pase",
+   "en": "come in"
+  },
+  "request": {
+   "es": "¿me regala? / por favor",
+   "en": "polite requests"
+  },
+  "without": {
+   "es": "sin / ni",
+   "en": "without / nor"
+  },
+  "with": {
+   "es": "con",
+   "en": "with"
+  },
+  "quantity": {
+   "es": "dos / un / una",
+   "en": "quantities"
+  },
+  "only": {
+   "es": "solo / nada más",
+   "en": "only / nothing else"
+  },
+  "price": {
+   "es": "¿cuánto vale?",
+   "en": "how much?"
+  },
+  "takeout": {
+   "es": "para llevar",
+   "en": "to go"
+  },
+  "payment": {
+   "es": "pagar / cobrar",
+   "en": "pay / charge"
+  },
+  "fruit": {
+   "es": "mango / fruta",
+   "en": "fruit"
+  },
+  "supplies": {
+   "es": "papel / cuerda / vela",
+   "en": "supplies"
+  },
+  "right": {
+   "es": "a la derecha",
+   "en": "to the right"
+  },
+  "left": {
+   "es": "a la izquierda",
+   "en": "to the left"
+  },
+  "where": {
+   "es": "¿dónde está? / queda",
+   "en": "where is?"
+  },
+  "location": {
+   "es": "junto a / cerca de",
+   "en": "beside / near"
+  },
+  "south": {
+   "es": "al sur / hacia el sur",
+   "en": "south"
+  },
+  "north": {
+   "es": "al norte",
+   "en": "north"
+  },
+  "east": {
+   "es": "al este",
+   "en": "east"
+  },
+  "repeat": {
+   "es": "repita más despacio",
+   "en": "repeat more slowly"
+  },
+  "help": {
+   "es": "¿me haces un favor?",
+   "en": "offer / request help"
+  },
+  "deliver": {
+   "es": "llevar / traer",
+   "en": "take / bring"
+  },
+  "seek": {
+   "es": "buscar / encontrar",
+   "en": "look for / find"
+  },
+  "slow": {
+   "es": "despacio / tranquilo",
+   "en": "slowly / calmly"
+  },
+  "care": {
+   "es": "cuidar / quedarse",
+   "en": "care / keep"
+  },
+  "water": {
+   "es": "sed / agua",
+   "en": "thirst / water"
+  },
+  "food": {
+   "es": "comer / comida",
+   "en": "eat / food"
+  },
+  "rest": {
+   "es": "descansar / cansado",
+   "en": "rest / tired"
+  },
+  "clean": {
+   "es": "limpio / limpiar",
+   "en": "clean"
+  },
+  "shelter": {
+   "es": "refugio / aguacero",
+   "en": "shelter / downpour"
+  },
+  "heat": {
+   "es": "sombra / calor",
+   "en": "shade / heat"
+  },
+  "cook": {
+   "es": "cocinar / ingredientes",
+   "en": "cook / ingredients"
+  },
+  "charge": {
+   "es": "embestir / atacar",
+   "en": "charge / attack"
+  },
+  "guard": {
+   "es": "escudo / protegerse",
+   "en": "shield / defend"
+  },
+  "opening": {
+   "es": "bajar la guardia",
+   "en": "lower guard"
+  },
+  "feint": {
+   "es": "finta / puño",
+   "en": "feint / fist"
+  },
+  "agreement": {
+   "es": "de una / tienes razón",
+   "en": "agreement"
+  },
+  "permission": {
+   "es": "con permiso",
+   "en": "excuse me"
+  },
+  "wait": {
+   "es": "un momentico / espera",
+   "en": "wait a moment"
+  },
+  "vet": {
+   "es": "veterinaria / cita",
+   "en": "vet / appointment"
+  },
+  "plants": {
+   "es": "sembrar / regar / cosechar",
+   "en": "plant / water / harvest"
+  },
+  "home": {
+   "es": "casa / puerta",
+   "en": "home / door"
+  },
+  "name": {
+   "es": "¿cómo se llama?",
+   "en": "what is the name?"
+  },
+  "v4_key": {
+   "es": "una llave",
+   "en": "a key",
+   "tier": 0
+  },
+  "v4_window": {
+   "es": "la ventana",
+   "en": "the window",
+   "tier": 0
+  },
+  "v4_table": {
+   "es": "la mesa",
+   "en": "the table",
+   "tier": 0
+  },
+  "v4_chair": {
+   "es": "una silla",
+   "en": "a chair",
+   "tier": 0
+  },
+  "v4_blanket": {
+   "es": "una manta",
+   "en": "a blanket",
+   "tier": 0
+  },
+  "v4_towel": {
+   "es": "una toalla",
+   "en": "a towel",
+   "tier": 0
+  },
+  "v4_leash": {
+   "es": "la correa",
+   "en": "the leash",
+   "tier": 0
+  },
+  "v4_brush": {
+   "es": "el cepillo",
+   "en": "the brush",
+   "tier": 0
+  },
+  "v4_bowl": {
+   "es": "un tazón",
+   "en": "a bowl",
+   "tier": 0
+  },
+  "v4_medicine": {
+   "es": "la medicina",
+   "en": "the medicine",
+   "tier": 1
+  },
+  "v4_appointment": {
+   "es": "una cita",
+   "en": "an appointment",
+   "tier": 1
+  },
+  "v4_market_bag": {
+   "es": "una bolsa",
+   "en": "a bag",
+   "tier": 0
+  },
+  "v4_cheese": {
+   "es": "el queso",
+   "en": "the cheese",
+   "tier": 0
+  },
+  "v4_salt": {
+   "es": "la sal",
+   "en": "the salt",
+   "tier": 0
+  },
+  "v4_spoon": {
+   "es": "una cuchara",
+   "en": "a spoon",
+   "tier": 0
+  },
+  "v4_fork": {
+   "es": "el tenedor",
+   "en": "the fork",
+   "tier": 0
+  },
+  "v4_bottle": {
+   "es": "una botella",
+   "en": "a bottle",
+   "tier": 0
+  },
+  "v4_rice": {
+   "es": "el arroz",
+   "en": "the rice",
+   "tier": 0
+  },
+  "v4_beans": {
+   "es": "los frijoles",
+   "en": "the beans",
+   "tier": 0
+  },
+  "v4_fish": {
+   "es": "el pescado",
+   "en": "the fish",
+   "tier": 1
+  },
+  "v4_banana": {
+   "es": "un plátano",
+   "en": "a plantain",
+   "tier": 0
+  },
+  "v4_pineapple": {
+   "es": "la piña",
+   "en": "the pineapple",
+   "tier": 0
+  },
+  "v4_lemon": {
+   "es": "limón",
+   "en": "lime",
+   "tier": 0
+  },
+  "v4_breakfast": {
+   "es": "el desayuno",
+   "en": "breakfast",
+   "tier": 0
+  },
+  "v4_lunch": {
+   "es": "el almuerzo",
+   "en": "lunch",
+   "tier": 0
+  },
+  "v4_dinner": {
+   "es": "la cena",
+   "en": "dinner",
+   "tier": 0
+  },
+  "v4_receipt": {
+   "es": "el recibo",
+   "en": "the receipt",
+   "tier": 1
+  },
+  "v4_change": {
+   "es": "las vueltas",
+   "en": "the change",
+   "tier": 1
+  },
+  "v4_expensive": {
+   "es": "demasiado caro",
+   "en": "too expensive",
+   "tier": 1
+  },
+  "v4_cheap": {
+   "es": "más barato",
+   "en": "cheaper",
+   "tier": 1
+  },
+  "v4_size": {
+   "es": "mi talla",
+   "en": "my size",
+   "tier": 1
+  },
+  "v4_color": {
+   "es": "de color azul",
+   "en": "blue",
+   "tier": 0
+  },
+  "v4_shirt": {
+   "es": "una camisa",
+   "en": "a shirt",
+   "tier": 0
+  },
+  "v4_shoes": {
+   "es": "los zapatos",
+   "en": "the shoes",
+   "tier": 0
+  },
+  "v4_hat": {
+   "es": "un sombrero",
+   "en": "a hat",
+   "tier": 0
+  },
+  "v4_backpack": {
+   "es": "la mochila",
+   "en": "the backpack",
+   "tier": 0
+  },
+  "v4_map_item": {
+   "es": "un mapa",
+   "en": "a map",
+   "tier": 0
+  },
+  "v4_bridge": {
+   "es": "el puente",
+   "en": "the bridge",
+   "tier": 1
+  },
+  "v4_well": {
+   "es": "el pozo",
+   "en": "the well",
+   "tier": 1
+  },
+  "v4_tree": {
+   "es": "el árbol",
+   "en": "the tree",
+   "tier": 1
+  },
+  "v4_corner": {
+   "es": "la esquina",
+   "en": "the corner",
+   "tier": 0
+  },
+  "v4_straight": {
+   "es": "derecho",
+   "en": "straight ahead",
+   "tier": 0
+  },
+  "v4_between": {
+   "es": "entre",
+   "en": "between",
+   "tier": 0
+  },
+  "v4_behind": {
+   "es": "detrás de",
+   "en": "behind",
+   "tier": 0
+  },
+  "v4_front": {
+   "es": "delante de",
+   "en": "in front of",
+   "tier": 0
+  },
+  "v4_under": {
+   "es": "debajo de",
+   "en": "under",
+   "tier": 0
+  },
+  "v4_above": {
+   "es": "encima de",
+   "en": "on top of",
+   "tier": 0
+  },
+  "v4_inside": {
+   "es": "dentro de",
+   "en": "inside",
+   "tier": 0
+  },
+  "v4_outside": {
+   "es": "fuera de",
+   "en": "outside",
+   "tier": 0
+  },
+  "v4_near": {
+   "es": "a pocos pasos",
+   "en": "a few steps away",
+   "tier": 0
+  },
+  "v4_far": {
+   "es": "lejos",
+   "en": "far away",
+   "tier": 0
+  },
+  "v4_early": {
+   "es": "temprano",
+   "en": "early",
+   "tier": 0
+  },
+  "v4_late": {
+   "es": "tarde",
+   "en": "late",
+   "tier": 0
+  },
+  "v4_yesterday": {
+   "es": "ayer",
+   "en": "yesterday",
+   "tier": 0
+  },
+  "v4_tomorrow": {
+   "es": "mañana",
+   "en": "tomorrow",
+   "tier": 0
+  },
+  "v4_now": {
+   "es": "ahora mismo",
+   "en": "right now",
+   "tier": 0
+  },
+  "v4_before": {
+   "es": "antes de",
+   "en": "before",
+   "tier": 0
+  },
+  "v4_after": {
+   "es": "después de",
+   "en": "after",
+   "tier": 0
+  },
+  "v4_always": {
+   "es": "siempre",
+   "en": "always",
+   "tier": 0
+  },
+  "v4_never": {
+   "es": "nunca",
+   "en": "never",
+   "tier": 0
+  },
+  "v4_sometimes": {
+   "es": "a veces",
+   "en": "sometimes",
+   "tier": 0
+  },
+  "v4_today": {
+   "es": "hoy",
+   "en": "today",
+   "tier": 0
+  },
+  "v4_weather_rain": {
+   "es": "la lluvia",
+   "en": "the rain",
+   "tier": 0
+  },
+  "v4_wind": {
+   "es": "el viento",
+   "en": "the wind",
+   "tier": 0
+  },
+  "v4_cloudy": {
+   "es": "está nublado",
+   "en": "it's cloudy",
+   "tier": 0
+  },
+  "v4_cold": {
+   "es": "hace frío",
+   "en": "it's cold",
+   "tier": 0
+  },
+  "v4_hot": {
+   "es": "hace calor",
+   "en": "it's hot",
+   "tier": 0
+  },
+  "v4_open": {
+   "es": "está abierto",
+   "en": "it's open",
+   "tier": 0
+  },
+  "v4_closed": {
+   "es": "está cerrado",
+   "en": "it's closed",
+   "tier": 0
+  },
+  "v4_lost": {
+   "es": "estoy perdido",
+   "en": "I'm lost",
+   "tier": 1
+  },
+  "v4_understand": {
+   "es": "no entiendo",
+   "en": "I don't understand",
+   "tier": 0
+  },
+  "v4_know": {
+   "es": "no sé",
+   "en": "I don't know",
+   "tier": 1
+  },
+  "v4_can": {
+   "es": "¿puedo?",
+   "en": "may I?",
+   "tier": 0
+  },
+  "v4_need": {
+   "es": "necesito",
+   "en": "I need",
+   "tier": 0
+  },
+  "v4_want": {
+   "es": "quisiera",
+   "en": "I'd like",
+   "tier": 0
+  },
+  "v4_have": {
+   "es": "tengo",
+   "en": "I have",
+   "tier": 0
+  },
+  "v4_going": {
+   "es": "voy a",
+   "en": "I'm going to",
+   "tier": 0
+  },
+  "v4_would": {
+   "es": "me gustaría",
+   "en": "I would like",
+   "tier": 1
+  },
+  "v4_must": {
+   "es": "tengo que",
+   "en": "I have to",
+   "tier": 1
+  },
+  "v4_should": {
+   "es": "deberías",
+   "en": "you should",
+   "tier": 1
+  },
+  "v4_because": {
+   "es": "porque",
+   "en": "because",
+   "tier": 1
+  },
+  "v4_although": {
+   "es": "aunque",
+   "en": "although",
+   "tier": 2
+  },
+  "v4_if": {
+   "es": "si",
+   "en": "if",
+   "tier": 2
+  },
+  "v4_then": {
+   "es": "luego",
+   "en": "then",
+   "tier": 1
+  },
+  "v4_first": {
+   "es": "primero",
+   "en": "first",
+   "tier": 1
+  },
+  "v4_last": {
+   "es": "al final",
+   "en": "at the end",
+   "tier": 1
+  },
+  "v4_already": {
+   "es": "ya",
+   "en": "already",
+   "tier": 1
+  },
+  "v4_still": {
+   "es": "todavía",
+   "en": "still",
+   "tier": 1
+  },
+  "v4_not_yet": {
+   "es": "todavía no",
+   "en": "not yet",
+   "tier": 1
+  },
+  "v4_more": {
+   "es": "un poco más",
+   "en": "a little more",
+   "tier": 1
+  },
+  "v4_less": {
+   "es": "menos",
+   "en": "less",
+   "tier": 1
+  },
+  "v4_enough": {
+   "es": "suficiente",
+   "en": "enough",
+   "tier": 1
+  },
+  "v4_together": {
+   "es": "juntos",
+   "en": "together",
+   "tier": 0
+  },
+  "v4_alone": {
+   "es": "solo",
+   "en": "alone",
+   "tier": 0
+  },
+  "v4_fast": {
+   "es": "más rápido",
+   "en": "faster",
+   "tier": 1
+  },
+  "v4_safe": {
+   "es": "el camino seguro",
+   "en": "the safe path",
+   "tier": 1
+  },
+  "v4_strong": {
+   "es": "fuerte",
+   "en": "strong",
+   "tier": 1
+  },
+  "v4_tired": {
+   "es": "estoy cansado",
+   "en": "I'm tired",
+   "tier": 0
+  },
+  "v4_happy": {
+   "es": "estoy feliz",
+   "en": "I'm happy",
+   "tier": 0
+  },
+  "v4_worried": {
+   "es": "estoy preocupado",
+   "en": "I'm worried",
+   "tier": 1
+  },
+  "v4_thank": {
+   "es": "muchas gracias",
+   "en": "thank you very much",
+   "tier": 0
+  },
+  "v4_sorry": {
+   "es": "lo siento",
+   "en": "I'm sorry",
+   "tier": 0
+  },
+  "v4_excuse": {
+   "es": "disculpe",
+   "en": "excuse me",
+   "tier": 0
+  },
+  "v4_meet": {
+   "es": "mucho gusto",
+   "en": "nice to meet you",
+   "tier": 1
+  },
+  "v4_invite": {
+   "es": "¿quieres venir?",
+   "en": "do you want to come?",
+   "tier": 1
+  },
+  "v4_return": {
+   "es": "regresar",
+   "en": "return",
+   "tier": 1
+  },
+  "v4_find": {
+   "es": "encontré",
+   "en": "I found",
+   "tier": 1
+  },
+  "v4_borrow": {
+   "es": "¿me prestas?",
+   "en": "could you lend me?",
+   "tier": 1
+  },
+  "v4_lend": {
+   "es": "te presto",
+   "en": "I'll lend you",
+   "tier": 1
+  },
+  "v4_carry": {
+   "es": "llevo",
+   "en": "I carry",
+   "tier": 1
+  },
+  "v4_fix": {
+   "es": "arreglar",
+   "en": "fix",
+   "tier": 1
+  },
+  "v4_choose": {
+   "es": "elegir",
+   "en": "choose",
+   "tier": 1
+  },
+  "v4_listen": {
+   "es": "escucha",
+   "en": "listen",
+   "tier": 1
+  },
+  "v4_remember": {
+   "es": "recuerdo",
+   "en": "I remember",
+   "tier": 1
+  },
+  "v4_forget": {
+   "es": "olvidé",
+   "en": "I forgot",
+   "tier": 1
+  },
+  "v4_learn": {
+   "es": "aprender",
+   "en": "learn",
+   "tier": 1
+  },
+  "v4_practice": {
+   "es": "practicar",
+   "en": "practice",
+   "tier": 1
+  }
+ },
+ "keys": {
+  "invite": "help",
+  "cafe_offer": "help",
+  "lantern_clue": "seek",
+  "market_offer": "supplies",
+  "witness_okafor": "supplies",
+  "witness_rivera": "supplies",
+  "witness_bell": "seek",
+  "padre": "guard",
+  "guardian": "opening",
+  "cocinar": "cook",
+  "order_unsweet": "without",
+  "order_milky": "with",
+  "order_water": "only",
+  "order_two": "quantity",
+  "order_bread": "with",
+  "order_sweet": "only",
+  "order_water2": "takeout",
+  "order_one": "without",
+  "order_market": "supplies",
+  "order_materials": "supplies",
+  "order_two_candles": "quantity",
+  "order_rope_only": "only",
+  "order_no_paper": "without",
+  "order_wrap": "with",
+  "order_two_paper": "quantity",
+  "battle_charge": "charge",
+  "battle_sweep": "charge",
+  "battle_guard": "guard",
+  "battle_feint": "feint",
+  "battle_open": "opening",
+  "encargo_mural_note": "east",
+  "encargo_workshop_box": "south",
+  "encargo_mango_basket": "north",
+  "encargo_well_rope": "location",
+  "encargo_bridge_seed": "south",
+  "encargo_trail_message": "east",
+  "encargo_shrine_lantern": "south",
+  "encargo_camp_supply": "south",
+  "encargo_dock_net": "location",
+  "encargo_shell_box": "south",
+  "encargo_lamplight": "location",
+  "care_0": "water",
+  "care_1": "heat",
+  "care_2": "food",
+  "care_3": "clean",
+  "care_4": "rest",
+  "care_5": "shelter",
+  "care_6": "vet",
+  "care_7": "slow",
+  "care_8": "home",
+  "care_9": "water",
+  "care_10": "help",
+  "care_11": "vet",
+  "care_12": "location",
+  "care_13": "name",
+  "care_14": "home",
+  "care_15": "clean",
+  "care_16": "shelter",
+  "care_17": "food",
+  "l000": "greeting",
+  "l001": "origin",
+  "l002": "farewell",
+  "l003": "wellbeing",
+  "l004": "greeting",
+  "l005": "welcome",
+  "l006": "wellbeing",
+  "l007": "wellbeing",
+  "l008": "request",
+  "l009": "without",
+  "l010": "with",
+  "l011": "price",
+  "l012": "takeout",
+  "l013": "payment",
+  "l014": "fruit",
+  "l015": "fruit",
+  "l016": "quantity",
+  "l017": "supplies",
+  "l018": "right",
+  "l019": "left",
+  "l020": "right",
+  "l021": "where",
+  "l022": "where",
+  "l023": "location",
+  "l024": "where",
+  "l025": "seek",
+  "l026": "repeat",
+  "l027": "help",
+  "l028": "deliver",
+  "l029": "seek",
+  "l030": "slow",
+  "l031": "care",
+  "l032": "seek",
+  "l033": "where",
+  "l034": "shelter",
+  "l035": "shelter",
+  "l036": "cook",
+  "l037": "water",
+  "l038": "cook",
+  "l039": "cook",
+  "l040": "home",
+  "l041": "cook",
+  "l042": "agreement",
+  "l043": "repeat",
+  "l044": "slow",
+  "l045": "slow",
+  "l046": "repeat",
+  "l047": "wait",
+  "l048": "permission",
+  "l049": "agreement",
+  "ambient_d000": "origin",
+  "ambient_d001": "greeting",
+  "ambient_d002": "wellbeing",
+  "ambient_d003": "farewell",
+  "ambient_d004": "welcome",
+  "ambient_d005": "request",
+  "ambient_d006": "without",
+  "ambient_d007": "with",
+  "ambient_d008": "only",
+  "ambient_d009": "quantity",
+  "ambient_d010": "takeout",
+  "ambient_d011": "price",
+  "ambient_d012": "payment",
+  "ambient_d013": "fruit",
+  "ambient_d014": "supplies",
+  "ambient_d015": "right",
+  "ambient_d016": "left",
+  "ambient_d017": "where",
+  "ambient_d018": "location",
+  "ambient_d019": "north",
+  "ambient_d020": "south",
+  "ambient_d021": "east",
+  "ambient_d022": "repeat",
+  "ambient_d023": "help",
+  "ambient_d024": "deliver",
+  "ambient_d025": "seek",
+  "ambient_d026": "slow",
+  "ambient_d027": "care",
+  "ambient_d028": "water",
+  "ambient_d029": "food",
+  "ambient_d030": "rest",
+  "ambient_d031": "clean",
+  "ambient_d032": "shelter",
+  "ambient_d033": "heat",
+  "ambient_d034": "cook",
+  "ambient_d035": "charge",
+  "ambient_d036": "guard",
+  "ambient_d037": "opening",
+  "ambient_d038": "feint",
+  "ambient_d039": "agreement",
+  "ambient_d040": "permission",
+  "ambient_d041": "wait",
+  "ambient_d042": "vet",
+  "ambient_d043": "plants",
+  "ambient_d044": "home",
+  "ambient_d045": "name",
+  "battle_charge_0": "charge",
+  "battle_charge_1": "charge",
+  "battle_charge_2": "charge",
+  "battle_sweep_0": "charge",
+  "battle_sweep_1": "charge",
+  "battle_guard_0": "guard",
+  "battle_guard_1": "guard",
+  "battle_guard_2": "guard",
+  "battle_open_0": "opening",
+  "battle_open_1": "opening",
+  "battle_open_2": "opening",
+  "battle_feint_0": "feint",
+  "battle_feint_1": "feint",
+  "farm_plant": "plants",
+  "farm_water": "plants",
+  "farm_harvest": "plants",
+  "fish_jalar": "slow",
+  "fish_water": "water",
+  "room_home": "home",
+  "farm_cook": "cook",
+  "story_farol": "seek",
+  "encargo_daily_mural": "east",
+  "encargo_daily_well": "location",
+  "encargo_daily_mango": "north",
+  "encargo_daily_bridge": "south",
+  "encargo_daily_shrine": "location",
+  "encargo_daily_trail": "east",
+  "encargo_daily_camp": "south",
+  "encargo_daily_dock": "location",
+  "encargo_daily_shell": "south",
+  "ambient_v4_key": "v4_key",
+  "construct_v4_key": "v4_key",
+  "route_v4_key": "v4_key",
+  "ambient_v4_window": "v4_window",
+  "construct_v4_window": "v4_window",
+  "route_v4_window": "v4_window",
+  "ambient_v4_table": "v4_table",
+  "construct_v4_table": "v4_table",
+  "route_v4_table": "v4_table",
+  "ambient_v4_chair": "v4_chair",
+  "construct_v4_chair": "v4_chair",
+  "route_v4_chair": "v4_chair",
+  "ambient_v4_blanket": "v4_blanket",
+  "construct_v4_blanket": "v4_blanket",
+  "route_v4_blanket": "v4_blanket",
+  "ambient_v4_towel": "v4_towel",
+  "construct_v4_towel": "v4_towel",
+  "route_v4_towel": "v4_towel",
+  "ambient_v4_leash": "v4_leash",
+  "construct_v4_leash": "v4_leash",
+  "route_v4_leash": "v4_leash",
+  "ambient_v4_brush": "v4_brush",
+  "construct_v4_brush": "v4_brush",
+  "route_v4_brush": "v4_brush",
+  "ambient_v4_bowl": "v4_bowl",
+  "construct_v4_bowl": "v4_bowl",
+  "route_v4_bowl": "v4_bowl",
+  "ambient_v4_medicine": "v4_medicine",
+  "construct_v4_medicine": "v4_medicine",
+  "route_v4_medicine": "v4_medicine",
+  "ambient_v4_appointment": "v4_appointment",
+  "construct_v4_appointment": "v4_appointment",
+  "route_v4_appointment": "v4_appointment",
+  "ambient_v4_market_bag": "v4_market_bag",
+  "construct_v4_market_bag": "v4_market_bag",
+  "route_v4_market_bag": "v4_market_bag",
+  "ambient_v4_cheese": "v4_cheese",
+  "construct_v4_cheese": "v4_cheese",
+  "route_v4_cheese": "v4_cheese",
+  "ambient_v4_salt": "v4_salt",
+  "construct_v4_salt": "v4_salt",
+  "route_v4_salt": "v4_salt",
+  "ambient_v4_spoon": "v4_spoon",
+  "construct_v4_spoon": "v4_spoon",
+  "route_v4_spoon": "v4_spoon",
+  "ambient_v4_fork": "v4_fork",
+  "construct_v4_fork": "v4_fork",
+  "route_v4_fork": "v4_fork",
+  "ambient_v4_bottle": "v4_bottle",
+  "construct_v4_bottle": "v4_bottle",
+  "route_v4_bottle": "v4_bottle",
+  "ambient_v4_rice": "v4_rice",
+  "construct_v4_rice": "v4_rice",
+  "route_v4_rice": "v4_rice",
+  "ambient_v4_beans": "v4_beans",
+  "construct_v4_beans": "v4_beans",
+  "route_v4_beans": "v4_beans",
+  "ambient_v4_fish": "v4_fish",
+  "construct_v4_fish": "v4_fish",
+  "route_v4_fish": "v4_fish",
+  "ambient_v4_banana": "v4_banana",
+  "construct_v4_banana": "v4_banana",
+  "route_v4_banana": "v4_banana",
+  "ambient_v4_pineapple": "v4_pineapple",
+  "construct_v4_pineapple": "v4_pineapple",
+  "route_v4_pineapple": "v4_pineapple",
+  "ambient_v4_lemon": "v4_lemon",
+  "construct_v4_lemon": "v4_lemon",
+  "route_v4_lemon": "v4_lemon",
+  "ambient_v4_breakfast": "v4_breakfast",
+  "construct_v4_breakfast": "v4_breakfast",
+  "route_v4_breakfast": "v4_breakfast",
+  "ambient_v4_lunch": "v4_lunch",
+  "construct_v4_lunch": "v4_lunch",
+  "route_v4_lunch": "v4_lunch",
+  "ambient_v4_dinner": "v4_dinner",
+  "construct_v4_dinner": "v4_dinner",
+  "route_v4_dinner": "v4_dinner",
+  "ambient_v4_receipt": "v4_receipt",
+  "construct_v4_receipt": "v4_receipt",
+  "route_v4_receipt": "v4_receipt",
+  "ambient_v4_change": "v4_change",
+  "construct_v4_change": "v4_change",
+  "route_v4_change": "v4_change",
+  "ambient_v4_expensive": "v4_expensive",
+  "construct_v4_expensive": "v4_expensive",
+  "route_v4_expensive": "v4_expensive",
+  "ambient_v4_cheap": "v4_cheap",
+  "construct_v4_cheap": "v4_cheap",
+  "route_v4_cheap": "v4_cheap",
+  "ambient_v4_size": "v4_size",
+  "construct_v4_size": "v4_size",
+  "route_v4_size": "v4_size",
+  "ambient_v4_color": "v4_color",
+  "construct_v4_color": "v4_color",
+  "route_v4_color": "v4_color",
+  "ambient_v4_shirt": "v4_shirt",
+  "construct_v4_shirt": "v4_shirt",
+  "route_v4_shirt": "v4_shirt",
+  "ambient_v4_shoes": "v4_shoes",
+  "construct_v4_shoes": "v4_shoes",
+  "route_v4_shoes": "v4_shoes",
+  "ambient_v4_hat": "v4_hat",
+  "construct_v4_hat": "v4_hat",
+  "route_v4_hat": "v4_hat",
+  "ambient_v4_backpack": "v4_backpack",
+  "construct_v4_backpack": "v4_backpack",
+  "route_v4_backpack": "v4_backpack",
+  "ambient_v4_map_item": "v4_map_item",
+  "construct_v4_map_item": "v4_map_item",
+  "route_v4_map_item": "v4_map_item",
+  "ambient_v4_bridge": "v4_bridge",
+  "construct_v4_bridge": "v4_bridge",
+  "route_v4_bridge": "v4_bridge",
+  "ambient_v4_well": "v4_well",
+  "construct_v4_well": "v4_well",
+  "route_v4_well": "v4_well",
+  "ambient_v4_tree": "v4_tree",
+  "construct_v4_tree": "v4_tree",
+  "route_v4_tree": "v4_tree",
+  "ambient_v4_corner": "v4_corner",
+  "construct_v4_corner": "v4_corner",
+  "route_v4_corner": "v4_corner",
+  "ambient_v4_straight": "v4_straight",
+  "construct_v4_straight": "v4_straight",
+  "route_v4_straight": "v4_straight",
+  "ambient_v4_between": "v4_between",
+  "construct_v4_between": "v4_between",
+  "route_v4_between": "v4_between",
+  "ambient_v4_behind": "v4_behind",
+  "construct_v4_behind": "v4_behind",
+  "route_v4_behind": "v4_behind",
+  "ambient_v4_front": "v4_front",
+  "construct_v4_front": "v4_front",
+  "route_v4_front": "v4_front",
+  "ambient_v4_under": "v4_under",
+  "construct_v4_under": "v4_under",
+  "route_v4_under": "v4_under",
+  "ambient_v4_above": "v4_above",
+  "construct_v4_above": "v4_above",
+  "route_v4_above": "v4_above",
+  "ambient_v4_inside": "v4_inside",
+  "construct_v4_inside": "v4_inside",
+  "route_v4_inside": "v4_inside",
+  "ambient_v4_outside": "v4_outside",
+  "construct_v4_outside": "v4_outside",
+  "route_v4_outside": "v4_outside",
+  "ambient_v4_near": "v4_near",
+  "construct_v4_near": "v4_near",
+  "route_v4_near": "v4_near",
+  "ambient_v4_far": "v4_far",
+  "construct_v4_far": "v4_far",
+  "route_v4_far": "v4_far",
+  "ambient_v4_early": "v4_early",
+  "construct_v4_early": "v4_early",
+  "route_v4_early": "v4_early",
+  "ambient_v4_late": "v4_late",
+  "construct_v4_late": "v4_late",
+  "route_v4_late": "v4_late",
+  "ambient_v4_yesterday": "v4_yesterday",
+  "construct_v4_yesterday": "v4_yesterday",
+  "route_v4_yesterday": "v4_yesterday",
+  "ambient_v4_tomorrow": "v4_tomorrow",
+  "construct_v4_tomorrow": "v4_tomorrow",
+  "route_v4_tomorrow": "v4_tomorrow",
+  "ambient_v4_now": "v4_now",
+  "construct_v4_now": "v4_now",
+  "route_v4_now": "v4_now",
+  "ambient_v4_before": "v4_before",
+  "construct_v4_before": "v4_before",
+  "route_v4_before": "v4_before",
+  "ambient_v4_after": "v4_after",
+  "construct_v4_after": "v4_after",
+  "route_v4_after": "v4_after",
+  "ambient_v4_always": "v4_always",
+  "construct_v4_always": "v4_always",
+  "route_v4_always": "v4_always",
+  "ambient_v4_never": "v4_never",
+  "construct_v4_never": "v4_never",
+  "route_v4_never": "v4_never",
+  "ambient_v4_sometimes": "v4_sometimes",
+  "construct_v4_sometimes": "v4_sometimes",
+  "route_v4_sometimes": "v4_sometimes",
+  "ambient_v4_today": "v4_today",
+  "construct_v4_today": "v4_today",
+  "route_v4_today": "v4_today",
+  "ambient_v4_weather_rain": "v4_weather_rain",
+  "construct_v4_weather_rain": "v4_weather_rain",
+  "route_v4_weather_rain": "v4_weather_rain",
+  "ambient_v4_wind": "v4_wind",
+  "construct_v4_wind": "v4_wind",
+  "route_v4_wind": "v4_wind",
+  "ambient_v4_cloudy": "v4_cloudy",
+  "construct_v4_cloudy": "v4_cloudy",
+  "route_v4_cloudy": "v4_cloudy",
+  "ambient_v4_cold": "v4_cold",
+  "construct_v4_cold": "v4_cold",
+  "route_v4_cold": "v4_cold",
+  "ambient_v4_hot": "v4_hot",
+  "construct_v4_hot": "v4_hot",
+  "route_v4_hot": "v4_hot",
+  "ambient_v4_open": "v4_open",
+  "construct_v4_open": "v4_open",
+  "route_v4_open": "v4_open",
+  "ambient_v4_closed": "v4_closed",
+  "construct_v4_closed": "v4_closed",
+  "route_v4_closed": "v4_closed",
+  "ambient_v4_lost": "v4_lost",
+  "construct_v4_lost": "v4_lost",
+  "route_v4_lost": "v4_lost",
+  "ambient_v4_understand": "v4_understand",
+  "construct_v4_understand": "v4_understand",
+  "route_v4_understand": "v4_understand",
+  "ambient_v4_know": "v4_know",
+  "construct_v4_know": "v4_know",
+  "route_v4_know": "v4_know",
+  "ambient_v4_can": "v4_can",
+  "construct_v4_can": "v4_can",
+  "route_v4_can": "v4_can",
+  "ambient_v4_need": "v4_need",
+  "construct_v4_need": "v4_need",
+  "route_v4_need": "v4_need",
+  "ambient_v4_want": "v4_want",
+  "construct_v4_want": "v4_want",
+  "route_v4_want": "v4_want",
+  "ambient_v4_have": "v4_have",
+  "construct_v4_have": "v4_have",
+  "route_v4_have": "v4_have",
+  "ambient_v4_going": "v4_going",
+  "construct_v4_going": "v4_going",
+  "route_v4_going": "v4_going",
+  "ambient_v4_would": "v4_would",
+  "construct_v4_would": "v4_would",
+  "route_v4_would": "v4_would",
+  "ambient_v4_must": "v4_must",
+  "construct_v4_must": "v4_must",
+  "route_v4_must": "v4_must",
+  "ambient_v4_should": "v4_should",
+  "construct_v4_should": "v4_should",
+  "route_v4_should": "v4_should",
+  "ambient_v4_because": "v4_because",
+  "construct_v4_because": "v4_because",
+  "route_v4_because": "v4_because",
+  "ambient_v4_although": "v4_although",
+  "construct_v4_although": "v4_although",
+  "route_v4_although": "v4_although",
+  "ambient_v4_if": "v4_if",
+  "construct_v4_if": "v4_if",
+  "route_v4_if": "v4_if",
+  "ambient_v4_then": "v4_then",
+  "construct_v4_then": "v4_then",
+  "route_v4_then": "v4_then",
+  "ambient_v4_first": "v4_first",
+  "construct_v4_first": "v4_first",
+  "route_v4_first": "v4_first",
+  "ambient_v4_last": "v4_last",
+  "construct_v4_last": "v4_last",
+  "route_v4_last": "v4_last",
+  "ambient_v4_already": "v4_already",
+  "construct_v4_already": "v4_already",
+  "route_v4_already": "v4_already",
+  "ambient_v4_still": "v4_still",
+  "construct_v4_still": "v4_still",
+  "route_v4_still": "v4_still",
+  "ambient_v4_not_yet": "v4_not_yet",
+  "construct_v4_not_yet": "v4_not_yet",
+  "route_v4_not_yet": "v4_not_yet",
+  "ambient_v4_more": "v4_more",
+  "construct_v4_more": "v4_more",
+  "route_v4_more": "v4_more",
+  "ambient_v4_less": "v4_less",
+  "construct_v4_less": "v4_less",
+  "route_v4_less": "v4_less",
+  "ambient_v4_enough": "v4_enough",
+  "construct_v4_enough": "v4_enough",
+  "route_v4_enough": "v4_enough",
+  "ambient_v4_together": "v4_together",
+  "construct_v4_together": "v4_together",
+  "route_v4_together": "v4_together",
+  "ambient_v4_alone": "v4_alone",
+  "construct_v4_alone": "v4_alone",
+  "route_v4_alone": "v4_alone",
+  "ambient_v4_fast": "v4_fast",
+  "construct_v4_fast": "v4_fast",
+  "route_v4_fast": "v4_fast",
+  "ambient_v4_safe": "v4_safe",
+  "construct_v4_safe": "v4_safe",
+  "route_v4_safe": "v4_safe",
+  "ambient_v4_strong": "v4_strong",
+  "construct_v4_strong": "v4_strong",
+  "route_v4_strong": "v4_strong",
+  "ambient_v4_tired": "v4_tired",
+  "construct_v4_tired": "v4_tired",
+  "route_v4_tired": "v4_tired",
+  "ambient_v4_happy": "v4_happy",
+  "construct_v4_happy": "v4_happy",
+  "route_v4_happy": "v4_happy",
+  "ambient_v4_worried": "v4_worried",
+  "construct_v4_worried": "v4_worried",
+  "route_v4_worried": "v4_worried",
+  "ambient_v4_thank": "v4_thank",
+  "construct_v4_thank": "v4_thank",
+  "route_v4_thank": "v4_thank",
+  "ambient_v4_sorry": "v4_sorry",
+  "construct_v4_sorry": "v4_sorry",
+  "route_v4_sorry": "v4_sorry",
+  "ambient_v4_excuse": "v4_excuse",
+  "construct_v4_excuse": "v4_excuse",
+  "route_v4_excuse": "v4_excuse",
+  "ambient_v4_meet": "v4_meet",
+  "construct_v4_meet": "v4_meet",
+  "route_v4_meet": "v4_meet",
+  "ambient_v4_invite": "v4_invite",
+  "construct_v4_invite": "v4_invite",
+  "route_v4_invite": "v4_invite",
+  "ambient_v4_return": "v4_return",
+  "construct_v4_return": "v4_return",
+  "route_v4_return": "v4_return",
+  "ambient_v4_find": "v4_find",
+  "construct_v4_find": "v4_find",
+  "route_v4_find": "v4_find",
+  "ambient_v4_borrow": "v4_borrow",
+  "construct_v4_borrow": "v4_borrow",
+  "route_v4_borrow": "v4_borrow",
+  "ambient_v4_lend": "v4_lend",
+  "construct_v4_lend": "v4_lend",
+  "route_v4_lend": "v4_lend",
+  "ambient_v4_carry": "v4_carry",
+  "construct_v4_carry": "v4_carry",
+  "route_v4_carry": "v4_carry",
+  "ambient_v4_fix": "v4_fix",
+  "construct_v4_fix": "v4_fix",
+  "route_v4_fix": "v4_fix",
+  "ambient_v4_choose": "v4_choose",
+  "construct_v4_choose": "v4_choose",
+  "route_v4_choose": "v4_choose",
+  "ambient_v4_listen": "v4_listen",
+  "construct_v4_listen": "v4_listen",
+  "route_v4_listen": "v4_listen",
+  "ambient_v4_remember": "v4_remember",
+  "construct_v4_remember": "v4_remember",
+  "route_v4_remember": "v4_remember",
+  "ambient_v4_forget": "v4_forget",
+  "construct_v4_forget": "v4_forget",
+  "route_v4_forget": "v4_forget",
+  "ambient_v4_learn": "v4_learn",
+  "construct_v4_learn": "v4_learn",
+  "route_v4_learn": "v4_learn",
+  "ambient_v4_practice": "v4_practice",
+  "construct_v4_practice": "v4_practice",
+  "route_v4_practice": "v4_practice",
+  "route_clue_barrio_0": "east",
+  "route_clue_barrio_1": "south",
+  "route_clue_barrio_2": "north",
+  "route_clue_huerto_0": "north",
+  "route_clue_huerto_1": "south",
+  "route_clue_huerto_2": "south",
+  "route_clue_sendero_0": "location",
+  "route_clue_sendero_1": "south",
+  "route_clue_sendero_2": "deliver",
+  "route_clue_costa_0": "north",
+  "route_clue_costa_1": "south",
+  "route_clue_costa_2": "south",
+  "battle_open_3": "opening",
+  "battle_open_4": "opening",
+  "battle_feint_2": "feint",
+  "battle_feint_3": "feint"
+ },
+ "dialogues": [
+  {
+   "id": "d000",
+   "concept": "origin",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "¿Y usted de dónde es?",
+   "en": "Where are you from?",
+   "choices": [
+    "Soy de Estados Unidos.",
+    "Son las tres.",
+    "Cuesta cinco pesos."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d001",
+   "concept": "greeting",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "¡Ajá! ¿Qué más?",
+   "en": "Hey! How are things?",
+   "choices": [
+    "¡Buenas! Muy bien, ¿y usted?",
+    "Necesito dos panes.",
+    "Queda a la izquierda."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d002",
+   "concept": "wellbeing",
+   "roles": [
+    "home",
+    "care",
+    "civic"
+   ],
+   "line": "¡Hola, mi amor! ¿Cómo vas?",
+   "en": "Hi, love! How are you doing?",
+   "choices": [
+    "Muy bien, gracias. ¿Y tú?",
+    "Voy a comprar papel.",
+    "Cuesta mil pesos."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d003",
+   "concept": "farewell",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "Bueno, me voy. Hasta luego.",
+   "en": "Well, I’m leaving. See you later.",
+   "choices": [
+    "¡Hasta luego! Que te vaya bien.",
+    "¿Cuánto vale el pan?",
+    "Está junto al pozo."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d004",
+   "concept": "welcome",
+   "roles": [
+    "home"
+   ],
+   "line": "Siga, siga, está en su casa.",
+   "en": "Come in; make yourself at home.",
+   "choices": [
+    "Gracias por recibirme.",
+    "Le pongo azúcar.",
+    "Voy a buscar el farol."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d005",
+   "concept": "request",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "Buenas. ¿Me regala un tinto, por favor?",
+   "en": "Hello. May I have a black coffee, please?",
+   "choices": [
+    "Claro, aquí tiene el tinto.",
+    "Aquí tiene dos velas.",
+    "Le dejo un mapa."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d006",
+   "concept": "without",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "Sin azúcar, por favor. ¿Cuánto vale?",
+   "en": "Without sugar, please. How much is it?",
+   "choices": [
+    "Le sirvo el tinto sin azúcar.",
+    "Le pongo azúcar.",
+    "Le pongo mucha leche y azúcar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d007",
+   "concept": "with",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "Quiero un café con leche, por favor.",
+   "en": "I want a coffee with milk, please.",
+   "choices": [
+    "Le sirvo café con leche.",
+    "Le sirvo café sin leche.",
+    "Le sirvo agua sola."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d008",
+   "concept": "only",
+   "roles": [
+    "food"
+   ],
+   "line": "Solo un agua, por favor. Nada más.",
+   "en": "Just one water, please. Nothing else.",
+   "choices": [
+    "Aquí tiene un agua.",
+    "Aquí tiene un agua y un pan.",
+    "Aquí tiene dos cafés."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d009",
+   "concept": "quantity",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "Necesito dos panes, dos aguas y un mango. No gastes más de veinte pesos.",
+   "en": "I need two breads, two waters and a mango. Don’t spend more than twenty pesos.",
+   "choices": [
+    "Llevo dos panes, dos aguas y un mango.",
+    "Llevo un pan y dos mangos.",
+    "Llevo tres panes y un agua."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d010",
+   "concept": "takeout",
+   "roles": [
+    "food"
+   ],
+   "line": "Dos aguas y una arepa para llevar.",
+   "en": "Two waters and an arepa to go.",
+   "choices": [
+    "Se lo preparo para llevar.",
+    "Se lo sirvo en la mesa para comer aquí.",
+    "Le preparo solo una bebida."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d011",
+   "concept": "price",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "¿Cuánto vale?",
+   "en": "How much is it?",
+   "choices": [
+    "Vale cinco pesos.",
+    "Queda a la derecha.",
+    "Me llamo Rosa."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d012",
+   "concept": "payment",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "¿Me paga ahora o se lo apunto en el cuaderno?",
+   "en": "Will you pay now or should I put it on your tab?",
+   "choices": [
+    "Le pago ahora, aquí tiene.",
+    "Voy por el camino del sur.",
+    "Me voy a dormir."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d013",
+   "concept": "fruit",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "¡Mango, piña, patilla! ¡A la orden, mi amor!",
+   "en": "Mango, pineapple, watermelon! At your service!",
+   "choices": [
+    "Me regala una piña, por favor.",
+    "Me regala una cuerda.",
+    "Me regala un mapa."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d014",
+   "concept": "supplies",
+   "roles": [
+    "civic",
+    "trail",
+    "coach"
+   ],
+   "line": "Necesito dos velas y una cuerda. Tengo veinticuatro pesos, ¿me haces un descuento?",
+   "en": "I need two candles and a rope. I have twenty-four pesos; will you give me a discount?",
+   "choices": [
+    "Tengo las dos velas y la cuerda.",
+    "Tengo un pan y dos cafés.",
+    "Tengo dos cuerdas y una vela."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d015",
+   "concept": "right",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "Siga derecho dos cuadras y ahí voltee a la derecha.",
+   "en": "Go straight two blocks and turn right.",
+   "choices": [
+    "Sigo derecho y luego a la derecha.",
+    "Sigo derecho y luego a la izquierda.",
+    "Regreso por donde vine."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d016",
+   "concept": "left",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "Siga derecho y voltee a la izquierda.",
+   "en": "Go straight and turn left.",
+   "choices": [
+    "Doblo a la izquierda.",
+    "Doblo a la derecha.",
+    "Me quedo aquí."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d017",
+   "concept": "where",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "¿Dónde está la carta?",
+   "en": "Where is the letter?",
+   "choices": [
+    "Está en la mesa.",
+    "Cuesta tres pesos.",
+    "Es la una."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d018",
+   "concept": "location",
+   "roles": [
+    "trail",
+    "home",
+    "civic"
+   ],
+   "line": "La cesta está junto al pozo, no dentro de la casa.",
+   "en": "The basket is beside the well, not inside the house.",
+   "choices": [
+    "Busco junto al pozo.",
+    "Busco dentro de la casa.",
+    "Busco en el otro barrio."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d019",
+   "concept": "north",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "El árbol queda al norte del huerto.",
+   "en": "The tree is north of the orchard.",
+   "choices": [
+    "Voy hacia el norte.",
+    "Voy hacia el sur.",
+    "Voy hacia el oeste."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d020",
+   "concept": "south",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "El refugio queda al sur del camino.",
+   "en": "The shelter is south of the road.",
+   "choices": [
+    "Voy hacia el sur.",
+    "Voy hacia el norte.",
+    "Voy hacia el este."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d021",
+   "concept": "east",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "El mural está al este de la plaza.",
+   "en": "The mural is east of the square.",
+   "choices": [
+    "Voy hacia el este.",
+    "Voy hacia el oeste.",
+    "Voy hacia el sur."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d022",
+   "concept": "repeat",
+   "roles": [
+    "civic",
+    "home"
+   ],
+   "line": "Qué pena, no le entendí. ¿Me repite más despacio?",
+   "en": "Sorry, I did not understand. Would you repeat more slowly?",
+   "choices": [
+    "Claro, se lo repito más despacio.",
+    "Le hablo todavía más rápido.",
+    "No le digo nada."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d023",
+   "concept": "help",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "¿Me haces el favor?",
+   "en": "Would you do me a favor?",
+   "choices": [
+    "Claro, ¿qué necesitas?",
+    "Son dos pesos.",
+    "Estoy en la playa."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d024",
+   "concept": "deliver",
+   "roles": [
+    "food",
+    "civic",
+    "trail"
+   ],
+   "line": "¿Me haces un mandado? Llévale esta mojarra frita a Don Ever, el del mango.",
+   "en": "Will you run an errand for me? Take this fried fish to Don Ever, the mango vendor.",
+   "choices": [
+    "Se la llevo a Don Ever.",
+    "Me como la mojarra aquí.",
+    "Le llevo dos velas a Don Ever."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d025",
+   "concept": "seek",
+   "roles": [
+    "trail",
+    "home",
+    "civic"
+   ],
+   "line": "Busca el farol perdido, por favor.",
+   "en": "Please look for the lost lantern.",
+   "choices": [
+    "Voy a buscar el farol.",
+    "Voy a vender el farol nuevo.",
+    "Voy a comprar pan."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d026",
+   "concept": "slow",
+   "roles": [
+    "care",
+    "home",
+    "coach"
+   ],
+   "line": "Acércate despacio. El perro tiene miedo.",
+   "en": "Approach slowly. The dog is afraid.",
+   "choices": [
+    "Me acerco despacio y con calma.",
+    "Corro hacia él.",
+    "Grito desde lejos."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d027",
+   "concept": "care",
+   "roles": [
+    "care",
+    "home"
+   ],
+   "line": "¿Puedo quedarme con él?",
+   "en": "May I keep him?",
+   "choices": [
+    "Sí, si lo cuidas bien.",
+    "El café cuesta dos pesos.",
+    "Está al oeste."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d028",
+   "concept": "water",
+   "roles": [
+    "home",
+    "care",
+    "food"
+   ],
+   "line": "Que no se te olvide tomar agua.",
+   "en": "Don’t forget to drink water.",
+   "choices": [
+    "Voy a tomar agua ahora.",
+    "Ya tomé café, gracias.",
+    "Voy a lavar los platos."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d029",
+   "concept": "food",
+   "roles": [
+    "home",
+    "care"
+   ],
+   "line": "¡Ay, mijo, estás flaquito! ¿Ya comiste?",
+   "en": "Oh, dear, you look thin! Have you eaten?",
+   "choices": [
+    "Todavía no. Voy a comer una arepa.",
+    "Mi casa queda al sur.",
+    "Estoy comprando cuerda."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d030",
+   "concept": "rest",
+   "roles": [
+    "home",
+    "care",
+    "coach"
+   ],
+   "line": "Te dice: Estoy cansado.",
+   "en": "They tell you: I’m tired.",
+   "choices": [
+    "Descansemos un rato.",
+    "Corramos más rápido.",
+    "Compra dos velas."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d031",
+   "concept": "clean",
+   "roles": [
+    "care",
+    "home"
+   ],
+   "line": "La mesa está sucia. ¿Puedes limpiarla?",
+   "en": "The table is dirty. Can you clean it?",
+   "choices": [
+    "Sí, la limpio con un paño.",
+    "Sí, la pongo en la sala.",
+    "No, ya está limpia."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d032",
+   "concept": "shelter",
+   "roles": [
+    "home",
+    "trail",
+    "care"
+   ],
+   "line": "¡Se vino el aguacero! ¿Qué haces?",
+   "en": "A downpour has started! What do you do?",
+   "choices": [
+    "Busco un lugar cubierto.",
+    "Me quedo bajo la lluvia.",
+    "Voy al mar a nadar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d033",
+   "concept": "heat",
+   "roles": [
+    "trail",
+    "care",
+    "home"
+   ],
+   "line": "Hace mucho calor. Vamos a la sombra.",
+   "en": "It’s very hot. Let’s go into the shade.",
+   "choices": [
+    "Sí, busquemos sombra.",
+    "Vamos al sol.",
+    "Encendamos la estufa."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d034",
+   "concept": "cook",
+   "roles": [
+    "home",
+    "food"
+   ],
+   "line": "Para la arepa necesito harina de maíz, queso y agua.",
+   "en": "For the arepa I need corn flour, cheese and water.",
+   "choices": [
+    "Busco harina de maíz, queso y agua.",
+    "Busco pescado y limón.",
+    "Busco papel y una vela."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d035",
+   "concept": "charge",
+   "roles": [
+    "coach",
+    "trail"
+   ],
+   "line": "Se prepara para embestir.",
+   "en": "They prepare to charge.",
+   "choices": [
+    "Me aparto y esquivo.",
+    "Bajo la guardia y me quedo quieto.",
+    "Me acerco sin mirar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d036",
+   "concept": "guard",
+   "roles": [
+    "coach",
+    "trail"
+   ],
+   "line": "Se protege detrás de su escudo.",
+   "en": "They protect themselves behind their shield.",
+   "choices": [
+    "Me concentro y espero una oportunidad.",
+    "Golpeo el escudo de nuevo.",
+    "Le doy la espalda sin mirar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d037",
+   "concept": "opening",
+   "roles": [
+    "coach",
+    "trail"
+   ],
+   "line": "Baja la guardia y queda expuesto.",
+   "en": "They lower their guard and become exposed.",
+   "choices": [
+    "Aprovecho la oportunidad para actuar.",
+    "Sigo esperando sin mirar.",
+    "Me voy a cocinar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d038",
+   "concept": "feint",
+   "roles": [
+    "coach",
+    "trail"
+   ],
+   "line": "Te dice: Tienes razón. Pero aprieta el puño.",
+   "en": "They say you are right, but clench their fist.",
+   "choices": [
+    "Tengo cuidado. No bajo mi guardia.",
+    "Me acerco sin cuidado.",
+    "Me pongo a dormir."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d039",
+   "concept": "agreement",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "Te dice: Tienes razón.",
+   "en": "They tell you: You’re right.",
+   "choices": [
+    "Gracias por escucharme.",
+    "No entiendo dónde está el pozo.",
+    "Necesito agua y pan."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d040",
+   "concept": "permission",
+   "roles": [
+    "civic",
+    "trail"
+   ],
+   "line": "Te dice: Con permiso.",
+   "en": "They tell you: Excuse me.",
+   "choices": [
+    "Adelante, pase usted.",
+    "Vale cinco pesos.",
+    "No necesito azúcar."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d041",
+   "concept": "wait",
+   "roles": [
+    "civic",
+    "home",
+    "coach"
+   ],
+   "line": "Te dice: Un momentico, déjame pensar.",
+   "en": "They tell you: Just a moment, let me think.",
+   "choices": [
+    "Claro, espero un momento.",
+    "¡Date prisa, corre!",
+    "Voy a comprar un tinto."
+   ],
+   "voiced": true
+  },
+  {
+   "id": "d042",
+   "concept": "vet",
+   "roles": [
+    "home",
+    "care"
+   ],
+   "line": "La veterinaria pide una cita para mañana.",
+   "en": "The vet asks for an appointment tomorrow.",
+   "choices": [
+    "¿A qué hora es la cita?",
+    "Me regala dos panes.",
+    "La carta está en la mesa."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d043",
+   "concept": "plants",
+   "roles": [
+    "home",
+    "trail"
+   ],
+   "line": "La tierra está seca. Hay que regar las plantas.",
+   "en": "The soil is dry. The plants need watering.",
+   "choices": [
+    "Voy a regar las plantas.",
+    "Voy a encender la estufa.",
+    "Voy a guardar el mapa."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d044",
+   "concept": "home",
+   "roles": [
+    "home",
+    "care"
+   ],
+   "line": "Es tarde. Regresen juntos a casa.",
+   "en": "It’s late. Go home together.",
+   "choices": [
+    "Volvemos juntos a casa.",
+    "Vamos más lejos del barrio.",
+    "Me quedo en la calle."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "d045",
+   "concept": "name",
+   "roles": [
+    "home",
+    "civic",
+    "care"
+   ],
+   "line": "¿Cómo se llama tu compañero?",
+   "en": "What is your companion called?",
+   "choices": [
+    "Todavía no tiene nombre.",
+    "Son las ocho.",
+    "Está al norte."
+   ],
+   "voiced": false
+  },
+  {
+   "id": "v4_key",
+   "concept": "v4_key",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "La puerta está cerrada. ¿Qué necesitas para abrirla?",
+   "en": "The door is locked. What do you need to open it?",
+   "choices": [
+    "Necesito una llave para abrir la puerta.",
+    "Necesito una silla para sentarme.",
+    "Necesito cerrar la puerta con llave."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I need a key to open the door.",
+    "sentence": "Necesito una llave para abrir la puerta.",
+    "tiles": [
+     "Necesito",
+     "una llave",
+     "para abrir",
+     "la puerta."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_window",
+   "concept": "v4_window",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Hace calor en la sala. ¿Puedes dejar entrar aire fresco?",
+   "en": "It's hot in the living room. Can you let some fresh air in?",
+   "choices": [
+    "Voy a abrir la ventana ahora.",
+    "Voy a cerrar la puerta.",
+    "Voy a encender la estufa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to open the window now.",
+    "sentence": "Voy a abrir la ventana ahora.",
+    "tiles": [
+     "Voy a",
+     "abrir",
+     "la ventana",
+     "ahora."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_table",
+   "concept": "v4_table",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "La cena está lista. ¿Dónde ponemos los platos?",
+   "en": "Dinner is ready. Where do we put the plates?",
+   "choices": [
+    "Ponemos los platos sobre la mesa.",
+    "Lavamos los platos en la cocina.",
+    "Guardamos los platos hasta mañana."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We put the plates on the table.",
+    "sentence": "Ponemos los platos sobre la mesa.",
+    "tiles": [
+     "Ponemos",
+     "los platos",
+     "sobre",
+     "la mesa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_chair",
+   "concept": "v4_chair",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "No hay dónde sentarse. ¿Qué puedes traer?",
+   "en": "There is nowhere to sit. What can you bring?",
+   "choices": [
+    "Te traigo una silla para que te sientes.",
+    "Te traigo una mesa para comer.",
+    "Te traigo agua para la sed."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll bring a chair for you.",
+    "sentence": "Te traigo una silla para que te sientes.",
+    "tiles": [
+     "Te traigo",
+     "una silla",
+     "para que",
+     "te sientes."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_blanket",
+   "concept": "v4_blanket",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "El cachorro tiene frío esta noche. ¿Qué le das?",
+   "en": "The puppy is cold tonight. What do you give him?",
+   "choices": [
+    "Le doy una manta para que no tenga frío.",
+    "Le doy agua porque tiene sed.",
+    "Abro la ventana porque tiene calor."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll give him a blanket to keep warm.",
+    "sentence": "Le doy una manta para que no tenga frío.",
+    "tiles": [
+     "Le doy",
+     "una manta",
+     "para que",
+     "no tenga frío."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_towel",
+   "concept": "v4_towel",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "El perro acaba de salir del agua. Está mojado.",
+   "en": "The dog just got out of the water. He's wet.",
+   "choices": [
+    "Lo seco con una toalla limpia.",
+    "Lo llevo al agua otra vez.",
+    "Le doy comida porque tiene hambre."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll dry him with a towel.",
+    "sentence": "Lo seco con una toalla limpia.",
+    "tiles": [
+     "Lo seco",
+     "con",
+     "una toalla",
+     "limpia."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_leash",
+   "concept": "v4_leash",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "Vamos a pasear al perro por la calle. ¿Qué falta?",
+   "en": "We're going to walk the dog along the street. What's missing?",
+   "choices": [
+    "Necesito la correa antes de salir.",
+    "Necesito la comida para el gato.",
+    "Necesito la llave antes de entrar."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I need the leash before we go out.",
+    "sentence": "Necesito la correa antes de salir.",
+    "tiles": [
+     "Necesito",
+     "la correa",
+     "antes de",
+     "salir."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_brush",
+   "concept": "v4_brush",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "El gato tiene el pelo enredado. ¿Qué buscas?",
+   "en": "The cat's fur is tangled. What are you looking for?",
+   "choices": [
+    "Busco el cepillo para el gato.",
+    "Busco la comida para el gato.",
+    "Busco una cama para el gato."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm looking for the brush for the cat.",
+    "sentence": "Busco el cepillo para el gato.",
+    "tiles": [
+     "Busco",
+     "el cepillo",
+     "para",
+     "el gato."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_bowl",
+   "concept": "v4_bowl",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "No hay dónde poner la comida del perro.",
+   "en": "There is nowhere to put the dog's food.",
+   "choices": [
+    "Pongo la comida en un tazón.",
+    "Pongo el agua en la botella.",
+    "Busco la comida del gato."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I put the food in a bowl.",
+    "sentence": "Pongo la comida en un tazón.",
+    "tiles": [
+     "Pongo",
+     "la comida",
+     "en",
+     "un tazón."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_medicine",
+   "concept": "v4_medicine",
+   "roles": [
+    "care"
+   ],
+   "gate": 2,
+   "line": "La veterinaria dejó un tratamiento para tu compañero.",
+   "en": "The vet left a treatment for your companion.",
+   "choices": [
+    "Sigo las instrucciones de la medicina.",
+    "Espero una semana para empezar.",
+    "Le doy el doble para que sane rápido."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll follow the instructions for the medicine.",
+    "sentence": "Sigo las instrucciones de la medicina.",
+    "tiles": [
+     "Sigo",
+     "las instrucciones",
+     "de",
+     "la medicina."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_appointment",
+   "concept": "v4_appointment",
+   "roles": [
+    "care"
+   ],
+   "gate": 2,
+   "line": "La veterinaria puede ver al perro el jueves.",
+   "en": "The vet can see the dog on Thursday.",
+   "choices": [
+    "Quiero pedir una cita para el jueves.",
+    "Quiero cancelar la cita del jueves.",
+    "Quiero pedir una cita para el lunes."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'd like to make an appointment for Thursday.",
+    "sentence": "Quiero pedir una cita para el jueves.",
+    "tiles": [
+     "Quiero",
+     "pedir",
+     "una cita",
+     "para el jueves."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_market_bag",
+   "concept": "v4_market_bag",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Compraste pan, fruta y queso. ¿Cómo te los llevas?",
+   "en": "You bought bread, fruit and cheese. How do you carry them home?",
+   "choices": [
+    "Pongo todo en una bolsa.",
+    "Me como todo aquí mismo.",
+    "Me llevo solamente el pan."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll put everything in a bag.",
+    "sentence": "Pongo todo en una bolsa.",
+    "tiles": [
+     "Pongo",
+     "todo",
+     "en",
+     "una bolsa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_cheese",
+   "concept": "v4_cheese",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "La arepa está lista. ¿Qué le ponemos encima?",
+   "en": "The arepa is ready. What do we put on top?",
+   "choices": [
+    "Pongo el queso sobre la arepa.",
+    "Pongo el queso en la nevera.",
+    "Pongo la arepa a calentar otra vez."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll put the cheese on the arepa.",
+    "sentence": "Pongo el queso sobre la arepa.",
+    "tiles": [
+     "Pongo",
+     "el queso",
+     "sobre",
+     "la arepa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_salt",
+   "concept": "v4_salt",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "La sopa necesita un poco más de sabor, pero no azúcar.",
+   "en": "The soup needs a bit more flavor, but not sugar.",
+   "choices": [
+    "Le pongo un poco de sal a la sopa.",
+    "Le pongo un poco de azúcar a la sopa.",
+    "Le pongo más agua a la sopa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll add a little salt to the soup.",
+    "sentence": "Le pongo un poco de sal a la sopa.",
+    "tiles": [
+     "Le pongo",
+     "un poco de",
+     "sal",
+     "a la sopa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_spoon",
+   "concept": "v4_spoon",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Tienes sopa caliente. ¿Con qué la comes?",
+   "en": "You have hot soup. What do you eat it with?",
+   "choices": [
+    "Como la sopa con una cuchara.",
+    "Como la sopa con un tenedor.",
+    "Corto el pan con un cuchillo."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I eat the soup with a spoon.",
+    "sentence": "Como la sopa con una cuchara.",
+    "tiles": [
+     "Como",
+     "la sopa",
+     "con",
+     "una cuchara."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_fork",
+   "concept": "v4_fork",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Hay arroz en el plato. No tienes cubiertos.",
+   "en": "There's rice on the plate. You don't have utensils.",
+   "choices": [
+    "¿Me trae el tenedor, por favor?",
+    "¿Me trae otro plato, por favor?",
+    "¿Me trae la cuenta, por favor?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Could you bring me the fork, please?",
+    "sentence": "¿Me trae el tenedor, por favor?",
+    "tiles": [
+     "¿Me trae",
+     "el tenedor,",
+     "por favor?"
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_bottle",
+   "concept": "v4_bottle",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Vas a caminar mucho y necesitas llevar agua.",
+   "en": "You're going to walk a lot and need to carry water.",
+   "choices": [
+    "Me llevo una botella de agua conmigo.",
+    "Me llevo una botella vacía.",
+    "Tomo agua cuando vuelva a la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll take a bottle of water with me.",
+    "sentence": "Me llevo una botella de agua conmigo.",
+    "tiles": [
+     "Me llevo",
+     "una botella",
+     "de agua",
+     "conmigo."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_rice",
+   "concept": "v4_rice",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Preparamos un almuerzo con pescado y plátano. ¿Qué acompaña bien el plato?",
+   "en": "We're making lunch with fish and plantain. What goes well with the dish?",
+   "choices": [
+    "Podemos servir arroz con el pescado.",
+    "Podemos cocinar el pescado mañana.",
+    "Podemos servir café con el pescado."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We can serve rice with the fish.",
+    "sentence": "Podemos servir arroz con el pescado.",
+    "tiles": [
+     "Podemos",
+     "servir",
+     "arroz",
+     "con el pescado."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_beans",
+   "concept": "v4_beans",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Tenemos arroz y queremos cocinar unos granos.",
+   "en": "We have rice and want to cook some legumes.",
+   "choices": [
+    "Vamos a cocinar los frijoles para el almuerzo.",
+    "Vamos a cocinar el pescado para el almuerzo.",
+    "Vamos a comer arroz solo."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Let's cook the beans for lunch.",
+    "sentence": "Vamos a cocinar los frijoles para el almuerzo.",
+    "tiles": [
+     "Vamos a",
+     "cocinar",
+     "los frijoles",
+     "para el almuerzo."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_fish",
+   "concept": "v4_fish",
+   "roles": [
+    "food"
+   ],
+   "gate": 2,
+   "line": "Don Mateo llegó del mar con la pesca del día.",
+   "en": "Don Mateo came from the sea with today's catch.",
+   "choices": [
+    "Quiero comprar el pescado fresco.",
+    "Quiero comprar la carne fresca.",
+    "Quiero vender el pescado fresco."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'd like to buy the fresh fish.",
+    "sentence": "Quiero comprar el pescado fresco.",
+    "tiles": [
+     "Quiero",
+     "comprar",
+     "el pescado",
+     "fresco."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_banana",
+   "concept": "v4_banana",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Para acompañar el pescado quiero unos patacones.",
+   "en": "I want some fried plantains to go with the fish.",
+   "choices": [
+    "Necesito un plátano verde para hacer patacones.",
+    "Necesito un plátano maduro para hacer patacones.",
+    "Necesito harina de maíz para hacer patacones."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I need a green plantain to make patacones.",
+    "sentence": "Necesito un plátano verde para hacer patacones.",
+    "tiles": [
+     "Necesito",
+     "un plátano",
+     "verde",
+     "para hacer patacones."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_pineapple",
+   "concept": "v4_pineapple",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Quiero un jugo de fruta tropical, no de mango.",
+   "en": "I want a tropical fruit juice, not mango.",
+   "choices": [
+    "Hagamos un jugo de piña.",
+    "Hagamos un jugo de mango.",
+    "Hagamos un café con leche."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Let's make pineapple juice.",
+    "sentence": "Hagamos un jugo de piña.",
+    "tiles": [
+     "Hagamos",
+     "un jugo",
+     "de",
+     "piña."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_lemon",
+   "concept": "v4_lemon",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Dale un toque ácido al pescado asado.",
+   "en": "Give the grilled fish a tangy touch.",
+   "choices": [
+    "Exprimo un poco de limón sobre el pescado.",
+    "Le pongo azúcar al pescado.",
+    "Le pongo más sal al pescado."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll squeeze some lime over the fish.",
+    "sentence": "Exprimo un poco de limón sobre el pescado.",
+    "tiles": [
+     "Exprimo",
+     "un poco de",
+     "limón",
+     "sobre el pescado."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_breakfast",
+   "concept": "v4_breakfast",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Son las siete de la mañana. ¿Comemos antes de salir?",
+   "en": "It's seven in the morning. Shall we eat before leaving?",
+   "choices": [
+    "Desayunemos antes de salir.",
+    "Ayer almorzamos antes de salir.",
+    "Cenemos antes de salir."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Let's have breakfast before we leave.",
+    "sentence": "Desayunemos antes de salir.",
+    "tiles": [
+     "Desayunemos",
+     "antes de",
+     "salir."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_lunch",
+   "concept": "v4_lunch",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Es mediodía y tenemos hambre.",
+   "en": "It's noon and we're hungry.",
+   "choices": [
+    "Voy a preparar el almuerzo para todos.",
+    "Voy a preparar el desayuno para todos.",
+    "Voy a preparar la cena para todos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to prepare lunch for everyone.",
+    "sentence": "Voy a preparar el almuerzo para todos.",
+    "tiles": [
+     "Voy a",
+     "preparar",
+     "el almuerzo",
+     "para todos."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_dinner",
+   "concept": "v4_dinner",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Ya anocheció. Toda la familia está en casa.",
+   "en": "Night has fallen. The whole family is home.",
+   "choices": [
+    "Vamos a cenar todos juntos.",
+    "Vamos a desayunar todos juntos.",
+    "Vamos a almorzar todos juntos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We're going to have dinner together.",
+    "sentence": "Vamos a cenar todos juntos.",
+    "tiles": [
+     "Vamos a",
+     "cenar",
+     "todos",
+     "juntos."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_receipt",
+   "concept": "v4_receipt",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "Ya pagaste. Quieres guardar una prueba de la compra.",
+   "en": "You've paid. You want to keep proof of the purchase.",
+   "choices": [
+    "¿Me da el recibo de la compra?",
+    "¿Me da el precio de la compra?",
+    "¿Me cambia este billete, por favor?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Could you give me the receipt for the purchase?",
+    "sentence": "¿Me da el recibo de la compra?",
+    "tiles": [
+     "¿Me da",
+     "el recibo",
+     "de",
+     "la compra?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_change",
+   "concept": "v4_change",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "Cuesta ocho pesos. Pagaste con diez.",
+   "en": "It costs eight pesos. You paid with ten.",
+   "choices": [
+    "Me devuelven dos pesos.",
+    "Me devuelven ocho pesos.",
+    "Me devuelven diez pesos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "They give me back two pesos.",
+    "sentence": "Me devuelven dos pesos.",
+    "tiles": [
+     "Me devuelven",
+     "dos",
+     "pesos."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_expensive",
+   "concept": "v4_expensive",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "El sombrero cuesta más dinero del que tienes.",
+   "en": "The hat costs more money than you have.",
+   "choices": [
+    "Ese sombrero es demasiado caro para mí.",
+    "Ese sombrero está barato para mí.",
+    "Ese sombrero es muy grande para mí."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "That hat is too expensive for me.",
+    "sentence": "Ese sombrero es demasiado caro para mí.",
+    "tiles": [
+     "Ese sombrero",
+     "es",
+     "demasiado caro",
+     "para mí."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_cheap",
+   "concept": "v4_cheap",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "Hay dos camisas: una cuesta veinte y otra diez. Solo tienes doce pesos.",
+   "en": "There are two shirts: one costs twenty and the other ten. You only have twelve pesos.",
+   "choices": [
+    "Voy a comprar la que es más barata.",
+    "Voy a comprar la que es más cara.",
+    "Voy a comprar las dos camisas."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to buy the cheaper one.",
+    "sentence": "Voy a comprar la que es más barata.",
+    "tiles": [
+     "Voy a",
+     "comprar",
+     "la que es",
+     "más barata."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_size",
+   "concept": "v4_size",
+   "roles": [
+    "civic"
+   ],
+   "gate": 1,
+   "line": "Te gusta esa camisa, pero es demasiado grande.",
+   "en": "You like that shirt, but it's too big.",
+   "choices": [
+    "¿Tiene esta camisa en mi talla?",
+    "¿Tiene esta camisa más grande?",
+    "¿Tiene esta camisa en otro color?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Do you have this shirt in my size?",
+    "sentence": "¿Tiene esta camisa en mi talla?",
+    "tiles": [
+     "¿Tiene",
+     "esta camisa",
+     "en",
+     "mi talla?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_color",
+   "concept": "v4_color",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Buscas una camisa del color del cielo despejado.",
+   "en": "You're looking for a shirt the color of a clear sky.",
+   "choices": [
+    "Busco una camisa de color azul.",
+    "Busco una camisa de color rojo.",
+    "Busco una camisa de color negro."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm looking for a blue shirt.",
+    "sentence": "Busco una camisa de color azul.",
+    "tiles": [
+     "Busco",
+     "una camisa",
+     "de color",
+     "azul."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_shirt",
+   "concept": "v4_shirt",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Te vas a cambiar para la fiesta. ¿Qué prenda va arriba?",
+   "en": "You're changing for the party. What garment goes on top?",
+   "choices": [
+    "Voy a ponerme una camisa limpia.",
+    "Voy a ponerme unos zapatos limpios.",
+    "Voy a quitarme la camisa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to put on a shirt.",
+    "sentence": "Voy a ponerme una camisa limpia.",
+    "tiles": [
+     "Voy a",
+     "ponerme",
+     "una camisa",
+     "limpia."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_shoes",
+   "concept": "v4_shoes",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "El camino tiene barro. No conviene ir descalzo.",
+   "en": "The road is muddy. It's not a good idea to go barefoot.",
+   "choices": [
+    "Me pongo unos zapatos resistentes.",
+    "Me quito los zapatos para caminar.",
+    "Me pongo un sombrero grande."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll put on my sturdy shoes.",
+    "sentence": "Me pongo unos zapatos resistentes.",
+    "tiles": [
+     "Me pongo",
+     "unos zapatos",
+     "resistentes."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_hat",
+   "concept": "v4_hat",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "El sol pega fuerte en el sendero.",
+   "en": "The sun is beating down on the trail.",
+   "choices": [
+    "Llevo un sombrero para protegerme del sol.",
+    "Llevo una chaqueta para protegerme del frío.",
+    "Llevo un paraguas para protegerme de la lluvia."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll wear a hat to protect my head.",
+    "sentence": "Llevo un sombrero para protegerme del sol.",
+    "tiles": [
+     "Llevo",
+     "un sombrero",
+     "para protegerme",
+     "del sol."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_backpack",
+   "concept": "v4_backpack",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "Vas a llevar agua, pan y un mapa al monte.",
+   "en": "You're taking water, bread and a map to the hills.",
+   "choices": [
+    "Guardo todo en mi mochila.",
+    "Dejo todo en la casa.",
+    "Llevo solamente el pan."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll put everything in my backpack.",
+    "sentence": "Guardo todo en mi mochila.",
+    "tiles": [
+     "Guardo",
+     "todo",
+     "en",
+     "mi mochila."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_map_item",
+   "concept": "v4_map_item",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "No conoces el camino hacia el nuevo barrio.",
+   "en": "You don't know the way to the new neighborhood.",
+   "choices": [
+    "Miro un mapa para encontrar el camino.",
+    "Sigo por el camino que ya conozco.",
+    "Espero a un amigo en la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll look at a map to find the way.",
+    "sentence": "Miro un mapa para encontrar el camino.",
+    "tiles": [
+     "Miro",
+     "un mapa",
+     "para encontrar",
+     "el camino."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_bridge",
+   "concept": "v4_bridge",
+   "roles": [
+    "trail"
+   ],
+   "gate": 2,
+   "line": "El camino cruza un arroyo. Hay un paso de piedra.",
+   "en": "The road crosses a canal. There is a stone crossing.",
+   "choices": [
+    "Podemos cruzar por el puente.",
+    "Podemos cruzar nadando.",
+    "Tenemos que regresar a la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We can cross over the bridge.",
+    "sentence": "Podemos cruzar por el puente.",
+    "tiles": [
+     "Podemos",
+     "cruzar",
+     "por",
+     "el puente."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_well",
+   "concept": "v4_well",
+   "roles": [
+    "trail"
+   ],
+   "gate": 2,
+   "line": "En el huerto hay un lugar de donde sacamos agua.",
+   "en": "In the orchard there's a place from which we draw water.",
+   "choices": [
+    "Vamos a sacar agua del pozo.",
+    "Vamos a echar agua al pozo.",
+    "Vamos a comprar agua en la tienda."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Let's go get water from the well.",
+    "sentence": "Vamos a sacar agua del pozo.",
+    "tiles": [
+     "Vamos a",
+     "sacar agua",
+     "del",
+     "pozo."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_tree",
+   "concept": "v4_tree",
+   "roles": [
+    "trail"
+   ],
+   "gate": 2,
+   "line": "Busca sombra bajo las ramas del mango.",
+   "en": "Look for shade beneath the mango tree's branches.",
+   "choices": [
+    "Voy a descansar debajo del árbol.",
+    "Voy a descansar al sol.",
+    "Voy a subirme al árbol."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll rest under the tree.",
+    "sentence": "Voy a descansar debajo del árbol.",
+    "tiles": [
+     "Voy a",
+     "descansar",
+     "debajo",
+     "del árbol."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_corner",
+   "concept": "v4_corner",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "Sigue hasta donde se encuentran las dos calles.",
+   "en": "Continue to where the two streets meet.",
+   "choices": [
+    "Me detengo en la esquina del barrio.",
+    "Me detengo a mitad de la cuadra.",
+    "Sigo sin parar hasta la plaza."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll stop at the corner.",
+    "sentence": "Me detengo en la esquina del barrio.",
+    "tiles": [
+     "Me detengo",
+     "en",
+     "la esquina",
+     "del barrio."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_straight",
+   "concept": "v4_straight",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "No voltees todavía. Sigue en la misma dirección.",
+   "en": "Don't turn yet. Keep going in the same direction.",
+   "choices": [
+    "Sigo derecho hasta la plaza.",
+    "Volteo a la izquierda ahora.",
+    "Me devuelvo para la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll walk straight ahead until the square.",
+    "sentence": "Sigo derecho hasta la plaza.",
+    "tiles": [
+     "Sigo derecho",
+     "hasta",
+     "la plaza."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_between",
+   "concept": "v4_between",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "El banco está en medio de la fuente y la iglesia.",
+   "en": "The bench is in the middle of the fountain and the church.",
+   "choices": [
+    "Busco entre la fuente y la iglesia.",
+    "Busco detrás de la iglesia.",
+    "Busco lejos de la fuente."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll look between the fountain and the church.",
+    "sentence": "Busco entre la fuente y la iglesia.",
+    "tiles": [
+     "Busco",
+     "entre",
+     "la fuente",
+     "y la iglesia."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_behind",
+   "concept": "v4_behind",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "La nota no está delante del mural. Está al otro lado.",
+   "en": "The note isn't in front of the mural. It's on the other side.",
+   "choices": [
+    "Busco la nota detrás del mural.",
+    "Busco la nota delante del mural.",
+    "Busco la nota debajo del mural."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm looking behind the mural.",
+    "sentence": "Busco la nota detrás del mural.",
+    "tiles": [
+     "Busco",
+     "la nota",
+     "detrás del",
+     "mural."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_front",
+   "concept": "v4_front",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "Nos vemos en la entrada principal, no por detrás.",
+   "en": "We'll meet at the main entrance, not around the back.",
+   "choices": [
+    "Espero delante de la casa.",
+    "Espero detrás de la casa.",
+    "Espero dentro de la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll wait in front of the house.",
+    "sentence": "Espero delante de la casa.",
+    "tiles": [
+     "Espero",
+     "delante de",
+     "la casa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_under",
+   "concept": "v4_under",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "La caja está bajo la mesa, no encima.",
+   "en": "The box is under the table, not on top.",
+   "choices": [
+    "Busco la caja debajo de la mesa.",
+    "Busco la caja encima de la mesa.",
+    "Busco la caja al lado de la mesa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll look under the table.",
+    "sentence": "Busco la caja debajo de la mesa.",
+    "tiles": [
+     "Busco",
+     "la caja",
+     "debajo de",
+     "la mesa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_above",
+   "concept": "v4_above",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Dejé el libro sobre la mesa.",
+   "en": "I left the book on the table.",
+   "choices": [
+    "El libro está encima de la mesa.",
+    "El libro está debajo de la mesa.",
+    "El libro está al lado de la mesa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The book is on top of the table.",
+    "sentence": "El libro está encima de la mesa.",
+    "tiles": [
+     "El libro",
+     "está",
+     "encima de",
+     "la mesa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_inside",
+   "concept": "v4_inside",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Guardé la carta en la caja y cerré la tapa.",
+   "en": "I put the letter in the box and closed the lid.",
+   "choices": [
+    "La carta está dentro de la caja.",
+    "La carta está fuera de la caja.",
+    "La carta está debajo de la caja."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The letter is inside the box.",
+    "sentence": "La carta está dentro de la caja.",
+    "tiles": [
+     "La carta",
+     "está",
+     "dentro de",
+     "la caja."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_outside",
+   "concept": "v4_outside",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "El perro no entró en la casa.",
+   "en": "The dog didn't go inside the house.",
+   "choices": [
+    "El perro espera fuera de la casa.",
+    "El perro duerme dentro de la casa.",
+    "El perro acaba de entrar a la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The dog is waiting outside the house.",
+    "sentence": "El perro espera fuera de la casa.",
+    "tiles": [
+     "El perro",
+     "espera",
+     "fuera de",
+     "la casa."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_near",
+   "concept": "v4_near",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "La fuente está a una distancia muy corta de aquí.",
+   "en": "The fountain is a very short distance from here.",
+   "choices": [
+    "La fuente está a pocos pasos de aquí.",
+    "La fuente está lejos de aquí.",
+    "La fuente está al otro lado de la ciudad."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The fountain is only a few steps away.",
+    "sentence": "La fuente está a pocos pasos de aquí.",
+    "tiles": [
+     "La fuente",
+     "está",
+     "a pocos pasos",
+     "de aquí."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_far",
+   "concept": "v4_far",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "El refugio queda a varias horas a pie.",
+   "en": "The shelter is several hours away on foot.",
+   "choices": [
+    "El refugio queda lejos de aquí.",
+    "El refugio queda cerca de aquí.",
+    "El refugio queda a cinco minutos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The shelter is far from here.",
+    "sentence": "El refugio queda lejos de aquí.",
+    "tiles": [
+     "El refugio",
+     "queda",
+     "lejos",
+     "de aquí."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_early",
+   "concept": "v4_early",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Quedamos a las seis de la mañana para salir.",
+   "en": "We agreed to leave at six in the morning.",
+   "choices": [
+    "Tengo que levantarme temprano mañana.",
+    "Tengo que levantarme tarde mañana.",
+    "Tengo que salir a las seis de la tarde."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have to get up early tomorrow.",
+    "sentence": "Tengo que levantarme temprano mañana.",
+    "tiles": [
+     "Tengo que",
+     "levantarme",
+     "temprano",
+     "mañana."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_late",
+   "concept": "v4_late",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "La tienda cerró antes de que llegaras.",
+   "en": "The shop closed before you arrived.",
+   "choices": [
+    "Llegué demasiado tarde para comprar pan.",
+    "Llegué temprano para comprar pan.",
+    "Llegué justo cuando abrieron."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I arrived too late to buy bread.",
+    "sentence": "Llegué demasiado tarde para comprar pan.",
+    "tiles": [
+     "Llegué",
+     "demasiado tarde",
+     "para comprar",
+     "pan."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_yesterday",
+   "concept": "v4_yesterday",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "¿Cuándo visitaste el mercado? Fue el día anterior a hoy.",
+   "en": "When did you visit the market? It was the day before today.",
+   "choices": [
+    "Ayer visité el mercado.",
+    "Mañana visitaré el mercado.",
+    "Ahora voy al mercado."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I visited the market yesterday.",
+    "sentence": "Ayer visité el mercado.",
+    "tiles": [
+     "Ayer",
+     "visité",
+     "el mercado."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_tomorrow",
+   "concept": "v4_tomorrow",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Hoy no podemos ir. Vamos el día siguiente.",
+   "en": "We can't go today. We'll go the next day.",
+   "choices": [
+    "Mañana iremos a la plaza.",
+    "Ayer fuimos a la plaza.",
+    "Ahora volvemos a casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We'll go to the square tomorrow.",
+    "sentence": "Mañana iremos a la plaza.",
+    "tiles": [
+     "Mañana",
+     "iremos",
+     "a",
+     "la plaza."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_now",
+   "concept": "v4_now",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "El agua está hirviendo. Necesitamos apagar el fuego sin esperar.",
+   "en": "The water is boiling. We need to turn off the heat without waiting.",
+   "choices": [
+    "Apago el fuego ahora mismo.",
+    "Apago el fuego más tarde.",
+    "Espero a que hierva el agua."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll turn off the heat right now.",
+    "sentence": "Apago el fuego ahora mismo.",
+    "tiles": [
+     "Apago",
+     "el fuego",
+     "ahora mismo."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_before",
+   "concept": "v4_before",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Debemos lavarnos las manos y después comer.",
+   "en": "We must wash our hands and then eat.",
+   "choices": [
+    "Me lavo las manos antes de comer.",
+    "Me lavo las manos después de comer.",
+    "Como antes de lavarme las manos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll wash my hands before eating.",
+    "sentence": "Me lavo las manos antes de comer.",
+    "tiles": [
+     "Me lavo",
+     "las manos",
+     "antes de",
+     "comer."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_after",
+   "concept": "v4_after",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Primero terminamos el trabajo y luego descansamos.",
+   "en": "First we finish the work, then we rest.",
+   "choices": [
+    "Descansamos después de terminar el trabajo.",
+    "Descansamos antes de empezar el trabajo.",
+    "Descansamos durante el trabajo."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We'll rest after finishing the work.",
+    "sentence": "Descansamos después de terminar el trabajo.",
+    "tiles": [
+     "Descansamos",
+     "después de",
+     "terminar",
+     "el trabajo."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_always",
+   "concept": "v4_always",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "¿Tomas agua todos los días, sin excepción?",
+   "en": "Do you drink water every day, without exception?",
+   "choices": [
+    "Siempre tomo agua con el desayuno.",
+    "Nunca tomo agua.",
+    "Solo tomo agua una vez al mes."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I always drink water with breakfast.",
+    "sentence": "Siempre tomo agua con el desayuno.",
+    "tiles": [
+     "Siempre",
+     "tomo agua",
+     "con",
+     "el desayuno."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_never",
+   "concept": "v4_never",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "¿Dejas al cachorro sin agua alguna vez? No, jamás.",
+   "en": "Do you ever leave the puppy without water? No, never.",
+   "choices": [
+    "Nunca dejo al cachorro sin agua.",
+    "Siempre lo dejo sin agua.",
+    "Lo dejo sin agua cada mañana."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I never leave the puppy without water.",
+    "sentence": "Nunca dejo al cachorro sin agua.",
+    "tiles": [
+     "Nunca",
+     "dejo al cachorro",
+     "sin",
+     "agua."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_sometimes",
+   "concept": "v4_sometimes",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "No llueve todos los días, pero sí algunos.",
+   "en": "It doesn't rain every day, but it does on some days.",
+   "choices": [
+    "A veces llueve por la tarde.",
+    "Nunca llueve por la tarde.",
+    "Siempre llueve todo el día."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Sometimes it rains in the afternoon.",
+    "sentence": "A veces llueve por la tarde.",
+    "tiles": [
+     "A veces",
+     "llueve",
+     "por",
+     "la tarde."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_today",
+   "concept": "v4_today",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "La fiesta es esta noche, no mañana.",
+   "en": "The party is tonight, not tomorrow.",
+   "choices": [
+    "Hoy tenemos que preparar los faroles.",
+    "Mañana preparamos los faroles.",
+    "La próxima semana preparamos los faroles."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We need to prepare the lanterns today.",
+    "sentence": "Hoy tenemos que preparar los faroles.",
+    "tiles": [
+     "Hoy",
+     "tenemos que",
+     "preparar",
+     "los faroles."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_weather_rain",
+   "concept": "v4_weather_rain",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "El cielo está oscuro y empiezan a caer gotas.",
+   "en": "The sky is dark and drops are starting to fall.",
+   "choices": [
+    "Busco un refugio para protegerme de la lluvia.",
+    "Salgo a caminar porque hace sol.",
+    "Riego las plantas porque están secas."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll find shelter from the rain.",
+    "sentence": "Busco un refugio para protegerme de la lluvia.",
+    "tiles": [
+     "Busco",
+     "un refugio",
+     "para protegerme",
+     "de la lluvia."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_wind",
+   "concept": "v4_wind",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "Asegura bien los faroles: las ramas se están moviendo mucho.",
+   "en": "Secure the lanterns well: the branches are moving a lot.",
+   "choices": [
+    "Protejo los faroles del viento.",
+    "Protejo los faroles de la lluvia.",
+    "Cuelgo los faroles en las ramas."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll protect the lanterns from the wind.",
+    "sentence": "Protejo los faroles del viento.",
+    "tiles": [
+     "Protejo",
+     "los faroles",
+     "del",
+     "viento."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_cloudy",
+   "concept": "v4_cloudy",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "No se ve el sol porque hay muchas nubes.",
+   "en": "You can't see the sun because there are many clouds.",
+   "choices": [
+    "Esta mañana el cielo está nublado.",
+    "Esta mañana el cielo está despejado.",
+    "Esta mañana hace mucho sol."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "It's cloudy this morning.",
+    "sentence": "Esta mañana el cielo está nublado.",
+    "tiles": [
+     "Esta mañana",
+     "el cielo",
+     "está nublado."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_cold",
+   "concept": "v4_cold",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "La temperatura bajó. El cachorro tiembla.",
+   "en": "The temperature dropped. The puppy is shivering.",
+   "choices": [
+    "Hace frío, así que nos quedamos dentro.",
+    "Hace calor, así que salimos al patio.",
+    "Hace sol, así que vamos a la playa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "It's cold, so we'll stay inside.",
+    "sentence": "Hace frío, así que nos quedamos dentro.",
+    "tiles": [
+     "Hace frío,",
+     "así que",
+     "nos quedamos",
+     "dentro."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_hot",
+   "concept": "v4_hot",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "Estamos sudando y necesitamos sombra.",
+   "en": "We're sweating and need shade.",
+   "choices": [
+    "Hace calor; busquemos un lugar a la sombra.",
+    "Hace frío; busquemos el sol.",
+    "Hace viento; cerremos la ventana."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "It's hot; let's find some shade.",
+    "sentence": "Hace calor; busquemos un lugar a la sombra.",
+    "tiles": [
+     "Hace calor;",
+     "busquemos",
+     "un lugar",
+     "a la sombra."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_open",
+   "concept": "v4_open",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "La puerta de la tienda está sin cerrar y hay clientes.",
+   "en": "The shop door is unlocked and there are customers.",
+   "choices": [
+    "La tienda está abierta; vamos a entrar.",
+    "La tienda está cerrada; volvamos mañana.",
+    "La tienda está abierta, pero no hay nadie."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The shop is open; let's go in.",
+    "sentence": "La tienda está abierta; vamos a entrar.",
+    "tiles": [
+     "La tienda",
+     "está abierta;",
+     "vamos a",
+     "entrar."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_closed",
+   "concept": "v4_closed",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "El letrero dice que volvamos mañana. No hay servicio.",
+   "en": "The sign says to come back tomorrow. There is no service.",
+   "choices": [
+    "La tienda está cerrada; volvemos mañana.",
+    "La tienda está abierta; pasemos ahora.",
+    "La tienda está cerrada; abre en una hora."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The shop is closed; we'll return tomorrow.",
+    "sentence": "La tienda está cerrada; volvemos mañana.",
+    "tiles": [
+     "La tienda",
+     "está cerrada;",
+     "volvemos",
+     "mañana."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_lost",
+   "concept": "v4_lost",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "No reconoces el lugar donde estás y necesitas orientación.",
+   "en": "You don't recognize where you are and need directions.",
+   "choices": [
+    "Estoy perdido. ¿Me puede ayudar?",
+    "Estoy cerca de mi casa. No necesito ayuda.",
+    "Estoy cansado. ¿Me puedo sentar?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm lost. Could you help me?",
+    "sentence": "Estoy perdido. ¿Me puede ayudar?",
+    "tiles": [
+     "Estoy perdido.",
+     "¿Me puede",
+     "ayudar?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_understand",
+   "concept": "v4_understand",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "La persona habló demasiado rápido y no captaste el mensaje.",
+   "en": "The person spoke too fast and you didn't catch the message.",
+   "choices": [
+    "No entiendo; hable más despacio, por favor.",
+    "Lo entiendo todo; siga, por favor.",
+    "No oigo; hable más duro, por favor."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I don't understand; please speak slower.",
+    "sentence": "No entiendo; hable más despacio, por favor.",
+    "tiles": [
+     "No entiendo;",
+     "hable",
+     "más despacio,",
+     "por favor."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_know",
+   "concept": "v4_know",
+   "roles": [
+    "civic"
+   ],
+   "gate": 1,
+   "line": "Te preguntan la hora, pero no tienes reloj ni sabes qué hora es.",
+   "en": "They ask the time, but you have no watch and don't know it.",
+   "choices": [
+    "Lo siento, no sé qué hora es.",
+    "Claro, son las siete.",
+    "Lo siento, llegué tarde."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Sorry, I don't know what time it is.",
+    "sentence": "Lo siento, no sé qué hora es.",
+    "tiles": [
+     "Lo siento,",
+     "no sé",
+     "qué hora",
+     "es."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_can",
+   "concept": "v4_can",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Quieres entrar en una casa que no es tuya.",
+   "en": "You want to enter a house that isn't yours.",
+   "choices": [
+    "¿Puedo entrar, por favor?",
+    "¿Puedo salir, por favor?",
+    "¿Quiere entrar, por favor?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "May I come in, please?",
+    "sentence": "¿Puedo entrar, por favor?",
+    "tiles": [
+     "¿Puedo",
+     "entrar,",
+     "por favor?"
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_need",
+   "concept": "v4_need",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "La tetera está vacía y quieres preparar té.",
+   "en": "The kettle is empty and you want to make tea.",
+   "choices": [
+    "Necesito agua para preparar té.",
+    "Necesito azúcar para el té.",
+    "Necesito una taza para el té."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I need water to make tea.",
+    "sentence": "Necesito agua para preparar té.",
+    "tiles": [
+     "Necesito",
+     "agua",
+     "para preparar",
+     "té."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_want",
+   "concept": "v4_want",
+   "roles": [
+    "food"
+   ],
+   "gate": 0,
+   "line": "Quieres pedir una bebida con cortesía.",
+   "en": "You want to order a drink politely.",
+   "choices": [
+    "Quisiera un café, por favor.",
+    "Quisiera la cuenta, por favor.",
+    "Quiero un café ya mismo."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'd like a coffee, please.",
+    "sentence": "Quisiera un café, por favor.",
+    "tiles": [
+     "Quisiera",
+     "un café,",
+     "por favor."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_have",
+   "concept": "v4_have",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Te preguntan si llevas una cuerda y sí, está en tu mochila.",
+   "en": "They ask if you're carrying a rope and yes, it's in your backpack.",
+   "choices": [
+    "Tengo una cuerda en mi mochila.",
+    "No tengo ninguna cuerda.",
+    "Dejé la cuerda en la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have a rope in my backpack.",
+    "sentence": "Tengo una cuerda en mi mochila.",
+    "tiles": [
+     "Tengo",
+     "una cuerda",
+     "en",
+     "mi mochila."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_going",
+   "concept": "v4_going",
+   "roles": [
+    "trail"
+   ],
+   "gate": 0,
+   "line": "¿Cuál es tu plan? Primero quieres visitar el mercado.",
+   "en": "What's your plan? First you want to visit the market.",
+   "choices": [
+    "Primero voy a visitar el mercado.",
+    "Primero fui a visitar el mercado.",
+    "Primero voy a volver a la casa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to visit the market first.",
+    "sentence": "Primero voy a visitar el mercado.",
+    "tiles": [
+     "Primero",
+     "voy a",
+     "visitar",
+     "el mercado."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_would",
+   "concept": "v4_would",
+   "roles": [
+    "civic"
+   ],
+   "gate": 2,
+   "line": "Te invitan a aprender a hacer arepas y quieres aceptar.",
+   "en": "Someone invites you to learn how to make an arepa and you want to accept.",
+   "choices": [
+    "Me gustaría aprender a preparar una arepa.",
+    "Me gustaría comerme una arepa ahora.",
+    "Me gustaría, pero hoy no puedo."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I would like to learn to cook an arepa.",
+    "sentence": "Me gustaría aprender a preparar una arepa.",
+    "tiles": [
+     "Me gustaría",
+     "aprender",
+     "a preparar",
+     "una arepa."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_must",
+   "concept": "v4_must",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "Prometiste devolver los materiales antes de la fiesta.",
+   "en": "You promised to return the supplies before the party.",
+   "choices": [
+    "Tengo que devolver los materiales hoy.",
+    "Tengo que comprar más materiales hoy.",
+    "Puedo devolver los materiales después de la fiesta."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have to return the supplies today.",
+    "sentence": "Tengo que devolver los materiales hoy.",
+    "tiles": [
+     "Tengo que",
+     "devolver",
+     "los materiales",
+     "hoy."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_should",
+   "concept": "v4_should",
+   "roles": [
+    "coach"
+   ],
+   "gate": 2,
+   "line": "Tu amigo está agotado después de caminar todo el día.",
+   "en": "Your friend is exhausted after walking all day.",
+   "choices": [
+    "Deberías descansar un rato.",
+    "Deberías caminar un poco más.",
+    "Deberías levantarte más temprano."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "You should rest for a little while.",
+    "sentence": "Deberías descansar un rato.",
+    "tiles": [
+     "Deberías",
+     "descansar",
+     "un rato."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_because",
+   "concept": "v4_because",
+   "roles": [
+    "home"
+   ],
+   "gate": 2,
+   "line": "¿Por qué no saliste? Estaba lloviendo mucho.",
+   "en": "Why didn't you go out? It was raining heavily.",
+   "choices": [
+    "Me quedé en casa porque llovía.",
+    "Me quedé en casa porque hacía sol.",
+    "Salí de la casa porque llovía."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I stayed home because it was raining.",
+    "sentence": "Me quedé en casa porque llovía.",
+    "tiles": [
+     "Me quedé",
+     "en casa",
+     "porque",
+     "llovía."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_although",
+   "concept": "v4_although",
+   "roles": [
+    "civic"
+   ],
+   "gate": 4,
+   "line": "Llovía, pero decidimos salir con paraguas.",
+   "en": "It was raining, but we decided to go out with umbrellas.",
+   "choices": [
+    "Salimos aunque estaba lloviendo.",
+    "No salimos porque llovía.",
+    "Salimos cuando dejó de llover."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We went out although it was raining.",
+    "sentence": "Salimos aunque estaba lloviendo.",
+    "tiles": [
+     "Salimos",
+     "aunque",
+     "estaba",
+     "lloviendo."
+    ]
+   },
+   "tier": 2
+  },
+  {
+   "id": "v4_if",
+   "concept": "v4_if",
+   "roles": [
+    "coach"
+   ],
+   "gate": 3,
+   "line": "El camino puede mojarse. ¿Qué harás en ese caso?",
+   "en": "The path may get wet. What will you do in that case?",
+   "choices": [
+    "Si llueve, buscaré un refugio.",
+    "Cuando llovió, busqué un refugio.",
+    "Si hace sol, buscaré un refugio."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "If it rains, I'll look for shelter.",
+    "sentence": "Si llueve, buscaré un refugio.",
+    "tiles": [
+     "Si llueve,",
+     "buscaré",
+     "un refugio."
+    ]
+   },
+   "tier": 2
+  },
+  {
+   "id": "v4_then",
+   "concept": "v4_then",
+   "roles": [
+    "trail"
+   ],
+   "gate": 2,
+   "line": "Primero visita el pozo. Después busca el puente.",
+   "en": "First visit the well. After that, find the bridge.",
+   "choices": [
+    "Primero voy al pozo; luego al puente.",
+    "Primero voy al puente; luego al pozo.",
+    "Primero voy al pozo; luego a la playa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "First the well, then the bridge.",
+    "sentence": "Primero voy al pozo; luego al puente.",
+    "tiles": [
+     "Primero",
+     "voy al pozo;",
+     "luego",
+     "al puente."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_first",
+   "concept": "v4_first",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "Hay tres encargos. El de Rosa es el que debes hacer antes de los otros.",
+   "en": "There are three errands. Rosa's must be done before the others.",
+   "choices": [
+    "Primero haré el encargo de Rosa.",
+    "Primero haré los otros encargos.",
+    "Haré el encargo de Rosa al final."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll do Rosa's errand first.",
+    "sentence": "Primero haré el encargo de Rosa.",
+    "tiles": [
+     "Primero",
+     "haré",
+     "el encargo",
+     "de Rosa."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_last",
+   "concept": "v4_last",
+   "roles": [
+    "trail"
+   ],
+   "gate": 2,
+   "line": "Después de todos los encargos, regresamos a la plaza.",
+   "en": "After all the errands, we return to the square.",
+   "choices": [
+    "Al final, volveremos a la plaza.",
+    "Primero volveremos a la plaza.",
+    "Al final, nos quedaremos en el mercado."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "At the end, we'll return to the square.",
+    "sentence": "Al final, volveremos a la plaza.",
+    "tiles": [
+     "Al final,",
+     "volveremos",
+     "a",
+     "la plaza."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_already",
+   "concept": "v4_already",
+   "roles": [
+    "home"
+   ],
+   "gate": 2,
+   "line": "El plato está vacío porque terminaste de comer.",
+   "en": "The plate is empty because you finished eating.",
+   "choices": [
+    "Ya terminé de comer.",
+    "Todavía no he comido.",
+    "Voy a empezar a comer."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I've already finished eating.",
+    "sentence": "Ya terminé de comer.",
+    "tiles": [
+     "Ya",
+     "terminé",
+     "de comer."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_still",
+   "concept": "v4_still",
+   "roles": [
+    "home"
+   ],
+   "gate": 2,
+   "line": "El perro sigue durmiendo; no se ha despertado.",
+   "en": "The dog is still sleeping; he hasn't woken up.",
+   "choices": [
+    "El perro todavía duerme tranquilo.",
+    "El perro ya salió a correr.",
+    "El perro todavía está jugando."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "The dog is still sleeping peacefully.",
+    "sentence": "El perro todavía duerme tranquilo.",
+    "tiles": [
+     "El perro",
+     "todavía",
+     "duerme",
+     "tranquilo."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_not_yet",
+   "concept": "v4_not_yet",
+   "roles": [
+    "home"
+   ],
+   "gate": 2,
+   "line": "La cena aún no está lista. Hay que esperar.",
+   "en": "Dinner isn't ready yet. We must wait.",
+   "choices": [
+    "La cena todavía no está lista.",
+    "La cena ya está servida.",
+    "La cena fue ayer."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Dinner isn't ready yet.",
+    "sentence": "La cena todavía no está lista.",
+    "tiles": [
+     "La cena",
+     "todavía no",
+     "está lista."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_more",
+   "concept": "v4_more",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "El vaso está casi vacío. Quieres que te sirvan otra pequeña cantidad.",
+   "en": "The glass is almost empty. You'd like a little more.",
+   "choices": [
+    "¿Me da un poco más de agua, por favor?",
+    "¿Me da un poco menos de agua, por favor?",
+    "¿Me trae la cuenta, por favor?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Could you give me a little more water?",
+    "sentence": "¿Me da un poco más de agua, por favor?",
+    "tiles": [
+     "¿Me da",
+     "un poco más",
+     "de agua,",
+     "por favor?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_less",
+   "concept": "v4_less",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "El café está demasiado dulce. La próxima vez quieres reducir el azúcar.",
+   "en": "The coffee is too sweet. Next time you want less sugar.",
+   "choices": [
+    "La próxima vez, menos azúcar, por favor.",
+    "La próxima vez, más azúcar, por favor.",
+    "La próxima vez, sin café, por favor."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Next time, less sugar, please.",
+    "sentence": "La próxima vez, menos azúcar, por favor.",
+    "tiles": [
+     "La próxima vez,",
+     "menos azúcar,",
+     "por favor."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_enough",
+   "concept": "v4_enough",
+   "roles": [
+    "food"
+   ],
+   "gate": 1,
+   "line": "Ya tienes todo lo necesario para preparar las arepas.",
+   "en": "You already have everything needed to make the arepas.",
+   "choices": [
+    "Tenemos suficiente harina para las arepas.",
+    "Nos falta harina para las arepas.",
+    "Tenemos que comprar más harina."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We have enough flour for the arepas.",
+    "sentence": "Tenemos suficiente harina para las arepas.",
+    "tiles": [
+     "Tenemos",
+     "suficiente harina",
+     "para",
+     "las arepas."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_together",
+   "concept": "v4_together",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Tu amigo no conoce el sendero. Le ofreces compañía.",
+   "en": "Your friend doesn't know the trail. You offer company.",
+   "choices": [
+    "Vamos por el sendero juntos.",
+    "Ve tú por el sendero; yo espero.",
+    "Vamos por la playa mañana."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Let's go along the trail together.",
+    "sentence": "Vamos por el sendero juntos.",
+    "tiles": [
+     "Vamos",
+     "por el sendero",
+     "juntos."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_alone",
+   "concept": "v4_alone",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "El cachorro tiene miedo de quedarse sin compañía.",
+   "en": "The puppy is afraid of being left without company.",
+   "choices": [
+    "No quiero dejarlo solo.",
+    "Quiero dejarlo solo un rato.",
+    "No quiero sacarlo a pasear."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I don't want to leave him alone.",
+    "sentence": "No quiero dejarlo solo.",
+    "tiles": [
+     "No quiero",
+     "dejarlo",
+     "solo."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_fast",
+   "concept": "v4_fast",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "El guardián se acerca. Tienes que moverte con mayor velocidad.",
+   "en": "The guardian is approaching. You need to move faster.",
+   "choices": [
+    "Tengo que moverme más rápido para esquivar.",
+    "Tengo que moverme más despacio.",
+    "Tengo que quedarme quieto."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have to move faster to dodge.",
+    "sentence": "Tengo que moverme más rápido para esquivar.",
+    "tiles": [
+     "Tengo que",
+     "moverme",
+     "más rápido",
+     "para esquivar."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_safe",
+   "concept": "v4_safe",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "El río se desbordó y tapó el camino corto. Hay otra ruta protegida.",
+   "en": "The river flooded the short path. There is another protected route.",
+   "choices": [
+    "Tomamos el camino seguro alrededor del río.",
+    "Tomamos el camino corto junto al río.",
+    "Cruzamos el río nadando."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "We'll take the safe path around the river.",
+    "sentence": "Tomamos el camino seguro alrededor del río.",
+    "tiles": [
+     "Tomamos",
+     "el camino seguro",
+     "alrededor del",
+     "río."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_strong",
+   "concept": "v4_strong",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "El guardián tiene mucha fuerza, pero tú puedes esquivar.",
+   "en": "The guardian has great strength, but you can dodge.",
+   "choices": [
+    "Es fuerte, pero puedo esquivar.",
+    "Es débil, y puedo atacar.",
+    "Es fuerte y no puedo esquivar."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "He's strong, but I can dodge.",
+    "sentence": "Es fuerte, pero puedo esquivar.",
+    "tiles": [
+     "Es fuerte,",
+     "pero puedo",
+     "esquivar."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_tired",
+   "concept": "v4_tired",
+   "roles": [
+    "care"
+   ],
+   "gate": 0,
+   "line": "Caminaste todo el día. Te preguntan cómo te sientes.",
+   "en": "You walked all day. They ask how you feel.",
+   "choices": [
+    "Estoy cansado y necesito descansar.",
+    "Estoy descansado y listo para salir.",
+    "Estoy aburrido y quiero caminar."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm tired and need to rest.",
+    "sentence": "Estoy cansado y necesito descansar.",
+    "tiles": [
+     "Estoy cansado",
+     "y necesito",
+     "descansar."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_happy",
+   "concept": "v4_happy",
+   "roles": [
+    "home"
+   ],
+   "gate": 0,
+   "line": "Terminaste un encargo difícil y ayudaste a tu vecino.",
+   "en": "You finished a difficult errand and helped your neighbor.",
+   "choices": [
+    "Estoy feliz porque ayudé a mi vecino.",
+    "Estoy triste porque no pude ayudar.",
+    "Estoy bravo con mi vecino."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm happy because I helped my neighbor.",
+    "sentence": "Estoy feliz porque ayudé a mi vecino.",
+    "tiles": [
+     "Estoy feliz",
+     "porque ayudé",
+     "a mi vecino."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_worried",
+   "concept": "v4_worried",
+   "roles": [
+    "care"
+   ],
+   "gate": 1,
+   "line": "Tu compañero se perdió y todavía no lo encuentras.",
+   "en": "Your companion is lost and you haven't found him yet.",
+   "choices": [
+    "Estoy preocupado por mi compañero.",
+    "Estoy contento porque ya apareció.",
+    "Estoy cansado de caminar con él."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm worried about my companion.",
+    "sentence": "Estoy preocupado por mi compañero.",
+    "tiles": [
+     "Estoy preocupado",
+     "por",
+     "mi compañero."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_thank",
+   "concept": "v4_thank",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Una vecina te ayudó a encontrar la caja.",
+   "en": "A neighbor helped you find the box.",
+   "choices": [
+    "Muchas gracias por ayudarme.",
+    "Disculpe la molestia.",
+    "Con mucho gusto, vecina."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Thank you very much for helping me.",
+    "sentence": "Muchas gracias por ayudarme.",
+    "tiles": [
+     "Muchas gracias",
+     "por",
+     "ayudarme."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_sorry",
+   "concept": "v4_sorry",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Llegaste tarde y tu amigo te esperaba.",
+   "en": "You arrived late and your friend was waiting.",
+   "choices": [
+    "Perdón por llegar tarde.",
+    "Gracias por esperar a Emily.",
+    "Perdón por llegar temprano."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm sorry for arriving late.",
+    "sentence": "Perdón por llegar tarde.",
+    "tiles": [
+     "Perdón",
+     "por llegar",
+     "tarde."
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_excuse",
+   "concept": "v4_excuse",
+   "roles": [
+    "civic"
+   ],
+   "gate": 0,
+   "line": "Necesitas pasar por un lugar estrecho donde está otra persona.",
+   "en": "You need to pass through a narrow place where someone is standing.",
+   "choices": [
+    "Disculpe, ¿puedo pasar?",
+    "Disculpe, ¿me puede ayudar?",
+    "Disculpe, ¿qué hora es?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Excuse me, may I pass?",
+    "sentence": "Disculpe, ¿puedo pasar?",
+    "tiles": [
+     "Disculpe,",
+     "¿puedo",
+     "pasar?"
+    ]
+   },
+   "tier": 0
+  },
+  {
+   "id": "v4_meet",
+   "concept": "v4_meet",
+   "roles": [
+    "civic"
+   ],
+   "gate": 1,
+   "line": "Una persona se presenta por primera vez.",
+   "en": "Someone introduces themselves for the first time.",
+   "choices": [
+    "Mucho gusto, soy el novio de Emily.",
+    "Hasta luego, que le vaya bien.",
+    "Muchas gracias, muy amable."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Nice to meet you, I'm Emily's boyfriend.",
+    "sentence": "Mucho gusto, soy el novio de Emily.",
+    "tiles": [
+     "Mucho gusto,",
+     "soy el novio",
+     "de Emily."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_invite",
+   "concept": "v4_invite",
+   "roles": [
+    "home"
+   ],
+   "gate": 1,
+   "line": "Vas a la fiesta y quieres invitar a un amigo.",
+   "en": "You're going to the party and want to invite a friend.",
+   "choices": [
+    "¿Quieres venir a la fiesta conmigo?",
+    "¿Fuiste a la fiesta de ayer?",
+    "¿Puedo ir a la fiesta contigo?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Do you want to come to the party with me?",
+    "sentence": "¿Quieres venir a la fiesta conmigo?",
+    "tiles": [
+     "¿Quieres venir",
+     "a la fiesta",
+     "conmigo?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_return",
+   "concept": "v4_return",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "Ya terminaste el encargo. Vuelve con quien te lo pidió.",
+   "en": "You've finished the errand. Go back to the person who asked you.",
+   "choices": [
+    "Tengo que regresar con el vecino.",
+    "Tengo que buscar otro objeto.",
+    "Tengo que pedirle ayuda al vecino."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have to return to the neighbor.",
+    "sentence": "Tengo que regresar con el vecino.",
+    "tiles": [
+     "Tengo que",
+     "regresar",
+     "con",
+     "el vecino."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_find",
+   "concept": "v4_find",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "Buscabas una caja y por fin la tienes en las manos.",
+   "en": "You were looking for a box and finally have it in your hands.",
+   "choices": [
+    "Encontré la caja que buscaba.",
+    "Perdí la caja que buscaba.",
+    "Todavía busco la caja."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I found the box I was looking for.",
+    "sentence": "Encontré la caja que buscaba.",
+    "tiles": [
+     "Encontré",
+     "la caja",
+     "que buscaba."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_borrow",
+   "concept": "v4_borrow",
+   "roles": [
+    "civic"
+   ],
+   "gate": 2,
+   "line": "Necesitas usar un mapa durante una hora y devolverlo.",
+   "en": "You need to use a map for an hour and return it.",
+   "choices": [
+    "¿Me prestas el mapa por una hora?",
+    "¿Me vendes el mapa, por favor?",
+    "¿Me devuelves el mapa mañana?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "Could you lend me the map for an hour?",
+    "sentence": "¿Me prestas el mapa por una hora?",
+    "tiles": [
+     "¿Me prestas",
+     "el mapa",
+     "por",
+     "una hora?"
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_lend",
+   "concept": "v4_lend",
+   "roles": [
+    "civic"
+   ],
+   "gate": 2,
+   "line": "Tu vecino necesita temporalmente una cuerda y tú tienes una.",
+   "en": "Your neighbor temporarily needs a rope and you have one.",
+   "choices": [
+    "Te presto mi cuerda hasta mañana.",
+    "Te vendo mi cuerda.",
+    "¿Me prestas tu cuerda hasta mañana?"
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll lend you my rope until tomorrow.",
+    "sentence": "Te presto mi cuerda hasta mañana.",
+    "tiles": [
+     "Te presto",
+     "mi cuerda",
+     "hasta",
+     "mañana."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_carry",
+   "concept": "v4_carry",
+   "roles": [
+    "trail"
+   ],
+   "gate": 1,
+   "line": "El encargo consiste en transportar pan a la plaza.",
+   "en": "The errand consists of carrying bread to the square.",
+   "choices": [
+    "Llevo el pan a la plaza.",
+    "Traigo el pan de la plaza.",
+    "Compro el pan en la plaza."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'll carry the bread to the square.",
+    "sentence": "Llevo el pan a la plaza.",
+    "tiles": [
+     "Llevo",
+     "el pan",
+     "a",
+     "la plaza."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_fix",
+   "concept": "v4_fix",
+   "roles": [
+    "civic"
+   ],
+   "gate": 2,
+   "line": "La cuerda del farol se rompió. Hay que repararla.",
+   "en": "The lantern's rope broke. It needs repairing.",
+   "choices": [
+    "Voy a arreglar la cuerda del farol.",
+    "Voy a comprar un farol nuevo.",
+    "Voy a cortar la cuerda del farol."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to fix the lantern's rope.",
+    "sentence": "Voy a arreglar la cuerda del farol.",
+    "tiles": [
+     "Voy a",
+     "arreglar",
+     "la cuerda",
+     "del farol."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_choose",
+   "concept": "v4_choose",
+   "roles": [
+    "civic"
+   ],
+   "gate": 1,
+   "line": "Puedes quedarte con una de las dos camisas, no con ambas.",
+   "en": "You can keep one of the two shirts, not both.",
+   "choices": [
+    "Tengo que elegir una de las camisas.",
+    "Me llevo las dos camisas.",
+    "No me gusta ninguna camisa."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I have to choose one of the shirts.",
+    "sentence": "Tengo que elegir una de las camisas.",
+    "tiles": [
+     "Tengo que",
+     "elegir",
+     "una de",
+     "las camisas."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_listen",
+   "concept": "v4_listen",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "El guía está explicando un camino y no quieres perderte.",
+   "en": "The guide is explaining a route and you don't want to get lost.",
+   "choices": [
+    "Voy a escuchar con atención al guía.",
+    "Voy a hablar con el guía después.",
+    "Voy a mirar el paisaje un rato."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to listen carefully to the guide.",
+    "sentence": "Voy a escuchar con atención al guía.",
+    "tiles": [
+     "Voy a",
+     "escuchar",
+     "con atención",
+     "al guía."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_remember",
+   "concept": "v4_remember",
+   "roles": [
+    "coach"
+   ],
+   "gate": 2,
+   "line": "Aprendiste una palabra ayer y ahora puedes decirla otra vez.",
+   "en": "You learned a word yesterday and can now say it again.",
+   "choices": [
+    "Recuerdo la palabra que aprendimos ayer.",
+    "Olvidé la palabra que aprendimos ayer.",
+    "Mañana voy a aprender una palabra."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I remember the word we learned yesterday.",
+    "sentence": "Recuerdo la palabra que aprendimos ayer.",
+    "tiles": [
+     "Recuerdo",
+     "la palabra",
+     "que aprendimos",
+     "ayer."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_forget",
+   "concept": "v4_forget",
+   "roles": [
+    "coach"
+   ],
+   "gate": 2,
+   "line": "Te dijeron un nombre, pero ya no te acuerdas.",
+   "en": "They told you a name, but you no longer remember it.",
+   "choices": [
+    "Lo siento; olvidé tu nombre.",
+    "Me acuerdo muy bien de tu nombre.",
+    "Lo siento; no oí tu pregunta."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm sorry; I forgot your name.",
+    "sentence": "Lo siento; olvidé tu nombre.",
+    "tiles": [
+     "Lo siento;",
+     "olvidé",
+     "tu nombre."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_learn",
+   "concept": "v4_learn",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "Quieres mejorar tu español hablando con los vecinos.",
+   "en": "You want to improve your Spanish by talking to the neighbors.",
+   "choices": [
+    "Quiero aprender español hablando.",
+    "Quiero aprender español leyendo.",
+    "Quiero enseñarles inglés a los vecinos."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I want to learn Spanish by talking.",
+    "sentence": "Quiero aprender español hablando.",
+    "tiles": [
+     "Quiero",
+     "aprender español",
+     "hablando."
+    ]
+   },
+   "tier": 1
+  },
+  {
+   "id": "v4_practice",
+   "concept": "v4_practice",
+   "roles": [
+    "coach"
+   ],
+   "gate": 1,
+   "line": "Te cuesta decir una frase. Puedes intentarlo varias veces.",
+   "en": "You struggle to say a sentence. You can try it several times.",
+   "choices": [
+    "Voy a practicar la frase otra vez.",
+    "Voy a aprender una frase nueva.",
+    "Voy a escribir la frase una vez."
+   ],
+   "voiced": false,
+   "construct": {
+    "en": "I'm going to practice the sentence again.",
+    "sentence": "Voy a practicar la frase otra vez.",
+    "tiles": [
+     "Voy a",
+     "practicar",
+     "la frase",
+     "otra vez."
+    ]
+   },
+   "tier": 1
+  }
+ ],
+ "market": [
+  {
+   "id": "materials",
+   "line": "Necesito un papel, una cuerda y una vela, por favor.",
+   "en": "I need paper, a rope and a candle, please.",
+   "items": [
+    "papel",
+    "cuerda",
+    "vela"
+   ],
+   "hint": "Una / un = one.",
+   "who": "Camilo"
+  },
+  {
+   "id": "two_candles",
+   "line": "Dos velas y una cuerda, por favor.",
+   "en": "Two candles and one rope, please.",
+   "items": [
+    "vela",
+    "vela",
+    "cuerda"
+   ],
+   "hint": "Dos = two.",
+   "who": "Doña Rosa"
+  },
+  {
+   "id": "rope_only",
+   "line": "Solo una cuerda, nada más.",
+   "en": "Just one rope, nothing else.",
+   "items": [
+    "cuerda"
+   ],
+   "hint": "Solo = only.",
+   "who": "Jairo"
+  },
+  {
+   "id": "no_paper",
+   "line": "Una vela y una cuerda, sin papel.",
+   "en": "A candle and a rope, without paper.",
+   "items": [
+    "vela",
+    "cuerda"
+   ],
+   "hint": "Sin = without.",
+   "who": "Carmen"
+  },
+  {
+   "id": "wrap",
+   "line": "Una vela con un papel para envolverla, por favor.",
+   "en": "A candle with a sheet of paper to wrap it, please.",
+   "items": [
+    "papel",
+    "vela"
+   ],
+   "hint": "Con = with.",
+   "who": "Lucía"
+  },
+  {
+   "id": "two_paper",
+   "line": "Dos papeles y una vela.",
+   "en": "Two sheets of paper and a candle.",
+   "items": [
+    "papel",
+    "papel",
+    "vela"
+   ],
+   "hint": "Dos = two.",
+   "who": "Andrés"
+  }
+ ],
+ "roles": {
+  "boone": [
+   "home",
+   "trail"
+  ],
+  "bell": [
+   "home",
+   "food",
+   "care"
+  ],
+  "tate": [
+   "civic",
+   "trail",
+   "home",
+   "coach",
+   "food"
+  ],
+  "ruiz": [
+   "home",
+   "civic"
+  ],
+  "marsh": [
+   "food",
+   "home"
+  ],
+  "hayes": [
+   "care",
+   "home"
+  ],
+  "vega": [
+   "food",
+   "civic"
+  ],
+  "vet": [
+   "trail",
+   "coach"
+  ],
+  "kennel": [
+   "care",
+   "home"
+  ],
+  "cook": [
+   "coach",
+   "food",
+   "civic"
+  ],
+  "rivera": [
+   "coach",
+   "trail"
+  ],
+  "ct_palenquera": [
+   "food",
+   "home"
+  ],
+  "ct_coco": [
+   "food",
+   "trail"
+  ],
+  "ct_guia": [
+   "trail",
+   "civic"
+  ],
+  "ct_muralista": [
+   "trail",
+   "civic"
+  ],
+  "ct_pescador": [
+   "trail",
+   "food"
+  ],
+  "ct_sombrerero": [
+   "civic",
+   "trail"
+  ]
+ },
+ "battle_variants": {
+  "charge": [
+   [
+    "Se prepara para embestir.",
+    "They prepare to charge."
+   ],
+   [
+    "¡Cuidado! Viene un golpe.",
+    "Watch out! A blow is coming."
+   ],
+   [
+    "Se lanza hacia ti con rapidez.",
+    "They rush toward you quickly."
+   ]
+  ],
+  "sweep": [
+   [
+    "¡Cuidado! Ataca por abajo.",
+    "Watch out! They attack low."
+   ],
+   [
+    "El golpe viene por abajo. Apártate.",
+    "The blow comes low. Move aside."
+   ]
+  ],
+  "guard": [
+   [
+    "Se protege detrás de su escudo.",
+    "They protect themselves behind their shield."
+   ],
+   [
+    "Levanta el escudo y se cubre.",
+    "They raise the shield and cover themselves."
+   ],
+   [
+    "Sigue protegido. No es momento de atacar.",
+    "They remain protected. It is not time to attack."
+   ]
+  ],
+  "open": [
+   [
+    "Baja la guardia y queda expuesto.",
+    "They lower their guard and become exposed."
+   ],
+   [
+    "Te dice: Tienes razón.",
+    "They say: You are right."
+   ],
+   [
+    "Te dice: Tranquilo, no pasa nada.",
+    "They say: Relax, it's all right."
+   ],
+   [
+    "Te dice: Más despacio, por favor.",
+    "They say: Slower, please."
+   ],
+   [
+    "Te dice: Estoy cansado.",
+    "They say: I'm tired."
+   ]
+  ],
+  "feint": [
+   [
+    "Te dice: Tienes razón. Pero aprieta el puño.",
+    "They say: You are right. But they clench their fist."
+   ],
+   [
+    "Te dice: Estoy cansado. Pero no te quita el ojo.",
+    "They say: I'm tired. But they don't take their eyes off you."
+   ],
+   [
+    "Te dice: Todo bien por acá. Pero aprieta el puño.",
+    "They say: All good here. But they clench their fist."
+   ],
+   [
+    "Te dice: ¡Ajá! ¿Y entonces? Pero no te quita el ojo.",
+    "They say: So what now? But they don't take their eyes off you."
+   ]
+  ]
+ },
+ "errands": [
+  {
+   "id": "daily_mural",
+   "giver": "tate",
+   "title": "Un mensaje para el mural",
+   "gate": 0,
+   "site": "mural",
+   "line": "Ve hacia el este de la plaza. En el mural dejé una nota. Tráemela.",
+   "en": "Go east of the square. I left a note at the mural. Bring it to me.",
+   "item": "Nota",
+   "cash": 15,
+   "xp": 12,
+   "concept": "east",
+   "repeat": true
+  },
+  {
+   "id": "daily_well",
+   "giver": "ct_coco",
+   "title": "El recado del pozo",
+   "gate": 2,
+   "site": "orchard_well",
+   "line": "La canasta está al lado del pozo, no dentro de la casa. Busca la canasta y tráemela.",
+   "en": "The basket is beside the well, not inside the house. Find the basket and bring it to me.",
+   "item": "Canasta",
+   "cash": 20,
+   "xp": 15,
+   "concept": "location",
+   "repeat": true
+  },
+  {
+   "id": "daily_mango",
+   "giver": "ct_palenquera",
+   "title": "Fruta del norte",
+   "gate": 2,
+   "site": "mango",
+   "line": "En el norte del huerto hay una canasta bajo el árbol de mango. Recoge la fruta.",
+   "en": "In the north of the orchard there is a basket beneath the mango tree. Pick up the fruit.",
+   "item": "Fruta",
+   "cash": 20,
+   "xp": 16,
+   "concept": "north",
+   "repeat": true
+  },
+  {
+   "id": "daily_bridge",
+   "giver": "ct_coco",
+   "title": "La canasta del puente",
+   "gate": 2,
+   "site": "orchard_bridge",
+   "line": "Baja hacia el sur del huerto hasta el puente. Allí está la canasta.",
+   "en": "Head south of the orchard to the bridge. The basket is there.",
+   "item": "Canasta",
+   "cash": 21,
+   "xp": 16,
+   "concept": "south",
+   "repeat": true
+  },
+  {
+   "id": "daily_shrine",
+   "giver": "ct_guia",
+   "title": "La llave de la capilla",
+   "gate": 5,
+   "site": "forest_shrine",
+   "line": "Cerca de la capillita del monte hay una llave. Recógela y vuelve.",
+   "en": "Near the small chapel in the hills there is a key. Pick it up and return.",
+   "item": "Llave",
+   "cash": 26,
+   "xp": 19,
+   "concept": "location",
+   "repeat": true
+  },
+  {
+   "id": "daily_trail",
+   "giver": "ct_muralista",
+   "title": "La nota del sendero",
+   "gate": 5,
+   "site": "trail_cross",
+   "line": "Sigue al este por el sendero. Busca la nota junto a la cruz.",
+   "en": "Follow the trail east. Look for the note beside the cross.",
+   "item": "Nota",
+   "cash": 24,
+   "xp": 18,
+   "concept": "east",
+   "repeat": true
+  },
+  {
+   "id": "daily_camp",
+   "giver": "ct_guia",
+   "title": "El paquete del refugio",
+   "gate": 5,
+   "site": "forest_camp",
+   "line": "El paquete está en el refugio, al sur. Tráelo cuando puedas.",
+   "en": "The package is in the shelter, to the south. Bring it when you can.",
+   "item": "Paquete",
+   "cash": 28,
+   "xp": 20,
+   "concept": "south",
+   "repeat": true
+  },
+  {
+   "id": "daily_dock",
+   "giver": "ct_pescador",
+   "title": "Provisiones del muelle",
+   "gate": 9,
+   "site": "coast_dock",
+   "line": "Al lado del embarcadero dejé provisiones. Recógelas y vuelve al mercado.",
+   "en": "Beside the dock I left supplies. Pick them up and return to the market.",
+   "item": "Provisiones",
+   "cash": 31,
+   "xp": 25,
+   "concept": "location",
+   "repeat": true
+  },
+  {
+   "id": "daily_shell",
+   "giver": "ct_sombrerero",
+   "title": "Las conchas",
+   "gate": 9,
+   "site": "coast_shell",
+   "line": "Busca las conchas en la playa, al sur del embarcadero.",
+   "en": "Look for the shells on the beach, south of the jetty.",
+   "item": "Conchas",
+   "cash": 30,
+   "xp": 22,
+   "concept": "south",
+   "repeat": true
+  }
+ ],
+ "swaps": [
+  {
+   "concept": "greeting",
+   "en": "hello",
+   "es": "hola",
+   "stage": 1
+  },
+  {
+   "concept": "greeting",
+   "en": "good morning",
+   "es": "buenos días",
+   "stage": 1
+  },
+  {
+   "concept": "greeting",
+   "en": "neighbor",
+   "es": "vecino",
+   "stage": 2
+  },
+  {
+   "concept": "farewell",
+   "en": "see you later",
+   "es": "hasta luego",
+   "stage": 1
+  },
+  {
+   "concept": "farewell",
+   "en": "goodbye",
+   "es": "adiós",
+   "stage": 1
+  },
+  {
+   "concept": "wellbeing",
+   "en": "how are you doing",
+   "es": "cómo vas",
+   "stage": 2
+  },
+  {
+   "concept": "wellbeing",
+   "en": "very well",
+   "es": "muy bien",
+   "stage": 1
+  },
+  {
+   "concept": "wellbeing",
+   "en": "thank you",
+   "es": "gracias",
+   "stage": 1
+  },
+  {
+   "concept": "welcome",
+   "en": "come in",
+   "es": "pasa",
+   "stage": 2
+  },
+  {
+   "concept": "welcome",
+   "en": "make yourself at home",
+   "es": "estás en tu casa",
+   "stage": 2
+  },
+  {
+   "concept": "request",
+   "en": "please",
+   "es": "por favor",
+   "stage": 1
+  },
+  {
+   "concept": "request",
+   "en": "may I have",
+   "es": "me regala",
+   "stage": 2
+  },
+  {
+   "concept": "without",
+   "en": "without sugar",
+   "es": "sin azúcar",
+   "stage": 1
+  },
+  {
+   "concept": "without",
+   "en": "without milk",
+   "es": "sin leche",
+   "stage": 1
+  },
+  {
+   "concept": "without",
+   "en": "without paper",
+   "es": "sin papel",
+   "stage": 2
+  },
+  {
+   "concept": "without",
+   "en": "without",
+   "es": "sin",
+   "stage": 3
+  },
+  {
+   "concept": "without",
+   "en": "no sugar",
+   "es": "sin azúcar",
+   "stage": 1
+  },
+  {
+   "concept": "without",
+   "en": "no milk",
+   "es": "sin leche",
+   "stage": 1
+  },
+  {
+   "concept": "with",
+   "en": "with milk",
+   "es": "con leche",
+   "stage": 1
+  },
+  {
+   "concept": "with",
+   "en": "with sugar",
+   "es": "con azúcar",
+   "stage": 1
+  },
+  {
+   "concept": "with",
+   "en": "with a little milk",
+   "es": "con lechita",
+   "stage": 2
+  },
+  {
+   "concept": "with",
+   "en": "with",
+   "es": "con",
+   "stage": 3
+  },
+  {
+   "concept": "quantity",
+   "en": "two waters",
+   "es": "dos aguas",
+   "stage": 1
+  },
+  {
+   "concept": "quantity",
+   "en": "two breads",
+   "es": "dos panes",
+   "stage": 1
+  },
+  {
+   "concept": "quantity",
+   "en": "two candles",
+   "es": "dos velas",
+   "stage": 1
+  },
+  {
+   "concept": "quantity",
+   "en": "two sheets of paper",
+   "es": "dos papeles",
+   "stage": 2
+  },
+  {
+   "concept": "quantity",
+   "en": "two arepas",
+   "es": "dos arepas",
+   "stage": 1
+  },
+  {
+   "concept": "quantity",
+   "en": "two blocks",
+   "es": "dos cuadras",
+   "stage": 2
+  },
+  {
+   "concept": "quantity",
+   "en": "two",
+   "es": "dos",
+   "stage": 3
+  },
+  {
+   "concept": "only",
+   "en": "nothing else",
+   "es": "nada más",
+   "stage": 1
+  },
+  {
+   "concept": "only",
+   "en": "just one",
+   "es": "solo uno",
+   "stage": 2
+  },
+  {
+   "concept": "only",
+   "en": "only",
+   "es": "solo",
+   "stage": 2
+  },
+  {
+   "concept": "takeout",
+   "en": "to go",
+   "es": "para llevar",
+   "stage": 1
+  },
+  {
+   "concept": "payment",
+   "en": "pay now",
+   "es": "pagar ahora",
+   "stage": 2
+  },
+  {
+   "concept": "payment",
+   "en": "pay",
+   "es": "pagar",
+   "stage": 3
+  },
+  {
+   "concept": "price",
+   "en": "how much is it",
+   "es": "cuánto vale",
+   "stage": 1
+  },
+  {
+   "concept": "fruit",
+   "en": "pineapple",
+   "es": "piña",
+   "stage": 1
+  },
+  {
+   "concept": "fruit",
+   "en": "watermelon",
+   "es": "patilla",
+   "stage": 1
+  },
+  {
+   "concept": "fruit",
+   "en": "unripe mango",
+   "es": "mango biche",
+   "stage": 2
+  },
+  {
+   "concept": "fruit",
+   "en": "fruit",
+   "es": "fruta",
+   "stage": 2
+  },
+  {
+   "concept": "supplies",
+   "en": "paper, rope and candles",
+   "es": "papel, cuerda y velas",
+   "stage": 1
+  },
+  {
+   "concept": "supplies",
+   "en": "a rope",
+   "es": "una cuerda",
+   "stage": 1
+  },
+  {
+   "concept": "supplies",
+   "en": "a candle",
+   "es": "una vela",
+   "stage": 1
+  },
+  {
+   "concept": "supplies",
+   "en": "rope",
+   "es": "cuerda",
+   "stage": 2
+  },
+  {
+   "concept": "supplies",
+   "en": "candles",
+   "es": "velas",
+   "stage": 2
+  },
+  {
+   "concept": "supplies",
+   "en": "candle",
+   "es": "vela",
+   "stage": 2
+  },
+  {
+   "concept": "supplies",
+   "en": "paper",
+   "es": "papel",
+   "stage": 2
+  },
+  {
+   "concept": "right",
+   "en": "turn right",
+   "es": "gira a la derecha",
+   "stage": 1
+  },
+  {
+   "concept": "right",
+   "en": "on the right",
+   "es": "a la derecha",
+   "stage": 1
+  },
+  {
+   "concept": "right",
+   "en": "to the right",
+   "es": "a la derecha",
+   "stage": 1
+  },
+  {
+   "concept": "left",
+   "en": "turn left",
+   "es": "gira a la izquierda",
+   "stage": 1
+  },
+  {
+   "concept": "left",
+   "en": "to the left",
+   "es": "a la izquierda",
+   "stage": 1
+  },
+  {
+   "concept": "where",
+   "en": "where is",
+   "es": "dónde está",
+   "stage": 1
+  },
+  {
+   "concept": "where",
+   "en": "where are",
+   "es": "dónde están",
+   "stage": 2
+  },
+  {
+   "concept": "where",
+   "en": "where",
+   "es": "dónde",
+   "stage": 3
+  },
+  {
+   "concept": "location",
+   "en": "beside the well",
+   "es": "junto al pozo",
+   "stage": 1
+  },
+  {
+   "concept": "location",
+   "en": "beside the dock",
+   "es": "junto al muelle",
+   "stage": 1
+  },
+  {
+   "concept": "location",
+   "en": "next to",
+   "es": "junto a",
+   "stage": 1
+  },
+  {
+   "concept": "location",
+   "en": "near",
+   "es": "cerca de",
+   "stage": 2
+  },
+  {
+   "concept": "location",
+   "en": "beside",
+   "es": "junto a",
+   "stage": 2
+  },
+  {
+   "concept": "north",
+   "en": "to the north",
+   "es": "al norte",
+   "stage": 1
+  },
+  {
+   "concept": "north",
+   "en": "north of",
+   "es": "al norte de",
+   "stage": 1
+  },
+  {
+   "concept": "north",
+   "en": "north",
+   "es": "norte",
+   "stage": 2
+  },
+  {
+   "concept": "south",
+   "en": "to the south",
+   "es": "al sur",
+   "stage": 1
+  },
+  {
+   "concept": "south",
+   "en": "south of",
+   "es": "al sur de",
+   "stage": 1
+  },
+  {
+   "concept": "south",
+   "en": "head south",
+   "es": "ve al sur",
+   "stage": 1
+  },
+  {
+   "concept": "south",
+   "en": "south",
+   "es": "sur",
+   "stage": 2
+  },
+  {
+   "concept": "east",
+   "en": "to the east",
+   "es": "al este",
+   "stage": 1
+  },
+  {
+   "concept": "east",
+   "en": "east of",
+   "es": "al este de",
+   "stage": 1
+  },
+  {
+   "concept": "east",
+   "en": "go east",
+   "es": "ve al este",
+   "stage": 1
+  },
+  {
+   "concept": "east",
+   "en": "east",
+   "es": "este",
+   "stage": 2
+  },
+  {
+   "concept": "seek",
+   "en": "look for",
+   "es": "busca",
+   "stage": 2
+  },
+  {
+   "concept": "seek",
+   "en": "lantern",
+   "es": "farol",
+   "stage": 1
+  },
+  {
+   "concept": "seek",
+   "en": "lost",
+   "es": "perdido",
+   "stage": 2
+  },
+  {
+   "concept": "seek",
+   "en": "find",
+   "es": "encuentra",
+   "stage": 3
+  },
+  {
+   "concept": "help",
+   "en": "do me a favor",
+   "es": "hazme un favor",
+   "stage": 1
+  },
+  {
+   "concept": "help",
+   "en": "help",
+   "es": "ayuda",
+   "stage": 2
+  },
+  {
+   "concept": "deliver",
+   "en": "bring it",
+   "es": "tráelo",
+   "stage": 2
+  },
+  {
+   "concept": "deliver",
+   "en": "bring",
+   "es": "trae",
+   "stage": 2
+  },
+  {
+   "concept": "deliver",
+   "en": "take",
+   "es": "lleva",
+   "stage": 3
+  },
+  {
+   "concept": "repeat",
+   "en": "repeat it more slowly",
+   "es": "repítelo más despacio",
+   "stage": 1
+  },
+  {
+   "concept": "repeat",
+   "en": "more slowly",
+   "es": "más despacio",
+   "stage": 1
+  },
+  {
+   "concept": "slow",
+   "en": "slowly",
+   "es": "despacio",
+   "stage": 1
+  },
+  {
+   "concept": "slow",
+   "en": "calmly",
+   "es": "con calma",
+   "stage": 1
+  },
+  {
+   "concept": "care",
+   "en": "companion",
+   "es": "compañero",
+   "stage": 1
+  },
+  {
+   "concept": "care",
+   "en": "take care of",
+   "es": "cuida",
+   "stage": 2
+  },
+  {
+   "concept": "care",
+   "en": "dog",
+   "es": "perro",
+   "stage": 2
+  },
+  {
+   "concept": "water",
+   "en": "drinking water",
+   "es": "agua potable",
+   "stage": 1
+  },
+  {
+   "concept": "water",
+   "en": "drink water",
+   "es": "toma agua",
+   "stage": 1
+  },
+  {
+   "concept": "water",
+   "en": "water",
+   "es": "agua",
+   "stage": 1
+  },
+  {
+   "concept": "water",
+   "en": "thirsty",
+   "es": "sediento",
+   "stage": 2
+  },
+  {
+   "concept": "food",
+   "en": "black coffee",
+   "es": "tinto",
+   "stage": 1
+  },
+  {
+   "concept": "food",
+   "en": "coffee",
+   "es": "café",
+   "stage": 1
+  },
+  {
+   "concept": "food",
+   "en": "bread",
+   "es": "pan",
+   "stage": 1
+  },
+  {
+   "concept": "food",
+   "en": "food",
+   "es": "comida",
+   "stage": 1
+  },
+  {
+   "concept": "food",
+   "en": "eat",
+   "es": "come",
+   "stage": 2
+  },
+  {
+   "concept": "cook",
+   "en": "corn flour",
+   "es": "harina de maíz",
+   "stage": 1
+  },
+  {
+   "concept": "cook",
+   "en": "cheese",
+   "es": "queso",
+   "stage": 1
+  },
+  {
+   "concept": "cook",
+   "en": "milk",
+   "es": "leche",
+   "stage": 1
+  },
+  {
+   "concept": "cook",
+   "en": "sugar",
+   "es": "azúcar",
+   "stage": 1
+  },
+  {
+   "concept": "cook",
+   "en": "fresh fish",
+   "es": "pescado fresco",
+   "stage": 1
+  },
+  {
+   "concept": "cook",
+   "en": "cook",
+   "es": "cocina",
+   "stage": 2
+  },
+  {
+   "concept": "cook",
+   "en": "ingredients",
+   "es": "ingredientes",
+   "stage": 2
+  },
+  {
+   "concept": "rest",
+   "en": "tired",
+   "es": "cansado",
+   "stage": 1
+  },
+  {
+   "concept": "rest",
+   "en": "rest",
+   "es": "descansa",
+   "stage": 2
+  },
+  {
+   "concept": "clean",
+   "en": "clean cloth",
+   "es": "paño limpio",
+   "stage": 1
+  },
+  {
+   "concept": "clean",
+   "en": "clean",
+   "es": "limpio",
+   "stage": 2
+  },
+  {
+   "concept": "shelter",
+   "en": "downpour",
+   "es": "aguacero",
+   "stage": 1
+  },
+  {
+   "concept": "shelter",
+   "en": "shelter",
+   "es": "refugio",
+   "stage": 1
+  },
+  {
+   "concept": "shelter",
+   "en": "rain",
+   "es": "lluvia",
+   "stage": 2
+  },
+  {
+   "concept": "heat",
+   "en": "shade",
+   "es": "sombra",
+   "stage": 1
+  },
+  {
+   "concept": "heat",
+   "en": "hot",
+   "es": "calor",
+   "stage": 2
+  },
+  {
+   "concept": "charge",
+   "en": "prepare to charge",
+   "es": "se prepara para embestir",
+   "stage": 1
+  },
+  {
+   "concept": "charge",
+   "en": "a blow",
+   "es": "un golpe",
+   "stage": 1
+  },
+  {
+   "concept": "charge",
+   "en": "charge",
+   "es": "embestir",
+   "stage": 2
+  },
+  {
+   "concept": "guard",
+   "en": "behind their shield",
+   "es": "detrás de su escudo",
+   "stage": 1
+  },
+  {
+   "concept": "guard",
+   "en": "shield",
+   "es": "escudo",
+   "stage": 1
+  },
+  {
+   "concept": "guard",
+   "en": "protect",
+   "es": "proteger",
+   "stage": 2
+  },
+  {
+   "concept": "opening",
+   "en": "lower their guard",
+   "es": "baja la guardia",
+   "stage": 1
+  },
+  {
+   "concept": "opening",
+   "en": "exposed",
+   "es": "expuesto",
+   "stage": 2
+  },
+  {
+   "concept": "opening",
+   "en": "opportunity",
+   "es": "oportunidad",
+   "stage": 1
+  },
+  {
+   "concept": "feint",
+   "en": "clench their fist",
+   "es": "aprieta el puño",
+   "stage": 1
+  },
+  {
+   "concept": "feint",
+   "en": "feint",
+   "es": "finta",
+   "stage": 1
+  },
+  {
+   "concept": "agreement",
+   "en": "you are right",
+   "es": "tienes razón",
+   "stage": 1
+  },
+  {
+   "concept": "agreement",
+   "en": "right away",
+   "es": "de una",
+   "stage": 2
+  },
+  {
+   "concept": "permission",
+   "en": "excuse me",
+   "es": "con permiso",
+   "stage": 1
+  },
+  {
+   "concept": "wait",
+   "en": "just a moment",
+   "es": "un momentico",
+   "stage": 1
+  },
+  {
+   "concept": "wait",
+   "en": "wait",
+   "es": "espera",
+   "stage": 2
+  },
+  {
+   "concept": "vet",
+   "en": "appointment",
+   "es": "cita",
+   "stage": 1
+  },
+  {
+   "concept": "vet",
+   "en": "the vet",
+   "es": "la veterinaria",
+   "stage": 1
+  },
+  {
+   "concept": "plants",
+   "en": "water the plants",
+   "es": "riega las plantas",
+   "stage": 1
+  },
+  {
+   "concept": "plants",
+   "en": "harvest",
+   "es": "cosecha",
+   "stage": 1
+  },
+  {
+   "concept": "plants",
+   "en": "plant",
+   "es": "siembra",
+   "stage": 1
+  },
+  {
+   "concept": "home",
+   "en": "go home",
+   "es": "vuelve a casa",
+   "stage": 1
+  },
+  {
+   "concept": "home",
+   "en": "home",
+   "es": "casa",
+   "stage": 1
+  },
+  {
+   "concept": "home",
+   "en": "door",
+   "es": "puerta",
+   "stage": 2
+  },
+  {
+   "concept": "name",
+   "en": "what is your name",
+   "es": "cómo te llamas",
+   "stage": 1
+  },
+  {
+   "concept": "name",
+   "en": "name",
+   "es": "nombre",
+   "stage": 2
+  },
+  {
+   "concept": "origin",
+   "en": "where are you from",
+   "es": "de dónde eres",
+   "stage": 1
+  },
+  {
+   "concept": "v4_key",
+   "en": "a key",
+   "es": "una llave",
+   "stage": 1
+  },
+  {
+   "concept": "v4_window",
+   "en": "the window",
+   "es": "la ventana",
+   "stage": 1
+  },
+  {
+   "concept": "v4_table",
+   "en": "the table",
+   "es": "la mesa",
+   "stage": 1
+  },
+  {
+   "concept": "v4_chair",
+   "en": "a chair",
+   "es": "una silla",
+   "stage": 1
+  },
+  {
+   "concept": "v4_blanket",
+   "en": "a blanket",
+   "es": "una manta",
+   "stage": 1
+  },
+  {
+   "concept": "v4_towel",
+   "en": "a towel",
+   "es": "una toalla",
+   "stage": 1
+  },
+  {
+   "concept": "v4_leash",
+   "en": "the leash",
+   "es": "la correa",
+   "stage": 1
+  },
+  {
+   "concept": "v4_brush",
+   "en": "the brush",
+   "es": "el cepillo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_bowl",
+   "en": "a bowl",
+   "es": "un tazón",
+   "stage": 1
+  },
+  {
+   "concept": "v4_medicine",
+   "en": "the medicine",
+   "es": "la medicina",
+   "stage": 1
+  },
+  {
+   "concept": "v4_appointment",
+   "en": "an appointment",
+   "es": "una cita",
+   "stage": 1
+  },
+  {
+   "concept": "v4_market_bag",
+   "en": "a bag",
+   "es": "una bolsa",
+   "stage": 1
+  },
+  {
+   "concept": "v4_cheese",
+   "en": "the cheese",
+   "es": "el queso",
+   "stage": 1
+  },
+  {
+   "concept": "v4_salt",
+   "en": "the salt",
+   "es": "la sal",
+   "stage": 1
+  },
+  {
+   "concept": "v4_spoon",
+   "en": "a spoon",
+   "es": "una cuchara",
+   "stage": 1
+  },
+  {
+   "concept": "v4_fork",
+   "en": "the fork",
+   "es": "el tenedor",
+   "stage": 1
+  },
+  {
+   "concept": "v4_bottle",
+   "en": "a bottle",
+   "es": "una botella",
+   "stage": 1
+  },
+  {
+   "concept": "v4_rice",
+   "en": "the rice",
+   "es": "el arroz",
+   "stage": 1
+  },
+  {
+   "concept": "v4_beans",
+   "en": "the beans",
+   "es": "los frijoles",
+   "stage": 1
+  },
+  {
+   "concept": "v4_fish",
+   "en": "the fish",
+   "es": "el pescado",
+   "stage": 1
+  },
+  {
+   "concept": "v4_banana",
+   "en": "a plantain",
+   "es": "un plátano",
+   "stage": 1
+  },
+  {
+   "concept": "v4_pineapple",
+   "en": "the pineapple",
+   "es": "la piña",
+   "stage": 1
+  },
+  {
+   "concept": "v4_receipt",
+   "en": "the receipt",
+   "es": "el recibo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_change",
+   "en": "the change",
+   "es": "las vueltas",
+   "stage": 1
+  },
+  {
+   "concept": "v4_expensive",
+   "en": "too expensive",
+   "es": "demasiado caro",
+   "stage": 1
+  },
+  {
+   "concept": "v4_size",
+   "en": "my size",
+   "es": "mi talla",
+   "stage": 1
+  },
+  {
+   "concept": "v4_shirt",
+   "en": "a shirt",
+   "es": "una camisa",
+   "stage": 1
+  },
+  {
+   "concept": "v4_shoes",
+   "en": "the shoes",
+   "es": "los zapatos",
+   "stage": 1
+  },
+  {
+   "concept": "v4_hat",
+   "en": "a hat",
+   "es": "un sombrero",
+   "stage": 1
+  },
+  {
+   "concept": "v4_backpack",
+   "en": "the backpack",
+   "es": "la mochila",
+   "stage": 1
+  },
+  {
+   "concept": "v4_map_item",
+   "en": "a map",
+   "es": "un mapa",
+   "stage": 1
+  },
+  {
+   "concept": "v4_bridge",
+   "en": "the bridge",
+   "es": "el puente",
+   "stage": 1
+  },
+  {
+   "concept": "v4_well",
+   "en": "the well",
+   "es": "el pozo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_tree",
+   "en": "the tree",
+   "es": "el árbol",
+   "stage": 1
+  },
+  {
+   "concept": "v4_corner",
+   "en": "the corner",
+   "es": "la esquina",
+   "stage": 1
+  },
+  {
+   "concept": "v4_straight",
+   "en": "straight ahead",
+   "es": "derecho",
+   "stage": 1
+  },
+  {
+   "concept": "v4_front",
+   "en": "in front of",
+   "es": "delante de",
+   "stage": 1
+  },
+  {
+   "concept": "v4_above",
+   "en": "on top of",
+   "es": "encima de",
+   "stage": 1
+  },
+  {
+   "concept": "v4_near",
+   "en": "a few steps away",
+   "es": "a pocos pasos",
+   "stage": 1
+  },
+  {
+   "concept": "v4_far",
+   "en": "far away",
+   "es": "lejos",
+   "stage": 1
+  },
+  {
+   "concept": "v4_now",
+   "en": "right now",
+   "es": "ahora mismo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_weather_rain",
+   "en": "the rain",
+   "es": "la lluvia",
+   "stage": 1
+  },
+  {
+   "concept": "v4_wind",
+   "en": "the wind",
+   "es": "el viento",
+   "stage": 1
+  },
+  {
+   "concept": "v4_cold",
+   "en": "it's cold",
+   "es": "hace frío",
+   "stage": 1
+  },
+  {
+   "concept": "v4_hot",
+   "en": "it's hot",
+   "es": "hace calor",
+   "stage": 1
+  },
+  {
+   "concept": "v4_need",
+   "en": "I need",
+   "es": "necesito",
+   "stage": 1
+  },
+  {
+   "concept": "v4_last",
+   "en": "at the end",
+   "es": "al final",
+   "stage": 1
+  },
+  {
+   "concept": "v4_not_yet",
+   "en": "not yet",
+   "es": "todavía no",
+   "stage": 1
+  },
+  {
+   "concept": "v4_more",
+   "en": "a little more",
+   "es": "un poco más",
+   "stage": 1
+  },
+  {
+   "concept": "v4_safe",
+   "en": "the safe path",
+   "es": "el camino seguro",
+   "stage": 1
+  },
+  {
+   "concept": "v4_thank",
+   "en": "thank you very much",
+   "es": "muchas gracias",
+   "stage": 1
+  },
+  {
+   "concept": "v4_sorry",
+   "en": "I'm sorry",
+   "es": "lo siento",
+   "stage": 1
+  },
+  {
+   "concept": "v4_find",
+   "en": "I found",
+   "es": "encontré",
+   "stage": 1
+  },
+  {
+   "concept": "v4_carry",
+   "en": "I carry",
+   "es": "llevo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_remember",
+   "en": "I remember",
+   "es": "recuerdo",
+   "stage": 1
+  },
+  {
+   "concept": "v4_forget",
+   "en": "I forgot",
+   "es": "olvidé",
+   "stage": 1
+  }
+ ],
+ "ui": {
+  "interact": {
+   "en": "Interact",
+   "es": "Interactuar",
+   "chapter": 2
+  },
+  "route": {
+   "en": "Route",
+   "es": "Ruta",
+   "chapter": 2
+  },
+  "journal": {
+   "en": "Journal",
+   "es": "Bitácora",
+   "chapter": 3
+  },
+  "map": {
+   "en": "Map",
+   "es": "Mapa",
+   "chapter": 2
+  },
+  "errands": {
+   "en": "Errands",
+   "es": "Encargos",
+   "chapter": 4
+  },
+  "run": {
+   "en": "Run",
+   "es": "Correr",
+   "chapter": 1
+  },
+  "settings": {
+   "en": "Settings",
+   "es": "Ajustes",
+   "chapter": 5
+  },
+  "back": {
+   "en": "Back",
+   "es": "Volver",
+   "chapter": 1
+  },
+  "confirm": {
+   "en": "Confirm",
+   "es": "Confirmar",
+   "chapter": 2
+  },
+  "choose": {
+   "en": "Choose",
+   "es": "Elegir",
+   "chapter": 2
+  },
+  "listen": {
+   "en": "Listen",
+   "es": "Escuchar",
+   "chapter": 1
+  },
+  "hint": {
+   "en": "English hint",
+   "es": "Pista en inglés",
+   "chapter": 3
+  },
+  "shop": {
+   "en": "Shop",
+   "es": "La tienda",
+   "chapter": 3
+  },
+  "care": {
+   "en": "Companion care",
+   "es": "Cuidar compañero",
+   "chapter": 4
+  },
+  "review": {
+   "en": "Memory & review",
+   "es": "Memoria y repaso",
+   "chapter": 4
+  },
+  "skills": {
+   "en": "Skills",
+   "es": "Habilidades",
+   "chapter": 4
+  },
+  "mapmenu": {
+   "en": "World map",
+   "es": "Mapa del mundo",
+   "chapter": 2
+  },
+  "continue": {
+   "en": "Continue",
+   "es": "Continuar",
+   "chapter": 2
+  },
+  "start": {
+   "en": "Begin adventure",
+   "es": "Comenzar aventura",
+   "chapter": 2
+  },
+  "exit": {
+   "en": "Exit",
+   "es": "Salir",
+   "chapter": 3
+  },
+  "attack": {
+   "en": "Attack",
+   "es": "Atacar",
+   "chapter": 4
+  },
+  "dodge": {
+   "en": "Dodge",
+   "es": "Esquivar",
+   "chapter": 4
+  },
+  "focus": {
+   "en": "Focus",
+   "es": "Concentrarse",
+   "chapter": 4
+  },
+  "parley": {
+   "en": "Talk",
+   "es": "Dialogar",
+   "chapter": 4
+  },
+  "collect": {
+   "en": "Collect / serve",
+   "es": "Recoger / servir",
+   "chapter": 3
+  },
+  "undo": {
+   "en": "Undo / exit",
+   "es": "Quitar / salir",
+   "chapter": 3
+  },
+  "expedition": {
+   "en": "Expeditions",
+   "es": "Expediciones",
+   "chapter": 4
+  },
+  "construct": {
+   "en": "Speak in sentences",
+   "es": "Construir frases",
+   "chapter": 4
+  },
+  "family": {
+   "en": "Call the family",
+   "es": "Llamar a la familia",
+   "chapter": 2
+  },
+  "pause": {
+   "en": "Pause",
+   "es": "Pausa",
+   "chapter": 2
+  }
+ }
+}
