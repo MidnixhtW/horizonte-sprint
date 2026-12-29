@@ -63,6 +63,7 @@ ${R}[data-scr=offer]>.win .row>.btn{min-width:180px!important;min-height:56px!im
 
 ${R} :is(.small,.muted,.pl,.en,.en154,.hz-gl,.en71,.lb,.wh169d,.yo169d,small,kbd,.key174b,.k,.k164f span):not(svg *){font-size:15px!important;line-height:1.3!important}
 ${R} .f76::after{font-size:15px!important;line-height:1.2!important}
+${R} .hz157bar>button{font-size:15px!important}
 ${R} :is(.btn,.nm,.ln169d,.cpn164){font-size:16px!important}
 ${R} :is(.q108,.opt .c108,.cpCard .es,.lbl[lang=es]){font-size:22px!important;line-height:1.25!important}
 

@@ -183,4 +183,27 @@ function pages() {
   W.HZcv03a = { per: PER, page: () => page };
 }
 
-module.exports = { css, code: "(" + pages + ")();" };
+/* The ring (.hzr-focus) is what the pad presses; Enter on a keyboard presses the button the browser has focused.
+   Two older helpers still move the browser's focus when a screen opens, each to the first or the gold button, so
+   on the purchase confirm the ring stood on Cancelar while Enter bought. Here the browser's focus is brought back
+   to the ring whenever something other than a pointer or the Tab key takes it to another button of the screen. */
+function hold() {
+  "use strict";
+  const D = document;
+  let pointer = -1e4, tab = -1e4;
+  D.addEventListener("pointerdown", () => { pointer = performance.now() }, true);
+  D.addEventListener("keydown", e => { if (e.key === "Tab") tab = performance.now() }, true);
+  D.addEventListener("focusin", e => {
+    const h = D.getElementById("hzr"), t = e.target;
+    if (!h || !t || !h.contains(t) || t.classList.contains("hzr-focus")) return;
+    const now = performance.now();
+    if (now - pointer < 400 || now - tab < 100) return;
+    const r = h.querySelector(".hzr-focus");
+    if (!r || r.disabled || !r.getClientRects().length) return;
+    try { r.focus({ preventScroll: true }) } catch (_) {}
+    /* the older helper marks the button it tried to focus once it returns */
+    Promise.resolve().then(() => { for (const x of h.querySelectorAll(".f126")) if (x !== D.activeElement) x.classList.remove("f126") });
+  }, true);
+}
+
+module.exports = { css, code: "(" + pages + ")();(" + hold + ")();" };

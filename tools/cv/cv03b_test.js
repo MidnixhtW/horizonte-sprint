@@ -171,7 +171,9 @@ return {box:[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round
     await T.shot('cv03b_banner');
     T.chk('a toast is a banner at the top centre under the strip, 16 px, clear of the middle of the map', !!wb && Math.abs(wb.banner.centre - 640) <= 2 && wb.banner.box[1] >= wb.banner.strip && wb.banner.box[1] <= wb.banner.strip + 30 && wb.banner.box[3] < wb.banner.mapMid - 100 && wb.banner.font >= 16 && wb.banner.free, wb);
     T.chk('the hero walks with the banner up', !!wb && (wb.from.x !== wb.to.x || wb.from.y !== wb.to.y), wb);
-    await T.idle(); await T.open('Bitacora');
+    /* the game hides its toast box for as long as a screen is open if a «Siguiente paso» toast was up when the screen
+       opened, so the screen is opened once the map has no toast left */
+    await T.idle(); await until('!document.querySelector("#toast126>.toast")', 9000); await T.open('Bitacora');
     await T.ev('toast("Partida guardada.");1');
     const sb = await until('!!document.querySelector("#toast126>.toast")', 3000) >= 0 && (await sleep(300), await T.J(TOAST));
     T.chk('on a screen the banner is at the top centre too', !!sb && Math.abs(sb.centre - 640) <= 2 && sb.box[1] >= 0 && sb.box[1] <= 30 && sb.font >= 16, sb);

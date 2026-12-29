@@ -35,8 +35,10 @@ const t=(vis(v)&&!v.hidden?(v.innerText||''):'')+'|'+(vis(d)?(d.innerText||''):'
 const a=(st.vida&&st.vida.activity)||{};
 const typing=[...document.querySelectorAll('input,textarea,[contenteditable=""],[contenteditable="true"]')].filter(e=>vis(e)&&!e.readOnly&&!/^(file|checkbox|radio|range|hidden|button)$/.test(e.type||'')).length;
 return {g:[mode,dlgOpen?1:0,P.x,P.y,P.dir,st.cash,st.xp,st.vida?st.vida.step:'',a.kind||'',a.turn||0,a.index||0,h,vis(q('#hzr'))?1:0].join('|'),f:fid,list,kb:vis(q('#hzr-keyboard')),typing}})()`;
+/* box: the page in #view. A campaign page of cv03c ends at its hint bar, which stands beside #view, so the two are
+   measured as one. */
 const STATE = `(()=>{const vis=e=>!!e&&e.getClientRects().length>0,h=document.getElementById('hzr'),v=document.getElementById('view');
-return {mode,dlg:!!dlgOpen,hzr:vis(h),camp:!!document.getElementById('cpRoot')&&vis(document.getElementById('cpRoot')),moving:!!stepping||!!autoWalk,step:st.vida?st.vida.step:-1,act:st.vida&&st.vida.activity?st.vida.activity.kind:'',box:(()=>{const b=v.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]})(),doc:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],text:vis(v)&&!v.hidden?(v.innerText||'').replace(/\\s+/g,' ').slice(0,90):''}})()`;
+return {mode,dlg:!!dlgOpen,hzr:vis(h),camp:!!document.getElementById('cpRoot')&&vis(document.getElementById('cpRoot')),moving:!!stepping||!!autoWalk,step:st.vida?st.vida.step:-1,act:st.vida&&st.vida.activity?st.vida.activity.kind:'',box:(()=>{const b=v.getBoundingClientRect(),k=document.getElementById('hzcv03cBar'),kb=vis(k)?k.getBoundingClientRect():null,end=kb&&kb.top-b.bottom<3?Math.max(b.bottom,kb.bottom):b.bottom;return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(end-b.top)]})(),doc:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],text:vis(v)&&!v.hidden?(v.innerText||'').replace(/\\s+/g,' ').slice(0,90):''}})()`;
 
 /* the first direction to press to bring the focus to a button, by the screen's own rule for the nearest button */
 const PATH = id => `(()=>{const root=document.getElementById('hzr');if(!root)return null;const list=[...root.querySelectorAll('button:not([disabled]),[role=button][tabindex]')].filter(b=>b.getClientRects().length&&!b.hidden);

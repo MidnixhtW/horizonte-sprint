@@ -227,7 +227,7 @@ return o})()`;
     await go(how('purchase confirm'));
     /* the ring is what the pad presses. tools/arte/upgrade64_test.js reads the browser's own focus instead, which an
        older focus helper moves to the gold button once the screens are full-screen (cv00); that check fails there too. */
-    const buy = () => T.J('({ring:(document.querySelector("#hzr .hzr-focus")||{dataset:{}}).dataset.hzr||"",title:(document.querySelector("#hzr h1")||{}).textContent,cash:st.cash,owned:HZShopCore.state(st).owned.length})');
+    const buy = () => T.J('({ring:(document.querySelector("#hzr .hzr-focus")||{dataset:{}}).dataset.hzr||"",active:(document.activeElement||{dataset:{}}).dataset.hzr||"",title:(document.querySelector("#hzr h1")||{}).textContent,cash:st.cash,owned:HZShopCore.state(st).owned.length})');
     const c0 = await buy();
     await T.tap(A); await sleep(800);
     const c1 = await buy();
@@ -238,6 +238,16 @@ return o})()`;
     await sleep(800);
     const k1 = await buy();
     T.chk('Enter on a keyboard does the same: it leaves the confirm and buys nothing', k0.ring === 'no' && /Confirmar/.test(k0.title) && !/Confirmar/.test(k1.title) && k1.cash === k0.cash && k1.owned === k0.owned, { k0, k1 });
+    /* reached the way a player does, A on Comprar: two older focus helpers then put the browser's focus on the gold
+       button. It has to come back to the ring, or Enter presses Confirmar while the ring shows Cancelar. */
+    await go(tab('tab-fits') + ";[...document.querySelectorAll('#hzr .shop-card')].pop().click()", 700);
+    for (let i = 0; i < 8 && (await buy()).ring !== 'buy'; i++) { await T.tap(i % 2 ? RIGHT : DOWN); await sleep(200) }
+    await T.tap(A); await sleep(1300);
+    const f0 = await buy();
+    for (const type of ['keyDown', 'keyUp']) await C.send('Input.dispatchKeyEvent', Object.assign({ type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 }, type === 'keyDown' ? { text: '\r' } : {}));
+    await sleep(800);
+    const f1 = await buy();
+    T.chk('reached with A on Comprar, the browser\'s own focus is on Cancelar with the ring, and Enter buys nothing', f0.ring === 'no' && f0.active === 'no' && /Confirmar/.test(f0.title) && !/Confirmar/.test(f1.title) && f1.cash === f0.cash && f1.owned === f0.owned, { f0, f1 });
 
     /* the larger text sizes */
     for (const ts of [1, 2]) {

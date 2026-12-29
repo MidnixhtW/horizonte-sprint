@@ -40,18 +40,23 @@ const EDITS = [
     "cv01"]
 ];
 
-const KBD = 'display:inline!important;padding:2px 6px!important;margin:0 6px 0 0!important;white-space:nowrap!important;border:1px solid #547875!important;border-radius:5px!important;background:#14242a!important;color:#f6d79c!important;font:700 13px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif!important;text-align:center!important;letter-spacing:0!important;box-shadow:none!important';
+/* The bar's text size is cv03a's floor when that build is in the page: 15, 14 and 13 px for the three text sizes,
+   which the zoom of the screen brings to 15 px or more on the glass. Alone, a plain 15 px. Glyph, Spanish and the
+   small English are one size, so every hint is the same height and the row stays on one line.
+   The strip: the two lines of Nivel are set tight so the strip stays under 80 px with 15 px text, and the coach's
+   chip, which the game adds two seconds after a launch and hides one second later, never takes room in it. */
+const KBD = 'display:inline!important;padding:2px 6px!important;margin:0 6px 0 0!important;white-space:nowrap!important;border:1px solid #547875!important;border-radius:5px!important;background:#14242a!important;color:#f6d79c!important;font:700 var(--hzcv03a-b,15px)/1.2 "Atkinson Hyperlegible",system-ui,sans-serif!important;text-align:center!important;letter-spacing:0!important;box-shadow:none!important';
 
 const CSS = `@layer hzfull{
-#hzr>footer{font:500 15px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#d5dfdc!important;align-items:center!important;gap:8px 22px!important}
+#hzr>footer{font:500 var(--hzcv03a-b,15px)/1.25 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#d5dfdc!important;align-items:center!important;gap:8px 22px!important}
 #hzr>footer.bar03b{position:relative!important;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important}
 #hzr>footer>span:not(.note03b){display:inline-block!important;margin:0!important;font:inherit!important;color:inherit!important;white-space:nowrap!important}
 #hzr>.casa-footer>button+span.hint03b{margin-left:auto!important}
 body.ts2 #hzr>.casa-footer>span.hint03b small{display:none!important}
 #hzr>footer>span kbd{${KBD}}
-#hzr>footer>span small{display:inline!important;margin:0!important;font-size:13px!important;font-weight:500!important;color:#9fb0ad!important;opacity:1!important}
+#hzr>footer>span.hint03b small{display:inline!important;margin:0!important;font-size:inherit!important;line-height:inherit!important;font-weight:500!important;color:#9fb0ad!important;opacity:1!important}
 #hzr:not(:has(button[data-hzr=hint]))>footer>span[data-for=hint],#hzr:not(:has(button[data-hzr=english]))>footer>span[data-for=english],#hzr:not(:has(button[data-hzr=listen]))>footer>span[data-for=listen]{display:none!important}
-#hzr>footer>.note03b{position:absolute!important;right:32px!important;top:50%!important;transform:translateY(-50%)!important;font-size:13px!important;color:#9fb0ad!important;white-space:nowrap!important}
+#hzr>footer>.note03b{position:absolute!important;right:32px!important;top:50%!important;transform:translateY(-50%)!important;font-size:var(--hzcv03a-b,15px)!important;color:#9fb0ad!important;white-space:nowrap!important}
 
 #hzr.casa-explore .casa-roomfooter>button[data-hzr]::before{${KBD}}
 #hzr.casa-explore .casa-roomfooter>[data-hzr=interact]::before{content:"A"!important}
@@ -66,6 +71,8 @@ body.vida-swap-xy #hzr.casa-explore .casa-roomfooter>[data-hzr=english]::before{
 .wrap:has(>#world:not([hidden])){max-width:none!important;margin:0!important;padding:0!important}
 #world:not([hidden]){gap:0!important}
 #nv169b{padding-top:2px!important;padding-bottom:2px!important}
+#nv169b :is(b,.en154){line-height:1.1!important}
+#world .hud #ai118chip{display:none!important}
 #world .hud{margin:0!important;padding:4px 14px 5px!important;border:0!important;border-bottom:1px solid #26363b!important;border-radius:0!important;box-shadow:none!important;background:#0f161b!important;align-items:center!important}
 :where(#world .hud)>*{order:10!important}
 #almaMapStatus{order:1!important}

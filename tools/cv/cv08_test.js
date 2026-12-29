@@ -90,6 +90,8 @@ const SOUND = `({ctx:typeof actx!=='undefined'&&actx?actx.state:'',voices:HZcv08
     await before(WATCH);
     await T.load();
     const tier0 = await T.J('({tier:HZgov.tier(),saved:st.prog.gTier})');
+    /* the map canvas is as wide as the screen once the map has no frame (cv03b); with the frame it is 1266 */
+    const FULL = await T.J('HZcv.has("cv03b")') ? 1280 : 1266;
     T.chk('a fresh save reaches the map', await T.toMap());
     await tools();
     const boot = await T.J('({dec:__dec,decN:__decN,tier:HZgov.tier(),cv:st.cv,gov:!!HZcv08.gov,bar:typeof HZcv08.bar,sel:getComputedStyle(document.body).userSelect,selIn:getComputedStyle(document.getElementById("cv")).userSelect,state:HZcv08.state()})');
@@ -109,13 +111,13 @@ const SOUND = `({ctx:typeof actx!=='undefined'&&actx?actx.state:'',voices:HZcv08
 
     await T.ev('__reset(0);1'); await sleep(2600);
     const real = await T.J('__gov()');
-    T.chk('real frames on the map: a window is judged against the 16.7 ms of the display, with its work measured', !!real.win && real.win.cap === 16.7 && real.win.work > 0 && real.win.avg > 15 && real.w === 1266, real);
+    T.chk('real frames on the map: a window is judged against the 16.7 ms of the display, with its work measured', !!real.win && real.win.cap === 16.7 && real.win.work > 0 && real.win.avg > 15 && real.w === FULL, real);
     T.note('that window: ' + JSON.stringify(real.win));
 
     let g = await run(33.3, 3);
-    T.chk('30 fps limit (33.3 ms, 3 ms of work) for 60 s: tier 0, canvas 1266 wide, limit read as 33.3', g.sim >= 60 && g.tier === 0 && g.w === 1266 && g.saved === 0 && g.win.cap === 33.3 && !g.win.slow, g);
+    T.chk('30 fps limit (33.3 ms, 3 ms of work) for 60 s: tier 0, canvas ' + FULL + ' wide, limit read as 33.3', g.sim >= 60 && g.tier === 0 && g.w === FULL && g.saved === 0 && g.win.cap === 33.3 && !g.win.slow, g);
     g = await run(25, 3);
-    T.chk('40 fps limit (25 ms, 3 ms of work) for 60 s: tier 0, limit read as 25', g.sim >= 60 && g.tier === 0 && g.w === 1266 && g.win.cap === 25 && !g.win.slow, g);
+    T.chk('40 fps limit (25 ms, 3 ms of work) for 60 s: tier 0, limit read as 25', g.sim >= 60 && g.tier === 0 && g.w === FULL && g.win.cap === 25 && !g.win.slow, g);
     g = await run(22.2, 3);
     T.chk('45 fps limit (22.2 ms, 3 ms of work) for 60 s: tier 0, limit read as 22.2', g.sim >= 60 && g.tier === 0 && g.win.cap === 22.2 && !g.win.slow, g);
     g = await run(40, 30, { until: true });
@@ -149,7 +151,7 @@ const SOUND = `({ctx:typeof actx!=='undefined'&&actx?actx.state:'',voices:HZcv08
     const b2 = await T.J('({dec:__dec,decN:__decN,tier:HZgov.tier(),saved:st.prog.gTier,cv:st.cv,w:document.getElementById("cv").width,half:!!window.HZhalf,keys:Object.keys(st),xp:st.xp,host:!!window.HZhost,cv09:!!window.HZcv09})');
     const lostKeys = Object.keys(old).filter(k => !b2.keys.includes(k));
     T.chk('a save from the previous release opens with every top-level key and its points', !lostKeys.length && b2.xp === old.xp, { lostKeys, xp: [old.xp, b2.xp] });
-    T.chk('a stored tier 3 is dropped once: the game starts at tier 0, full size, full rate', b2.tier === 0 && b2.saved === 0 && b2.w === 1266 && !b2.half && b2.cv.govFix === 1, b2);
+    T.chk('a stored tier 3 is dropped once: the game starts at tier 0, full size, full rate', b2.tier === 0 && b2.saved === 0 && b2.w === FULL && !b2.half && b2.cv.govFix === 1, b2);
     const bt = await T.J('[3,2,1,0].map(t=>HZcv08.bootTier(t))');
     T.chk('from then on a stored tier starts at tier 1 at most (the function the boot line calls, asked directly)', bt.join() === '1,1,1,0', bt);
     T.note('returning save at the map: ' + (b2.dec / 1048576).toFixed(1) + ' MB of audio decoded ' + JSON.stringify(b2.decN));
@@ -202,7 +204,7 @@ const SOUND = `({ctx:typeof actx!=='undefined'&&actx?actx.state:'',voices:HZcv08
     else T.note('no app build in this page: the suspend was sent as the window event it listens for');
     await sleep(65000);
     const s2 = await T.J('({gov:__gov(),snd:' + SOUND + '})'), slow2 = await rate(3000);
-    T.chk('65 seconds paused with the page in view: tier unchanged, nothing sampled, no "Activar sonido" button, loops at 6 a second at most', s2.gov.tier === 0 && s2.gov.saved === 0 && s2.gov.frames === s1.sampled && s2.gov.w === 1266 && !s2.snd.bar && s2.snd.ctx === 'suspended' && slow2[0] <= 6 && slow2[0] > 0, { s1, s2, slow2 });
+    T.chk('65 seconds paused with the page in view: tier unchanged, nothing sampled, no "Activar sonido" button, loops at 6 a second at most', s2.gov.tier === 0 && s2.gov.saved === 0 && s2.gov.frames === s1.sampled && s2.gov.w === FULL && !s2.snd.bar && s2.snd.ctx === 'suspended' && slow2[0] <= 6 && slow2[0] > 0, { s1, s2, slow2 });
     await T.ev(b2.cv09 ? '__hostCb("resume");1' : '__host("resume");1');
     await sleep(1000);
     const s3 = await T.J(SOUND);
