@@ -5,7 +5,7 @@
    node tools/cv/chain.js --release 1.57 [out.html]     ship step only: also moves the release string
 
    The base is out/ship_s157.html and nothing else (SHA-256 in gates.js). Builds are applied in the fixed order
-   cv00, cv01, cv02, cv03a, cv03b, cv03c, cv04, cv05a, cv05b, cv06, cv07, cv08, cv09, cv10, cv11, cv12, cv13,
+   cv00, cv01, cv02, cv03a, cv03b, cv03c, cv04, cv05a, cv05b, cv06, cv07, cv08, cv09, cv10, cv11, cv12, cv13, cv14,
    whatever order they are named in. cv00 is this file with core_css.js and core_rt.js, and is always applied.
 
    A build is tools/cv/<id>.js exporting { patch(html, o), anchors, MARK }.

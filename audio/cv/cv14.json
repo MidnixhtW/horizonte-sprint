@@ -1,0 +1,90 @@
+[
+ {
+  "id": "cv14_01",
+  "file": "cv14_01.mp3",
+  "text": "¡Ay, mijo! Estás flaquito. ¿Ya comiste?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Her first line in the street and in the older talk",
+  "english": "Oh, honey! You look thin. Have you eaten?",
+  "replaces": "W183_1_62.mp3 «¡Ay, mijo! Está flaquito. ¿Ya comió?»"
+ },
+ {
+  "id": "cv14_02",
+  "file": "cv14_02.mp3",
+  "text": "¡Ay, mijo, estás flaquito! ¿Ya comiste?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Her line on the Vecinos page",
+  "english": "Oh, dear, you look thin! Have you eaten?",
+  "replaces": "W184_0_033.mp3 «¡Ay, mijo, usted está flaquito! ¿Ya comió?»"
+ },
+ {
+  "id": "cv14_03",
+  "file": "cv14_03.mp3",
+  "text": "Mijo, ¿me quieres preguntar algo?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Islas, Preguntas básicas, her first line",
+  "english": "Dear, do you want to ask me something?",
+  "replaces": "W183_1_84.mp3 «Mijo, ¿me quiere preguntar algo?»"
+ },
+ {
+  "id": "cv14_04",
+  "file": "cv14_04.mp3",
+  "text": "Muy bien, gracias a Dios. ¿Y tú?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Islas, Preguntas básicas, her second line",
+  "english": "Very well, thank God. And you?",
+  "replaces": "W184_0_054.mp3 «Muy bien, gracias a Dios. ¿Y usted?» (her hidden key)"
+ },
+ {
+  "id": "cv14_05",
+  "file": "cv14_05.mp3",
+  "text": "¡Qué alegría verte, mijo! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Street chat, her greeting once she is a close friend",
+  "english": "Great to see you, dear! I haven't forgotten what you did for us. How have you been?",
+  "replaces": "B186_081.mp3 «¡Qué alegría verlo! No se me olvida lo que hizo por nosotros. ¿Cómo le ha ido?» (her hidden key)"
+ },
+ {
+  "id": "cv14_06",
+  "file": "cv14_06.mp3",
+  "text": "¡Ajá, mijo! ¿Qué más? Escucha un cuento o juega una escena y te enseño palabras nuevas.",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Older talk, her greeting when she has no word to teach yet",
+  "english": "Hey, dear! What's up? Listen to a story or play a scene and I'll teach you new words.",
+  "replaces": "C186_005.mp3 «¡Ajá! ¿Qué más? Escuche un cuento o juegue una escena y le enseño palabras nuevas.» (her hidden key)"
+ },
+ {
+  "id": "cv14_07",
+  "file": "cv14_07.mp3",
+  "text": "¿Cómo dijiste, mijito?",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Las Tierras, after a wrong answer to a line in her voice",
+  "english": "What did you say, sweetie?",
+  "replaces": "V72_T2.mp3 0.01-1.33 s «¿Cómo dijo, mijito?»"
+ },
+ {
+  "id": "cv14_08",
+  "file": "cv14_08.mp3",
+  "text": "No, no, escucha bien.",
+  "speaker": "Tía Tachi",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "status": "ok",
+  "where": "Las Tierras, after a wrong answer to a line in her voice",
+  "english": "No, no, listen carefully.",
+  "replaces": "V72_T2.mp3 3.00-4.96 s «No, no, escuche bien.»"
+ }
+]
