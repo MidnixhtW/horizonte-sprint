@@ -1,0 +1,72 @@
+[
+ {
+  "id": "cv06_01",
+  "file": "cv06_01.mp3",
+  "text": "Encontré una cuerda rota. El farol está entre la plaza y la iglesia. ¿Lo buscas?",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Story, «La luz perdida»: Jairo's line when he sends you after the lantern",
+  "english": "I found a broken rope. The lantern is between the plaza and the church. Will you look for it?"
+ },
+ {
+  "id": "cv06_02",
+  "file": "cv06_02.mp3",
+  "text": "El farol está entre la plaza y la iglesia.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Story lantern, said again on X",
+  "english": "The lantern is between the plaza and the church."
+ },
+ {
+  "id": "cv06_03",
+  "file": "cv06_03.mp3",
+  "text": "Hay uno entre la plaza y la iglesia.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Faroles extraviados, farol rojo",
+  "english": "There's one between the plaza and the church."
+ },
+ {
+  "id": "cv06_04",
+  "file": "cv06_04.mp3",
+  "text": "Hay uno entre la iglesia y la tienda.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Faroles extraviados, farol amarillo",
+  "english": "There's one between the church and the shop."
+ },
+ {
+  "id": "cv06_05",
+  "file": "cv06_05.mp3",
+  "text": "Hay uno entre el taller y el muelle.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Faroles extraviados, farol azul",
+  "english": "There's one between the workshop and the dock."
+ },
+ {
+  "id": "cv06_06",
+  "file": "cv06_06.mp3",
+  "text": "Hay uno en el monte, cerca de la plaza.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Faroles extraviados, farol rojo in the tall grass (only with cv05b)",
+  "english": "There's one in the tall grass, near the plaza."
+ },
+ {
+  "id": "cv06_07",
+  "file": "cv06_07.mp3",
+  "text": "Hay uno en el monte, al lado del taller.",
+  "speaker": "Tío Jairo",
+  "voice_id": "Y4HwpMNrBWN5dFKi5Lw8",
+  "status": "todo",
+  "where": "Faroles extraviados, farol azul in the tall grass (only with cv05b)",
+  "english": "There's one in the tall grass, beside the workshop."
+ }
+]
