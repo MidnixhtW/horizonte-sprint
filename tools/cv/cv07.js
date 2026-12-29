@@ -94,13 +94,13 @@ const EDITS = [
 const GLYPH = "display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:38px!important;height:30px!important;padding:0 8px!important;margin:0!important;box-sizing:border-box!important;border-radius:15px!important;background:#0c1d22!important;border:2px solid #8fa3a8!important;color:#eef4f2!important;font:700 15px/1 'Chakra Petch',system-ui,sans-serif!important;flex:none!important";
 
 const CSS = `@layer hzfull{
-#hzr .vida-job.cv07 .vida-items.ring07{position:relative!important;display:block!important;height:286px!important;margin:4px 0 8px!important}
-#hzr .vida-job.cv07 .ring07>.vida-btn{position:absolute!important;left:calc(50% + var(--x07)*37% - 68px)!important;top:calc(50% + var(--y07)*100px - 43px)!important;width:136px!important;height:86px!important;min-height:0!important;margin:0!important;padding:6px 6px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;text-align:center!important;border-radius:12px!important;transition:transform .09s ease-out,border-color .09s,background-color .09s!important}
+#hzr .vida-job.cv07 .vida-items.ring07{position:relative!important;display:block!important;height:330px!important;margin:6px 0 10px!important}
+#hzr .vida-job.cv07 .ring07>.vida-btn{position:absolute!important;left:calc(50% + var(--x07)*38% - 74px)!important;top:calc(50% + var(--y07)*116px - 49px)!important;width:148px!important;height:98px!important;min-height:0!important;margin:0!important;padding:6px 6px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;text-align:center!important;border-radius:12px!important;transition:transform .09s ease-out,border-color .09s,background-color .09s!important}
 #hzr .vida-job.cv07 .ring07>.vida-btn>b{font-size:17px!important;line-height:1.1!important}
 #hzr .vida-job.cv07 .ring07>.vida-btn>small{font-size:15px!important;line-height:1.05!important}
 #hzr .vida-job.cv07 .ring07>.vida-btn.on07{border-color:#f6d79c!important;background:#27474a!important;transform:scale(1.12)!important;z-index:2!important;box-shadow:0 0 0 3px #f6d79c55,0 4px 0 #0c2022!important}
 #hzr .vida-job.cv07 .ring07>.vida-btn[disabled]{opacity:.45!important}
-#hzr .vida-job.cv07 .pic07{display:block!important;width:40px!important;height:40px!important;font-size:0!important;line-height:0!important;flex:none!important}
+#hzr .vida-job.cv07 .pic07{display:block!important;width:46px!important;height:46px!important;font-size:0!important;line-height:0!important;flex:none!important}
 #hzr .vida-job.cv07 .pic07>svg{display:block!important;width:100%!important;height:100%!important}
 #hzr .vida-job.cv07 .vida-tray .pic07{width:34px!important;height:34px!important}
 #hzr .vida-job.cv07 .hub07{position:absolute!important;left:calc(50% - 31px)!important;top:calc(50% - 31px)!important;width:62px!important;height:62px!important;border-radius:50%!important;border:2px solid #54716e!important;background:#10272e!important;pointer-events:none!important}
@@ -110,11 +110,13 @@ const CSS = `@layer hzfull{
 #hzr .vida-job.cv07 .has07{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
 #hzr .g07{${GLYPH}}
 #hzr .g07-a{border-color:#6cc36c!important;color:#b9ecb0!important}
-body[data-input="pad"] #hzr .vida-job.cv07 button:is(.hzr-focus,:focus-visible):not(.on07){outline:none!important;border-color:var(--v-line)!important;box-shadow:0 2px 0 #0c2022!important}
+body[data-input="pad"] #hzr .vida-job.cv07 .ring07>button:is(.hzr-focus,:focus,:focus-visible):not(.on07){outline:none!important;background:#233c41!important;border-color:#426164!important;box-shadow:0 6px 16px rgba(0,0,0,.22)!important}
+body[data-input="pad"] #hzr .vida-job.cv07 button:not(.gold,.ring07>*):is(.hzr-focus,:focus-visible){outline:none!important;border-color:var(--v-line)!important;box-shadow:0 2px 0 #0c2022!important}
 body[data-input="pad"] #hzr .vida-job.cv07 button.gold:is(.hzr-focus,:focus-visible){outline:none!important;border-color:#e8ca8f!important;box-shadow:0 3px 0 #8b7046!important}
-body:is(.ts1,.ts2) #hzr .vida-job.cv07 .vida-items.ring07{height:232px!important;margin:0 0 4px!important}
-body:is(.ts1,.ts2) #hzr .vida-job.cv07 .ring07>.vida-btn{top:calc(50% + var(--y07)*78px - 36px)!important;height:72px!important;min-height:0!important;padding:3px 4px!important}
-body:is(.ts1,.ts2) #hzr .vida-job.cv07 .ring07 .pic07{width:30px!important;height:30px!important}
+body:is(.ts1,.ts2) #hzr .vida-job.cv07 .vida-items.ring07{height:226px!important;margin:0 0 4px!important}
+body:is(.ts1,.ts2) #hzr .vida-job.cv07 .ring07>.vida-btn{left:calc(50% + var(--x07)*37% - 58px)!important;top:calc(50% + var(--y07)*80px - 33px)!important;width:116px!important;height:66px!important;min-height:0!important;padding:2px 3px!important;gap:0!important}
+body:is(.ts1,.ts2) #hzr .vida-job.cv07 .ring07>.vida-btn.on07{transform:scale(1.08)!important}
+body:is(.ts1,.ts2) #hzr .vida-job.cv07 .ring07 .pic07{width:24px!important;height:24px!important}
 body:is(.ts1,.ts2) #hzr .vida-job.cv07 .hub07{transform:scale(.8)!important}
 #hzr .shop-care .who07{display:block!important;margin:10px 0 0!important;color:#f6d79c!important;font-weight:700!important;letter-spacing:.04em!important}
 #hzr .shop-care .casa-btn[disabled]{opacity:.42!important;text-decoration:line-through!important}
@@ -135,7 +137,7 @@ body:is(.ts1,.ts2) #hzr .vida-job.cv07 .hub07{transform:scale(.8)!important}
 #hzr .shop-care .spots07[data-at="0"]>.pet07{left:calc(15.5% - 56px)!important;top:140px!important}
 #hzr .shop-care .spots07[data-at="1"]>.pet07{left:calc(50% - 56px)!important;top:44px!important}
 #hzr .shop-care .spots07[data-at="2"]>.pet07{left:calc(84.5% - 56px)!important;top:140px!important}
-body[data-input="pad"] #hzr .shop-care .spots07>.spot07:is(.hzr-focus,:focus-visible):not(.at07){outline:none!important;box-shadow:none!important}
+body[data-input="pad"] #hzr .shop-care .spots07>.spot07:is(.hzr-focus,:focus,:focus-visible):not(.at07){outline:none!important;background:#2a3142!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 6px 16px rgba(0,0,0,.22)!important}
 body:is(.ts1,.ts2) #hzr .shop-care .spots07{height:262px!important}
 body:is(.ts1,.ts2) #hzr .shop-care .spots07>.spot07{height:150px!important;padding:5px!important;gap:3px!important}
 body:is(.ts1,.ts2) #hzr .shop-care .spots07>.spot07[data-slot="0"],body:is(.ts1,.ts2) #hzr .shop-care .spots07>.spot07[data-slot="2"]{top:78px!important}

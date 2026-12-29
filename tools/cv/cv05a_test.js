@@ -198,7 +198,8 @@ const SIM = `window.__sim=function(row,n){
     m = await mark(); await room();
     const second = await told(/Emily: /, m, 6000), line2 = (await toasts(m)).join(' | ');
     const said = await T.J('__said.slice()'), clip = await T.J(`[HZcv.voiced(${JSON.stringify(STOVE)}),HZcv.voiced(${JSON.stringify(BED)})]`);
-    T.chk('coming home hurt, Emily names the stove one time and the bed the next', first && second && [line1, line2].some(t => t.includes(STOVE)) && [line1, line2].some(t => t.includes(BED)) && line1.includes(STOVE) !== line2.includes(STOVE), { line1, line2 });
+    /* the game gathers banners that come close together into one, so the second can still carry the first */
+    T.chk('coming home hurt, Emily names the stove one time and the bed the next', first && second && line1.includes(STOVE) !== line1.includes(BED) && line2.includes(line1.includes(STOVE) ? BED : STOVE), { line1, line2 });
     T.chk('her recorded line is played, and a line with no clip yet is shown as text only', clip[0] === said.includes(STOVE) && !said.includes(BED) === !clip[1], { said, clip });
 
     const d0 = await T.J('({day:st.vida.day,old:st.hp})');

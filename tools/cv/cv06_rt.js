@@ -54,7 +54,7 @@
   const JAIRO = ["Encontré una cuerda rota. ", " ¿Lo buscas?", "I found a broken rope. ", " Will you look for it?"];
 
   const shown = {};
-  let barWas = null, holdTimer = 0;
+  let barWas = null, holdTimer = 0, bannerEl = null;
 
   function vida() {
     try { return W.HZVida && W.HZVida.enabled() ? W.HZVida.debug.S() : null } catch (_) { return null }
@@ -101,7 +101,8 @@
   }
   function fits(x, y, kind, reach) {
     if (!(x > 1 && y > 1 && x < MW - 1 && y < MH - 1) || tile(x, y) !== kind || doorAdj(x, y)) return false;
-    if (NPCS.some(n => (n.x === x && n.y === y) || (n.hx === x && n.hy === y))) return false;
+    /* where a neighbour lives, not where they wander: the same squares come out whenever this is asked */
+    if (NPCS.some(n => (n.hx == null ? n.x : n.hx) === x && (n.hy == null ? n.y : n.hy) === y)) return false;
     const n = sides(x, y);
     return n.length >= 2 && n.some(([a, b]) => reach.has(b * MW + a)) && !cuts(x, y);
   }
@@ -165,7 +166,9 @@
         if (!p || p.x !== at[0] || p.y !== at[1]) p = s.spots[id] = { x: at[0], y: at[1] };
         return p;
       }
-      const taken = IDS.filter(k => k !== id && s.spots[k]).map(k => s.spots[k]);
+      /* only squares that hold for today are in the way: the others are chosen again in this same pass */
+      const held = k => (shown[k] && s.spots[k]) || (c.p[k] && (c.d[k] === day || (c.n[k] != null && active(k, s))) && { x: c.p[k][0], y: c.p[k][1] });
+      const taken = IDS.filter(k => k !== id).map(held).filter(Boolean);
       const got = choose(id, day, taken, false);
       forget(id);
       if (!got) return p;
@@ -179,6 +182,18 @@
   }
   function veil(id) { return !shown[id] && keeps(id, (vida() || W.HZVida.debug.S()).spots[id]) }
   function line(id, or) { const r = rowOf(id); return r ? r.es : or }
+
+  /* The game's own toast waits until the hero stands still and gets English word notes under it. This banner is
+     the same box, shown at once and left alone by the notes: their English would give the place away. */
+  function banner(text) {
+    if (bannerEl) bannerEl.remove();
+    const d = bannerEl = D.createElement("div");
+    d.className = "toast hz-nogl";
+    d.setAttribute("role", "status");
+    d.textContent = text;
+    D.body.appendChild(d);
+    setTimeout(() => d.remove(), 2800);
+  }
 
   function ensure() { try { W.HZVida.debug.ensureSpots() } catch (e) { console.warn("HZcv06 spots", e) } }
   function chestAt(id) { return CHESTS.findIndex(c => c.id === "vida_" + id) }
@@ -201,7 +216,7 @@
     if (!quiet) {
       W.HZcv.fb("s", { flash: "#ffe08a" });
       W.HZcv.rumble(60, .5, .6);
-      toast("¡Ahí está el farol!");
+      banner("¡Ahí está el farol!");
     }
     paint();
     return true;
@@ -283,7 +298,7 @@
       }
       if (c.n[id] >= K.auto) help(id);
       W.HZcv.say(row.es);
-      toast("Tío Jairo: «" + row.es + "»");
+      banner("Tío Jairo: «" + row.es + "»");
       watchHold(id);
       paint();
       return true;
@@ -331,6 +346,8 @@
     if (!W.HZVida || !W.HZVida.debug) return;
     for (const id of IDS) hide(id);
     ensure();
+    /* a route to a lantern kept from an older save would lead straight to it */
+    try { if (st.nav && st.nav.vidaSpot && veil(st.nav.vidaSpot)) clearNav() } catch (_) {}
     paint();
   }
 

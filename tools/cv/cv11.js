@@ -47,7 +47,8 @@ const EDITS = [
    The pause menu gains a sixth row: at the two larger text sizes its rows sit closer, so the list still fits. */
 const CSS = `#title174d.hzcv11 .hzcv11-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease-out}
 #title174d.hzcv11 .hzcv11-art.on{opacity:1}
-#title174d.hzcv11 .hzcv11-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,14,18,.62) 0,rgba(9,14,18,.18) 38%,rgba(9,14,18,.78) 100%)}
+#title174d.hzcv11 .hzcv11-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,14,18,.6) 0,rgba(9,14,18,.15) 40%,rgba(9,14,18,.75) 100%);opacity:0;transition:opacity .6s ease-out}
+#title174d.hzcv11 .hzcv11-shade.on{opacity:1}
 #title174d.hzcv11 .pr{bottom:6vh;gap:10px}
 #title174d.hzcv11 .hzcv11-rows{display:flex;flex-direction:column;gap:10px;width:380px}
 #title174d.hzcv11 .hzcv11-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;box-sizing:border-box;height:58px;padding:0 20px 0 16px;border:1px solid #33484f;border-radius:8px;background:rgba(15,22,27,.86);color:#ece7dc;cursor:pointer}
@@ -58,7 +59,7 @@ const CSS = `#title174d.hzcv11 .hzcv11-art{position:absolute;inset:0;width:100%;
 #title174d.hzcv11 .hzcv11-row.on kbd{visibility:visible}
 #title174d.hzcv11 .hzcv11-ask{margin:0;padding:10px 22px;border-radius:8px;background:rgba(15,22,27,.86);text-align:center;font:600 22px/1.3 "Chakra Petch","Atkinson Hyperlegible",system-ui,sans-serif;color:#ece7dc}
 #title174d.hzcv11 .hzcv11-ask small{display:block;font:400 16px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:#a9b0ba}
-@media (prefers-reduced-motion:reduce){#title174d.hzcv11 .hzcv11-art{transition:none}}
+@media (prefers-reduced-motion:reduce){#title174d.hzcv11 :is(.hzcv11-art,.hzcv11-shade){transition:none}}
 @layer hzfull{
 #hzr.alma-shell .alma-nav:has(>[data-hzr="shop"]){gap:9px!important}
 #hzr.alma-shell .alma-nav:has(>[data-hzr="shop"])>.alma-row{min-height:0!important;padding-top:10px!important;padding-bottom:10px!important}
@@ -73,8 +74,8 @@ body:is(.ts1,.ts2) #hzr.alma-shell .alma-nav:has(>[data-hzr="shop"])>.alma-row{p
 #hzr.alma-shell .hzcv11-guide dt{margin:0!important;text-align:center!important}
 #hzr.alma-shell .hzcv11-guide dd{margin:0!important;font:500 var(--hzcv03a-a,16px)/1.25 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#e5eeea!important}
 #hzr.alma-shell .hzcv11-guide small{font-size:var(--hzcv03a-b,15px)!important;font-weight:400!important;color:#a9b8b4!important}
-#hzr.alma-shell .hzcv11-guide h3 small{margin-left:6px!important}
-#hzr.alma-shell .hzcv11-guide dd small{margin-left:8px!important}
+#hzr.alma-shell .hzcv11-guide h3 small{display:inline!important;margin:0 0 0 6px!important}
+#hzr.alma-shell .hzcv11-guide dd small{display:inline!important;margin:0 0 0 8px!important}
 #hzr.alma-shell .hzcv11-guide kbd{display:inline-block!important;min-width:18px!important;padding:2px 7px!important;border:1px solid #547875!important;border-radius:5px!important;background:#14242a!important;color:#f6d79c!important;font:700 var(--hzcv03a-b,15px)/1.2 "Atkinson Hyperlegible",system-ui,sans-serif!important;white-space:nowrap!important;box-shadow:none!important}
 }`;
 

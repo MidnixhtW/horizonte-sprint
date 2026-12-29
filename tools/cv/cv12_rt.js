@@ -9,7 +9,7 @@
    set(on)            Y: stores the switch
    show(es, english)  the story draws the line es; answers the story's own english() for that line
    first()            the story's rule for Contexto: is the line on screen new to the player
-   fresh()            the story moved on to another line or screen
+   fresh()            the story moved on to another line or screen; the lines it leaves are now met
    casa(es, id)       shop and houses: does the text es of button id carry its English. With no text: is English
                       on this screen, which is what a chat or a recipe records as help
    flip()             Y in the shop and houses
@@ -92,7 +92,7 @@
   function show(es, english) {
     const h = hash(es);
     if (!cur) cur = { main: h, was: {} };
-    if (!(h in cur.was)) { cur.was[h] = !has(h); mark(h) }
+    if (!(h in cur.was)) cur.was[h] = !has(h);
     asking = h;
     try { return !!english() } finally { asking = null }
   }
@@ -100,7 +100,12 @@
   function first() {
     return !!cur && cur.was[asking !== null ? asking : cur.main] === true;
   }
-  function fresh() { cur = null; asking = null }
+  /* a line counts as met once the story has moved on from it. Until then it keeps its English, also after a
+     reload, so an answer cannot be given bare to a line that was read with its English a moment ago. */
+  function fresh() {
+    if (cur) for (const h in cur.was) mark(h);
+    cur = null; asking = null;
+  }
 
   /* ---- shop and houses ---- */
 
@@ -136,5 +141,5 @@
     set(!casa());
   }
 
-  W.HZcv12 = { en, set, show, first, fresh, casa, flip, met: es => has(hash(es)), hash };
+  W.HZcv12 = { en, set, show, first, fresh, casa, flip, met: es => has(hash(es)) };
 })();

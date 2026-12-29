@@ -6,6 +6,7 @@
    back(page, show)        B on a page of the pause menu; true when it was sent somewhere other than the usual place
    guide()                 the controller guide as html, listing the buttons the page really has
    quit()                  saves and closes the game
+   sig()                   the screen in the view, as a short name
    boot()                  called at the end of the page, when the menus exist
 
    Who opened what is kept in three notes, all dropped when the map comes back:
@@ -23,7 +24,10 @@
   /* ---- title ---- */
 
   const ASK = [["stay", "No, volver", "No, go back"], ["leave", "Sí, salir", "Yes, quit"]];
-  const title = { T: null, el: null, box: null, view: "menu", sel: 0, want: "play", had: null, tapAt: 0, raf: 0, frames: 0, axis: 0, axisAt: 0 };
+  const title = { T: null, el: null, box: null, view: "menu", sel: 0, want: "play", had: false, tapAt: 0, raf: 0, frames: 0, axis: 0, axisAt: 0 };
+  /* set while the title is up for a second time: the buttons that were down on the frame before */
+  let again = null, eatAt = 0;
+  const keysDown = {};
 
   function titleList() {
     if (title.view === "ask") return ASK;
@@ -50,32 +54,45 @@
     const img = D.createElement("img"), shade = D.createElement("div");
     img.className = "hzcv11-art"; img.alt = ""; img.draggable = false;
     shade.className = "hzcv11-shade";
-    img.onload = () => img.classList.add("on");
+    img.onload = () => { img.classList.add("on"); shade.classList.add("on") };
     el.insertBefore(img, word);
     el.insertBefore(shade, word);
     img.src = src;
   }
-  function titleStick(now) {
-    const t = title;
-    if (!t.T || !t.T.on || !t.el || !t.el.isConnected) { t.raf = 0; return }
+  function titleDown() {
+    const down = {};
+    for (const g of title.T.pads()) if (g) for (let k = 0; k < g.buttons.length; k++) if (g.buttons[k] && g.buttons[k].pressed) down[g.index + ":" + k] = 1;
+    return down;
+  }
+  /* every frame while the title is up: the stick, the picture, and on a second showing the buttons too */
+  function titleFrame(now) {
+    const t = title, T = t.T;
+    if (!T || !T.on) { t.raf = 0; return }
+    if (again && !t.el.isConnected) D.documentElement.appendChild(t.el);
     if (++t.frames % 20 === 0) try { titleArt(t.el) } catch (_) {}
     let y = 0;
-    for (const g of t.T.pads()) if (g && g.axes && Math.abs(g.axes[1] || 0) > Math.abs(y)) y = g.axes[1];
+    for (const g of T.pads()) if (g && g.axes && Math.abs(g.axes[1] || 0) > Math.abs(y)) y = g.axes[1];
     const d = y < -.5 ? -1 : y > .5 ? 1 : 0;
     if (d && (d !== t.axis || now > t.axisAt)) { titleMove(d); t.axisAt = now + (d !== t.axis ? 320 : 170) }
     t.axis = d;
-    t.raf = requestAnimationFrame(titleStick);
+    if (again && !T.raf) {
+      const down = titleDown();
+      let go = false;
+      for (const id in down) if (!again[id] && titlePad(+id.split(":")[1])) go = true;
+      again = down;
+      if (go) T.enter("pad");
+    }
+    t.raf = T.on ? requestAnimationFrame(titleFrame) : 0;
   }
   function titleRows(T, el, box) {
-    const t = title, again = t.el && t.el !== el;
+    const t = title;
     t.T = T; t.el = el; t.box = box;
-    if (t.had === null) t.had = !!T.had;
-    t.view = "menu"; t.want = "play";
-    if (!again) t.sel = 0;
+    t.had = !!T.had;
+    t.view = "menu"; t.want = "play"; t.sel = 0;
     el.classList.add("hzcv11");
     try { titleArt(el) } catch (_) {}
     titleDraw();
-    if (!t.raf) t.raf = requestAnimationFrame(titleStick);
+    if (!t.raf) t.raf = requestAnimationFrame(titleFrame);
   }
   /* where the window cannot be closed the last line stays up; any press brings the menu back */
   function titleBye() {
@@ -142,6 +159,49 @@
     titleDraw();
     return titlePick();
   }
+
+  /* The title a second time. Its element was only taken out of the page, and switched on again its own code
+     blanks the pad for the game and closes it as before. Its polling stopped when it closed, though, and its key
+     and pointer listeners take themselves off, so while it is up again those are done here. Where one of its
+     own listeners is still on, it runs first and stops the event, and the ones below never see it. */
+  function titleAgain() {
+    const t = title, T = t.T;
+    if (!T || !t.el || !t.box || T.on) return false;
+    t.el.classList.remove("out");
+    D.documentElement.appendChild(t.el);
+    T.on = true;
+    t.view = "menu"; t.want = "play"; t.sel = 1;
+    titleDraw();
+    again = titleDown();
+    if (!t.raf) t.raf = requestAnimationFrame(titleFrame);
+    return true;
+  }
+  function againKey(e) {
+    const T = title.T;
+    if (!again || !T || !T.on) {
+      /* the key that closed it is still down: its release is not for the game */
+      if (e.type === "keyup" && keysDown[e.code]) { delete keysDown[e.code]; e.stopImmediatePropagation(); e.preventDefault() }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || /^F\d+$/.test(e.key || "")) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (e.type === "keyup") delete keysDown[e.code];
+    if (e.type !== "keydown") return;
+    keysDown[e.code] = 1;
+    if (!e.repeat && titleKey(e.key)) T.enter("key");
+  }
+  function againPointer(e) {
+    const T = title.T;
+    if (again && T && T.on) {
+      e.stopImmediatePropagation();
+      if (e.type === "click" || e.type === "contextmenu") e.preventDefault();
+      if ((e.type === "pointerup" || e.type === "click") && titleTap(e)) { eatAt = performance.now(); T.enter("click") }
+      return;
+    }
+    if (e.type === "click" && eatAt && performance.now() - eatAt < 600) { eatAt = 0; e.stopImmediatePropagation(); e.preventDefault() }
+  }
+  ["keydown", "keyup", "keypress"].forEach(n => W.addEventListener(n, againKey, true));
+  ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "contextmenu"].forEach(n => W.addEventListener(n, againPointer, { capture: true, passive: false }));
 
   /* ---- who opened what ---- */
 
@@ -213,26 +273,14 @@
   }
 
   /* B on the settings opened from the title: what was under the title comes back, then the title itself */
-  function titleAgain() {
-    const src = D.getElementById("un174d_boot");
-    if (!src || !title.T || title.T.skipped) return false;
-    try {
-      delete W.T174d;
-      const s = D.createElement("script");
-      s.textContent = src.textContent;
-      D.head.appendChild(s);
-      s.remove();
-    } catch (_) {}
-    return !!(W.T174d && W.T174d.on);
-  }
   function toTitle() {
     const u = via.title;
     try { if (u.fn) openScreen(u.fn); else toWorld() } catch (_) {}
     via = {};
-    title.sel = 1;
     titleAgain();
   }
   function onEnter() {
+    again = null;
     if (title.want !== "settings") return;
     title.want = "play";
     try {
@@ -324,5 +372,5 @@
     if (v) new MutationObserver(() => { if (via.alma && v.querySelector(":scope>#hzr.casa-explore")) via.alma = null }).observe(v, { childList: true });
   }
 
-  W.HZcv11 = { titleRows, titlePad, titleKey, titleTap, back, guide, quit, boot, sig, via: () => via, title };
+  W.HZcv11 = { titleRows, titlePad, titleKey, titleTap, back, guide, quit, sig, boot };
 })();

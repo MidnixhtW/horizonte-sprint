@@ -51,9 +51,9 @@ const EDITS = [
     'es+" ×"+(S().inv[id]||0),"",selected.includes(id)']
 ];
 
-/* the goods of the café are the answer to the order */
+/* the goods of the café are the answer to the order; the market's buttons keep their counts */
 const CSS = `@layer hzfull{
-#hzr .vida-items .vida-btn>small{display:none!important}
+#hzr .vida-items .vida-btn[data-hzr^="item-"]>small{display:none!important}
 }`;
 
 const anchors = EDITS.map(e => e[1]);

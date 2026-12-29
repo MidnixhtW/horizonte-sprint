@@ -149,7 +149,7 @@
     const foot = root.parentNode.querySelector(":scope>footer");
     if (foot && W.HZcv03b) foot.innerHTML = W.HZcv03b.hints(b.last
       ? [["A", "Siguiente", "Next"], "b"]
-      : [["LS", "Apuntar", "Point"], ["A", "A la bandeja", "Onto the tray"], ["RT", "Quitar", "Take back"], ["RB", "Servir", "Serve"], "b", "x", "y", "lb"]);
+      : [["LS", "Apuntar", "Point"], ["A", "A la bandeja", "Add"], "b", "x", "y", "lb"]);
   }
 
   function draw(b) {
@@ -253,7 +253,7 @@
     row.appendChild(pet);
     try { W.HZArte.shopPreview(pet, care0().pet) } catch (_) {}
     /* with a mouse, or on a page where the stick only moves the focus, the animal goes where the focus is */
-    row.addEventListener("focusin", e => { const s = e.target.closest && e.target.closest(".spot07"); if (s) stand(+s.dataset.slot) });
+    row.addEventListener("focusin", e => { const s = !(hooks() && cv().pad()) && e.target.closest && e.target.closest(".spot07"); if (s) stand(+s.dataset.slot) });
     const at = hooks() ? null : row.querySelector(".spot07.hzr-focus");
     stand(at ? +at.dataset.slot : -1);
     return pet;

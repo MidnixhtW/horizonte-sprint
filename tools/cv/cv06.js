@@ -39,8 +39,8 @@ const EDITS = [
 
 /* With a clue on the bar the goal needs more than its usual third of the row. The route button says what X does. */
 const CSS = `@layer hzfull{
-#hzcvBar:has(>[data-slot=clue]>.sena06)>[data-slot=goal]{max-width:50%!important}
-#hzcvBar>[data-slot=clue]:has(>.sena06){max-width:30%!important}
+#hzcvBar:has(>[data-slot=clue]>.sena06)>[data-slot=goal]{max-width:47%!important}
+#hzcvBar>[data-slot=clue]:has(>.sena06){max-width:35%!important}
 #hzcvBar>[data-slot=clue]>.sena06,#hzcvBar>[data-slot=clue]>.sena06 :is(small,kbd){font-size:15px!important}
 #hzcvBar>[data-slot=clue]>.sena06[lang=en]{font-weight:500!important;color:#d9e2df!important}
 html body.hz-alma.hzcv06-on:has(#almaMapStatus) #world .hud #hudNext:after{content:"Seña · X"!important}
