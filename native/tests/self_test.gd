@@ -298,7 +298,7 @@ func run(game):
 	check(g.profile.d.cash>farm_cash and g.profile.d.crops.is_empty(),"sell excess harvest")
 	g.leave_room()
 
-	print("TEST: spaced repetition and all 50 recorded phrases")
+	print("TEST: spaced repetition and all 92 recorded phrases")
 	for c in g.living.cards:
 		check(g.content.voices.has(c.line),"recorded learning card "+c.id)
 		var opts=g.living.options(c)
@@ -341,7 +341,7 @@ func run(game):
 	var d=g.profile.d
 	var now=int(Time.get_unix_time_from_system())
 	model.cache_epoch=""
-	check(model.stats(d).total==163,"shared concepts indexed")
+	check(model.stats(d).total==205,"shared concepts indexed")
 	check(model.blend(d,"A coffee without sugar and two breads.")=="A coffee without sugar and two breads.","new learner sees English scaffolding")
 	check(model.ui(d,"map")=="Map","initial English controller label")
 	var first=model.begin(d)

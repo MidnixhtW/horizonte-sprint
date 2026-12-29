@@ -768,6 +768,174 @@
    "es": "practicar",
    "en": "practice",
    "tier": 1
+  },
+  "b_hour": {
+   "es": "son las",
+   "en": "it’s (o’clock)"
+  },
+  "b_at_time": {
+   "es": "a las",
+   "en": "at (a time)"
+  },
+  "b_half": {
+   "es": "y media",
+   "en": "half past"
+  },
+  "b_missing": {
+   "es": "faltan",
+   "en": "are missing / left to go"
+  },
+  "b_age": {
+   "es": "cumplir años / tener años",
+   "en": "be (an age)"
+  },
+  "b_weekday": {
+   "es": "el domingo",
+   "en": "on Sunday"
+  },
+  "b_get_up": {
+   "es": "me levanto",
+   "en": "I get up"
+  },
+  "b_shower": {
+   "es": "me baño",
+   "en": "I shower"
+  },
+  "b_put_on": {
+   "es": "ponerse",
+   "en": "put on (clothes)"
+  },
+  "b_sleepy": {
+   "es": "tengo sueño",
+   "en": "I’m sleepy"
+  },
+  "b_every_day": {
+   "es": "todos los días",
+   "en": "every day"
+  },
+  "b_job": {
+   "es": "¿en qué trabajas?",
+   "en": "what do you do?"
+  },
+  "b_hurts": {
+   "es": "me duele",
+   "en": "it hurts"
+  },
+  "b_fever": {
+   "es": "fiebre",
+   "en": "fever"
+  },
+  "b_throat": {
+   "es": "la garganta",
+   "en": "the throat"
+  },
+  "b_hands": {
+   "es": "las manos",
+   "en": "the hands"
+  },
+  "b_foot": {
+   "es": "el pie",
+   "en": "the foot"
+  },
+  "b_feel": {
+   "es": "¿cómo te sientes?",
+   "en": "how do you feel?"
+  },
+  "b_more_than": {
+   "es": "más grande que",
+   "en": "bigger than"
+  },
+  "b_as_good": {
+   "es": "tan rico como / tan bueno como",
+   "en": "as good as"
+  },
+  "b_better": {
+   "es": "mejor que",
+   "en": "better than"
+  },
+  "b_worse": {
+   "es": "peor que",
+   "en": "worse than"
+  },
+  "b_older": {
+   "es": "mayor",
+   "en": "older"
+  },
+  "b_best": {
+   "es": "la mejor",
+   "en": "the best"
+  },
+  "b_last_night": {
+   "es": "anoche",
+   "en": "last night"
+  },
+  "b_went": {
+   "es": "fui / fuiste",
+   "en": "I went / you went"
+  },
+  "b_happened": {
+   "es": "¿qué pasó?",
+   "en": "what happened?"
+  },
+  "b_ago": {
+   "es": "hace diez años",
+   "en": "ten years ago"
+  },
+  "b_used_to": {
+   "es": "antes había",
+   "en": "there used to be"
+  },
+  "b_broke": {
+   "es": "se dañó",
+   "en": "it broke down"
+  },
+  "b_pass": {
+   "es": "pásame",
+   "en": "pass me"
+  },
+  "b_tell": {
+   "es": "dile",
+   "en": "tell him / tell her"
+  },
+  "b_hold": {
+   "es": "tenme",
+   "en": "hold this for me"
+  },
+  "b_turn_off": {
+   "es": "apagar",
+   "en": "turn off"
+  },
+  "b_dont_touch": {
+   "es": "no toques",
+   "en": "don’t touch"
+  },
+  "b_could_you": {
+   "es": "¿podrías?",
+   "en": "could you?"
+  },
+  "b_hope": {
+   "es": "ojalá",
+   "en": "I hope"
+  },
+  "b_want_you_to": {
+   "es": "quiero que",
+   "en": "I want you to"
+  },
+  "b_feel_like": {
+   "es": "tengo ganas de",
+   "en": "I feel like"
+  },
+  "b_next_year": {
+   "es": "el año que viene",
+   "en": "next year"
+  },
+  "b_if_i_had": {
+   "es": "si tuviera",
+   "en": "if I had"
+  },
+  "b_plan_to": {
+   "es": "pienso",
+   "en": "I’m planning to"
   }
  },
  "keys": {
@@ -1322,7 +1490,91 @@
   "battle_open_3": "opening",
   "battle_open_4": "opening",
   "battle_feint_2": "feint",
-  "battle_feint_3": "feint"
+  "battle_feint_3": "feint",
+  "ambient_b_d000": "b_hour",
+  "ambient_b_d001": "b_at_time",
+  "ambient_b_d002": "b_half",
+  "ambient_b_d003": "b_missing",
+  "ambient_b_d004": "b_age",
+  "ambient_b_d005": "b_weekday",
+  "ambient_b_d006": "b_get_up",
+  "ambient_b_d007": "b_shower",
+  "ambient_b_d008": "b_put_on",
+  "ambient_b_d009": "b_sleepy",
+  "ambient_b_d010": "b_every_day",
+  "ambient_b_d011": "b_job",
+  "ambient_b_d012": "b_hurts",
+  "ambient_b_d013": "b_fever",
+  "ambient_b_d014": "b_throat",
+  "ambient_b_d015": "b_hands",
+  "ambient_b_d016": "b_foot",
+  "ambient_b_d017": "b_feel",
+  "ambient_b_d018": "b_more_than",
+  "ambient_b_d019": "b_as_good",
+  "ambient_b_d020": "b_better",
+  "ambient_b_d021": "b_worse",
+  "ambient_b_d022": "b_older",
+  "ambient_b_d023": "b_best",
+  "ambient_b_d024": "b_last_night",
+  "ambient_b_d025": "b_went",
+  "ambient_b_d026": "b_happened",
+  "ambient_b_d027": "b_ago",
+  "ambient_b_d028": "b_used_to",
+  "ambient_b_d029": "b_broke",
+  "ambient_b_d030": "b_pass",
+  "ambient_b_d031": "b_tell",
+  "ambient_b_d032": "b_hold",
+  "ambient_b_d033": "b_turn_off",
+  "ambient_b_d034": "b_dont_touch",
+  "ambient_b_d035": "b_could_you",
+  "ambient_b_d036": "b_hope",
+  "ambient_b_d037": "b_want_you_to",
+  "ambient_b_d038": "b_feel_like",
+  "ambient_b_d039": "b_next_year",
+  "ambient_b_d040": "b_if_i_had",
+  "ambient_b_d041": "b_plan_to",
+  "b000": "b_hour",
+  "b001": "b_at_time",
+  "b002": "b_half",
+  "b003": "b_missing",
+  "b004": "b_age",
+  "b005": "b_weekday",
+  "b006": "b_get_up",
+  "b007": "b_shower",
+  "b008": "b_put_on",
+  "b009": "b_sleepy",
+  "b010": "b_every_day",
+  "b011": "b_job",
+  "b012": "b_hurts",
+  "b013": "b_fever",
+  "b014": "b_throat",
+  "b015": "b_hands",
+  "b016": "b_foot",
+  "b017": "b_feel",
+  "b018": "b_more_than",
+  "b019": "b_as_good",
+  "b020": "b_better",
+  "b021": "b_worse",
+  "b022": "b_older",
+  "b023": "b_best",
+  "b024": "b_last_night",
+  "b025": "b_went",
+  "b026": "b_happened",
+  "b027": "b_ago",
+  "b028": "b_used_to",
+  "b029": "b_broke",
+  "b030": "b_pass",
+  "b031": "b_tell",
+  "b032": "b_hold",
+  "b033": "b_turn_off",
+  "b034": "b_dont_touch",
+  "b035": "b_could_you",
+  "b036": "b_hope",
+  "b037": "b_want_you_to",
+  "b038": "b_feel_like",
+  "b039": "b_next_year",
+  "b040": "b_if_i_had",
+  "b041": "b_plan_to"
  },
  "dialogues": [
   {
@@ -5197,6 +5449,720 @@
     ]
    },
    "tier": 1
+  },
+  {
+   "id": "b_d000",
+   "concept": "b_hour",
+   "roles": [
+    "civic",
+    "food"
+   ],
+   "line": "¿Qué hora es? Se me quedó el reloj en la casa.",
+   "en": "What time is it? I left my watch at home.",
+   "choices": [
+    "Son las cinco de la tarde.",
+    "Son cinco mil pesos.",
+    "Somos cinco en la casa."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d001",
+   "concept": "b_at_time",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "La fiesta empieza a las ocho. ¿A qué hora vienes?",
+   "en": "The party starts at eight. What time are you coming?",
+   "choices": [
+    "Llego a las ocho en punto.",
+    "Vengo en bus, gracias.",
+    "Vengo con dos amigos."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d002",
+   "concept": "b_half",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "La tienda cierra a las nueve y media de la noche.",
+   "en": "The shop closes at half past nine at night.",
+   "choices": [
+    "Listo, voy antes de las nueve y media.",
+    "Listo, voy a las diez de la noche.",
+    "Listo, voy después de la medianoche."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d003",
+   "concept": "b_missing",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "Somos doce y hay seis sillas. ¿Cuántas faltan?",
+   "en": "There are twelve of us and six chairs. How many are we short?",
+   "choices": [
+    "Faltan seis sillas.",
+    "Sobran seis sillas.",
+    "No falta ninguna silla."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d004",
+   "concept": "b_age",
+   "roles": [
+    "food",
+    "care"
+   ],
+   "line": "Hoy la hija del panadero cumple quince años.",
+   "en": "The baker’s daughter turns fifteen today.",
+   "choices": [
+    "¡Quince años! Feliz cumpleaños para ella.",
+    "¡Quince pesos! Está muy barato.",
+    "¡Quince días! Qué viaje tan largo."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d005",
+   "concept": "b_weekday",
+   "roles": [
+    "food",
+    "trail"
+   ],
+   "line": "El mercado grande es el domingo.",
+   "en": "The big market is on Sunday.",
+   "choices": [
+    "Entonces el domingo voy al mercado.",
+    "Entonces el lunes compro todo allá.",
+    "Entonces voy al mercado el jueves."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d006",
+   "concept": "b_get_up",
+   "roles": [
+    "coach",
+    "home"
+   ],
+   "line": "Aquí todos nos levantamos a las cinco.",
+   "en": "Everyone here gets up at five.",
+   "choices": [
+    "¿A las cinco? Yo me levanto más tarde.",
+    "¿Cinco sillas? Voy por ellas.",
+    "¿Cinco cuadras? Eso queda muy cerca de aquí."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d007",
+   "concept": "b_shower",
+   "roles": [
+    "food",
+    "care"
+   ],
+   "line": "Con este calor me baño tres veces al día.",
+   "en": "In this heat I shower three times a day.",
+   "choices": [
+    "Yo también me baño mucho con este calor.",
+    "Con este frío yo tampoco me baño.",
+    "Yo lavo el carro los domingos por la mañana."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d008",
+   "concept": "b_put_on",
+   "roles": [
+    "trail",
+    "food"
+   ],
+   "line": "Esta noche hay baile. ¿Qué te vas a poner?",
+   "en": "There’s dancing tonight. What are you going to wear?",
+   "choices": [
+    "Me voy a poner la camisa blanca.",
+    "Voy a poner la mesa ahora.",
+    "Me voy a quedar en la cama."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d009",
+   "concept": "b_sleepy",
+   "roles": [
+    "care",
+    "coach"
+   ],
+   "line": "Trabajé toda la noche y tengo mucho sueño.",
+   "en": "I worked all night and I’m very sleepy.",
+   "choices": [
+    "Con tanto sueño, lo mejor es dormir un rato.",
+    "Con tanta hambre, lo mejor es comer algo.",
+    "Con tanto sueño, lo mejor es bailar toda la noche."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d010",
+   "concept": "b_every_day",
+   "roles": [
+    "food",
+    "care"
+   ],
+   "line": "Todos los días tomo café a las seis.",
+   "en": "I have coffee at six every day.",
+   "choices": [
+    "¿Todos los días? Entonces mañana también.",
+    "¿Una vez al año? Qué poquito.",
+    "¿Nunca? Yo tampoco tomo café."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d011",
+   "concept": "b_job",
+   "roles": [
+    "civic",
+    "coach"
+   ],
+   "line": "Siempre sales temprano. ¿En qué trabajas?",
+   "en": "You always leave early. What do you do for work?",
+   "choices": [
+    "Trabajo en una oficina.",
+    "Vengo de la playa.",
+    "Vivo en esa casa de la esquina."
+   ],
+   "voiced": true,
+   "gate": 0
+  },
+  {
+   "id": "b_d012",
+   "concept": "b_hurts",
+   "roles": [
+    "care",
+    "coach"
+   ],
+   "line": "Tienes mala cara. ¿Qué te duele?",
+   "en": "You don’t look well. What hurts?",
+   "choices": [
+    "Me duele la cabeza.",
+    "Me gusta tu casa.",
+    "Tengo una camisa nueva para hoy."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d013",
+   "concept": "b_fever",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "El niño de al lado tiene mucha fiebre.",
+   "en": "The boy next door has a high fever.",
+   "choices": [
+    "Con fiebre es mejor llamar al médico.",
+    "Con fiebre es mejor salir a correr.",
+    "Entonces que vaya a nadar al mar."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d014",
+   "concept": "b_throat",
+   "roles": [
+    "care",
+    "food"
+   ],
+   "line": "Me duele la garganta y casi no puedo hablar.",
+   "en": "My throat hurts and I can hardly talk.",
+   "choices": [
+    "Un té caliente es bueno para la garganta.",
+    "Unos zapatos nuevos son buenos para eso.",
+    "Entonces a cantar duro toda la noche."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d015",
+   "concept": "b_hands",
+   "roles": [
+    "home",
+    "food"
+   ],
+   "line": "Vamos a comer. ¿Ya te lavaste las manos?",
+   "en": "We’re about to eat. Did you wash your hands?",
+   "choices": [
+    "Sí, ya me lavé las manos.",
+    "Sí, ya lavé el carro.",
+    "Sí, ya compré las camisas."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d016",
+   "concept": "b_foot",
+   "roles": [
+    "trail",
+    "coach"
+   ],
+   "line": "Me lastimé el pie y no puedo caminar.",
+   "en": "I hurt my foot and I can’t walk.",
+   "choices": [
+    "Con ese pie no se camina. Voy por hielo.",
+    "Entonces vamos a pie hasta la playa.",
+    "Un sombrero nuevo arregla eso."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d017",
+   "concept": "b_feel",
+   "roles": [
+    "care",
+    "home"
+   ],
+   "line": "Ayer estabas muy mal. ¿Hoy cómo te sientes?",
+   "en": "You were in bad shape yesterday. How do you feel today?",
+   "choices": [
+    "Hoy me siento mucho mejor.",
+    "Me siento en esa silla de allá.",
+    "Hoy es martes, creo."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d018",
+   "concept": "b_more_than",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "Aquí no cabemos. Mi casa es más grande que esta.",
+   "en": "We don’t all fit here. My house is bigger than this one.",
+   "choices": [
+    "Entonces vamos a la casa más grande.",
+    "Entonces vamos a la casa más chiquita.",
+    "Entonces esta es la más grande."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d019",
+   "concept": "b_as_good",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "Este café es tan bueno como el de mi casa.",
+   "en": "This coffee is as good as the one at my house.",
+   "choices": [
+    "Sí, los dos son igual de buenos.",
+    "Sí, este es mucho peor.",
+    "Entonces ninguno de los dos sirve."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d020",
+   "concept": "b_better",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "El jugo de corozo es mejor que la gaseosa.",
+   "en": "Corozo juice is better than soda.",
+   "choices": [
+    "Entonces quiero el jugo de corozo.",
+    "Entonces la gaseosa es la mejor.",
+    "Entonces los dos saben igual."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d021",
+   "concept": "b_worse",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "El camino de la playa está peor que el otro.",
+   "en": "The beach road is worse than the other one.",
+   "choices": [
+    "Entonces me voy por el otro camino.",
+    "Entonces me voy por la playa, que está mejor.",
+    "Entonces los dos están iguales."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d022",
+   "concept": "b_older",
+   "roles": [
+    "civic",
+    "care"
+   ],
+   "line": "Son dos hermanas. La mayor tiene veinte y la menor doce.",
+   "en": "They’re two sisters. The older one is twenty and the younger one twelve.",
+   "choices": [
+    "Entonces la de veinte es la mayor.",
+    "Entonces la de doce es la mayor.",
+    "Entonces las dos son gemelas."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d023",
+   "concept": "b_best",
+   "roles": [
+    "food",
+    "coach"
+   ],
+   "line": "Prueba esta empanada. Es la mejor de la ciudad.",
+   "en": "Try this empanada. It’s the best in the city.",
+   "choices": [
+    "Si es la mejor, quiero dos.",
+    "Si es la peor, quiero dos.",
+    "Si está tan mala, mejor no como."
+   ],
+   "voiced": true,
+   "gate": 2
+  },
+  {
+   "id": "b_d024",
+   "concept": "b_last_night",
+   "roles": [
+    "home",
+    "civic"
+   ],
+   "line": "Anoche no te vi en la fiesta.",
+   "en": "I didn’t see you at the party last night.",
+   "choices": [
+    "Anoche me quedé en la casa.",
+    "Ahora mismo estoy en la cocina.",
+    "La semana que viene no puedo."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d025",
+   "concept": "b_went",
+   "roles": [
+    "home",
+    "trail"
+   ],
+   "line": "¿Adónde fuiste ayer por la tarde?",
+   "en": "Where did you go yesterday afternoon?",
+   "choices": [
+    "Fui al mercado con un amigo.",
+    "Voy mañana por la mañana temprano.",
+    "Estoy bien, gracias a Dios."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d026",
+   "concept": "b_happened",
+   "roles": [
+    "trail",
+    "care"
+   ],
+   "line": "Tienes toda la ropa mojada. ¿Qué pasó?",
+   "en": "Your clothes are all wet. What happened?",
+   "choices": [
+    "Pasó que me cayó el aguacero encima.",
+    "No pasó nada. Mi ropa está seca.",
+    "Pasé por la tienda a comprar pan."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d027",
+   "concept": "b_ago",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "Llegué a este barrio hace veinte años.",
+   "en": "I came to this neighborhood twenty years ago.",
+   "choices": [
+    "¡Veinte años! Eso es mucho tiempo.",
+    "¡Veinte minutos! Eso es muy poquito.",
+    "¿Entonces fue esta mañana?"
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d028",
+   "concept": "b_used_to",
+   "roles": [
+    "trail",
+    "civic"
+   ],
+   "line": "Antes en esta esquina había una farmacia.",
+   "en": "There used to be a pharmacy on this corner.",
+   "choices": [
+    "¿Y qué hay ahora donde estaba la farmacia?",
+    "Entonces entro ahora a la farmacia.",
+    "¿Y cuándo abren la farmacia por primera vez?"
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d029",
+   "concept": "b_broke",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "Se me dañó el ventilador, y con este calor.",
+   "en": "My fan broke down, and in this heat.",
+   "choices": [
+    "Si se dañó, hay que arreglarlo.",
+    "Qué bueno que funciona tan bien.",
+    "Entonces a prenderlo, que hace calor."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d030",
+   "concept": "b_pass",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "Pásame el cuchillo, que voy a picar la cebolla.",
+   "en": "Pass me the knife, I’m going to chop the onion.",
+   "choices": [
+    "Aquí está el cuchillo. Cuidado.",
+    "Aquí está la cuchara. Cuidado.",
+    "Ya pasé por el puente."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d031",
+   "concept": "b_tell",
+   "roles": [
+    "civic",
+    "trail"
+   ],
+   "line": "Si ves al carpintero, dile que venga mañana.",
+   "en": "If you see the carpenter, tell him to come tomorrow.",
+   "choices": [
+    "Listo, le digo que venga mañana.",
+    "Listo, le digo que no venga nunca.",
+    "Listo, le digo que venga hoy mismo."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d032",
+   "concept": "b_hold",
+   "roles": [
+    "coach",
+    "home"
+   ],
+   "line": "Tenme la escalera, que me voy a subir.",
+   "en": "Hold the ladder for me, I’m going up.",
+   "choices": [
+    "Listo, ya tengo la escalera bien agarrada.",
+    "No tengo hambre, gracias.",
+    "Tengo una cita el lunes."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d033",
+   "concept": "b_turn_off",
+   "roles": [
+    "food",
+    "care"
+   ],
+   "line": "Hay mucho humo. ¡Apaga la estufa!",
+   "en": "There’s a lot of smoke. Turn off the stove!",
+   "choices": [
+    "Ya está. La apagué.",
+    "Ya está. La prendí.",
+    "Voy a subirle más al fuego."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d034",
+   "concept": "b_dont_touch",
+   "roles": [
+    "trail",
+    "home"
+   ],
+   "line": "No toques esa puerta, que está recién pintada.",
+   "en": "Don’t touch that door, it’s just been painted.",
+   "choices": [
+    "Listo, no la toco.",
+    "Listo, la toco con las dos manos.",
+    "Listo, pongo la espalda ahí."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d035",
+   "concept": "b_could_you",
+   "roles": [
+    "food",
+    "civic"
+   ],
+   "line": "¿Podrías cuidarme el puesto cinco minutos?",
+   "en": "Could you watch my stall for five minutes?",
+   "choices": [
+    "Claro que puedo. Yo cuido el puesto.",
+    "Claro, me voy ya para la playa.",
+    "Claro, cierro los ojos y me duermo."
+   ],
+   "voiced": true,
+   "gate": 4
+  },
+  {
+   "id": "b_d036",
+   "concept": "b_hope",
+   "roles": [
+    "trail",
+    "home"
+   ],
+   "line": "Mañana vamos a la playa. Ojalá no llueva.",
+   "en": "We’re going to the beach tomorrow. I hope it doesn’t rain.",
+   "choices": [
+    "Sí, ojalá haga sol todo el día.",
+    "Sí, ojalá llueva toda la mañana.",
+    "Sí, ayer llovió muy poquito."
+   ],
+   "voiced": true,
+   "gate": 6
+  },
+  {
+   "id": "b_d037",
+   "concept": "b_want_you_to",
+   "roles": [
+    "food",
+    "home"
+   ],
+   "line": "Quiero que vengas a comer el domingo.",
+   "en": "I want you to come and eat on Sunday.",
+   "choices": [
+    "Gracias. El domingo llego a comer con mucho gusto.",
+    "Gracias, el domingo ya pasó.",
+    "No, gracias, no vendo comida."
+   ],
+   "voiced": true,
+   "gate": 6
+  },
+  {
+   "id": "b_d038",
+   "concept": "b_feel_like",
+   "roles": [
+    "trail",
+    "food"
+   ],
+   "line": "Tengo ganas de bailar esta noche.",
+   "en": "I feel like dancing tonight.",
+   "choices": [
+    "Yo también tengo ganas. ¿Dónde hay música?",
+    "Entonces vamos al médico, si duele tanto.",
+    "Entonces a la cama, si hay tanto sueño."
+   ],
+   "voiced": true,
+   "gate": 6
+  },
+  {
+   "id": "b_d039",
+   "concept": "b_next_year",
+   "roles": [
+    "civic",
+    "coach"
+   ],
+   "line": "El año que viene vamos a arreglar el parque.",
+   "en": "Next year we’re going to fix up the park.",
+   "choices": [
+    "¡Qué bueno! El año que viene va a quedar lindo.",
+    "Sí, el año pasado lo arreglaron todo.",
+    "¡Qué bueno! Entonces ya está listo hoy."
+   ],
+   "voiced": true,
+   "gate": 6
+  },
+  {
+   "id": "b_d040",
+   "concept": "b_if_i_had",
+   "roles": [
+    "civic",
+    "trail"
+   ],
+   "line": "Si tuvieras mucha plata, ¿qué harías?",
+   "en": "If you had a lot of money, what would you do?",
+   "choices": [
+    "Con mucha plata compraría una casa en la playa.",
+    "Son diez mil pesos, gracias.",
+    "Ayer compré dos panes."
+   ],
+   "voiced": true,
+   "gate": 6
+  },
+  {
+   "id": "b_d041",
+   "concept": "b_plan_to",
+   "roles": [
+    "trail",
+    "coach"
+   ],
+   "line": "¿Qué piensas hacer este sábado?",
+   "en": "What are you planning to do this Saturday?",
+   "choices": [
+    "Pienso ir a pescar temprano.",
+    "Pienso que está muy salado.",
+    "El sábado pasado pesqué mucho."
+   ],
+   "voiced": true,
+   "gate": 6
   }
  ],
  "market": [

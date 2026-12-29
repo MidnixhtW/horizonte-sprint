@@ -5888,5 +5888,425 @@
   "hd_camilo_06.mp3",
   0,
   null
+ ],
+ "Ya son las tres y el pan está saliendo del horno.": [
+  "book_b000.mp3",
+  0,
+  null
+ ],
+ "La misa empieza a las siete en punto.": [
+  "book_b001.mp3",
+  0,
+  null
+ ],
+ "El bus pasa a las seis y media. Todavía hay tiempo.": [
+  "book_b002.mp3",
+  0,
+  null
+ ],
+ "Faltan diez minutos para que salga la lancha.": [
+  "book_b003.mp3",
+  0,
+  null
+ ],
+ "Mi sobrina tiene ocho años y ya nada como un pez.": [
+  "book_b004.mp3",
+  0,
+  null
+ ],
+ "El domingo hay música en la plaza. No te la pierdas.": [
+  "book_b005.mp3",
+  0,
+  null
+ ],
+ "Yo me levanto a las cinco, cuando cantan los gallos.": [
+  "book_b006.mp3",
+  0,
+  null
+ ],
+ "Báñate con agua fría y se te quita el calor.": [
+  "book_b007.mp3",
+  0,
+  null
+ ],
+ "Ponte la camisa blanca, que esta noche hay baile.": [
+  "book_b008.mp3",
+  0,
+  null
+ ],
+ "Si tienes sueño, acuéstate un rato en la hamaca.": [
+  "book_b009.mp3",
+  0,
+  null
+ ],
+ "Todos los días barro la entrada de mi casa.": [
+  "book_b010.mp3",
+  0,
+  null
+ ],
+ "Trabajo de lunes a sábado y el domingo descanso.": [
+  "book_b011.mp3",
+  0,
+  null
+ ],
+ "Me duele la espalda de cargar tantas cajas.": [
+  "book_b012.mp3",
+  0,
+  null
+ ],
+ "El niño tiene fiebre. Hoy no va a la escuela.": [
+  "book_b013.mp3",
+  0,
+  null
+ ],
+ "Para la garganta, agua de panela caliente con limón.": [
+  "book_b014.mp3",
+  0,
+  null
+ ],
+ "Lávate las manos, que ya está la comida.": [
+  "book_b015.mp3",
+  0,
+  null
+ ],
+ "Cuidado con el pie, que ese escalón está roto.": [
+  "book_b016.mp3",
+  0,
+  null
+ ],
+ "¿Ya te sientes mejor o te hago una sopita?": [
+  "book_b017.mp3",
+  0,
+  null
+ ],
+ "Este aguacate es más grande que mi mano.": [
+  "book_b018.mp3",
+  0,
+  null
+ ],
+ "Nadie cocina tan rico como mi abuela.": [
+  "book_b019.mp3",
+  0,
+  null
+ ],
+ "Es mejor llegar temprano que quedarse sin puesto.": [
+  "book_b020.mp3",
+  0,
+  null
+ ],
+ "El tráfico de hoy está peor que el de ayer.": [
+  "book_b021.mp3",
+  0,
+  null
+ ],
+ "Mi hermana mayor vive aquí al lado.": [
+  "book_b022.mp3",
+  0,
+  null
+ ],
+ "Esta es la mejor arepa de huevo de todo el barrio.": [
+  "book_b023.mp3",
+  0,
+  null
+ ],
+ "Anoche llovió tanto que se inundó la calle.": [
+  "book_b024.mp3",
+  0,
+  null
+ ],
+ "El domingo fuimos a la isla y volvimos quemados del sol.": [
+  "book_b025.mp3",
+  0,
+  null
+ ],
+ "¿Qué pasó? Te oí gritar desde la esquina.": [
+  "book_b026.mp3",
+  0,
+  null
+ ],
+ "Hace diez años esta calle era de arena.": [
+  "book_b027.mp3",
+  0,
+  null
+ ],
+ "Antes aquí había un cine. Ahora es una panadería.": [
+  "book_b028.mp3",
+  0,
+  null
+ ],
+ "Se dañó la nevera y se derritieron los helados.": [
+  "book_b029.mp3",
+  0,
+  null
+ ],
+ "Pásame la sal, que esta sopa está simple.": [
+  "book_b030.mp3",
+  0,
+  null
+ ],
+ "Dile a tu gente que los espero el domingo.": [
+  "book_b031.mp3",
+  0,
+  null
+ ],
+ "Tenme esta bolsa un segundo mientras busco las llaves.": [
+  "book_b032.mp3",
+  0,
+  null
+ ],
+ "Apaga la luz de la sala antes de salir.": [
+  "book_b033.mp3",
+  0,
+  null
+ ],
+ "No toques esa olla, que está hirviendo.": [
+  "book_b034.mp3",
+  0,
+  null
+ ],
+ "¿Podrías ayudarme a subir estas cajas?": [
+  "book_b035.mp3",
+  0,
+  null
+ ],
+ "Ojalá no llueva el día del desfile.": [
+  "book_b036.mp3",
+  0,
+  null
+ ],
+ "Quiero que pruebes mi sancocho y me digas la verdad.": [
+  "book_b037.mp3",
+  0,
+  null
+ ],
+ "Tengo ganas de un helado. ¿Me acompañas?": [
+  "book_b038.mp3",
+  0,
+  null
+ ],
+ "El año que viene pinto la casa de amarillo.": [
+  "book_b039.mp3",
+  0,
+  null
+ ],
+ "Si tuviera plata, me compraría una lancha.": [
+  "book_b040.mp3",
+  0,
+  null
+ ],
+ "Pienso quedarme aquí hasta la noche, jugando dominó.": [
+  "book_b041.mp3",
+  0,
+  null
+ ],
+ "¿Qué hora es? Se me quedó el reloj en la casa.": [
+  "book_b_d000.mp3",
+  0,
+  null
+ ],
+ "La fiesta empieza a las ocho. ¿A qué hora vienes?": [
+  "book_b_d001.mp3",
+  0,
+  null
+ ],
+ "La tienda cierra a las nueve y media de la noche.": [
+  "book_b_d002.mp3",
+  0,
+  null
+ ],
+ "Somos doce y hay seis sillas. ¿Cuántas faltan?": [
+  "book_b_d003.mp3",
+  0,
+  null
+ ],
+ "Hoy la hija del panadero cumple quince años.": [
+  "book_b_d004.mp3",
+  0,
+  null
+ ],
+ "El mercado grande es el domingo.": [
+  "book_b_d005.mp3",
+  0,
+  null
+ ],
+ "Aquí todos nos levantamos a las cinco.": [
+  "book_b_d006.mp3",
+  0,
+  null
+ ],
+ "Con este calor me baño tres veces al día.": [
+  "book_b_d007.mp3",
+  0,
+  null
+ ],
+ "Esta noche hay baile. ¿Qué te vas a poner?": [
+  "book_b_d008.mp3",
+  0,
+  null
+ ],
+ "Trabajé toda la noche y tengo mucho sueño.": [
+  "book_b_d009.mp3",
+  0,
+  null
+ ],
+ "Todos los días tomo café a las seis.": [
+  "book_b_d010.mp3",
+  0,
+  null
+ ],
+ "Siempre sales temprano. ¿En qué trabajas?": [
+  "book_b_d011.mp3",
+  0,
+  null
+ ],
+ "Tienes mala cara. ¿Qué te duele?": [
+  "book_b_d012.mp3",
+  0,
+  null
+ ],
+ "El niño de al lado tiene mucha fiebre.": [
+  "book_b_d013.mp3",
+  0,
+  null
+ ],
+ "Me duele la garganta y casi no puedo hablar.": [
+  "book_b_d014.mp3",
+  0,
+  null
+ ],
+ "Vamos a comer. ¿Ya te lavaste las manos?": [
+  "book_b_d015.mp3",
+  0,
+  null
+ ],
+ "Me lastimé el pie y no puedo caminar.": [
+  "book_b_d016.mp3",
+  0,
+  null
+ ],
+ "Ayer estabas muy mal. ¿Hoy cómo te sientes?": [
+  "book_b_d017.mp3",
+  0,
+  null
+ ],
+ "Aquí no cabemos. Mi casa es más grande que esta.": [
+  "book_b_d018.mp3",
+  0,
+  null
+ ],
+ "Este café es tan bueno como el de mi casa.": [
+  "book_b_d019.mp3",
+  0,
+  null
+ ],
+ "El jugo de corozo es mejor que la gaseosa.": [
+  "book_b_d020.mp3",
+  0,
+  null
+ ],
+ "El camino de la playa está peor que el otro.": [
+  "book_b_d021.mp3",
+  0,
+  null
+ ],
+ "Son dos hermanas. La mayor tiene veinte y la menor doce.": [
+  "book_b_d022.mp3",
+  0,
+  null
+ ],
+ "Prueba esta empanada. Es la mejor de la ciudad.": [
+  "book_b_d023.mp3",
+  0,
+  null
+ ],
+ "Anoche no te vi en la fiesta.": [
+  "book_b_d024.mp3",
+  0,
+  null
+ ],
+ "¿Adónde fuiste ayer por la tarde?": [
+  "book_b_d025.mp3",
+  0,
+  null
+ ],
+ "Tienes toda la ropa mojada. ¿Qué pasó?": [
+  "book_b_d026.mp3",
+  0,
+  null
+ ],
+ "Llegué a este barrio hace veinte años.": [
+  "book_b_d027.mp3",
+  0,
+  null
+ ],
+ "Antes en esta esquina había una farmacia.": [
+  "book_b_d028.mp3",
+  0,
+  null
+ ],
+ "Se me dañó el ventilador, y con este calor.": [
+  "book_b_d029.mp3",
+  0,
+  null
+ ],
+ "Pásame el cuchillo, que voy a picar la cebolla.": [
+  "book_b_d030.mp3",
+  0,
+  null
+ ],
+ "Si ves al carpintero, dile que venga mañana.": [
+  "book_b_d031.mp3",
+  0,
+  null
+ ],
+ "Tenme la escalera, que me voy a subir.": [
+  "book_b_d032.mp3",
+  0,
+  null
+ ],
+ "Hay mucho humo. ¡Apaga la estufa!": [
+  "book_b_d033.mp3",
+  0,
+  null
+ ],
+ "No toques esa puerta, que está recién pintada.": [
+  "book_b_d034.mp3",
+  0,
+  null
+ ],
+ "¿Podrías cuidarme el puesto cinco minutos?": [
+  "book_b_d035.mp3",
+  0,
+  null
+ ],
+ "Mañana vamos a la playa. Ojalá no llueva.": [
+  "book_b_d036.mp3",
+  0,
+  null
+ ],
+ "Quiero que vengas a comer el domingo.": [
+  "book_b_d037.mp3",
+  0,
+  null
+ ],
+ "Tengo ganas de bailar esta noche.": [
+  "book_b_d038.mp3",
+  0,
+  null
+ ],
+ "El año que viene vamos a arreglar el parque.": [
+  "book_b_d039.mp3",
+  0,
+  null
+ ],
+ "Si tuvieras mucha plata, ¿qué harías?": [
+  "book_b_d040.mp3",
+  0,
+  null
+ ],
+ "¿Qué piensas hacer este sábado?": [
+  "book_b_d041.mp3",
+  0,
+  null
  ]
 }

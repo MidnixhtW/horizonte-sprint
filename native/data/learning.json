@@ -1,352 +1,646 @@
 [
-  {
-    "id": "l000",
-    "topic": "Saludar",
-    "line": "Buenas. Yo soy Rosa, la vecina.",
-    "en": "Hello. I’m Rosa, the neighbor.",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l001",
-    "topic": "Saludar",
-    "line": "¿Y usted de dónde es?",
-    "en": "And where are you from?",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l002",
-    "topic": "Saludar",
-    "line": "Bueno, me voy. Hasta luego.",
-    "en": "Well, I’m leaving. See you later.",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l003",
-    "topic": "Saludar",
-    "line": "¿Y cómo está la familia?",
-    "en": "And how is the family?",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l004",
-    "topic": "Saludar",
-    "line": "Dios me lo bendiga, mijo.",
-    "en": "May God bless you, my dear.",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l005",
-    "topic": "Saludar",
-    "line": "Siga, siga, está en su casa.",
-    "en": "Come in, make yourself at home.",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l006",
-    "topic": "Saludar",
-    "line": "¡Hola, mi amor! ¿Cómo vas?",
-    "en": "Hi, love! How are you doing?",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l007",
-    "topic": "Saludar",
-    "line": "¡Qué alegría verte, mijo! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?",
-    "en": "I’m so glad to see you! I haven’t forgotten what you did for us. How have things been?",
-    "hint": "Tema: Saludar"
-  },
-  {
-    "id": "l008",
-    "topic": "Comer y comprar",
-    "line": "Buenas. ¿Me regala un tinto, por favor?",
-    "en": "Hello. May I have a black coffee, please?",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l009",
-    "topic": "Comer y comprar",
-    "line": "Sin azúcar, por favor. ¿Cuánto vale?",
-    "en": "Without sugar, please. How much is it?",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l010",
-    "topic": "Comer y comprar",
-    "line": "Claro que sí. ¿Lo quiere con azúcar o sin azúcar, o con lechita, o cómo es la vaina?",
-    "en": "Of course. Do you want it with sugar, without sugar, with a little milk, or how do you want it?",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l011",
-    "topic": "Comer y comprar",
-    "line": "Mil quinientos, nada más.",
-    "en": "Fifteen hundred, that’s all.",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l012",
-    "topic": "Comer y comprar",
-    "line": "Dos aguas y una arepa para llevar.",
-    "en": "Two waters and an arepa to go.",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l013",
-    "topic": "Comer y comprar",
-    "line": "¿Me paga ahora o se lo apunto en el cuaderno?",
-    "en": "Will you pay me now or should I put it on your tab?",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l014",
-    "topic": "Comer y comprar",
-    "line": "¡Mango, piña, patilla! ¡A la orden, mi amor!",
-    "en": "Mango, pineapple, watermelon! At your service, dear!",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l015",
-    "topic": "Comer y comprar",
-    "line": "El mango biche se come con sal y limón. Así es que sabe.",
-    "en": "Unripe mango is eaten with salt and lime. That’s how it tastes good.",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l016",
-    "topic": "Comer y comprar",
-    "line": "Necesito dos panes, dos aguas y un mango. No gastes más de veinte pesos.",
-    "en": "I need two breads, two waters and a mango. Don’t spend more than twenty pesos.",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l017",
-    "topic": "Comer y comprar",
-    "line": "Necesito dos velas y una cuerda. Tengo veinticuatro pesos, ¿me haces un descuento?",
-    "en": "I need two candles and a rope. I have twenty-four pesos; will you give me a discount?",
-    "hint": "Tema: Comer y comprar"
-  },
-  {
-    "id": "l018",
-    "topic": "Orientarse",
-    "line": "Siga derecho dos cuadras y ahí voltee a la derecha.",
-    "en": "Go straight for two blocks, then turn right.",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l019",
-    "topic": "Orientarse",
-    "line": "Siga derecho y voltee a la izquierda.",
-    "en": "Go straight and turn left.",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l020",
-    "topic": "Orientarse",
-    "line": "El baño queda a la derecha.",
-    "en": "The bathroom is on the right.",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l021",
-    "topic": "Orientarse",
-    "line": "¿Sabes dónde queda la Plaza de la Aduana?",
-    "en": "Do you know where Customs Square is?",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l022",
-    "topic": "Orientarse",
-    "line": "Listo, aquí tiene. ¿Y dónde queda el baño?",
-    "en": "All right, here you go. And where is the bathroom?",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l023",
-    "topic": "Orientarse",
-    "line": "Allá al fondo, en la tienda de la esquina. ¡Con mucho gusto!",
-    "en": "Over there at the end, in the corner shop. You’re very welcome!",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l024",
-    "topic": "Orientarse",
-    "line": "¿Dónde está la carta?",
-    "en": "Where is the letter?",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l025",
-    "topic": "Orientarse",
-    "line": "Voy a mirar en la despensa.",
-    "en": "I’m going to look in the pantry.",
-    "hint": "Tema: Orientarse"
-  },
-  {
-    "id": "l026",
-    "topic": "Ayudar",
-    "line": "Qué pena, no le entendí. ¿Me repite más despacio?",
-    "en": "Sorry, I didn’t understand you. Could you repeat it more slowly?",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l027",
-    "topic": "Ayudar",
-    "line": "¿Me haces el favor?",
-    "en": "Would you do me a favor?",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l028",
-    "topic": "Ayudar",
-    "line": "¿Me haces un mandado? Llévale esta mojarra frita a Don Ever, el del mango.",
-    "en": "Will you run an errand for me? Take this fried mojarra to Don Ever, the mango seller.",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l029",
-    "topic": "Ayudar",
-    "line": "La voy a buscar.",
-    "en": "I’m going to look for it (or her).",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l030",
-    "topic": "Ayudar",
-    "line": "Voy a acercarme despacio.",
-    "en": "I’m going to approach slowly.",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l031",
-    "topic": "Ayudar",
-    "line": "¿Puedo quedarme con él?",
-    "en": "May I keep him?",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l032",
-    "topic": "Ayudar",
-    "line": "Voy a buscar el farol.",
-    "en": "I’m going to look for the lantern.",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l033",
-    "topic": "Ayudar",
-    "line": "Claro. ¿Dónde la encontraste?",
-    "en": "Of course. Where did you find it?",
-    "hint": "Tema: Ayudar"
-  },
-  {
-    "id": "l034",
-    "topic": "Casa y vida",
-    "line": "¡Se vino el aguacero! ¿Qué haces?",
-    "en": "A downpour has started! What do you do?",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l035",
-    "topic": "Casa y vida",
-    "line": "¡Uy, quedaste ensopado!",
-    "en": "Oh, you got soaked!",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l036",
-    "topic": "Casa y vida",
-    "line": "¿Cocinamos algo más tarde?",
-    "en": "Shall we cook something later?",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l037",
-    "topic": "Casa y vida",
-    "line": "Que no se te olvide tomar agua.",
-    "en": "Don’t forget to drink water.",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l038",
-    "topic": "Casa y vida",
-    "line": "Necesito pescado fresco, limón y agua.",
-    "en": "I need fresh fish, lime and water.",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l039",
-    "topic": "Casa y vida",
-    "line": "Para la arepa necesito harina de maíz, queso y agua.",
-    "en": "For the arepa I need corn flour, cheese and water.",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l040",
-    "topic": "Casa y vida",
-    "line": "¿Vamos a la playa?",
-    "en": "Shall we go to the beach?",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l041",
-    "topic": "Casa y vida",
-    "line": "Todavía no, pero voy a cocinar.",
-    "en": "Not yet, but I’m going to cook.",
-    "hint": "Tema: Casa y vida"
-  },
-  {
-    "id": "l042",
-    "topic": "Conversar",
-    "line": "Te dice: ¡Dale, de una!",
-    "en": "They tell you: Sure, right away!",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l043",
-    "topic": "Conversar",
-    "line": "Te dice: Espérate, no te entendí.",
-    "en": "They tell you: Wait, I didn’t understand you.",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l044",
-    "topic": "Conversar",
-    "line": "Te dice: Más despacio, por favor.",
-    "en": "They tell you: More slowly, please.",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l045",
-    "topic": "Conversar",
-    "line": "Te dice: Tranquilo, no pasa nada.",
-    "en": "They tell you: Relax, it’s all right.",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l046",
-    "topic": "Conversar",
-    "line": "Te dice: ¿Cómo así?",
-    "en": "They tell you: What do you mean?",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l047",
-    "topic": "Conversar",
-    "line": "Te dice: Un momentico, déjame pensar.",
-    "en": "They tell you: Just a moment, let me think.",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l048",
-    "topic": "Conversar",
-    "line": "Te dice: Con permiso.",
-    "en": "They tell you: Excuse me.",
-    "hint": "Tema: Conversar"
-  },
-  {
-    "id": "l049",
-    "topic": "Conversar",
-    "line": "Te dice: Tienes razón.",
-    "en": "They tell you: You’re right.",
-    "hint": "Tema: Conversar"
-  }
+ {
+  "id": "l000",
+  "topic": "Saludar",
+  "line": "Buenas. Yo soy Rosa, la vecina.",
+  "en": "Hello. I’m Rosa, the neighbor.",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l001",
+  "topic": "Saludar",
+  "line": "¿Y usted de dónde es?",
+  "en": "And where are you from?",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l002",
+  "topic": "Saludar",
+  "line": "Bueno, me voy. Hasta luego.",
+  "en": "Well, I’m leaving. See you later.",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l003",
+  "topic": "Saludar",
+  "line": "¿Y cómo está la familia?",
+  "en": "And how is the family?",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l004",
+  "topic": "Saludar",
+  "line": "Dios me lo bendiga, mijo.",
+  "en": "May God bless you, my dear.",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l005",
+  "topic": "Saludar",
+  "line": "Siga, siga, está en su casa.",
+  "en": "Come in, make yourself at home.",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l006",
+  "topic": "Saludar",
+  "line": "¡Hola, mi amor! ¿Cómo vas?",
+  "en": "Hi, love! How are you doing?",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l007",
+  "topic": "Saludar",
+  "line": "¡Qué alegría verte, mijo! No se me olvida lo que hiciste por nosotros. ¿Cómo te ha ido?",
+  "en": "I’m so glad to see you! I haven’t forgotten what you did for us. How have things been?",
+  "hint": "Tema: Saludar"
+ },
+ {
+  "id": "l008",
+  "topic": "Comer y comprar",
+  "line": "Buenas. ¿Me regala un tinto, por favor?",
+  "en": "Hello. May I have a black coffee, please?",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l009",
+  "topic": "Comer y comprar",
+  "line": "Sin azúcar, por favor. ¿Cuánto vale?",
+  "en": "Without sugar, please. How much is it?",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l010",
+  "topic": "Comer y comprar",
+  "line": "Claro que sí. ¿Lo quiere con azúcar o sin azúcar, o con lechita, o cómo es la vaina?",
+  "en": "Of course. Do you want it with sugar, without sugar, with a little milk, or how do you want it?",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l011",
+  "topic": "Comer y comprar",
+  "line": "Mil quinientos, nada más.",
+  "en": "Fifteen hundred, that’s all.",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l012",
+  "topic": "Comer y comprar",
+  "line": "Dos aguas y una arepa para llevar.",
+  "en": "Two waters and an arepa to go.",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l013",
+  "topic": "Comer y comprar",
+  "line": "¿Me paga ahora o se lo apunto en el cuaderno?",
+  "en": "Will you pay me now or should I put it on your tab?",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l014",
+  "topic": "Comer y comprar",
+  "line": "¡Mango, piña, patilla! ¡A la orden, mi amor!",
+  "en": "Mango, pineapple, watermelon! At your service, dear!",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l015",
+  "topic": "Comer y comprar",
+  "line": "El mango biche se come con sal y limón. Así es que sabe.",
+  "en": "Unripe mango is eaten with salt and lime. That’s how it tastes good.",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l016",
+  "topic": "Comer y comprar",
+  "line": "Necesito dos panes, dos aguas y un mango. No gastes más de veinte pesos.",
+  "en": "I need two breads, two waters and a mango. Don’t spend more than twenty pesos.",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l017",
+  "topic": "Comer y comprar",
+  "line": "Necesito dos velas y una cuerda. Tengo veinticuatro pesos, ¿me haces un descuento?",
+  "en": "I need two candles and a rope. I have twenty-four pesos; will you give me a discount?",
+  "hint": "Tema: Comer y comprar"
+ },
+ {
+  "id": "l018",
+  "topic": "Orientarse",
+  "line": "Siga derecho dos cuadras y ahí voltee a la derecha.",
+  "en": "Go straight for two blocks, then turn right.",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l019",
+  "topic": "Orientarse",
+  "line": "Siga derecho y voltee a la izquierda.",
+  "en": "Go straight and turn left.",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l020",
+  "topic": "Orientarse",
+  "line": "El baño queda a la derecha.",
+  "en": "The bathroom is on the right.",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l021",
+  "topic": "Orientarse",
+  "line": "¿Sabes dónde queda la Plaza de la Aduana?",
+  "en": "Do you know where Customs Square is?",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l022",
+  "topic": "Orientarse",
+  "line": "Listo, aquí tiene. ¿Y dónde queda el baño?",
+  "en": "All right, here you go. And where is the bathroom?",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l023",
+  "topic": "Orientarse",
+  "line": "Allá al fondo, en la tienda de la esquina. ¡Con mucho gusto!",
+  "en": "Over there at the end, in the corner shop. You’re very welcome!",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l024",
+  "topic": "Orientarse",
+  "line": "¿Dónde está la carta?",
+  "en": "Where is the letter?",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l025",
+  "topic": "Orientarse",
+  "line": "Voy a mirar en la despensa.",
+  "en": "I’m going to look in the pantry.",
+  "hint": "Tema: Orientarse"
+ },
+ {
+  "id": "l026",
+  "topic": "Ayudar",
+  "line": "Qué pena, no le entendí. ¿Me repite más despacio?",
+  "en": "Sorry, I didn’t understand you. Could you repeat it more slowly?",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l027",
+  "topic": "Ayudar",
+  "line": "¿Me haces el favor?",
+  "en": "Would you do me a favor?",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l028",
+  "topic": "Ayudar",
+  "line": "¿Me haces un mandado? Llévale esta mojarra frita a Don Ever, el del mango.",
+  "en": "Will you run an errand for me? Take this fried mojarra to Don Ever, the mango seller.",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l029",
+  "topic": "Ayudar",
+  "line": "La voy a buscar.",
+  "en": "I’m going to look for it (or her).",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l030",
+  "topic": "Ayudar",
+  "line": "Voy a acercarme despacio.",
+  "en": "I’m going to approach slowly.",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l031",
+  "topic": "Ayudar",
+  "line": "¿Puedo quedarme con él?",
+  "en": "May I keep him?",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l032",
+  "topic": "Ayudar",
+  "line": "Voy a buscar el farol.",
+  "en": "I’m going to look for the lantern.",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l033",
+  "topic": "Ayudar",
+  "line": "Claro. ¿Dónde la encontraste?",
+  "en": "Of course. Where did you find it?",
+  "hint": "Tema: Ayudar"
+ },
+ {
+  "id": "l034",
+  "topic": "Casa y vida",
+  "line": "¡Se vino el aguacero! ¿Qué haces?",
+  "en": "A downpour has started! What do you do?",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l035",
+  "topic": "Casa y vida",
+  "line": "¡Uy, quedaste ensopado!",
+  "en": "Oh, you got soaked!",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l036",
+  "topic": "Casa y vida",
+  "line": "¿Cocinamos algo más tarde?",
+  "en": "Shall we cook something later?",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l037",
+  "topic": "Casa y vida",
+  "line": "Que no se te olvide tomar agua.",
+  "en": "Don’t forget to drink water.",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l038",
+  "topic": "Casa y vida",
+  "line": "Necesito pescado fresco, limón y agua.",
+  "en": "I need fresh fish, lime and water.",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l039",
+  "topic": "Casa y vida",
+  "line": "Para la arepa necesito harina de maíz, queso y agua.",
+  "en": "For the arepa I need corn flour, cheese and water.",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l040",
+  "topic": "Casa y vida",
+  "line": "¿Vamos a la playa?",
+  "en": "Shall we go to the beach?",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l041",
+  "topic": "Casa y vida",
+  "line": "Todavía no, pero voy a cocinar.",
+  "en": "Not yet, but I’m going to cook.",
+  "hint": "Tema: Casa y vida"
+ },
+ {
+  "id": "l042",
+  "topic": "Conversar",
+  "line": "Te dice: ¡Dale, de una!",
+  "en": "They tell you: Sure, right away!",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l043",
+  "topic": "Conversar",
+  "line": "Te dice: Espérate, no te entendí.",
+  "en": "They tell you: Wait, I didn’t understand you.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l044",
+  "topic": "Conversar",
+  "line": "Te dice: Más despacio, por favor.",
+  "en": "They tell you: More slowly, please.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l045",
+  "topic": "Conversar",
+  "line": "Te dice: Tranquilo, no pasa nada.",
+  "en": "They tell you: Relax, it’s all right.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l046",
+  "topic": "Conversar",
+  "line": "Te dice: ¿Cómo así?",
+  "en": "They tell you: What do you mean?",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l047",
+  "topic": "Conversar",
+  "line": "Te dice: Un momentico, déjame pensar.",
+  "en": "They tell you: Just a moment, let me think.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l048",
+  "topic": "Conversar",
+  "line": "Te dice: Con permiso.",
+  "en": "They tell you: Excuse me.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "l049",
+  "topic": "Conversar",
+  "line": "Te dice: Tienes razón.",
+  "en": "They tell you: You’re right.",
+  "hint": "Tema: Conversar"
+ },
+ {
+  "id": "b000",
+  "topic": "Números y hora",
+  "line": "Ya son las tres y el pan está saliendo del horno.",
+  "en": "It’s three already and the bread is coming out of the oven.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b001",
+  "topic": "Números y hora",
+  "line": "La misa empieza a las siete en punto.",
+  "en": "Mass starts at seven on the dot.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b002",
+  "topic": "Números y hora",
+  "line": "El bus pasa a las seis y media. Todavía hay tiempo.",
+  "en": "The bus comes at half past six. There’s still time.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b003",
+  "topic": "Números y hora",
+  "line": "Faltan diez minutos para que salga la lancha.",
+  "en": "Ten minutes to go until the boat leaves.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b004",
+  "topic": "Números y hora",
+  "line": "Mi sobrina tiene ocho años y ya nada como un pez.",
+  "en": "My niece is eight and she already swims like a fish.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b005",
+  "topic": "Números y hora",
+  "line": "El domingo hay música en la plaza. No te la pierdas.",
+  "en": "There’s music in the square on Sunday. Don’t miss it.",
+  "hint": "Tema: Números y hora"
+ },
+ {
+  "id": "b006",
+  "topic": "La rutina",
+  "line": "Yo me levanto a las cinco, cuando cantan los gallos.",
+  "en": "I get up at five, when the roosters crow.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b007",
+  "topic": "La rutina",
+  "line": "Báñate con agua fría y se te quita el calor.",
+  "en": "Take a cold shower and you’ll cool off.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b008",
+  "topic": "La rutina",
+  "line": "Ponte la camisa blanca, que esta noche hay baile.",
+  "en": "Put on the white shirt, there’s dancing tonight.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b009",
+  "topic": "La rutina",
+  "line": "Si tienes sueño, acuéstate un rato en la hamaca.",
+  "en": "If you’re sleepy, lie down in the hammock for a while.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b010",
+  "topic": "La rutina",
+  "line": "Todos los días barro la entrada de mi casa.",
+  "en": "I sweep in front of my house every day.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b011",
+  "topic": "La rutina",
+  "line": "Trabajo de lunes a sábado y el domingo descanso.",
+  "en": "I work Monday to Saturday and rest on Sunday.",
+  "hint": "Tema: La rutina"
+ },
+ {
+  "id": "b012",
+  "topic": "El cuerpo",
+  "line": "Me duele la espalda de cargar tantas cajas.",
+  "en": "My back hurts from carrying so many boxes.",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b013",
+  "topic": "El cuerpo",
+  "line": "El niño tiene fiebre. Hoy no va a la escuela.",
+  "en": "The boy has a fever. He’s not going to school today.",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b014",
+  "topic": "El cuerpo",
+  "line": "Para la garganta, agua de panela caliente con limón.",
+  "en": "For your throat, hot panela water with lime.",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b015",
+  "topic": "El cuerpo",
+  "line": "Lávate las manos, que ya está la comida.",
+  "en": "Wash your hands, the food is ready.",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b016",
+  "topic": "El cuerpo",
+  "line": "Cuidado con el pie, que ese escalón está roto.",
+  "en": "Watch your foot, that step is broken.",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b017",
+  "topic": "El cuerpo",
+  "line": "¿Ya te sientes mejor o te hago una sopita?",
+  "en": "Do you feel better now, or shall I make you some soup?",
+  "hint": "Tema: El cuerpo"
+ },
+ {
+  "id": "b018",
+  "topic": "Comparar",
+  "line": "Este aguacate es más grande que mi mano.",
+  "en": "This avocado is bigger than my hand.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b019",
+  "topic": "Comparar",
+  "line": "Nadie cocina tan rico como mi abuela.",
+  "en": "Nobody cooks as well as my grandmother.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b020",
+  "topic": "Comparar",
+  "line": "Es mejor llegar temprano que quedarse sin puesto.",
+  "en": "It’s better to arrive early than to end up without a seat.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b021",
+  "topic": "Comparar",
+  "line": "El tráfico de hoy está peor que el de ayer.",
+  "en": "Today’s traffic is worse than yesterday’s.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b022",
+  "topic": "Comparar",
+  "line": "Mi hermana mayor vive aquí al lado.",
+  "en": "My older sister lives right next door.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b023",
+  "topic": "Comparar",
+  "line": "Esta es la mejor arepa de huevo de todo el barrio.",
+  "en": "This is the best egg arepa in the whole neighborhood.",
+  "hint": "Tema: Comparar"
+ },
+ {
+  "id": "b024",
+  "topic": "Lo que pasó",
+  "line": "Anoche llovió tanto que se inundó la calle.",
+  "en": "It rained so much last night that the street flooded.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b025",
+  "topic": "Lo que pasó",
+  "line": "El domingo fuimos a la isla y volvimos quemados del sol.",
+  "en": "We went to the island on Sunday and came back sunburned.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b026",
+  "topic": "Lo que pasó",
+  "line": "¿Qué pasó? Te oí gritar desde la esquina.",
+  "en": "What happened? I heard you shout from the corner.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b027",
+  "topic": "Lo que pasó",
+  "line": "Hace diez años esta calle era de arena.",
+  "en": "Ten years ago this street was just sand.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b028",
+  "topic": "Lo que pasó",
+  "line": "Antes aquí había un cine. Ahora es una panadería.",
+  "en": "There used to be a movie theater here. Now it’s a bakery.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b029",
+  "topic": "Lo que pasó",
+  "line": "Se dañó la nevera y se derritieron los helados.",
+  "en": "The fridge broke down and the ice creams melted.",
+  "hint": "Tema: Lo que pasó"
+ },
+ {
+  "id": "b030",
+  "topic": "Favores",
+  "line": "Pásame la sal, que esta sopa está simple.",
+  "en": "Pass me the salt, this soup is bland.",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b031",
+  "topic": "Favores",
+  "line": "Dile a tu gente que los espero el domingo.",
+  "en": "Tell your folks I’m expecting them on Sunday.",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b032",
+  "topic": "Favores",
+  "line": "Tenme esta bolsa un segundo mientras busco las llaves.",
+  "en": "Hold this bag a second while I look for my keys.",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b033",
+  "topic": "Favores",
+  "line": "Apaga la luz de la sala antes de salir.",
+  "en": "Turn off the living room light before you go out.",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b034",
+  "topic": "Favores",
+  "line": "No toques esa olla, que está hirviendo.",
+  "en": "Don’t touch that pot, it’s boiling.",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b035",
+  "topic": "Favores",
+  "line": "¿Podrías ayudarme a subir estas cajas?",
+  "en": "Could you help me carry these boxes up?",
+  "hint": "Tema: Favores"
+ },
+ {
+  "id": "b036",
+  "topic": "Planes y deseos",
+  "line": "Ojalá no llueva el día del desfile.",
+  "en": "I hope it doesn’t rain on the day of the parade.",
+  "hint": "Tema: Planes y deseos"
+ },
+ {
+  "id": "b037",
+  "topic": "Planes y deseos",
+  "line": "Quiero que pruebes mi sancocho y me digas la verdad.",
+  "en": "I want you to try my sancocho and tell me the truth.",
+  "hint": "Tema: Planes y deseos"
+ },
+ {
+  "id": "b038",
+  "topic": "Planes y deseos",
+  "line": "Tengo ganas de un helado. ¿Me acompañas?",
+  "en": "I feel like an ice cream. Will you come with me?",
+  "hint": "Tema: Planes y deseos"
+ },
+ {
+  "id": "b039",
+  "topic": "Planes y deseos",
+  "line": "El año que viene pinto la casa de amarillo.",
+  "en": "Next year I’m painting the house yellow.",
+  "hint": "Tema: Planes y deseos"
+ },
+ {
+  "id": "b040",
+  "topic": "Planes y deseos",
+  "line": "Si tuviera plata, me compraría una lancha.",
+  "en": "If I had money, I’d buy myself a boat.",
+  "hint": "Tema: Planes y deseos"
+ },
+ {
+  "id": "b041",
+  "topic": "Planes y deseos",
+  "line": "Pienso quedarme aquí hasta la noche, jugando dominó.",
+  "en": "I’m planning to stay here until night, playing dominoes.",
+  "hint": "Tema: Planes y deseos"
+ }
 ]

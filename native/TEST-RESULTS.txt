@@ -1,5 +1,4 @@
-HORIZONTE SPRINT - HORIZONTE DORADO, family copy
-Godot 4.8 on Windows
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
 TEST: native campaign
 TEST: defeat, retry, and alternate battle
@@ -8,7 +7,7 @@ TEST: rooms, sprites, audio and controller input
 TEST: save / backup / legacy migration
 TEST: expanded districts and all side contracts
 TEST: expansion bosses, skill progression, farm
-TEST: spaced repetition and all 50 recorded phrases
+TEST: spaced repetition and all 92 recorded phrases
 TEST: adaptive acquisition, retrieval, language substitution and transfer
 TEST: all 18 adaptive NPCs and daily errands
 TEST: controller-only navigation through actual input event routing
@@ -17,6 +16,4 @@ TEST: 117 authored construction prompts and controller-only sentence assembly
 TEST: four physical expeditions, twelve landmarks, save and repeat protections
 TEST: guardian rematches, defensive adaptation and daily caps
 TEST: family calls, leaving a fight, settings and starting over
-RESULT: 4694 checks; 0 failures
-
-Not run on a Steam Deck.
+RESULT: 4988 checks; 0 failures

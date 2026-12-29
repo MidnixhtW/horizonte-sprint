@@ -4,7 +4,7 @@ A Costeño Spanish learning RPG set in Cartagena. The main game is Horizonte Dor
 
 ## Play
 
-Download `Horizonte-Sprint-Horizonte-Dorado-Native-Family.zip` from the latest release, extract the whole folder on the Deck and run `launch.sh`.
+Download `Horizonte-Sprint-Horizonte-Dorado-Native-Family.zip` from the latest release, extract the whole folder on the Deck and run `launch.sh`. `Horizonte-Dorado-x86_64.AppImage` is the same game in one file.
 
 The last web version is 6.4 Camino Vivo, in release `s157`: `Horizonte.Sprint.html` for a browser and `Horizonte_Sprint-x86_64.AppImage` for Linux.
 
@@ -27,3 +27,7 @@ It is built by a pipeline of patch steps over a base file.
 - `cur/`: runtime sections and data.
 - `audio/`: recorded voice clips.
 - `freq/`, `vocab/`: word lists.
+
+## Credits
+
+Some practice lines are adapted from *Libro Libre: Beginning Spanish* by Erin Huebener (2018), CC BY-NC-SA 4.0. Those lines carry the same licence and may not be sold.
