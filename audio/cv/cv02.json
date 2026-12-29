@@ -1,0 +1,202 @@
+[
+ {
+  "id": "cv02_01",
+  "file": "cv02_01.mp3",
+  "text": "Te dice: ¡Dale, de una!",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Vigía, charge",
+  "english": "He says: Bet, let's go."
+ },
+ {
+  "id": "cv02_02",
+  "file": "cv02_02.mp3",
+  "text": "Te dice: Espérate, no te entendí.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Vigía, guard",
+  "english": "He says: Wait, I didn't get that."
+ },
+ {
+  "id": "cv02_03",
+  "file": "cv02_03.mp3",
+  "text": "Te dice: Más despacio, por favor.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Vigía, guard",
+  "english": "He says: Slower, please."
+ },
+ {
+  "id": "cv02_04",
+  "file": "cv02_04.mp3",
+  "text": "Te dice: Tranquilo, no pasa nada.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Vigía, open",
+  "english": "He says: No worries, it's fine."
+ },
+ {
+  "id": "cv02_05",
+  "file": "cv02_05.mp3",
+  "text": "Te dice: ¿Qué más?",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Vigía, open",
+  "english": "He says: Hey, what's up?"
+ },
+ {
+  "id": "cv02_06",
+  "file": "cv02_06.mp3",
+  "text": "Te dice: ¡De una!",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, charge",
+  "english": "He says: Bet."
+ },
+ {
+  "id": "cv02_07",
+  "file": "cv02_07.mp3",
+  "text": "Te dice: ¿Cómo así?",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, guard",
+  "english": "He says: What do you mean?"
+ },
+ {
+  "id": "cv02_08",
+  "file": "cv02_08.mp3",
+  "text": "Te dice: Un momentico, déjame pensar.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, guard",
+  "english": "He says: One sec, let me think."
+ },
+ {
+  "id": "cv02_09",
+  "file": "cv02_09.mp3",
+  "text": "Te dice: ¡Ajá! ¿Y entonces?",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, open",
+  "english": "He says: Hey! So, what's up?"
+ },
+ {
+  "id": "cv02_10",
+  "file": "cv02_10.mp3",
+  "text": "Te dice: Estoy cansado.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, open",
+  "english": "He says: I'm tired."
+ },
+ {
+  "id": "cv02_11",
+  "file": "cv02_11.mp3",
+  "text": "Te dice: Con permiso.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, charge",
+  "english": "He says: Excuse me, coming through."
+ },
+ {
+  "id": "cv02_12",
+  "file": "cv02_12.mp3",
+  "text": "Te dice: Depende.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, guard",
+  "english": "He says: It depends."
+ },
+ {
+  "id": "cv02_13",
+  "file": "cv02_13.mp3",
+  "text": "Te dice: Mmm, no sé.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, guard",
+  "english": "He says: Hmm, I'm not sure."
+ },
+ {
+  "id": "cv02_14",
+  "file": "cv02_14.mp3",
+  "text": "Te dice: Tienes razón.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, open",
+  "english": "He says: You're right."
+ },
+ {
+  "id": "cv02_15",
+  "file": "cv02_15.mp3",
+  "text": "Te dice: Todo bien por acá.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, open",
+  "english": "He says: All good over here."
+ },
+ {
+  "id": "cv02_16",
+  "file": "cv02_16.mp3",
+  "text": "Te dice: ¡Ajá! ¿Y entonces? Pero no te quita el ojo.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, feint",
+  "english": "He says: Hey! So, what's up? But he keeps his eye on you."
+ },
+ {
+  "id": "cv02_17",
+  "file": "cv02_17.mp3",
+  "text": "Te dice: Estoy cansado. Pero no te quita el ojo.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Farolero, feint",
+  "english": "He says: I'm tired. But he keeps his eye on you."
+ },
+ {
+  "id": "cv02_18",
+  "file": "cv02_18.mp3",
+  "text": "Te dice: Tienes razón. Pero aprieta el puño.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, feint",
+  "english": "He says: You're right. But he clenches his fist."
+ },
+ {
+  "id": "cv02_19",
+  "file": "cv02_19.mp3",
+  "text": "Te dice: Todo bien por acá. Pero aprieta el puño.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "El Guardián, feint",
+  "english": "He says: All good over here. But he clenches his fist."
+ },
+ {
+  "id": "cv02_20",
+  "file": "cv02_20.mp3",
+  "text": "¡Era una finta! Te golpea.",
+  "speaker": "Narrador",
+  "voice_id": "SsO7anq9lnFq4QW8bfch",
+  "status": "ok",
+  "where": "fight result after falling for a feint",
+  "english": "It was a feint! He hits you."
+ }
+]
