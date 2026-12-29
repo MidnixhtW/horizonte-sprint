@@ -95,8 +95,3 @@ The edition retains the original title illustration, generated rain ambience, up
 **Graphical validation:** twelve actual 1280×800 screens were rendered through Godot's OpenGL compatibility renderer using Mesa llvmpipe, inspected, and captured. The screenshots in `preview/` are from the running game, not concept mockups. **Actual Steam Deck hardware, GPU frame pacing, battery draw, audio playback through speakers, sleep/wake and Steam Input/Gaming Mode behavior could not be tested here.** The test machine also lacked a system speech-dispatcher library; optional Spanish OS speech could not be exercised. Scripted and software-rendered checks are not a substitute for physical-device or independent human fun testing. Use the included hardware test checklist to validate on-device. No Steam certification or commercial-release guarantee is implied.
 
 Godot and its dependencies are licensed separately; see runtime/THIRD-PARTY-NOTICES.txt. Included Inter and Fraunces fonts have their respective OFL notices in assets/fonts. The art and recorded audio from your supplied project remain your existing content. Review rights for commercial distribution.
-
-
-## Open textbook
-
-Seven practice topics (numbers and time, daily routine, the body, comparing, what happened, favours, plans and wishes) use topics and vocabulary adapted from *Libro Libre: Beginning Spanish* by Erin Huebener (2018), CC BY-NC-SA 4.0. The adapted lines carry the same licence and may not be sold.

@@ -27,7 +27,3 @@ It is built by a pipeline of patch steps over a base file.
 - `cur/`: runtime sections and data.
 - `audio/`: recorded voice clips.
 - `freq/`, `vocab/`: word lists.
-
-## Credits
-
-Some practice lines are adapted from *Libro Libre: Beginning Spanish* by Erin Huebener (2018), CC BY-NC-SA 4.0. Those lines carry the same licence and may not be sold.
