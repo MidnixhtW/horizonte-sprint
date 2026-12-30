@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="coast" and not game.focus_paused:
+		game.coast.draw(self);return
 	if game.mode=="farol" and not game.focus_paused:
 		game.farol.draw(self);return
 	if game.mode=="voices" and not game.focus_paused:
@@ -186,6 +188,7 @@ func hud():
 	txt("%d EXP"%p.xp,Vector2(1107,68),15,MUTE)
 
 func world_hud():
+	if game.profile.d.air.boost: centered("RB   +1",Rect2(709,26,115,41),21,GOLD)
 	if game.room_id.is_empty() and game.profile.d.roofs:
 		var n=2 if game.burst_wait<=0 else (0 if game.chained else 1)
 		for i in range(2):box(Rect2(592+i*51,39,44,9),GREEN if n>i else DEEP,GOLD,4)
@@ -230,6 +233,7 @@ func world_hud():
 	else:
 		game.storm.hud(self)
 		game.city.overhear(self)
+		game.coast.nearby(self)
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()
 			if not st.is_empty():
@@ -333,6 +337,7 @@ func journal():
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
 	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
 	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
+	keys.append(["LT","Radio Bahía","hz_prev"])
 	keys.append(["RT","Lantern run","hz_next"])
 	if q.chapter==9:keys.append(["X","Fiesta","hz_x"])
 	footer(keys)

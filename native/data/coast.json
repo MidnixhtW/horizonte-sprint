@@ -1,0 +1,997 @@
+[
+  {
+    "title": "Primer saludo",
+    "example": "Muy bien, gracias. ¿Y tú?",
+    "en": "Very well, thanks. And you?",
+    "note": "Mi llave means buddy here. Bien = well. Gracias = thanks. Ask a friend ¿Y tú? With Doña Rosa try ¿Y usted?",
+    "scenes": [
+      {
+        "who": "rivera",
+        "line": "¿Qué más, mi llave? ¿Todo bien?",
+        "goal": "Your friend asks how you are. Say you’re fine and ask him back.",
+        "answers": [
+          "bien gracias y tú",
+          "muy bien gracias y tú",
+          "todo bien gracias y tú",
+          "estoy bien gracias y tú",
+          "todo bien y tú",
+          "todo bien mi llave y tú",
+          "bien y tú",
+          "todo bien gracias mi llave y tú"
+        ],
+        "translation": "What’s up, buddy? All good?",
+        "answer": "Todo bien, gracias."
+      },
+      {
+        "who": "marsh",
+        "line": "Buenas tardes, mijo. ¿Cómo está?",
+        "goal": "Greet Doña Rosa back. Say you’re fine and ask how she is politely.",
+        "answers": [
+          "bien gracias y usted",
+          "muy bien gracias y usted",
+          "todo bien gracias y usted",
+          "estoy bien gracias y usted",
+          "buenas tardes bien y usted",
+          "bien y usted",
+          "buenas tardes bien gracias y usted"
+        ],
+        "translation": "Good afternoon, dear. How are you?",
+        "answer": "Bien, gracias a Dios."
+      }
+    ],
+    "skill": "Greeting someone"
+  },
+  {
+    "title": "La señal",
+    "example": "El farol y la cuerda.",
+    "en": "The lantern and the rope.",
+    "note": "Learn the little word with the noun. El farol becomes los faroles. La cuerda becomes las cuerdas.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué se llevó el viento?",
+        "goal": "Tell Emily the wind took the lantern.",
+        "answers": [
+          "el farol",
+          "se llevó el farol"
+        ],
+        "translation": "What did the wind carry away?",
+        "answer": "¡Ahí va la luz!"
+      },
+      {
+        "who": "vega",
+        "line": "¿Qué falta en el taller?",
+        "goal": "Tell Camilo the ropes are missing.",
+        "answers": [
+          "las cuerdas",
+          "faltan las cuerdas"
+        ],
+        "translation": "What’s missing from the workshop?",
+        "answer": "Voy por las cuerdas."
+      }
+    ],
+    "skill": "Naming objects"
+  },
+  {
+    "title": "Quién eres",
+    "example": "Soy de Cartagena.",
+    "en": "I’m from Cartagena.",
+    "note": "Use soy for yourself and somos for your crew. Yo and nosotros are optional.",
+    "scenes": [
+      {
+        "who": "bell",
+        "line": "¿Quién eres tú?",
+        "goal": "Introduce yourself as a friend of Emily’s.",
+        "answers": [
+          "soy amigo de Emily",
+          "soy amiga de Emily",
+          "yo soy amigo de Emily",
+          "yo soy amiga de Emily"
+        ],
+        "translation": "Who are you?",
+        "answer": "Entonces pasa, mijo."
+      },
+      {
+        "who": "rivera",
+        "line": "¿Y ustedes de dónde son?",
+        "goal": "Answer for your crew. You’re from Getsemaní.",
+        "answers": [
+          "somos de Getsemaní",
+          "nosotros somos de Getsemaní"
+        ],
+        "translation": "Where are you all from?",
+        "answer": "¡Vecinos! Pasen."
+      }
+    ],
+    "skill": "Introducing your crew",
+    "extra": [
+      "Buenas. Yo soy Rosa, la vecina.",
+      "Hi. I’m Rosa, your neighbor."
+    ]
+  },
+  {
+    "title": "A oscuras",
+    "example": "Busco la salida.",
+    "en": "I’m looking for the exit.",
+    "note": "Buscar loses ar. Add o for I or amos for we. La pista means the clue.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué buscas aquí?",
+        "goal": "Say you’re looking for the lantern.",
+        "answers": [
+          "busco el farol",
+          "yo busco el farol"
+        ],
+        "translation": "What are you looking for here?",
+        "answer": "Vi una luz en el techo."
+      },
+      {
+        "who": "rivera",
+        "line": "¿Qué buscan ustedes?",
+        "goal": "Say your crew is looking for the clue.",
+        "answers": [
+          "buscamos la pista",
+          "nosotros buscamos la pista"
+        ],
+        "translation": "What are you all looking for?",
+        "answer": "Hay huellas junto al mural."
+      }
+    ],
+    "skill": "Looking for clues"
+  },
+  {
+    "title": "La lancha",
+    "example": "Un remo y dos velas.",
+    "en": "One oar and two sails.",
+    "note": "Un goes with remo. Una goes with vela. Several oars are remos.",
+    "scenes": [
+      {
+        "who": "vega",
+        "line": "¿Qué le falta a la lancha?",
+        "goal": "Request one sail and three oars. Tres means three.",
+        "answers": [
+          "una vela y tres remos",
+          "tres remos y una vela"
+        ],
+        "translation": "What does the boat need?",
+        "answer": "Con eso salimos."
+      },
+      {
+        "who": "marsh",
+        "line": "¿Qué llevo al muelle?",
+        "goal": "Ask for one oar and four sails. Cuatro means four.",
+        "answers": [
+          "un remo y cuatro velas",
+          "cuatro velas y un remo"
+        ],
+        "translation": "What should I bring to the pier?",
+        "answer": "Listo, llevo todo."
+      }
+    ],
+    "skill": "Counting supplies"
+  },
+  {
+    "title": "El escondite",
+    "example": "La llave está en la caja.",
+    "en": "The key is in the box.",
+    "note": "Use está for the location of one thing and están for several. Cien means 100.",
+    "scenes": [
+      {
+        "who": "bell",
+        "line": "¿Dónde está el farol?",
+        "goal": "Say it’s in the plaza.",
+        "answers": [
+          "está en la plaza",
+          "el farol está en la plaza"
+        ],
+        "translation": "Where’s the lantern?",
+        "answer": "Voy para la plaza."
+      },
+      {
+        "who": "vega",
+        "line": "¿Dónde están los cien pesos?",
+        "goal": "Say the hundred pesos are in the box.",
+        "answers": [
+          "están en la caja",
+          "los cien pesos están en la caja"
+        ],
+        "translation": "Where are the hundred pesos?",
+        "answer": "¡Los encontré!"
+      }
+    ],
+    "skill": "Locating things"
+  },
+  {
+    "title": "La puerta",
+    "example": "Abro la puerta. Corro al muelle.",
+    "en": "I open the door. I run to the pier.",
+    "note": "Abrir and correr both take o for I. For we, use abrimos and corremos.",
+    "scenes": [
+      {
+        "who": "rivera",
+        "line": "¿Qué haces al ver la sombra?",
+        "goal": "Say you run to the door.",
+        "answers": [
+          "corro a la puerta",
+          "yo corro a la puerta"
+        ],
+        "translation": "What do you do when you see the shadow?",
+        "answer": "¡La puerta está abierta!"
+      },
+      {
+        "who": "boone",
+        "line": "¿Qué hacemos con la caja?",
+        "goal": "Say we open the box.",
+        "answers": [
+          "abrimos la caja",
+          "nosotros abrimos la caja"
+        ],
+        "translation": "What do we do with the box?",
+        "answer": "Hay un mapa adentro."
+      }
+    ],
+    "skill": "Opening an escape route"
+  },
+  {
+    "title": "Rumbo al mar",
+    "example": "Voy a buscar el farol.",
+    "en": "I’m going to look for the lantern.",
+    "note": "Voy a + action for your plan. Vamos a for a shared plan. A + el becomes al.",
+    "scenes": [
+      {
+        "who": "marsh",
+        "line": "¿Qué vas a buscar?",
+        "goal": "Say you’re going to look for the key.",
+        "answers": [
+          "voy a buscar la llave",
+          "yo voy a buscar la llave"
+        ],
+        "translation": "What are you going to look for?",
+        "answer": "Mira cerca de la fuente."
+      },
+      {
+        "who": "vega",
+        "line": "¿Para dónde vamos?",
+        "goal": "Say we’re going to the pier.",
+        "answers": [
+          "vamos al muelle",
+          "nosotros vamos al muelle"
+        ],
+        "translation": "Where are we heading?",
+        "answer": "¡Nos vemos en el muelle!"
+      }
+    ],
+    "skill": "Making plans"
+  },
+  {
+    "title": "La cita",
+    "example": "¿Nos vemos a las tres y media?",
+    "en": "Shall we meet at three thirty?",
+    "note": "A la una for one. A las dos for two. Add y media for half past.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿A qué hora nos vemos?",
+        "goal": "Set the meeting for one thirty.",
+        "answers": [
+          "a la una y media",
+          "nos vemos a la una y media"
+        ],
+        "translation": "What time shall we meet?",
+        "answer": "Listo, a la una y media."
+      },
+      {
+        "who": "bell",
+        "line": "¿A qué hora sale la lancha?",
+        "goal": "Say the boat leaves at two.",
+        "answers": [
+          "a las dos",
+          "sale a las dos",
+          "la lancha sale a las dos"
+        ],
+        "translation": "When does the boat leave?",
+        "answer": "Entonces hay tiempo."
+      }
+    ],
+    "skill": "Setting a time"
+  },
+  {
+    "title": "La carrera",
+    "example": "Tengo sed.",
+    "en": "I’m thirsty.",
+    "note": "Use tener for needs. Tengo afán means I’m in a hurry in Colombia. Hambre means hunger. Tenemos = we have.",
+    "scenes": [
+      {
+        "who": "marsh",
+        "line": "¿Por qué corres?",
+        "goal": "Say you’re in a hurry.",
+        "answers": [
+          "tengo afán",
+          "tengo prisa",
+          "porque tengo prisa",
+          "tengo afán",
+          "porque tengo afán"
+        ],
+        "translation": "Why are you running?",
+        "answer": "¡Siga, mijo!"
+      },
+      {
+        "who": "rivera",
+        "line": "¿Por qué paran ustedes a comer?",
+        "goal": "Say you’re all hungry.",
+        "answers": [
+          "tenemos hambre",
+          "porque tenemos hambre"
+        ],
+        "translation": "Why are you all stopping to eat?",
+        "answer": "Les guardé dos arepas."
+      }
+    ],
+    "skill": "Explaining a need",
+    "extra": [
+      "Rápido, que tengo afán.",
+      "Hurry, I’m in a rush."
+    ]
+  },
+  {
+    "title": "Preguntar sin pena",
+    "example": "¿Qué haces aquí?",
+    "en": "What are you doing here?",
+    "note": "Qué asks what. Dónde asks where. Haces is for tú, hace for usted.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "Oí un ruido en el patio.",
+        "goal": "Ask Emily what she’s doing in the courtyard.",
+        "answers": [
+          "qué haces",
+          "qué haces aquí",
+          "tú qué haces"
+        ],
+        "translation": "I heard a noise in the courtyard.",
+        "answer": "Busco una salida."
+      },
+      {
+        "who": "ruiz",
+        "line": "Tengo una copia de la llave.",
+        "goal": "Ask the priest where he keeps the key. Guardar means to keep.",
+        "answers": [
+          "dónde guarda la llave",
+          "dónde guarda usted la llave",
+          "usted dónde guarda la llave"
+        ],
+        "translation": "I have a spare key.",
+        "answer": "La guardo en la sacristía."
+      }
+    ],
+    "skill": "Asking a question",
+    "extra": [
+      "¡Se vino el aguacero! ¿Qué haces?",
+      "The downpour started! What are you doing?"
+    ]
+  },
+  {
+    "title": "Quién conoce el camino",
+    "example": "Sé nadar. Conozco la bahía.",
+    "en": "I know how to swim. I know the bay.",
+    "note": "Saber for facts and skills. Conocer for people and places. Put a before a specific person.",
+    "scenes": [
+      {
+        "who": "rivera",
+        "line": "¿Puedes ayudar en el agua?",
+        "goal": "Tell Andrés you know how to swim.",
+        "answers": [
+          "sé nadar",
+          "yo sé nadar",
+          "sí sé nadar"
+        ],
+        "translation": "Can you help in the water?",
+        "answer": "Entonces ven conmigo."
+      },
+      {
+        "who": "bell",
+        "line": "¿Conoces al dueño de la lancha?",
+        "goal": "Tell her you know Camilo.",
+        "answers": [
+          "conozco a Camilo",
+          "sí conozco a Camilo",
+          "yo conozco a Camilo"
+        ],
+        "translation": "Do you know the boat owner?",
+        "answer": "Él sabe dónde está la lancha."
+      }
+    ],
+    "skill": "Knowing a person or skill",
+    "extra": [
+      "¿Sabes dónde queda la Plaza de la Aduana?",
+      "Do you know where Customs Square is?"
+    ]
+  },
+  {
+    "title": "La marea",
+    "example": "Quiero salir. Puedo nadar.",
+    "en": "I want to leave. I can swim.",
+    "note": "Querer changes e to ie and poder changes o to ue here. Leave the next verb intact.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué quieres hacer?",
+        "goal": "Say you want to return. Volver means return.",
+        "answers": [
+          "quiero volver",
+          "yo quiero volver"
+        ],
+        "translation": "What do you want to do?",
+        "answer": "Volvamos juntos."
+      },
+      {
+        "who": "vega",
+        "line": "¿Cómo nos ayudas?",
+        "goal": "Say you can open the door.",
+        "answers": [
+          "puedo abrir la puerta",
+          "yo puedo abrir la puerta"
+        ],
+        "translation": "How can you help us?",
+        "answer": "¡Abre, que ahí viene el agua!"
+      }
+    ],
+    "skill": "Wants and abilities",
+    "extra": [
+      "Sí. Quiero hablar con todos ustedes.",
+      "Yes. I want to speak with all of you."
+    ]
+  },
+  {
+    "title": "La vigía",
+    "example": "Veo una luz. Doy la señal.",
+    "en": "I see a light. I give the signal.",
+    "note": "Ver becomes veo. Dar becomes doy. Two lights are dos luces.",
+    "scenes": [
+      {
+        "who": "bell",
+        "line": "¿Qué ves en el agua?",
+        "goal": "Report two lights.",
+        "answers": [
+          "veo dos luces",
+          "yo veo dos luces"
+        ],
+        "translation": "What do you see in the water?",
+        "answer": "¡Son dos lanchas!"
+      },
+      {
+        "who": "rivera",
+        "line": "¡Ya llegó la lancha! ¿Qué haces?",
+        "goal": "Say you give the signal.",
+        "answers": [
+          "doy la señal",
+          "yo doy la señal"
+        ],
+        "translation": "The boat’s here! What do you do?",
+        "answer": "¡Ya nos vieron!"
+      }
+    ],
+    "skill": "Reporting a sighting"
+  },
+  {
+    "title": "Ahora mismo",
+    "example": "Estoy buscando la llave.",
+    "en": "I’m looking for the key right now.",
+    "note": "Estar + ando for buscar or iendo for correr. This describes an action in progress.",
+    "scenes": [
+      {
+        "who": "vega",
+        "line": "¿Qué estás haciendo?",
+        "goal": "Say you’re running to the pier right now.",
+        "answers": [
+          "estoy corriendo al muelle",
+          "yo estoy corriendo al muelle"
+        ],
+        "translation": "What are you doing?",
+        "answer": "¡Te alcanzo allá!"
+      },
+      {
+        "who": "marsh",
+        "line": "¿Qué está haciendo Camilo?",
+        "goal": "Say Camilo is looking for the boat.",
+        "answers": [
+          "está buscando la lancha",
+          "Camilo está buscando la lancha"
+        ],
+        "translation": "What’s Camilo doing?",
+        "answer": "Que mire detrás del puente."
+      }
+    ],
+    "skill": "What’s happening now",
+    "extra": [
+      "Solo estoy mirando.",
+      "I’m just looking."
+    ]
+  },
+  {
+    "title": "A salvo",
+    "example": "Veo el farol. Lo veo bien.",
+    "en": "I see the lantern. I see it clearly.",
+    "note": "Lo replaces el farol. La replaces la lancha. Put it before veo.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Ves la lancha?",
+        "goal": "Say you see it clearly, using a pronoun.",
+        "answers": [
+          "la veo bien",
+          "sí la veo bien"
+        ],
+        "translation": "Do you see the boat?",
+        "answer": "¡Allá vamos!"
+      },
+      {
+        "who": "rivera",
+        "line": "¿Ves el farol?",
+        "goal": "Say you can’t see it. Start with no.",
+        "answers": [
+          "no lo veo",
+          "no no lo veo"
+        ],
+        "translation": "Do you see the lantern?",
+        "answer": "Entonces prendo otro."
+      }
+    ],
+    "skill": "Replacing a noun"
+  },
+  {
+    "title": "La elección",
+    "example": "Esta caja sí. Esa caja no.",
+    "en": "This box yes. That box no.",
+    "note": "Esta is close, esa farther away. Use este and ese with el remo.",
+    "scenes": [
+      {
+        "who": "vega",
+        "line": "¿Cuál remo sirve?",
+        "goal": "Choose this oar here.",
+        "answers": [
+          "este remo",
+          "este remo sirve"
+        ],
+        "translation": "Which oar works?",
+        "answer": "Pásame ese remo."
+      },
+      {
+        "who": "bell",
+        "line": "¿Cuál caja dejamos?",
+        "goal": "Leave that box over there.",
+        "answers": [
+          "esa caja",
+          "dejamos esa caja"
+        ],
+        "translation": "Which box should we leave?",
+        "answer": "Me llevo la otra."
+      }
+    ],
+    "skill": "Choosing near or far"
+  },
+  {
+    "title": "El callejón",
+    "example": "No veo nada.",
+    "en": "I don’t see anything.",
+    "note": "No before the verb can pair with nada for nothing or nadie for nobody.",
+    "scenes": [
+      {
+        "who": "rivera",
+        "line": "¿Ves a alguien detrás del muro?",
+        "goal": "Tell him you see nobody.",
+        "answers": [
+          "no veo a nadie",
+          "no no veo a nadie"
+        ],
+        "translation": "See anybody behind the wall?",
+        "answer": "Vamos por el otro lado."
+      },
+      {
+        "who": "boone",
+        "line": "¿Qué encontraste ahí?",
+        "goal": "Report you found nothing. Encontré means I found.",
+        "answers": [
+          "no encontré nada",
+          "no no encontré nada"
+        ],
+        "translation": "What did you find there?",
+        "answer": "Busquemos juntos."
+      }
+    ],
+    "skill": "Saying nobody or nothing"
+  },
+  {
+    "title": "Una mano",
+    "example": "Le doy agua a Rosa.",
+    "en": "I give Rosa water.",
+    "note": "Le marks one recipient. Les marks several. Te means to you with a friend.",
+    "scenes": [
+      {
+        "who": "marsh",
+        "line": "¿Qué le das a Camilo?",
+        "goal": "Say you give Camilo the key.",
+        "answers": [
+          "le doy la llave",
+          "le doy la llave a Camilo"
+        ],
+        "translation": "What do you give Camilo?",
+        "answer": "Él abre el taller."
+      },
+      {
+        "who": "boone",
+        "line": "¿Qué les das a los niños?",
+        "goal": "Say you give them water.",
+        "answers": [
+          "les doy agua",
+          "les doy agua a los niños"
+        ],
+        "translation": "What do you give the children?",
+        "answer": "Gracias, tenían sed."
+      }
+    ],
+    "skill": "Giving someone something"
+  },
+  {
+    "title": "La entrega",
+    "example": "Le doy la llave. Se la doy.",
+    "en": "I give her the key. I give it to her.",
+    "note": "Le or les becomes se before lo, la, los or las. Keep the recipient first.",
+    "scenes": [
+      {
+        "who": "bell",
+        "line": "¿Le das el farol a Andrés?",
+        "goal": "Say you give it to him using both pronouns.",
+        "answers": [
+          "se lo doy",
+          "sí se lo doy"
+        ],
+        "translation": "Are you giving Andrés the lantern?",
+        "answer": "Él ilumina el camino."
+      },
+      {
+        "who": "vega",
+        "line": "¿Les llevas las velas?",
+        "goal": "Say you bring them to them. Llevo means I bring.",
+        "answers": [
+          "se las llevo",
+          "sí se las llevo"
+        ],
+        "translation": "Are you bringing them the candles?",
+        "answer": "Nos vemos en la iglesia."
+      }
+    ],
+    "skill": "Passing it on",
+    "extra": [
+      "¡Ajá, así mismo! Ya se lo hago.",
+      "Right, just like that! I’ll make it for you now."
+    ]
+  },
+  {
+    "title": "Antes de salir",
+    "example": "Me levanto temprano.",
+    "en": "I get up early.",
+    "note": "Me for myself, nos for ourselves. Prepararse means to get ready.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué haces antes de salir?",
+        "goal": "Say you get ready.",
+        "answers": [
+          "me preparo",
+          "yo me preparo"
+        ],
+        "translation": "What do you do before leaving?",
+        "answer": "Te espero afuera."
+      },
+      {
+        "who": "rivera",
+        "line": "¿A qué hora se levantan ustedes?",
+        "goal": "Say we get up at six.",
+        "answers": [
+          "nos levantamos a las seis",
+          "a las seis nos levantamos"
+        ],
+        "translation": "When do you all get up?",
+        "answer": "A las seis paso por ustedes."
+      }
+    ],
+    "skill": "Daily routines",
+    "extra": [
+      "Lávate las manos, que ya está la comida.",
+      "Wash your hands. The food’s ready."
+    ]
+  },
+  {
+    "title": "Hace un momento",
+    "example": "Acabo de llegar.",
+    "en": "I just arrived.",
+    "note": "Acabo de + verb means I just did it. Hace + time says how long ago.",
+    "scenes": [
+      {
+        "who": "bell",
+        "line": "¿Ya saliste del taller?",
+        "goal": "Say you just left.",
+        "answers": [
+          "acabo de salir",
+          "sí acabo de salir"
+        ],
+        "translation": "Did you leave the workshop yet?",
+        "answer": "Cierra bien la puerta."
+      },
+      {
+        "who": "marsh",
+        "line": "¿Cuándo llegó la lancha?",
+        "goal": "Say it arrived two hours ago.",
+        "answers": [
+          "hace dos horas",
+          "llegó hace dos horas"
+        ],
+        "translation": "When did the boat arrive?",
+        "answer": "Entonces ya está en el muelle."
+      }
+    ],
+    "skill": "Recent events"
+  },
+  {
+    "title": "Desde cuándo",
+    "example": "Vivo aquí desde enero.",
+    "en": "I’ve lived here since January.",
+    "note": "Desde + starting point. Desde hace + duration. Keep the present if it continues.",
+    "scenes": [
+      {
+        "who": "vega",
+        "line": "¿Desde cuándo vives en el barrio?",
+        "goal": "Say you’ve lived here for three years.",
+        "answers": [
+          "desde hace tres años",
+          "vivo aquí desde hace tres años"
+        ],
+        "translation": "How long have you lived in the neighborhood?",
+        "answer": "¡Ya conoces todo el barrio!"
+      },
+      {
+        "who": "boone",
+        "line": "¿Desde cuándo buscas la llave?",
+        "goal": "Say you’ve been looking since yesterday.",
+        "answers": [
+          "desde ayer",
+          "la busco desde ayer",
+          "busco la llave desde ayer"
+        ],
+        "translation": "Since when have you been looking for the key?",
+        "answer": "Miremos otra vez."
+      }
+    ],
+    "skill": "How long it’s been",
+    "extra": [
+      "¿La conoce desde hace mucho?",
+      "Have you known her for long?"
+    ]
+  },
+  {
+    "title": "Una ruta segura",
+    "example": "Señor, tome esta calle.",
+    "en": "Sir, take this street.",
+    "note": "Use tome or pase with usted. Más corta que means shorter than.",
+    "scenes": [
+      {
+        "who": "ruiz",
+        "line": "¿Por dónde sigo?",
+        "goal": "Politely tell him to take the bridge. Puente means bridge.",
+        "answers": [
+          "tome el puente",
+          "tome el puente por favor"
+        ],
+        "translation": "Which way should I go?",
+        "answer": "Gracias. Voy por el puente."
+      },
+      {
+        "who": "marsh",
+        "line": "¿Cuál ruta es más corta?",
+        "goal": "Say this route is shorter than that one.",
+        "answers": [
+          "esta es más corta que esa",
+          "esta ruta es más corta que esa"
+        ],
+        "translation": "Which route is shorter?",
+        "answer": "Por ahí llegamos más rápido."
+      }
+    ],
+    "skill": "Polite directions"
+  },
+  {
+    "title": "Entre amigos",
+    "example": "Mira la luz.",
+    "en": "Look at the light.",
+    "note": "Mira with a friend, mire with usted. For a group in Cartagena use miren.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué hago?",
+        "goal": "Tell Emily to open the box. Abrir becomes abre.",
+        "answers": [
+          "abre la caja",
+          "abre la caja por favor"
+        ],
+        "translation": "What do I do?",
+        "answer": "¡Hay una vela!"
+      },
+      {
+        "who": "rivera",
+        "line": "¿Qué hacemos todos?",
+        "goal": "Tell the whole crew to look at the bridge.",
+        "answers": [
+          "miren el puente",
+          "miren el puente por favor"
+        ],
+        "translation": "What should we all do?",
+        "answer": "¡Ya vemos la señal!"
+      }
+    ],
+    "skill": "Directing friends and groups"
+  },
+  {
+    "title": "El atajo",
+    "example": "Es tan rápido como tú.",
+    "en": "He’s as fast as you.",
+    "note": "Tan + description + como compares equals. El más or la más picks the extreme.",
+    "scenes": [
+      {
+        "who": "vega",
+        "line": "¿Cuál es la ruta del mercado?",
+        "goal": "Say it’s the shortest one.",
+        "answers": [
+          "la más corta",
+          "es la más corta"
+        ],
+        "translation": "Which one is the market route?",
+        "answer": "Vamos por el atajo."
+      },
+      {
+        "who": "bell",
+        "line": "¿Qué tan alto es el muro?",
+        "goal": "Say it’s as tall as the house.",
+        "answers": [
+          "es tan alto como la casa",
+          "el muro es tan alto como la casa"
+        ],
+        "translation": "How tall is the wall?",
+        "answer": "Entonces necesitamos una escalera."
+      }
+    ],
+    "skill": "Comparing routes"
+  },
+  {
+    "title": "La búsqueda",
+    "example": "Busqué la llave.",
+    "en": "I looked for the key.",
+    "note": "A completed action with an ar verb often ends in é for I. Buscar changes c to qu to keep its sound.",
+    "scenes": [
+      {
+        "who": "boone",
+        "line": "¿Qué buscaste ayer?",
+        "goal": "Tell her you looked for the lantern.",
+        "answers": [
+          "busqué el farol",
+          "ayer busqué el farol"
+        ],
+        "translation": "What did you look for yesterday?",
+        "answer": "¿Y lo encontraste?"
+      },
+      {
+        "who": "rivera",
+        "line": "¿Quién llamó a Camilo?",
+        "goal": "Say you called Camilo. Llamar means to call.",
+        "answers": [
+          "llamé a Camilo",
+          "yo llamé a Camilo"
+        ],
+        "translation": "Who called Camilo?",
+        "answer": "Ya viene en camino."
+      }
+    ],
+    "skill": "Recounting a search",
+    "extra": [
+      "Trabajé toda la noche y tengo mucho sueño.",
+      "I worked all night and I’m very sleepy."
+    ]
+  },
+  {
+    "title": "La pista",
+    "example": "Abrí la caja.",
+    "en": "I opened the box.",
+    "note": "For completed er and ir actions, use í for I and ió for he or she.",
+    "scenes": [
+      {
+        "who": "marsh",
+        "line": "¿Qué comiste en el muelle?",
+        "goal": "Say you ate fish. Comer means eat.",
+        "answers": [
+          "comí pescado",
+          "comí pescado en el muelle"
+        ],
+        "translation": "What did you eat at the pier?",
+        "answer": "¡Fresco del mar!"
+      },
+      {
+        "who": "bell",
+        "line": "¿Quién abrió la puerta?",
+        "goal": "Say Camilo opened it. Use the full noun.",
+        "answers": [
+          "Camilo abrió la puerta"
+        ],
+        "translation": "Who opened the door?",
+        "answer": "Gracias a él pudimos entrar."
+      }
+    ],
+    "skill": "Recounting a discovery"
+  },
+  {
+    "title": "Lo que pasó",
+    "example": "Fui al muelle.",
+    "en": "I went to the pier.",
+    "note": "Ir becomes fui. Hacer becomes hice. Tener becomes tuve. Link events with luego.",
+    "scenes": [
+      {
+        "who": "rivera",
+        "line": "¿Adónde fuiste después?",
+        "goal": "Say you went to the market.",
+        "answers": [
+          "fui al mercado",
+          "luego fui al mercado"
+        ],
+        "translation": "Where did you go next?",
+        "answer": "¿Estaba abierto el mercado?"
+      },
+      {
+        "who": "boone",
+        "line": "¿Qué hiciste en casa?",
+        "goal": "Say you made a tinto, a black coffee. Use hacer.",
+        "answers": [
+          "hice un tinto",
+          "hice café"
+        ],
+        "translation": "What did you make at home?",
+        "answer": "¡Guárdame uno!"
+      }
+    ],
+    "skill": "Telling what happened",
+    "extra": [
+      "Anoche no te vi en la fiesta.",
+      "I didn’t see you at the party last night."
+    ]
+  },
+  {
+    "title": "Volver a contar",
+    "example": "Primero llegué. Luego llamé a Rosa.",
+    "en": "First I arrived. Then I called Rosa.",
+    "note": "Connect two events. Then retell the whole night aloud to someone who can ask a new question.",
+    "scenes": [
+      {
+        "who": "ruiz",
+        "line": "¿Qué pasó en el muelle?",
+        "goal": "First you saw the boat, then you gave the signal. Vi means I saw. Di means I gave.",
+        "answers": [
+          "primero vi la lancha luego di la señal",
+          "vi la lancha y luego di la señal"
+        ],
+        "translation": "What happened at the pier?",
+        "answer": "¿Quién más vio la señal?"
+      },
+      {
+        "who": "boone",
+        "line": "¿Cómo terminó la noche?",
+        "goal": "Tell her you opened the box and then found the key. Encontré means I found.",
+        "answers": [
+          "abrí la caja y luego encontré la llave",
+          "primero abrí la caja luego encontré la llave"
+        ],
+        "translation": "How did the night end?",
+        "answer": "¿Y a quién le diste la llave?"
+      }
+    ],
+    "skill": "Retelling a whole scene"
+  }
+]

@@ -4,6 +4,23 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Radio Bahía
+
+Start the story or press Y then LT while exploring. Tune left or right to pick a skill. Up and down jump five. A shows a worked example. X goes straight to the call. On a controller, highlight a word to see its meaning, add it with A, undo with X and send with RT. You can also type and press Enter. Use Y for help or LB to hear the line again when audio is available.
+
+Ask Andrés how he is with “¿Y tú?” Come back on a later game day and try the same idea with Doña Rosa. Each new call you resolve gives you one extra dash. Tap RB again while moving. Only one charge fits at a time.
+
+The 30 topics follow Bill Worden’s Learning Spanish. Each has an original Cartagena exchange and a second situation. Libro Libre informs the practical goals and Teach Yourself Spanish informs the recall practice.
+
+* 1 to 5 cover greetings, people, objects, actions and counts.
+* 6 to 10 cover location, movement, time and things you have.
+* 11 to 15 cover asking questions, knowing people and describing events in progress.
+* 16 to 20 cover pointing things out, saying no and passing things to people.
+* 21 to 26 cover routines, elapsed time, instructions and comparisons.
+* 27 to 30 cover recounting events and continuing practice beyond the course.
+
+The game records guided and unaided written replies separately. It checks a limited set of phrases. A correct spoken answer outside the game may use different words. Try the exchange with a person and ask a follow-up you have never rehearsed.
+
 ## Chispa
 
 On a new game, talk to Emily. Listen to "Voy a buscar el farol" (I’m going to look for the lantern). Say your own plan by changing what you’re looking for. Choose a trail and press A. With adaptive immersion on, Emily shows you how to follow two recorded directions. Jump with left or right. There is no countdown. LB repeats, Y shows you what the words mean and B skips the run. On any save, open the journal with Y outdoors and press RT to play again. Catch both solo jumps without help on the first try to earn a lantern that absorbs one hit per ambush.

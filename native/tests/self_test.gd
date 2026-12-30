@@ -693,6 +693,8 @@ func run(game):
 	await load("res://tests/storm_test.gd").new().run(self)
 	print("TEST: city rumors, adaptive combat, weapons and returning rival")
 	await load("res://tests/city_test.gd").new().run(self)
+	print("TEST: Radio Bahía, thirty topics, sixty situations, safeguards and placement")
+	await load("res://tests/coast_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

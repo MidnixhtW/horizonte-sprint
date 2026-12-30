@@ -67,6 +67,7 @@ var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
 var voices=preload("res://src/voices.gd").new(self)
 var city=preload("res://src/city.gd").new(self)
+var coast=preload("res://src/coast.gd").new(self)
 var farol=preload("res://src/farol.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
 var radio=preload("res://src/radio.gd").new(self)
@@ -78,7 +79,10 @@ var burst_wait=0.0
 var burst_vector=Vector2.ZERO
 func burst(axis:Vector2):
 	if mode!="world" or not room_id.is_empty() or axis.length()<.2 or burst_left>0:return
-	if burst_wait>0 and (not profile.d.roofs or chained):return
+	if burst_wait>0 and (not profile.d.roofs or chained):
+		if not profile.d.air.boost:return
+		profile.d.air.boost=false
+		checkpoint()
 	chained=burst_wait>0
 	burst_vector=axis.normalized()
 	burst_left=.16
@@ -126,6 +130,7 @@ func _ready():
 	test_mode="--self-test" in args_at_start or visual_test
 	content=Content.new()
 	profile=Profile.new(content,test_mode)
+	coast.rows=content.read_json("coast",[])
 	if content.errors.size()>0 or content.world.is_empty():
 		push_error("Missing content: "+str(content.errors))
 		get_tree().quit(1)
@@ -300,7 +305,10 @@ func _process(delta):
 	if voice.playing and voice_end>=0 and voice.get_playback_position()>=voice_end:
 		voice.stop();voice_end=-1; if_music_volume()
 	if mode=="world" and not focus_paused:
+		var day_before=profile.d.day
 		living.update(delta);update_neighbors(delta)
+		if profile.d.day!=day_before:coast.notice=10
+		if coast.notice>0 and toast_timer<=0 and room_id=="" and job.is_empty():coast.notice-=delta
 		context=nearest()
 		update_ambience()
 		save_timer+=delta
@@ -386,6 +394,8 @@ func _input(event):
 		return
 	if not event.is_pressed() or event.is_echo(): return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
+	if mode=="coast" and coast.phase=="call" and event is InputEventKey and not focus_paused:
+		coast.key(event);get_viewport().set_input_as_handled();return
 	if mode=="voices" and event is InputEventKey and not focus_paused:
 		voices.key(event);get_viewport().set_input_as_handled();return
 	if event is InputEventJoypadButton: gamepad_id=event.device
@@ -408,6 +418,7 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="coast":coast.action(a);return
 	if mode=="farol":farol.action(a);return
 	if mode=="voices":voices.action(a);return
 	if mode=="radio":
@@ -437,7 +448,9 @@ func handle(a: String):
 			if a=="hz_x":duel.begin(true)
 			elif a=="hz_up" or a=="hz_down":selected=posmod(selected+(1 if a=="hz_down" else -1),3)
 			elif a=="hz_a":
-				if selected==0:close_overlay();motion_grace=.3
+				if selected==0:
+					close_overlay();motion_grace=.3
+					if profile.d.chapter==0 and not profile.d.air.intro:coast.open(true)
 				elif selected==1:open_settings()
 				else:checkpoint();get_tree().quit()
 		"map":
@@ -511,7 +524,8 @@ func handle(a: String):
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
 		"journal":
-			if a=="hz_next":farol.begin(true)
+			if a=="hz_prev":coast.open()
+			elif a=="hz_next":farol.begin(true)
 			elif a=="hz_x" and profile.d.chapter==9:festival.open()
 			elif a in ["hz_b","hz_y"]: close_overlay()
 			elif a=="hz_a":
@@ -570,6 +584,7 @@ func reward(cash: int,xp: int):
 
 func progress(cash=0,xp=0):
 	profile.d.chapter=mini(9,profile.d.chapter+1)
+	coast.notice=8
 	if cash>0 or xp>0: reward(cash,xp)
 	checkpoint();refresh_route()
 
@@ -1250,6 +1265,7 @@ func review_answer(i: int):
 	else:checkpoint();review_question();sound("ok")
 
 func rest():
+	coast.notice=10
 	profile.d.day+=1;profile.d.minute=480;profile.d.daily={};profile.d.hp=max_health()
 	job={};care={};combat={};daily_spots=[
 	{"id":"farol_1","p":Vector2i(8,13)},{"id":"farol_2","p":Vector2i(24,14)},{"id":"farol_3","p":Vector2i(30,21)}]
