@@ -24,7 +24,7 @@ func _init(duel):
 func start():
 	var g=d.g
 	if spent or d.practice or not d.phase():return false
-	if not ((g.storm.at(7) and g.combat.story) or (g.storm.active() and not g.combat.trial and g.combat.encounter in ["huerto","sendero"])):return false
+	if not (g.combat.get("rival",false) or (g.storm.at(7) and g.combat.story) or (g.storm.active() and not g.combat.trial and g.combat.encounter in ["huerto","sendero"])):return false
 	spent=true
 	count=0;previous=-1
 	order=[0,1,2,3]
@@ -45,7 +45,7 @@ func blow():
 	previous=destination;blocked=-1
 	var item=ITEMS[order[destination]]
 	hint="¡Busca refugio donde está "+item[2]+"!"
-	if g.combat.story:
+	if g.combat.story or g.combat.get("rival",false):
 		var decoy=ITEMS[(order[destination]+1)%4][2]
 		hint="¡Evita "+decoy+"! Corre hacia "+item[2]+"."
 	guided=g.profile.d.english or (g.profile.d.immersion and count==0 and not g.combat.story)
@@ -71,11 +71,12 @@ func resolve():
 	var ok=d.hero.distance_to(SPOTS[destination])<=76
 	var item=ITEMS[order[destination]]
 	var key=("last_" if c.story else "gust_")+item[4]
-	if key not in g.profile.d.wind_read:
+	if not c.get("rival",false) and key not in g.profile.d.wind_read:
 		g.profile.d.wind_read.append(key)
 		g.profile.remember(key,ok,guided,"combat",g.profile.memory.begin(g.profile.d))
 		g.checkpoint()
 	if not ok:
+		c.mistakes=int(c.get("mistakes",0))+1
 		for i in range(SPOTS.size()):
 			if d.hero.distance_to(SPOTS[i])<=76:blocked=i
 		c.hp=maxi(0,c.hp-c.damage);d.hits_taken+=1
@@ -112,7 +113,8 @@ func draw(u):
 		u.draw_arc(p,76,0,TAU,56,edge,5 if d.hero.distance_to(p)<=76 else 2,true)
 		u.image(g.content.sprite(item[0],item[1]),Rect2(p-Vector2(56,82),Vector2(112,95)))
 		if guided and i==destination:u.centered("AQUÍ",Rect2(p.x-66,p.y+16,132,40),21,color)
-	u.image(u.scene_image(g.combat.art),Rect2(568,327,144,165))
+	if g.combat.get("rival",false):g.city.ray(u,Vector2(640,480),d.clock)
+	else:u.image(u.scene_image(g.combat.art),Rect2(568,327,144,165))
 	u.image(g.content.character("hero",0 if d.heading.x>=0 else 3,int(d.clock*12)%4 if d.moving else 0,g.profile.d.fit),Rect2(d.hero-Vector2(40,85),Vector2(80,98)))
 	u.box(Rect2(173,145,934,55),d.INK,d.GOLD,12)
 	u.centered(hint,Rect2(178,151,924,40),24,d.WHITE)

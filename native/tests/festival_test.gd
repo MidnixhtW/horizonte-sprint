@@ -32,8 +32,7 @@ func run(t):
 		q.chapter=8;q.outcome="peace" if path==0 else "victory"
 		q.immersion=path==0
 		g.talk("boone")
-		if path==1:t.pad(JOY_BUTTON_DPAD_DOWN)
-		t.pad(JOY_BUTTON_A)
+		preload("res://tests/voices_test.gd").new().ending(t,path==0)
 		t.check(q.chapter==9 and q.promise==["juntos","valor"][path],"final choice remembered")
 		t.check(q.cash==135 and q.xp==70,"one completion award")
 		t.check(g.mode=="festival" and g.festival.help==(path==0),"ending scaffold")

@@ -344,6 +344,7 @@ func _draw():
 		sprite_at(data.character("hero",game.facing,2,game.profile.d.fit),jump,89)
 		return
 	game.storm.draw_tracks(self)
+	game.city.draw(self)
 	# Trail points are ground markers between actor interactions.
 	if game.room_id.is_empty() and game.journey!=null and game.journey.searching():
 		var center_pos=game.journey.origin()

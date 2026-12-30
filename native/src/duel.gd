@@ -8,6 +8,7 @@ const WHITE=Color("#fff6df")
 const INK=Color("#102323ee")
 var g
 var gale=preload("res://src/gale.gd").new(self)
+var spear=false
 var practice=false
 var festival_run=false
 var order=[0,1,2]
@@ -70,11 +71,13 @@ func begin(training=false,festival=false):
 		for i in [2,1]:
 			var j=rng.randi_range(0,i)
 			var tmp=order[i];order[i]=order[j];order[j]=tmp
-	practice=training
+	practice=training;spear=false
 	perfects=0;hits_taken=0;elapsed=0;retries=0
 	traits=[]
 	wave=0
 	if not practice:
+		if g.combat.get("rival",false):
+			traits.append("vida" if g.profile.d.promise=="juntos" else "eco")
 		if g.profile.d.roof_power!="":traits.append(g.profile.d.roof_power)
 		for id in g.profile.d.expedition_badges:
 			var perk={"barrio":"brisa","huerto":"vida","sendero":"eco","costa":"fuego"}.get(id,"")
@@ -114,7 +117,10 @@ func action(a):
 	if state in ["lost","won"]:
 		if a=="hz_a" and state=="lost":
 			if festival_run:begin(true,true)
-			else:retries+=1;reset()
+			else:
+				if not practice:
+					g.city.tune(g.combat);g.combat.mistakes=0
+				retries+=1;reset()
 		elif a in ["hz_a","hz_b"]:exit()
 		return
 	if a=="hz_menu":pause=true;return
@@ -126,10 +132,12 @@ func action(a):
 			wave+=1;reset()
 		return
 	if state=="ready":
+		if a=="hz_x" and not practice:
+			spear=not spear;g.sound("ok");return
 		if a=="hz_b":
 			if practice:exit()
 			else:
-				g.combat.storm_turn=g.storm.active()
+				g.combat.storm_turn=g.storm.active() or g.combat.get("rival",false)
 				g.mode="combat";g.input_delay=.15
 		elif a=="hz_a":telegraph()
 		return
@@ -152,9 +160,14 @@ func action(a):
 		swing=.54 if strong else .25
 		var distance=hero.distance_to(boss)
 		var counter=riposte>0
-		if distance>(220 if counter else (150 if strong else 121)):
+		var reach=220 if counter else (150 if strong else 121)
+		if spear:
+			reach+=68;swing+=.12
+		if distance>reach:
 			combo=0;return
 		var damage=(6 if strong else 3)+int(g.profile.bonus("attack"))
+		if spear:
+			damage+=3 if distance>142 or counter else -1
 		if counter:
 			if brave():damage+=4
 			damage+=9 if "fuego" in traits else 5
@@ -173,6 +186,7 @@ func finish():
 	var c=g.combat
 	if c.finished:return
 	if c.hp<=0:
+		if not practice:g.city.evaluate(c)
 		state="lost";c.finished=true;return
 	if state=="gale" or gale.start():return
 	if c.enemy>0 and c.respect<c.respect_goal:return
@@ -197,6 +211,8 @@ func telegraph():
 		options.erase(last)
 		attack=options[rng.randi_range(0,options.size()-1)]
 		if hero.distance_to(boss)>350 and attack=="sweep":attack="charge"
+	if g.combat.get("rival",false):
+		attack=["charge","sweep","feint","charge","feint","sweep"][strikes%6]
 	last=attack;strikes+=1
 	start=boss
 	line_dir=boss.direction_to(hero)
@@ -206,6 +222,7 @@ func telegraph():
 	committed=""
 	state="warn"
 	duration=(.82 if phase() else 1.16)+(.38 if attack=="feint" else 0.0)
+	duration-=.075*int(g.combat.get("pace",0))
 	timer=duration
 	if phase() and not enraged:
 		enraged=true
@@ -256,6 +273,7 @@ func tick(dt:float,axis:Vector2):
 			separate(92)
 			safe=not caught or dash>0
 			if caught and dash<=0:
+				g.combat.mistakes=int(g.combat.get("mistakes",0))+1
 				hits_taken+=1;stun=.36;pushed=(hero-boss).normalized()*320
 				g.combat.hp=maxi(0,g.combat.hp-g.combat.damage);combo=0
 				g.pulse(.7,.8,.2);g.sound("hit");say("−%d PV"%g.combat.damage)
@@ -263,6 +281,9 @@ func tick(dt:float,axis:Vector2):
 				perfects+=1
 				riposte=1.05;recharge=0;g.sound("ok");say("¡Perfecto!")
 				g.combat.discipline=int(g.combat.get("discipline",0))+1
+			if g.combat.get("rival",false) and strikes%2==1 and g.combat.hp>0:
+				telegraph();timer+=.25;duration+=.25
+				say("¡Otro golpe!");return
 			state="recover";timer=(.84 if phase() else 1.18) if safe else .36
 			finish()
 	elif timer<=0:state="pursue";timer=1.45
@@ -325,14 +346,18 @@ func draw(u):
 		u.box(Rect2(966,146,273,52),INK,Color.TRANSPARENT,12)
 		u.centered(message,Rect2(966,146,273,52),19,JADE)
 	for p in [boss,hero]:u.draw_circle(p,25,Color("#050b0980"))
-	u.image(u.scene_image(c.art),Rect2(boss-Vector2(73,143),Vector2(146,159)),Color(1,.47,.34) if stagger>0 else Color.WHITE)
+	if c.get("rival",false):g.city.ray(u,boss,clock,stagger>0)
+	else:u.image(u.scene_image(c.art),Rect2(boss-Vector2(73,143),Vector2(146,159)),Color(1,.47,.34) if stagger>0 else Color.WHITE)
 	if dash>0 and not g.profile.d.reduce_motion:
 		u.draw_line(hero-dash_dir*100,hero,Color("#78eec594"),18)
 	var lift=sin(PI*dash/.17)*33 if dash>0 and attack=="sweep" and not g.profile.d.reduce_motion else 0.0
 	u.image(g.content.character("hero",0 if heading.x>0 else 3,int(clock*11)%4 if moving else 0,g.profile.d.fit),Rect2(hero-Vector2(40,94+lift),Vector2(80,100)))
 	if swing>.08:
 		var ang=(boss-hero).angle()
-		u.draw_arc(hero-Vector2(0,30),86,ang-1.3,ang+1.3,24,GOLD,6,true)
+		if spear:
+			var tip=hero+Vector2.from_angle(ang)*185
+			u.draw_line(hero,tip,GOLD,5,true);u.draw_circle(tip,8,JADE)
+		else:u.draw_arc(hero-Vector2(0,30),86,ang-1.3,ang+1.3,24,GOLD,6,true)
 	if riposte>0:u.draw_arc(hero,39,0,TAU,36,JADE,4,true)
 	if state in ["warn","pursue","recover"] and not pause:
 		u.footer([["A","Golpe"],["X","Fuerte"],["B","Esquivar"],["Y","Hablar"],["≡","Pausa"]])
@@ -345,6 +370,13 @@ func draw(u):
 		if not practice:hint="A   Live duel       B   Turn-based"
 	if not traits.is_empty() and state=="ready":
 		title="Duelo  ·  "+", ".join(traits).capitalize()
+	if not practice and state=="ready":
+		title+=("  ·  Ritmo %+.0f"%c.pace) if c.has("pace") else ""
+		title+=("  ·  X  Lanza  (+alcance)" if spear else "  ·  X  Sable  (+velocidad)")
+		if c.get("rival",false):
+			info="Esquiva dos golpes. " + ("Emily te cura al contraatacar." if g.profile.d.promise=="juntos" else "El barrio te anima. Cada tercer golpe es más fuerte.")
+			if g.profile.d.english or g.profile.d.immersion:
+				info="Dodge twice. " + ("Emily heals you on counters." if g.profile.d.promise=="juntos" else "The crowd boosts every third hit.")
 	if festival_run and state=="ready":
 		title="La última luz   ·   "+c.name
 		info="Una vida para tres duelos. "+("Valor · Mejora tus contraataques y tu voz." if brave() else "Juntos · Recupera 6 PV entre duelos.")

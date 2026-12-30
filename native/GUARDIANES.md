@@ -4,6 +4,16 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## La Mantarraya
+
+In a Vendaval campaign, ask Abuela Carmen about the crash and explain what happened to Padre Juan. Every unfinished campaign now closes with a conversation with Emily. Tell her your plan, then agree where to meet. Completed campaigns keep their ending.
+
+Use the D-pad and A to build a reply one word at a time. Press X to undo, RT to send, LB to hear the question again, Y for help or B to leave. You can also type directly and press Enter. Arrow keys and Tab select and insert words. F1 gives help and F2 repeats the prompt with optional system speech. Ask “¿Puedes repetir?” to get simpler guidance. After three misses the character offers an example. The offline matcher understands a limited range of phrasings. The journal counts guided and unaided replies separately. It does not assess speech. Drafts stay out of the save file.
+
+Before a live duel, use X to switch between a quick saber and a slower spear. Strike from the tip of the spear or counter after a dodge for extra damage. Clean wins raise the next fight’s pace. Losses ease it. Spanish support follows your conversations separately.
+
+After the festival, stand beside Emily, Andrés or Camilo to hear where sparks appeared. Check the indicated side of the landmark. La Mantarraya attacks twice before leaving an opening. Your promise determines an ally bonus. At dusk look for lanterns at the fountain or mural. After a victory the rival returns on another game day with new defenses against your last strategy.
+
 ## Vendaval
 
 Start a fresh campaign and talk to Emily. Follow one of her leads or discover another hidden den on your own. Defeat its guardian and challenge El Blindado. Your first rooftop crossing grants a lasting combat advantage. Brisa speeds up your next dodge and Fuego strengthens counters. The café and market jobs are optional. Saves already past the invitation keep their original story route.

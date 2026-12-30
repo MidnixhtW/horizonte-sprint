@@ -65,6 +65,8 @@ var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
+var voices=preload("res://src/voices.gd").new(self)
+var city=preload("res://src/city.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
 var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
@@ -380,6 +382,8 @@ func _input(event):
 		return
 	if not event.is_pressed() or event.is_echo(): return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
+	if mode=="voices" and event is InputEventKey and not focus_paused:
+		voices.key(event);get_viewport().set_input_as_handled();return
 	if event is InputEventJoypadButton: gamepad_id=event.device
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		ui.click(event.position)
@@ -400,6 +404,7 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="voices":voices.action(a);return
 	if mode=="radio":
 		if a in ["hz_up","hz_down","hz_left","hz_right"]:input_delay=.09
 		radio.action(a);return
@@ -633,6 +638,7 @@ func talk(id: String):
 		elif ch>=5:role_dialog(id,"Hoy conseguí unas ofertas buenísimas en el mercado.","I got some great deals at the market today.","Preparar encargo","market")
 		else:
 			open_dialog(id,"¿Qué buscas en el mercado hoy?","What are you looking for at the market today?",["Papel, cuerda y una vela para el farol.","Pan, queso y un tinto para llevar.","Nada, solo vine a saludar."],0,func():start_market(ch==4),"market_offer")
+	elif storm.at(5) and id=="bell" and id not in profile.d.clues:voices.start(id)
 	elif ch==5 and id in ["rivera","bell"]:
 		if profile.d.clues.has(id):
 			living.greet(id)
@@ -646,6 +652,7 @@ func talk(id: String):
 			,"witness_"+id)
 	elif id=="ruiz" and storm.guard_needed():
 		announce("Habla con el Vigía del Huerto o la Sombra del Sendero.",4)
+	elif id=="ruiz" and storm.at(6):voices.start(id)
 	elif id=="ruiz" and ch==6:
 		open_dialog(id,"Ya escuchamos a todos. A veces acusamos a alguien antes de escuchar. ¿Qué cree usted que pasó con el farol?","We have heard everyone. Sometimes we accuse someone before listening. What do you think happened to the lantern?",["El viento rompió la cuerda. Camilo estaba ayudando.","Camilo soltó los nudos de la cuerda.","Alguien se llevó el farol para su casa."],0,func():progress(15,20),"padre")
 	elif id=="rivera" and (ch==7 or ch>=9):
@@ -655,7 +662,7 @@ func talk(id: String):
 		else:
 			open_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.",["Vamos juntos. Yo te acompaño.","Qué bueno que el monte está tranquilo.","Entonces hoy vamos a la playa."],0,func():start_battle(ch==7),"guardian")
 	elif id=="boone" and ch==8:
-		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,Callable(),"finale")
+		voices.start(id)
 	elif id=="kennel":
 		role_dialog(id,"¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.","Hi! These little animals need a companion, and you look like a good person.","Ver compañeros","kennel")
 	elif id=="hayes":
@@ -672,6 +679,7 @@ func nearest() -> Dictionary:
 		if storm.slot()>=0:return {"kind":"wind","id":"wind","name":"Buscar rastros","p":pos}
 		if journey!=null and journey.searching() and pos.round()-journey.origin() in journey.SIDES:
 			return {"kind":"search","id":journey.step().site,"name":"Buscar aquí","p":pos}
+		if city.slot()>=0:return {"kind":"ember","id":"ash","name":"Seguir las chispas","p":pos}
 		for n in npcs:
 			candidates.append({"kind":"npc","id":n.id,"name":n.n,"p":Vector2(n.x,n.y)})
 		for b in builds:
@@ -710,6 +718,7 @@ func interact():
 		announce("Acércate a una persona o a un lugar.",1.5)
 		return
 	match n.kind:
+		"ember":city.investigate()
 		"wind":storm.search()
 		"echo":echoes.enter(int(n.id))
 		"plaza":plaza.begin()
@@ -977,9 +986,15 @@ func finish_orders(count:int,bonus:int):
 
 func max_health() -> int: return 24+int(profile.bonus("hp"))+int(profile.d.meal)
 
-func start_battle(story: bool,encounter: String="",trial:bool=false):
+func start_battle(story: bool,encounter: String="",trial:bool=false,rival=false):
 	var spec=living.encounter_index.get(encounter,{})
-	if not encounter.is_empty():
+	if rival:
+		if not city.available() or story or trial or encounter!="" or city.slot()!=city.side():return
+		var rank=mini(profile.d.rival_wins,4)
+		spec={"name":"La Mantarraya","art":"g2","damage":6,"hp":44+rank*4,"respect":9+rank,"pattern":["feint","sweep","open","guard","charge","open"]}
+		if profile.d.rival_method=="peace":spec.respect+=2
+		if profile.d.rival_method=="victory":spec.hp+=8
+	elif not encounter.is_empty():
 		if spec.is_empty() or profile.d.chapter<int(spec.gate):announce("Este desafío no está disponible.");return
 		if trial:
 			if not profile.d.bosses.has(encounter) or int(profile.d.trial_days.get(encounter,0))>=profile.d.day:announce("El guardián descansa.");return
@@ -991,8 +1006,10 @@ func start_battle(story: bool,encounter: String="",trial:bool=false):
 	var trial_rank=mini(3,1+int(profile.d.trial_wins.get(encounter,0))/2) if trial else 0
 	if trial:hp+=8+trial_rank*5
 	combat={"story":story,"encounter":encounter,"trial":trial,"trial_rank":trial_rank,"discipline":0,"last_player_action":"","player_counts":{},"name":spec.get("name","El Guardián"),"art":spec.get("art","g3"),"enemy":hp,"max_enemy":hp,"hp":max_health(),"max_hp":max_health(),"energy":mini(4,1+int(profile.bonus("energy"))),"respect":0,"respect_goal":int(spec.get("respect",6))+2*trial_rank,"damage":int(spec.get("damage",5))+trial_rank,"pattern":spec.get("pattern",["charge","guard","open","charge","open","guard","open"]),"turn":0,"help":false,"paused":false,"message":"Lee la intención y responde.","intent":"charge","finished":false,"combo":0,"status":"","last_action":"","impact":0.0}
+	combat.rival=rival
+	city.tune(combat)
 	mode="combat";selected=0;cooldown=.2;play_music("battle");battle_tell()
-	if (story and storm.at(7)) or (storm.active() and encounter in ["huerto","sendero"] and not trial):
+	if rival or (story and storm.at(7)) or (storm.active() and encounter in ["huerto","sendero"] and not trial):
 		duel.begin(false)
 
 func battle_tell():
@@ -1042,7 +1059,7 @@ func battle_input(a: String):
 	if cooldown>0:return
 	if combat.finished:
 		if a in ["hz_a","hz_b"]:
-			if combat.hp<=0 and a=="hz_a":start_battle(combat.story,combat.encounter,combat.get("trial",false))
+			if combat.hp<=0 and a=="hz_a":start_battle(combat.story,combat.encounter,combat.get("trial",false),combat.get("rival",false))
 			else:close_overlay();play_music("town")
 		return
 	var action={"hz_a":"strike","hz_b":"dodge","hz_x":"focus","hz_y":"parley"}.get(a,"")
@@ -1065,11 +1082,16 @@ func battle_turn(action: String):
 			"dodge":combat.energy=mini(4,combat.energy+1);combat.status="Ágil";combat.message="¡Esquivaste! +1 energía"
 			"focus":combat.energy=mini(4,combat.energy+2);combat.hp=mini(int(combat.max_hp),combat.hp+2);combat.status="Concentrado";combat.message="Respiras. +2 energía, +2 vida"
 			"strike":
+				if combat.get("rival",false):
+					combat.landed=int(combat.get("landed",0))+1
+					if profile.d.promise=="juntos":combat.hp=mini(combat.max_hp,combat.hp+2)
 				var hit=4+combat.energy*2+int(profile.bonus("attack"))+(2 if combat.combo>=3 else 0)
+				if combat.get("rival",false) and profile.d.promise=="valor" and combat.landed%3==0:hit+=5
 				combat.enemy=maxi(0,combat.enemy-hit);combat.energy=0;combat.status="";combat.message="¡Buen golpe! −%d PV"%hit
 			"parley":combat.respect+=2+int(profile.bonus("calm"));combat.status="Sereno";combat.message="El guardián te escucha."
 		sound("ok" if action!="strike" else "hit");pulse(.33,.7,.12)
 	else:
+		combat.mistakes=int(combat.get("mistakes",0))+1
 		combat.combo=0;combat.status="Vulnerable";combat.hp=maxi(0,combat.hp-combat.damage)
 		combat.message="El guardián responde. −%d PV"%combat.damage
 		announce(memory_feedback(combat.get("key","battle_"+intent),"Lee la intención."),2.5)
@@ -1081,6 +1103,7 @@ func battle_turn(action: String):
 
 func finish_turn():
 	if combat.hp<=0:
+		city.evaluate(combat)
 		combat.finished=true;combat.message="Respira e inténtalo de nuevo."
 	elif combat.enemy<=0 or combat.respect>=combat.respect_goal:
 		settle_victory()
@@ -1090,10 +1113,15 @@ func finish_turn():
 func settle_victory():
 	if combat.get("paid",false):return
 	combat.paid=true
+	city.evaluate(combat)
 	combat.finished=true;profile.d.meal=0
 	var outcome="peace" if combat.respect>=combat.respect_goal else "victory"
 	combat.message="¡Ganaste su respeto!" if outcome=="peace" else "¡Victoria!"
-	if combat.story:profile.d.outcome=outcome;progress(45,45)
+	if combat.get("rival",false):
+		if profile.d.rival_day==profile.d.day:return
+		profile.d.rival_day=profile.d.day;profile.d.rival_wins+=1;profile.d.rival_method=outcome
+		reward(45,50);checkpoint()
+	elif combat.story:profile.d.outcome=outcome;progress(45,45)
 	elif combat.get("trial",false):
 		var id=combat.encounter
 		profile.d.trial_days[id]=profile.d.day

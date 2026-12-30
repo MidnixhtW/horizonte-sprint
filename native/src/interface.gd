@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="voices" and not game.focus_paused:
+		game.voices.draw(self);return
 	if game.mode=="radio" and not game.focus_paused:
 		game.radio.draw(self);return
 	if game.mode=="echo" and not game.focus_paused:
@@ -225,6 +227,7 @@ func world_hud():
 		footer(keys)
 	else:
 		game.storm.hud(self)
+		game.city.overhear(self)
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()
 			if not st.is_empty():
@@ -312,6 +315,7 @@ func journal():
 	txt("Consolidados %d · Frases vistas %d"%[memory.consolidated,stats.seen],Vector2(120,569),17,MUTE)
 	txt("Colección · %d / %d"%[q.owned.size(),game.content.catalog.size()],Vector2(120,607),20,LIGHT)
 	txt("Habilidades %d · Medallas %d / %d"%[game.living.skills_points(),q.expedition_badges.size(),game.journey.routes.size()],Vector2(120,642),19,GOLD)
+	txt("Respuestas · %d con ayuda · %d sin pistas"%[q.supported,q.written],Vector2(120,669),16,MUTE)
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
 	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
 	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
