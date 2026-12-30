@@ -4,6 +4,14 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## La Sombra
+
+Leave the opening radio call to see your first trail. On an existing save, click the right stick (V) outdoors during free exploration. Walk to a marked object and click again. Click away from both objects to hide the trail. The left stick button (F) switches skills. LB (Q) toggles the translation and repeats the clue when Spanish system speech is enabled and available.
+
+The first shelter has bilingual labels. The next changes the objects and removes those labels. Move and press A to shelter. Y restores help. There is no clock on these two clues. A successful escape gives you a counterattack or a chance to negotiate. Dodge with B, counter with X or talk with Y during an opening. Win once per skill for an extra dash. Y after victory starts another hunt.
+
+Worden’s articles, location, negatives and commands lead into Libro Libre chapters 8 to 10. You distinguish a habit from a single event, find what remains after a search and follow a request with the subjunctive. Guardian storms reuse the last new skill you cleared. After victory, try to describe the last clue in Spanish before pressing X to compare, following Wilson’s recall practice. Speech is ungraded. Hunt wins record gameplay progress only.
+
 ## Radio Bahía
 
 Start the story or press Y then LT while exploring. Tune left or right to pick a skill. Up and down jump five. A shows a worked example. X goes straight to the call. On a controller, highlight a word to see its meaning, add it with A, undo with X and send with RT. You can also type and press Enter. Use Y for help or LB to hear the line again when audio is available.

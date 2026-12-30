@@ -67,6 +67,7 @@ var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
 var voices=preload("res://src/voices.gd").new(self)
 var city=preload("res://src/city.gd").new(self)
+var hunt=preload("res://src/hunt.gd").new(self)
 var coast=preload("res://src/coast.gd").new(self)
 var farol=preload("res://src/farol.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
@@ -187,8 +188,8 @@ func _ready():
 	elif profile.d.activity.is_empty():mode="title";selected=0
 
 func add_inputs():
-	var keys={"hz_left":[KEY_A,KEY_LEFT],"hz_right":[KEY_D,KEY_RIGHT],"hz_up":[KEY_W,KEY_UP],"hz_down":[KEY_S,KEY_DOWN],"hz_a":[KEY_E,KEY_ENTER,KEY_SPACE],"hz_b":[KEY_ESCAPE,KEY_BACKSPACE],"hz_x":[KEY_X],"hz_y":[KEY_Y,KEY_TAB],"hz_lb":[KEY_Q],"hz_rb":[KEY_SHIFT],"hz_menu":[KEY_F1],"hz_prev":[KEY_Z],"hz_next":[KEY_C]}
-	var buttons={"hz_a":JOY_BUTTON_A,"hz_b":JOY_BUTTON_B,"hz_x":JOY_BUTTON_X,"hz_y":JOY_BUTTON_Y,"hz_lb":JOY_BUTTON_LEFT_SHOULDER,"hz_rb":JOY_BUTTON_RIGHT_SHOULDER,"hz_menu":JOY_BUTTON_START,"hz_up":JOY_BUTTON_DPAD_UP,"hz_down":JOY_BUTTON_DPAD_DOWN,"hz_left":JOY_BUTTON_DPAD_LEFT,"hz_right":JOY_BUTTON_DPAD_RIGHT}
+	var keys={"hz_track":[KEY_V],"hz_skill":[KEY_F],"hz_left":[KEY_A,KEY_LEFT],"hz_right":[KEY_D,KEY_RIGHT],"hz_up":[KEY_W,KEY_UP],"hz_down":[KEY_S,KEY_DOWN],"hz_a":[KEY_E,KEY_ENTER,KEY_SPACE],"hz_b":[KEY_ESCAPE,KEY_BACKSPACE],"hz_x":[KEY_X],"hz_y":[KEY_Y,KEY_TAB],"hz_lb":[KEY_Q],"hz_rb":[KEY_SHIFT],"hz_menu":[KEY_F1],"hz_prev":[KEY_Z],"hz_next":[KEY_C]}
+	var buttons={"hz_track":JOY_BUTTON_RIGHT_STICK,"hz_skill":JOY_BUTTON_LEFT_STICK,"hz_a":JOY_BUTTON_A,"hz_b":JOY_BUTTON_B,"hz_x":JOY_BUTTON_X,"hz_y":JOY_BUTTON_Y,"hz_lb":JOY_BUTTON_LEFT_SHOULDER,"hz_rb":JOY_BUTTON_RIGHT_SHOULDER,"hz_menu":JOY_BUTTON_START,"hz_up":JOY_BUTTON_DPAD_UP,"hz_down":JOY_BUTTON_DPAD_DOWN,"hz_left":JOY_BUTTON_DPAD_LEFT,"hz_right":JOY_BUTTON_DPAD_RIGHT}
 	for action in keys:
 		if not InputMap.has_action(action): InputMap.add_action(action,0.23)
 		for key in keys[action]:
@@ -245,6 +246,7 @@ func _physics_process(delta):
 	if mode!="world" or focus_paused or motion_grace>0:
 		moving=false
 		return
+	if not hunt.spots.is_empty() and (not hunt.available() or hunt.delta(hunt.spots[0]).length()>710):hunt.spots.clear()
 	var input=Input.get_vector("hz_left","hz_right","hz_up","hz_down")
 	burst_wait=maxf(0,burst_wait-delta)
 	if burst_left>0 and room_id.is_empty():
@@ -402,7 +404,7 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		ui.click(event.position)
 		return
-	for a in ["hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
+	for a in ["hz_track","hz_skill","hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
 		if event.is_action_pressed(a):
 			if mode=="world" and a in ["hz_up","hz_down","hz_left","hz_right"]: return
 			handle(a)
@@ -431,6 +433,7 @@ func handle(a: String):
 		plaza.action(a);return
 	if mode=="duel":
 		duel.action(a);return
+	if mode=="world" and hunt.input(a):return
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
 	if a=="hz_lb":
 		if mode=="construct" and not journey.puzzle.get("help",false):return
@@ -1289,6 +1292,7 @@ func close_settings():
 	close_overlay()
 	if settings_back=="title":mode="title";selected=1
 func restart_progress():
+	hunt.spots.clear()
 	echoes.avoid=-1
 	orders_duo.listening=false
 	burst_left=0;burst_wait=0;chained=false

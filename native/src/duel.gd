@@ -102,8 +102,10 @@ func reset():
 	state="ready";timer=0;pause=false;clock=0;strikes=0;combo=0;last=""
 	dash=0;recharge=0;swing=0;riposte=0;stagger=0;text_time=0;moving=false;attack=""
 func exit():
+	var hunting=g.combat.get("hunt",false)
 	g.combat={};g.close_overlay();g.play_music("town")
-	if festival_run:
+	if hunting:g.checkpoint()
+	elif festival_run:
 		festival_run=false;g.open_journal()
 	elif practice:g.mode="title"
 	else:g.checkpoint()
@@ -115,7 +117,12 @@ func action(a):
 		elif a in ["hz_b","hz_menu","hz_a"]:pause=false
 		return
 	if state in ["lost","won"]:
+		if g.combat.get("hunt",false) and state=="won" and a=="hz_y":
+			exit();g.hunt.level=(g.hunt.level+1)%g.hunt.LESSONS.size();g.hunt.start();return
+		if g.combat.get("hunt",false) and state=="won" and a=="hz_x":
+			g.hunt.reveal=true;g.speak(g.hunt.model);return
 		if a=="hz_a" and state=="lost":
+			if g.combat.get("hunt",false):g.hunt.restart();return
 			if festival_run:begin(true,true)
 			else:
 				if not practice:
@@ -178,6 +185,7 @@ func action(a):
 		if (state!="recover" or not safe) and not counter:
 			combo=0;g.sound("no");say("Bloqueado");return
 		committed="strike"
+		if g.combat.get("hunt",false) and strikes==0:timer=.05
 		g.combat.enemy=maxi(0,g.combat.enemy-damage)
 		g.sound("hit");g.pulse(.22,.51,.09);stagger=.13
 		say(("¡Contraataque! " if counter else "Golpe ×%d  "%combo)+"−%d"%damage)
@@ -192,7 +200,9 @@ func finish():
 	if c.enemy>0 and c.respect<c.respect_goal:return
 	c.finished=true
 	if practice:
-		state="perk" if wave<2 else "won"
+		if c.get("hunt",false):
+			state="won";g.hunt.win()
+		else:state="perk" if wave<2 else "won"
 		if festival_run:
 			truces+=int(c.respect>=c.respect_goal)
 			if state=="won" and elapsed>0:
@@ -245,7 +255,7 @@ func perfect_dodge()->bool:
 func tick(dt:float,axis:Vector2):
 	if pause or state not in ["warn","recover","pursue","gale"]:return
 	clock+=dt;elapsed+=dt
-	if state!="gale" or not g.combat.get("storm_turn",false):timer-=dt
+	if state!="gale" or not (g.combat.get("storm_turn",false) or g.combat.get("hunt",false)):timer-=dt
 	for key in ["swing","recharge","riposte","stagger","text_time","stun","flash"]:
 		set(key,maxf(0,get(key)-dt))
 	moving=axis.length()>.16
@@ -302,7 +312,7 @@ func draw(u):
 	u.txt("Tú   %d / %d"%[c.hp,c.max_hp],Vector2(72,43),22,WHITE)
 	u.meter(Rect2(72,83,340,16),c.hp,c.max_hp,JADE)
 	u.meter(Rect2(72,106,340,7),1-recharge/(.49 if "brisa" in traits else .78),1,GOLD)
-	u.centered("Ronda %d / 3"%(wave+1) if practice else "Duelo",Rect2(420,35,440,40),26,GOLD)
+	u.centered("La Sombra" if c.get("hunt",false) else "Ronda %d / 3"%(wave+1) if practice else "Duelo",Rect2(420,35,440,40),26,GOLD)
 	u.centered("Respeto %d / %d"%[c.respect,c.respect_goal],Rect2(420,77,440,36),20,WHITE)
 	u.paragraph(c.name,Vector2(863,44),357,22,GOLD,1)
 	u.meter(Rect2(864,84,340,18),c.enemy,c.max_enemy,RED)
@@ -327,7 +337,7 @@ func draw(u):
 				for offset in [-1,1]:u.draw_line(tip,tip-arrow*15+line_dir*offset*11,JADE,4)
 		elif attack=="feint" and timer<=.45:
 			u.draw_line(hero,hero-line_dir*48,JADE,6)
-		if g.profile.d.english or g.profile.d.immersion:
+		if g.profile.d.english or g.profile.d.immersion or c.get("hunt",false):
 			cue+="   ·   "+{"charge":"Dodge sideways","sweep":"Dodge as the ring fills","feint":"Wait" if timer>.45 else "Dash toward me"}[attack]
 		u.meter(Rect2(322,195,636,9),duration-timer,duration,GOLD if timer>.17 else JADE)
 	if state=="recover":
@@ -339,6 +349,8 @@ func draw(u):
 	if flash>0 and not g.profile.d.reduce_motion:
 		if attack=="sweep":u.draw_arc(boss,182,0,TAU,48,GOLD,7,true)
 		else:u.draw_line(trail,boss,Color(1,.7,.32,flash*3),42)
+	if c.get("hunt",false) and state=="recover" and safe and hero.distance_to(boss)<=200 and committed=="":cue="¡Ahora!   X  Counter   /   Y  Talk"
+	if c.get("hunt",false) and state=="warn":cue="B   "+cue
 	if state=="pursue":cue="Prepárate"
 	u.box(Rect2(319,146,642,52),INK,Color.TRANSPARENT,12)
 	u.centered(cue,Rect2(319,146,642,52),25,GOLD)
@@ -401,6 +413,10 @@ func draw(u):
 		if festival_run:
 			title=["Los tres cayeron","Un guardián se unió a la fiesta","Dos guardianes se unieron a la fiesta","Cuatro voces bajo el farol"][truces]
 			hint="A   Bitácora    ·    Récord %.1f s"%g.profile.d.luz_best
+	if c.get("hunt",false) and state=="won" and not pause:
+		title="Say it aloud, then compare"
+		info=g.hunt.model if g.hunt.reveal else g.hunt.report
+		hint="X   Compare      Y   Next hunt      A   Back to town"
 	if festival_run and state=="lost" and not pause:hint="A   Desde el primer duelo       B   Bitácora"
 	u.box(Rect2(174,289,932,208),INK,GOLD,18)
 	u.centered(title,Rect2(180,307,920,50),33,GOLD)

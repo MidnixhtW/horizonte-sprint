@@ -231,9 +231,10 @@ func world_hud():
 				paragraph(guide,at+Vector2(19,43),350,17,LIGHT,3)
 		footer(keys)
 	else:
-		game.storm.hud(self)
-		game.city.overhear(self)
-		game.coast.nearby(self)
+		if game.hunt.spots.is_empty() or not game.hunt.available():
+			game.storm.hud(self)
+			game.city.overhear(self)
+			game.coast.nearby(self)
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()
 			if not st.is_empty():
@@ -255,6 +256,8 @@ func world_hud():
 				draw_colored_polygon(PackedVector2Array([Vector2(13,0),Vector2(-8,-9),Vector2(-8,9)]),GOLD)
 				draw_set_transform(Vector2.ZERO)
 				txt("%d m"%int(game.pos.distance_to(target)*3),p+Vector2(-22,31),16,LIGHT)
+
+	game.hunt.draw(self)
 
 func interact_prompt(name: String):
 	var width=clampf(font.get_string_size(name,HORIZONTAL_ALIGNMENT_LEFT,-1,24).x+102,240,720)

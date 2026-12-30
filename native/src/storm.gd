@@ -120,7 +120,7 @@ func search():
 	var d=g.profile.d
 	var correct=picked==side()
 	if not d.wind_tried:
-		g.profile.remember("wind_"+TERMS[side()],correct,d.wind_aid or d.english or (d.immersion and side() in [0,2]),"exploration",g.profile.memory.begin(d))
+		g.profile.remember("wind_"+TERMS[side()],correct,d.wind_step==0 or d.wind_aid or d.english or (d.immersion and side() in [0,2]),"exploration",g.profile.memory.begin(d))
 		d.wind_tried=true
 	if not correct:
 		d.wind_aid=true
@@ -162,6 +162,8 @@ func hud(u):
 		var hint="A   Busca en un círculo   ·   RT   Pista"
 		if d.immersion and side() in [0,2]:
 			hint="encima = above   ·   debajo = below   ·   A to search"
+		if d.wind_step==0:
+			hint=["encima = above","derecha = right","debajo = below","izquierda = left"][side()]+"   ·   A to search"
 		if d.wind_aid or d.english:hint=EN[side()].capitalize()+" "+TRANSLATIONS[d.wind_step]+"   ·   A"
 		u.centered(hint,Rect2(32,222,378,36),18,u.GREEN)
 	elif g.profile.d.english or g.profile.d.immersion:

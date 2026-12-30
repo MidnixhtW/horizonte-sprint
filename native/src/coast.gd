@@ -173,7 +173,9 @@ func submit():
 
 func leave():
 	g.close_overlay()
-	if from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y then LT to return to Radio Bahía.")
+	if from_title and g.hunt.available() and g.profile.d.hunts.is_empty():
+		g.hunt.level=0;g.hunt.start()
+	elif from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y then LT to return to Radio Bahía.")
 	elif g.profile.d.air.boost:g.announce("Impulso   ·   Tap RB again while moving to chain an extra dash.",4)
 
 func action(a):
