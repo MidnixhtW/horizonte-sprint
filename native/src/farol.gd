@@ -10,6 +10,7 @@ const GOALS=[Vector2(261,373),Vector2(1019,373)]
 var g
 var step=0
 var target=0
+var early=false
 var picked=-1
 # Match the two included recordings. Emily jumps as the final word arrives.
 const LENGTHS=[2.69,3.79]
@@ -39,7 +40,7 @@ func next():
 	else:target=1-target
 	coach=step<2
 	assisted=coach
-	correction="";picked=-1;t=0
+	early=false;correction="";picked=-1;t=0
 	phase="demo" if step<2 else "run"
 	demo_length=LENGTHS[target] if g.profile.d.voice else .95
 	g.speak(CALLS[target])
@@ -59,6 +60,7 @@ func action(a):
 	if a=="hz_lb":g.speak(CALLS[target]);return
 	if a=="hz_y":
 		coach=true;assisted=true;return
+	if phase=="demo" and a in ["hz_left","hz_right"]:early=true;return
 	if phase!="run" or a not in ["hz_left","hz_right"]:return
 	picked=int(a=="hz_right")
 	phase="jump";t=0
@@ -133,5 +135,8 @@ func draw(u):
 	u.centered(line,Rect2(125,101,1030,54),22,amber)
 	for i in range(4):u.draw_circle(Vector2(586+i*36,205),9,amber if i<step else u.MUTE)
 	u.box(Rect2(255,677,770,53),u.DARK)
-	u.centered("Watch Emily. Listen for izquierda or derecha." if phase=="demo" else "Jump left or right   ·   No timer   ·   LB to hear it again",Rect2(260,677,760,53),21,u.LIGHT)
-	u.footer([["← →","Jump"],["LB","Repeat","hz_lb"],["Y","Show me","hz_y"],["B","Back" if replay else "Skip","hz_b"]])
+	var cue="Your turn! Jump left or right. LB repeats the call."
+	if phase=="demo":cue="Wait for your turn. Press again after Emily lands." if early else "Watch Emily first. Listen for izquierda or derecha."
+	if phase in ["jump","return"]:cue="Landing…" if phase=="jump" else "Try the same call again."
+	u.centered(cue,Rect2(260,677,760,53),21,amber if phase=="run" else u.LIGHT)
+	u.footer([["← →","Jump" if phase=="run" else "Wait"],["LB","Repeat","hz_lb"],["Y","Show me","hz_y"],["B","Back" if replay else "Skip","hz_b"]])

@@ -269,6 +269,25 @@ func interact_prompt(name: String):
 	box(r,DARK,GOLD,12)
 	keycap("A",name,r.position+Vector2(15,13),"hz_a")
 
+# The meanings follow the shuffled text. No reply index, correctness marker or clean credit.
+const REPLY_HELP={
+	"Había mucho viento y Camilo estaba ayudando.":"It was windy and Camilo was helping.",
+	"No había viento y Camilo estaba dormido.":"There was no wind. Camilo was asleep.",
+	"Camilo apagó la vela detrás de la iglesia.":"Camilo put out the candle behind the church.",
+	"Bien, Baye. ¿Usted sabe qué pasó con el farol?":"Do you know what happened to the lantern?",
+	"Bien, Baye. ¿Usted quiere comprar un farol?":"Do you want to buy a lantern?",
+	"Son las tres, Baye.":"It’s three o’clock, Baye.",
+	"La cuerda se reventó. Nadie la soltó.":"The rope snapped. Nobody untied it.",
+	"Alguien soltó los nudos.":"Someone undid the knots.",
+	"Jairo soltó la cuerda.":"Jairo let go of the rope.",
+	"Vamos juntos. Yo te acompaño.":"Let’s go together. I’ll come with you.",
+	"Qué bueno que el monte está tranquilo.":"I’m glad the hills are quiet.",
+	"Entonces hoy vamos a la playa.":"Then we’re going to the beach today."}
+
+func reply_help(d):
+	if not d.get("full_help",false) or d.get("think",false) or d.choices.is_empty():return ""
+	if game.selected<0 or game.selected>=d.choices.size():return ""
+	return REPLY_HELP.get(d.choices[game.selected],"")
 func dialogue():
 	var d=game.dialog
 	if d.is_empty():return
@@ -316,6 +335,11 @@ func dialogue():
 	var bh=minf(49, (705-start)/maxi(1,count)-4)
 	for i in range(count):
 		button(Rect2(298,start+i*(bh+5),904,bh),str(d.choices[i]),game.selected==i,i)
+	var meaning=reply_help(d)
+	if meaning!="":
+		box(Rect2(66,518,214,166),DEEP,GREEN)
+		centered("YOUR REPLY",Rect2(73,523,200,32),16,GREEN)
+		paragraph(meaning,Vector2(80,561),186,18,LIGHT,5)
 	if d.get("key","")=="finale":
 		var tip="Elección permanente · 1   Cura 6 PV entre duelos      2   Mejora las esquivas perfectas"
 		if d.help:tip="Permanent choice · 1   Together heals 6 HP between fights      2   Courage boosts perfect dodges"
@@ -423,6 +447,8 @@ func combat():
 	paragraph(line[0] if not b.finished else b.message,Vector2(427,288),427,31,LIGHT,3)
 	if b.help and not b.finished:paragraph(mixed(line[1],b.get("full_help",false)),Vector2(427,373),427,19,MUTE,2)
 	if not str(b.message).is_empty() and not b.finished:centered(b.message,Rect2(350,467,580,39),21,GOLD)
+	if not b.finished and b.help:
+		centered(game.combat_tip(b.intent),Rect2(276,552,728,39),20,LIGHT)
 	if not b.finished and b.combo>1:centered("Racha ×%d · %s"%[b.combo,b.status],Rect2(400,520,480,30),19,GREEN)
 	if not b.finished and b.turn==0:centered("RT   Duelo en tiempo real  /  Live fight",Rect2(350,518,580,39),21,GREEN)
 	if b.finished:

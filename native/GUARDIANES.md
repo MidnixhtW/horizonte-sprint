@@ -4,6 +4,10 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Pistas
+
+Press Y during the witness conversations, Baye’s call or the invitation to leave town. Move through the answers to see what each one means. Using help counts as supported practice. In battle, LT shows how to respond to the current threat. When you hear “escudo”, press X to focus while the shield is up.
+
 ## Dos luces
 
 Press Y or Tab on the title screen to watch the assisted finale playtest. A pauses or resumes and B leaves. This is a replay of a simulated beginner using help in rounds two and three. The game replays the recorded inputs at 60 physics ticks per second in a fixed layout. Campaign lanes and word banks shuffle. Watch mode gives no rewards and never saves.

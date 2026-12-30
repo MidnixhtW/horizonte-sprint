@@ -751,6 +751,13 @@ func nearest() -> Dictionary:
 		var dd=pos.distance_to(cand.p)
 		if dd<dist:
 			best=cand;dist=dd
+	# Keep the witness in reach beside a shortcut. The roof remains accessible from its other side.
+	if best.get("kind","")=="roof" and storm.on_trail() and profile.d.chapter in [5,7]:
+		var who="rivera"
+		if profile.d.chapter==5 and who in profile.d.clues:who="bell"
+		if profile.d.chapter==7 or not who in profile.d.clues:
+			for cand in candidates:
+				if cand.kind=="npc" and cand.id==who and pos.distance_to(cand.p)<1.7:return cand
 	return best
 
 func interact():
@@ -1108,6 +1115,14 @@ func battle_input(a: String):
 	if action.is_empty():return
 	battle_turn(action)
 
+func combat_tip(intent):
+	match intent:
+		"guard":return "Escudo = shield. Use X to focus and heal while the guard is up."
+		"feint":return "It’s a feint. Focus with X instead of trusting the first words."
+		"open":return "Guard down. Talk with Y for respect or strike with A."
+		"sweep":return "Por abajo = low. Dodge with B."
+	return "Incoming blow. Dodge with B."
+
 func battle_turn(action: String):
 	if combat.finished:return
 	var intent=combat.intent
@@ -1136,7 +1151,7 @@ func battle_turn(action: String):
 		combat.mistakes=int(combat.get("mistakes",0))+1
 		combat.combo=0;combat.status="Vulnerable";combat.hp=maxi(0,combat.hp-combat.damage)
 		combat.message="El guardián responde. −%d PV"%combat.damage
-		announce(memory_feedback(combat.get("key","battle_"+intent),"Lee la intención."),2.5)
+		announce("Last move   ·   "+combat_tip(intent),3.5)
 		sound("hit");pulse(.65,.65,.17)
 	combat.turn+=1;cooldown=.36 if not profile.d.reduce_motion else .15
 	if combat.get("storm_turn",false) and combat.hp>0 and duel.gale.start():

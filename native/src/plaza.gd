@@ -300,7 +300,7 @@ func draw(u):
 	var cue=clue()
 	var sub=(EN[target] if guided else "Y   Pista") + "      LB   ¿Puedes repetir?"
 	if coaching() and state=="hunt":
-		sub="arriba = top    ·    abajo = bottom    ·    Y   Help" if hits<2 else "del = of the    ·    mercado = market    ·    Y   Help"
+		sub="arriba = top    ·    abajo = bottom    ·    Y   Help" if hits<2 else ("Market above, café below." if market_row==0 else "Café above, market below.")+"   del = of the"
 		if guided:sub=EN[target]+"    ·    "+sub
 	if state=="wave":
 		cue=warning()
@@ -329,7 +329,7 @@ func draw(u):
 		var y=POSTS[row*2].y
 		var market=row==market_row
 		u.image(g.content.sprite("exterior","market" if market else "cafe"),Rect2(581,y-60,118,96))
-		u.centered("MERCADO" if market else "CAFÉ",Rect2(536,y+32,208,32),19,GOLD)
+		u.centered(("MERCADO / Market" if coaching() else "MERCADO") if market else "CAFÉ",Rect2(536,y+32,208,32),19,GOLD)
 	for i in range(4):
 		var p=POSTS[i]
 		var hint=guided and i==target and state=="hunt"
@@ -377,7 +377,12 @@ func draw(u):
 		if example:
 			line="El farol estaba "+last_clue+". Yo "+("desvié el golpe." if last_parry else "esquivé el ataque.")
 			if tide:line="Salí del farol de "+last_clue+" y llegué al de "+ES[refuge].to_lower()+"."
-			detail="Tell it again in your own words. What did you do first?"
+			var where=last_clue
+			for i in range(4):
+				if ES[i].to_lower()==last_clue:where=EN[i].to_lower()
+			detail="The lantern was "+where+". "+("I parried the blow." if last_parry else "I dodged the attack.")
+			if tide:detail="I left the "+where+" lantern and reached the "+EN[refuge].to_lower()+" one."
+			keys="Say it again from memory.     A   Back to town"
 		else:
 			line+="   ¿Cómo ganaste?"
 	elif state=="lost":

@@ -140,7 +140,7 @@ func action(a):
 		if a=="hz_b" or (state=="won" and a=="hz_a"):leave()
 		elif a=="hz_a":begin()
 		elif a=="hz_x" and state=="intro":travel()
-		elif a=="hz_y":assisted=not assisted
+		elif a=="hz_y":assisted=true if state=="won" else not assisted
 		return
 	if a=="hz_menu":paused=true;return
 	if state=="shot":
@@ -351,6 +351,12 @@ func draw(u):
 			line="¡Una escama! El Blindado bloquea el paso a los techos."
 			detail="Challenge El Blindado in the plaza." if assisted else ""
 		keys="A   Volver      Y   English      ·      "+("Conecta dos refugios para viajar" if next_den(index)<0 else "A en el refugio y luego X para viajar")
+		if assisted:
+			keys="A   Back to town     ·     "+("Connect two shelters for fast travel." if next_den(index)<0 else "At a shelter press A, then X to travel.")
+			if first and g.storm.at(2):
+				title="¡Senda abierta!   /   Path open"
+				detail="A scale! El Blindado blocks the roofs. Challenge him in the plaza."
+				keys="A   Return to town and follow the route to the plaza." if g.route_on else "A   Back to town. Press X there to show the route to the plaza."
 	u.box(Rect2(90,372,1100,290),INK,color,19)
 	u.centered(title,Rect2(106,395,1068,57),34,GOLD)
 	u.centered(line,Rect2(106,466,1068,44),24,Color.WHITE)

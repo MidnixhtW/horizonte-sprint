@@ -52,7 +52,8 @@ func blow():
 	teaching=""
 	if not g.combat.get("hunt",false):
 		if count==0 and g.profile.d.hunts.is_empty():
-			teaching=("Evita = avoid. Corre hacia = run toward. " if hint.begins_with("¡Evita") else "Busca = find. Run to ")+item[2]+" ("+item[3]+") and press A."
+			teaching="Busca = find. Run to "+item[2]+" ("+item[3]+") and press A."
+			if hint.begins_with("¡Evita"):teaching="Evita = avoid the "+ITEMS[(order[destination]+1)%4][3]+". Corre hacia = run toward the "+item[3]+" and press A."
 		elif count==1 and not g.profile.d.hunts.is_empty():
 			var lesson=g.profile.d.hunts.back()
 			var other=ITEMS[order[(destination+d.rng.randi_range(1,3))%4]][2]

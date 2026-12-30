@@ -7,6 +7,7 @@ const SITES=["old_chest","mural","fountain"]
 const NAMES=["la caja del taller","el mural","la fuente"]
 const TRANSLATIONS=["the workshop chest","the mural","the fountain"]
 const FINDS=["Un trozo de papel. Lleva el dibujo de un mural.","Hay cera en la pared. La corriente va hacia la fuente.","¡El farol! La cuerda se rompió. ¿Quién vio la caída?"]
+const FINDS_EN=["A paper scrap shows a mural. Look for it on the wall.","Wax on the wall! Follow the water to the fountain.","La cuerda se rompió = the rope broke. Who saw it happen?"]
 const HIDDEN=Vector2(-999,-999)
 var g
 
@@ -112,7 +113,14 @@ func assist():
 
 func slot():
 	if not at(4) or not on_trail():return -1
-	return SIDES.find(g.pos.round()-center())
+	var exact=SIDES.find(g.pos.round()-center())
+	if exact>=0:return exact
+	# A short horizontal step in screen space can round onto a diagonal tile.
+	var delta=g.pos-center()
+	var screen=Vector2((delta.x-delta.y)*40,(delta.x+delta.y)*20)
+	if absf(screen.x)>=30 and absf(screen.x)<=100 and absf(screen.x)>2*absf(screen.y):
+		return 1 if screen.x>0 else 3
+	return -1
 
 func search():
 	var picked=slot()
@@ -136,7 +144,7 @@ func search():
 	else:
 		d.wind_step+=1
 		g.refresh_route();g.checkpoint();g.speak(line())
-	g.sound("ok");g.pulse(.18,.42,.1);g.announce(FINDS[i],3.6)
+	g.sound("ok");g.pulse(.18,.42,.1);g.announce(FINDS[i],4.4,FINDS_EN[i] if d.immersion or d.english else "")
 
 func draw_tracks(v):
 	if not on_trail() or not at(4) or not v.in_view(v.foot(center())):return

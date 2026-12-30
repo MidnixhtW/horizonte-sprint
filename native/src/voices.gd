@@ -69,7 +69,7 @@ func next():
 		["Entonces fue el viento. ¿Y qué hacía Camilo?","So it was the wind. What was Camilo doing?"],
 		[("El guardián vino en paz. " if d.outcome=="peace" else "Andrés me contó que ganaste. ")+"Amor, ¿prendemos el farol juntos o vas a hablar con los vecinos?","Will we light it together or will you speak to the neighbors?"],
 		["",""]]
-	if turn==1 and "donde" in previous:rows[1][0]="Estaba conmigo. Me trajo pan antes de que cayera el farol. ¿Qué pasó primero?"
+	if turn==1 and "donde" in previous:rows[1]=["Estaba conmigo. Primero me trajo pan. Después cayó el farol. ¿Qué pasó primero?","He was with me. First he brought me bread. Then the lantern fell. What happened first?"]
 	if turn==5:
 		var joint=plan=="juntos"
 		rows[5]=["Listo. Llevo la vela a la plaza. ¿Dónde nos vemos?" if joint else "Voy a reunir a todos en el mural. ¿Dónde nos vemos?","I'll bring the candle to the square. Where do we meet?" if joint else "I'll gather everyone at the mural. Where do we meet?"]
