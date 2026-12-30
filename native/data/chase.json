@@ -1,0 +1,902 @@
+[
+ [
+  [
+   [
+    "Bien, gracias. ¿Y tú?",
+    "Fine, thanks. And you?"
+   ],
+   [
+    "Buenas noches, Andrés.",
+    "Good night, Andrés."
+   ],
+   [
+    "Mucho gusto. Soy Andrés.",
+    "Nice to meet you. I'm Andrés."
+   ]
+  ],
+  [
+   [
+    "Bien, gracias. ¿Y usted?",
+    "Fine, thanks. And you, ma'am?"
+   ],
+   [
+    "Adiós, Doña Rosa.",
+    "Goodbye, Doña Rosa."
+   ],
+   [
+    "Bien, gracias. ¿Y Camilo?",
+    "Fine, thanks. And Camilo?"
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "El farol.",
+    "The lantern."
+   ],
+   [
+    "La cuerda.",
+    "The rope."
+   ],
+   [
+    "La puerta.",
+    "The door."
+   ]
+  ],
+  [
+   [
+    "Las cuerdas.",
+    "The ropes."
+   ],
+   [
+    "Los faroles.",
+    "The lanterns."
+   ],
+   [
+    "Las velas.",
+    "The candles."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Soy amigo de Emily.",
+    "I'm a friend of Emily's."
+   ],
+   [
+    "Es amigo de Emily.",
+    "He's a friend of Emily's."
+   ],
+   [
+    "Soy amigo de Camilo.",
+    "I'm a friend of Camilo's."
+   ]
+  ],
+  [
+   [
+    "Somos de Getsemaní.",
+    "We're from Getsemaní."
+   ],
+   [
+    "Soy de Getsemaní.",
+    "I'm from Getsemaní."
+   ],
+   [
+    "Son de Getsemaní.",
+    "They're from Getsemaní."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Busco el farol.",
+    "I'm looking for the lantern."
+   ],
+   [
+    "Buscamos el farol.",
+    "We're looking for the lantern."
+   ],
+   [
+    "Busco la salida.",
+    "I'm looking for the exit."
+   ]
+  ],
+  [
+   [
+    "Buscamos la pista.",
+    "We're looking for the clue."
+   ],
+   [
+    "Busco la pista.",
+    "I'm looking for the clue."
+   ],
+   [
+    "Buscamos la salida.",
+    "We're looking for the exit."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Una vela y tres remos.",
+    "One sail and three oars."
+   ],
+   [
+    "Tres velas y un remo.",
+    "Three sails and one oar."
+   ],
+   [
+    "Una vela y dos remos.",
+    "One sail and two oars."
+   ]
+  ],
+  [
+   [
+    "Un remo y cuatro velas.",
+    "One oar and four sails."
+   ],
+   [
+    "Cuatro remos y una vela.",
+    "Four oars and one sail."
+   ],
+   [
+    "Un remo y tres velas.",
+    "One oar and three sails."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Está en la plaza.",
+    "It's in the plaza."
+   ],
+   [
+    "Está en la caja.",
+    "It's in the box."
+   ],
+   [
+    "Están en la plaza.",
+    "They're in the plaza."
+   ]
+  ],
+  [
+   [
+    "Están en la caja.",
+    "They're in the box."
+   ],
+   [
+    "Está en la caja.",
+    "It's in the box."
+   ],
+   [
+    "Están en la plaza.",
+    "They're in the plaza."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Corro a la puerta.",
+    "I run to the door."
+   ],
+   [
+    "Abro la puerta.",
+    "I open the door."
+   ],
+   [
+    "Corremos a la puerta.",
+    "We run to the door."
+   ]
+  ],
+  [
+   [
+    "Abrimos la caja.",
+    "We open the box."
+   ],
+   [
+    "Abro la caja.",
+    "I open the box."
+   ],
+   [
+    "Abrimos la puerta.",
+    "We open the door."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Voy a buscar la llave.",
+    "I'm going to look for the key."
+   ],
+   [
+    "Voy a buscar el farol.",
+    "I'm going to look for the lantern."
+   ],
+   [
+    "Vamos a buscar la llave.",
+    "We're going to look for the key."
+   ]
+  ],
+  [
+   [
+    "Vamos al muelle.",
+    "We're going to the pier."
+   ],
+   [
+    "Voy al muelle.",
+    "I'm going to the pier."
+   ],
+   [
+    "Vamos a la plaza.",
+    "We're going to the plaza."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "A la una y media.",
+    "At one thirty."
+   ],
+   [
+    "A las dos y media.",
+    "At two thirty."
+   ],
+   [
+    "A la una.",
+    "At one."
+   ]
+  ],
+  [
+   [
+    "A las dos.",
+    "At two."
+   ],
+   [
+    "A las doce.",
+    "At twelve."
+   ],
+   [
+    "A las tres.",
+    "At three."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Tengo afán.",
+    "I'm in a hurry."
+   ],
+   [
+    "Tengo hambre.",
+    "I'm hungry."
+   ],
+   [
+    "Tengo sed.",
+    "I'm thirsty."
+   ]
+  ],
+  [
+   [
+    "Tenemos hambre.",
+    "We're hungry."
+   ],
+   [
+    "Tengo hambre.",
+    "I'm hungry."
+   ],
+   [
+    "Tenemos afán.",
+    "We're in a hurry."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "¿Qué haces?",
+    "What are you doing?"
+   ],
+   [
+    "¿Dónde estás?",
+    "Where are you?"
+   ],
+   [
+    "¿Qué buscas?",
+    "What are you looking for?"
+   ]
+  ],
+  [
+   [
+    "¿Dónde guarda la llave?",
+    "Where do you keep the key?"
+   ],
+   [
+    "¿Dónde está la puerta?",
+    "Where is the door?"
+   ],
+   [
+    "¿Qué hace con la llave?",
+    "What do you do with the key?"
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Sé nadar.",
+    "I know how to swim."
+   ],
+   [
+    "Quiero nadar.",
+    "I want to swim."
+   ],
+   [
+    "No sé nadar.",
+    "I don't know how to swim."
+   ]
+  ],
+  [
+   [
+    "Conozco a Camilo.",
+    "I know Camilo."
+   ],
+   [
+    "Conozco la bahía.",
+    "I know the bay."
+   ],
+   [
+    "No conozco a Camilo.",
+    "I don't know Camilo."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Quiero volver.",
+    "I want to go back."
+   ],
+   [
+    "Quiero salir.",
+    "I want to leave."
+   ],
+   [
+    "Puedo volver.",
+    "I can go back."
+   ]
+  ],
+  [
+   [
+    "Puedo abrir la puerta.",
+    "I can open the door."
+   ],
+   [
+    "Quiero abrir la puerta.",
+    "I want to open the door."
+   ],
+   [
+    "No puedo abrir la puerta.",
+    "I can't open the door."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Veo dos luces.",
+    "I see two lights."
+   ],
+   [
+    "Veo una luz.",
+    "I see one light."
+   ],
+   [
+    "Veo dos lanchas.",
+    "I see two boats."
+   ]
+  ],
+  [
+   [
+    "Doy la señal.",
+    "I give the signal."
+   ],
+   [
+    "Veo la señal.",
+    "I see the signal."
+   ],
+   [
+    "Damos la señal.",
+    "We give the signal."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Estoy corriendo al muelle.",
+    "I'm running to the pier."
+   ],
+   [
+    "Estoy corriendo a la plaza.",
+    "I'm running to the plaza."
+   ],
+   [
+    "Está corriendo al muelle.",
+    "He's running to the pier."
+   ]
+  ],
+  [
+   [
+    "Está buscando la lancha.",
+    "He's looking for the boat."
+   ],
+   [
+    "Estoy buscando la lancha.",
+    "I'm looking for the boat."
+   ],
+   [
+    "Está buscando la llave.",
+    "He's looking for the key."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "La veo bien.",
+    "I see it clearly."
+   ],
+   [
+    "No la veo.",
+    "I don't see it."
+   ],
+   [
+    "Lo veo bien.",
+    "I see him clearly."
+   ]
+  ],
+  [
+   [
+    "No lo veo.",
+    "I don't see it."
+   ],
+   [
+    "Lo veo bien.",
+    "I see it clearly."
+   ],
+   [
+    "No lo tengo.",
+    "I don't have it."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Este remo.",
+    "This oar."
+   ],
+   [
+    "Ese remo.",
+    "That oar."
+   ],
+   [
+    "Esta caja.",
+    "This box."
+   ]
+  ],
+  [
+   [
+    "Esa caja.",
+    "That box."
+   ],
+   [
+    "Esta caja.",
+    "This box."
+   ],
+   [
+    "Ese remo.",
+    "That oar."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "No veo a nadie.",
+    "I don't see anybody."
+   ],
+   [
+    "No veo el muro.",
+    "I don't see the wall."
+   ],
+   [
+    "Veo a Camilo.",
+    "I see Camilo."
+   ]
+  ],
+  [
+   [
+    "No encontré nada.",
+    "I didn't find anything."
+   ],
+   [
+    "No encontré a nadie.",
+    "I didn't find anybody."
+   ],
+   [
+    "Encontré la llave.",
+    "I found the key."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Le doy la llave.",
+    "I give him the key."
+   ],
+   [
+    "Les doy la llave.",
+    "I give them the key."
+   ],
+   [
+    "Le doy agua.",
+    "I give him water."
+   ]
+  ],
+  [
+   [
+    "Les doy agua.",
+    "I give them water."
+   ],
+   [
+    "Le doy agua.",
+    "I give her water."
+   ],
+   [
+    "Les doy pan.",
+    "I give them bread."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Se lo doy.",
+    "I give it to him."
+   ],
+   [
+    "Me lo da.",
+    "He gives it to me."
+   ],
+   [
+    "Te lo doy.",
+    "I give it to you."
+   ]
+  ],
+  [
+   [
+    "Se las llevo.",
+    "I bring them to them."
+   ],
+   [
+    "Se la llevo.",
+    "I bring it to them."
+   ],
+   [
+    "Te las llevo.",
+    "I bring them to you."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Me preparo.",
+    "I get ready."
+   ],
+   [
+    "Me levanto.",
+    "I get up."
+   ],
+   [
+    "Nos preparamos.",
+    "We get ready."
+   ]
+  ],
+  [
+   [
+    "Nos levantamos a las seis.",
+    "We get up at six."
+   ],
+   [
+    "Me levanto a las seis.",
+    "I get up at six."
+   ],
+   [
+    "Nos levantamos a las siete.",
+    "We get up at seven."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Acabo de salir.",
+    "I just left."
+   ],
+   [
+    "Voy a salir.",
+    "I'm going to leave."
+   ],
+   [
+    "Acabo de llegar.",
+    "I just arrived."
+   ]
+  ],
+  [
+   [
+    "Hace dos horas.",
+    "Two hours ago."
+   ],
+   [
+    "Hace dos días.",
+    "Two days ago."
+   ],
+   [
+    "A las dos.",
+    "At two."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Desde hace tres años.",
+    "For three years."
+   ],
+   [
+    "Desde hace tres meses.",
+    "For three months."
+   ],
+   [
+    "En tres años.",
+    "In three years."
+   ]
+  ],
+  [
+   [
+    "Desde ayer.",
+    "Since yesterday."
+   ],
+   [
+    "Desde enero.",
+    "Since January."
+   ],
+   [
+    "Desde hace una hora.",
+    "For an hour."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Tome el puente.",
+    "Take the bridge."
+   ],
+   [
+    "Tome esta calle.",
+    "Take this street."
+   ],
+   [
+    "Mire el puente.",
+    "Look at the bridge."
+   ]
+  ],
+  [
+   [
+    "Esta es más corta que esa.",
+    "This one is shorter than that one."
+   ],
+   [
+    "Esa es más corta que esta.",
+    "That one is shorter than this one."
+   ],
+   [
+    "Esta es más larga que esa.",
+    "This one is longer than that one."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Abre la caja.",
+    "Open the box."
+   ],
+   [
+    "Abre la puerta.",
+    "Open the door."
+   ],
+   [
+    "Mira la caja.",
+    "Look at the box."
+   ]
+  ],
+  [
+   [
+    "Miren el puente.",
+    "Look at the bridge, everybody."
+   ],
+   [
+    "Mira el puente.",
+    "Look at the bridge. (one friend)"
+   ],
+   [
+    "Miren la luz.",
+    "Look at the light, everybody."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "La más corta.",
+    "The shortest one."
+   ],
+   [
+    "La más larga.",
+    "The longest one."
+   ],
+   [
+    "La más bonita.",
+    "The prettiest one."
+   ]
+  ],
+  [
+   [
+    "Es tan alto como la casa.",
+    "It's as tall as the house."
+   ],
+   [
+    "Es más alto que la casa.",
+    "It's taller than the house."
+   ],
+   [
+    "Es tan alto como tú.",
+    "It's as tall as you."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Busqué el farol.",
+    "I looked for the lantern."
+   ],
+   [
+    "Busco el farol.",
+    "I'm looking for the lantern."
+   ],
+   [
+    "Busqué la llave.",
+    "I looked for the key."
+   ]
+  ],
+  [
+   [
+    "Llamé a Camilo.",
+    "I called Camilo."
+   ],
+   [
+    "Llamó Camilo.",
+    "Camilo called."
+   ],
+   [
+    "Llamé a Rosa.",
+    "I called Rosa."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Comí pescado.",
+    "I ate fish."
+   ],
+   [
+    "Comió pescado.",
+    "She ate fish."
+   ],
+   [
+    "Comí pan.",
+    "I ate bread."
+   ]
+  ],
+  [
+   [
+    "Camilo abrió la puerta.",
+    "Camilo opened the door."
+   ],
+   [
+    "Abrí la puerta.",
+    "I opened the door."
+   ],
+   [
+    "Camilo abrió la caja.",
+    "Camilo opened the box."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Fui al mercado.",
+    "I went to the market."
+   ],
+   [
+    "Voy al mercado.",
+    "I'm going to the market."
+   ],
+   [
+    "Fui al muelle.",
+    "I went to the pier."
+   ]
+  ],
+  [
+   [
+    "Hice un tinto.",
+    "I made a tinto."
+   ],
+   [
+    "Hice pan.",
+    "I made bread."
+   ],
+   [
+    "Hago un tinto.",
+    "I make a tinto."
+   ]
+  ]
+ ],
+ [
+  [
+   [
+    "Primero vi la lancha. Luego di la señal.",
+    "First I saw the boat. Then I gave the signal."
+   ],
+   [
+    "Primero di la señal. Luego vi la lancha.",
+    "First I gave the signal. Then I saw the boat."
+   ],
+   [
+    "Primero vi la señal. Luego corrí.",
+    "First I saw the signal. Then I ran."
+   ]
+  ],
+  [
+   [
+    "Abrí la caja y luego encontré la llave.",
+    "I opened the box and then found the key."
+   ],
+   [
+    "Encontré la llave y luego abrí la caja.",
+    "I found the key and then opened the box."
+   ],
+   [
+    "Abrí la caja y no encontré nada.",
+    "I opened the box and didn't find anything."
+   ]
+  ]
+ ]
+]

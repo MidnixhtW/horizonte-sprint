@@ -54,8 +54,8 @@ func prepare(n):
 		gloss="Me presta = will you lend me (usted)   ·   la linterna = flashlight   ·   hasta mañana = until tomorrow" if formal else "Me prestas = will you lend me (tú)   ·   el paraguas = umbrella   ·   hasta mañana = until tomorrow"
 		words="me "+verb+" "+obj+" hasta mañana por favor"
 	elif n==1:
-		prompt="Mañana no puedo. "+it+" necesito "+time+". ¿Me "+("la devuelve" if formal else "lo devuelves")+"?"
-		meaning="Tomorrow won’t work. I need it "+("this afternoon" if afternoon else "tonight")+". Will you bring it back?"
+		prompt="Mañana es muy tarde. "+it+" necesito "+time+". ¿Me "+("la devuelve" if formal else "lo devuelves")+"?"
+		meaning="Tomorrow is too late. I need it "+("this afternoon" if afternoon else "tonight")+". Will you bring it back?"
 		task="Promise to bring it back when needed. You can ask what time."
 		model=pronouns+" devuelvo "+time+"."
 		gloss=pronouns+" devuelvo = I’ll return it to you   ·   "+time+" = "+("this afternoon" if afternoon else "tonight")+"   ·   ¿A qué hora? = What time?"
@@ -96,26 +96,27 @@ func submit():
 		help();r.draft="";r.g.speak(prompt);return
 	if turn==0:
 		s=s.trim_prefix("dona rosa " if formal else "andres ")
+		if "?" in r.draft:s=s.trim_prefix("no ")
 		if s.begins_with("te presto") or s.begins_with("le presto"):retry("That offers to lend yours. Use me to ask for theirs.");return
-		var verbs=["me presta","me puede prestar","puede prestarme","me prestaria","podria prestarme","me podria prestar"] if formal else ["me prestas","me puedes prestar","puedes prestarme","me prestarias","podrias prestarme","me podrias prestar"]
+		var verbs=["me presta","presteme","me puede prestar","puede prestarme","me prestaria","podria prestarme","me podria prestar"] if formal else ["me prestas","prestame","me puedes prestar","puedes prestarme","me prestarias","podrias prestarme","me podrias prestar"]
 		var ok=false
 		for verb in verbs:
 			for item in [obj,"una linterna" if formal else "un paraguas","su linterna" if formal else "tu paraguas"]:
 				if s in [verb+" "+item+" hasta manana",verb+" hasta manana "+item]:ok=true
 		if not ok:
-			if "no" in s.split(" "):retry("No reverses the request. Ask to borrow the item.")
+			if "no" in s.split(" "):retry("No makes it a refusal here. As a question, ¿No me prestas …? is polite.")
 			elif "hasta manana" not in s:retry("Say how long you need it. Hasta mañana means until tomorrow.")
 			elif formal and "me prestas" in s:retry("With Doña Rosa, try usted. Me presta ends without s.")
 			else:retry("Ask for "+obj+" using "+("me presta." if formal else "me prestas."))
 			return
 		prepare(1);return
-	if turn==1 and s in ["a que hora","a que hora la necesita" if formal else "a que hora lo necesitas"]:
+	if turn==1 and s in ["a que hora","a que hora se la devuelvo" if formal else "a que hora te lo devuelvo","a que hora la necesita" if formal else "a que hora lo necesitas"]:
 		prepare(2);return
-	s=s.trim_prefix("si ").trim_prefix("claro ").trim_prefix("yo ")
+	for word in ["si ","claro ","listo ","bueno ","dale ","yo "]:s=s.trim_prefix(word)
 	var verb=pronouns.to_lower()+" devuelvo"
 	var when="a las "+hour if turn==2 else time
 	var full_hour=when+(" de la tarde" if hour=="tres" else " de la noche")
-	if turn==2 and s in [full_hour,verb+" "+full_hour]:s=when
+	if turn==2 and s in [full_hour,verb+" "+full_hour,time+" "+when]:s=when
 	if s not in [when,verb+" "+when,when+" "+verb,pronouns.to_lower()+" voy a devolver "+when,("le" if formal else "te")+" devuelvo "+obj+" "+when]:
 		if "manana" in s:retry("Tomorrow is too late. Listen for necesito, I need.")
 		elif turn==2:retry("Confirm the hour you just heard with a las.")

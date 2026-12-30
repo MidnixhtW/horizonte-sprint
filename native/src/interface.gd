@@ -129,6 +129,8 @@ func _draw():
 		game.relay.draw(self);return
 	if game.mode=="coast" and not game.focus_paused:
 		game.coast.draw(self);return
+	if game.mode=="chase" and not game.focus_paused:
+		game.chase.draw(self);return
 	if game.mode=="farol" and not game.focus_paused:
 		game.farol.draw(self);return
 	if game.mode=="voices" and not game.focus_paused:
@@ -373,7 +375,7 @@ func journal():
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
 	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
 	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
-	keys.append(["LT","Radio Bahía","hz_prev"])
+	keys.append(["LT","La Sombra","hz_prev"])
 	keys.append(["RT","Lantern run","hz_next"])
 	if q.chapter==9:keys.append(["X","Fiesta","hz_x"])
 	footer(keys)
@@ -585,7 +587,7 @@ func title_screen():
 	txt("HORIZONTE DORADO",Vector2(58,283),22,Color("#f6dfb8"))
 	draw_line(Vector2(58,321),Vector2(470,321),GOLD,2)
 	paragraph("X   Tres guardianes   /   Live combat",Vector2(58,343),438,25,LIGHT,2)
-	txt("Y   Watch agent   /   Dos luces",Vector2(58,394),22,GREEN)
+	txt("Y   Watch the finale   /   Dos luces",Vector2(58,394),22,GREEN)
 	var labels=[ui_word("continue") if game.profile.d.chapter>0 else ui_word("start"),ui_word("settings"),ui_word("exit")]
 	for i in range(3):button(Rect2(57,450+i*67,420,56),labels[i],game.selected==i,i)
 	txt("Día %d  ·  %d EXP  ·  %d medallas"%[game.profile.d.day,game.profile.d.xp,game.profile.d.expedition_badges.size()],Vector2(60,697),17,Color("#e2d2be"))

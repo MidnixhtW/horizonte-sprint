@@ -1,0 +1,453 @@
+{
+ "shouts": [
+  {
+   "es": "¡A la izquierda!",
+   "en": "To the left!",
+   "do": "left"
+  },
+  {
+   "es": "¡Métete por la izquierda!",
+   "en": "Duck in on the left!",
+   "do": "left"
+  },
+  {
+   "es": "¡Se fue por la izquierda!",
+   "en": "She went left!",
+   "do": "left"
+  },
+  {
+   "es": "¡A la derecha!",
+   "en": "To the right!",
+   "do": "right"
+  },
+  {
+   "es": "¡Métete por la derecha!",
+   "en": "Duck in on the right!",
+   "do": "right"
+  },
+  {
+   "es": "¡Se fue por la derecha!",
+   "en": "She went right!",
+   "do": "right"
+  },
+  {
+   "es": "¡Por el centro!",
+   "en": "Down the middle!",
+   "do": "center"
+  },
+  {
+   "es": "¡Coge por el centro!",
+   "en": "Take the middle!",
+   "do": "center"
+  },
+  {
+   "es": "¡Se fue por el centro!",
+   "en": "She went down the middle!",
+   "do": "center"
+  },
+  {
+   "es": "¡Salta!",
+   "en": "Jump!",
+   "do": "jump"
+  },
+  {
+   "es": "¡Salta, hay barriles!",
+   "en": "Jump, there are barrels!",
+   "do": "jump"
+  },
+  {
+   "es": "¡Brinca!",
+   "en": "Hop!",
+   "do": "jump"
+  },
+  {
+   "es": "¡Corre, corre!",
+   "en": "Run, run!",
+   "do": "dash"
+  },
+  {
+   "es": "¡Más rápido!",
+   "en": "Faster!",
+   "do": "dash"
+  },
+  {
+   "es": "¡Dale, con toda!",
+   "en": "Go, full speed!",
+   "do": "dash"
+  },
+  {
+   "es": "¡Cuidado a la izquierda!",
+   "en": "Watch out on the left!",
+   "do": "avoid_left"
+  },
+  {
+   "es": "¡No vayas por la izquierda!",
+   "en": "Don't go left!",
+   "do": "avoid_left"
+  },
+  {
+   "es": "¡Cuidado a la derecha!",
+   "en": "Watch out on the right!",
+   "do": "avoid_right"
+  },
+  {
+   "es": "¡No vayas por la derecha!",
+   "en": "Don't go right!",
+   "do": "avoid_right"
+  },
+  {
+   "es": "¡Cuidado en el centro!",
+   "en": "Watch out in the middle!",
+   "do": "avoid_center"
+  },
+  {
+   "es": "¡No vayas por el centro!",
+   "en": "Don't go down the middle!",
+   "do": "avoid_center"
+  },
+  {
+   "es": "¡Quédate ahí!",
+   "en": "Stay there!",
+   "do": "stay"
+  },
+  {
+   "es": "¡No te muevas!",
+   "en": "Don't move!",
+   "do": "stay"
+  },
+  {
+   "es": "¡Sigue derecho!",
+   "en": "Keep going straight!",
+   "do": "stay"
+  },
+  {
+   "es": "¡A la izquierda! ¡No, no! ¡A la derecha!",
+   "en": "To the left! No, no! To the right!",
+   "do": "right"
+  },
+  {
+   "es": "¡A la derecha! ¡No, no! ¡A la izquierda!",
+   "en": "To the right! No, no! To the left!",
+   "do": "left"
+  },
+  {
+   "es": "¡Salta! ¡No, no! ¡Quédate ahí!",
+   "en": "Jump! No, no! Stay there!",
+   "do": "stay"
+  }
+ ],
+ "family": [
+  {
+   "title": "En la puerta",
+   "who": "rina",
+   "ask": "¡Hola, mijo! ¿Cómo estás?",
+   "ask_en": "Hi, dear! How are you?",
+   "reply": "Muy bien, gracias. ¿Y usted?",
+   "reply_en": "Very well, thanks. And you?",
+   "wrong1": "Hasta mañana, señorita Rina.",
+   "wrong1_en": "See you tomorrow, señorita Rina.",
+   "wrong2": "Con mucho gusto, señorita Rina.",
+   "wrong2_en": "You're welcome, señorita Rina.",
+   "elder": true
+  },
+  {
+   "title": "En la puerta",
+   "who": "abuela",
+   "ask": "¿Y tú quién eres, mijo?",
+   "ask_en": "And who are you, dear?",
+   "reply": "Soy el novio de Emily.",
+   "reply_en": "I'm Emily's boyfriend.",
+   "wrong1": "Es el hermano de Emily.",
+   "wrong1_en": "He's Emily's brother.",
+   "wrong2": "Estoy en la cocina.",
+   "wrong2_en": "I'm in the kitchen.",
+   "elder": true
+  },
+  {
+   "title": "En la puerta",
+   "who": "rina",
+   "ask": "Pasa, estás en tu casa.",
+   "ask_en": "Come in, make yourself at home.",
+   "reply": "Con permiso. Muchas gracias.",
+   "reply_en": "Excuse me. Thank you very much.",
+   "wrong1": "Son las tres y media.",
+   "wrong1_en": "It's three thirty.",
+   "wrong2": "No me gusta la casa.",
+   "wrong2_en": "I don't like the house.",
+   "elder": true
+  },
+  {
+   "title": "Las preguntas",
+   "who": "tari",
+   "ask": "¿Cómo te fue en el viaje, hermano?",
+   "ask_en": "How was the trip, bro?",
+   "reply": "Bien, pero estoy cansado.",
+   "reply_en": "Good, but I'm tired.",
+   "wrong1": "Bien, pero está muy salado.",
+   "wrong1_en": "Good, but it's very salty.",
+   "wrong2": "Son las tres y media.",
+   "wrong2_en": "It's three thirty.",
+   "elder": false
+  },
+  {
+   "title": "Las preguntas",
+   "who": "tachi",
+   "ask": "¿Cuánto tiempo te quedas, mijo?",
+   "ask_en": "How long are you staying, dear?",
+   "reply": "Me quedo una semana.",
+   "reply_en": "I'm staying a week.",
+   "wrong1": "Me quedé dormido.",
+   "wrong1_en": "I fell asleep.",
+   "wrong2": "Me levanto a las seis.",
+   "wrong2_en": "I get up at six.",
+   "elder": true
+  },
+  {
+   "title": "Las preguntas",
+   "who": "rina",
+   "ask": "¿Y quieres mucho a mi hija?",
+   "ask_en": "And do you love my daughter a lot?",
+   "reply": "Sí, la quiero mucho.",
+   "reply_en": "Yes, I love her very much.",
+   "wrong1": "Sí, lo quiero sin azúcar.",
+   "wrong1_en": "Yes, I want it without sugar.",
+   "wrong2": "Sí, la vi en la cocina.",
+   "wrong2_en": "Yes, I saw her in the kitchen.",
+   "elder": true
+  },
+  {
+   "title": "A la mesa",
+   "who": "tachi",
+   "ask": "¿Ya comiste, mijo?",
+   "ask_en": "Have you eaten yet, dear?",
+   "reply": "Todavía no. Tengo mucha hambre.",
+   "reply_en": "Not yet. I'm very hungry.",
+   "wrong1": "Está lloviendo mucho.",
+   "wrong1_en": "It's raining hard.",
+   "wrong2": "Queda a dos cuadras.",
+   "wrong2_en": "It's two blocks away.",
+   "elder": true
+  },
+  {
+   "title": "A la mesa",
+   "who": "rina",
+   "ask": "¿Te sirvo más arroz?",
+   "ask_en": "Shall I serve you more rice?",
+   "reply": "Un poquito más, por favor.",
+   "reply_en": "A little more, please.",
+   "wrong1": "Estoy buscando el baño.",
+   "wrong1_en": "I'm looking for the bathroom.",
+   "wrong2": "Llegué anoche.",
+   "wrong2_en": "I arrived last night.",
+   "elder": true
+  },
+  {
+   "title": "A la mesa",
+   "who": "abuela",
+   "ask": "¿Te gustó la comida?",
+   "ask_en": "Did you like the food?",
+   "reply": "Sí, estaba deliciosa.",
+   "reply_en": "Yes, it was delicious.",
+   "wrong1": "Sí, está muy lejos.",
+   "wrong1_en": "Yes, it's very far away.",
+   "wrong2": "Sí, hace mucho calor.",
+   "wrong2_en": "Yes, it's very hot out.",
+   "elder": true
+  },
+  {
+   "title": "El tinto",
+   "who": "abuela",
+   "ask": "¿Quieres un tinto?",
+   "ask_en": "Do you want a black coffee?",
+   "reply": "Sí, sin azúcar, por favor.",
+   "reply_en": "Yes, without sugar, please.",
+   "wrong1": "Sí, la quiero mucho.",
+   "wrong1_en": "Yes, I love her very much.",
+   "wrong2": "Sí, es mi prima.",
+   "wrong2_en": "Yes, she's my cousin.",
+   "elder": true
+  },
+  {
+   "title": "El tinto",
+   "who": "rina",
+   "ask": "¿Me pasas el agua, mijo?",
+   "ask_en": "Can you pass me the water, dear?",
+   "reply": "Claro, aquí tiene.",
+   "reply_en": "Of course, here you go.",
+   "wrong1": "Claro, la conocí ayer.",
+   "wrong1_en": "Of course, I met her yesterday.",
+   "wrong2": "No, no sé nadar.",
+   "wrong2_en": "No, I don't know how to swim.",
+   "elder": true
+  },
+  {
+   "title": "El tinto",
+   "who": "tachi",
+   "ask": "¿Por qué no comes más?",
+   "ask_en": "Why don't you eat more?",
+   "reply": "Ya estoy lleno, gracias.",
+   "reply_en": "I'm full now, thank you.",
+   "wrong1": "Porque queda muy lejos.",
+   "wrong1_en": "Because it's very far away.",
+   "wrong2": "Porque ella es mi prima.",
+   "wrong2_en": "Because she's my cousin.",
+   "elder": true
+  },
+  {
+   "title": "Más despacio",
+   "who": "tachi",
+   "ask": "¿Me entendiste, mijo?",
+   "ask_en": "Did you understand me, dear?",
+   "reply": "No. ¿Me lo repite, por favor?",
+   "reply_en": "No. Can you repeat it, please?",
+   "wrong1": "Ya comí, gracias.",
+   "wrong1_en": "I already ate, thanks.",
+   "wrong2": "Me duele la cabeza.",
+   "wrong2_en": "My head hurts.",
+   "elder": true
+  },
+  {
+   "title": "Más despacio",
+   "who": "fredo",
+   "ask": "¿Hablo muy rápido, hermano?",
+   "ask_en": "Am I talking too fast, bro?",
+   "reply": "Sí, más despacio, por favor.",
+   "reply_en": "Yes, slower, please.",
+   "wrong1": "Sí, juego los sábados.",
+   "wrong1_en": "Yes, I play on Saturdays.",
+   "wrong2": "Sí, está muy salado.",
+   "wrong2_en": "Yes, it's very salty.",
+   "elder": false
+  },
+  {
+   "title": "Más despacio",
+   "who": "rina",
+   "ask": "¿Con quién aprendes español?",
+   "ask_en": "Who are you learning Spanish with?",
+   "reply": "Estoy aprendiendo con Emily.",
+   "reply_en": "I'm learning with Emily.",
+   "wrong1": "Emily está en la cocina.",
+   "wrong1_en": "Emily is in the kitchen.",
+   "wrong2": "Compré pan en la tienda.",
+   "wrong2_en": "I bought bread at the shop.",
+   "elder": true
+  },
+  {
+   "title": "Una mano",
+   "who": "abuela",
+   "ask": "¡Ay, cómo pesan estos platos!",
+   "ask_en": "Oh, these plates are so heavy!",
+   "reply": "¿Le ayudo con los platos?",
+   "reply_en": "Can I help you with the plates?",
+   "wrong1": "¿Cuánto valen los platos?",
+   "wrong1_en": "How much are the plates?",
+   "wrong2": "¿Me sirve más, por favor?",
+   "wrong2_en": "Will you serve me more, please?",
+   "elder": true
+  },
+  {
+   "title": "Una mano",
+   "who": "rina",
+   "ask": "Deja eso, tú eres la visita.",
+   "ask_en": "Leave that, you're the guest.",
+   "reply": "No es molestia, señorita Rina.",
+   "reply_en": "It's no trouble, señorita Rina.",
+   "wrong1": "No tengo hambre, señorita Rina.",
+   "wrong1_en": "I'm not hungry, señorita Rina.",
+   "wrong2": "No sé nadar, señorita Rina.",
+   "wrong2_en": "I don't know how to swim, señorita Rina.",
+   "elder": true
+  },
+  {
+   "title": "Una mano",
+   "who": "emily",
+   "ask": "¿Le llevas el tinto a mi tía?",
+   "ask_en": "Can you take the coffee to my aunt?",
+   "reply": "Sí, ya se lo llevo.",
+   "reply_en": "Yes, I'll take it to her now.",
+   "wrong1": "Sí, ya me lo tomé.",
+   "wrong1_en": "Yes, I already drank it.",
+   "wrong2": "Sí, ya la llamé.",
+   "wrong2_en": "Yes, I already called her.",
+   "elder": false
+  },
+  {
+   "title": "La fiesta",
+   "who": "fredo",
+   "ask": "¿Bailas champeta, hermano?",
+   "ask_en": "Do you dance champeta, bro?",
+   "reply": "Un poco. ¿Me enseñas?",
+   "reply_en": "A little. Will you teach me?",
+   "wrong1": "Un poco de arroz, por favor.",
+   "wrong1_en": "A little rice, please.",
+   "wrong2": "Queda lejos, a diez cuadras.",
+   "wrong2_en": "It's far, ten blocks away.",
+   "elder": false
+  },
+  {
+   "title": "La fiesta",
+   "who": "tari",
+   "ask": "¿Qué música te gusta, hermano?",
+   "ask_en": "What music do you like, bro?",
+   "reply": "Me encanta el vallenato.",
+   "reply_en": "I love vallenato.",
+   "wrong1": "Me duele el estómago.",
+   "wrong1_en": "My stomach hurts.",
+   "wrong2": "Me voy a las cinco.",
+   "wrong2_en": "I'm leaving at five.",
+   "elder": false
+  },
+  {
+   "title": "La fiesta",
+   "who": "emily",
+   "ask": "¿Estás cansado, mi amor?",
+   "ask_en": "Are you tired, love?",
+   "reply": "Un poco, pero estoy feliz.",
+   "reply_en": "A little, but I'm happy.",
+   "wrong1": "No, están en la cocina.",
+   "wrong1_en": "No, they're in the kitchen.",
+   "wrong2": "No, es mi primo.",
+   "wrong2_en": "No, he's my cousin.",
+   "elder": false
+  },
+  {
+   "title": "La despedida",
+   "who": "tachi",
+   "ask": "¿Ya te vas, mijo?",
+   "ask_en": "Are you leaving already, dear?",
+   "reply": "Sí, pero vuelvo pronto.",
+   "reply_en": "Yes, but I'll be back soon.",
+   "wrong1": "Sí, pero no sé nadar.",
+   "wrong1_en": "Yes, but I don't know how to swim.",
+   "wrong2": "Sí, pero le falta sal.",
+   "wrong2_en": "Yes, but it needs salt.",
+   "elder": true
+  },
+  {
+   "title": "La despedida",
+   "who": "rina",
+   "ask": "Que Dios te bendiga, mijo.",
+   "ask_en": "God bless you, dear.",
+   "reply": "Amén. Gracias por todo.",
+   "reply_en": "Amen. Thank you for everything.",
+   "wrong1": "Perdón, no lo vi.",
+   "wrong1_en": "Sorry, I didn't see it.",
+   "wrong2": "Claro, son las cinco.",
+   "wrong2_en": "Sure, it's five o'clock.",
+   "elder": true
+  },
+  {
+   "title": "La despedida",
+   "who": "abuela",
+   "ask": "¿Cuándo vuelves a visitarnos?",
+   "ask_en": "When are you coming back to visit us?",
+   "reply": "Muy pronto, si Dios quiere.",
+   "reply_en": "Very soon, God willing.",
+   "wrong1": "Hace dos años.",
+   "wrong1_en": "Two years ago.",
+   "wrong2": "Ayer por la tarde.",
+   "wrong2_en": "Yesterday afternoon.",
+   "elder": true
+  }
+ ]
+}

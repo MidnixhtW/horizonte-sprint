@@ -327,7 +327,7 @@ func draw(u):
 			u.draw_circle(aim,63,Color("#ff6d483d"))
 			u.draw_arc(aim,63,0,TAU,48,RED,3,true)
 			u.draw_line(start,start.lerp(aim,clampf(1-timer/duration,0,1)),GOLD,6)
-	var cue={"charge":"¡Al lado!","sweep":"¡Salta con B!","feint":"¡Espera!" if timer>.45 else "¡Hacia mí!"}.get(attack,"")
+	var cue={"charge":"¡A un lado!","sweep":"¡Salta con B!","feint":"¡Espera!" if timer>.45 else "¡Hacia mí!"}.get(attack,"")
 	if state=="warn":
 		if attack=="charge":
 			for side in [-1,1]:

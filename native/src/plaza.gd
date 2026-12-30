@@ -125,7 +125,7 @@ func points()->Array:
 	var a=[{"kind":"plaza","id":"calle","name":"El Blindado  ·  Duelo" if not g.profile.d.roofs else "El Blindado  ·  Revancha","p":GATE}]
 	if g.profile.d.roofs:
 		for i in range(ROOFS.size()):
-			a.append({"kind":"roof","id":str(i),"name":"Saltar los techos  ·  "+["Mercado","Plaza","Oeste","Este"][i],"p":ROOFS[i]})
+			a.append({"kind":"roof","id":str(i),"name":"Saltar por los techos  ·  "+["Mercado","Plaza","Oeste","Este"][i],"p":ROOFS[i]})
 	return a
 
 func leap(index:int):

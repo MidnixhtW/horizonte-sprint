@@ -4,7 +4,7 @@ const MOVE=["a la izquierda","al centro","a la derecha"]
 const PLACE=["a la izquierda","en el centro","a la derecha"]
 const EN=["left","center","right"]
 const X=[280,640,1000]
-const WORDS={"ve":"go","a":"to","la":"the","izquierda":"left","al":"to the","centro":"center","derecha":"right","ahora":"now","está":"is","estaba":"was","en":"in","el":"the","yo":"I","voy":"I go","y":"and"}
+const WORDS={"ve":"go","a":"to / on","la":"the","izquierda":"left","al":"to the","centro":"center","derecha":"right","ahora":"now","está":"is","estaba":"was","en":"in","el":"the","yo":"I","voy":"I go","y":"and"}
 const FRAMES=["ve a la izquierda al centro derecha voy","estaba a la izquierda en el centro derecha ahora está y","ve a la izquierda al centro derecha yo voy y"]
 const INK=Color("#0b1929f5")
 const SEA=Color("#86efd0")
@@ -100,22 +100,22 @@ func radio():
 	g.speak(prompt)
 
 func accepts(s):
-	s=g.voices.clean(s).trim_prefix("emily ").trim_prefix("por favor ").trim_suffix(" por favor")
+	s=g.voices.clean(s).trim_prefix("emily ").trim_prefix("por favor ").trim_prefix("tu ").trim_suffix(" por favor")
 	if stage==1:
 		var start=g.voices.clean(PLACE[old])
 		var end=g.voices.clean(PLACE[ally])
-		s=s.trim_prefix("antes ").trim_prefix("el farol de emily ").trim_prefix("el farol ").trim_prefix("antes ")
+		s=s.trim_prefix("antes ").trim_prefix("farol ").trim_prefix("el tuyo ").trim_prefix("el farol de emily ").trim_prefix("el farol ").trim_prefix("antes ")
 		for join in [" ahora esta "," y ahora esta "," y ahora "," pero ahora esta ", " ahora se encuentra "]:
 			if s=="estaba "+start+join+end:return true
 		return false
 	var direction=g.voices.clean(MOVE[ally])
 	var own=g.voices.clean(MOVE[mine])
 	for verb in ["ve ","vete ","vaya ","corre ","anda "]:
-		for dest in [direction,direction.replace("a la ","para la ").replace("al centro","para el centro")]:
+		for dest in [direction,direction.replace("a la ","para la ").replace("al centro","para el centro"),direction.replace("a la ","hacia la ").replace("al centro","hacia el centro")]:
 			var order=verb+dest
-			if stage==0 and s==order:return true
+			if stage==0 and s in [order,dest]:return true
 			if stage==2:
-				for me in ["yo voy ","yo me voy ","voy "]:
+				for me in ["yo voy ","yo me voy ","voy ","yo "]:
 					for to in [own,own.replace("a la ","para la ").replace("al centro","para el centro")]:
 						if s in [order+" y "+me+to,order+" "+me+to,me+to+" y "+order]:return true
 	return false
@@ -218,6 +218,7 @@ func tick(dt,axis):
 			if not watching:g.festival.choose(int(g.profile.d.relay.plan=="valor"),true)
 
 func draw(u):
+	u.draw_rect(Rect2(0,0,1280,800),Color("#0b1526"))
 	u.image(u.scene_image("bg_plaza"),Rect2(0,0,1280,800),Color(.42,.48,.62))
 	if stage>0:
 		for i in range(85):
@@ -272,6 +273,7 @@ func draw(u):
 
 func controls(u):
 	if watching:
+		u.box(Rect2(300,738,680,46),INK,GOLD)
 		u.centered("WATCH   ·   "+("Complete" if phase=="done" else button)+"     /     A   "+("Resume" if paused else "Pause")+"      B   Exit",Rect2(40,738,1200,46),22,GOLD)
 	elif phase=="rain":
 		u.footer([["A","Words"],["X","Read / F3" if rain.listening else "Undo"],["RT","Send"],["Y","Help"],["LB","Repeat" if rain.audio else "Meaning"],["B","Leave"]])

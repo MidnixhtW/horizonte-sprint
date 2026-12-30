@@ -6308,5 +6308,1460 @@
   "book_b_d041.mp3",
   0,
   null
+ ],
+ "¡A la izquierda!": [
+  "book_w_000.mp3",
+  0,
+  1.01
+ ],
+ "¡Métete por la derecha!": [
+  "book_w_004.mp3",
+  0,
+  1.16
+ ],
+ "¡A la derecha!": [
+  "book_w_003.mp3",
+  0,
+  0.71
+ ],
+ "¡Se fue por la izquierda!": [
+  "book_w_002.mp3",
+  0,
+  1.5
+ ],
+ "¡Métete por la izquierda!": [
+  "book_w_001.mp3",
+  0,
+  1.49
+ ],
+ "¡Por el centro!": [
+  "book_w_006.mp3",
+  0,
+  0.81
+ ],
+ "¡Se fue por la derecha!": [
+  "book_w_005.mp3",
+  0,
+  1.25
+ ],
+ "¡Salta, hay barriles!": [
+  "book_w_010.mp3",
+  0,
+  1.61
+ ],
+ "¡Salta!": [
+  "book_w_009.mp3",
+  0,
+  0.61
+ ],
+ "¡Se fue por el centro!": [
+  "book_w_008.mp3",
+  0,
+  1.31
+ ],
+ "¡Más rápido!": [
+  "book_w_013.mp3",
+  0,
+  0.81
+ ],
+ "¡Corre, corre!": [
+  "book_w_012.mp3",
+  0,
+  1.09
+ ],
+ "¡Brinca!": [
+  "book_w_011.mp3",
+  0,
+  0.66
+ ],
+ "¡No vayas por la izquierda!": [
+  "book_w_016.mp3",
+  0,
+  1.72
+ ],
+ "¡Cuidado a la izquierda!": [
+  "book_w_015.mp3",
+  0,
+  1.38
+ ],
+ "¡Dale, con toda!": [
+  "book_w_014.mp3",
+  0,
+  1.52
+ ],
+ "¡Cuidado en el centro!": [
+  "book_w_019.mp3",
+  0,
+  1.2
+ ],
+ "¡No vayas por la derecha!": [
+  "book_w_018.mp3",
+  0,
+  1.45
+ ],
+ "¡Cuidado a la derecha!": [
+  "book_w_017.mp3",
+  0,
+  1.14
+ ],
+ "¡No te muevas!": [
+  "book_w_022.mp3",
+  0,
+  0.9
+ ],
+ "¡Quédate ahí!": [
+  "book_w_021.mp3",
+  0,
+  0.74
+ ],
+ "¡No vayas por el centro!": [
+  "book_w_020.mp3",
+  0,
+  1.53
+ ],
+ "¡A la derecha! ¡No, no! ¡A la izquierda!": [
+  "book_w_025.mp3",
+  0,
+  2.93
+ ],
+ "¡A la izquierda! ¡No, no! ¡A la derecha!": [
+  "book_w_024.mp3",
+  0,
+  2.83
+ ],
+ "¡Sigue derecho!": [
+  "book_w_023.mp3",
+  0,
+  0.89
+ ],
+ "Muy bien, gracias. ¿Y usted?": [
+  "book_w_028.mp3",
+  0,
+  2.16
+ ],
+ "¡Hola, mijo! ¿Cómo estás?": [
+  "book_w_027.mp3",
+  0,
+  2.27
+ ],
+ "¡Salta! ¡No, no! ¡Quédate ahí!": [
+  "book_w_026.mp3",
+  0,
+  2.53
+ ],
+ "Pasa, estás en tu casa.": [
+  "book_w_031.mp3",
+  0,
+  1.83
+ ],
+ "Soy el novio de Emily.": [
+  "book_w_030.mp3",
+  0,
+  1.39
+ ],
+ "¿Y tú quién eres, mijo?": [
+  "book_w_029.mp3",
+  0,
+  1.67
+ ],
+ "Bien, pero estoy cansado.": [
+  "book_w_034.mp3",
+  0,
+  1.71
+ ],
+ "¿Cómo te fue en el viaje, hermano?": [
+  "book_w_033.mp3",
+  0,
+  2.47
+ ],
+ "Con permiso. Muchas gracias.": [
+  "book_w_032.mp3",
+  0,
+  2.23
+ ],
+ "¿Y quieres mucho a mi hija?": [
+  "book_w_037.mp3",
+  0,
+  1.62
+ ],
+ "Me quedo una semana.": [
+  "book_w_036.mp3",
+  0,
+  1.46
+ ],
+ "¿Cuánto tiempo te quedas, mijo?": [
+  "book_w_035.mp3",
+  0,
+  2.11
+ ],
+ "Todavía no. Tengo mucha hambre.": [
+  "book_w_040.mp3",
+  0,
+  2.57
+ ],
+ "¿Ya comiste, mijo?": [
+  "book_w_039.mp3",
+  0,
+  1.48
+ ],
+ "Sí, la quiero mucho.": [
+  "book_w_038.mp3",
+  0,
+  1.66
+ ],
+ "Sí, estaba deliciosa.": [
+  "book_w_043.mp3",
+  0,
+  1.73
+ ],
+ "¿Te gustó la comida?": [
+  "book_w_042.mp3",
+  0,
+  1.2
+ ],
+ "¿Te sirvo más arroz?": [
+  "book_w_041.mp3",
+  0,
+  1.26
+ ],
+ "¿Me pasas el agua, mijo?": [
+  "book_w_046.mp3",
+  0,
+  1.9
+ ],
+ "Sí, sin azúcar, por favor.": [
+  "book_w_045.mp3",
+  0,
+  2.37
+ ],
+ "¿Quieres un tinto?": [
+  "book_w_044.mp3",
+  0,
+  1.12
+ ],
+ "Ya estoy lleno, gracias.": [
+  "book_w_049.mp3",
+  0,
+  1.73
+ ],
+ "¿Por qué no comes más?": [
+  "book_w_048.mp3",
+  0,
+  1.31
+ ],
+ "Claro, aquí tiene.": [
+  "book_w_047.mp3",
+  0,
+  1.61
+ ],
+ "¿Hablo muy rápido, hermano?": [
+  "book_w_052.mp3",
+  0,
+  2.14
+ ],
+ "No. ¿Me lo repite, por favor?": [
+  "book_w_051.mp3",
+  0,
+  2.29
+ ],
+ "¿Me entendiste, mijo?": [
+  "book_w_050.mp3",
+  0,
+  1.57
+ ],
+ "Estoy aprendiendo con Emily.": [
+  "book_w_055.mp3",
+  0,
+  1.75
+ ],
+ "¿Con quién aprendes español?": [
+  "book_w_054.mp3",
+  0,
+  1.59
+ ],
+ "Sí, más despacio, por favor.": [
+  "book_w_053.mp3",
+  0,
+  2.14
+ ],
+ "Deja eso, tú eres la visita.": [
+  "book_w_058.mp3",
+  0,
+  2.6
+ ],
+ "¿Le ayudo con los platos?": [
+  "book_w_057.mp3",
+  0,
+  1.5
+ ],
+ "¡Ay, cómo pesan estos platos!": [
+  "book_w_056.mp3",
+  0,
+  2.12
+ ],
+ "Sí, ya se lo llevo.": [
+  "book_w_061.mp3",
+  0,
+  1.47
+ ],
+ "¿Le llevas el tinto a mi tía?": [
+  "book_w_060.mp3",
+  0,
+  1.64
+ ],
+ "No es molestia, señorita Rina.": [
+  "book_w_059.mp3",
+  0,
+  2.36
+ ],
+ "¿Qué música te gusta, hermano?": [
+  "book_w_064.mp3",
+  0,
+  2.2
+ ],
+ "Un poco. ¿Me enseñas?": [
+  "book_w_063.mp3",
+  0,
+  1.7
+ ],
+ "¿Bailas champeta, hermano?": [
+  "book_w_062.mp3",
+  0,
+  2.1
+ ],
+ "Un poco, pero estoy feliz.": [
+  "book_w_067.mp3",
+  0,
+  1.91
+ ],
+ "¿Estás cansado, mi amor?": [
+  "book_w_066.mp3",
+  0,
+  1.64
+ ],
+ "Me encanta el vallenato.": [
+  "book_w_065.mp3",
+  0,
+  1.53
+ ],
+ "Que Dios te bendiga, mijo.": [
+  "book_w_070.mp3",
+  0,
+  1.97
+ ],
+ "Sí, pero vuelvo pronto.": [
+  "book_w_069.mp3",
+  0,
+  1.66
+ ],
+ "¿Ya te vas, mijo?": [
+  "book_w_068.mp3",
+  0,
+  1.48
+ ],
+ "Muy pronto, si Dios quiere.": [
+  "book_w_073.mp3",
+  0,
+  2.08
+ ],
+ "¿Cuándo vuelves a visitarnos?": [
+  "book_w_072.mp3",
+  0,
+  1.61
+ ],
+ "Amén. Gracias por todo.": [
+  "book_w_071.mp3",
+  0,
+  1.87
+ ],
+ "El farol y la cuerda.": [
+  "book_w_076.mp3",
+  0,
+  1.41
+ ],
+ "Bien, gracias. ¿Y usted?": [
+  "book_w_075.mp3",
+  0,
+  1.84
+ ],
+ "Bien, gracias. ¿Y tú?": [
+  "book_w_074.mp3",
+  0,
+  1.73
+ ],
+ "¡Ahí va la luz!": [
+  "book_w_079.mp3",
+  0,
+  0.96
+ ],
+ "El farol.": [
+  "book_w_078.mp3",
+  0,
+  0.7
+ ],
+ "¿Qué se llevó el viento?": [
+  "book_w_077.mp3",
+  0,
+  1.37
+ ],
+ "Voy por las cuerdas.": [
+  "book_w_082.mp3",
+  0,
+  1.32
+ ],
+ "Las cuerdas.": [
+  "book_w_081.mp3",
+  0,
+  0.82
+ ],
+ "¿Qué falta en el taller?": [
+  "book_w_080.mp3",
+  0,
+  1.28
+ ],
+ "Soy amigo de Emily.": [
+  "book_w_085.mp3",
+  0,
+  1.3
+ ],
+ "Soy amigo de Camilo. Somos de Cartagena.": [
+  "book_w_083.mp3",
+  0,
+  3.03
+ ],
+ "¿Quién eres tú?": [
+  "book_w_084.mp3",
+  0,
+  0.92
+ ],
+ "Somos de Getsemaní.": [
+  "book_w_088.mp3",
+  0,
+  1.19
+ ],
+ "¿Y ustedes de dónde son?": [
+  "book_w_087.mp3",
+  0,
+  1.46
+ ],
+ "Entonces pasa, mijo.": [
+  "book_w_086.mp3",
+  0,
+  1.86
+ ],
+ "¿Qué buscas aquí?": [
+  "book_w_091.mp3",
+  0,
+  1
+ ],
+ "Busco la salida.": [
+  "book_w_090.mp3",
+  0,
+  1.44
+ ],
+ "¡Vecinos! Pasen.": [
+  "book_w_089.mp3",
+  0,
+  1.57
+ ],
+ "¿Qué buscan ustedes?": [
+  "book_w_094.mp3",
+  0,
+  1.15
+ ],
+ "Vi una luz en el techo.": [
+  "book_w_093.mp3",
+  0,
+  1.48
+ ],
+ "Busco el farol.": [
+  "book_w_092.mp3",
+  0,
+  1.07
+ ],
+ "Un remo y dos velas.": [
+  "book_w_097.mp3",
+  0,
+  1.82
+ ],
+ "Hay huellas junto al mural.": [
+  "book_w_096.mp3",
+  0,
+  1.69
+ ],
+ "Buscamos la pista.": [
+  "book_w_095.mp3",
+  0,
+  1.7
+ ],
+ "Con eso salimos.": [
+  "book_w_100.mp3",
+  0,
+  1.04
+ ],
+ "Una vela y tres remos.": [
+  "book_w_099.mp3",
+  0,
+  1.84
+ ],
+ "¿Qué le falta a la lancha?": [
+  "book_w_098.mp3",
+  0,
+  1.47
+ ],
+ "Listo, llevo todo.": [
+  "book_w_103.mp3",
+  0,
+  1.23
+ ],
+ "Un remo y cuatro velas.": [
+  "book_w_102.mp3",
+  0,
+  1.96
+ ],
+ "¿Qué llevo al muelle?": [
+  "book_w_101.mp3",
+  0,
+  1.19
+ ],
+ "Está en la plaza.": [
+  "book_w_106.mp3",
+  0,
+  1.17
+ ],
+ "¿Dónde está el farol?": [
+  "book_w_105.mp3",
+  0,
+  1.16
+ ],
+ "La llave está en la caja.": [
+  "book_w_104.mp3",
+  0,
+  1.59
+ ],
+ "Están en la caja.": [
+  "book_w_109.mp3",
+  0,
+  1.07
+ ],
+ "¿Dónde están los cien pesos?": [
+  "book_w_108.mp3",
+  0,
+  1.59
+ ],
+ "Voy para la plaza.": [
+  "book_w_107.mp3",
+  0,
+  1.16
+ ],
+ "¿Qué haces al ver la sombra?": [
+  "book_w_112.mp3",
+  0,
+  1.71
+ ],
+ "Abro la puerta. Corro al muelle.": [
+  "book_w_111.mp3",
+  0,
+  2.38
+ ],
+ "¡Los encontré!": [
+  "book_w_110.mp3",
+  0,
+  0.84
+ ],
+ "¿Qué hacemos con la caja?": [
+  "book_w_115.mp3",
+  0,
+  1.51
+ ],
+ "¡La puerta está abierta!": [
+  "book_w_114.mp3",
+  0,
+  1.29
+ ],
+ "Corro a la puerta.": [
+  "book_w_113.mp3",
+  0,
+  1.05
+ ],
+ "¿Qué vas a buscar?": [
+  "book_w_118.mp3",
+  0,
+  1.06
+ ],
+ "Hay un mapa adentro.": [
+  "book_w_117.mp3",
+  0,
+  1.28
+ ],
+ "Abrimos la caja.": [
+  "book_w_116.mp3",
+  0,
+  1.34
+ ],
+ "¿Para dónde vamos?": [
+  "book_w_121.mp3",
+  0,
+  0.98
+ ],
+ "Mira cerca de la fuente.": [
+  "book_w_120.mp3",
+  0,
+  1.84
+ ],
+ "Voy a buscar la llave.": [
+  "book_w_119.mp3",
+  0,
+  1.44
+ ],
+ "¿A qué hora nos vemos?": [
+  "book_w_124.mp3",
+  0,
+  1.28
+ ],
+ "¡Nos vemos en el muelle!": [
+  "book_w_123.mp3",
+  0,
+  1.33
+ ],
+ "Vamos al muelle.": [
+  "book_w_122.mp3",
+  0,
+  1.12
+ ],
+ "¿A qué hora sale la lancha?": [
+  "book_w_127.mp3",
+  0,
+  1.56
+ ],
+ "Listo, a la una y media.": [
+  "book_w_126.mp3",
+  0,
+  2.33
+ ],
+ "A la una y media.": [
+  "book_w_125.mp3",
+  0,
+  1.65
+ ],
+ "Tengo sed.": [
+  "book_w_130.mp3",
+  0,
+  0.62
+ ],
+ "Entonces hay tiempo.": [
+  "book_w_129.mp3",
+  0,
+  1.46
+ ],
+ "A las dos.": [
+  "book_w_128.mp3",
+  0,
+  0.65
+ ],
+ "¡Sigue, mijo!": [
+  "book_w_133.mp3",
+  0,
+  1.28
+ ],
+ "Tengo afán.": [
+  "book_w_132.mp3",
+  0,
+  0.74
+ ],
+ "¿Por qué corres?": [
+  "book_w_131.mp3",
+  0,
+  0.92
+ ],
+ "Les guardé dos arepas.": [
+  "book_w_136.mp3",
+  0,
+  1.36
+ ],
+ "Tenemos hambre.": [
+  "book_w_135.mp3",
+  0,
+  1.07
+ ],
+ "¿Por qué paran ustedes a comer?": [
+  "book_w_134.mp3",
+  0,
+  1.73
+ ],
+ "¿Qué haces?": [
+  "book_w_139.mp3",
+  0,
+  0.66
+ ],
+ "Oí un ruido en el patio.": [
+  "book_w_138.mp3",
+  0,
+  2.41
+ ],
+ "¿Qué haces aquí?": [
+  "book_w_137.mp3",
+  0,
+  0.91
+ ],
+ "¿Dónde guarda la llave?": [
+  "book_w_142.mp3",
+  0,
+  1.21
+ ],
+ "Tengo una copia de la llave.": [
+  "book_w_141.mp3",
+  0,
+  1.93
+ ],
+ "Busco una salida.": [
+  "book_w_140.mp3",
+  0,
+  1.43
+ ],
+ "¿Puedes ayudar en el agua?": [
+  "book_w_145.mp3",
+  0,
+  1.4
+ ],
+ "Sé nadar. Conozco la bahía.": [
+  "book_w_144.mp3",
+  0,
+  2.59
+ ],
+ "La guardo en la sacristía.": [
+  "book_w_143.mp3",
+  0,
+  1.47
+ ],
+ "¿Conoces al dueño de la lancha?": [
+  "book_w_148.mp3",
+  0,
+  1.9
+ ],
+ "Entonces ven conmigo.": [
+  "book_w_147.mp3",
+  0,
+  1.5
+ ],
+ "Sé nadar.": [
+  "book_w_146.mp3",
+  0,
+  0.69
+ ],
+ "Quiero salir. Puedo nadar.": [
+  "book_w_151.mp3",
+  0,
+  1.96
+ ],
+ "Él sabe dónde está la lancha.": [
+  "book_w_150.mp3",
+  0,
+  1.88
+ ],
+ "Conozco a Camilo.": [
+  "book_w_149.mp3",
+  0,
+  1.48
+ ],
+ "Volvamos juntos.": [
+  "book_w_154.mp3",
+  0,
+  1.28
+ ],
+ "Quiero volver.": [
+  "book_w_153.mp3",
+  0,
+  0.87
+ ],
+ "¿Qué quieres hacer?": [
+  "book_w_152.mp3",
+  0,
+  1.04
+ ],
+ "¡Abre, que ahí viene el agua!": [
+  "book_w_157.mp3",
+  0,
+  1.92
+ ],
+ "Puedo abrir la puerta.": [
+  "book_w_156.mp3",
+  0,
+  1.32
+ ],
+ "¿Cómo nos ayudas?": [
+  "book_w_155.mp3",
+  0,
+  1.02
+ ],
+ "Veo dos luces.": [
+  "book_w_160.mp3",
+  0,
+  0.96
+ ],
+ "¿Qué ves en el agua?": [
+  "book_w_159.mp3",
+  0,
+  1.04
+ ],
+ "Veo una luz. Doy la señal.": [
+  "book_w_158.mp3",
+  0,
+  2.14
+ ],
+ "Doy la señal.": [
+  "book_w_163.mp3",
+  0,
+  0.96
+ ],
+ "¡Ya llegó la lancha! ¿Qué haces?": [
+  "book_w_162.mp3",
+  0,
+  2.18
+ ],
+ "¡Son dos lanchas!": [
+  "book_w_161.mp3",
+  0,
+  1.09
+ ],
+ "¿Qué estás haciendo?": [
+  "book_w_166.mp3",
+  0,
+  1.17
+ ],
+ "Estoy buscando la llave.": [
+  "book_w_165.mp3",
+  0,
+  1.4
+ ],
+ "¡Ya nos vieron!": [
+  "book_w_164.mp3",
+  0,
+  0.99
+ ],
+ "¿Qué está haciendo Camilo?": [
+  "book_w_169.mp3",
+  0,
+  1.52
+ ],
+ "¡Te alcanzo allá!": [
+  "book_w_168.mp3",
+  0,
+  1.11
+ ],
+ "Estoy corriendo al muelle.": [
+  "book_w_167.mp3",
+  0,
+  1.51
+ ],
+ "Veo el farol. Lo veo bien.": [
+  "book_w_172.mp3",
+  0,
+  2.09
+ ],
+ "Que mire detrás del puente.": [
+  "book_w_171.mp3",
+  0,
+  1.65
+ ],
+ "Está buscando la lancha.": [
+  "book_w_170.mp3",
+  0,
+  1.48
+ ],
+ "¡Allá vamos!": [
+  "book_w_175.mp3",
+  0,
+  0.77
+ ],
+ "La veo bien.": [
+  "book_w_174.mp3",
+  0,
+  0.92
+ ],
+ "¿Ves la lancha?": [
+  "book_w_173.mp3",
+  0,
+  1.01
+ ],
+ "Entonces prendo otro.": [
+  "book_w_178.mp3",
+  0,
+  1.34
+ ],
+ "No lo veo.": [
+  "book_w_177.mp3",
+  0,
+  0.74
+ ],
+ "¿Ves el farol?": [
+  "book_w_176.mp3",
+  0,
+  0.91
+ ],
+ "Este remo.": [
+  "book_w_181.mp3",
+  0,
+  0.79
+ ],
+ "¿Cuál remo sirve?": [
+  "book_w_180.mp3",
+  0,
+  1.05
+ ],
+ "Esta caja sí. Esa caja no.": [
+  "book_w_179.mp3",
+  0,
+  2.47
+ ],
+ "Esa caja.": [
+  "book_w_184.mp3",
+  0,
+  0.73
+ ],
+ "¿Cuál caja dejamos?": [
+  "book_w_183.mp3",
+  0,
+  1.27
+ ],
+ "Pásame ese remo.": [
+  "book_w_182.mp3",
+  0,
+  1.52
+ ],
+ "¿Ves a alguien detrás del muro?": [
+  "book_w_187.mp3",
+  0,
+  1.62
+ ],
+ "No veo nada.": [
+  "book_w_186.mp3",
+  0,
+  0.96
+ ],
+ "Me llevo la otra.": [
+  "book_w_185.mp3",
+  0,
+  1.13
+ ],
+ "¿Qué encontraste ahí?": [
+  "book_w_190.mp3",
+  0,
+  1.24
+ ],
+ "Vamos por el otro lado.": [
+  "book_w_189.mp3",
+  0,
+  1.49
+ ],
+ "No veo a nadie.": [
+  "book_w_188.mp3",
+  0,
+  1.12
+ ],
+ "Le doy agua a Rosa.": [
+  "book_w_193.mp3",
+  0,
+  1.31
+ ],
+ "Busquemos juntos.": [
+  "book_w_192.mp3",
+  0,
+  1.28
+ ],
+ "No encontré nada.": [
+  "book_w_191.mp3",
+  0,
+  1.2
+ ],
+ "Él abre el taller.": [
+  "book_w_196.mp3",
+  0,
+  1.27
+ ],
+ "Le doy la llave.": [
+  "book_w_195.mp3",
+  0,
+  1.05
+ ],
+ "¿Qué le das a Camilo?": [
+  "book_w_194.mp3",
+  0,
+  1.26
+ ],
+ "Gracias, tenían sed.": [
+  "book_w_199.mp3",
+  0,
+  1.3
+ ],
+ "Les doy agua.": [
+  "book_w_198.mp3",
+  0,
+  0.94
+ ],
+ "¿Qué les das a los niños?": [
+  "book_w_197.mp3",
+  0,
+  1.4
+ ],
+ "Se lo doy.": [
+  "book_w_202.mp3",
+  0,
+  0.59
+ ],
+ "¿Le das el farol a Andrés?": [
+  "book_w_201.mp3",
+  0,
+  1.57
+ ],
+ "Le doy la llave. Se la doy.": [
+  "book_w_200.mp3",
+  0,
+  1.81
+ ],
+ "Se las llevo.": [
+  "book_w_205.mp3",
+  0,
+  0.86
+ ],
+ "¿Les llevas las velas?": [
+  "book_w_204.mp3",
+  0,
+  1.32
+ ],
+ "Él ilumina el camino.": [
+  "book_w_203.mp3",
+  0,
+  1.38
+ ],
+ "¿Qué haces antes de salir?": [
+  "book_w_208.mp3",
+  0,
+  1.54
+ ],
+ "Me levanto temprano.": [
+  "book_w_207.mp3",
+  0,
+  1.31
+ ],
+ "Nos vemos en la iglesia.": [
+  "book_w_206.mp3",
+  0,
+  1.44
+ ],
+ "¿A qué hora se levantan ustedes?": [
+  "book_w_211.mp3",
+  0,
+  2.03
+ ],
+ "Te espero afuera.": [
+  "book_w_210.mp3",
+  0,
+  1.04
+ ],
+ "Me preparo.": [
+  "book_w_209.mp3",
+  0,
+  0.71
+ ],
+ "Acabo de llegar.": [
+  "book_w_214.mp3",
+  0,
+  0.96
+ ],
+ "A las seis paso por ustedes.": [
+  "book_w_213.mp3",
+  0,
+  1.67
+ ],
+ "Nos levantamos a las seis.": [
+  "book_w_212.mp3",
+  0,
+  1.83
+ ],
+ "Cierra bien la puerta.": [
+  "book_w_217.mp3",
+  0,
+  1.3
+ ],
+ "Acabo de salir.": [
+  "book_w_216.mp3",
+  0,
+  0.99
+ ],
+ "¿Ya saliste del taller?": [
+  "book_w_215.mp3",
+  0,
+  1.42
+ ],
+ "Entonces ya está en el muelle.": [
+  "book_w_220.mp3",
+  0,
+  1.87
+ ],
+ "Hace dos horas.": [
+  "book_w_219.mp3",
+  0,
+  0.95
+ ],
+ "¿Cuándo llegó la lancha?": [
+  "book_w_218.mp3",
+  0,
+  1.27
+ ],
+ "Desde hace tres años.": [
+  "book_w_223.mp3",
+  0,
+  1.45
+ ],
+ "¿Desde cuándo vives en el barrio?": [
+  "book_w_222.mp3",
+  0,
+  1.84
+ ],
+ "Vivo aquí desde enero.": [
+  "book_w_221.mp3",
+  0,
+  1.48
+ ],
+ "Desde ayer.": [
+  "book_w_226.mp3",
+  0,
+  0.75
+ ],
+ "¿Desde cuándo buscas la llave?": [
+  "book_w_225.mp3",
+  0,
+  1.85
+ ],
+ "¡Ya conoces todo el barrio!": [
+  "book_w_224.mp3",
+  0,
+  1.76
+ ],
+ "¿Por dónde sigo?": [
+  "book_w_229.mp3",
+  0,
+  0.96
+ ],
+ "Señor, tome esta calle.": [
+  "book_w_228.mp3",
+  0,
+  1.62
+ ],
+ "Miremos otra vez.": [
+  "book_w_227.mp3",
+  0,
+  1.15
+ ],
+ "¿Cuál ruta es más corta?": [
+  "book_w_232.mp3",
+  0,
+  1.72
+ ],
+ "Gracias. Voy por el puente.": [
+  "book_w_231.mp3",
+  0,
+  2.06
+ ],
+ "Tome el puente.": [
+  "book_w_230.mp3",
+  0,
+  0.91
+ ],
+ "Mira la luz.": [
+  "book_w_235.mp3",
+  0,
+  0.81
+ ],
+ "Por ahí llegamos más rápido.": [
+  "book_w_234.mp3",
+  0,
+  1.88
+ ],
+ "Esta es más corta que esa.": [
+  "book_w_233.mp3",
+  0,
+  1.84
+ ],
+ "¡Hay una vela!": [
+  "book_w_238.mp3",
+  0,
+  1.1
+ ],
+ "Abre la caja.": [
+  "book_w_237.mp3",
+  0,
+  0.89
+ ],
+ "¿Qué hago?": [
+  "book_w_236.mp3",
+  0,
+  0.61
+ ],
+ "¡Ya vemos la señal!": [
+  "book_w_241.mp3",
+  0,
+  1.24
+ ],
+ "Miren el puente.": [
+  "book_w_240.mp3",
+  0,
+  0.95
+ ],
+ "¿Qué hacemos todos?": [
+  "book_w_239.mp3",
+  0,
+  1.16
+ ],
+ "La más corta.": [
+  "book_w_244.mp3",
+  0,
+  1.07
+ ],
+ "¿Cuál es la ruta del mercado?": [
+  "book_w_243.mp3",
+  0,
+  1.85
+ ],
+ "Es tan rápido como tú.": [
+  "book_w_242.mp3",
+  0,
+  1.81
+ ],
+ "Es tan alto como la casa.": [
+  "book_w_247.mp3",
+  0,
+  1.85
+ ],
+ "¿Qué tan alto es el muro?": [
+  "book_w_246.mp3",
+  0,
+  1.53
+ ],
+ "Vamos por el atajo.": [
+  "book_w_245.mp3",
+  0,
+  1.29
+ ],
+ "¿Qué buscaste ayer?": [
+  "book_w_250.mp3",
+  0,
+  1.2
+ ],
+ "Busqué la llave.": [
+  "book_w_249.mp3",
+  0,
+  1.01
+ ],
+ "Entonces necesitamos una escalera.": [
+  "book_w_248.mp3",
+  0,
+  2.9
+ ],
+ "¿Quién llamó a Camilo?": [
+  "book_w_253.mp3",
+  0,
+  1.51
+ ],
+ "¿Y lo encontraste?": [
+  "book_w_252.mp3",
+  0,
+  1.04
+ ],
+ "Busqué el farol.": [
+  "book_w_251.mp3",
+  0,
+  1.04
+ ],
+ "Abrí la caja.": [
+  "book_w_256.mp3",
+  0,
+  1.19
+ ],
+ "Ya viene en camino.": [
+  "book_w_255.mp3",
+  0,
+  1.87
+ ],
+ "Llamé a Camilo.": [
+  "book_w_254.mp3",
+  0,
+  1.49
+ ],
+ "¡Fresco del mar!": [
+  "book_w_259.mp3",
+  0,
+  0.97
+ ],
+ "Comí pescado.": [
+  "book_w_258.mp3",
+  0,
+  0.85
+ ],
+ "¿Qué comiste en el muelle?": [
+  "book_w_257.mp3",
+  0,
+  1.49
+ ],
+ "Gracias a él pudimos entrar.": [
+  "book_w_262.mp3",
+  0,
+  1.75
+ ],
+ "Camilo abrió la puerta.": [
+  "book_w_261.mp3",
+  0,
+  1.92
+ ],
+ "¿Quién abrió la puerta?": [
+  "book_w_260.mp3",
+  0,
+  1.34
+ ],
+ "Fui al mercado.": [
+  "book_w_265.mp3",
+  0,
+  1.07
+ ],
+ "¿Adónde fuiste después?": [
+  "book_w_264.mp3",
+  0,
+  1.29
+ ],
+ "Fui al muelle.": [
+  "book_w_263.mp3",
+  0,
+  0.98
+ ],
+ "Hice un tinto.": [
+  "book_w_268.mp3",
+  0,
+  0.98
+ ],
+ "¿Qué hiciste en casa?": [
+  "book_w_267.mp3",
+  0,
+  1.27
+ ],
+ "¿Estaba abierto el mercado?": [
+  "book_w_266.mp3",
+  0,
+  1.43
+ ],
+ "¿Qué pasó en el muelle?": [
+  "book_w_271.mp3",
+  0,
+  1.38
+ ],
+ "Primero llegué. Luego llamé a Rosa.": [
+  "book_w_270.mp3",
+  0,
+  2.53
+ ],
+ "¡Guárdame uno!": [
+  "book_w_269.mp3",
+  0,
+  0.96
+ ],
+ "¿Cómo terminó la noche?": [
+  "book_w_274.mp3",
+  0,
+  1.49
+ ],
+ "¿Quién más vio la señal?": [
+  "book_w_273.mp3",
+  0,
+  1.52
+ ],
+ "Primero vi la lancha. Luego di la señal.": [
+  "book_w_272.mp3",
+  0,
+  3.03
+ ],
+ "¡Emily, a la izquierda!": [
+  "book_w_277.mp3",
+  0,
+  1.58
+ ],
+ "¿Y a quién le diste la llave?": [
+  "book_w_276.mp3",
+  0,
+  1.58
+ ],
+ "Abrí la caja y luego encontré la llave.": [
+  "book_w_275.mp3",
+  0,
+  3.56
+ ],
+ "¡Emily, quédate ahí!": [
+  "book_w_280.mp3",
+  0,
+  1.49
+ ],
+ "¡Emily, salta!": [
+  "book_w_279.mp3",
+  0,
+  1.3
+ ],
+ "¡Emily, a la derecha!": [
+  "book_w_278.mp3",
+  0,
+  1.51
+ ],
+ "¡Agarra la mochila!": [
+  "book_w_283.mp3",
+  0,
+  1.06
+ ],
+ "¡Agarra el sombrero!": [
+  "book_w_282.mp3",
+  0,
+  1.64
+ ],
+ "¡Agarra el farol!": [
+  "book_w_281.mp3",
+  0,
+  1.34
+ ],
+ "¡Agarra la campana!": [
+  "book_w_286.mp3",
+  0,
+  1.35
+ ],
+ "¡Agarra la planta!": [
+  "book_w_285.mp3",
+  0,
+  1.09
+ ],
+ "¡Agarra la silla!": [
+  "book_w_284.mp3",
+  0,
+  1.16
+ ],
+ "¡Sigue al burro!": [
+  "book_w_289.mp3",
+  0,
+  1.05
+ ],
+ "¡Sigue al gato!": [
+  "book_w_288.mp3",
+  0,
+  0.97
+ ],
+ "¡Sigue al perro!": [
+  "book_w_287.mp3",
+  0,
+  0.97
+ ],
+ "¡Ay! ¡Eso no!": [
+  "book_w_290.mp3",
+  0,
+  1.25
+ ],
+ "¡Coge por el centro!": [
+  "book_w_291.mp3",
+  0,
+  1.24
  ]
 }

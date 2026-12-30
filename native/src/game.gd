@@ -70,6 +70,7 @@ var city=preload("res://src/city.gd").new(self)
 var relay=preload("res://src/relay.gd").new(self)
 var hunt=preload("res://src/hunt.gd").new(self)
 var coast=preload("res://src/coast.gd").new(self)
+var chase=preload("res://src/chase.gd").new(self)
 var farol=preload("res://src/farol.gd").new(self)
 var brisa=preload("res://src/brisa.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
@@ -134,6 +135,7 @@ func _ready():
 	content=Content.new()
 	profile=Profile.new(content,test_mode)
 	coast.rows=content.read_json("coast",[])
+	chase.load_data()
 	if content.errors.size()>0 or content.world.is_empty():
 		push_error("Missing content: "+str(content.errors))
 		get_tree().quit(1)
@@ -230,6 +232,9 @@ func _physics_process(delta):
 	if content==null or view==null: return
 	if mode=="relay":
 		if not focus_paused:relay.tick(delta,Input.get_axis("hz_left","hz_right"))
+		return
+	if mode=="chase":
+		if not focus_paused:chase.tick(delta)
 		return
 	if mode=="farol":
 		if not focus_paused:farol.tick(delta)
@@ -333,7 +338,7 @@ func _process(delta):
 				direction=("hz_right" if stick.x>0 else "hz_left") if absf(stick.x)>absf(stick.y) else ("hz_down" if stick.y>0 else "hz_up")
 				break
 		stick_repeat=maxf(0,stick_repeat-delta)
-		if direction!="" and (direction!=stick_last or (mode!="farol" and stick_repeat<=0)):
+		if direction!="" and (direction!=stick_last or (mode!="farol" and not (mode=="chase" and chase.phase=="run") and stick_repeat<=0)):
 			handle(direction);stick_repeat=.35 if direction!=stick_last else .16
 		stick_last=direction
 	else:stick_last="";stick_repeat=0
@@ -375,6 +380,7 @@ func update_neighbors(delta: float):
 
 func _notification(what):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and profile!=null and not test_mode:
+		if mode=="chase" and chase.phase=="run":chase.paused=true
 		focus_paused=true;checkpoint()
 		if voice:voice.stream_paused=true
 		if music:music.stream_paused=true
@@ -438,6 +444,7 @@ func handle(a: String):
 		else:relay.action(a)
 		return
 	if mode=="coast":coast.action(a);return
+	if mode=="chase":chase.action(a);return
 	if mode=="farol":farol.action(a);return
 	if mode=="voices":voices.action(a);return
 	if mode=="radio":
@@ -477,7 +484,7 @@ func handle(a: String):
 			elif a=="hz_a":
 				if selected==0:
 					close_overlay();motion_grace=.3
-					if profile.d.chapter==0 and not profile.d.air.intro:coast.open(true)
+					if profile.d.chapter==0 and not profile.d.air.intro:chase.open(true)
 				elif selected==1:open_settings()
 				else:checkpoint();get_tree().quit()
 		"map":
@@ -551,7 +558,7 @@ func handle(a: String):
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
 		"journal":
-			if a=="hz_prev":coast.open()
+			if a=="hz_prev":chase.open()
 			elif a=="hz_next":farol.begin(true)
 			elif a=="hz_x" and profile.d.chapter==9:festival.open()
 			elif a in ["hz_b","hz_y"]: close_overlay()
@@ -1409,12 +1416,12 @@ func play_music(name: String,force=false):
 	var stream=AudioStreamMP3.load_from_file("res://assets/audio/music_"+name+".mp3")
 	if stream:
 		music.stream=stream;music_name=name;music.play();if_music_volume()
+var sound_cache={}
 func sound(name: String):
 	if fx==null or test_mode or DisplayServer.get_name()=="headless":return
 	var p="res://assets/audio/music_"+name+".mp3"
-	if FileAccess.file_exists(p):
-		var stream=AudioStreamMP3.load_from_file(p)
-		if stream:fx.stream=stream;fx.play()
+	if not sound_cache.has(p):sound_cache[p]=AudioStreamMP3.load_from_file(p) if FileAccess.file_exists(p) else null
+	if sound_cache[p]:fx.stream=sound_cache[p];fx.play()
 func pulse(weak: float,strong: float,duration: float):
 	if test_mode or not profile.d.settings.get("rumble",true) or gamepad_id<0 or not Input.get_connected_joypads().has(gamepad_id):return
 	Input.start_joy_vibration(gamepad_id,weak,strong,duration)

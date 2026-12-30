@@ -693,6 +693,8 @@ func run(game):
 	await load("res://tests/storm_test.gd").new().run(self)
 	print("TEST: city rumors, adaptive combat, weapons and returning rival")
 	await load("res://tests/city_test.gd").new().run(self)
+	print("TEST: La Sombra chase, thirty streets, eight family nights and real-day returns")
+	load("res://tests/chase_test.gd").new().run(self)
 	print("TEST: Radio Bahía, thirty topics, sixty situations, safeguards and placement")
 	await load("res://tests/coast_test.gd").new().run(self)
 	print("TEST: seven shadow hunts and guardian transfer")

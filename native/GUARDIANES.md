@@ -4,6 +4,15 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## La Sombra (chase)
+
+A new game opens on a street chase. La Sombra stole the lantern and the street ahead is dark. Andrés and Emily can see what you can’t, so they shout. “¡A la izquierda!” means go left. Move before the carts appear and you gain on her. New shouts come with English, then Spanish alone, then only the voice. LB repeats and Y brings the meaning back.
+
+Neighbors and family call out questions while you run. The road stays clear while they talk. Pick the lane with your answer. A miss costs a little ground and the question comes back without a hint. The answer lights up after a second miss.
+
+Emily does exactly what you tell her, right or wrong. If you are close enough at the end, listen for where La Sombra went, get to that lane and press X before you can see her. Two tackles win, and you get three tries.
+
+Thirty chases follow the Radio Bahía topics. Eight family nights cover the door, the questions, the table, coffee, asking people to slow down, helping, a party and saying goodbye. Lines you know come back after about one, three, seven and twenty one real days. Losing a chase takes nothing away. Press X on the chase card to write instead, or Y then LT outdoors for another chase.
 ## Brisa
 
 Choose a lead with Emily and finish or skip the practice jumps. When the street opens, LB (Q) catches the wind. Listen for the **last word** of Emily’s recorded practice call, then tap left for izquierda or right for derecha. The words about blocks belong to the example. The wind carries you along the actual street until the next turn. Let go between turns. LB repeats, Y explains, and B returns to walking. A mistake lets you try again safely. A moving neighbor can change the route or a different ambush can interrupt you. After fleeing, move away and return.
@@ -14,7 +23,7 @@ The ride exercises recognition, with an example and help available. It gives no 
 
 ## Aguacero
 
-On the title screen press Y or Tab to watch a simulated controller run of the final rescue. Watch for the wrong deadline and how the player recovers by asking “¿A qué hora?” Press A to pause or B to exit. The replay uses fixed positions and word order.
+On the title screen press Y or Tab to watch a recorded run of the final rescue. Watch for the wrong deadline and how the player recovers by asking “¿A qué hora?” Press A to pause or B to exit. The replay uses fixed positions and word order.
 
 After the first catch, borrow an umbrella from Andrés. It buys you another 0.9 seconds. Then use usted with Doña Rosa to borrow a flashlight that reveals your post. The lender changes the deal each time. Confirm the new deadline or ask for the exact hour. Type your own words and press Enter, or press A once to reveal words, A to add, X to undo and RT to send. Y or F1 shows a model. Optional Spanish system speech supplies these new lines when enabled and available. Advanced listeners can reveal a hidden transcript with X or F3. Text is always available without audio.
 
@@ -28,7 +37,7 @@ Press Y during the witness conversations, Baye’s call or the invitation to lea
 
 ## Dos luces
 
-Press Y or Tab on the title screen to watch the assisted finale playtest. A pauses or resumes and B leaves. This is a replay of a simulated beginner using help in rounds two and three. The game replays the recorded inputs at 60 physics ticks per second in a fixed layout. Campaign lanes and word banks shuffle. Watch mode gives no rewards and never saves.
+Press Y or Tab on the title screen to watch the finale played with help. A pauses or resumes and B leaves. The replay shows a beginner using help in rounds two and three. The game replays the recorded inputs at 60 physics ticks per second in a fixed layout. Campaign lanes and word banks shuffle. Watch mode gives no rewards and never saves.
 
 The main story now shows your step out of nine. Start with Emily, follow the tracks, listen for the plaza attack and cross the rooftops. Look for the wind clues, interview the witnesses, explain what happened and face the guardian. Return to Emily to make your promise and save the lanterns. R3 starts an optional hunt.
 
@@ -36,7 +45,7 @@ In the final rescue, direct Emily, describe where her lantern was and where it i
 
 The game recognizes a limited set of written phrases and accepts controller help to the end. This tests coordination and supported language use. It does not assess pronunciation or certify fluency.
 
-## La Sombra
+## La Sombra (hunts)
 
 Click the right stick (V) outdoors during free exploration. Walk to a marked object and click again. Click away from both objects to hide the trail. The left stick button (F) switches skills. LB (Q) toggles the translation and repeats the clue when Spanish system speech is enabled and available.
 
@@ -46,7 +55,7 @@ Worden’s articles, location, negatives and commands lead into Libro Libre chap
 
 ## Radio Bahía
 
-Start the story or press Y then LT while exploring. Tune left or right to pick a skill. Up and down jump five. A shows a worked example. X goes straight to the call. On a controller, highlight a word to see its meaning, add it with A, undo with X and send with RT. You can also type and press Enter. Use Y for help or LB to hear the line again when audio is available.
+Press Y then LT while exploring, then X on the chase card. Tune left or right to pick a skill. Up and down jump five. A shows a worked example. X goes straight to the call. On a controller, highlight a word to see its meaning, add it with A, undo with X and send with RT. You can also type and press Enter. Use Y for help or LB to hear the line again when audio is available.
 
 Ask Andrés how he is with “¿Y tú?” Come back on a later game day and try the same idea with Doña Rosa. Each new call you resolve gives you one extra dash. Tap RB again while moving. Only one charge fits at a time.
 
@@ -109,7 +118,7 @@ Press X on the title screen for three practice rounds. Press RT on the first tur
 
 | Cue | Action |
 | --- | --- |
-| ¡Al lado! | Move across the charge and press B just before impact. |
+| ¡A un lado! | Move across the charge and press B just before impact. |
 | ¡Salta con B! | Dodge as the ring fills. Stay near the edge for a counter. |
 | ¡Espera! | Wait for the feint to lock, then dodge toward the guardian on “¡Hacia mí!” |
 
@@ -131,7 +140,7 @@ LB repeats the active order. After you have understood an ingredient or quantity
 
 ## Verification
 
-Run `bash audit.sh` in the assembled folder for controller, campaign, exploration, combat and dialogue checks. Run `bash audit.sh --family` for the shorter call suite. On a Deck, also test subtitle legibility, audio, controller timing, frame pacing and suspend followed by resume. A Codex project agent named horizonte_auditor is available for independent reviews.
+Run `bash audit.sh` in the assembled folder for controller, campaign, exploration, combat and dialogue checks. Run `bash audit.sh --family` for the shorter call suite. On a Deck, also test subtitle legibility, audio, controller timing, frame pacing and suspend followed by resume.
 
 Progress is stored in guardianes.json beside camino_barrio.json. First launch imports compatible progress and leaves the earlier file alone.
 

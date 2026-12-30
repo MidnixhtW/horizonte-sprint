@@ -1,97 +1,177 @@
-# Horizonte Sprint — Horizonte Dorado
-## Native Linux / Steam Deck playtest build
+# Guardianes
 
-Horizonte Dorado upgrades Memoria Viva with 117 additional adaptive language concepts (205 total), 117 controller-only sentence-construction prompts, 195 curated English-to-Spanish substitutions, and four physical expeditions with twelve real landmark clues and collectible passport medals. Three guardian encounters gain optional daily veteran rematches with defensive behavior that reacts to previous player actions. All prior native campaign, shops, farm, companion care, recorded phrase cards and side quests remain. The original HTML and earlier native editions are unchanged.
+## Run the latest source on Steam Deck
 
-This is a standalone Godot project, **not a browser wrapper**. The included Linux x86-64 Godot 4.8 distribution runs the project directly.
+The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
-## Play on Steam Deck
+## La Sombra (chase)
 
-1. Switch to Desktop Mode. Extract the **whole ZIP** into a writable folder, for example `~/Games/HorizonteSprintHorizons`. Do not launch it within the ZIP.
-2. In Dolphin, open the extracted project folder. Right-click `launch.sh` > Properties > Permissions and mark it executable if the extractor did not preserve permissions. Also check `runtime/godot`. You can instead open a terminal in the folder:
-   ```sh
-   chmod +x launch.sh launch-windowed.sh AppRun test.sh runtime/godot
-   ./launch.sh
-   ```
-3. Open Steam in Desktop Mode. Use Add a Non-Steam Game and browse to the extracted `launch.sh`. The start-in directory should be the project folder. Select a **Gamepad** controller layout; do not force Proton because this is a Linux-native project runner.
-4. Return to Gaming Mode. The default resolution is 1280×800. In Settings, select 40 or 60 FPS, English assistance, voice, music, vibration or reduced-motion mode. A custom Steam artwork image is included at `assets/scene/title.png` for your shortcut library.
-5. Optional: run `./install-desktop-entry.sh` once to add a desktop application entry. It only creates a shortcut in your user's application directory; it does not modify Steam databases. If you move the folder, rerun that script.
+A new game opens on a street chase. La Sombra stole the lantern and the street ahead is dark. Andrés and Emily can see what you can’t, so they shout. “¡A la izquierda!” means go left. Move before the carts appear and you gain on her. New shouts come with English, then Spanish alone, then only the voice. LB repeats and Y brings the meaning back.
 
-If fullscreen fails, use `./launch-windowed.sh` from Desktop Mode. The terminal can show diagnostic errors. Windows and macOS users should open `project.godot` in a compatible Godot 4.8 installation: the included executable is Linux-only.
+Neighbors and family call out questions while you run. The road stays clear while they talk. Pick the lane with your answer. A miss costs a little ground and the question comes back without a hint. The answer lights up after a second miss.
 
-## Controls
+Emily does exactly what you tell her, right or wrong. If you are close enough at the end, listen for where La Sombra went, get to that lane and press X before you can see her. Two tackles win, and you get three tries.
 
-| Steam Deck | Keyboard | Action |
-|---|---|---|
-| Left stick / D-pad | WASD / arrows | Walk, move selection |
-| A | E, Enter, Space | Interact, confirm, attack |
-| B | Esc / Backspace | Back, undo a tray ingredient, leave a room, dodge |
-| X | X | Toggle route; concentrate in combat |
-| Y | Y / Tab | Journal, English hint, or parley in combat |
-| LB | Q | Replay matching recorded Spanish |
-| RB | Shift | Sprint |
-| LT / RT | Z / C | Map / contracts in the world; shop category; LT combat hint |
-| Start | F1 | Settings |
+Thirty chases follow the Radio Bahía topics. Eight family nights cover the door, the questions, the table, coffee, asking people to slow down, helping, a party and saying goodbye. Lines you know come back after about one, three, seven and twenty one real days. Losing a chase takes nothing away. Press X on the chase card to write instead, or Y then LT outdoors for another chase.
+## Brisa
 
-## Playing the game
+Choose a lead with Emily and finish or skip the practice jumps. When the street opens, LB (Q) catches the wind. Listen for the **last word** of Emily’s recorded practice call, then tap left for izquierda or right for derecha. The words about blocks belong to the example. The wind carries you along the actual street until the next turn. Let go between turns. LB repeats, Y explains, and B returns to walking. A mistake lets you try again safely. A moving neighbor can change the route or a different ambush can interrupt you. After fleeing, move away and return.
 
-- Start with Emily. The original nine-chapter Lantern Night campaign remains playable. NPCs with a gold ! offer available additional side contracts. Follow the Spanish clue to an actual landmark; locate the requested item and return to the giver. The Encargos screen offers an optional English clue and route.
-- El Huerto opens after the second story chapter is completed; El Sendero after the fifth; La Costa after the finale. Map colors and gate signs show the locked districts. Eleven additional one-time errands and twelve discoverable landmarks are distributed across the four districts.
-- The three additional guardians have distinct health, damage, respect thresholds and sequence patterns. Read the Spanish intentions before choosing strike, dodge, concentration or parley. Build energy and combos; higher guardian and speaker skills affect the fight. A defeated player can retry or leave.
-- Use your journal for skill upgrades, shopping, daily companion care, review, map, memories and settings. XP grants one initial point plus one per 100 XP, to a total of 12 spendable points. Skill ranks cap at four.
-- The farm is in El Huerto. Plant maize, tomato or cilantro for five pesos. A new seed is watered once on planting; return another day to water a second time and harvest on a later day. Sell surplus crops or cook maize and tomato for a temporary battle-health bonus. Home/garden and purchased gear increase yields or bonuses.
-- A daily greeting can increase an NPC's relationship rank; deeper friendships unlock friendlier greetings and occasional gifts. Daily companion care increases pet affinity, which improves the currently equipped animal's existing bonus at rank five.
-- Time advances during active exploration, stops in overlays and while paused, and rolls over at midnight. Resting begins a new day. Rain occurs on recurring deterministic days. Reduced motion disables rain streak animation and camera smoothing; music setting also controls the rain ambience.
-- **Adaptive memory:** 205 related language concepts connect narrative decisions, café and material orders, optional conversations, physical errands, guardian combat, care, home activities and the journal. A missed interpretation becomes due after two more answered opportunities, a short elapsed delay or a new game day. Independent successes expand spacing through five levels; higher consolidation requires varied examples and different contexts. Seeing an English hint or retrying the same task never counts as independent recall. Opening menus never advances the schedule. Review cards retain their phrase-level scheduling as well.
-- **Progressive immersion:** 195 curated English-to-Spanish substitutions activate according to independent concept recall; familiar phrases appear in Spanish within English support captions, while unfamiliar phrases remain English. Controller action labels transition as the story advances. The English assistance setting or Y/LT hint gives full English. The adaptive immersion toggle lets you disable phrase substitution and automatic first-encounter scaffolding.
-- **Every NPC:** All 17 NPCs use their character roles, current relationship, story needs and weak/due language to select from 205 adaptive conversation prompts, while keeping their original service and story functions. Conversations are authored, offline and rule-based, not a generative AI chatbot. Some new prompts lack matching recordings; LB replays lines with recorded audio.
-- **Repeatable practice:** nine recurring physical errands become available after chapter 2 at unlocked landmarks (maximum three per day). Café and market jobs recur after their story chapters. Dedicated practice is optional, not a prerequisite for advancing the story.
-- The journal shows acquired concepts, due recall, concepts independently recalled in different gameplay contexts and consolidated concepts. These are learning indicators, not a formal fluency score.
+The first radio greeting now starts with the caller. Press A to hear a reply. Then A builds a reply and RB (Shift) lets you practice aloud without a word tray. Press A to compare. No microphone, score, dash or written credit for speaking practice. X on the reply tunes the next call. A later visit with Doña Rosa uses usted. Emily reuses “¿Y tú?” when you choose a trail.
 
-## Horizonte Dorado additions
+The ride exercises recognition, with an example and help available. It gives no independent writing or speaking credit. You can still explore freely. Routes, turns and speech practice never replace the normal fight, save rewards or story checks.
 
-- **Expediciones** (Journal → Expeditions): four geographically gated routes. Start one, read its clue, walk to the indicated landmark and examine it with A. At each stop, construct the Spanish sentence with the controller. Each completed three-stop expedition earns a permanent passport medal, experience and pesos. RT brings back the clue while a route is active; an optional English clue and route marker are available. Repeatable the following day; the first completion pays a larger clean-response bonus. Expeditions and regular contracts cannot run simultaneously, and progress—including current landmark, hint use and recall tickets—is saved.
-- **Construir frases** (Journal → Speak in sentences): select shuffled phrase tiles with D-pad/left stick, add with A, undo with B, submit with X, display the reference with Y. If B is pressed while no tiles are selected, the player returns to the world. Exact authored tile order is checked; this is structured sentence production, not general free-form conversational AI. The same concepts occur in role-specific NPC conversation. Due concepts learned through recognition may return as construction tasks. Incorrect attempts and displayed references are not treated as independent mastery.
-- **Guardian veteran rematches**: return to a previously defeated guardian to challenge a tougher opponent. The enemy can change defensive intentions based on prior action counts, while every actual intent remains telegraphed. Rank increases after repeat wins, capped at three; the new reward is once per guardian per game day. The original story and side-boss completion record stay intact.
-- The expedition screen includes an original panoramic illustration of the four biomes. Controller footer spacing adjusts to text length. The phrase substitution engine caches its compiled phrase matcher per learning state; repeated recorded lines reuse the most recently loaded audio stream.
-- Optional **system Spanish speech** (Settings): recordings remain the preferred source, with a system-provided Spanish text-to-speech voice as an opt-in fallback for unrecorded lines if SteamOS/Linux has a compatible voice installed. This is not custom recorded voice acting and the package does not install or download a system voice; availability and quality depend on the device. Most new curriculum prompts are text-only without that optional voice.
+## Aguacero
 
+On the title screen press Y or Tab to watch a recorded run of the final rescue. Watch for the wrong deadline and how the player recovers by asking “¿A qué hora?” Press A to pause or B to exit. The replay uses fixed positions and word order.
 
-## Fixes in this copy
+After the first catch, borrow an umbrella from Andrés. It buys you another 0.9 seconds. Then use usted with Doña Rosa to borrow a flashlight that reveals your post. The lender changes the deal each time. Confirm the new deadline or ask for the exact hour. Type your own words and press Enter, or press A once to reveal words, A to add, X to undo and RT to send. Y or F1 shows a model. Optional Spanish system speech supplies these new lines when enabled and available. Advanced listeners can reveal a hidden transcript with X or F3. Text is always available without audio.
 
-- **The family calls.** Journal → Llamar a la familia: señorita Rina, Tía Tachi, Baye, Tari and Fredo, fifteen short talks with recorded voices, one a day with each person. None of them stands on the map.
-- **Baye's part of chapter 6 is a phone call.** Talk to Andrés and Abuela Carmen on the map, then call Baye from the journal.
-- **Fights can be paused and left** with Start. Leaving costs nothing.
-- **Start over:** Settings → Empezar de nuevo. It asks first, keeps your settings and leaves a copy of the old game next to the save (`camino_barrio_anterior.json`).
-- B in Settings returns to the title when you came from there. Leaving a café or market order asks for a second press.
-- Wrong answers in conversations are now sensible sentences that do not fit. Review answers are in Spanish.
-- Story, quest, expedition, market and fight lines have recordings. Most of the everyday conversation prompts are still text only.
-- Wording changed to Cartagena usage (derecho, tazón, vueltas, canasta, letrero).
+After finishing, open the journal with Y, press X for the festival, then RT or C for another storm. Lenders alternate and deadlines change. Catch the light, retell the deal to a partner and ask them to change one fact. X reveals an example after the catch. This practice gives no extra story credit.
 
-## Save compatibility
+The journal counts a completed deal once. Opening the word tray, seeing a model or receiving a correction marks it supported, including after reload. A typed response without these aids still uses constrained phrase recognition. No microphone, pronunciation score or fluency assessment is involved.
 
-The new edition uses its own Godot data directory (`HorizonteSprintHorizons`, normally `~/.local/share/HorizonteSprintHorizons` on Linux) and never writes into the original HTML or the prior edition's save directory. On first launch it attempts to copy a valid Memoria Viva JSON save from `HorizonteSprintMemoria`, falling back to `HorizonteSprintV2` and `HorizonteSprintNative`. The new save directory is independent. Old phrase familiarity is conservatively migrated without awarding unproven cross-context mastery. The game creates verified temporary JSON saves, atomically replaces the main save, and preserves a valid previous backup. Cafe and market jobs can resume; other interiors and overlays restore a safe exterior.
+## Pistas
 
-To import a compatible legacy browser export, first back up the new edition's save. The import supports core funds, XP, chapter/day, witness clues and shop fields, not the entire legacy game curriculum or subsystem state.
-```sh
-./launch.sh -- --import-save "/absolute/path/to/legacy-save.json"
-```
+Press Y during the witness conversations, Baye’s call or the invitation to leave town. Move through the answers to see what each one means. Using help counts as supported practice. In battle, LT shows how to respond to the current threat. When you hear “escudo”, press X to focus while the shield is up.
 
-## Optional AppImage export
+## Dos luces
 
-The package includes an executable AppRun, desktop metadata, icon and offline `build-appimage.sh` packager. To actually create an AppImage, supply a working x86-64 appimagetool on the machine where you build:
-```sh
-chmod +x build-appimage.sh AppRun
-APPIMAGETOOL=/path/to/appimagetool ./build-appimage.sh
-```
-The script refuses to pretend an AppImage exists if the required tool is missing. The available environment did not include appimagetool or Godot export templates. This release is the working native Linux project-runner ZIP, with an AppImage build path, **not a prebuilt AppImage or a standalone Godot template export**.
+Press Y or Tab on the title screen to watch the finale played with help. A pauses or resumes and B leaves. The replay shows a beginner using help in rounds two and three. The game replays the recorded inputs at 60 physics ticks per second in a fixed layout. Campaign lanes and word banks shuffle. Watch mode gives no rewards and never saves.
 
-## Verification and limitations
+The main story now shows your step out of nine. Start with Emily, follow the tracks, listen for the plaza attack and cross the rooftops. Look for the wind clues, interview the witnesses, explain what happened and face the guardian. Return to Emily to make your promise and save the lanterns. R3 starts an optional hunt.
 
-Run `./test.sh` to replay the automated native engine tests. TEST-RESULTS.txt records the exact regression result. Checks cover scripted campaign traversal, both original battle outcomes, all eleven physical errand paths, the three district thresholds, new encounters, shop purchases and upgrades, skill points and caps, farm watering/harvest/sale/cooking, companion care, scheduling and all 50 phrase/voice references, atlas regions, audio loading, migrated and corrupted-save recovery, data validation controller action mappings, actual synthetic joypad button/trigger routing, spaced cross-context recall, English fallback, all NPC roles, phrase substitutions, repeatable quests and recall-ticket persistence, all 117 authored construction puzzles, four full physical expeditions, twelve reachable landmarks, daily guardian rematches and the new artwork decode. The checks include many asset-reference assertions, not thousands of separately playtested features.
+In the final rescue, direct Emily, describe where her lantern was and where it is now, then coordinate both positions in one reply. A adds a word, X undoes it, RT sends and Y gives help. Keyboard players can type and press Enter or use arrows and Tab. F1 gives help. Move to your own post and press X when the ring turns green. After a timeout the green ring waits for you. Leave with B and speak to Emily to resume the current round. Each cleared pair of lights saves your place. The festival reward is paid only once.
 
-The edition retains the original title illustration, generated rain ambience, upgraded typography and day-night/weather rendering from the prior native version. Most in-world sprites and interior art are the original user-supplied artwork; several newly written narrative lines are text-only because there is no matching original recording. The entire HTML curriculum and all of its systems have not been ported. All original extracted audio and art remain included.
+The game recognizes a limited set of written phrases and accepts controller help to the end. This tests coordination and supported language use. It does not assess pronunciation or certify fluency.
 
-**Graphical validation:** twelve actual 1280×800 screens were rendered through Godot's OpenGL compatibility renderer using Mesa llvmpipe, inspected, and captured. The screenshots in `preview/` are from the running game, not concept mockups. **Actual Steam Deck hardware, GPU frame pacing, battery draw, audio playback through speakers, sleep/wake and Steam Input/Gaming Mode behavior could not be tested here.** The test machine also lacked a system speech-dispatcher library; optional Spanish OS speech could not be exercised. Scripted and software-rendered checks are not a substitute for physical-device or independent human fun testing. Use the included hardware test checklist to validate on-device. No Steam certification or commercial-release guarantee is implied.
+## La Sombra (hunts)
 
-Godot and its dependencies are licensed separately; see runtime/THIRD-PARTY-NOTICES.txt. Included Inter and Fraunces fonts have their respective OFL notices in assets/fonts. The art and recorded audio from your supplied project remain your existing content. Review rights for commercial distribution.
+Click the right stick (V) outdoors during free exploration. Walk to a marked object and click again. Click away from both objects to hide the trail. The left stick button (F) switches skills. LB (Q) toggles the translation and repeats the clue when Spanish system speech is enabled and available.
+
+The first shelter has bilingual labels. The next changes the objects and removes those labels. Move and press A to shelter. Y restores help. There is no clock on these two clues. A successful escape gives you a counterattack or a chance to negotiate. Dodge with B, counter with X or talk with Y during an opening. Win once per skill for an extra dash. Y after victory starts another hunt.
+
+Worden’s articles, location, negatives and commands lead into Libro Libre chapters 8 to 10. You distinguish a habit from a single event, find what remains after a search and follow a request with the subjunctive. Guardian storms reuse the last new skill you cleared. After victory, try to describe the last clue in Spanish before pressing X to compare, following Wilson’s recall practice. Speech is ungraded. Hunt wins record gameplay progress only.
+
+## Radio Bahía
+
+Press Y then LT while exploring, then X on the chase card. Tune left or right to pick a skill. Up and down jump five. A shows a worked example. X goes straight to the call. On a controller, highlight a word to see its meaning, add it with A, undo with X and send with RT. You can also type and press Enter. Use Y for help or LB to hear the line again when audio is available.
+
+Ask Andrés how he is with “¿Y tú?” Come back on a later game day and try the same idea with Doña Rosa. Each new call you resolve gives you one extra dash. Tap RB again while moving. Only one charge fits at a time.
+
+The 30 topics follow Bill Worden’s Learning Spanish. Each has an original Cartagena exchange and a second situation. Libro Libre informs the practical goals and Teach Yourself Spanish informs the recall practice.
+
+* 1 to 5 cover greetings, people, objects, actions and counts.
+* 6 to 10 cover location, movement, time and things you have.
+* 11 to 15 cover asking questions, knowing people and describing events in progress.
+* 16 to 20 cover pointing things out, saying no and passing things to people.
+* 21 to 26 cover routines, elapsed time, instructions and comparisons.
+* 27 to 30 cover recounting events and continuing practice beyond the course.
+
+The game records guided and unaided written replies separately. It checks a limited set of phrases. A correct spoken answer outside the game may use different words. Try the exchange with a person and ask a follow-up you have never rehearsed.
+
+## Chispa
+
+On a new game, talk to Emily. Listen to "Voy a buscar el farol" (I’m going to look for the lantern). Say your own plan by changing what you’re looking for. Choose a trail and press A. With adaptive immersion on, Emily shows you how to follow two recorded directions. Jump with left or right. There is no countdown. LB repeats, Y shows you what the words mean and B skips the run. On any save, open the journal with Y outdoors and press RT to play again. Catch both solo jumps without help on the first try to earn a lantern that absorbs one hit per ambush.
+
+### Teaching sequence
+
+| Situation | Model and practice | Later use |
+| --- | --- | --- |
+| Missing lantern | Hear voy a buscar, then pick a trail. Voy a + an action expresses a plan. | Use voy a hablar to volunteer to speak. |
+| Rooftops | Follow Emily. Derecho here means straight ahead. A la derecha means to the right. | Track the real echo, then use the direction beside a new landmark. |
+| Plaza and workshop | Combine left or right with arriba or abajo. Learn del as de + el. | Locate windblown evidence relative to the mural, chest and fountain. |
+| Witnesses | Change ¿Dónde está la carta? into ¿Dónde estaba Camilo? Ask for repetition when needed. | Tell the priest what happened and what Camilo was doing at the time. |
+| Festival | Hear a meeting time with nos vemos. | Confirm a meeting place that depends on the plan you chose. |
+
+Use LT or F3 to hear a worked example while writing. Highlight a word to see its meaning. Examples and the word bank count as support. The game cannot tell whether a spoken answer is correct. The lantern is a combat perk, not an assessment.
+
+This sequence draws on the Instituto Cervantes [functions](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm) and [general notions](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/08_nociones_generales_inventario_a1-a2.htm) inventories for A1 and A2. It uses the [Council of Europe beginner descriptors](https://rm.coe.int/1680697fca) and the [IES guide to worked examples and retrieval](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf). These are design references. Progress through this campaign does not certify a CEFR level.
+
+## La Mantarraya
+
+In a Vendaval campaign, ask Abuela Carmen about the crash and explain what happened to Padre Juan. Every unfinished campaign now closes with a conversation with Emily. Tell her your plan, then agree where to meet. Completed campaigns keep their ending.
+
+Use the D-pad and A to build a reply one word at a time. Press X to undo, RT to send, LB to repeat the question or hear a recorded model, Y for help or B to leave. You can also type directly and press Enter. Arrow keys and Tab select and insert words. F1 gives help and F2 repeats the prompt with optional system speech. Ask “¿Puedes repetir?” to get simpler guidance. After three misses the character offers an example. The offline matcher understands a limited range of phrasings. The journal counts guided and unaided replies separately. It does not assess speech. Drafts stay out of the save file.
+
+Before a live duel, use X to switch between a quick saber and a slower spear. Strike from the tip of the spear or counter after a dodge for extra damage. Clean wins raise the next fight’s pace. Losses ease it. Spanish support follows your conversations separately.
+
+After the festival, stand beside Emily, Andrés or Camilo to hear where sparks appeared. Check the indicated side of the landmark. La Mantarraya attacks twice before leaving an opening. Your promise determines an ally bonus. At dusk look for lanterns at the fountain or mural. After a victory the rival returns on another game day with new defenses against your last strategy.
+
+## Vendaval
+
+Start a fresh campaign and talk to Emily. Follow one of her leads or discover another hidden den on your own. Defeat its guardian and challenge El Blindado. Your first rooftop crossing grants a lasting combat advantage. Brisa speeds up your next dodge and Fuego strengthens counters. The café and market jobs are optional. Saves already past the invitation keep their original story route.
+
+Follow the Spanish clues to search around landmarks. Stand in a circle and press A to investigate. RT gives a hint. Compare witness accounts before you defend Camilo. Choose which guardian to face on the way to Andrés.
+
+During a storm, move into cover and press A to take shelter. “Evita la ventana” means “avoid the window.” LB repeats the warning and Y shows a hint. For unlimited time to understand each warning, choose B on the guardian ready screen. Both modes use the same shelters.
+
+## El Blindado
+
+Walk down and right from the starting point to the armadillo in the plaza. Press A to enter and A to fight. Hold the named ring until the line turns red. Dodge sideways with B or parry with X just before contact. Three successful charges open two rooftop crossings. Press A at the green arrows. Tap RB again after a burst to chain a second one outdoors.
+
+The first clue has help in immersion mode. Later, find the correct ring relative to the café or market. Their positions can swap between fights. LB repeats the clue with optional Spanish system speech and adds two seconds once per clue. Y shows the target. Start pauses. On victory, tell someone how you won before pressing X for an example based on the last attack. The game measures your time and leaves the spoken answer to you.
+
+## Try a duel
+
+Press X on the title screen for three practice rounds. Press RT on the first turn of a campaign encounter for the same combat with story rewards. Start pauses. The gold meter turns green at the counter window.
+
+| Cue | Action |
+| --- | --- |
+| ¡A un lado! | Move across the charge and press B just before impact. |
+| ¡Salta con B! | Dodge as the ring fills. Stay near the edge for a counter. |
+| ¡Espera! | Wait for the feint to lock, then dodge toward the guardian on “¡Hacia mí!” |
+
+A safe dodge gives you an opening. A perfect dodge strengthens your next hit or earns extra respect. Choose A or X to attack, or Y to negotiate up close. The first successful action commits you to that choice until the next opening. Two perk choices carry through a practice run. Expedition medals give those abilities in the campaign.
+
+## Learn through the neighborhood
+
+Use RB while moving for a burst. Hold it to run. Open the journal with Y and pick Expediciones. Travel directions follow the LT map. At a landmark the circles follow the screen. Stand on a circle and press A. The route prompt lets you choose whether to use help.
+
+In Llamar a la familia, press A for the regular call or X to try speaking before seeing replies. With immersion on, the first meeting includes English. Complete a call without assistance and later speaking runs can start with only the recording. LB repeats, X reveals Spanish, and Y gives English help. If audio is unavailable, the text stays visible. Each regular conversation includes an optional open question in speaking mode. Try your own answer, then press X for an example. The story witness uses the regular dialogue path.
+
+There is no microphone input. Only the selected responses count toward in-game comprehension. The game cannot assess pronunciation or certify proficiency. The extra questions are text with optional system speech.
+
+## El doble pedido
+
+At the café or market, press RT when at least two orders remain. RT switches trays, so you can collect ingredients for both customers in one trip. A picks up items. B removes the last item from the active tray. Deliver both together at the counter. The first attempt earns an extra eight pesos if both orders are correct, even with language help. A mistake keeps your work and points to a correction. “Falta una vela” means you need one more candle. “Sobra una vela” means you have one too many.
+
+LB repeats the active order. After you have understood an ingredient or quantity without help, a matching second order can start with recorded audio alone. X reveals the Spanish transcript and Y offers English. Help counts toward practice, separate from independent comprehension. Neither tray tests speaking ability. Both trays resume after saving. Finish the shift to collect your pay.
+
+## Verification
+
+Run `bash audit.sh` in the assembled folder for controller, campaign, exploration, combat and dialogue checks. Run `bash audit.sh --family` for the shorter call suite. On a Deck, also test subtitle legibility, audio, controller timing, frame pacing and suspend followed by resume.
+
+Progress is stored in guardianes.json beside camino_barrio.json. First launch imports compatible progress and leaves the earlier file alone.
+
+## Marea alta
+
+After beating El Blindado, return and press X on the ready screen. Each successful bait triggers a wave. Read the escape relative to the red ring. Cross horizontally, change rows on the same side, or go diagonally. A parry buys 0.55 seconds. B dashes. Stop inside a ring and press A to resolve early or wait there until the water reaches the top. A wrong guess costs a heart. Y marks safety and LB repeats the call with optional Spanish system speech. Three escapes win. This mode keeps its own best time.
+
+Design reference for the animated crest and foam was the [MIT licensed Godot water demo](https://github.com/emilje/godot-water-shader). The arena uses original 2D drawing code. No shader or assets were imported.
+
+## La última luz
+
+At the lantern festival, Emily remembers how the guardian encounter ended. Your reply also picks a permanent advantage for the optional final challenge. The first reply restores 6 HP between fights. The second adds 4 damage to a perfect counter or 1 extra respect if you talk after a perfect dodge.
+
+At the celebration, try answering Emily aloud before X shows an example. Y toggles English and LB repeats the story with optional system speech. B returns to the neighborhood. Open the journal with Y and press X to revisit the celebration. A completed save from an older version can choose a reply here without collecting the story reward again.
+
+Press A at the celebration to face all three guardians in shuffled order. You share one health bar across fights. Pick an upgrade after each of the first two wins. A loss restarts the challenge on retry. Talking and fighting both count. The ending reflects how many guardians joined the celebration. Only your best combat time is saved for the challenge. Your campaign health, money and XP stay intact.
+
+## Huellas del barrio
+
+Look for pairs of glowing tracks off the main roads. Follow them on foot or burst into a hideout. B backs out of a surprise encounter. Walk away and come back to try again. Hideouts stay quiet during shifts and active landmark searches.
+
+Move sideways. Dash through a wave with B as it reaches you, run out of a shadow, or slip between falling feathers. When three echoes appear, follow the Spanish call. Fire with X under the real one. X can stop a dash to take the shot. LB repeats the call with optional Spanish system speech. Y reveals the target. One shot per opening. Start pauses and Y leaves from pause.
+
+A cleared hideout hints at another. Return and press A to fight again or X on its welcome screen to ride to the next linked hideout once you have two. Finding them all gives faster outdoor bursts. Hideouts never spend campaign health or award repeat cash or experience.
+
+## Rescate a oscuras
+
+Open the journal with Y, select Llamar a la familia and press RT (C on keyboard). This rescue is available from the start even when a regular call is unavailable. Use A for solo or X to play with a partner on one device. Find a key, open a cage and reach shelter. Move with the stick or directional pad and search with A. Three misses cut the signal. Each new rescue shuffles the landmarks.
+
+In solo play, X rephrases a clue and Y supplies English. Generated clues use text with optional Spanish system speech. LB repeats them when system speech is available. Otherwise LB models asking for clarification and switches clues.
+
+With a partner, only the guide sees the gold destination. Describe it aloud in Spanish without naming it. Press A to hide the board and pass the device. The other player presses A to reveal their map. LB requests clarification and hands the map back. Try describing the same destination from another landmark. Swap roles after each find.
+
+Each successful search triggers a recorded question. Answer aloud first, then press X for an example based on this rescue. LB repeats, RT reveals the text and Y gives help. Turn off immersion and English to hear the question before reading it when audio is available. At the end retell the rescue from memory. Ask your partner to interrupt with an unexpected question. Voice is neither recorded nor graded. Rescue attempts leave rewards, daily calls and language scores unchanged.

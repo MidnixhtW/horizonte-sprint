@@ -114,7 +114,7 @@ func nearby(u):
 	var who=active.scenes[int(due(i))].who
 	u.box(Rect2(834,111,423,98),u.DEEP,u.GREEN,13)
 	u.centered("Radio Bahía   ·   "+NAMES[who],Rect2(840,117,411,38),20,u.GOLD)
-	u.centered(active.skill+"   ·   Y then LT",Rect2(840,153,411,43),18,u.LIGHT)
+	u.centered(active.skill+"   ·   Y, LT, then X",Rect2(840,153,411,43),18,u.LIGHT)
 
 func select_call(i):
 	index=posmod(i,30)
@@ -162,21 +162,32 @@ func start(helped):
 	if helped:assist()
 	listen(scene.line)
 
+const CALLED={"marsh":["doña rosa"],"bell":["abuela carmen","abuela"],"ruiz":["padre juan","padre"],"boone":["emily","mi amor","amor"],"rivera":["andres","mi llave"],"vega":["camilo","mi llave"]}
+# Forgive a missing ñ and the name of the person you are talking to.
+func plain(text):
+	return g.voices.clean(text).replace("ñ","n")
+
 func accept(text):
-	var s=g.voices.clean(text)
+	if match_reply(plain(text)):return true
+	for name in CALLED.get(scene.who,[]):
+		var bare=(" "+plain(text)+" ").replace(" "+plain(name)+" "," ").strip_edges()
+		if bare!=plain(text) and match_reply(bare):return true
+	return false
+
+func match_reply(s):
 	for opt in scene.answers:
-		var clean=g.voices.clean(opt)
+		var clean=plain(opt)
 		if index==0 and revisit and s.trim_prefix("buenas tardes ")==clean:return true
-		var prefixes=["","pues ","bueno ","listo ","claro ","hola ","buenas "]
+		var prefixes=["","pues ","bueno ","listo ","claro ","hola ","buenas ","buenas tardes ","sí "]
 		if scene.who in ["rivera","vega","boone"]:prefixes.append_array(["ajá ","oye "])
 		for prefix in prefixes:
-			if s==g.voices.clean(prefix)+(" " if prefix!="" else "")+clean or s==clean+" por favor":return true
+			if s==plain(prefix)+(" " if prefix!="" else "")+clean or s==clean+" por favor":return true
 	return false
 
 func submit():
 	if phase!="call" or accepted:return
 	var s=g.voices.clean(draft)
-	if s in ["otra vez","puedes repetir","puede repetir","no entiendo","mas despacio","repita por favor","como"]:
+	if s in ["otra vez","puedes repetir","puede repetir","no entiendo","mas despacio","repita por favor","como","puedes repetir por favor","puede repetir por favor","no entendi","no le entendi","no te entendi","mas despacio por favor"]:
 		assist();draft="";line="Claro. Listen again, then build your reply.";listen(scene.line);return
 	if draft.strip_edges()=="":return
 	if not accept(draft):
@@ -204,7 +215,7 @@ func submit():
 
 func leave():
 	g.close_overlay()
-	if from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y then LT to return to Radio Bahía.")
+	if from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y, LT, then X to return to Radio Bahía.")
 	elif g.profile.d.air.boost:g.announce("Impulso   ·   Tap RB again while moving to chain an extra dash.",4)
 
 func action(a):

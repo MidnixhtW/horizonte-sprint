@@ -26,7 +26,7 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"version":4,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
+	return {"version":4,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
@@ -44,6 +44,7 @@ func normalise(raw: Dictionary) -> Dictionary:
 			if (v is int or v is float) and v>=0 and v<7 and v==int(v) and not int(v) in hunt_ids:hunt_ids.append(int(v))
 	out.hunts=hunt_ids
 	out.air=preload("res://src/coast.gd").restore(out.air)
+	out.chase=preload("res://src/chase.gd").restore(out.chase)
 	for key in ["rain_text","rain_help","supported","written","rival_day","rival_wins"]:out[key]=clampi(int(out[key]),0,100000000)
 	out.pace=clampi(int(out.pace),-2,2)
 	out.asked_at=int(out.asked_at) if int(out.asked_at) in [5,6,8] else 0

@@ -20,7 +20,10 @@
           "todo bien gracias mi llave y tú",
           "muy bien y tú",
           "bien gracias cómo estás",
-          "todo bien y tú cómo vas"
+          "todo bien y tú cómo vas",
+          "estoy bien y tú",
+          "estoy muy bien gracias y tú",
+          "muy bien gracias cómo estás"
         ],
         "translation": "What’s up, buddy? All good?",
         "answer": "Todo bien, gracias."
@@ -39,7 +42,10 @@
           "buenas tardes bien gracias y usted",
           "todo bien gracias a Dios y usted",
           "bien gracias a Dios y usted",
-          "bien gracias cómo está usted"
+          "bien gracias cómo está usted",
+          "todo bien y usted",
+          "muy bien y usted",
+          "estoy bien y usted"
         ],
         "translation": "Good afternoon, dear. How are you?",
         "answer": "Bien, gracias a Dios."
@@ -59,7 +65,8 @@
         "goal": "Tell Emily the wind took the lantern.",
         "answers": [
           "el farol",
-          "se llevó el farol"
+          "se llevó el farol",
+          "el viento se llevó el farol"
         ],
         "translation": "What did the wind carry away?",
         "answer": "¡Ahí va la luz!"
@@ -70,7 +77,8 @@
         "goal": "Tell Camilo the ropes are missing.",
         "answers": [
           "las cuerdas",
-          "faltan las cuerdas"
+          "faltan las cuerdas",
+          "en el taller faltan las cuerdas"
         ],
         "translation": "What’s missing from the workshop?",
         "answer": "Voy por las cuerdas."
@@ -100,7 +108,9 @@
           "yo soy el amigo de Emily",
           "yo soy la amiga de Emily",
           "yo soy un amigo de Emily",
-          "yo soy una amiga de Emily"
+          "yo soy una amiga de Emily",
+          "un amigo de Emily",
+          "una amiga de Emily"
         ],
         "translation": "Who are you?",
         "answer": "Entonces pasa, mijo."
@@ -111,7 +121,9 @@
         "goal": "Answer for your crew. You’re from Getsemaní.",
         "answers": [
           "somos de Getsemaní",
-          "nosotros somos de Getsemaní"
+          "nosotros somos de Getsemaní",
+          "de Getsemaní",
+          "somos del barrio Getsemaní"
         ],
         "translation": "Where are you all from?",
         "answer": "¡Vecinos! Pasen."
@@ -135,7 +147,9 @@
         "goal": "Say you’re looking for the lantern.",
         "answers": [
           "busco el farol",
-          "yo busco el farol"
+          "yo busco el farol",
+          "estoy buscando el farol",
+          "yo estoy buscando el farol"
         ],
         "translation": "What are you looking for here?",
         "answer": "Vi una luz en el techo."
@@ -146,7 +160,9 @@
         "goal": "Say your crew is looking for the clue.",
         "answers": [
           "buscamos la pista",
-          "nosotros buscamos la pista"
+          "nosotros buscamos la pista",
+          "estamos buscando la pista",
+          "nosotros estamos buscando la pista"
         ],
         "translation": "What are you all looking for?",
         "answer": "Hay huellas junto al mural."
@@ -166,7 +182,10 @@
         "goal": "Request one sail and three oars. Tres means three.",
         "answers": [
           "una vela y tres remos",
-          "tres remos y una vela"
+          "tres remos y una vela",
+          "le faltan una vela y tres remos",
+          "le falta una vela y tres remos",
+          "necesita una vela y tres remos"
         ],
         "translation": "What does the boat need?",
         "answer": "Con eso salimos."
@@ -177,7 +196,10 @@
         "goal": "Ask for one oar and four sails. Cuatro means four.",
         "answers": [
           "un remo y cuatro velas",
-          "cuatro velas y un remo"
+          "cuatro velas y un remo",
+          "lleve un remo y cuatro velas",
+          "lleve cuatro velas y un remo",
+          "necesitamos un remo y cuatro velas"
         ],
         "translation": "What should I bring to the pier?",
         "answer": "Listo, llevo todo."
@@ -197,7 +219,8 @@
         "goal": "Say it’s in the plaza.",
         "answers": [
           "está en la plaza",
-          "el farol está en la plaza"
+          "el farol está en la plaza",
+          "en la plaza"
         ],
         "translation": "Where’s the lantern?",
         "answer": "Voy para la plaza."
@@ -208,7 +231,9 @@
         "goal": "Say the hundred pesos are in the box.",
         "answers": [
           "están en la caja",
-          "los cien pesos están en la caja"
+          "los cien pesos están en la caja",
+          "en la caja",
+          "están dentro de la caja"
         ],
         "translation": "Where are the hundred pesos?",
         "answer": "¡Los encontré!"
@@ -228,7 +253,10 @@
         "goal": "Say you run to the door.",
         "answers": [
           "corro a la puerta",
-          "yo corro a la puerta"
+          "yo corro a la puerta",
+          "corro hacia la puerta",
+          "corro hasta la puerta",
+          "yo corro hacia la puerta"
         ],
         "translation": "What do you do when you see the shadow?",
         "answer": "¡La puerta está abierta!"
@@ -239,7 +267,10 @@
         "goal": "Say we open the box.",
         "answers": [
           "abrimos la caja",
-          "nosotros abrimos la caja"
+          "nosotros abrimos la caja",
+          "la abrimos",
+          "vamos a abrir la caja",
+          "abramos la caja"
         ],
         "translation": "What do we do with the box?",
         "answer": "Hay un mapa adentro."
@@ -270,7 +301,10 @@
         "goal": "Say we’re going to the pier.",
         "answers": [
           "vamos al muelle",
-          "nosotros vamos al muelle"
+          "nosotros vamos al muelle",
+          "vamos para el muelle",
+          "para el muelle",
+          "al muelle"
         ],
         "translation": "Where are we heading?",
         "answer": "¡Nos vemos en el muelle!"
@@ -290,7 +324,10 @@
         "goal": "Set the meeting for one thirty.",
         "answers": [
           "a la una y media",
-          "nos vemos a la una y media"
+          "nos vemos a la una y media",
+          "a la una y treinta",
+          "nos vemos a la una y treinta",
+          "a la una y media de la tarde"
         ],
         "translation": "What time shall we meet?",
         "answer": "Listo, a la una y media."
@@ -302,7 +339,10 @@
         "answers": [
           "a las dos",
           "sale a las dos",
-          "la lancha sale a las dos"
+          "la lancha sale a las dos",
+          "a las dos de la tarde",
+          "sale a las dos de la tarde",
+          "a las dos en punto"
         ],
         "translation": "When does the boat leave?",
         "answer": "Entonces hay tiempo."
@@ -324,11 +364,13 @@
           "tengo afán",
           "tengo prisa",
           "porque tengo prisa",
-          "tengo afán",
-          "porque tengo afán"
+          "porque tengo afán",
+          "voy de afán",
+          "estoy de afán",
+          "tengo mucho afán"
         ],
         "translation": "Why are you running?",
-        "answer": "¡Siga, mijo!"
+        "answer": "¡Sigue, mijo!"
       },
       {
         "who": "rivera",
@@ -336,7 +378,10 @@
         "goal": "Say you’re all hungry.",
         "answers": [
           "tenemos hambre",
-          "porque tenemos hambre"
+          "porque tenemos hambre",
+          "todos tenemos hambre",
+          "porque todos tenemos hambre",
+          "tenemos mucha hambre"
         ],
         "translation": "Why are you all stopping to eat?",
         "answer": "Les guardé dos arepas."
@@ -361,7 +406,10 @@
         "answers": [
           "qué haces",
           "qué haces aquí",
-          "tú qué haces"
+          "tú qué haces",
+          "qué haces en el patio",
+          "qué estás haciendo en el patio",
+          "qué estás haciendo"
         ],
         "translation": "I heard a noise in the courtyard.",
         "answer": "Busco una salida."
@@ -373,7 +421,9 @@
         "answers": [
           "dónde guarda la llave",
           "dónde guarda usted la llave",
-          "usted dónde guarda la llave"
+          "usted dónde guarda la llave",
+          "dónde la guarda",
+          "dónde la guarda usted"
         ],
         "translation": "I have a spare key.",
         "answer": "La guardo en la sacristía."
@@ -398,7 +448,9 @@
         "answers": [
           "sé nadar",
           "yo sé nadar",
-          "sí sé nadar"
+          "sí sé nadar",
+          "sí yo sé nadar",
+          "claro que sí sé nadar"
         ],
         "translation": "Can you help in the water?",
         "answer": "Entonces ven conmigo."
@@ -410,7 +462,8 @@
         "answers": [
           "conozco a Camilo",
           "sí conozco a Camilo",
-          "yo conozco a Camilo"
+          "yo conozco a Camilo",
+          "sí yo conozco a Camilo"
         ],
         "translation": "Do you know the boat owner?",
         "answer": "Él sabe dónde está la lancha."
@@ -434,7 +487,9 @@
         "goal": "Say you want to return. Volver means return.",
         "answers": [
           "quiero volver",
-          "yo quiero volver"
+          "yo quiero volver",
+          "quiero regresar",
+          "yo quiero regresar"
         ],
         "translation": "What do you want to do?",
         "answer": "Volvamos juntos."
@@ -445,7 +500,9 @@
         "goal": "Say you can open the door.",
         "answers": [
           "puedo abrir la puerta",
-          "yo puedo abrir la puerta"
+          "yo puedo abrir la puerta",
+          "puedo abrirles la puerta",
+          "les puedo abrir la puerta"
         ],
         "translation": "How can you help us?",
         "answer": "¡Abre, que ahí viene el agua!"
@@ -469,7 +526,10 @@
         "goal": "Report two lights.",
         "answers": [
           "veo dos luces",
-          "yo veo dos luces"
+          "yo veo dos luces",
+          "dos luces",
+          "hay dos luces",
+          "veo dos luces en el agua"
         ],
         "translation": "What do you see in the water?",
         "answer": "¡Son dos lanchas!"
@@ -480,7 +540,9 @@
         "goal": "Say you give the signal.",
         "answers": [
           "doy la señal",
-          "yo doy la señal"
+          "yo doy la señal",
+          "les doy la señal",
+          "yo les doy la señal"
         ],
         "translation": "The boat’s here! What do you do?",
         "answer": "¡Ya nos vieron!"
@@ -500,7 +562,10 @@
         "goal": "Say you’re running to the pier right now.",
         "answers": [
           "estoy corriendo al muelle",
-          "yo estoy corriendo al muelle"
+          "yo estoy corriendo al muelle",
+          "voy corriendo al muelle",
+          "estoy corriendo hacia el muelle",
+          "estoy corriendo para el muelle"
         ],
         "translation": "What are you doing?",
         "answer": "¡Te alcanzo allá!"
@@ -511,7 +576,10 @@
         "goal": "Say Camilo is looking for the boat.",
         "answers": [
           "está buscando la lancha",
-          "Camilo está buscando la lancha"
+          "Camilo está buscando la lancha",
+          "él está buscando la lancha",
+          "anda buscando la lancha",
+          "buscando la lancha"
         ],
         "translation": "What’s Camilo doing?",
         "answer": "Que mire detrás del puente."
@@ -535,7 +603,10 @@
         "goal": "Say you see it clearly, using a pronoun.",
         "answers": [
           "la veo bien",
-          "sí la veo bien"
+          "sí la veo bien",
+          "la veo claramente",
+          "sí la veo claramente",
+          "sí la veo muy bien"
         ],
         "translation": "Do you see the boat?",
         "answer": "¡Allá vamos!"
@@ -546,7 +617,9 @@
         "goal": "Say you can’t see it. Start with no.",
         "answers": [
           "no lo veo",
-          "no no lo veo"
+          "no no lo veo",
+          "no puedo verlo",
+          "no lo puedo ver"
         ],
         "translation": "Do you see the lantern?",
         "answer": "Entonces prendo otro."
@@ -566,7 +639,10 @@
         "goal": "Choose this oar here.",
         "answers": [
           "este remo",
-          "este remo sirve"
+          "este remo sirve",
+          "este",
+          "este sirve",
+          "este de aquí"
         ],
         "translation": "Which oar works?",
         "answer": "Pásame ese remo."
@@ -577,7 +653,10 @@
         "goal": "Leave that box over there.",
         "answers": [
           "esa caja",
-          "dejamos esa caja"
+          "dejamos esa caja",
+          "esa",
+          "esa caja de allá",
+          "dejemos esa caja"
         ],
         "translation": "Which box should we leave?",
         "answer": "Me llevo la otra."
@@ -597,7 +676,10 @@
         "goal": "Tell him you see nobody.",
         "answers": [
           "no veo a nadie",
-          "no no veo a nadie"
+          "no no veo a nadie",
+          "yo no veo a nadie",
+          "a nadie",
+          "no hay nadie"
         ],
         "translation": "See anybody behind the wall?",
         "answer": "Vamos por el otro lado."
@@ -608,7 +690,10 @@
         "goal": "Report you found nothing. Encontré means I found.",
         "answers": [
           "no encontré nada",
-          "no no encontré nada"
+          "no no encontré nada",
+          "nada",
+          "yo no encontré nada",
+          "no he encontrado nada"
         ],
         "translation": "What did you find there?",
         "answer": "Busquemos juntos."
@@ -628,7 +713,10 @@
         "goal": "Say you give Camilo the key.",
         "answers": [
           "le doy la llave",
-          "le doy la llave a Camilo"
+          "le doy la llave a Camilo",
+          "la llave",
+          "yo le doy la llave",
+          "a Camilo le doy la llave"
         ],
         "translation": "What do you give Camilo?",
         "answer": "Él abre el taller."
@@ -639,7 +727,10 @@
         "goal": "Say you give them water.",
         "answers": [
           "les doy agua",
-          "les doy agua a los niños"
+          "les doy agua a los niños",
+          "yo les doy agua",
+          "agua",
+          "a los niños les doy agua"
         ],
         "translation": "What do you give the children?",
         "answer": "Gracias, tenían sed."
@@ -659,7 +750,10 @@
         "goal": "Say you give it to him using both pronouns.",
         "answers": [
           "se lo doy",
-          "sí se lo doy"
+          "sí se lo doy",
+          "yo se lo doy",
+          "se lo doy a Andrés",
+          "sí se lo doy a Andrés"
         ],
         "translation": "Are you giving Andrés the lantern?",
         "answer": "Él ilumina el camino."
@@ -670,7 +764,10 @@
         "goal": "Say you bring them to them. Llevo means I bring.",
         "answers": [
           "se las llevo",
-          "sí se las llevo"
+          "sí se las llevo",
+          "yo se las llevo",
+          "sí yo se las llevo",
+          "ya se las llevo"
         ],
         "translation": "Are you bringing them the candles?",
         "answer": "Nos vemos en la iglesia."
@@ -694,7 +791,10 @@
         "goal": "Say you get ready.",
         "answers": [
           "me preparo",
-          "yo me preparo"
+          "yo me preparo",
+          "me alisto",
+          "yo me alisto",
+          "antes de salir me preparo"
         ],
         "translation": "What do you do before leaving?",
         "answer": "Te espero afuera."
@@ -705,7 +805,10 @@
         "goal": "Say we get up at six.",
         "answers": [
           "nos levantamos a las seis",
-          "a las seis nos levantamos"
+          "a las seis nos levantamos",
+          "a las seis",
+          "nosotros nos levantamos a las seis",
+          "nos levantamos a las seis de la mañana"
         ],
         "translation": "When do you all get up?",
         "answer": "A las seis paso por ustedes."
@@ -729,7 +832,9 @@
         "goal": "Say you just left.",
         "answers": [
           "acabo de salir",
-          "sí acabo de salir"
+          "sí acabo de salir",
+          "acabo de salir del taller",
+          "sí acabo de salir del taller"
         ],
         "translation": "Did you leave the workshop yet?",
         "answer": "Cierra bien la puerta."
@@ -740,7 +845,9 @@
         "goal": "Say it arrived two hours ago.",
         "answers": [
           "hace dos horas",
-          "llegó hace dos horas"
+          "llegó hace dos horas",
+          "la lancha llegó hace dos horas",
+          "hace dos horas llegó"
         ],
         "translation": "When did the boat arrive?",
         "answer": "Entonces ya está en el muelle."
@@ -760,7 +867,10 @@
         "goal": "Say you’ve lived here for three years.",
         "answers": [
           "desde hace tres años",
-          "vivo aquí desde hace tres años"
+          "vivo aquí desde hace tres años",
+          "vivo en el barrio desde hace tres años",
+          "llevo tres años viviendo aquí",
+          "hace tres años"
         ],
         "translation": "How long have you lived in the neighborhood?",
         "answer": "¡Ya conoces todo el barrio!"
@@ -772,7 +882,10 @@
         "answers": [
           "desde ayer",
           "la busco desde ayer",
-          "busco la llave desde ayer"
+          "busco la llave desde ayer",
+          "la estoy buscando desde ayer",
+          "estoy buscando la llave desde ayer",
+          "desde ayer la busco"
         ],
         "translation": "Since when have you been looking for the key?",
         "answer": "Miremos otra vez."
@@ -796,7 +909,10 @@
         "goal": "Politely tell him to take the bridge. Puente means bridge.",
         "answers": [
           "tome el puente",
-          "tome el puente por favor"
+          "tome el puente por favor",
+          "siga por el puente",
+          "vaya por el puente",
+          "pase por el puente"
         ],
         "translation": "Which way should I go?",
         "answer": "Gracias. Voy por el puente."
@@ -807,7 +923,10 @@
         "goal": "Say this route is shorter than that one.",
         "answers": [
           "esta es más corta que esa",
-          "esta ruta es más corta que esa"
+          "esta ruta es más corta que esa",
+          "esta ruta es más corta que esa ruta",
+          "esta es más corta que la otra",
+          "esta ruta es más corta que la otra"
         ],
         "translation": "Which route is shorter?",
         "answer": "Por ahí llegamos más rápido."
@@ -827,7 +946,8 @@
         "goal": "Tell Emily to open the box. Abrir becomes abre.",
         "answers": [
           "abre la caja",
-          "abre la caja por favor"
+          "abre la caja por favor",
+          "abre esa caja"
         ],
         "translation": "What do I do?",
         "answer": "¡Hay una vela!"
@@ -838,7 +958,10 @@
         "goal": "Tell the whole crew to look at the bridge.",
         "answers": [
           "miren el puente",
-          "miren el puente por favor"
+          "miren el puente por favor",
+          "miren al puente",
+          "miren hacia el puente",
+          "miren todos el puente"
         ],
         "translation": "What should we all do?",
         "answer": "¡Ya vemos la señal!"
@@ -858,7 +981,10 @@
         "goal": "Say it’s the shortest one.",
         "answers": [
           "la más corta",
-          "es la más corta"
+          "es la más corta",
+          "es la ruta más corta",
+          "la ruta más corta",
+          "la ruta del mercado es la más corta"
         ],
         "translation": "Which one is the market route?",
         "answer": "Vamos por el atajo."
@@ -869,7 +995,9 @@
         "goal": "Say it’s as tall as the house.",
         "answers": [
           "es tan alto como la casa",
-          "el muro es tan alto como la casa"
+          "el muro es tan alto como la casa",
+          "tan alto como la casa",
+          "es igual de alto que la casa"
         ],
         "translation": "How tall is the wall?",
         "answer": "Entonces necesitamos una escalera."
@@ -889,7 +1017,10 @@
         "goal": "Tell her you looked for the lantern.",
         "answers": [
           "busqué el farol",
-          "ayer busqué el farol"
+          "ayer busqué el farol",
+          "yo busqué el farol",
+          "busqué el farol ayer",
+          "estuve buscando el farol"
         ],
         "translation": "What did you look for yesterday?",
         "answer": "¿Y lo encontraste?"
@@ -900,7 +1031,10 @@
         "goal": "Say you called Camilo. Llamar means to call.",
         "answers": [
           "llamé a Camilo",
-          "yo llamé a Camilo"
+          "yo llamé a Camilo",
+          "yo lo llamé",
+          "lo llamé yo",
+          "yo"
         ],
         "translation": "Who called Camilo?",
         "answer": "Ya viene en camino."
@@ -924,7 +1058,10 @@
         "goal": "Say you ate fish. Comer means eat.",
         "answers": [
           "comí pescado",
-          "comí pescado en el muelle"
+          "comí pescado en el muelle",
+          "yo comí pescado",
+          "pescado",
+          "comí un pescado"
         ],
         "translation": "What did you eat at the pier?",
         "answer": "¡Fresco del mar!"
@@ -932,9 +1069,12 @@
       {
         "who": "bell",
         "line": "¿Quién abrió la puerta?",
-        "goal": "Say Camilo opened it. Use the full noun.",
+        "goal": "Say Camilo opened the door.",
         "answers": [
-          "Camilo abrió la puerta"
+          "Camilo abrió la puerta",
+          "la abrió Camilo",
+          "Camilo la abrió",
+          "la puerta la abrió Camilo"
         ],
         "translation": "Who opened the door?",
         "answer": "Gracias a él pudimos entrar."
@@ -954,7 +1094,10 @@
         "goal": "Say you went to the market.",
         "answers": [
           "fui al mercado",
-          "luego fui al mercado"
+          "luego fui al mercado",
+          "al mercado",
+          "después fui al mercado",
+          "yo fui al mercado"
         ],
         "translation": "Where did you go next?",
         "answer": "¿Estaba abierto el mercado?"
@@ -965,7 +1108,10 @@
         "goal": "Say you made a tinto, a black coffee. Use hacer.",
         "answers": [
           "hice un tinto",
-          "hice café"
+          "hice café",
+          "me hice un tinto",
+          "hice tinto",
+          "hice un café"
         ],
         "translation": "What did you make at home?",
         "answer": "¡Guárdame uno!"
@@ -989,7 +1135,10 @@
         "goal": "First you saw the boat, then you gave the signal. Vi means I saw. Di means I gave.",
         "answers": [
           "primero vi la lancha luego di la señal",
-          "vi la lancha y luego di la señal"
+          "vi la lancha y luego di la señal",
+          "primero vi la lancha y luego di la señal",
+          "primero vi la lancha y después di la señal",
+          "vi la lancha y después di la señal"
         ],
         "translation": "What happened at the pier?",
         "answer": "¿Quién más vio la señal?"
@@ -1000,7 +1149,10 @@
         "goal": "Tell her you opened the box and then found the key. Encontré means I found.",
         "answers": [
           "abrí la caja y luego encontré la llave",
-          "primero abrí la caja luego encontré la llave"
+          "primero abrí la caja luego encontré la llave",
+          "primero abrí la caja y luego encontré la llave",
+          "primero abrí la caja y después encontré la llave",
+          "abrí la caja y después encontré la llave"
         ],
         "translation": "How did the night end?",
         "answer": "¿Y a quién le diste la llave?"

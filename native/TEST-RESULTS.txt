@@ -16,4 +16,28 @@ TEST: 117 authored construction prompts and controller-only sentence assembly
 TEST: four physical expeditions, twelve landmarks, save and repeat protections
 TEST: guardian rematches, defensive adaptation and daily caps
 TEST: family calls, leaving a fight, settings and starting over
-RESULT: 4988 checks; 0 failures
+TEST: paired orders, RT, speech fallback, retries, save and tips
+TEST: plaza pursuit, parry, rooftop shortcuts and save safety
+TEST: live fights, perk combinations and peaceful settlement
+TEST: lantern ending, legacy choices and guardian gauntlet
+TEST: four hidden ambushes, counters and linked routes
+TEST: radio rescue, role swaps, spoken follow-ups and ungraded practice
+TEST: new campaign, both rooftop routes and guardian decisions
+STORM novice=true  { "total": 205, "encountered": 11, "acquired": 3, "transfer": 1, "consolidated": 0, "due": 7, "cold": 5, "by_context": { "combat": 4, "exploration": 1 } }  ["goose"]  { "huerto": "peace" }
+STORM novice=false  { "total": 205, "encountered": 10, "acquired": 7, "transfer": 1, "consolidated": 0, "due": 6, "cold": 9, "by_context": { "combat": 4, "exploration": 2, "dialogue": 2 } }  ["cat"]  { "sendero": "victory" }
+TEST: city rumors, adaptive combat, weapons and returning rival
+TEST: La Sombra chase, thirty streets, eight family nights and real-day returns
+CHASE first 98.6 s gap 0.0 heard 8/8
+CHASE caught of 38 { "ears": 38, "learner": 38, "reflex": 0, "idle": 0, "blind": 13 } mean gap { "ears": 0.0, "learner": 4.50754385965596, "reflex": 35.606491228087, "idle": 85.035964912285, "blind": 0.0 } time 74.7-98.9 slow share 0.0
+TEST: Radio Bahía, thirty topics, sixty situations, safeguards and placement
+TEST: seven shadow hunts and guardian transfer
+TEST: Dos luces replay, pause and save isolation
+TEST: Brisa live routes, greeting register and ungraded speech
+BRISA 0 40 1 echo (15.0, 30.26423)
+BRISA 0 60 1 echo (15.0, 30.36666)
+BRISA 1 40 1 echo (36.0, 13.13918)
+BRISA 1 60 1 echo (36.0, 13.17469)
+BRISA 2 40 4 echo (51.0, 24.81251)
+BRISA 2 60 4 echo (51.0, 24.86466)
+FAMILY AUDIT: 105 calls, 2406 checks, 0 failures
+RESULT: 8137 checks; 0 failures
