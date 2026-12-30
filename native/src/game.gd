@@ -64,11 +64,15 @@ var dialog_callback: Callable
 var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
+var plaza=preload("res://src/plaza.gd").new(self)
+var chained=false
 var burst_left=0.0
 var burst_wait=0.0
 var burst_vector=Vector2.ZERO
 func burst(axis:Vector2):
-	if mode!="world" or not room_id.is_empty() or axis.length()<.2 or burst_wait>0:return
+	if mode!="world" or not room_id.is_empty() or axis.length()<.2 or burst_left>0:return
+	if burst_wait>0 and (not profile.d.roofs or chained):return
+	chained=burst_wait>0
 	burst_vector=axis.normalized()
 	burst_left=.16
 	burst_wait=.76
@@ -208,6 +212,12 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 
 func _physics_process(delta):
 	if content==null or view==null: return
+	if mode=="roof":
+		if not focus_paused:plaza.fly(delta)
+		return
+	if mode=="plaza":
+		if not focus_paused:plaza.tick(delta,Input.get_vector("hz_left","hz_right","hz_up","hz_down"))
+		return
 	if mode=="duel":
 		if not focus_paused:duel.tick(delta,Input.get_vector("hz_left","hz_right","hz_up","hz_down"))
 		return
@@ -277,7 +287,7 @@ func _process(delta):
 		if save_timer>=12.0:
 			save_timer=0
 			checkpoint()
-	if mode not in ["world","duel"] and not focus_paused:
+	if mode not in ["world","duel","plaza","roof"] and not focus_paused:
 		var direction=""
 		for id in Input.get_connected_joypads():
 			var stick=Vector2(Input.get_joy_axis(id,JOY_AXIS_LEFT_X),Input.get_joy_axis(id,JOY_AXIS_LEFT_Y))
@@ -317,6 +327,7 @@ func update_neighbors(delta: float):
 		dirs.sort_custom(func(a,b):return (from+a-goal).length_squared()<(from+b-goal).length_squared())
 		for dir in dirs:
 			var candidate=from+dir
+			if Vector2(candidate) in plaza.ROOFS or Vector2(candidate)==plaza.GATE:continue
 			if living.site_index.values().any(func(site):return Vector2(candidate).distance_to(Vector2(site.x,site.y))<1.5):continue
 			if (candidate-home).length()>2.0 or blocked(candidate,"") or Vector2(candidate).distance_to(pos)<2:continue
 			if (candidate-goal).length_squared()>(from-goal).length_squared():continue
@@ -375,6 +386,9 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="roof":return
+	if mode=="plaza":
+		plaza.action(a);return
 	if mode=="duel":
 		duel.action(a);return
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
@@ -663,6 +677,8 @@ func interact():
 		announce("Acércate a una persona o a un lugar.",1.5)
 		return
 	match n.kind:
+		"plaza":plaza.begin()
+		"roof":plaza.leap(int(n.id))
 		"npc": talk(n.id)
 		"gate":announce("Esta región se abre al avanzar la historia.",2.8)
 		"search":journey.search()
@@ -1175,7 +1191,7 @@ func close_settings():
 	if settings_back=="title":mode="title";selected=1
 func restart_progress():
 	orders_duo.listening=false
-	burst_left=0;burst_wait=0
+	burst_left=0;burst_wait=0;chained=false
 	if not profile.restart():announce(profile.error,3);mode="settings";selected=8;return
 	room_id="";room_data={};job={};combat={};care={};review={};journey.puzzle={};family.call={}
 	pos=Vector2(17,21);pet_pos=Vector2(17,22);return_pos=pos

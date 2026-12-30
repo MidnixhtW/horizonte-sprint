@@ -666,6 +666,8 @@ func run(game):
 	g.close_overlay()
 	print("TEST: paired orders, RT, speech fallback, retries, save and tips")
 	await load("res://tests/double_order_test.gd").new().run(self)
+	print("TEST: plaza pursuit, parry, rooftop shortcuts and save safety")
+	await load("res://tests/plaza_test.gd").new().run(self)
 	print("TEST: live fights, perk combinations and peaceful settlement")
 	await load("res://tests/duel_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)

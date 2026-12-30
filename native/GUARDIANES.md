@@ -4,6 +4,12 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## El Blindado
+
+Walk down and right from the starting point to the armadillo in the plaza. Press A to enter and A to fight. Hold the named ring until the line turns red. Dodge sideways with B or parry with X just before contact. Three successful charges open two rooftop crossings. Press A at the green arrows. Tap RB again after a burst to chain a second one outdoors.
+
+The first clue has help in immersion mode. Later, find the correct ring relative to the café or market. Their positions can swap between fights. LB repeats the clue with optional Spanish system speech and adds two seconds once per clue. Y shows the target. Start pauses. On victory, tell someone how you won before pressing X for an example based on the last attack. The game measures your time and leaves the spoken answer to you.
+
 ## Try a duel
 
 Press X on the title screen for three practice rounds. Press RT on the first turn of a campaign encounter for the same combat with story rewards. Start pauses. The gold meter turns green at the counter window.

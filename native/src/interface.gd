@@ -125,6 +125,9 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="plaza" and not game.focus_paused:
+		game.plaza.draw(self);return
+	if game.mode=="roof" and not game.focus_paused:return
 	if game.mode=="duel" and not game.focus_paused:
 		game.duel.draw(self);return
 	if game.mode=="world":weather_overlay()
@@ -173,6 +176,9 @@ func hud():
 	txt("%d EXP"%p.xp,Vector2(1107,68),15,MUTE)
 
 func world_hud():
+	if game.room_id.is_empty() and game.profile.d.roofs:
+		var n=2 if game.burst_wait<=0 else (0 if game.chained else 1)
+		for i in range(2):box(Rect2(592+i*51,39,44,9),GREEN if n>i else DEEP,GOLD,4)
 	if not game.job.is_empty():
 		var order=game.current_order()
 		var r=Rect2(26,118,390,270 if game.job.help else 210)
@@ -533,6 +539,9 @@ func full_map():
 	for reg in game.living.data.regions:
 		var x=r.position.x+float(reg.x)*scale.x+7
 		txt(reg.name+(" • CERRADO" if game.profile.d.chapter<reg.gate else ""),Vector2(x,187),16,GOLD if game.profile.d.chapter>=reg.gate else MUTE)
+	for point in game.plaza.points():
+		var mark=r.position+(point.p+Vector2(.5,.5))*scale
+		draw_arc(mark,8,0,TAU,24,GREEN if point.kind=="roof" else GOLD,3,true)
 	for site in game.living.data.sites:
 		if game.profile.d.chapter>=site.gate:
 			var p=r.position+Vector2(site.x+.5,site.y+.5)*scale

@@ -113,7 +113,7 @@ func tint() -> Color:
 	return c
 
 func world_candidates() -> Array:
-	var a=[]
+	var a=g.plaza.points()
 	for i in range(1,data.regions.size()):
 		var r=data.regions[i]
 		if g.profile.d.chapter<int(r.gate) and g.profile.d.chapter>=int(data.regions[i-1].gate):

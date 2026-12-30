@@ -104,7 +104,7 @@ func make_chunk(arr: Array, center: Vector2):
 func target_camera() -> Vector2:
 	if not current_room.is_empty():
 		return iso(Vector2(room_data.w/2.0,room_data.h/2.0))-Vector2(0,55)
-	return foot(game.pos)-Vector2(0,35)
+	return foot(game.plaza.airborne() if game.mode=="roof" else game.pos)-Vector2(0,35)
 
 func visible_chunks():
 	var cam=world_cam.position
@@ -268,7 +268,7 @@ func _draw():
 			entries.append({"kind":"actor","id":n.id,"p":Vector2(n.x,n.y),"depth":n.x+n.y+1})
 	if not game.profile.d.pet.is_empty():
 		entries.append({"kind":"actor","id":"pet","pet":true,"p":game.pet_pos,"depth":game.pet_pos.x+game.pet_pos.y+1})
-	entries.append({"kind":"actor","id":"hero","p":game.pos,"depth":game.pos.x+game.pos.y+1})
+	if game.mode!="roof":entries.append({"kind":"actor","id":"hero","p":game.pos,"depth":game.pos.x+game.pos.y+1})
 	if game.room_id.is_empty() and game.profile.d.chapter==3:
 		entries.append({"kind":"lantern","p":Vector2(game.lantern_pos),"depth":game.lantern_pos.x+game.lantern_pos.y+1})
 	if game.room_id.is_empty() and game.profile.d.chapter>=9:
@@ -291,6 +291,18 @@ func _draw():
 				prop({"type":s.id,"x":s.p.x,"y":s.p.y})
 			"roomprop": prop(s.o)
 			"actor": draw_actor(s)
+			"plaza":
+				var p=foot(s.p)
+				draw_arc(p,39,0,TAU,40,Color("#ffbb51"),3,true)
+				sprite_at(game.ui.scene_image("g3"),p,64)
+				draw_string(wall_font,p-Vector2(62,76),"El Blindado",HORIZONTAL_ALIGNMENT_CENTER,124,19,Color("#ffdd88"))
+			"roof":
+				var p=foot(s.p)
+				var direction=p.direction_to(foot(game.plaza.ROOFS[int(s.id)^1]))
+				draw_circle(p,24,Color("#10291fd9"))
+				draw_arc(p,24,0,TAU,36,Color("#80e4c8"),3,true)
+				for sign_dir in [-1,1]:
+					draw_line(p+direction*14,p-direction*8+direction.orthogonal()*sign_dir*12,Color("#80e4c8"),4)
 			"gate":
 				var p=foot(s.p);sprite_at(data.sprite("interior","sign"),p,72,51)
 				draw_circle(p-Vector2(0,78),9,Color("#6e5742"))
@@ -316,6 +328,14 @@ func _draw():
 				var p=foot(s.p)
 				draw_circle(p-Vector2(0,30),24+sin(motion_time*3)*4,Color("#e8c76a22"))
 				sprite_at(data.sprite("shopGear","lantern"),p,58,38)
+	if game.mode=="roof":
+		var t=game.plaza.flight
+		var p=foot(game.plaza.airborne())
+		var jump=p-Vector2(0,4*t*(1-t)*191)
+		shade(p,32,12)
+		draw_line(jump-Vector2(0,42),jump-Vector2(0,42)-foot(game.plaza.route_from).direction_to(foot(game.plaza.route_to))*63,Color("#a5efd67a"),7)
+		sprite_at(data.character("hero",game.facing,2,game.profile.d.fit),jump,89)
+		return
 	# Trail points are ground markers between actor interactions.
 	if game.room_id.is_empty() and game.journey!=null and game.journey.searching():
 		var center_pos=game.journey.origin()
