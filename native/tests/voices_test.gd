@@ -57,4 +57,5 @@ func ending(t,pad):
 		reply(t,"Voy a hablar con los vecinos.",false)
 		reply(t,"Te espero junto al mural.",false)
 	t.check(d.pace==old_pace and (not pad or d.spanish<=old_support),"asking for help cannot increase difficulty")
+	preload("res://tests/relay_test.gd").new().finish(t,pad)
 	t.check(g.mode=="festival" and d.written+d.supported==before+2,"only completed pair recorded")

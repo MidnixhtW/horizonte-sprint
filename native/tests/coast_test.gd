@@ -27,6 +27,7 @@ func run(t):
 	if not t.check(g.mode=="coast" and c.rows.size()==30,"start with radio"):return
 	await g.get_tree().process_frame
 	t.pad(JOY_BUTTON_A);t.check(g.last_voice==c.lesson.example,"first model plays")
+	t.pad(JOY_BUTTON_A);t.check("muy" in c.bank and c.GLOSS.has("muy"),"first example can be built exactly")
 	t.pad(JOY_BUTTON_B)
 	g.profile.d=g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d)))
 	t.pad(JOY_BUTTON_Y);t.trigger(JOY_AXIS_TRIGGER_LEFT)

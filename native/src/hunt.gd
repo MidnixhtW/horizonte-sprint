@@ -114,7 +114,7 @@ func input(a):
 func draw(u):
 	if not available():return
 	if spots.is_empty():
-		u.centered("R3 / V   ·   Shadow hunt",Rect2(558,70,294,34),18,u.LIGHT)
+		u.centered("R3 / V   ·   Optional hunt",Rect2(558,70,294,34),18,u.LIGHT)
 		return
 	for i in range(2):
 		var obj=item(pair[i])

@@ -2,7 +2,7 @@ extends RefCounted
 # A separate record of supported writing and first attempts. Never save the draft.
 const NAMES={"rivera":"Andrés","boone":"Emily","marsh":"Doña Rosa","vega":"Camilo","bell":"Abuela Carmen","ruiz":"Padre Juan"}
 const GLOSS={
-	"Camilo":"Camilo","Emily":"Emily","Getsemaní":"a neighborhood in Cartagena",
+	"muy":"very","Camilo":"Camilo","Emily":"Emily","Getsemaní":"a neighborhood in Cartagena",
 	"a":"to / at","abre":"open!","abrimos":"we open","abrir":"to open","abrió":"opened","abrí":"I opened",
 	"acabo":"acabo de = I just…","afán":"tengo afán = I’m in a hurry","agua":"water","al":"to the","alto":"tall",
 	"amigo":"friend","ayer":"yesterday","años":"years","bien":"well / fine","buscamos":"we look for","buscando":"looking for",
@@ -93,6 +93,22 @@ func open(initial=false):
 
 func nearby(u):
 	if notice<=0 or g.toast_timer>0 or g.room_id!="" or not g.job.is_empty() or rows.size()!=30:return
+	var d=g.profile.d
+	if d.chapter<9 and (d.storm or d.chapter==0) and d.expedition.is_empty() and d.contract.is_empty():
+		var step=[
+			["Voy a buscar el farol.","I’m going to look for the lantern."],
+			["Ve a la izquierda.","Go left. Derecha means right."],
+			["Ve al centro.","Go to the middle. Ve tells someone to move."],
+			["Está en el centro.","It’s in the middle. Está gives a location."],
+			["Estaba aquí. Ahora está allá.","It was here. Now it’s over there."],
+			["¿Dónde estaba Camilo?","Where was Camilo? Ask Abuela."],
+			["Él ayudaba cuando cayó el farol.","He was helping when the lantern fell."],
+			["Tú vas al centro y yo voy a la derecha.","You go to the center and I go right."],
+			["El tuyo está a la izquierda.","Yours is on the left. Find Emily."]][d.chapter]
+		u.box(Rect2(804,116,450,93),u.DEEP,u.GREEN,13)
+		u.centered(step[0],Rect2(810,124,438,35),20,u.GOLD)
+		u.centered(step[1],Rect2(810,162,438,35),18,u.LIGHT)
+		return
 	var i=recommend()
 	var active=rows[i]
 	var who=active.scenes[int(due(i))].who
@@ -124,6 +140,7 @@ func assist():
 	bank=[]
 	for word in scene.answers[0].split(" "):
 		if not word in bank:bank.append(word)
+	if index==0 and not revisit:bank.append("muy")
 	for word in ["usted","yo","no","el","a","tú","la","en","bien","de"]:
 		if bank.size()>=10:break
 		if not word in bank:bank.append(word)
@@ -173,9 +190,7 @@ func submit():
 
 func leave():
 	g.close_overlay()
-	if from_title and g.hunt.available() and g.profile.d.hunts.is_empty():
-		g.hunt.level=0;g.hunt.start()
-	elif from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y then LT to return to Radio Bahía.")
+	if from_title:g.announce("Habla con Emily.   ·   A beside Emily",4,"Y then LT to return to Radio Bahía.")
 	elif g.profile.d.air.boost:g.announce("Impulso   ·   Tap RB again while moving to chain an extra dash.",4)
 
 func action(a):

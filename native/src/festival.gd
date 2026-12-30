@@ -12,7 +12,10 @@ func _init(game):
 	g=game
 
 func choose(index:int,confirmed=false):
-	if g.profile.d.chapter==8 and not confirmed:return
+	if g.profile.d.chapter==8:
+		if not confirmed or g.mode!="relay" or g.relay.watching or g.relay.phase!="done" or g.profile.d.relay.get("stage",-1)!=2:return
+		if index!=int(g.profile.d.relay.plan=="valor"):return
+		g.profile.d.relay={}
 	if g.profile.d.chapter not in [8,9] or index not in [0,1]:return
 	if g.profile.d.chapter==9 and g.profile.d.promise!="":return
 	g.profile.d.promise=["juntos","valor"][index]

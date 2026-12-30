@@ -4,9 +4,19 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Dos luces
+
+Press Y or Tab on the title screen to watch the assisted finale playtest. A pauses or resumes and B leaves. This is a replay of a simulated beginner using help in rounds two and three. The game replays the recorded inputs at 60 physics ticks per second in a fixed layout. Campaign lanes and word banks shuffle. Watch mode gives no rewards and never saves.
+
+The main story now shows your step out of nine. Start with Emily, follow the tracks, listen for the plaza attack and cross the rooftops. Look for the wind clues, interview the witnesses, explain what happened and face the guardian. Return to Emily to make your promise and save the lanterns. R3 starts an optional hunt.
+
+In the final rescue, direct Emily, describe where her lantern was and where it is now, then coordinate both positions in one reply. A adds a word, X undoes it, RT sends and Y gives help. Keyboard players can type and press Enter or use arrows and Tab. F1 gives help. Move to your own post and press X when the ring turns green. After a timeout the green ring waits for you. Leave with B and speak to Emily to resume the current round. Each cleared pair of lights saves your place. The festival reward is paid only once.
+
+The game recognizes a limited set of written phrases and accepts controller help to the end. This tests coordination and supported language use. It does not assess pronunciation or certify fluency.
+
 ## La Sombra
 
-Leave the opening radio call to see your first trail. On an existing save, click the right stick (V) outdoors during free exploration. Walk to a marked object and click again. Click away from both objects to hide the trail. The left stick button (F) switches skills. LB (Q) toggles the translation and repeats the clue when Spanish system speech is enabled and available.
+Click the right stick (V) outdoors during free exploration. Walk to a marked object and click again. Click away from both objects to hide the trail. The left stick button (F) switches skills. LB (Q) toggles the translation and repeats the clue when Spanish system speech is enabled and available.
 
 The first shelter has bilingual labels. The next changes the objects and removes those labels. Move and press A to shelter. Y restores help. There is no clock on these two clues. A successful escape gives you a counterattack or a chance to negotiate. Dodge with B, counter with X or talk with Y during an opening. Win once per skill for an extra dash. Y after victory starts another hunt.
 

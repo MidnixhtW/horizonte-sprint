@@ -157,7 +157,9 @@ func submit():
 				g.speak("El viento rompió la cuerda. Camilo estaba ayudando.")
 				g.announce("El viento rompió la cuerda. Camilo estaba ayudando.",5,"The wind broke the rope. Camilo was helping.")
 		5:
-			if d.chapter==8:g.festival.choose(int(plan=="valor"),true)
+			if d.chapter==8:
+				d.relay={"stage":0,"plan":plan}
+				g.relay.start()
 	g.checkpoint()
 
 func key(e):

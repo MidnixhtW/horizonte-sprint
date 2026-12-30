@@ -92,8 +92,9 @@ func overhear(u):
 	if available() and n.id in ["boone","bell","vega","rivera","marsh"]:
 		line+=" "+rumor()
 	if line.strip_edges()=="":return
-	u.box(Rect2(303,122,674,94),u.DEEP,u.GOLD)
-	u.paragraph(n.name+"   ·   "+line.strip_edges(),Vector2(323,135),634,19,u.LIGHT,3)
+	var x=445 if g.storm.on_trail() else 303
+	u.box(Rect2(x,122,674,94),u.DEEP,u.GOLD)
+	u.paragraph(n.name+"   ·   "+line.strip_edges(),Vector2(x+20,135),634,19,u.LIGHT,3)
 
 # Read the result once per finished attempt. No Spanish or practice metrics feed this.
 func tune(c):

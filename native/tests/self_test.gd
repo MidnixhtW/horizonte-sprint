@@ -697,6 +697,8 @@ func run(game):
 	await load("res://tests/coast_test.gd").new().run(self)
 	print("TEST: seven shadow hunts and guardian transfer")
 	await load("res://tests/hunt_test.gd").new().run(self)
+	print("TEST: Dos luces replay, pause and save isolation")
+	load("res://tests/relay_test.gd").new().watch(self)
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

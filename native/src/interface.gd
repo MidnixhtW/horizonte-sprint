@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="relay" and not game.focus_paused:
+		game.relay.draw(self);return
 	if game.mode=="coast" and not game.focus_paused:
 		game.coast.draw(self);return
 	if game.mode=="farol" and not game.focus_paused:
@@ -178,7 +180,9 @@ func _draw():
 func hud():
 	var p=game.profile.d
 	box(Rect2(24,20,535,84),DEEP,Color("#506d5f"),12)
-	txt((game.living.region_name() if game.room_id.is_empty() else str(game.room_data.get("title","Interior"))).to_upper(),Vector2(43,30),15,GOLD)
+	var steps=["Meet Emily","Track","Listen","Move","Find","Ask","Explain","Defend","Direct","Fiesta"]
+	var part=(" %d/9   ·   "%(p.chapter+1)+steps[p.chapter]+"   /   ") if p.chapter<9 else ""
+	txt(part+(game.living.region_name() if game.room_id.is_empty() else str(game.room_data.get("title","Interior"))).to_upper(),Vector2(43,30),15,GOLD)
 	paragraph(game.objective(),Vector2(43,54),490,24,LIGHT,1)
 	if p.english or p.immersion:paragraph(mixed(game.objective_en(),p.english),Vector2(43,80),490,14,MUTE,1)
 	box(Rect2(853,20,403,84),DEEP,Color("#506d5f"),12)
@@ -233,7 +237,7 @@ func world_hud():
 	else:
 		if game.hunt.spots.is_empty() or not game.hunt.available():
 			game.storm.hud(self)
-			game.city.overhear(self)
+			if game.coast.notice<=0 and game.toast_timer<=0:game.city.overhear(self)
 			game.coast.nearby(self)
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()
@@ -550,6 +554,7 @@ func title_screen():
 	txt("HORIZONTE DORADO",Vector2(58,283),22,Color("#f6dfb8"))
 	draw_line(Vector2(58,321),Vector2(470,321),GOLD,2)
 	paragraph("X   Tres guardianes   /   Live combat",Vector2(58,343),438,25,LIGHT,2)
+	txt("Y   Watch agent   /   Dos luces",Vector2(58,394),22,GREEN)
 	var labels=[ui_word("continue") if game.profile.d.chapter>0 else ui_word("start"),ui_word("settings"),ui_word("exit")]
 	for i in range(3):button(Rect2(57,450+i*67,420,56),labels[i],game.selected==i,i)
 	txt("Día %d  ·  %d EXP  ·  %d medallas"%[game.profile.d.day,game.profile.d.xp,game.profile.d.expedition_badges.size()],Vector2(60,697),17,Color("#e2d2be"))

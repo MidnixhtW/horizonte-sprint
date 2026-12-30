@@ -67,6 +67,7 @@ var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
 var voices=preload("res://src/voices.gd").new(self)
 var city=preload("res://src/city.gd").new(self)
+var relay=preload("res://src/relay.gd").new(self)
 var hunt=preload("res://src/hunt.gd").new(self)
 var coast=preload("res://src/coast.gd").new(self)
 var farol=preload("res://src/farol.gd").new(self)
@@ -182,6 +183,7 @@ func _ready():
 	# Normal launch is at a safe exterior position; no stranded activity UI.
 	refresh_route()
 	play_music("town")
+	if profile.d.chapter<9:coast.notice=10
 	if profile.d.chapter==0: announce("Habla con Emily.   ·   Press A beside Emily to talk.",5)
 	if visual_test:call_deferred("run_visual_qa")
 	elif test_mode: call_deferred("run_self_test")
@@ -225,6 +227,9 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 
 func _physics_process(delta):
 	if content==null or view==null: return
+	if mode=="relay":
+		if not focus_paused:relay.tick(delta,Input.get_axis("hz_left","hz_right"))
+		return
 	if mode=="farol":
 		if not focus_paused:farol.tick(delta)
 		return
@@ -377,6 +382,7 @@ func _notification(what):
 		checkpoint()
 
 func checkpoint():
+	if mode=="relay" and relay.watching:return
 	if room_id.is_empty():
 		profile.d.x=pos.x;profile.d.y=pos.y
 	else:
@@ -396,6 +402,8 @@ func _input(event):
 		return
 	if not event.is_pressed() or event.is_echo(): return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
+	if mode=="relay" and not relay.watching and relay.phase=="radio" and event is InputEventKey and not focus_paused:
+		relay.key(event);get_viewport().set_input_as_handled();return
 	if mode=="coast" and coast.phase=="call" and event is InputEventKey and not focus_paused:
 		coast.key(event);get_viewport().set_input_as_handled();return
 	if mode=="voices" and event is InputEventKey and not focus_paused:
@@ -420,6 +428,12 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="relay":
+		if relay.watching:
+			if a=="hz_b":mode="title";selected=0;input_delay=.18
+			elif a=="hz_a":relay.paused=not relay.paused
+		else:relay.action(a)
+		return
 	if mode=="coast":coast.action(a);return
 	if mode=="farol":farol.action(a);return
 	if mode=="voices":voices.action(a);return
@@ -448,7 +462,8 @@ func handle(a: String):
 		return
 	match mode:
 		"title":
-			if a=="hz_x":duel.begin(true)
+			if a=="hz_y":relay.start(true)
+			elif a=="hz_x":duel.begin(true)
 			elif a=="hz_up" or a=="hz_down":selected=posmod(selected+(1 if a=="hz_down" else -1),3)
 			elif a=="hz_a":
 				if selected==0:
@@ -501,7 +516,7 @@ func handle(a: String):
 				if not job.is_empty():orders_duo.reveal();return
 				if journey.offer_route():return
 				route_on=not route_on;refresh_route()
-				announce("Ruta visible" if route_on else "Ruta oculta",1.4)
+				announce("Ruta visible   /   Route on" if route_on else "Ruta oculta   /   Route off",1.4)
 			elif a=="hz_y":
 				if not job.is_empty():
 					orders_duo.reveal()
@@ -688,7 +703,8 @@ func talk(id: String):
 		else:
 			open_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.",["Vamos juntos. Yo te acompaño.","Qué bueno que el monte está tranquilo.","Entonces hoy vamos a la playa."],0,func():start_battle(ch==7),"guardian")
 	elif id=="boone" and ch==8:
-		voices.start(id)
+		if profile.d.relay.is_empty():voices.start(id)
+		else:relay.start()
 	elif id=="kennel":
 		role_dialog(id,"¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.","Hi! These little animals need a companion, and you look like a good person.","Ver compañeros","kennel")
 	elif id=="hayes":
