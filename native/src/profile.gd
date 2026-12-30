@@ -26,7 +26,7 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"version":4,"roofs":false,"plaza_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
+	return {"version":4,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
@@ -38,6 +38,7 @@ func normalise(raw: Dictionary) -> Dictionary:
 	for k in ["chapter","cash","xp","day","hp","meal","care_day","fish"]:
 		out[k] = int(clampf(float(out[k]),0.0,100000000.0))
 	out.version=4
+	out.tide_best=clampf(float(out.tide_best),0,99999) if out.roofs else 0.0
 	out.plaza_best=clampf(float(out.plaza_best),0,99999) if out.roofs else 0.0
 	out.chapter = clampi(out.chapter,0,9)
 	out.minute=clampi(int(out.minute),0,1439)

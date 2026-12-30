@@ -16,6 +16,48 @@ func play(t,parry,rate):
 	t.check(p.state=="won" and p.health==3,"survive all charges at %d Hz"%rate)
 	if parry:t.check(p.perfect==3,"all parries timed")
 
+func waves(t,rate,fail):
+	var p=t.g.plaza
+	var calls=[]
+	for frame in range(rate*60):
+		if p.state in ["won","lost"]:break
+		var axis=Vector2.ZERO
+		if p.state=="hunt":
+			var direction=p.POSTS[p.target]-p.hero
+			if direction.length()>9:axis=direction.normalized()
+		if p.state=="rush" and p.timer<.17:t.pad(JOY_BUTTON_X)
+		if p.state=="wave":
+			if p.timer==p.limit:
+				var origin=p.POSTS[p.target]
+				var destination=p.POSTS[p.refuge]
+				var line=t.g.last_voice
+				calls.append(line)
+				t.check(p.refuge!=p.target and (("diagonal" in line and origin.x!=destination.x and origin.y!=destination.y) or ("mismo lado" in line and origin.x==destination.x) or ("sin cambiar" in line and origin.y==destination.y)),"relative direction matches board")
+				if calls.size()==1:
+					var start=p.timer
+					t.pad(JOY_BUTTON_START);p.tick(.8,Vector2.LEFT)
+					t.check(p.paused and p.timer==start,"water freezes on pause")
+					t.pad(JOY_BUTTON_B)
+					if fail:
+						t.pad(JOY_BUTTON_LEFT_SHOULDER);t.pad(JOY_BUTTON_LEFT_SHOULDER)
+						t.pad(JOY_BUTTON_Y)
+						t.check(p.guided and p.timer==start+2 and t.g.last_voice==line,"one extension per wave")
+			if not fail:
+				var delta=p.POSTS[p.refuge]-p.hero
+				if delta.length()>10:axis=delta.normalized()
+				elif rate==40:
+					t.pad(JOY_BUTTON_A)
+					t.check(p.state in ["return","won"],"early refuge resolves")
+					var seals=p.hits
+					if p.state=="return":t.pad(JOY_BUTTON_A)
+					t.check(p.hits==seals,"no duplicate seal")
+			else:
+				t.pad(JOY_BUTTON_X)
+				if calls.size()==2:t.pad(JOY_BUTTON_A)
+		p.tick(1.0/rate,axis)
+	t.check(calls.size()==3 and calls[0]!=calls[1] and calls[1]!=calls[2] and calls[2]!=calls[0],"all three distinct escapes")
+	t.check((p.state=="lost" and p.hits==0) if fail else (p.state=="won" and p.health==3),"tide at %d Hz, camping %s"%[rate,fail])
+
 func run(t):
 	var g=t.g;var p=g.plaza
 	var before=g.profile.d.duplicate(true);var prior=g.pos
@@ -25,6 +67,8 @@ func run(t):
 	t.check(t.reach("plaza","calle",p.GATE),"reachable from opening spawn")
 	var entry=g.pos
 	t.pad(JOY_BUTTON_A)
+	t.pad(JOY_BUTTON_X)
+	t.check(not p.tide,"veteran challenge locked")
 	t.check(g.mode=="plaza" and p.state=="ready","A starts encounter")
 	await g.get_tree().process_frame
 	t.pad(JOY_BUTTON_A)
@@ -64,6 +108,20 @@ func run(t):
 		t.pad(JOY_BUTTON_Y);t.check(p.guided,"clarification when requested")
 		play(t,false,rate);t.pad(JOY_BUTTON_B)
 		t.check(g.profile.d.cash==55 and g.profile.d.plaza_best<=best,"no repeat farming")
+	var normal_time=g.profile.d.plaza_best
+	t.pad(JOY_BUTTON_A);t.pad(JOY_BUTTON_X)
+	t.check(p.tide and p.state=="hunt","X enters high tide")
+	waves(t,60,true)
+	t.check(g.profile.d.tide_best==0,"no credit for camping")
+	for rate in [40,60,90]:
+		if p.state=="lost":t.pad(JOY_BUTTON_A)
+		else:
+			t.pad(JOY_BUTTON_A);t.pad(JOY_BUTTON_A);t.pad(JOY_BUTTON_X)
+		t.check(p.tide,"retry keeps mode")
+		waves(t,rate,false)
+		t.check(g.profile.d.tide_best>0 and g.profile.d.plaza_best==normal_time and g.profile.d.cash==55,"separate time without farming")
+		t.check(is_equal_approx(g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d))).tide_best,g.profile.d.tide_best),"wave record persists")
+	t.pad(JOY_BUTTON_B)
 	for i in range(4):
 		t.check(t.reach("roof",str(i),p.ROOFS[i]),"reachable launch %d"%i)
 		var takeoff=g.pos

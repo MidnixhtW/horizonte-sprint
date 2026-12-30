@@ -41,3 +41,9 @@ LB repeats the active order. After you have understood an ingredient or quantity
 Run `bash audit.sh` in the assembled folder for controller, campaign, exploration, combat and dialogue checks. Run `bash audit.sh --family` for the shorter call suite. On a Deck, also test subtitle legibility, audio, controller timing, frame pacing and suspend followed by resume. A Codex project agent named horizonte_auditor is available for independent reviews.
 
 Progress is stored in guardianes.json beside camino_barrio.json. First launch imports compatible progress and leaves the earlier file alone.
+
+## Marea alta
+
+After beating El Blindado, return and press X on the ready screen. Each successful bait triggers a wave. Read the escape relative to the red ring. Cross horizontally, change rows on the same side, or go diagonally. A parry buys 0.55 seconds. B dashes. Stop inside a ring and press A to resolve early or wait there until the water reaches the top. A wrong guess costs a heart. Y marks safety and LB repeats the call with optional Spanish system speech. Three escapes win. This mode keeps its own best time.
+
+Design reference for the animated crest and foam was the [MIT licensed Godot water demo](https://github.com/emilje/godot-water-shader). The arena uses original 2D drawing code. No shader or assets were imported.
