@@ -143,7 +143,9 @@ func fly(dt):
 	if flight<1:return
 	if not g.blocked(Vector2i(route_to)):g.pos=route_to
 	g.pet_pos=g.pos;g.close_overlay();g.refresh_route();g.context=g.nearest()
-	g.pulse(.22,.37,.08);g.checkpoint()
+	g.pulse(.22,.37,.08)
+	if g.pos==route_to:g.storm.landing(route_to)
+	g.checkpoint()
 
 func airborne()->Vector2:
 	return route_from.lerp(route_to,flight)
@@ -209,6 +211,10 @@ func action(a):
 
 func settle(success:bool,parry=false):
 	if state!="rush":return
+	if not tide and aim.distance_to(MID)>1:
+		for i in range(4):
+			if aim.distance_to(POSTS[i])<=64:
+				g.storm.read_lane((target%2)*2,i%2==target%2,guided,2)
 	drowned=false;retreat=boss;state="return";timer=.85
 	if success:
 		last_clue=ES[target].to_lower();last_parry=parry
@@ -220,6 +226,7 @@ func settle(success:bool,parry=false):
 		hits+=1
 		if hits>=3:
 			state="won";g.profile.d.roofs=true
+			g.storm.won_plaza()
 			if g.profile.d.plaza_best<=0 or elapsed<g.profile.d.plaza_best:g.profile.d.plaza_best=elapsed
 			g.sound("win");g.checkpoint()
 	else:

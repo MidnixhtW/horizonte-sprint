@@ -7,6 +7,7 @@ const RED=Color("#ff835c")
 const WHITE=Color("#fff6df")
 const INK=Color("#102323ee")
 var g
+var gale=preload("res://src/gale.gd").new(self)
 var practice=false
 var festival_run=false
 var order=[0,1,2]
@@ -74,16 +75,19 @@ func begin(training=false,festival=false):
 	traits=[]
 	wave=0
 	if not practice:
+		if g.profile.d.roof_power!="":traits.append(g.profile.d.roof_power)
 		for id in g.profile.d.expedition_badges:
 			var perk={"barrio":"brisa","huerto":"vida","sendero":"eco","costa":"fuego"}.get(id,"")
-			if perk!="":traits.append(perk)
+			if perk!="" and not traits.has(perk):traits.append(perk)
 	reset()
 func reset():
+	gale.spent=false
 	if practice:
 		var rival=order[wave]
 		var life=[26,40,58][wave]
 		g.combat={"name":["El Vigía","La Marea","El Guardián"][rival],"art":"g"+str(rival+1),"enemy":life,"max_enemy":life,"damage":4+wave,"max_hp":24,"hp":remaining,"respect":0,"respect_goal":6+wave*2,"finished":false,"impact":0.0}
 	else:
+		g.combat.storm_turn=false
 		g.combat.hp=g.combat.max_hp
 		g.combat.enemy=g.combat.max_enemy
 		g.combat.finished=false
@@ -124,9 +128,12 @@ func action(a):
 	if state=="ready":
 		if a=="hz_b":
 			if practice:exit()
-			else:g.mode="combat";g.input_delay=.15
+			else:
+				g.combat.storm_turn=g.storm.active()
+				g.mode="combat";g.input_delay=.15
 		elif a=="hz_a":telegraph()
 		return
+	if state=="gale" and a!="hz_b":gale.action(a);return
 	if stun>0:return
 	if a=="hz_b" and recharge<=0:
 		var direct=Input.get_vector("hz_left","hz_right","hz_up","hz_down")
@@ -167,6 +174,7 @@ func finish():
 	if c.finished:return
 	if c.hp<=0:
 		state="lost";c.finished=true;return
+	if state=="gale" or gale.start():return
 	if c.enemy>0 and c.respect<c.respect_goal:return
 	c.finished=true
 	if practice:
@@ -218,9 +226,9 @@ func perfect_dodge()->bool:
 	return false
 
 func tick(dt:float,axis:Vector2):
-	if pause or state not in ["warn","recover","pursue"]:return
+	if pause or state not in ["warn","recover","pursue","gale"]:return
 	clock+=dt;elapsed+=dt
-	timer-=dt
+	if state!="gale" or not g.combat.get("storm_turn",false):timer-=dt
 	for key in ["swing","recharge","riposte","stagger","text_time","stun","flash"]:
 		set(key,maxf(0,get(key)-dt))
 	moving=axis.length()>.16
@@ -229,6 +237,11 @@ func tick(dt:float,axis:Vector2):
 	if dash>0:motion=dash_dir*1110*minf(dt,dash)
 	if stun>0:motion=pushed*dt*stun*9
 	hero=(hero+motion).clamp(FLOOR.position,FLOOR.end)
+	if state=="gale":
+		if gale.blocked>=0 and hero.distance_to(gale.SPOTS[gale.blocked])>76:gale.blocked=-1
+		dash=maxf(0,dash-dt)
+		if timer<=0:gale.resolve()
+		return
 	if state=="pursue":
 		boss=boss.move_toward(hero,(295 if phase() else 218)*dt)
 		if timer<=0 or boss.distance_to(hero)<120:telegraph()
@@ -272,6 +285,7 @@ func draw(u):
 	u.centered("Respeto %d / %d"%[c.respect,c.respect_goal],Rect2(420,77,440,36),20,WHITE)
 	u.paragraph(c.name,Vector2(863,44),357,22,GOLD,1)
 	u.meter(Rect2(864,84,340,18),c.enemy,c.max_enemy,RED)
+	if state=="gale" and not pause:gale.draw(u);return
 	if state=="warn":
 		if attack=="sweep":
 			u.draw_circle(boss,182,Color("#ed704137"))
@@ -325,9 +339,10 @@ func draw(u):
 		return
 	var title="El duelo"
 	var info="Esquiva el rojo con B. Luego ataca con X o habla con Y."
-	var hint="A   Empezar            B   Volver"
+	var hint="A   Empezar            B   Volver" if practice else "A   Tiempo real            B   Por turnos"
 	if g.profile.d.english or g.profile.d.immersion:
 		info="Dodge red with B. Hit X or talk with Y during the opening."
+		if not practice:hint="A   Live duel       B   Turn-based"
 	if not traits.is_empty() and state=="ready":
 		title="Duelo  ·  "+", ".join(traits).capitalize()
 	if festival_run and state=="ready":

@@ -4,6 +4,14 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Vendaval
+
+Start a fresh campaign and talk to Emily. Follow one of her leads or discover another hidden den on your own. Defeat its guardian and challenge El Blindado. Your first rooftop crossing grants a lasting combat advantage. Brisa speeds up your next dodge and Fuego strengthens counters. The café and market jobs are optional. Saves already past the invitation keep their original story route.
+
+Follow the Spanish clues to search around landmarks. Stand in a circle and press A to investigate. RT gives a hint. Compare witness accounts before you defend Camilo. Choose which guardian to face on the way to Andrés.
+
+During a storm, move into cover and press A to take shelter. “Evita la ventana” means “avoid the window.” LB repeats the warning and Y shows a hint. For unlimited time to understand each warning, choose B on the guardian ready screen. Both modes use the same shelters.
+
 ## El Blindado
 
 Walk down and right from the starting point to the armadillo in the plaza. Press A to enter and A to fight. Hold the named ring until the line turns red. Dodge sideways with B or parry with X just before contact. Three successful charges open two rooftop crossings. Press A at the green arrows. Tap RB again after a burst to chain a second one outdoors.

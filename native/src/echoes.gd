@@ -156,6 +156,7 @@ func hurt(line):
 
 func resolve():
 	if state!="flight":return
+	g.storm.read_lane(target,absf(shot-LANES[target])<=110,assisted,1)
 	if absf(shot-LANES[target])>110:
 		hurt("Era "+["el de la izquierda","el del centro","el de la derecha"][target]);return
 	hits+=1;g.sound("hit");g.pulse(.25,.41,.1)
@@ -164,6 +165,7 @@ func resolve():
 	state="won";assisted=g.profile.d.english or g.profile.d.immersion
 	if first:
 		g.profile.d.echoes.append(ANIMALS[index])
+		g.storm.won_echo()
 		g.checkpoint()
 	g.sound("win")
 
@@ -319,8 +321,11 @@ func draw(u):
 		line=RUMORS[missing] if missing>=0 else "Cuatro refugios conectados. Tu impulso se recarga más rápido."
 		detail=(RUMORS_EN[missing] if assisted else "") if missing>=0 else "All four linked. Outdoor bursts recharge faster."
 		if missing<0 and not cleared(3):
-			line="Hay otra senda. Primero, termina el turno de la cafetería."
-			detail="Finish the café shift to open the orchard." if assisted else ""
+			line="Hay otra senda. Sigue la historia para abrir el huerto."
+			detail="Continue the story to open the orchard." if assisted else ""
+		if first and g.storm.at(2):
+			line="¡Una escama! El Blindado bloquea el paso a los techos."
+			detail="Challenge El Blindado in the plaza." if assisted else ""
 		keys="A   Volver      Y   English      ·      "+("Conecta dos refugios para viajar" if next_den(index)<0 else "A en el refugio y luego X para viajar")
 	u.box(Rect2(90,372,1100,290),INK,color,19)
 	u.centered(title,Rect2(106,395,1068,57),34,GOLD)

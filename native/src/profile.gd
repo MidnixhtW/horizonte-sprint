@@ -26,7 +26,7 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"version":4,"echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
+	return {"version":4,"storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
@@ -45,6 +45,16 @@ func normalise(raw: Dictionary) -> Dictionary:
 	out.tide_best=clampf(float(out.tide_best),0,99999) if out.roofs else 0.0
 	out.plaza_best=clampf(float(out.plaza_best),0,99999) if out.roofs else 0.0
 	out.chapter = clampi(out.chapter,0,9)
+	if out.chapter==4 and out.english and out.storm:out.wind_aid=true
+	out.trail_id=clampi(int(out.trail_id),0,2)
+	out.wind_step=clampi(int(out.wind_step),0,2)
+	var order=[]
+	for n in out.wind_order:
+		if (n is float or n is int) and float(n)>=0 and float(n)<=3 and int(n)==n and not order.has(int(n)):order.append(int(n))
+	out.wind_order=order if order.size()==3 and order.has(1) and order.has(3) else [1,3,0]
+	out.wind_read=["gust_v4_tree","gust_v4_table","gust_v4_chair","gust_v4_window","last_v4_tree","last_v4_table","last_v4_chair","last_v4_window","echo_left","echo_right","echo_v4_between","plaza_left","plaza_right"].filter(func(k):return k in out.wind_read)
+	if not out.storm or out.chapter<4 or out.roof_power not in ["brisa","fuego"]:out.roof_power=""
+	if out.storm and out.chapter>=3:out.roofs=true
 	if out.chapter!=9 or out.promise not in ["juntos","valor"]:out.promise=""
 	out.luz_best=clampf(float(out.luz_best),0,99999) if out.promise!="" else 0.0
 	out.minute=clampi(int(out.minute),0,1439)
@@ -124,7 +134,7 @@ func normalise(raw: Dictionary) -> Dictionary:
 			if not (o is int or o is float) or int(o)<0 or int(o)>=(8 if activity.kind=="cafe" else memory.data.market.size()):valid=false
 		for o in activity.tray:
 			if not o in permitted:valid=false
-		if valid and int(i)>=0 and int(i)<orders.size() and ((story and ((activity.kind=="cafe" and out.chapter==1) or (activity.kind=="market" and out.chapter==4))) or (not story and out.chapter>=(2 if activity.kind=="cafe" else 5) and int(daily.get(activity.kind,0))<out.day)):
+		if valid and int(i)>=0 and int(i)<orders.size() and ((story and not out.storm and ((activity.kind=="cafe" and out.chapter==1) or (activity.kind=="market" and out.chapter==4))) or (not story and out.chapter>=(2 if activity.kind=="cafe" else 5) and int(daily.get(activity.kind,0))<out.day)):
 			out.activity={"kind":activity.kind,"story":story,"index":int(i),"orders":orders,"tray":activity.tray,"help":activity.get("help",false)==true,"full_help":activity.get("full_help",false)==true,"assisted":activity.get("assisted",activity.get("help",false))==true,"wrong":activity.get("wrong",false)==true,"cash":clampi(int(cash),0,100),"ticket":safe_ticket(activity.get("ticket",""),out)}
 			var other=activity.get("other",{})
 			if other is Dictionary and other.get("tray") is Array and other.tray.size()<=6 and int(i)+1<orders.size():

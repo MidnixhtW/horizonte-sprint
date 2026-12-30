@@ -65,6 +65,7 @@ var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
+var storm=preload("res://src/storm.gd").new(self)
 var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
 var plaza=preload("res://src/plaza.gd").new(self)
@@ -412,7 +413,8 @@ func handle(a: String):
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
 	if a=="hz_lb":
 		if mode=="construct" and not journey.puzzle.get("help",false):return
-		if mode=="world" and not job.is_empty():orders_duo.replay()
+		if mode=="world" and storm.on_trail() and storm.at(4):speak(storm.line())
+		elif mode=="world" and not job.is_empty():orders_duo.replay()
 		elif not last_voice.is_empty(): speak(last_voice)
 		return
 	if a=="hz_menu":
@@ -466,6 +468,7 @@ func handle(a: String):
 			elif a=="hz_prev":mode="map";selected=0
 			elif a=="hz_next":
 				if not job.is_empty():orders_duo.switch_tray()
+				elif storm.on_trail() and storm.at(4):storm.assist()
 				elif not journey.active().is_empty():journey.open()
 				else:living.open_contracts()
 			elif a=="hz_x":
@@ -567,6 +570,8 @@ func open_dialog(id: String,line: String,en: String,choices: Array,correct: int,
 	var aid=profile.d.english or (profile.memory.scaffold(profile.d,key) if answer>=0 else profile.d.immersion)
 	dialog={"who":id,"line":line,"en":en,"choices":opts,"correct":answer,"key":key,"help":aid,"full_help":profile.d.english,"wrong":false,"ticket":profile.memory.begin(profile.d) if answer>=0 else ""}
 	if answer<0 and not key.is_empty():profile.memory.expose(profile.d,key,"dialogue")
+	if storm.active() and key in ["witness_rivera","witness_bell","padre"]:
+		dialog.think=true
 	dialog_callback=cb;input_delay=.1
 	speak(line)
 
@@ -578,6 +583,7 @@ func choose_dialog(index: int):
 		dialog.wrong=true
 		announce(memory_feedback(dialog.key,"Casi. Escucha otra vez."),2.5);sound("no");pulse(.12,0,.06);checkpoint()
 		return
+	var invitation=dialog.get("key","")=="invite" and dialog.who=="boone"
 	var ending=dialog.get("key","")=="finale" and dialog.who=="boone"
 	var cb=dialog_callback
 	var contract_offer=dialog.get("contract_offer","")
@@ -586,7 +592,8 @@ func choose_dialog(index: int):
 	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
 	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
 	close_overlay();sound("ok");pulse(.13,.35,.06)
-	if ending:festival.choose(index)
+	if invitation:storm.invite(index)
+	elif ending:festival.choose(index)
 	elif cb.is_valid():cb.call()
 	if (not contract_offer.is_empty() or reminder) and index==1:living.greet(who)
 	elif not role_menu.is_empty():
@@ -609,14 +616,16 @@ func talk(id: String):
 		return
 	var ch=profile.d.chapter
 	if id=="boone" and ch==0:
-		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["¡Claro! Vamos a ayudar.","¿La fiesta fue anoche?","¿Ya encontraron el farol?"],0,func():progress(15,20),"invite")
+		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["Voy por las plumas detrás de la Aduana.","Voy a investigar los ruidos junto a la iglesia.","Voy a seguir el silbido cerca del mural."],-1,Callable(),"invite")
+	elif (id=="marsh" and storm.at(1)) or (id=="vega" and storm.at(4)):
+		announce(storm.tip(),4)
 	elif id=="marsh" and ch>=1:
 		if ch>=2 and int(profile.d.daily.get("cafe",0))==profile.d.day:
 			living.greet(id)
 		elif ch>=2:role_dialog(id,"Si me ayuda detrás del mostrador, le guardo algo recién hecho.","If you help me behind the counter, I'll save you something fresh.","Preparar pedidos","cafe")
 		else:
 			open_dialog(id,"¡A la orden, mijo! Hoy tengo la cafetería llena y dos manos no me alcanzan.","At your service, dear! The café is full today and two hands aren't enough.",["Yo le ayudo. ¿Qué quieren los clientes?","Entonces vuelvo cuando haya clientes.","Qué bueno que hoy no hay trabajo."],0,func():start_cafe(ch==1),"cafe_offer")
-	elif id=="vet" and ch==2:
+	elif id=="vet" and ch==2 and not storm.at(2):
 		open_dialog(id,"Encontré una cuerda rota. El farol cayó cerca de la plaza, entre la cafetería y la Casa de la Cultura. ¿Lo buscas?","I found a broken rope. The lantern fell near the square, between the café and the Casa de la Cultura. Will you look for it?",["Voy a buscar el farol.","Voy a buscar la cuerda en el taller.","Voy a comprar un farol nuevo."],0,func():progress(12,15),"lantern_clue")
 	elif id=="vega" and ch>=4:
 		if ch>=5 and int(profile.d.daily.get("market",0))==profile.d.day:
@@ -635,6 +644,8 @@ func talk(id: String):
 				profile.d.clues.append(id);reward(8,10)
 				if profile.d.clues.size()>=3:progress(12,20)
 			,"witness_"+id)
+	elif id=="ruiz" and storm.guard_needed():
+		announce("Habla con el Vigía del Huerto o la Sombra del Sendero.",4)
 	elif id=="ruiz" and ch==6:
 		open_dialog(id,"Ya escuchamos a todos. A veces acusamos a alguien antes de escuchar. ¿Qué cree usted que pasó con el farol?","We have heard everyone. Sometimes we accuse someone before listening. What do you think happened to the lantern?",["El viento rompió la cuerda. Camilo estaba ayudando.","Camilo soltó los nudos de la cuerda.","Alguien se llevó el farol para su casa."],0,func():progress(15,20),"padre")
 	elif id=="rivera" and (ch==7 or ch>=9):
@@ -658,6 +669,7 @@ func near_point(p: Vector2,range_dist: float=1.65) -> bool:
 func nearest() -> Dictionary:
 	var candidates=[]
 	if room_id.is_empty():
+		if storm.slot()>=0:return {"kind":"wind","id":"wind","name":"Buscar rastros","p":pos}
 		if journey!=null and journey.searching() and pos.round()-journey.origin() in journey.SIDES:
 			return {"kind":"search","id":journey.step().site,"name":"Buscar aquí","p":pos}
 		for n in npcs:
@@ -665,7 +677,7 @@ func nearest() -> Dictionary:
 		for b in builds:
 			if content.rooms.has(b.id) or b.id in ["fin","spire"]:
 				candidates.append({"kind":"enter","id":b.id,"name":b.n,"p":Vector2(b.dx,b.dy)})
-		if profile.d.chapter==3:
+		if profile.d.chapter==3 and not storm.at(3):
 			candidates.append({"kind":"lantern","id":"story","name":"Farol perdido","p":Vector2(lantern_pos)})
 		if profile.d.chapter>=9:
 			for f in daily_spots:
@@ -698,6 +710,7 @@ func interact():
 		announce("Acércate a una persona o a un lugar.",1.5)
 		return
 	match n.kind:
+		"wind":storm.search()
 		"echo":echoes.enter(int(n.id))
 		"plaza":plaza.begin()
 		"roof":plaza.leap(int(n.id))
@@ -714,7 +727,7 @@ func interact():
 			elif n.id=="spire": start_battle(profile.d.chapter==7) if profile.d.chapter>=7 else announce("Andrés te guiará cuando estés listo.")
 			else: enter_room(n.id)
 		"lantern":
-			if n.id=="story" and profile.d.chapter==3:profile.memory.expose(profile.d,"story_farol","exploration");progress(22,20)
+			if n.id=="story" and profile.d.chapter==3 and not storm.at(3):profile.memory.expose(profile.d,"story_farol","exploration");progress(22,20)
 			elif profile.d.chapter>=9:
 				var found=profile.d.daily.get("hunt_found",[])
 				if not found.has(n.id):
@@ -731,7 +744,8 @@ func target_location() -> Vector2:
 		return Vector2(-999,-999)
 	if not profile.d.contract.is_empty():return living.route_goal()
 	if journey!=null and not journey.active().is_empty():return journey.goal()
-	if profile.d.chapter==3: return Vector2(lantern_pos)
+	if storm.on_trail() and storm.goal()!=storm.HIDDEN:return storm.goal()
+	if profile.d.chapter==3 and not storm.at(3): return Vector2(lantern_pos)
 	if profile.d.chapter==5:
 		for id in ["rivera","bell"]:
 			if not profile.d.clues.has(id):
@@ -754,6 +768,7 @@ func objective() -> String:
 	if not profile.d.contract.is_empty():return str(living.active_quest().get("title","Encargo"))+(" · Regresa" if profile.d.contract.get("found",false) else " · Busca")
 	if family!=null and family.only_call_left():return "Llama a Baye"
 	if profile.d.chapter<9:
+		if storm.active() and storm.objective(false)!="":return storm.objective(false)
 		return str(content.campaign.QUESTS_V[profile.d.chapter].task)
 	return "Bitácora · X para revivir la fiesta"
 
@@ -762,6 +777,7 @@ func objective_en() -> String:
 	if journey!=null and not journey.active().is_empty():return "Expedition · read the clue (RT)"
 	if not profile.d.contract.is_empty():return "Return to your neighbor" if profile.d.contract.get("found",false) else "Find the item using your journal"
 	if family!=null and family.only_call_left():return "Call Baye · Y opens the journal"
+	if storm.active() and storm.objective(true)!="":return storm.objective(true)
 	if profile.d.chapter<9:return str(content.campaign.QUESTS_V[profile.d.chapter].taskEn)
 	return "Journal · X for Lantern Night"
 
@@ -899,11 +915,13 @@ func prepare_job_prompt():
 	job.full_help=profile.d.english;job.assisted=job.help;job.wrong=false
 	job.ticket=profile.memory.begin(profile.d)
 func start_cafe(story: bool):
+	if storm.active():story=false
 	if not story and (profile.d.chapter<2 or int(profile.d.daily.get("cafe",0))==profile.d.day):
 		announce("Vuelve cuando haya otro encargo.");return
 	job={"kind":"cafe","story":story,"index":0,"orders":initial_orders("cafe",3 if story else 2,story),"tray":[],"help":profile.d.english,"assisted":profile.d.english,"wrong":false,"cash":0,"ticket":profile.memory.begin(profile.d)}
 	prepare_job_prompt();enter_room("orderly",true);checkpoint();speak(current_order().line)
 func start_market(story: bool):
+	if storm.active():story=false
 	if not story and (profile.d.chapter<5 or int(profile.d.daily.get("market",0))==profile.d.day):announce("No hay encargo del mercado.");return
 	job={"kind":"market","story":story,"index":0,"orders":initial_orders("market",2,story),"tray":[],"help":profile.d.english,"assisted":profile.d.english,"wrong":false,"cash":0,"ticket":profile.memory.begin(profile.d)}
 	prepare_job_prompt();enter_room("bx",true);checkpoint();speak(current_order().line)
@@ -974,6 +992,8 @@ func start_battle(story: bool,encounter: String="",trial:bool=false):
 	if trial:hp+=8+trial_rank*5
 	combat={"story":story,"encounter":encounter,"trial":trial,"trial_rank":trial_rank,"discipline":0,"last_player_action":"","player_counts":{},"name":spec.get("name","El Guardián"),"art":spec.get("art","g3"),"enemy":hp,"max_enemy":hp,"hp":max_health(),"max_hp":max_health(),"energy":mini(4,1+int(profile.bonus("energy"))),"respect":0,"respect_goal":int(spec.get("respect",6))+2*trial_rank,"damage":int(spec.get("damage",5))+trial_rank,"pattern":spec.get("pattern",["charge","guard","open","charge","open","guard","open"]),"turn":0,"help":false,"paused":false,"message":"Lee la intención y responde.","intent":"charge","finished":false,"combo":0,"status":"","last_action":"","impact":0.0}
 	mode="combat";selected=0;cooldown=.2;play_music("battle");battle_tell()
+	if (story and storm.at(7)) or (storm.active() and encounter in ["huerto","sendero"] and not trial):
+		duel.begin(false)
 
 func battle_tell():
 	var pattern=combat.pattern
@@ -1055,10 +1075,15 @@ func battle_turn(action: String):
 		announce(memory_feedback(combat.get("key","battle_"+intent),"Lee la intención."),2.5)
 		sound("hit");pulse(.65,.65,.17)
 	combat.turn+=1;cooldown=.36 if not profile.d.reduce_motion else .15
-	if combat.enemy<=0 or combat.respect>=combat.respect_goal:
-		settle_victory()
-	elif combat.hp<=0:
+	if combat.get("storm_turn",false) and combat.hp>0 and duel.gale.start():
+		mode="duel";input_delay=.18;checkpoint();return
+	finish_turn()
+
+func finish_turn():
+	if combat.hp<=0:
 		combat.finished=true;combat.message="Respira e inténtalo de nuevo."
+	elif combat.enemy<=0 or combat.respect>=combat.respect_goal:
+		settle_victory()
 	else:battle_tell()
 	checkpoint()
 
@@ -1077,7 +1102,7 @@ func settle_victory():
 		reward(30+combat.trial_rank*10+bonus,25+combat.trial_rank*5);checkpoint()
 	elif not combat.encounter.is_empty():
 		var spec=living.encounter_index[combat.encounter]
-		profile.d.bosses[combat.encounter]=outcome;reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
+		profile.d.bosses[combat.encounter]=outcome;refresh_route();reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
 	else:profile.d.daily.battle=profile.d.day;reward(34+int(profile.bonus("job")),30);checkpoint()
 	sound("win")
 
@@ -1225,6 +1250,7 @@ func setting(i: int):
 		0:
 			profile.d.english=not profile.d.english
 			if profile.d.english:
+				if storm.at(4):profile.d.wind_aid=true
 				if not profile.d.expedition.is_empty():profile.d.expedition.assisted=true;profile.d.expedition.build_help=true
 				if not job.is_empty():
 					job.help=true;job.full_help=true;job.assisted=true

@@ -224,6 +224,7 @@ func world_hud():
 				paragraph(guide,at+Vector2(19,43),350,17,LIGHT,3)
 		footer(keys)
 	else:
+		game.storm.hud(self)
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()
 			if not st.is_empty():
@@ -232,7 +233,7 @@ func world_hud():
 				paragraph(st.line,Vector2(45,158),362,21,LIGHT,4)
 				txt(("A · Buscar en el círculo" if game.journey.searching() else "LT · Mapa") + "    RT · Pista",Vector2(45,267),16,MUTE)
 		if not game.context.is_empty():interact_prompt(game.context.name)
-		footer([["A","Interactuar","hz_a"],["X","Ruta","hz_x"],["Y","Bitácora","hz_y"],["LT","Mapa","hz_prev"],["RT","Encargos" if game.profile.d.expedition.is_empty() else ui_word("expedition"),"hz_next"],["RB","Impulso",""],["≡","Ajustes","hz_menu"]])
+		footer([["A","Interactuar","hz_a"],["X","Ruta","hz_x"],["Y","Bitácora","hz_y"],["LT","Mapa","hz_prev"],["RT","Pista" if game.storm.on_trail() and game.storm.at(4) else "Encargos" if game.profile.d.expedition.is_empty() else ui_word("expedition"),"hz_next"],["RB","Impulso",""],["≡","Ajustes","hz_menu"]])
 	if game.room_id.is_empty():
 		var target=game.target_location()
 		if target.x!=-999:
@@ -274,9 +275,12 @@ func dialogue():
 	var h=paragraph("Escucha…   LB · Repetir    X · Ver texto" if heard else d.line,Vector2(298,381),900,25,LIGHT,3)
 	if d.help:paragraph(mixed(d.en,d.get("full_help",false)),Vector2(298,381+h+2),900,17,MUTE,2)
 	if d.get("think",false):
-		paragraph("¿Qué le dirías? Responde en voz alta.",Vector2(298,550),880,26,GOLD,2)
+		var question="¿Qué le dirías? Responde en voz alta."
+		if d.key in ["witness_rivera","witness_bell"]:question="¿Qué pasó? Cuenta con tus palabras lo que oíste."
+		if d.key=="padre":question="Defiende a Camilo. ¿Dónde estaba cuando cayó el farol?"
+		paragraph(question,Vector2(298,550),880,26,GOLD,2)
 		paragraph("Say your reply first. Press A to compare. Your voice stays private.",Vector2(298,608),880,20,MUTE,2)
-		footer([["A","Ver respuestas","hz_a"],["LB","Repetir","hz_lb"],["Y","English","hz_y"],["B","Colgar","hz_b"]])
+		footer([["A","Ver respuestas","hz_a"],["LB","Repetir","hz_lb"],["Y","English","hz_y"],["B","Volver","hz_b"]])
 		return
 	var start=545 if d.help else 530
 	var count=d.choices.size()

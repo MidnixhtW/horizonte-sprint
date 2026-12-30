@@ -271,7 +271,7 @@ func _draw():
 	if not game.profile.d.pet.is_empty():
 		entries.append({"kind":"actor","id":"pet","pet":true,"p":game.pet_pos,"depth":game.pet_pos.x+game.pet_pos.y+1})
 	if game.mode!="roof":entries.append({"kind":"actor","id":"hero","p":game.pos,"depth":game.pos.x+game.pos.y+1})
-	if game.room_id.is_empty() and game.profile.d.chapter==3:
+	if game.room_id.is_empty() and game.profile.d.chapter==3 and not game.storm.at(3):
 		entries.append({"kind":"lantern","p":Vector2(game.lantern_pos),"depth":game.lantern_pos.x+game.lantern_pos.y+1})
 	if game.room_id.is_empty() and game.profile.d.chapter>=9:
 		for f in game.daily_spots:
@@ -343,6 +343,7 @@ func _draw():
 		draw_line(jump-Vector2(0,42),jump-Vector2(0,42)-foot(game.plaza.route_from).direction_to(foot(game.plaza.route_to))*63,Color("#a5efd67a"),7)
 		sprite_at(data.character("hero",game.facing,2,game.profile.d.fit),jump,89)
 		return
+	game.storm.draw_tracks(self)
 	# Trail points are ground markers between actor interactions.
 	if game.room_id.is_empty() and game.journey!=null and game.journey.searching():
 		var center_pos=game.journey.origin()

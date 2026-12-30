@@ -1,0 +1,125 @@
+extends RefCounted
+
+# The boss drives the player between shelters at half health or half respect.
+const SPOTS=[Vector2(264,366),Vector2(1016,366),Vector2(264,620),Vector2(1016,620)]
+const ITEMS=[
+	["details","tree","el árbol","tree","v4_tree"],
+	["interior","table","la mesa","table","v4_table"],
+	["interior","chair","la silla","chair","v4_chair"],
+	["details","window","la ventana","window","v4_window"]]
+var d
+var spent=false
+var order=[]
+var count=0
+var destination=0
+var guided=false
+var repeat=false
+var hint=""
+var previous=-1
+var blocked=-1
+
+func _init(duel):
+	d=duel
+
+func start():
+	var g=d.g
+	if spent or d.practice or not d.phase():return false
+	if not ((g.storm.at(7) and g.combat.story) or (g.storm.active() and not g.combat.trial and g.combat.encounter in ["huerto","sendero"])):return false
+	spent=true
+	count=0;previous=-1
+	order=[0,1,2,3]
+	for i in [3,2,1]:
+		var j=d.rng.randi_range(0,i)
+		var temp=order[i];order[i]=order[j];order[j]=temp
+	d.boss=Vector2(640,470)
+	d.state="gale";d.swing=0;d.riposte=0;d.stun=0;d.flash=0;d.text_time=0
+	blow()
+	return true
+
+func blow():
+	var g=d.g
+	var options=[]
+	for i in range(4):
+		if i!=previous and d.hero.distance_to(SPOTS[i])>120:options.append(i)
+	destination=options[d.rng.randi_range(0,options.size()-1)]
+	previous=destination;blocked=-1
+	var item=ITEMS[order[destination]]
+	hint="¡Busca refugio donde está "+item[2]+"!"
+	if g.combat.story:
+		var decoy=ITEMS[(order[destination]+1)%4][2]
+		hint="¡Evita "+decoy+"! Corre hacia "+item[2]+"."
+	guided=g.profile.d.english or (g.profile.d.immersion and count==0 and not g.combat.story)
+	repeat=false
+	d.duration=5.2 if not g.combat.story else 4.4;d.timer=d.duration
+	d.dash=0;d.recharge=0
+	g.speak(hint)
+
+func action(a):
+	if a=="hz_y":guided=true
+	elif a=="hz_lb":
+		if not repeat:
+			d.timer+=2;d.duration+=2;repeat=true
+		d.g.speak(hint)
+	elif a=="hz_a" and d.dash<=0:
+		for i in range(SPOTS.size()):
+			if i!=blocked and d.hero.distance_to(SPOTS[i])<=76:
+				resolve();return
+
+func resolve():
+	if d.state!="gale":return
+	var g=d.g;var c=g.combat
+	var ok=d.hero.distance_to(SPOTS[destination])<=76
+	var item=ITEMS[order[destination]]
+	var key=("last_" if c.story else "gust_")+item[4]
+	if key not in g.profile.d.wind_read:
+		g.profile.d.wind_read.append(key)
+		g.profile.remember(key,ok,guided,"combat",g.profile.memory.begin(g.profile.d))
+		g.checkpoint()
+	if not ok:
+		for i in range(SPOTS.size()):
+			if d.hero.distance_to(SPOTS[i])<=76:blocked=i
+		c.hp=maxi(0,c.hp-c.damage);d.hits_taken+=1
+		g.pulse(.55,.66,.12);g.sound("no")
+		if c.hp<=0:
+			if c.get("storm_turn",false):g.mode="combat";g.finish_turn()
+			else:d.finish()
+			return
+		# The same shelter stays safe. Recovery help never earns unaided credit.
+		d.timer=d.duration;guided=true;d.dash=0;d.recharge=0
+		g.speak(hint);return
+	count+=1;g.pulse(.12,.23,.08);g.sound("ok")
+	if count<2:blow();return
+	if c.get("storm_turn",false):
+		d.state="ready";g.mode="combat";g.input_delay=.18;g.finish_turn();return
+	d.state="recover";d.timer=1.5;d.dash=0;d.recharge=0
+	d.boss=d.hero.move_toward(Vector2(640,470),112)
+	d.committed="";d.riposte=1.4;d.safe=true;d.say("¡Ahora!")
+	d.finish()
+
+func draw(u):
+	var g=d.g
+	var color=d.JADE
+	var progress=1-clampf(d.timer/d.duration,0,1)
+	u.draw_rect(Rect2(44,212,1192,505),Color(.12,.5,.65,.12+progress*.2))
+	if not g.profile.d.reduce_motion:
+		for i in range(24):
+			var p=Vector2(52+fposmod(d.clock*465+float(i*347),1100),244+i*19)
+			u.draw_line(p,p+Vector2(77,-16),Color("#b1e6f64a"),3,true)
+	for i in range(4):
+		var p=SPOTS[i];var item=ITEMS[order[i]]
+		var edge=color if guided and destination==i else d.GOLD
+		u.draw_circle(p,76,Color("#091725bb"))
+		u.draw_arc(p,76,0,TAU,56,edge,5 if d.hero.distance_to(p)<=76 else 2,true)
+		u.image(g.content.sprite(item[0],item[1]),Rect2(p-Vector2(56,82),Vector2(112,95)))
+		if guided and i==destination:u.centered("AQUÍ",Rect2(p.x-66,p.y+16,132,40),21,color)
+	u.image(u.scene_image(g.combat.art),Rect2(568,327,144,165))
+	u.image(g.content.character("hero",0 if d.heading.x>=0 else 3,int(d.clock*12)%4 if d.moving else 0,g.profile.d.fit),Rect2(d.hero-Vector2(40,85),Vector2(80,98)))
+	u.box(Rect2(173,145,934,55),d.INK,d.GOLD,12)
+	u.centered(hint,Rect2(178,151,924,40),24,d.WHITE)
+	if not g.combat.get("storm_turn",false):u.meter(Rect2(318,207,644,10),d.timer,d.duration,d.RED if progress>.75 else color)
+	var sub="Vendaval   %d / 2"%(count+1)
+	if guided:sub+="   ·   "+ITEMS[order[destination]][3]
+	if g.combat.get("storm_turn",false):sub+="   ·   Sin reloj"
+	u.box(Rect2(454,536,372,55),d.INK,color,12)
+	u.centered(sub,Rect2(460,542,360,42),22,color)
+	u.footer([["A","Refugiarse"],["B","Esquivar"],["Y","Pista"],["LB","Repetir"],["≡","Pausa"]])
