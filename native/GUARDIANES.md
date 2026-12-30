@@ -24,6 +24,12 @@ In Llamar a la familia, press A for the regular call or X to try speaking before
 
 There is no microphone input. Only the selected responses count toward in-game comprehension. The game cannot assess pronunciation or certify proficiency. The extra questions are text with optional system speech.
 
+## El doble pedido
+
+At the café or market, press RT when at least two orders remain. RT switches trays, so you can collect ingredients for both customers in one trip. A picks up items. B removes the last item from the active tray. Deliver both together at the counter. The first attempt earns an extra eight pesos if both orders are correct, even with language help. A mistake keeps your work and points to a correction. “Falta una vela” means you need one more candle. “Sobra una vela” means you have one too many.
+
+LB repeats the active order. After you have understood an ingredient or quantity without help, a matching second order can start with recorded audio alone. X reveals the Spanish transcript and Y offers English. Help counts toward practice, separate from independent comprehension. Neither tray tests speaking ability. Both trays resume after saving. Finish the shift to collect your pay.
+
 ## Verification
 
 Run `bash audit.sh` in the assembled folder for controller, campaign, exploration, combat and dialogue checks. Run `bash audit.sh --family` for the shorter call suite. On a Deck, also test subtitle legibility, audio, controller timing, frame pacing and suspend followed by resume. A Codex project agent named horizonte_auditor is available for independent reviews.

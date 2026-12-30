@@ -118,6 +118,22 @@ func normalise(raw: Dictionary) -> Dictionary:
 			if not o in permitted:valid=false
 		if valid and int(i)>=0 and int(i)<orders.size() and ((story and ((activity.kind=="cafe" and out.chapter==1) or (activity.kind=="market" and out.chapter==4))) or (not story and out.chapter>=(2 if activity.kind=="cafe" else 5) and int(daily.get(activity.kind,0))<out.day)):
 			out.activity={"kind":activity.kind,"story":story,"index":int(i),"orders":orders,"tray":activity.tray,"help":activity.get("help",false)==true,"full_help":activity.get("full_help",false)==true,"assisted":activity.get("assisted",activity.get("help",false))==true,"wrong":activity.get("wrong",false)==true,"cash":clampi(int(cash),0,100),"ticket":safe_ticket(activity.get("ticket",""),out)}
+			var other=activity.get("other",{})
+			if other is Dictionary and other.get("tray") is Array and other.tray.size()<=6 and int(i)+1<orders.size():
+				var second=safe_ticket(other.get("ticket",""),out)
+				var valid_pair=not second.is_empty() and not out.activity.ticket.is_empty() and second!=out.activity.ticket and int(orders[int(i)])!=int(orders[int(i)+1])
+				var pool=content.campaign.ORDERS if activity.kind=="cafe" else memory.data.market
+				var a=pool[int(orders[int(i)])].items.duplicate()
+				var b=pool[int(orders[int(i)+1])].items.duplicate()
+				a.sort();b.sort()
+				if a==b:valid_pair=false
+				for item in other.tray:
+					if item not in permitted:valid_pair=false
+				if valid_pair:
+					out.activity.revealed=activity.get("revealed",true)==true
+					out.activity.other={"ticket":second,"tray":other.tray}
+					for k in ["help","full_help","assisted","wrong","revealed"]:
+						out.activity.other[k]=other.get(k,true)==true
 
 	var adventure=content.read_json("adventure",{})
 	var quests=adventure.get("quests",[])

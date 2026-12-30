@@ -177,16 +177,40 @@ func world_hud():
 		var order=game.current_order()
 		var r=Rect2(26,118,390,270 if game.job.help else 210)
 		box(r,DARK,Color("#a68b55"),12)
-		txt("PEDIDO %d / %d"%[game.job.index+1,game.job.orders.size()],Vector2(45,130),17,GOLD)
-		var offset=paragraph(str(order.line),Vector2(45,160),351,23,LIGHT,3)
+		var duo=game.orders_duo
+		var paired=duo.paired()
+		txt(("DOBLE" if paired else "PEDIDO %d / %d"%[game.job.index+1,game.job.orders.size()])+"   ·   "+order.who,Vector2(45,130),17,GOLD)
+		var offset=paragraph("Escucha   ·   X para leer" if duo.listening else str(order.line),Vector2(45,160),351,23,LIGHT,3)
 		if game.job.help:
 			offset+=paragraph(mixed(str(order.en),game.job.get("full_help",false)),Vector2(45,160+offset),351,17,MUTE,2)
 		var tray=game.job.tray.map(func(x):return game.GOODS.get(x,x))
 		var text="Bandeja: "+(" · ".join(tray) if not tray.is_empty() else "vacía")
 		paragraph(text,Vector2(45,160+offset+5),351,17,GOLD,2)
 		if not game.context.is_empty():
-			interact_prompt(game.context.name)
-		footer([["A","Recoger / servir","hz_a"],["B","Quitar / salir","hz_b"],["Y","Pista","hz_y"],["LB","Escuchar","hz_lb"],["RB","Correr",""]])
+			var label=game.context.name
+			var action=str(game.context.get("id",""))
+			if game.job.help and action.begins_with("pick:"):label+="  ·  "+game.GOODS_EN[action.substr(5)]
+			if paired and action=="deliver":label="Servir los dos" + ("  ·  Serve both" if game.job.help else "")
+			interact_prompt(label)
+		var keys=[["A","Servir / recoger","hz_a"],["B","Quitar / salir","hz_b"],["Y","English","hz_y"],["LB","Repetir","hz_lb"]]
+		if duo.available():
+			keys.append(["RT","Cambiar" if paired else ("Doble" if game.job.wrong else "Doble +$8"),"hz_next"])
+			if duo.listening:keys.append(["X","Leer","hz_x"])
+			var at=Vector2(26,r.end.y+8)
+			box(Rect2(at,Vector2(390,120)),DARK,Color("#719e89"),12)
+			if paired:
+				txt("RT   ·   "+duo.other_order().who,at+Vector2(19,12),19,GREEN)
+				var held=game.job.other.tray.map(func(x):return game.GOODS.get(x,x))
+				paragraph(" · ".join(held) if not held.is_empty() else "Bandeja vacía",at+Vector2(19,42),350,18,LIGHT,2)
+				txt("Sirve las dos juntas" if game.job.wrong or game.job.other.wrong else "Sirve las dos sin errores · +$8",at+Vector2(19,89),16,GOLD)
+			else:
+				txt("RT   ·   ¿Otro pedido?",at+Vector2(19,12),20,GREEN)
+				var tip=not game.job.wrong
+				var guide="RT cambia de bandeja. Sirve las dos juntas." + (" Gana $8 al primer intento." if tip else "")
+				if game.profile.d.english or game.job.help:
+					guide="RT switches trays. Serve both together." + (" Earn $8 extra on the first try." if tip else "")
+				paragraph(guide,at+Vector2(19,43),350,17,LIGHT,3)
+		footer(keys)
 	else:
 		if not game.profile.d.expedition.is_empty():
 			var st=game.journey.clue()

@@ -664,6 +664,8 @@ func run(game):
 	pad(JOY_BUTTON_A);pad(JOY_BUTTON_DPAD_DOWN);pad(JOY_BUTTON_A)
 	check(g.mode=="title" and g.profile.d.chapter==0 and g.pos==Vector2(17,21),"restart returns to a new title")
 	g.close_overlay()
+	print("TEST: paired orders, RT, speech fallback, retries, save and tips")
+	await load("res://tests/double_order_test.gd").new().run(self)
 	print("TEST: live fights, perk combinations and peaceful settlement")
 	await load("res://tests/duel_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)

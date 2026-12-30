@@ -32,6 +32,7 @@ const CAT_LABEL = ["Vestuario","Compañeros","Equipo","Mi casa","Inversiones"]
 var content
 var living
 var journey
+var orders_duo=preload("res://src/double_order.gd").new(self)
 var duel=preload("res://src/duel.gd").new(self)
 var family
 var last_answer_clean=false
@@ -156,7 +157,9 @@ func _ready():
 			if str(job.get("ticket","")).is_empty():job.ticket=profile.memory.begin(profile.d)
 			if profile.d.english:
 				job.help=true;job.full_help=true;job.assisted=true
+			if profile.d.english:orders_duo.english()
 			enter_room("orderly" if saved.kind=="cafe" else "bx",true)
+			orders_duo.replay()
 			if not saved.get("story", false) and int(profile.d.daily.get(saved.kind,0))>=profile.d.day:
 				job={};profile.d.activity={}
 	# Normal launch is at a safe exterior position; no stranded activity UI.
@@ -377,7 +380,8 @@ func handle(a: String):
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
 	if a=="hz_lb":
 		if mode=="construct" and not journey.puzzle.get("help",false):return
-		if not last_voice.is_empty(): speak(last_voice)
+		if mode=="world" and not job.is_empty():orders_duo.replay()
+		elif not last_voice.is_empty(): speak(last_voice)
 		return
 	if a=="hz_menu":
 		if mode in ["world","title"]: open_settings()
@@ -429,14 +433,17 @@ func handle(a: String):
 			elif a=="hz_a": interact()
 			elif a=="hz_prev":mode="map";selected=0
 			elif a=="hz_next":
-				if not journey.active().is_empty():journey.open()
+				if not job.is_empty():orders_duo.switch_tray()
+				elif not journey.active().is_empty():journey.open()
 				else:living.open_contracts()
 			elif a=="hz_x":
+				if not job.is_empty():orders_duo.reveal();return
 				if journey.offer_route():return
 				route_on=not route_on;refresh_route()
 				announce("Ruta visible" if route_on else "Ruta oculta",1.4)
 			elif a=="hz_y":
 				if not job.is_empty():
+					orders_duo.reveal()
 					if job.help and not job.get("full_help",false):job.full_help=true
 					else:job.help=not job.help;job.full_help=job.help
 					job.assisted=job.assisted or job.help;checkpoint()
@@ -563,7 +570,7 @@ func role_dialog(id:String,line:String,en:String,service:String,key:String):
 	dialog.role_menu=key
 func talk(id: String):
 	if not job.is_empty() and id in ["marsh","vega"]:
-		speak(current_order().line);announce("Reúne los ingredientes y vuelve al mostrador.")
+		orders_duo.replay();announce("Reúne los pedidos y vuelve al mostrador.")
 		return
 	var ch=profile.d.chapter
 	if id=="boone" and ch==0:
@@ -772,6 +779,7 @@ func ask_leave():
 
 func leave_room():
 	if room_id.is_empty():return
+	orders_duo.listening=false
 	room_id="";room_data={};job={};profile.d.activity={}
 	pos=return_pos
 	if blocked(Vector2i(pos.round()),""):pos=Vector2(17,21)
@@ -806,6 +814,7 @@ func room_action(action: String):
 	if action=="farm_cook":living.cook();return
 	if action.begins_with("pick:"):
 		if job.is_empty():return
+		leave_ask=0
 		if job.tray.size()<6:
 			job.tray.append(action.substr(5));sound("ok");pulse(.11,.15,.03);checkpoint()
 			announce("+"+GOODS[action.substr(5)],1)
@@ -846,6 +855,7 @@ func initial_orders(kind:String,count:int,story:bool)->Array:
 	while order_ids.size()<count:order_ids.append(choose_order(kind,order_ids))
 	return order_ids
 func prepare_job_prompt():
+	orders_duo.listening=false
 	var key="order_"+current_order().id
 	job.help=profile.memory.scaffold(profile.d,key)
 	job.full_help=profile.d.english;job.assisted=job.help;job.wrong=false
@@ -868,6 +878,8 @@ func memory_feedback(key:String,fallback:String)->String:
 	return "Pista · "+profile.memory.label(id)+" = "+profile.memory.meaning(id)
 func deliver():
 	if job.is_empty():return
+	leave_ask=0
+	if orders_duo.paired():orders_duo.deliver();return
 	var order=current_order()
 	var given=job.tray.duplicate();given.sort()
 	var expected=order.items.duplicate();expected.sort()
@@ -880,8 +892,12 @@ func deliver():
 		job.tray=[];sound("no");announce(memory_feedback(key,"Casi. Revisa el pedido."),3)
 		checkpoint();speak(order.line);return
 	profile.remember(key,true,job.help or job.assisted or job.wrong,job.kind,job.ticket)
-	job.cash+=10+int(profile.bonus("tip")) if job.kind=="cafe" else 13
-	job.index+=1;job.tray=[];job.help=profile.d.english;job.assisted=profile.d.english;job.wrong=false
+	finish_orders(1,0)
+
+func finish_orders(count:int,bonus:int):
+	var extra="  ·  Propina +$%d"%bonus if bonus>0 else ""
+	job.cash+=count*(10+int(profile.bonus("tip")) if job.kind=="cafe" else 13)+bonus
+	job.index+=count;job.tray=[];job.help=profile.d.english;job.assisted=profile.d.english;job.wrong=false
 	if job.index>=job.orders.size():
 		var story=job.story
 		var kind=job.kind
@@ -891,7 +907,7 @@ func deliver():
 		if story:progress(money,25)
 		else:reward(money,20)
 		leave_room()
-		announce("¡Excelente trabajo! +%d pesos"%money,3)
+		announce("Total $%d  ·  Incluye $%d de propina"%[money,bonus] if bonus>0 else "¡Excelente trabajo! +%d pesos"%money,3)
 		return
 	else:
 		# Re-select the next physical order at the moment it is needed. The
@@ -900,7 +916,7 @@ func deliver():
 		var completed=job.orders.slice(0,int(job.index))
 		job.orders[int(job.index)]=choose_order(job.kind,completed)
 		prepare_job_prompt()
-		checkpoint();sound("ok");announce("¡Perfecto! El siguiente pedido.",2)
+		checkpoint();sound("ok");announce("¡Perfecto! El siguiente pedido."+extra,2)
 		speak(current_order().line)
 
 func max_health() -> int: return 24+int(profile.bonus("hp"))+int(profile.d.meal)
@@ -1158,6 +1174,7 @@ func close_settings():
 	close_overlay()
 	if settings_back=="title":mode="title";selected=1
 func restart_progress():
+	orders_duo.listening=false
 	burst_left=0;burst_wait=0
 	if not profile.restart():announce(profile.error,3);mode="settings";selected=8;return
 	room_id="";room_data={};job={};combat={};care={};review={};journey.puzzle={};family.call={}
@@ -1172,14 +1189,19 @@ func setting(i: int):
 				if not profile.d.expedition.is_empty():profile.d.expedition.assisted=true;profile.d.expedition.build_help=true
 				if not job.is_empty():
 					job.help=true;job.full_help=true;job.assisted=true
+					orders_duo.english()
 				if not profile.d.contract.is_empty():profile.d.contract.assisted=true
 		1:profile.d.music=not profile.d.music;play_music("town",true);update_ambience()
-		2:profile.d.voice=not profile.d.voice
+		2:
+			profile.d.voice=not profile.d.voice
+			if not profile.d.voice:orders_duo.reveal();voice.stop()
 		3:profile.d.reduce_motion=not profile.d.reduce_motion
 		4:profile.d.settings.rumble=not profile.d.settings.rumble
 		5:
 			profile.d.settings.fps=40 if int(profile.d.settings.fps)==60 else 60;Engine.max_fps=int(profile.d.settings.fps)
-		6:profile.d.immersion=not profile.d.immersion
+		6:
+			profile.d.immersion=not profile.d.immersion
+			if not profile.d.immersion:orders_duo.reveal()
 		7:
 			profile.d.settings.tts=not profile.d.settings.tts
 			if profile.d.settings.tts and not test_mode and DisplayServer.get_name()!="headless":
@@ -1206,7 +1228,8 @@ func speak(line: String):
 	var m=content.voices[line]
 	if cached_voice_file!=str(m[0]) or cached_voice==null:
 		cached_voice=AudioStreamMP3.load_from_file("res://assets/audio/"+str(m[0]));cached_voice_file=str(m[0])
-	if cached_voice==null:return
+	if cached_voice==null:
+		voice.stop();voice_end=-1;if_music_volume();return
 	voice.stream=cached_voice;voice.play(float(m[1]));voice_end=float(m[2]) if m.size()>2 and m[2]!=null else -1.0
 	if_music_volume()
 func update_ambience():
