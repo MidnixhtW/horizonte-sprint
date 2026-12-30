@@ -51,6 +51,7 @@ func simulate(t,skill):
 				if skill=="reflex" and b.kind=="gate" and not b.lit:g.handle("hz_y")
 				if skill=="reflex" and b.kind=="order":goal=c.lane
 				go(g,c,goal)
+				if b.get("practice",false) and c.lane==goal:g.handle("hz_rb")
 			elif b.kind=="grab" and not b.done:
 				if skill!="reflex":go(g,c,b.right)
 			elif b.kind=="catch":

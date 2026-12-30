@@ -6,11 +6,15 @@ The Family release supplies the engine and assets. Extract its Linux ZIP into a 
 
 ## La Sombra (chase)
 
-A new game opens on a street chase. La Sombra stole the lantern and the street ahead is dark. Andrés and Emily can see what you can’t, so they shout. “¡A la izquierda!” means go left. Move before the carts appear and you gain on her. New shouts come with English, then Spanish alone, then only the voice. LB repeats and Y brings the meaning back.
+A new game opens on a street chase. La Sombra stole the lantern and the street ahead is dark. Andrés and Emily can see what you can’t, so they shout. “¡A la izquierda!” means go left. Move before the carts appear and you gain on her. Early moves on the right call gradually fade the translation and then the recorded line’s text. Missing a call or showing its meaning never advances this count. LB repeats and Y brings the meaning back.
 
-Neighbors and family call out questions while you run. The road stays clear while they talk. Pick the lane with your answer. A miss costs a little ground and the question comes back without a hint. The answer lights up after a second miss.
+Neighbors and family call out questions while you run. The road stays clear while they talk. Pick the lane with your answer. A miss costs a little ground. You hear the right answer and the question comes back with its meaning. The answer lights up after a second miss.
 
-Emily does exactly what you tell her, right or wrong. If you are close enough at the end, listen for where La Sombra went, get to that lane and press X before you can see her. Two tackles win, and you get three tries.
+In the opening chase, listen to the greeting and its reply. Watch who’s talking when you greet Doña Rosa. Y gives you the reply with its meaning.
+
+Emily needs you to guide her through the carts. Your lane picks the words. The dotted trail previews her path. Press RB to send your command. Take as long as you need. If you send her into a cart, try the same street again for free. Later the clear lane changes. The road keeps moving this time. LB reads the selected call and Y restores the example. This practices recognition and gives no writing or speaking credit.
+
+If you are close enough at the end, listen for where La Sombra went, get to that lane and press X before you can see her. Two tackles win, and you get three tries.
 
 Thirty chases follow the Radio Bahía topics. Eight family nights cover the door, the questions, the table, coffee, asking people to slow down, helping, a party and saying goodbye. Lines you know come back after about one, three, seven and twenty one real days. Losing a chase takes nothing away. Press X on the chase card to write instead, or Y then LT outdoors for another chase.
 ## Brisa

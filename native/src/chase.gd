@@ -56,6 +56,7 @@ var freeze=0.0
 var slow=0.0
 var sparks=[]
 var coin_run=0
+var assisted_or_missed=false
 var heard_now=0
 var shouts_now=0
 var last_shout=-1
@@ -132,10 +133,13 @@ func question(id,which):
 		var f=family[int(str(id).substr(1))*3+which]
 		return {"who":f.who,"ask":f.ask,"ask_en":f.ask_en,"react":"","goal":"","elder":f.elder,"replies":[[f.reply,f.reply_en],[f.wrong1,f.wrong1_en],[f.wrong2,f.wrong2_en]]}
 	var s=g.coast.rows[int(id)].scenes[which]
+	var goal=s.goal
+	if str(id)=="0" and which==1:goal="Tell Doña Rosa you’re well. Ask her back using usted."
 	# These questions have many true answers, so say what you want to tell them, in English, and find the Spanish.
-	return {"who":s.who,"ask":s.line,"ask_en":s.translation,"react":s.answer,"goal":s.goal,"elder":s.who in ["marsh","bell","ruiz"],"replies":rows[int(id)][which]}
+	return {"who":s.who,"ask":s.line,"ask_en":s.translation,"react":s.answer,"goal":goal,"elder":s.who in ["marsh","bell","ruiz"],"replies":rows[int(id)][which]}
 
 func model(id):
+	if str(id)=="0":return question(id,0).replies[0]
 	if is_family(id):
 		var f=family[int(str(id).substr(1))*3]
 		return [f.reply,f.reply_en]
@@ -189,7 +193,7 @@ func times(id):
 func begin():
 	phase="run";clock=0;lane=1;x=0;hop=0;want_jump=0;hurt=0;dash=0;charge=0;shake=0;freeze=0;slow=0
 	gap=START_GAP;speed=9;distance=0;props=[];note="";note_en="";note_time=0;flash=0;sparks=[];coin_run=0
-	heard_now=0;shouts_now=0;last_shout=-1;stays=0;missed=[];caught=false;fresh=false;beat={};act=0
+	assisted_or_missed=false;heard_now=0;shouts_now=0;last_shout=-1;stays=0;missed=[];caught=false;fresh=false;beat={};act=0
 	emily_lane=1;emily_hop=0;run_time=0;slow_time=0;paused=false
 	var id=key();var n=int(str(id).trim_prefix("f"))
 	place=n%5
@@ -207,7 +211,12 @@ func build(id):
 	if is_family(id):c[2]=3
 	var old=due()
 	if not old.is_empty():beats.append({"kind":"gate","id":old[0],"which":rng.randi_range(0,2 if is_family(old[0]) else 1),"old":true})
-	beats.append({"kind":"model","es":card_line[0],"en":card_line[1]})
+	var intro=id=="0" and not data().runs.has(id)
+	if intro:
+		var q=question(id,0)
+		beats.append({"kind":"model","es":q.ask,"en":"Andrés   ·   "+q.ask_en})
+	beats.append({"kind":"model","es":card_line[0],"en":("You   ·   " if intro else "")+card_line[1]})
+	var turn=rng.randi_range(0,1) if intro else -1
 	var asks=[[id,0],[id,1],[id,2 if is_family(id) else 0]]
 	if c[2]==2:asks=[[id,0],[id,1]]
 	var kind="no" if twist==3 else "shout"
@@ -218,7 +227,10 @@ func build(id):
 	var middle=ceili(left*.5)
 	for i in range(middle):
 		beats.append({"kind":"shout","act":1,"fix":kind=="no" and i<fixes})
-		if i==0 and emily>0:beats.append({"kind":"order","act":1});emily-=1
+		if i==0 and emily>0:
+			if intro:beats.append({"kind":"order","act":1,"practice":true,"case":turn})
+			else:beats.append({"kind":"order","act":1})
+			emily-=1
 		if i==0 and grabs>0:beats.append({"kind":"grab","act":1});grabs-=1
 	beats.append({"kind":"row","n":3,"act":1})
 	var first_night=is_family(id) and not data().runs.has(id)
@@ -230,6 +242,7 @@ func build(id):
 		beats.append({"kind":"shout","act":2,"fix":kind=="no" and middle+i<fixes})
 		if emily>0:beats.append({"kind":"order","act":2});emily-=1
 		if grabs>0:beats.append({"kind":"grab","act":2});grabs-=1
+	if intro:beats.append({"kind":"order","act":2,"case":1-turn,"transfer":true})
 	beats.append({"kind":"row","n":4,"act":2})
 	if first_night:
 		var m2=question(id,asks[-1][1]).replies[0];beats.append({"kind":"model","es":m2[0],"en":m2[1]})
@@ -357,9 +370,9 @@ func start_shout():
 func caption():
 	if beat.kind!="shout":return 0
 	var after=beat.t>=beat.hit
-	if beat.stage<2 or (after and not beat.heard):return 2
+	if g.profile.d.english or beat.stage<2 or (after and not beat.heard):return 2
 	if not spoken(beat.say):return 2 if beat.stage<4 else 1
-	if beat.stage<4 and not early():return 1
+	if beat.stage<4:return 1
 	return 0
 
 func early():
@@ -372,7 +385,7 @@ func start_gate():
 	var q=question(beat.id,beat.which)
 	beat.q=q;beat.len=clip_len(q.ask)
 	var row=data().runs.get(str(beat.id),{})
-	beat.seen=not row.is_empty() or beat.get("again",0)>0
+	beat.seen=not row.is_empty() and beat.get("again",0)==0
 	beat.decide=3.4 if beat.get("old",false) else (3.0 if beat.seen else 3.8)
 	beat.order=shuffle3()
 	beat.right=beat.order.find(0);beat.lit=beat.get("again",0)>1;beat.helped=beat.lit
@@ -387,6 +400,7 @@ func shuffle3():
 
 func show_cards():
 	beat.cards=true;beat.clock=0.0
+	if beat.get("practice",false):return
 	props.append({"kind":"gate","z":GATE_SPEED*beat.decide})
 
 func pass_gate():
@@ -431,22 +445,36 @@ func clears(order,from,block,low):
 
 func start_order():
 	var cases=[[1,[false,true,true],false,0],[1,[true,true,false],false,1],[1,[true,true,true],true,2],[1,[true,false,true],false,3],[2,[true,false,true],false,0],[0,[true,false,true],false,1]]
-	var c=cases[rng.randi_range(0,cases.size()-1)]
+	var c=cases[int(beat.case)] if beat.has("case") else cases[rng.randi_range(0,cases.size()-1)]
 	beat.from=c[0];emily_lane=c[0];beat.block=c[1];beat.low=c[2];beat.answer=c[3]
 	var wrong=[]
 	for i in range(4):
 		if i!=beat.answer and not clears(i,beat.from,beat.block,beat.low):wrong.append(i)
+	if beat.has("case"):wrong=[1-beat.answer,2]
 	while wrong.size()>2:wrong.remove_at(rng.randi_range(0,wrong.size()-1))
 	beat.offer=[beat.answer]+wrong
 	beat.order=shuffle3()
 	beat.right=beat.order.find(0);beat.decide=3.9 if data().plays<3 else 3.1
-	beat.asked=data().plays>=3
+	beat.asked=data().plays>=3 and not beat.has("case")
 	beat.cards=not beat.asked;beat.lit=false;beat.wait=1.0 if beat.asked else 0.0
 	if beat.asked:say("¿Qué hago?")
 	else:show_cards()
+	if beat.get("practice",false):
+		assisted_or_missed=true
+		beat.helped=true
+		say(ORDERS[beat.answer][0])
 	beat.until=99.0
 
+func destination(order):
+	return clampi(beat.from+[-1,1,0,0][order],0,2)
+
+func road():
+	if beat.low:return "Low barriers across the whole street."
+	var lanes=["left","middle","right"]
+	return "Emily is in the "+lanes[beat.from]+" lane. Only the "+lanes[beat.block.find(false)]+" lane is clear."
+
 func pass_order():
+	if beat.done:return
 	var pick=beat.offer[beat.order[lane]];beat.done=true;beat.t=0.0;beat.tail=2.3;beat.obey=pick
 	say(ORDERS[pick][0]);tell(ORDERS[pick][0],ORDERS[pick][1],2.4)
 	beat.good=pick==beat.answer
@@ -454,13 +482,23 @@ func pass_order():
 	if pick==0:emily_lane=maxi(0,emily_lane-1)
 	elif pick==1:emily_lane=mini(2,emily_lane+1)
 	elif pick==2:emily_hop=JUMP
+	if beat.get("practice",false):
+		if beat.good:
+			g.sound("ok");flash=.45
+		else:
+			beats.push_front({"kind":"order","practice":true,"case":beat.case})
+		return
+	var assisted=beat.get("helped",false) or beat.get("again",0)>0 or g.profile.d.english or (data().plays<3 and not beat.get("transfer",false))
+	if assisted or not beat.good:assisted_or_missed=true
 	if beat.good:
 		gap=maxf(0,gap-9);flash=.7;g.sound("ok")
-		if not beat.get("helped",false):charge=mini(3,charge+1)
+		if not assisted:charge=mini(3,charge+1)
 	else:
 		gap=minf(START_GAP,gap+2)
 		if beat.get("again",0)<1:
-			beats.push_front({"kind":"order","again":1});beats.push_front({"kind":"shout"})
+			var again={"kind":"order","again":1}
+			if beat.has("case"):again.case=beat.case;again.transfer=true
+			beats.push_front(again);beats.push_front({"kind":"shout"})
 
 func start_grab():
 	var a=rng.randi_range(0,GRABS.size()-1);var picks=[a]
@@ -487,7 +525,7 @@ func start_catch():
 	beat.calls=0;beat.hits=0;beat.until=999.0;call_out()
 
 func call_out():
-	lane=1;beat.t=0.0;beat.calls+=1;beat.tried=false;beat.shown=false;beat.hit_now=false
+	lane=1;beat.peek=false;beat.t=0.0;beat.calls+=1;beat.tried=false;beat.shown=false;beat.hit_now=false
 	beat.target=rng.randi_range(0,2);beat.id=[2,8,5][beat.target]
 	var s=shouts[beat.id];beat.say=s.es;beat.en=s.en;beat.len=clip_len(s.es);beat.window=beat.len+(2.3 if data().plays<3 else 1.8)
 	say(s.es)
@@ -514,7 +552,7 @@ func finish():
 		fresh=not data().runs.has(id)
 		var row=data().runs.get(id,{"wins":0,"clean":0,"stamp":day(),"step":0})
 		row.wins+=1
-		if missed.is_empty():row.clean+=1
+		if missed.is_empty() and not assisted_or_missed and not d.english:row.clean+=1
 		if fresh:
 			row.stamp=day();d.air.boost=true;d.cash+=20;d.xp+=15
 		data().runs[id]=row
@@ -563,6 +601,7 @@ func action(a):
 			if not g.test_mode:g.play_music("town")
 		return
 	var kind=beat.get("kind","")
+	if beat.get("practice",false) and a in ["hz_a","hz_up","hz_x"]:return
 	match a:
 		"hz_left":lane=maxi(0,lane-1);beat.moved=true
 		"hz_right":lane=mini(2,lane+1);beat.moved=true
@@ -581,6 +620,8 @@ func action(a):
 				else:start_dash()
 			elif charge>0 and dash<=0:charge-=1;start_dash()
 		"hz_rb":
+			if choosing() and beat.get("practice",false):
+				pass_order();return
 			beat.moved=true
 			if kind=="shout" and beat.do=="jump" and early():beat.guess=true
 			if choosing():beat.go=true
@@ -590,15 +631,22 @@ func action(a):
 		"hz_lb":
 			if kind in ["shout","grab","catch"] and not beat.done:say(beat.say)
 			elif kind=="gate":say(beat.q.ask if not beat.done else beat.q.replies[0][0])
-			elif kind=="order":say("¿Qué hago?" if not beat.done else ORDERS[beat.obey][0])
+			elif kind=="order":
+				if beat.done:say(ORDERS[beat.obey][0])
+				elif beat.get("practice",false):say(ORDERS[beat.answer][0])
+				elif choosing():say(ORDERS[beat.offer[beat.order[lane]]][0])
+				else:say("¿Qué hago?")
+			elif kind=="model":say(beat.es)
 			else:say(model(key())[0])
 		"hz_y":
 			if kind=="gate" and not beat.done:
-				beat.lit=true;beat.helped=true;beat.moved=true
+				beat.lit=true;beat.helped=true;beat.moved=true;assisted_or_missed=true
 				say(beat.q.replies[0][0])
-			elif kind=="grab" and not beat.done:tell(beat.say,beat.en,2.5)
-			elif kind=="order" and choosing():beat.lit=true;beat.helped=true
-			elif kind=="shout":beat.stage=0;beat.peek=true
+			elif kind=="grab" and not beat.done:assisted_or_missed=true;tell(beat.say,beat.en,2.5)
+			elif kind=="order" and choosing():
+				beat.lit=true;beat.helped=true;assisted_or_missed=true;say(ORDERS[beat.answer][0])
+			elif kind=="catch" and not beat.shown:beat.peek=true;assisted_or_missed=true
+			elif kind=="shout":beat.stage=0;beat.peek=true;assisted_or_missed=true
 		"hz_b":paused=true
 
 func start_dash():
@@ -631,7 +679,7 @@ func tick(dt):
 	if speed<9:slow_time+=dt
 	var step=speed*dt
 	distance+=step
-	gap=clampf(gap-.2*dt,0,START_GAP)
+	if not beat.get("practice",false):gap=clampf(gap-.2*dt,0,START_GAP)
 	for p in props:
 		var before=p.z
 		if p.has("time"):
@@ -663,14 +711,22 @@ func step_beat():
 			if beat.t>=beat.until:next_beat()
 		"gate":
 			if beat.done:
-				if beat.react!="" and beat.t>beat.reply_len+.2:say(beat.react);note_time=maxf(note_time,2.4);beat.react=""
+				if beat.react!="" and beat.t>beat.reply_len+.2:
+					say(beat.react)
+					var meaning=""
+					if str(beat.id)=="0":meaning="All good, thanks." if beat.which==0 else "Fine, thank God."
+					tell(NAMES[beat.q.who]+"   ·   "+beat.react,meaning,maxf(1.5,clip_len(beat.react)))
+					beat.react=""
 				if beat.t>=beat.tail and beat.react=="":next_beat()
 			elif not beat.cards:
 				var hold=beat.len+(2.0 if beat.get("last",false) else .15)
 				if beat.t>=hold and (beat.moved or beat.t>=hold+3.5):show_cards()
 		"order":
 			if beat.done:
-				if not beat.good and beat.t>.95 and not beat.has("ouch"):beat.ouch=true;tell("¡Ay! ¡Eso no!","Ow! Not that!",1.6);g.sound("hit")
+				if not beat.good and beat.t>.95 and not beat.has("ouch"):
+					beat.ouch=true
+					var why="She needed to jump over the low barriers." if beat.low else ("Too high to jump. " if beat.obey==2 else "That lane is blocked. ")+road()
+					tell("¡Ay! ¡Eso no!   ·   "+ORDERS[beat.answer][0],why,beat.tail-.95);g.sound("hit")
 				if beat.get("ouch",false) and not beat.has("cry") and beat.t>clip_len(ORDERS[beat.obey][0])+.05:beat.cry=true;say("¡Ay! ¡Eso no!")
 				if beat.t>=beat.tail:next_beat()
 			elif not beat.cards and beat.t>=beat.wait:show_cards()
@@ -705,16 +761,17 @@ func touch(p):
 
 func log_shout(ok):
 	var id=str(beat.id);var d=data();var peek=beat.get("peek",false)
-	d.heard[id]=times(beat.id)+(0 if peek else 1)
 	if beat.heard and ok and not peek and not beat.get("guess",false):
+		d.heard[id]=mini(1000,times(beat.id)+1)
 		heard_now+=1;gap=maxf(0,gap-7);flash=.35;burst(8);g.sound("crit");d.slips.erase(id)
 		if twist==5:charge=mini(3,charge+1)
 	else:
 		# Leave the words up a moment longer when they were missed.
 		if beat.stage>=2:beat.until=beat.hit+1.6
 		if ok:gap=maxf(0,gap-(4 if beat.heard else 1))
+		if peek:return # A requested translation provides no independent recall evidence.
 		var n=int(d.slips.get(id,0))+1
-		if n>=2:d.heard[id]=maxi(1,d.heard[id]-3);n=0
+		if n>=2:d.heard[id]=maxi(0,times(beat.id)-3);n=0
 		if n>0:d.slips[id]=n
 		else:d.slips.erase(id)
 
@@ -809,9 +866,11 @@ func oval(c,a,b):
 func reply_cards(u):
 	var labels=[]
 	for i in range(3):
-		if beat.kind=="gate":labels.append([beat.q.replies[beat.order[i]][0],""])
+		if beat.kind=="gate":
+			var reply=beat.q.replies[beat.order[i]]
+			labels.append([reply[0],reply[1] if beat.helped else ""])
 		else:
-			var o=ORDERS[beat.offer[beat.order[i]]];labels.append([o[0],o[1] if data().plays<3 or beat.get("helped",false) else ""])
+			var o=ORDERS[beat.offer[beat.order[i]]];labels.append([o[0],o[1] if (data().plays<3 and not beat.get("transfer",false)) or beat.get("helped",false) or g.profile.d.english else ""])
 	for i in range(3):
 		var lit=beat.get("lit",false) and beat.right==i;var here=i==lane
 		var r=Rect2(52+i*397,292 if beat.kind=="gate" else 474,382,74)
@@ -909,12 +968,29 @@ func top_card(u):
 		else:u.centered("LB   ·   Hear it again",Rect2(440,44,490,60),22,u.MUTE)
 	elif kind=="order" and not beat.done:
 		u.box(Rect2(230,24,820,104),Color("#1c1833f0"),u.GOLD,18);face(u,"boone",Rect2(242,30,88,92))
-		u.centered("¿Qué hago?" if beat.asked else "Emily can’t see it. Tell her!",Rect2(340,30,700,92),30,u.LIGHT)
+		var practice=beat.get("practice",false)
+		var call="¿Qué hago?   /   What should I do?"
+		if practice or beat.get("lit",false):
+			call=ORDERS[beat.answer][0]+"    "+ORDERS[beat.answer][1]
+		u.centered(call,Rect2(340,29,700,44),25,u.LIGHT)
+		u.centered(road(),Rect2(340,73,700,39),21,u.GOLD)
+		if practice:
+			u.box(Rect2(215,222,850,50),Color("#1c1833f7"),u.GREEN)
+			u.centered("Move to the words you want to say. RB sends them. Take your time.",Rect2(220,226,840,42),21,u.GREEN)
+			var pick=beat.offer[beat.order[lane]]
+			var dest=destination(pick)
+			var a=at(beat.from-1,8.0)
+			var b=at(dest-1,17.0)
+			for i in range(1,10):
+				var t=i/10.0
+				var dot=a.lerp(b,t)-Vector2(0,52*sin(PI*t) if pick==2 else 0)
+				u.draw_circle(dot,4,u.GOLD)
+			u.draw_arc(b,21,0,TAU,32,u.GOLD,3,true)
 	elif kind=="catch":
 		u.box(Rect2(230,24,820,112),Color("#1c1833f5"),u.GREEN if beat.hit_now else u.GOLD,18)
-		var known=times(beat.id)>=4 and spoken(beat.say) and not beat.shown
+		var known=times(beat.id)>=4 and spoken(beat.say) and not beat.shown and not beat.peek and not g.profile.d.english
 		u.centered("Where did she go?" if known else beat.say,Rect2(240,30,800,56),32,u.LIGHT)
-		u.centered("X   Tackle her before you see her" if known or data().plays>3 else beat.en+"   ·   X  Tackle",Rect2(240,86,800,40),21,u.MUTE)
+		u.centered("X   Tackle her before you see her" if known or (data().plays>3 and not beat.peek and not g.profile.d.english) else beat.en+"   ·   X  Tackle",Rect2(240,86,800,40),21,u.MUTE)
 		for i in range(2):u.image(g.content.sprite("shopGear","lantern"),Rect2(592+i*52,146,42,56),Color.WHITE if i<beat.hits else Color(.25,.22,.4))
 
 func hud(u):
@@ -958,7 +1034,8 @@ func draw(u):
 	if paused:
 		u.draw_rect(Rect2(0,0,1280,800),Color(0,0,0,.55));u.box(Rect2(420,320,440,130),u.DARK,u.GOLD,18)
 		u.centered("Paused",Rect2(420,332,440,56),32,u.GOLD);u.centered("A keeps running, B picks another chase",Rect2(430,390,420,40),19,u.LIGHT);return
-	if beat.get("kind","")=="catch":u.footer([["← →","Move"],["X","Tackle","hz_x"],["LB","Hear it again","hz_lb"],["B","Pause","hz_b"]])
+	if beat.get("kind","")=="catch":u.footer([["← →","Move"],["X","Tackle","hz_x"],["Y","Meaning","hz_y"],["LB","Hear it again","hz_lb"],["B","Pause","hz_b"]])
+	elif choosing() and beat.get("practice",false):u.footer([["← →","Pick words"],["RB","Tell Emily","hz_rb"],["LB","Repeat","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
 	elif choosing() or (beat.get("kind","")=="gate" and not beat.get("done",false)):u.footer([["← →","Pick a lane"],["RB","Go now","hz_rb"],["LB","Hear it again","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
 	else:u.footer([["← →","Move"],["A","Jump","hz_a"],["X","Dash","hz_x"],["LB","Hear it again","hz_lb"],["Y","Meaning","hz_y"],["B","Pause","hz_b"]])
 
@@ -987,7 +1064,7 @@ func card(u):
 	elif t==3 and data().plays<3:t=4 if data().plays>1 else 0
 	u.txt(TWISTS[t],Vector2(238,356),25,u.LIGHT);u.txt(TWIST_EN[t],Vector2(238,390),20,u.MUTE)
 	var m=model(id)
-	u.txt(m[0],Vector2(238,440),28,u.LIGHT);u.txt(m[1],Vector2(238,476),20,u.MUTE)
+	u.txt(("You   ·   " if id=="0" else "")+m[0],Vector2(238,440),28,u.LIGHT);u.txt(m[1],Vector2(238,476),20,u.MUTE)
 	var back=due().size()
 	if back>0:u.txt(("A line" if back==1 else "Two lines")+" from another day will come back in this run.",Vector2(238,522),20,u.GREEN)
 	for i in range(order_list.size()):
