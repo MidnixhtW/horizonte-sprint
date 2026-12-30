@@ -46,6 +46,8 @@ func run(t):
 	for later in [false,true]:
 		for i in range(30):
 			c.select_call(i)
+			if i==2 and not later:
+				t.check(c.accept("Soy el amigo de Emily") and c.accept("Yo soy una amiga de Emily") and not c.accept("No soy amigo de Emily"),"natural introductions and negation")
 			var d=g.profile.d;var id=str(i)
 			for word in c.scene.answers[0].split(" "):
 				t.check(c.GLOSS.has(word),"gloss for "+word)

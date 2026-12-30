@@ -74,9 +74,9 @@
   },
   {
     "title": "Quién eres",
-    "example": "Soy de Cartagena.",
-    "en": "I’m from Cartagena.",
-    "note": "Use soy for yourself and somos for your crew. Yo and nosotros are optional.",
+    "example": "Soy amigo de Camilo. Somos de Cartagena.",
+    "en": "I’m a friend of Camilo’s. We’re from Cartagena.",
+    "note": "Soy amigo de names a friendship. Soy el amigo de means the specific friend. Somos de tells where we’re from.",
     "scenes": [
       {
         "who": "bell",
@@ -86,7 +86,15 @@
           "soy amigo de Emily",
           "soy amiga de Emily",
           "yo soy amigo de Emily",
-          "yo soy amiga de Emily"
+          "yo soy amiga de Emily",
+          "soy el amigo de Emily",
+          "soy la amiga de Emily",
+          "soy un amigo de Emily",
+          "soy una amiga de Emily",
+          "yo soy el amigo de Emily",
+          "yo soy la amiga de Emily",
+          "yo soy un amigo de Emily",
+          "yo soy una amiga de Emily"
         ],
         "translation": "Who are you?",
         "answer": "Entonces pasa, mijo."

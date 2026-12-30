@@ -4,6 +4,16 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Aguacero
+
+On the title screen press Y or Tab to watch a simulated controller run of the final rescue. Watch for the wrong deadline and how the player recovers by asking “¿A qué hora?” Press A to pause or B to exit. The replay uses fixed positions and word order.
+
+After the first catch, borrow an umbrella from Andrés. It buys you another 0.9 seconds. Then use usted with Doña Rosa to borrow a flashlight that reveals your post. The lender changes the deal each time. Confirm the new deadline or ask for the exact hour. Type your own words and press Enter, or press A once to reveal words, A to add, X to undo and RT to send. Y or F1 shows a model. Optional Spanish system speech supplies these new lines when enabled and available. Advanced listeners can reveal a hidden transcript with X or F3. Text is always available without audio.
+
+After finishing, open the journal with Y, press X for the festival, then RT or C for another storm. Lenders alternate and deadlines change. Catch the light, retell the deal to a partner and ask them to change one fact. X reveals an example after the catch. This practice gives no extra story credit.
+
+The journal counts a completed deal once. Opening the word tray, seeing a model or receiving a correction marks it supported, including after reload. A typed response without these aids still uses constrained phrase recognition. No microphone, pronunciation score or fluency assessment is involved.
+
 ## Pistas
 
 Press Y during the witness conversations, Baye’s call or the invitation to leave town. Move through the answers to see what each one means. Using help counts as supported practice. In battle, LT shows how to respond to the current threat. When you hear “escudo”, press X to focus while the shield is up.

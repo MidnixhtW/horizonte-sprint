@@ -10,6 +10,9 @@ func finish(t,pad):
 		g.profile.d.relay=r.restore(JSON.parse_string(JSON.stringify(g.profile.d.relay)))
 		g.talk("boone")
 		t.check(g.mode=="relay" and r.stage==n,"resume the current signal")
+		if n>0:
+			preload("res://tests/rain_test.gd").new().play(t,pad,n)
+			if not t.check(r.phase=="radio","back to Emily"):return
 		var s=r.example
 		t.check(not r.accepts("No "+s) and not r.accepts(s+" no") and r.accepts(s),"direction and negation")
 		t.check(not r.accepts(["Ve "+r.MOVE[r.mine],"Estaba "+r.PLACE[r.ally]+". Ahora está "+r.PLACE[r.old],"Ve "+r.MOVE[r.mine]+" y yo voy "+r.MOVE[r.ally]][n]),"swapped places rejected")
@@ -43,6 +46,25 @@ func finish(t,pad):
 		r.tick(1.2,0)
 	t.check(g.mode=="festival" and g.profile.d.relay.is_empty(),"rescue closes once")
 
+	var before_practice=g.profile.d.duplicate(true)
+	var test=preload("res://tests/rain_test.gd").new()
+	for round_no in [1,2]:
+		t.trigger(JOY_AXIS_TRIGGER_RIGHT)
+		if not t.check(g.mode=="relay" and r.practice and r.phase=="rain","festival practice"):return
+		var friend=r.stage==1
+		test.send(t,"Me prestas el paraguas hasta mañana" if friend else "Me presta la linterna hasta mañana",false)
+		test.send(t,"esta noche" if friend else "esta tarde",false)
+		t.check(r.phase=="rain" and r.rain.turn==1,"old time cannot solve return visit")
+		test.send(t,"esta tarde" if friend else "esta noche",false)
+		t.check(r.phase=="radio","new return time")
+		if round_no==1:
+			test.send(t,r.example,false)
+			for i in range(255):r.tick(1.0/60,signf(r.X[r.mine]-r.hero))
+			t.pad(JOY_BUTTON_X);r.tick(1.2,0)
+		else:t.pad(JOY_BUTTON_B)
+		t.check(g.festival.retell==(round_no==1),"retell only after the catch")
+		t.check(g.mode=="festival" and before_practice==g.profile.d,"practice never changes the save")
+
 func watch(t):
 	var g=t.g;var r=g.relay
 	g.mode="title"
@@ -52,7 +74,7 @@ func watch(t):
 	t.pad(JOY_BUTTON_A);r.tick(1,1)
 	t.check(r.paused and r.elapsed==0,"watch pause")
 	t.pad(JOY_BUTTON_A)
-	for i in range(2840):
+	for i in range(5400):
 		if i==500:t.pad(JOY_BUTTON_X);t.trigger(JOY_AXIS_TRIGGER_RIGHT);g.checkpoint()
 		r.tick(1.0/60,1)
 	t.check(r.phase=="done" and r.step==r.events.size() and g.profile.d==before,"replay cannot award progress")

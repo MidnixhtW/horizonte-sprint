@@ -10,6 +10,7 @@ const INK=Color("#0b1929f5")
 const SEA=Color("#86efd0")
 const GOLD=Color("#ffcf70")
 var g
+var rain=preload("res://src/rain.gd").new(self)
 var stage=0
 var phase=""
 var ally=0
@@ -31,6 +32,8 @@ var emily=640.0
 var remaining=0.0
 var slow=false
 var watching=false
+var practice=false
+var previous=2
 var paused=false
 var elapsed=0
 var label=""
@@ -45,9 +48,20 @@ static func restore(raw):
 	if not raw is Dictionary or raw.get("plan","") not in ["juntos","valor"]:return {}
 	var n=raw.get("stage")
 	if not (n is int or n is float) or n<0 or n>2 or n!=int(n):return {}
-	return {"stage":int(n),"plan":raw.plan}
+	var result={"stage":int(n),"plan":raw.plan}
+	if n>0 and typeof(raw.get("gear")) in [TYPE_FLOAT,TYPE_INT] and raw.gear==n:result.gear=int(n)
+	if n>0 and typeof(raw.get("coached"))==TYPE_BOOL and raw.coached:result.coached=true
+	return result
+
+func repeat_storm():
+	if g.mode!="festival" or g.profile.d.chapter!=9:return
+	practice=true;watching=false;paused=false
+	previous=3-previous;stage=previous
+	g.mode="relay";g.input_delay=.15;g.toast_timer=0
+	prepare()
 
 func start(demo=false):
+	practice=false
 	watching=demo;paused=false;elapsed=0;step=0;label="";button="Reading"
 	if demo:
 		events=preload("res://src/watch.gd").TRACE
@@ -62,6 +76,12 @@ func prepare():
 	var order=[0,1,2];order.shuffle()
 	if watching:order=[[2,0,1],[1,2,0],[0,1,2]][stage]
 	ally=order[0];mine=order[1];old=order[2]
+	clock=0
+	if stage>0 and (watching or g.profile.d.relay.get("gear",0)!=stage):
+		rain.begin();return
+	radio()
+
+func radio():
 	bank=Array(FRAMES[stage].split(" "))
 	if not watching:bank.shuffle()
 	phase="radio";clock=0;cursor=0;missed=0;slow=false;draft="";repair=""
@@ -101,6 +121,7 @@ func accepts(s):
 	return false
 
 func submit():
+	if phase=="rain":rain.submit();return
 	if phase!="radio":return
 	if g.voices.clean(draft) in ["otra vez","no entiendo","puedes repetir","mas despacio"]:
 		draft="";hint=true;g.speak(prompt);return
@@ -110,12 +131,25 @@ func submit():
 		if stage==2 and missed>=2:repair="Emily goes "+EN[ally]+". You go "+EN[mine]+". Use ve … y yo voy …"
 		if "derecho" in draft.to_lower():repair="Derecho is straight ahead. Derecha means right."
 		draft="";cursor=0;return
-	phase="run";repair="";clock=0;remaining=4.3-.55*stage
+	phase="run";repair="";clock=0;remaining=4.3-.55*stage+(.9 if stage==1 else 0.0)
 	g.sound("ok");g.speak("¡Listo! Voy "+MOVE[ally]+".")
 
 func action(a):
 	if phase=="done":return
-	if a=="hz_b":g.close_overlay();return
+	if a=="hz_b":
+		if practice:g.festival.open()
+		else:g.close_overlay()
+		return
+	if phase=="rain":
+		if a=="hz_lb":
+			if rain.audio:g.speak(rain.prompt)
+			else:rain.help()
+			return
+		if a=="hz_x" and rain.listening:rain.listening=false;return
+		if a=="hz_y":rain.help();return
+		if not rain.bank_open and a=="hz_a":
+			rain.bank_open=true;rain.support();return
+		if not rain.bank_open and a not in ["hz_next","hz_x"]:return
 	if a=="hz_lb":g.speak(prompt);hint=true;return
 	if a=="hz_y":hint=true;return
 	if phase=="run":
@@ -127,7 +161,7 @@ func action(a):
 			else:
 				phase="lit";clock=0;g.sound("win");g.pulse(.18,.31,.11)
 		return
-	if phase!="radio":return
+	if phase not in ["radio","rain"]:return
 	match a:
 		"hz_left":cursor=posmod(cursor-1,bank.size())
 		"hz_right":cursor=(cursor+1)%bank.size()
@@ -147,6 +181,7 @@ func key(e):
 		KEY_TAB:action("hz_a")
 		KEY_F1:action("hz_y")
 		KEY_F2:action("hz_lb")
+		KEY_F3:if phase=="rain":rain.listening=false
 		KEY_LEFT:action("hz_left")
 		KEY_RIGHT:action("hz_right")
 		KEY_UP:action("hz_up")
@@ -160,7 +195,7 @@ func tick(dt,axis):
 		while step<events.size() and events[step][0]<=elapsed:
 			var a=events[step][1];step+=1;label=a
 			button={"next":"RT  Send","stop":"Stick released","a":"A  Add","x":"X  Catch","y":"Y  Help"}.get(a,("Stick " if phase=="run" else "D-pad ")+a)
-			if a!="stop" and (phase=="radio" or a not in ["left","right"]):action("hz_"+a)
+			if a!="stop" and (phase in ["radio","rain"] or a not in ["left","right"]):action("hz_"+a)
 		elapsed+=1
 		axis=-1 if label=="left" else (1 if label=="right" else 0)
 	clock+=dt
@@ -172,10 +207,11 @@ func tick(dt,axis):
 			remaining=3;hint=true;slow=true;g.sound("no")
 			repair="Try again. Green will wait for X."
 	elif phase=="lit" and clock>=1.15:
+		if practice:g.festival.open(true);return
 		if not watching and (g.profile.d.chapter!=8 or g.profile.d.relay.get("stage",-1)!=stage):g.close_overlay();return
 		if stage<2:
 			stage+=1
-			if not watching:g.profile.d.relay.stage=stage;g.checkpoint()
+			if not watching:g.profile.d.relay.erase("gear");g.profile.d.relay.erase("coached");g.profile.d.relay.stage=stage;g.checkpoint()
 			prepare()
 		else:
 			phase="done"
@@ -183,8 +219,16 @@ func tick(dt,axis):
 
 func draw(u):
 	u.image(u.scene_image("bg_plaza"),Rect2(0,0,1280,800),Color(.42,.48,.62))
+	if stage>0:
+		for i in range(85):
+			var t=0.0 if g.profile.d.reduce_motion else clock
+			var p=Vector2(fposmod(149*i-t*115,1280),fposmod(83*i+t*520,800))
+			u.draw_line(p,p+Vector2(-4,17),Color("#b0ebfc88"),2)
+	if phase=="rain":
+		rain.draw(u);controls(u);return
 	u.box(Rect2(52,25,1176,186),INK,GOLD)
-	u.centered("DOS LUCES    ·    "+str(stage+1)+" / 3    ·    Andrés",Rect2(70,36,1140,37),22,GOLD)
+	var gear=["","   ·   Paraguas +0.9 s","   ·   Linterna reveals your post"][stage]
+	u.centered("DOS LUCES    ·    "+str(stage+1)+" / 3    ·    Andrés"+gear,Rect2(70,36,1140,37),22,GOLD)
 	u.centered(prompt,Rect2(76,78,1128,40),26,Color.WHITE)
 	u.centered(task if phase=="radio" else "Move to YOUR lantern. Press X when the ring turns green.",Rect2(80,122,1120,36),21,SEA)
 	u.centered(pattern if hint else "Y   Meaning     ·     LB   Repeat",Rect2(80,162,1120,35),20,Color.WHITE)
@@ -197,6 +241,14 @@ func draw(u):
 		if phase=="run":u.draw_arc(p,57+maxf(remaining-1.15,0)*13,0,TAU,60,c,2,true)
 		u.image(g.content.sprite("shopGear","lantern"),Rect2(p-Vector2(34,45),Vector2(68,90)))
 		u.centered(PLACE[i]+(" / "+EN[i] if hint else ""),Rect2(X[i]-155,362,310,35),20,Color.WHITE)
+	if stage==1:
+		var p=Vector2(hero+45,392)
+		u.draw_arc(p,75,PI,TAU,32,SEA,7,true)
+		u.draw_line(p-Vector2(75,0),p+Vector2(75,0),SEA,4)
+		u.draw_line(p,p+Vector2(0,50),GOLD,3)
+	elif stage==2 and phase=="run":
+		var p=Vector2(X[mine],302)
+		u.draw_colored_polygon(PackedVector2Array([Vector2(hero+43,447),p-Vector2(48,0),p+Vector2(48,0)]),Color("#ffe76960"))
 	var anim=int(clock*9)%4 if phase=="run" else 0
 	u.image(g.content.character("boone",0,anim),Rect2(emily-87,393,82,104))
 	u.image(g.content.character("hero",0,anim),Rect2(hero+4,393,82,104))
@@ -216,6 +268,11 @@ func draw(u):
 		u.centered("¡Prendimos los dos faroles!" if phase!="run" else "Emily    ·    ¡Listo! Voy "+MOVE[ally]+".",Rect2(76,524,1128,46),26,GOLD)
 		u.centered(repair if phase=="run" and repair!="" else ("You cover "+EN[mine]+"." if hint else "¡Pilas!"),Rect2(76,580,1128,43),22,Color.WHITE)
 		u.centered(("X   NOW" if remaining<=1.15 else "Wait for green") if phase=="run" else "Both lanterns are lit!",Rect2(75,641,1130,52),28,SEA)
+	controls(u)
+
+func controls(u):
 	if watching:
 		u.centered("WATCH   ·   "+("Complete" if phase=="done" else button)+"     /     A   "+("Resume" if paused else "Pause")+"      B   Exit",Rect2(40,738,1200,46),22,GOLD)
-	else:u.footer([["A","Word"],["X","Undo" if phase=="radio" else "Catch"],["RT","Send"],["Y","Help"],["LB","Repeat"],["B","Leave"]])
+	elif phase=="rain":
+		u.footer([["A","Words"],["X","Read / F3" if rain.listening else "Undo"],["RT","Send"],["Y","Help"],["LB","Repeat" if rain.audio else "Meaning"],["B","Leave"]])
+	else:u.footer([["A","Word"],["X","Undo" if phase in ["radio","rain"] else "Catch"],["RT","Send"],["Y","Help"],["LB","Repeat"],["B","Leave"]])

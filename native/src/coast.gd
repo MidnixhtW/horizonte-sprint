@@ -5,7 +5,7 @@ const GLOSS={
 	"muy":"very","Camilo":"Camilo","Emily":"Emily","Getsemaní":"a neighborhood in Cartagena",
 	"a":"to / at","abre":"open!","abrimos":"we open","abrir":"to open","abrió":"opened","abrí":"I opened",
 	"acabo":"acabo de = I just…","afán":"tengo afán = I’m in a hurry","agua":"water","al":"to the","alto":"tall",
-	"amigo":"friend","ayer":"yesterday","años":"years","bien":"well / fine","buscamos":"we look for","buscando":"looking for",
+	"amiga":"friend","amigo":"friend","ayer":"yesterday","años":"years","bien":"well / fine","buscamos":"we look for","buscando":"looking for",
 	"buscar":"to look for","busco":"I look for","busqué":"I looked for","caja":"box","casa":"house","como":"as / like",
 	"comí":"I ate","conozco":"I know, I’m familiar with","corriendo":"running","corro":"I run","corta":"short",
 	"cuatro":"four","cuerdas":"ropes","de":"of / from","desde":"since","di":"I gave","dos":"two","doy":"I give",
@@ -141,6 +141,7 @@ func assist():
 	for word in scene.answers[0].split(" "):
 		if not word in bank:bank.append(word)
 	if index==0 and not revisit:bank.append("muy")
+	if index==2 and not revisit:bank.append_array(["amiga","un","una","el","la","yo"])
 	for word in ["usted","yo","no","el","a","tú","la","en","bien","de"]:
 		if bank.size()>=10:break
 		if not word in bank:bank.append(word)
@@ -283,6 +284,8 @@ func draw(u):
 		u.centered("Tú    ·    "+draft,Rect2(372,292,788,57),24,color)
 		u.paragraph(result,Vector2(387,396),742,23,u.GOLD,3)
 		u.centered(NAMES[scene.who]+"   ·   "+scene.answer,Rect2(367,489,781,55),23,u.GOLD)
+		if hint and index in [1,2] and not revisit:
+			u.centered("There goes the light!" if index==1 else "Come on in, son.",Rect2(367,545,781,41),20,color)
 		var follow="Tell someone what happened. Have them change a detail. Reply without looking." if index==29 else "Say it again without looking. Change one detail to make it yours."
 		u.centered(follow,Rect2(104,601,1074,55),21,u.LIGHT)
 		u.footer([["A","Explore"],["X","Next call"],["B","Back"]]);return

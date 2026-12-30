@@ -402,7 +402,7 @@ func _input(event):
 		return
 	if not event.is_pressed() or event.is_echo(): return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
-	if mode=="relay" and not relay.watching and relay.phase=="radio" and event is InputEventKey and not focus_paused:
+	if mode=="relay" and not relay.watching and relay.phase in ["radio","rain"] and event is InputEventKey and not focus_paused:
 		relay.key(event);get_viewport().set_input_as_handled();return
 	if mode=="coast" and coast.phase=="call" and event is InputEventKey and not focus_paused:
 		coast.key(event);get_viewport().set_input_as_handled();return
