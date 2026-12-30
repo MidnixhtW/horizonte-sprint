@@ -134,7 +134,7 @@ func question(id,which):
 		return {"who":f.who,"ask":f.ask,"ask_en":f.ask_en,"react":"","goal":"","elder":f.elder,"replies":[[f.reply,f.reply_en],[f.wrong1,f.wrong1_en],[f.wrong2,f.wrong2_en]]}
 	var s=g.coast.rows[int(id)].scenes[which]
 	var goal=s.goal
-	if str(id)=="0" and which==1:goal="Tell Doña Rosa you’re well. Ask her back using usted."
+	if str(id)=="0" and which==1:goal="Tell Doña Rosa you’re well. Ask her back respectfully."
 	# These questions have many true answers, so say what you want to tell them, in English, and find the Spanish.
 	return {"who":s.who,"ask":s.line,"ask_en":s.translation,"react":s.answer,"goal":goal,"elder":s.who in ["marsh","bell","ruiz"],"replies":rows[int(id)][which]}
 
@@ -215,7 +215,7 @@ func build(id):
 	if intro:
 		var q=question(id,0)
 		beats.append({"kind":"model","es":q.ask,"en":"Andrés   ·   "+q.ask_en})
-	beats.append({"kind":"model","es":card_line[0],"en":("You   ·   " if intro else "")+card_line[1]})
+	beats.append({"kind":"model","es":card_line[0],"en":("With your friend Andrés, “tú” means “you”.   " if intro else "")+card_line[1]})
 	var turn=rng.randi_range(0,1) if intro else -1
 	var asks=[[id,0],[id,1],[id,2 if is_family(id) else 0]]
 	if c[2]==2:asks=[[id,0],[id,1]]
@@ -236,7 +236,10 @@ func build(id):
 	var first_night=is_family(id) and not data().runs.has(id)
 	if first_night and asks.size()==3:
 		var m=question(id,asks[1][1]).replies[0];beats.append({"kind":"model","es":m[0],"en":m[1]})
-	if asks.size()==3:beats.append({"kind":"gate","id":asks[1][0],"which":asks[1][1]})
+	if asks.size()==3:
+		if intro:
+			beats.append({"kind":"gate","id":"0","which":1,"radio":"marsh"})
+		else:beats.append({"kind":"gate","id":asks[1][0],"which":asks[1][1]})
 	if old.size()>1:beats.append({"kind":"gate","id":old[1],"which":rng.randi_range(0,2 if is_family(old[1]) else 1),"old":true})
 	for i in range(left-middle):
 		beats.append({"kind":"shout","act":2,"fix":kind=="no" and middle+i<fixes})
@@ -246,7 +249,10 @@ func build(id):
 	beats.append({"kind":"row","n":4,"act":2})
 	if first_night:
 		var m2=question(id,asks[-1][1]).replies[0];beats.append({"kind":"model","es":m2[0],"en":m2[1]})
-	beats.append({"kind":"gate","id":asks[-1][0],"which":asks[-1][1],"last":true})
+	if intro:
+		var formal=rng.randi_range(0,1)
+		beats.append({"kind":"gate","id":"0","which":formal,"radio":"ruiz" if formal else "vega","last":true})
+	else:beats.append({"kind":"gate","id":asks[-1][0],"which":asks[-1][1],"last":true})
 	beats.append({"kind":"catch"})
 
 func say(text):
@@ -381,8 +387,32 @@ func early():
 func in_open():
 	return not beat.block[lane]
 
+# A call from the street. Change the person, keep the relationship as the cue.
+func radio_call(who):
+	var formal=who!="vega"
+	var q=question("0",int(formal))
+	q.who=who
+	q.replies=[["Bien, gracias. ¿Y tú?","Fine, thanks. And you? (friend)"],
+		["Bien, gracias. ¿Y usted?","Fine, thanks. And you? (respectful)"],
+		["Hasta luego.","See you later."]]
+	if formal:
+		q.replies=[q.replies[1],q.replies[0],q.replies[2]]
+	if who=="vega":
+		q.ask="¿Qué más, hermano? ¿Todo bien?"
+		q.ask_en="Hey, brother! All good?"
+		q.goal="Camilo’s a close friend. Say you’re fine and ask him back casually."
+	elif who=="ruiz":
+		q.ask="La paz del Señor, hijo. ¿Cómo está?"
+		q.ask_en="The Lord’s peace, son. How are you?"
+		q.goal="You speak formally with Padre Juan. Say you’re fine and ask him back."
+	else:
+		q.goal="With doña Rosa, “usted” is a respectful way to say “you”."
+	return q
+
 func start_gate():
-	var q=question(beat.id,beat.which)
+	if beat.id=="0" and beat.get("old",false):
+		beat.radio="ruiz" if beat.which==1 else "vega"
+	var q=radio_call(beat.radio) if beat.has("radio") else question(beat.id,beat.which)
 	beat.q=q;beat.len=clip_len(q.ask)
 	var row=data().runs.get(str(beat.id),{})
 	beat.seen=not row.is_empty() and beat.get("again",0)==0
@@ -390,6 +420,14 @@ func start_gate():
 	beat.order=shuffle3()
 	beat.right=beat.order.find(0);beat.lit=beat.get("again",0)>1;beat.helped=beat.lit
 	beat.cards=false;beat.moved=beat.seen
+	if beat.has("radio"):
+		beat.model=beat.radio=="marsh"
+		beat.helped=beat.model or g.profile.d.english
+		beat.seen=beat.get("old",false)
+		beat.len=maxf(beat.len,{"marsh":2.1,"vega":1.85,"ruiz":2.55}[beat.radio])
+		note_time=0
+		say(q.ask)
+		return
 	say(q.ask);snake(beat.len+.8)
 
 func shuffle3():
@@ -400,8 +438,31 @@ func shuffle3():
 
 func show_cards():
 	beat.cards=true;beat.clock=0.0
-	if beat.get("practice",false):return
+	if beat.get("practice",false) or beat.has("radio"):return
 	props.append({"kind":"gate","z":GATE_SPEED*beat.decide})
+
+func answer_radio():
+	if not choosing():return
+	var pick=beat.order[lane]
+	var q=beat.q
+	if pick!=0:
+		if not beat.get("miss",false) and beat.get("old",false):review("0",false)
+		beat.miss=true
+		beat.helped=true
+		assisted_or_missed=true
+		beat.correction="That ends the call. Ask how they are instead." if pick==2 else (
+			"That’s respectful. Use tú with Camilo here." if beat.which==0 else
+			"That’s familiar. You use usted with "+NAMES[q.who]+" here.")
+		beat.order=shuffle3()
+		beat.right=beat.order.find(0)
+		beat.lit=true
+		say(q.replies[0][0])
+		return
+	if beat.helped:assisted_or_missed=true
+	pass_gate()
+	# The caller answers and a line of lights leads back into the chase.
+	beat.tail=beat.reply_len+.35+(1.95 if beat.which==1 else 1.65)
+	note_time=beat.reply_len+.2
 
 func pass_gate():
 	var q=beat.q;var pick=beat.order[lane];beat.done=true
@@ -411,7 +472,7 @@ func pass_gate():
 		if not beat.helped and beat.get("again",0)==0:charge=mini(3,charge+1)
 		flash=1;burst(26);tell(q.replies[0][0],q.replies[0][1],3.4)
 		g.sound("ok");g.pulse(.3,.5,.12)
-		if beat.get("old",false) and beat.get("again",0)==0:review(str(beat.id),not beat.helped)
+		if beat.get("old",false) and beat.get("again",0)==0 and not beat.get("miss",false):review(str(beat.id),not beat.helped)
 	else:
 		hurt=.5;gap=minf(START_GAP,gap+3)
 		if not mark in missed:missed.append(mark)
@@ -601,7 +662,7 @@ func action(a):
 			if not g.test_mode:g.play_music("town")
 		return
 	var kind=beat.get("kind","")
-	if beat.get("practice",false) and a in ["hz_a","hz_up","hz_x"]:return
+	if (beat.get("practice",false) or beat.has("radio")) and a in ["hz_a","hz_up","hz_x"]:return
 	match a:
 		"hz_left":lane=maxi(0,lane-1);beat.moved=true
 		"hz_right":lane=mini(2,lane+1);beat.moved=true
@@ -620,6 +681,8 @@ func action(a):
 				else:start_dash()
 			elif charge>0 and dash<=0:charge-=1;start_dash()
 		"hz_rb":
+			if beat.has("radio"):
+				answer_radio();return
 			if choosing() and beat.get("practice",false):
 				pass_order();return
 			beat.moved=true
@@ -630,6 +693,7 @@ func action(a):
 				else:start_dash()
 		"hz_lb":
 			if kind in ["shout","grab","catch"] and not beat.done:say(beat.say)
+			elif beat.has("radio") and choosing():say(beat.q.replies[beat.order[lane]][0])
 			elif kind=="gate":say(beat.q.ask if not beat.done else beat.q.replies[0][0])
 			elif kind=="order":
 				if beat.done:say(ORDERS[beat.obey][0])
@@ -679,7 +743,7 @@ func tick(dt):
 	if speed<9:slow_time+=dt
 	var step=speed*dt
 	distance+=step
-	if not beat.get("practice",false):gap=clampf(gap-.2*dt,0,START_GAP)
+	if not beat.get("practice",false) and not beat.has("radio"):gap=clampf(gap-.2*dt,0,START_GAP)
 	for p in props:
 		var before=p.z
 		if p.has("time"):
@@ -718,6 +782,10 @@ func step_beat():
 					tell(NAMES[beat.q.who]+"   ·   "+beat.react,meaning,maxf(1.5,clip_len(beat.react)))
 					beat.react=""
 				if beat.t>=beat.tail and beat.react=="":next_beat()
+			elif beat.has("radio") and not beat.cards:
+				if beat.t>=beat.len+.25:
+					show_cards()
+					if beat.model:say(beat.q.replies[0][0])
 			elif not beat.cards:
 				var hold=beat.len+(2.0 if beat.get("last",false) else .15)
 				if beat.t>=hold and (beat.moved or beat.t>=hold+3.5):show_cards()
@@ -936,12 +1004,19 @@ func top_card(u):
 		u.box(Rect2(52,24,1176,146),Color("#1c1833f7"),u.GOLD if q.elder else Color("#85c7c4"),18)
 		face(u,q.who,Rect2(66,30,122,132))
 		var tag=NAMES[q.who]
-		if q.elder and not beat.seen:tag+="   ·   usted"
+		if q.elder and not beat.seen and not beat.has("radio"):tag+="   ·   usted"
 		if beat.get("old",false):tag+="   ·   "+title(beat.id)
 		u.txt(tag,Vector2(208,34),19,u.GOLD)
 		u.paragraph(q.ask,Vector2(208,60),990,31,u.LIGHT,1)
 		if not beat.seen or beat.helped or g.profile.d.english:u.txt(q.ask_en,Vector2(208,99),19,u.MUTE)
-		if beat.get("last",false) and not beat.cards and beat.t>beat.len:u.txt("Say your answer out loud.",Vector2(208,128),23,u.GREEN)
+		if beat.has("radio") and beat.cards:
+			u.txt(q.goal,Vector2(208,128),22,u.GREEN)
+			u.box(Rect2(158,220,964,55),Color("#1c1833f5"),u.GOLD)
+			var prompt="Try your reply aloud. Pick your words and press RB to call back."
+			if beat.model:prompt="¿Y tú? with Andrés.   ¿Y usted? with doña Rosa.   Ask her back."
+			if beat.get("miss",false):prompt=beat.correction
+			u.centered(prompt,Rect2(164,224,952,46),23,u.GOLD)
+		elif beat.get("last",false) and not beat.cards and beat.t>beat.len:u.txt("Say your answer out loud.",Vector2(208,128),23,u.GREEN)
 		elif q.goal!="":u.paragraph(q.goal,Vector2(208,128),990,22,u.GREEN,1)
 	elif kind=="model":
 		u.box(Rect2(180,24,920,112),Color("#1c1833f0"),u.GOLD,18)
@@ -1035,6 +1110,9 @@ func draw(u):
 		u.draw_rect(Rect2(0,0,1280,800),Color(0,0,0,.55));u.box(Rect2(420,320,440,130),u.DARK,u.GOLD,18)
 		u.centered("Paused",Rect2(420,332,440,56),32,u.GOLD);u.centered("A keeps running, B picks another chase",Rect2(430,390,420,40),19,u.LIGHT);return
 	if beat.get("kind","")=="catch":u.footer([["← →","Move"],["X","Tackle","hz_x"],["Y","Meaning","hz_y"],["LB","Hear it again","hz_lb"],["B","Pause","hz_b"]])
+	elif beat.has("radio") and choosing():u.footer([["← →","Pick words"],["RB","Call back","hz_rb"],["LB","Hear words","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
+	elif beat.has("radio") and beat.done:u.footer([["← →","Move"],["LB","Hear reply","hz_lb"],["B","Pause","hz_b"]])
+	elif beat.has("radio"):u.footer([["LB","Hear call","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
 	elif choosing() and beat.get("practice",false):u.footer([["← →","Pick words"],["RB","Tell Emily","hz_rb"],["LB","Repeat","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
 	elif choosing() or (beat.get("kind","")=="gate" and not beat.get("done",false)):u.footer([["← →","Pick a lane"],["RB","Go now","hz_rb"],["LB","Hear it again","hz_lb"],["Y","Show me","hz_y"],["B","Pause","hz_b"]])
 	else:u.footer([["← →","Move"],["A","Jump","hz_a"],["X","Dash","hz_x"],["LB","Hear it again","hz_lb"],["Y","Meaning","hz_y"],["B","Pause","hz_b"]])
@@ -1049,7 +1127,7 @@ func card(u):
 		u.heading("You caught La Sombra!" if caught else "She slipped away",Vector2(236,152),44)
 		u.txt("The lantern is safe for tonight." if caught else ("She stayed out of reach. Move on the shouts to fill the bar past the line." if gap>REACH else "You keep every line you learned. Run it again."),Vector2(238,212),22,u.LIGHT)
 		u.txt("You moved before you could see it "+str(heard_now)+" of "+str(shouts_now)+" times.",Vector2(238,266),25,u.GREEN)
-		u.txt("Tonight, say this to somebody:",Vector2(238,334),21,u.MUTE)
+		u.txt("Ask a friend to greet you. Reply, then ask how it sounded." if id=="0" else "Tonight, say this to somebody:",Vector2(238,334),21,u.MUTE)
 		u.paragraph(card_line[0],Vector2(238,366),800,36,u.GOLD,2);u.txt(card_line[1],Vector2(238,454),22,u.LIGHT)
 		if not missed.is_empty():u.txt("This one got away from you. It comes back next time.",Vector2(238,498),20,u.MUTE)
 		if fresh:u.txt("+20 pesos and an extra dash in town",Vector2(238,560),21,u.GREEN)
@@ -1062,7 +1140,7 @@ func card(u):
 	var n=int(id.trim_prefix("f"));var t=[0,1,3,4,0,1,3,4][n] if is_family(id) else n%6
 	if data().plays<1:t=0
 	elif t==3 and data().plays<3:t=4 if data().plays>1 else 0
-	u.txt(TWISTS[t],Vector2(238,356),25,u.LIGHT);u.txt(TWIST_EN[t],Vector2(238,390),20,u.MUTE)
+	u.txt(TWISTS[t],Vector2(238,356),25,u.LIGHT);u.txt("Listen to Andrés first. Move when you hear a direction." if id=="0" else TWIST_EN[t],Vector2(238,390),20,u.MUTE)
 	var m=model(id)
 	u.txt(("You   ·   " if id=="0" else "")+m[0],Vector2(238,440),28,u.LIGHT);u.txt(m[1],Vector2(238,476),20,u.MUTE)
 	var back=due().size()

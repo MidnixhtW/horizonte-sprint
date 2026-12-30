@@ -694,6 +694,7 @@ func run(game):
 	print("TEST: city rumors, adaptive combat, weapons and returning rival")
 	await load("res://tests/city_test.gd").new().run(self)
 	print("TEST: La Sombra chase, thirty streets, eight family nights and real-day returns")
+	load("res://tests/radio_call_test.gd").new().run(self)
 	load("res://tests/order_test.gd").new().run(self)
 	load("res://tests/chase_test.gd").new().run(self)
 	print("TEST: Radio Bahía, thirty topics, sixty situations, safeguards and placement")

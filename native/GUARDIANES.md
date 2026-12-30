@@ -10,7 +10,9 @@ A new game opens on a street chase. La Sombra stole the lantern and the street a
 
 Neighbors and family call out questions while you run. The road stays clear while they talk. Pick the lane with your answer. A miss costs a little ground. You hear the right answer and the question comes back with its meaning. The answer lights up after a second miss.
 
-In the opening chase, listen to the greeting and its reply. Watch who’s talking when you greet Doña Rosa. Y gives you the reply with its meaning.
+In the opening chase, you say “¿Y tú?” to your friend Andrés. When doña Rosa calls, you switch to “¿Y usted?” to show respect. Listen for a different voice near the end. Camilo and Padre Juan each have their own way of greeting you.
+
+On these radio calls, move to a reply and press LB to hear it. Try saying it yourself. Press RB to answer or Y for the model. The caller waits. If you say goodbye too soon or use the other form of address, try again without losing ground. A later review can bring either caller back. Help and retries give no independent recall credit. The game checks your selection and leaves spoken practice ungraded.
 
 Emily needs you to guide her through the carts. Your lane picks the words. The dotted trail previews her path. Press RB to send your command. Take as long as you need. If you send her into a cart, try the same street again for free. Later the clear lane changes. The road keeps moving this time. LB reads the selected call and Y restores the example. This practices recognition and gives no writing or speaking credit.
 

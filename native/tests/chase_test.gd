@@ -46,12 +46,13 @@ func simulate(t,skill):
 			elif b.kind=="row" or (b.kind=="model"):reflex(g,c)
 			elif b.kind in ["gate","order"] and c.choosing():
 				var goal=b.right
-				if skill=="learner" and b.kind=="gate" and fails<1 and not b.has("bot"):b.bot=true;fails+=1;b.miss=true
-				if b.get("miss",false):goal=(goal+1)%3
+				if skill=="learner" and b.kind=="gate" and fails<1 and not b.has("bot"):b.bot=true;fails+=1;b.bot_miss=true
+				if b.get("bot_miss",false):goal=(goal+1)%3
 				if skill=="reflex" and b.kind=="gate" and not b.lit:g.handle("hz_y")
 				if skill=="reflex" and b.kind=="order":goal=c.lane
 				go(g,c,goal)
-				if b.get("practice",false) and c.lane==goal:g.handle("hz_rb")
+				if (b.get("practice",false) or b.has("radio")) and c.lane==goal:
+					g.handle("hz_rb");b.bot_miss=false
 			elif b.kind=="grab" and not b.done:
 				if skill!="reflex":go(g,c,b.right)
 			elif b.kind=="catch":
