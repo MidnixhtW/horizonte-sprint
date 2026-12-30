@@ -65,6 +65,7 @@ var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
+var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
 var plaza=preload("res://src/plaza.gd").new(self)
 var chained=false
@@ -398,6 +399,9 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="radio":
+		if a in ["hz_up","hz_down","hz_left","hz_right"]:input_delay=.09
+		radio.action(a);return
 	if mode=="echo":echoes.action(a);return
 	if mode=="festival":festival.action(a);return
 	if mode=="roof":return

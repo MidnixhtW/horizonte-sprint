@@ -59,6 +59,7 @@ func open():
 		for i in range(people.size()):
 			if people[i].id=="baye":g.selected=i
 func input(action:String):
+	if action=="hz_next":g.radio.open();return
 	match action:
 		"hz_b","hz_y":g.close_overlay()
 		"hz_up":g.selected=posmod(g.selected-1,people.size())

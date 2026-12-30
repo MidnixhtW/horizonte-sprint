@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="radio" and not game.focus_paused:
+		game.radio.draw(self);return
 	if game.mode=="echo" and not game.focus_paused:
 		game.echoes.draw(self);return
 	if game.mode=="festival" and not game.focus_paused:
@@ -473,7 +475,7 @@ func family_screen():
 	var oral=not t.is_empty() and f.FOLLOW.has(t.id)
 	var stage="Escucha y responde" if int(game.profile.d.talks.get(t.get("id",""),{}).get("clean",0))>0 else "Lee y responde"
 	centered(stage if oral else "A · Llamar",Rect2(758,634,410,34),20,GREEN if not t.is_empty() else MUTE)
-	footer([["↑↓","Elegir"],["A","Llamar","hz_a"],["X","Hablar en voz alta / Speak first","hz_x"],["B","Volver","hz_b"]])
+	footer([["↑↓","Elegir"],["A","Llamar","hz_a"],["X","Hablar","hz_x"],["RT","Rescate / Rescue","hz_next"],["B","Volver","hz_b"]])
 
 func restart_screen():
 	draw_rect(Rect2(0,0,1280,800),Color("#0b1b14e0"))

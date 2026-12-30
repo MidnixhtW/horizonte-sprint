@@ -63,3 +63,13 @@ Look for pairs of glowing tracks off the main roads. Follow them on foot or burs
 Move sideways. Dash through a wave with B as it reaches you, run out of a shadow, or slip between falling feathers. When three echoes appear, follow the Spanish call. Fire with X under the real one. X can stop a dash to take the shot. LB repeats the call with optional Spanish system speech. Y reveals the target. One shot per opening. Start pauses and Y leaves from pause.
 
 A cleared hideout hints at another. Return and press A to fight again or X on its welcome screen to ride to the next linked hideout once you have two. Finding them all gives faster outdoor bursts. Hideouts never spend campaign health or award repeat cash or experience.
+
+## Rescate a oscuras
+
+Open the journal with Y, select Llamar a la familia and press RT (C on keyboard). This rescue is available from the start even when a regular call is unavailable. Use A for solo or X to play with a partner on one device. Find a key, open a cage and reach shelter. Move with the stick or directional pad and search with A. Three misses cut the signal. Each new rescue shuffles the landmarks.
+
+In solo play, X rephrases a clue and Y supplies English. Generated clues use text with optional Spanish system speech. LB repeats them when system speech is available. Otherwise LB models asking for clarification and switches clues.
+
+With a partner, only the guide sees the gold destination. Describe it aloud in Spanish without naming it. Press A to hide the board and pass the device. The other player presses A to reveal their map. LB requests clarification and hands the map back. Try describing the same destination from another landmark. Swap roles after each find.
+
+Each successful search triggers a recorded question. Answer aloud first, then press X for an example based on this rescue. LB repeats, RT reveals the text and Y gives help. Turn off immersion and English to hear the question before reading it when audio is available. At the end retell the rescue from memory. Ask your partner to interrupt with an unexpected question. Voice is neither recorded nor graded. Rescue attempts leave rewards, daily calls and language scores unchanged.
