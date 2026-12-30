@@ -675,6 +675,8 @@ func run(game):
 	await load("res://tests/duel_test.gd").new().run(self)
 	print("TEST: lantern ending, legacy choices and guardian gauntlet")
 	await load("res://tests/festival_test.gd").new().run(self)
+	print("TEST: four hidden ambushes, counters and linked routes")
+	await load("res://tests/echo_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

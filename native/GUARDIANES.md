@@ -55,3 +55,11 @@ At the lantern festival, Emily remembers how the guardian encounter ended. Your 
 At the celebration, try answering Emily aloud before X shows an example. Y toggles English and LB repeats the story with optional system speech. B returns to the neighborhood. Open the journal with Y and press X to revisit the celebration. A completed save from an older version can choose a reply here without collecting the story reward again.
 
 Press A at the celebration to face all three guardians in shuffled order. You share one health bar across fights. Pick an upgrade after each of the first two wins. A loss restarts the challenge on retry. Talking and fighting both count. The ending reflects how many guardians joined the celebration. Only your best combat time is saved for the challenge. Your campaign health, money and XP stay intact.
+
+## Huellas del barrio
+
+Look for pairs of glowing tracks off the main roads. Follow them on foot or burst into a hideout. B backs out of a surprise encounter. Walk away and come back to try again. Hideouts stay quiet during shifts and active landmark searches.
+
+Move sideways. Dash through a wave with B as it reaches you, run out of a shadow, or slip between falling feathers. When three echoes appear, follow the Spanish call. Fire with X under the real one. X can stop a dash to take the shot. LB repeats the call with optional Spanish system speech. Y reveals the target. One shot per opening. Start pauses and Y leaves from pause.
+
+A cleared hideout hints at another. Return and press A to fight again or X on its welcome screen to ride to the next linked hideout once you have two. Finding them all gives faster outdoor bursts. Hideouts never spend campaign health or award repeat cash or experience.

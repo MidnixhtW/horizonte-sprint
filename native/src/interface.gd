@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="echo" and not game.focus_paused:
+		game.echoes.draw(self);return
 	if game.mode=="festival" and not game.focus_paused:
 		game.festival.draw(self);return
 	if game.mode=="plaza" and not game.focus_paused:

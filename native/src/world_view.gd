@@ -235,7 +235,8 @@ func draw_actor(a: Dictionary):
 	if player:
 		if game.burst_left>0 and not game.profile.d.reduce_motion:
 			for i in [3,2,1]:
-				sprite_at(t,p-game.burst_vector*17*i,height,0,false,Color(.65,1,.9,.34-.08*i))
+				var tint=Color(1,.74,.28,.47-.1*i) if game.echoes.cleared(3) else Color(.65,1,.9,.34-.08*i)
+				sprite_at(t,p-game.burst_vector*17*i,height,0,false,tint)
 		draw_arc(p,22,0,TAU,32,Color("#f4d787b5"),2.0,true)
 	sprite_at(t,p,height)
 	if not player and game.room_id.is_empty() and (not game.living.quest_giver(id).is_empty() or game.living.active_quest().get("giver","")==id):
@@ -249,6 +250,7 @@ func draw_actor(a: Dictionary):
 func _draw():
 	if game==null: return
 	room_walls()
+	if game.room_id.is_empty():game.echoes.tracks(self)
 	var entries=[]
 	for s in scenery:
 		if not in_view(foot(s.p),350): continue
@@ -291,6 +293,11 @@ func _draw():
 				prop({"type":s.id,"x":s.p.x,"y":s.p.y})
 			"roomprop": prop(s.o)
 			"actor": draw_actor(s)
+			"echo":
+				var p=foot(s.p)
+				var i=int(s.id)
+				draw_arc(p,39,0,TAU,40,game.echoes.COLORS[i],4,true)
+				sprite_at(data.sprite("shopPets",game.echoes.ANIMALS[i]),p,60)
 			"plaza":
 				var p=foot(s.p)
 				draw_arc(p,39,0,TAU,40,Color("#ffbb51"),3,true)
