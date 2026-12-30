@@ -1,5 +1,5 @@
 extends RefCounted
-const PATH = "user://camino_barrio.json"
+const PATH = "user://guardianes.json"
 const Memory = preload("res://src/memory.gd")
 var memory
 var save_path = PATH
@@ -15,13 +15,14 @@ func _init(c, testing: bool = false):
 	d = fresh()
 	if not tests:
 		if not FileAccess.file_exists(save_path) and not FileAccess.file_exists(save_path+".bak"):
-			var old=OS.get_data_dir().path_join("HorizonteSprintMemoria/camino_barrio.json")
-			if not FileAccess.file_exists(old):old=OS.get_data_dir().path_join("HorizonteSprintV2/camino_barrio.json")
-			if not FileAccess.file_exists(old):old=OS.get_data_dir().path_join("HorizonteSprintNative/camino_barrio.json")
-			if FileAccess.file_exists(old):
-				var f=FileAccess.open(old,FileAccess.READ);var parser=JSON.new()
+			for old in ["user://camino_barrio.json","user://camino_barrio.json.bak",OS.get_data_dir().path_join("HorizonteSprintMemoria/camino_barrio.json"),OS.get_data_dir().path_join("HorizonteSprintV2/camino_barrio.json"),OS.get_data_dir().path_join("HorizonteSprintNative/camino_barrio.json")]:
+				if not FileAccess.file_exists(old):continue
+				var f=FileAccess.open(old,FileAccess.READ)
+				var parser=JSON.new()
 				if f!=null and parser.parse(f.get_as_text())==OK and parser.data is Dictionary:
-					d=normalise(parser.data);save()
+					d=normalise(parser.data)
+					save()
+					break
 		load_profile()
 
 func fresh() -> Dictionary:

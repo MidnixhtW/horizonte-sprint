@@ -525,6 +525,11 @@ func run(game):
 	await g.get_tree().process_frame
 	pad(JOY_BUTTON_A);check(g.mode=="world" and g.profile.d.expedition.id=="barrio","A starts expedition")
 	check(g.target_location().x==-999,"route clue not automatically solved")
+	for mode in ["journal","world","map"]:
+		g.mode=mode;g.selected=0
+		pad(JOY_BUTTON_X if mode=="world" else JOY_BUTTON_A)
+		check(g.mode=="expedition" and g.selected==1 and not g.profile.d.expedition.assisted,"route help requires opt in "+mode)
+		pad(JOY_BUTTON_B)
 	trigger(JOY_AXIS_TRIGGER_RIGHT);check(g.mode=="expedition","RT opens current clue")
 	pad(JOY_BUTTON_DPAD_DOWN);pad(JOY_BUTTON_A)
 	var first_site=g.living.site_index[g.journey.step().site]
@@ -537,10 +542,10 @@ func run(game):
 			var site=g.living.site_index[st.site]
 			if not check(reach("site",st.site,Vector2(site.x,site.y)),"reachable expedition site "+st.site):break
 			g.interact()
-			if not check(g.mode=="construct","physical landmark unlocks sentence "+st.site):break
+			if not check(g.mode=="world" and g.journey.searching(),"physical landmark unlocks search "+st.site):break
 			await g.get_tree().process_frame
 			if st.site=="mural":
-				# Checkpoint while the landmark's sentence is open.
+				# Checkpoint during a physical search.
 				pf=load("res://src/profile.gd").new(g.content,true);pf.tests=false
 				pf.save_path="user://expedition_test_%d.json"%Time.get_ticks_msec()
 				pf.d=g.profile.d.duplicate(true)
@@ -550,9 +555,23 @@ func run(game):
 				check(pf.d.expedition.found and pf.d.expedition.id=="barrio" and pf.d.expedition.clue_ticket==saved.clue_ticket and pf.d.expedition.build_ticket==saved.build_ticket,"resume found landmark and both tickets")
 				for file in [pf.save_path,pf.save_path+".bak",pf.save_path+".tmp"]:
 					if FileAccess.file_exists(file):DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
-				pad(JOY_BUTTON_B);check(g.mode=="world","abandon sentence overlay without losing landmark")
-				g.interact();check(g.mode=="construct" and g.journey.puzzle.ticket==saved.build_ticket,"reopen landmark retains ticket")
-			build_pad()
+				check(pf.d.expedition.hint and g.target_location()==g.journey.cache_pos(),"hint identifies cache after discovery")
+			var origin=g.journey.origin()
+			var cache=g.journey.cache_pos()
+			for delta in g.journey.SIDES:
+				var spot=origin+delta
+				if spot==cache:continue
+				check(not g.blocked(Vector2i(spot)),"other side reachable "+st.site)
+				g.move_grid(origin-g.pos)
+				g.move_grid(delta)
+				var before_search=g.profile.d.cash
+				pad(JOY_BUTTON_A)
+				check(g.journey.searching() and g.profile.d.expedition.build_wrong and g.profile.d.cash==before_search,"wrong side gives feedback without payout "+st.site)
+			g.move_grid(origin-g.pos)
+			g.move_grid(cache-origin)
+			check(g.nearest().get("kind")=="search","search action available "+st.site)
+			pad(JOY_BUTTON_A)
+			check(not g.journey.searching(),"search advanced "+st.site)
 		check(g.profile.d.expedition_badges.has(r.id) and g.journey.active().is_empty(),"expedition completed and medal obtained "+r.id)
 		check(not g.journey.start(r.id),"route payout cannot repeat same day "+r.id)
 	check(g.profile.d.expedition_badges.size()==4,"all four passport medals")
@@ -645,5 +664,8 @@ func run(game):
 	pad(JOY_BUTTON_A);pad(JOY_BUTTON_DPAD_DOWN);pad(JOY_BUTTON_A)
 	check(g.mode=="title" and g.profile.d.chapter==0 and g.pos==Vector2(17,21),"restart returns to a new title")
 	g.close_overlay()
+	print("TEST: live fights, perk combinations and peaceful settlement")
+	await load("res://tests/duel_test.gd").new().run(self)
+	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

@@ -32,6 +32,7 @@ const CAT_LABEL = ["Vestuario","Compañeros","Equipo","Mi casa","Inversiones"]
 var content
 var living
 var journey
+var duel=preload("res://src/duel.gd").new(self)
 var family
 var last_answer_clean=false
 var settings_back="world"
@@ -62,6 +63,16 @@ var dialog_callback: Callable
 var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
+var burst_left=0.0
+var burst_wait=0.0
+var burst_vector=Vector2.ZERO
+func burst(axis:Vector2):
+	if mode!="world" or not room_id.is_empty() or axis.length()<.2 or burst_wait>0:return
+	burst_vector=axis.normalized()
+	burst_left=.16
+	burst_wait=.76
+	pulse(.09,.14,.065)
+
 var route: Array=[]
 var route_cell=Vector2i(-99,-99)
 var lantern_pos=Vector2i(8,13)
@@ -194,10 +205,22 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 
 func _physics_process(delta):
 	if content==null or view==null: return
+	if mode=="duel":
+		if not focus_paused:duel.tick(delta,Input.get_vector("hz_left","hz_right","hz_up","hz_down"))
+		return
 	if mode!="world" or focus_paused or motion_grace>0:
 		moving=false
 		return
 	var input=Input.get_vector("hz_left","hz_right","hz_up","hz_down")
+	burst_wait=maxf(0,burst_wait-delta)
+	if burst_left>0 and room_id.is_empty():
+		var dt=minf(burst_left,delta)
+		burst_left-=dt
+		var v=burst_vector
+		var travel=Vector2(v.x/80+v.y/40,-v.x/80+v.y/40)*dt*940
+		var count=maxi(1,ceili(travel.length()/.22))
+		for part in range(count):move_grid(travel/count)
+		return
 	if input.length()<.15:
 		moving=false
 		return
@@ -251,7 +274,7 @@ func _process(delta):
 		if save_timer>=12.0:
 			save_timer=0
 			checkpoint()
-	if mode!="world" and not focus_paused:
+	if mode not in ["world","duel"] and not focus_paused:
 		var direction=""
 		for id in Input.get_connected_joypads():
 			var stick=Vector2(Input.get_joy_axis(id,JOY_AXIS_LEFT_X),Input.get_joy_axis(id,JOY_AXIS_LEFT_Y))
@@ -291,6 +314,7 @@ func update_neighbors(delta: float):
 		dirs.sort_custom(func(a,b):return (from+a-goal).length_squared()<(from+b-goal).length_squared())
 		for dir in dirs:
 			var candidate=from+dir
+			if living.site_index.values().any(func(site):return Vector2(candidate).distance_to(Vector2(site.x,site.y))<1.5):continue
 			if (candidate-home).length()>2.0 or blocked(candidate,"") or Vector2(candidate).distance_to(pos)<2:continue
 			if (candidate-goal).length_squared()>(from-goal).length_squared():continue
 			n.x=candidate.x;n.y=candidate.y
@@ -348,6 +372,8 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="duel":
+		duel.action(a);return
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
 	if a=="hz_lb":
 		if mode=="construct" and not journey.puzzle.get("help",false):return
@@ -360,14 +386,17 @@ func handle(a: String):
 		return
 	match mode:
 		"title":
-			if a=="hz_up" or a=="hz_down":selected=posmod(selected+(1 if a=="hz_down" else -1),3)
+			if a=="hz_x":duel.begin(true)
+			elif a=="hz_up" or a=="hz_down":selected=posmod(selected+(1 if a=="hz_down" else -1),3)
 			elif a=="hz_a":
 				if selected==0:close_overlay();motion_grace=.3
 				elif selected==1:open_settings()
 				else:checkpoint();get_tree().quit()
 		"map":
 			if a in ["hz_b","hz_prev"]:close_overlay()
-			elif a=="hz_a":route_on=true;close_overlay();refresh_route()
+			elif a=="hz_a":
+				if journey.offer_route():return
+				route_on=true;close_overlay();refresh_route()
 		"construct":journey.input(a)
 		"family":family.input(a)
 		"restart":
@@ -396,12 +425,14 @@ func handle(a: String):
 			elif a in ["hz_up","hz_down"] and not living.menu.options.is_empty():selected=posmod(selected+(1 if a=="hz_down" else -1),living.menu.options.size())
 			elif a=="hz_a":living.farm_action(selected)
 		"world":
-			if a=="hz_a": interact()
+			if a=="hz_rb":burst(Input.get_vector("hz_left","hz_right","hz_up","hz_down"))
+			elif a=="hz_a": interact()
 			elif a=="hz_prev":mode="map";selected=0
 			elif a=="hz_next":
 				if not journey.active().is_empty():journey.open()
 				else:living.open_contracts()
 			elif a=="hz_x":
+				if journey.offer_route():return
 				route_on=not route_on;refresh_route()
 				announce("Ruta visible" if route_on else "Ruta oculta",1.4)
 			elif a=="hz_y":
@@ -417,10 +448,13 @@ func handle(a: String):
 					else: ask_leave()
 				else: open_settings()
 		"dialog":
-			if a=="hz_up": selected=posmod(selected-1,dialog.choices.size())
+			if family.oral_input(a):return
+			if a=="hz_x" and dialog.get("listen",false):
+				dialog.listen=false;dialog.transcript=true
+			elif a=="hz_up": selected=posmod(selected-1,dialog.choices.size())
 			elif a=="hz_down": selected=posmod(selected+1,dialog.choices.size())
 			elif a=="hz_y":
-				dialog.help=true;dialog.full_help=true
+				dialog.help=true;dialog.full_help=true;dialog.listen=false
 				if dialog.has("contract_reminder") and not profile.d.contract.is_empty():profile.d.contract.assisted=true;checkpoint()
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
@@ -428,7 +462,9 @@ func handle(a: String):
 			if a in ["hz_b","hz_y"]: close_overlay()
 			elif a=="hz_a":
 				match selected:
-					0: close_overlay();route_on=true;refresh_route()
+					0:
+						if journey.offer_route():return
+						close_overlay();route_on=true;refresh_route()
 					1: open_shop()
 					2: start_care()
 					3: open_review()
@@ -468,8 +504,9 @@ func close_overlay():
 	mode="world";selected=0;dialog={};dialog_callback=Callable();input_delay=.12;motion_grace=.18
 	if ui: ui.queue_redraw()
 
-func announce(text: String,seconds: float=2.5):
+func announce(text: String,seconds: float=2.5,detail: String=""):
 	toast_text=text;toast_timer=seconds
+	if journey!=null:journey.finished_message=detail
 
 func reward(cash: int,xp: int):
 	profile.d.cash+=cash;profile.d.xp+=xp
@@ -495,6 +532,7 @@ func open_dialog(id: String,line: String,en: String,choices: Array,correct: int,
 
 func choose_dialog(index: int):
 	if mode!="dialog" or index<0 or index>=dialog.choices.size(): return
+	if dialog.get("think",false) or dialog.has("follow"):return
 	if dialog.correct>=0 and index!=dialog.correct:
 		if not dialog.key.is_empty():profile.remember(dialog.key,false,dialog.help,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
 		dialog.wrong=true
@@ -502,10 +540,10 @@ func choose_dialog(index: int):
 		return
 	var cb=dialog_callback
 	var contract_offer=dialog.get("contract_offer","")
-	last_answer_clean=not dialog.help and not dialog.wrong
+	last_answer_clean=not dialog.help and not dialog.wrong and not dialog.get("transcript",false)
 	var role_menu=dialog.get("role_menu","");var who=dialog.who;var reminder=dialog.get("contract_reminder",false)
 	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
-	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,dialog.help or dialog.wrong,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
+	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
 	close_overlay();sound("ok");pulse(.13,.35,.06)
 	if cb.is_valid():cb.call()
 	if (not contract_offer.is_empty() or reminder) and index==1:living.greet(who)
@@ -529,7 +567,7 @@ func talk(id: String):
 		return
 	var ch=profile.d.chapter
 	if id=="boone" and ch==0:
-		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["¡Claro! Vamos a ayudar.","No sé dónde está el mar.","Quiero dormir todo el día."],0,func():progress(15,20),"invite")
+		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["¡Claro! Vamos a ayudar.","¿La fiesta fue anoche?","¿Ya encontraron el farol?"],0,func():progress(15,20),"invite")
 	elif id=="marsh" and ch>=1:
 		if ch>=2 and int(profile.d.daily.get("cafe",0))==profile.d.day:
 			living.greet(id)
@@ -564,7 +602,7 @@ func talk(id: String):
 		else:
 			open_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.",["Vamos juntos. Yo te acompaño.","Qué bueno que el monte está tranquilo.","Entonces hoy vamos a la playa."],0,func():start_battle(ch==7),"guardian")
 	elif id=="boone" and ch==8:
-		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,func():progress(80,70);announce("¡La Noche de los Faroles! El barrio es tuyo.",5),"finale")
+		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,func():progress(80,70);announce(guardian_memory(),5),"finale")
 	elif id=="kennel":
 		role_dialog(id,"¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.","Hi! These little animals need a companion, and you look like a good person.","Ver compañeros","kennel")
 	elif id=="hayes":
@@ -578,6 +616,8 @@ func near_point(p: Vector2,range_dist: float=1.65) -> bool:
 func nearest() -> Dictionary:
 	var candidates=[]
 	if room_id.is_empty():
+		if journey!=null and journey.searching() and pos.round()-journey.origin() in journey.SIDES:
+			return {"kind":"search","id":journey.step().site,"name":"Buscar aquí","p":pos}
 		for n in npcs:
 			candidates.append({"kind":"npc","id":n.id,"name":n.n,"p":Vector2(n.x,n.y)})
 		for b in builds:
@@ -618,6 +658,7 @@ func interact():
 	match n.kind:
 		"npc": talk(n.id)
 		"gate":announce("Esta región se abre al avanzar la historia.",2.8)
+		"search":journey.search()
 		"site":
 			living.discover(n.id)
 			journey.visit(n.id)
@@ -705,6 +746,7 @@ func refresh_route():
 	route=pathfind(Vector2i(pos.round()),Vector2i(target))
 
 func enter_room(id: String,task=false):
+	burst_left=0
 	if not content.rooms.has(id):return
 	if room_id.is_empty():return_pos=pos
 	room_id=id;room_data=content.rooms[id].duplicate(true)
@@ -919,6 +961,9 @@ func battle_input(a: String):
 			if selected==0:pause_battle(false)
 			else:leave_battle()
 		return
+	if a=="hz_next" and combat.turn==0 and not combat.finished:
+		duel.begin()
+		return
 	if a=="hz_prev": combat.help=true;combat.full_help=true;return
 	if cooldown>0:return
 	if combat.finished:
@@ -957,25 +1002,33 @@ func battle_turn(action: String):
 		sound("hit");pulse(.65,.65,.17)
 	combat.turn+=1;cooldown=.36 if not profile.d.reduce_motion else .15
 	if combat.enemy<=0 or combat.respect>=combat.respect_goal:
-		combat.finished=true;profile.d.meal=0
-		var outcome="peace" if combat.respect>=combat.respect_goal else "victory"
-		combat.message="¡Ganaste su respeto!" if outcome=="peace" else "¡Victoria!"
-		if combat.story:profile.d.outcome=outcome;progress(45,45)
-		elif combat.get("trial",false):
-			var id=combat.encounter
-			profile.d.trial_days[id]=profile.d.day
-			profile.d.trial_wins[id]=int(profile.d.trial_wins.get(id,0))+1
-			var bonus=mini(18,int(combat.discipline)*2)
-			reward(30+combat.trial_rank*10+bonus,25+combat.trial_rank*5);checkpoint()
-		elif not combat.encounter.is_empty():
-			var spec=living.encounter_index[combat.encounter]
-			profile.d.bosses[combat.encounter]=outcome;reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
-		else:profile.d.daily.battle=profile.d.day;reward(34+int(profile.bonus("job")),30);checkpoint()
-		sound("win")
+		settle_victory()
 	elif combat.hp<=0:
 		combat.finished=true;combat.message="Respira e inténtalo de nuevo."
 	else:battle_tell()
 	checkpoint()
+
+func settle_victory():
+	if combat.get("paid",false):return
+	combat.paid=true
+	combat.finished=true;profile.d.meal=0
+	var outcome="peace" if combat.respect>=combat.respect_goal else "victory"
+	combat.message="¡Ganaste su respeto!" if outcome=="peace" else "¡Victoria!"
+	if combat.story:profile.d.outcome=outcome;progress(45,45)
+	elif combat.get("trial",false):
+		var id=combat.encounter
+		profile.d.trial_days[id]=profile.d.day
+		profile.d.trial_wins[id]=int(profile.d.trial_wins.get(id,0))+1
+		var bonus=mini(18,int(combat.discipline)*2)
+		reward(30+combat.trial_rank*10+bonus,25+combat.trial_rank*5);checkpoint()
+	elif not combat.encounter.is_empty():
+		var spec=living.encounter_index[combat.encounter]
+		profile.d.bosses[combat.encounter]=outcome;reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
+	else:profile.d.daily.battle=profile.d.day;reward(34+int(profile.bonus("job")),30);checkpoint()
+	sound("win")
+
+func guardian_memory()->String:
+	return "Emily: Lo escuchaste. Ahora viene a la fiesta." if profile.d.outcome=="peace" else "Emily: Le ganaste. ¡Andrés sigue contando la pelea!"
 
 func open_journal():
 	mode="journal";selected=10 if family.only_call_left() else 0;input_delay=.09
@@ -1105,6 +1158,7 @@ func close_settings():
 	close_overlay()
 	if settings_back=="title":mode="title";selected=1
 func restart_progress():
+	burst_left=0;burst_wait=0
 	if not profile.restart():announce(profile.error,3);mode="settings";selected=8;return
 	room_id="";room_data={};job={};combat={};care={};review={};journey.puzzle={};family.call={}
 	pos=Vector2(17,21);pet_pos=Vector2(17,22);return_pos=pos

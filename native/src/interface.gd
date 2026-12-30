@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="duel" and not game.focus_paused:
+		game.duel.draw(self);return
 	if game.mode=="world":weather_overlay()
 	hud()
 	match game.mode:
@@ -149,6 +151,10 @@ func _draw():
 		var r=Rect2(365,111 if game.mode in ["world","dialog"] else 32,550,54)
 		box(r,Color("#182f24f9"),GOLD,12)
 		centered(game.toast_text,r,19,LIGHT)
+		if game.mode=="world" and not game.journey.finished_message.is_empty():
+			var extra=Rect2(433,172,600,46)
+			box(extra,DEEP,GOLD,10)
+			centered(game.journey.finished_message,extra,19,GOLD)
 	if game.focus_paused:
 		draw_rect(Rect2(0,0,1280,800),Color("#101813e8"))
 		panel(Rect2(350,280,580,200),"En pausa","Pulsa cualquier botón para continuar")
@@ -183,14 +189,14 @@ func world_hud():
 		footer([["A","Recoger / servir","hz_a"],["B","Quitar / salir","hz_b"],["Y","Pista","hz_y"],["LB","Escuchar","hz_lb"],["RB","Correr",""]])
 	else:
 		if not game.profile.d.expedition.is_empty():
-			var st=game.journey.step()
+			var st=game.journey.clue()
 			if not st.is_empty():
 				box(Rect2(26,118,400,178),DARK,GOLD,12)
 				txt("EXPEDICIÓN · %d / 3"%[int(game.profile.d.expedition.step)+1],Vector2(45,132),16,GOLD)
 				paragraph(st.line,Vector2(45,158),362,21,LIGHT,4)
-				txt("RT · "+ui_word("expedition"),Vector2(45,267),15,MUTE)
+				txt(("A · Buscar en el círculo" if game.journey.searching() else "LT · Mapa") + "    RT · Pista",Vector2(45,267),16,MUTE)
 		if not game.context.is_empty():interact_prompt(game.context.name)
-		footer([["A","Interactuar","hz_a"],["X","Ruta","hz_x"],["Y","Bitácora","hz_y"],["LT","Mapa","hz_prev"],["RT","Encargos" if game.profile.d.expedition.is_empty() else ui_word("expedition"),"hz_next"],["RB","Correr",""],["≡","Ajustes","hz_menu"]])
+		footer([["A","Interactuar","hz_a"],["X","Ruta","hz_x"],["Y","Bitácora","hz_y"],["LT","Mapa","hz_prev"],["RT","Encargos" if game.profile.d.expedition.is_empty() else ui_word("expedition"),"hz_next"],["RB","Impulso",""],["≡","Ajustes","hz_menu"]])
 	if game.room_id.is_empty():
 		var target=game.target_location()
 		if target.x!=-999:
@@ -222,8 +228,20 @@ func dialogue():
 		for n in game.npcs:
 			if n.id==d.who:who=n.n;break
 	txt(who,Vector2(298,347),22,GOLD)
-	var h=paragraph(d.line,Vector2(298,381),900,25,LIGHT,3)
+	if d.has("follow"):
+		paragraph(d.follow[0],Vector2(298,390),880,29,LIGHT,3)
+		if d.help:paragraph(d.follow[1],Vector2(298,500),880,21,MUTE,2)
+		paragraph(d.follow[2] if d.example else "Responde en voz alta.  /  Speak freely. No recording or grading.",Vector2(298,582),880,22,GOLD,3)
+		footer([["A","Seguir","hz_a"],["X","Ejemplo","hz_x"],["Y","English","hz_y"],["B","Colgar","hz_b"]])
+		return
+	var heard=d.get("listen",false)
+	var h=paragraph("Escucha…   LB · Repetir    X · Ver texto" if heard else d.line,Vector2(298,381),900,25,LIGHT,3)
 	if d.help:paragraph(mixed(d.en,d.get("full_help",false)),Vector2(298,381+h+2),900,17,MUTE,2)
+	if d.get("think",false):
+		paragraph("¿Qué le dirías? Responde en voz alta.",Vector2(298,550),880,26,GOLD,2)
+		paragraph("Say your reply first. Press A to compare. Your voice stays private.",Vector2(298,608),880,20,MUTE,2)
+		footer([["A","Ver respuestas","hz_a"],["LB","Repetir","hz_lb"],["Y","English","hz_y"],["B","Colgar","hz_b"]])
+		return
 	var start=545 if d.help else 530
 	var count=d.choices.size()
 	if count>3:start=519
@@ -234,7 +252,7 @@ func dialogue():
 
 func journal():
 	draw_rect(Rect2(0,0,1280,800),Color("#0d1a15bd"))
-	panel(Rect2(72,122,1136,601),"Mi bitácora","Historia, exploración y aprendizaje")
+	panel(Rect2(72,122,1136,601),"Mi bitácora",game.guardian_memory() if game.profile.d.chapter>=9 else "Historia, exploración y aprendizaje")
 	var q=game.profile.d
 	var stats=game.living.learning_stats()
 	var memory=game.profile.memory.stats(q)
@@ -329,6 +347,7 @@ func combat():
 	if b.help and not b.finished:paragraph(mixed(line[1],b.get("full_help",false)),Vector2(427,373),427,19,MUTE,2)
 	if not str(b.message).is_empty() and not b.finished:centered(b.message,Rect2(350,467,580,39),21,GOLD)
 	if not b.finished and b.combo>1:centered("Racha ×%d · %s"%[b.combo,b.status],Rect2(400,520,480,30),19,GREEN)
+	if not b.finished and b.turn==0:centered("RT   Duelo en tiempo real  /  Live fight",Rect2(350,518,580,39),21,GREEN)
 	if b.finished:
 		button(Rect2(390,625,500,70),"Intentar otra vez" if b.hp<=0 else "Continuar",true,-1,"hz_a")
 		footer([["A","Continuar","hz_a"],["B","Volver","hz_b"]]);return
@@ -411,8 +430,10 @@ func family_screen():
 			if game.profile.d.talks.has(q.id):seen+=1
 	centered(str(t.title) if not t.is_empty() else "Todavía no",Rect2(758,540,410,40),25,GOLD)
 	centered("Charlas %d / %d"%[seen,total],Rect2(758,588,410,30),19,LIGHT)
-	centered("A · Llamar",Rect2(758,634,410,34),21,GREEN if not t.is_empty() else MUTE)
-	footer([["↑↓","Elegir"],["A","Llamar","hz_a"],["B","Volver","hz_b"]])
+	var oral=not t.is_empty() and f.FOLLOW.has(t.id)
+	var stage="Escucha y responde" if int(game.profile.d.talks.get(t.get("id",""),{}).get("clean",0))>0 else "Lee y responde"
+	centered(stage if oral else "A · Llamar",Rect2(758,634,410,34),20,GREEN if not t.is_empty() else MUTE)
+	footer([["↑↓","Elegir"],["A","Llamar","hz_a"],["X","Hablar en voz alta / Speak first","hz_x"],["B","Volver","hz_b"]])
 
 func restart_screen():
 	draw_rect(Rect2(0,0,1280,800),Color("#0b1b14e0"))
@@ -455,11 +476,11 @@ func title_screen():
 	heading("SPRINT",Vector2(53,180),86,GOLD)
 	txt("HORIZONTE DORADO",Vector2(58,283),22,Color("#f6dfb8"))
 	draw_line(Vector2(58,321),Vector2(470,321),GOLD,2)
-	paragraph("Un barrio. Mil historias. Un idioma que se vive.",Vector2(58,343),438,25,LIGHT,2)
+	paragraph("X   Tres guardianes   /   Live combat",Vector2(58,343),438,25,LIGHT,2)
 	var labels=[ui_word("continue") if game.profile.d.chapter>0 else ui_word("start"),ui_word("settings"),ui_word("exit")]
 	for i in range(3):button(Rect2(57,450+i*67,420,56),labels[i],game.selected==i,i)
 	txt("Día %d  ·  %d EXP  ·  %d medallas"%[game.profile.d.day,game.profile.d.xp,game.profile.d.expedition_badges.size()],Vector2(60,697),17,Color("#e2d2be"))
-	footer([["↑↓","Elegir"],["A","Confirmar","hz_a"]])
+	footer([["↑↓","Elegir"],["A","Confirmar","hz_a"],["X","Duelo","hz_x"]])
 
 func weather_overlay():
 	if game.room_id!="" or game.profile.d.reduce_motion or game.living.weather_now()!="Lluvia":return
@@ -573,7 +594,7 @@ func expedition_screen():
 			box(rect,Color("#405746") if game.selected==i else Color("#203a30"),GOLD if game.selected==i else Color("#728977"),12)
 			draw_circle(rect.position+Vector2(37,52),19,Color("#1c3029"));centered(str(i+1),Rect2(rect.position+Vector2(12,27),Vector2(50,50)),22,GOLD)
 			paragraph(route.name,rect.position+Vector2(72,14),540,26,LIGHT if unlocked else MUTE,1)
-			var status="Capítulo %d requerido"%route.gate if not unlocked else ("Completado hoy" if int(p.expedition_days.get(route.id,0))==p.day else ("Medalla conseguida · Repetible" if route.id in p.expedition_badges else "3 pistas · 3 frases"))
+			var status="Capítulo %d requerido"%route.gate if not unlocked else ("Completado hoy" if int(p.expedition_days.get(route.id,0))==p.day else ("Medalla conseguida · Repetible" if route.id in p.expedition_badges else "3 pistas · 3 hallazgos"))
 			txt(status,rect.position+Vector2(72,54),18,GREEN if route.id in p.expedition_badges else MUTE)
 			if unlocked:txt("$%d"%route.cash,rect.position+Vector2(603,65),20,GOLD)
 			targets.append({"rect":rect,"index":i})
@@ -583,10 +604,11 @@ func expedition_screen():
 		for i in range(game.journey.routes.size()):
 			var route=game.journey.routes[i];var done=route.id in p.expedition_badges
 			draw_circle(Vector2(846,346+i*66),14,GOLD if done else Color("#59665d"))
-			txt(route.badge,Vector2(873,331+i*66),21,LIGHT if done else MUTE)
-		paragraph("Sigue pistas en español, descubre lugares y construye frases. Las medallas se guardan en tu partida.",Vector2(832,594),351,16,MUTE,3)
+			txt(route.badge,Vector2(873,320+i*66),20,LIGHT if done else MUTE)
+			txt(["Brisa · esquiva más rápida","Vida · cura al contraatacar","Eco · tercer golpe más fuerte","Fuego · mejor contraataque"][i],Vector2(873,347+i*66),16,GREEN if done else MUTE)
+		paragraph("Pulsa A en un círculo para buscar. Cada medalla mejora tus duelos en la historia.",Vector2(832,594),351,16,MUTE,3)
 	else:
-		var a=game.profile.d.expedition;var st=game.journey.step()
+		var a=game.profile.d.expedition;var st=game.journey.clue()
 		box(Rect2(72,209,744,460),Color("#1b3429f4"),Color("#90ac92"),12)
 		heading(r.name,Vector2(97,230),32)
 		txt("PISTA %d DE %d"%[int(a.step)+1,r.steps.size()],Vector2(99,277),17,GOLD)
@@ -594,7 +616,7 @@ func expedition_screen():
 			box(Rect2(100+i*218,308,208,12),GOLD if i<=int(a.step) else Color("#486255"),Color.TRANSPARENT,6)
 		paragraph(st.line,Vector2(99,346),690,29,LIGHT,4)
 		if a.hint or game.profile.d.english:paragraph(st.en,Vector2(99,495),690,23,MUTE,3)
-		else:paragraph("Busca el lugar y examínalo con A. RT vuelve a mostrar esta pista.",Vector2(99,510),690,20,MUTE,2)
+		else:paragraph("Pisa el círculo y pulsa A." if game.journey.searching() else "LT abre el mapa. El norte está arriba en el mapa. Pulsa A al llegar.",Vector2(99,510),690,20,MUTE,2)
 		txt("Recompensa base · $%d · %d EXP"%[r.cash,r.xp],Vector2(99,615),21,GOLD)
 		var options=["Continuar explorando","Pista en inglés + ruta","Abandonar expedición"]
 		for i in range(3):button(Rect2(838,250+i*93,371,73),options[i],game.selected==i,i)

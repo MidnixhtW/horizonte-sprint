@@ -13,21 +13,33 @@
     "line": "Busca el mural al este del barrio, junto al camino.",
     "en": "Find the mural on the east side of the neighborhood, beside the road.",
     "concept": "v4_behind",
-    "clue_key": "route_clue_barrio_0"
+    "clue_key": "route_clue_barrio_0",
+    "side": 0,
+    "search": "Hay una nota detrás del mural. Busca al norte.",
+    "translation": "Look behind the mural, on the north side.",
+    "result": "La nota dice: «Mi llave está en el taller»."
    },
    {
     "site": "old_chest",
     "line": "Ahora ve a la caja del taller, hacia el sur y el oeste.",
     "en": "Now go to the workshop chest, to the south and west.",
     "concept": "v4_inside",
-    "clue_key": "route_clue_barrio_1"
+    "clue_key": "route_clue_barrio_1",
+    "side": 1,
+    "search": "Busca la llave a la derecha de la caja.",
+    "translation": "Find the key to the right of the chest.",
+    "result": "La llave lleva un dibujo de la fuente."
    },
    {
     "site": "fountain",
     "line": "Termina junto a la fuente, hacia el norte y el este.",
     "en": "Finish beside the fountain, to the north and east.",
     "concept": "v4_corner",
-    "clue_key": "route_clue_barrio_2"
+    "clue_key": "route_clue_barrio_2",
+    "side": 3,
+    "search": "A la izquierda de la fuente hay una cerradura.",
+    "translation": "Find a lock to the left of the fountain.",
+    "result": "¡La llave abre el agua! Vuelve a correr la fuente."
    }
   ]
  },
@@ -45,21 +57,33 @@
     "line": "Empieza en el árbol de mango, al norte del huerto.",
     "en": "Start at the mango tree, in the north of the orchard.",
     "concept": "v4_tree",
-    "clue_key": "route_clue_huerto_0"
+    "clue_key": "route_clue_huerto_0",
+    "side": 2,
+    "search": "Un mango cayó delante del árbol, al sur.",
+    "translation": "A mango fell in front of the tree, to the south.",
+    "result": "Hay huellas de botas junto al mango."
    },
    {
     "site": "orchard_well",
     "line": "Sigue hacia el sureste hasta el pozo.",
     "en": "Continue southeast to the well.",
     "concept": "v4_well",
-    "clue_key": "route_clue_huerto_1"
+    "clue_key": "route_clue_huerto_1",
+    "side": 3,
+    "search": "Sigue las huellas a la izquierda del pozo.",
+    "translation": "Follow the tracks to the left of the well.",
+    "result": "Un saco roto. El rastro sigue hasta el puente."
    },
    {
     "site": "orchard_bridge",
     "line": "Busca el puente de piedra más al sur.",
     "en": "Find the stone bridge farther south.",
     "concept": "v4_bridge",
-    "clue_key": "route_clue_huerto_2"
+    "clue_key": "route_clue_huerto_2",
+    "side": 1,
+    "search": "Mira a la derecha del puente. ¿Ves el saco?",
+    "translation": "Look to the right of the bridge for the sack.",
+    "result": "¡Aquí está la cosecha! Hay mangos para todos."
    }
   ]
  },
@@ -77,21 +101,33 @@
     "line": "Busca la cruz junto al sendero principal.",
     "en": "Find the cross beside the main forest trail.",
     "concept": "v4_straight",
-    "clue_key": "route_clue_sendero_0"
+    "clue_key": "route_clue_sendero_0",
+    "side": 1,
+    "search": "Hay una foto a la derecha de la cruz.",
+    "translation": "Find a photo to the right of the cross.",
+    "result": "En la foto, dos niños junto a la capillita."
    },
    {
     "site": "forest_shrine",
     "line": "Ahora ve hacia el sureste, hasta la capillita.",
     "en": "Now head southeast, to the little chapel.",
     "concept": "v4_safe",
-    "clue_key": "route_clue_sendero_1"
+    "clue_key": "route_clue_sendero_1",
+    "side": 0,
+    "search": "Detrás de la capillita, al norte, hay otra foto.",
+    "translation": "Look behind the chapel, to the north.",
+    "result": "Los mismos niños, ya grandes, frente al refugio."
    },
    {
     "site": "forest_camp",
     "line": "Las provisiones están en el refugio, más al sur.",
     "en": "The supplies are in the shelter, farther south.",
     "concept": "v4_return",
-    "clue_key": "route_clue_sendero_2"
+    "clue_key": "route_clue_sendero_2",
+    "side": 2,
+    "search": "Busca el álbum al sur del refugio.",
+    "translation": "Find the album south of the shelter.",
+    "result": "En la última foto, los dos abuelos con sus nietos."
    }
   ]
  },
@@ -109,21 +145,33 @@
     "line": "Ve al embarcadero, al norte de la costa.",
     "en": "Go to the jetty, in the north of the coast.",
     "concept": "v4_fish",
-    "clue_key": "route_clue_costa_0"
+    "clue_key": "route_clue_costa_0",
+    "side": 3,
+    "search": "A la izquierda del muelle hay una botella.",
+    "translation": "Look for a bottle to the left of the dock.",
+    "result": "«Se apagó el farol. Dejé aceite en la playa»."
    },
    {
     "site": "coast_shell",
     "line": "Sigue hacia el sureste hasta la playa de las conchas.",
     "en": "Continue southeast to the shell beach.",
     "concept": "v4_find",
-    "clue_key": "route_clue_costa_1"
+    "clue_key": "route_clue_costa_1",
+    "side": 2,
+    "search": "Busca el aceite al sur de las conchas.",
+    "translation": "Find the oil south of the shells.",
+    "result": "El frasco sigue lleno. ¡Vamos al malecón!"
    },
    {
     "site": "coast_lamp",
     "line": "El último farol está más al sur, cerca del malecón.",
     "en": "The last lantern is farther south, near the seawall.",
     "concept": "v4_wind",
-    "clue_key": "route_clue_costa_2"
+    "clue_key": "route_clue_costa_2",
+    "side": 0,
+    "search": "Llena el depósito detrás del farol, al norte.",
+    "translation": "Fill the tank behind the lamp, to the north.",
+    "result": "Se enciende el farol. Un barco responde con dos luces."
    }
   ]
  }

@@ -233,6 +233,9 @@ func draw_actor(a: Dictionary):
 	var height=89.0 if player else 78.0
 	shade(p,40,15,.4)
 	if player:
+		if game.burst_left>0 and not game.profile.d.reduce_motion:
+			for i in [3,2,1]:
+				sprite_at(t,p-game.burst_vector*17*i,height,0,false,Color(.65,1,.9,.34-.08*i))
 		draw_arc(p,22,0,TAU,32,Color("#f4d787b5"),2.0,true)
 	sprite_at(t,p,height)
 	if not player and game.room_id.is_empty() and (not game.living.quest_giver(id).is_empty() or game.living.active_quest().get("giver","")==id):
@@ -314,6 +317,16 @@ func _draw():
 				draw_circle(p-Vector2(0,30),24+sin(motion_time*3)*4,Color("#e8c76a22"))
 				sprite_at(data.sprite("shopGear","lantern"),p,58,38)
 	# Trail points are ground markers between actor interactions.
+	if game.room_id.is_empty() and game.journey!=null and game.journey.searching():
+		var center_pos=game.journey.origin()
+		for delta in game.journey.SIDES:
+			var spot=center_pos+delta
+			var ring=foot(spot)
+			var near=game.pos.round()==spot
+			var marked=game.profile.d.expedition.hint and spot==game.journey.cache_pos()
+			draw_circle(ring,17,Color("#16251cb0"))
+			draw_arc(ring,17,0,TAU,32,Color("#ffcc60") if marked or near else Color("#f8edce"),3,true)
+			if marked:draw_circle(ring,7,Color("#ffcc60"))
 	if game.route_on and game.room_id.is_empty():
 		for i in range(0,mini(game.route.size(),30),2):
 			var p=foot(Vector2(game.route[i]))

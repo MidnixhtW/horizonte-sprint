@@ -8,6 +8,10 @@ Download `Horizonte-Sprint-Horizonte-Dorado-Native-Family.zip` from the latest r
 
 The last web version is 6.4 Camino Vivo, in release `s157`: `Horizonte.Sprint.html` for a browser and `Horizonte_Sprint-x86_64.AppImage` for Linux.
 
+## Guardianes on main
+
+[Play and test Guardianes](native/GUARDIANES.md) for live duels, physical searches and speaking practice. The Family download supplies the runtime and assets. Merge the current native source into a fresh copy to play these changes.
+
 ## Native game
 
 - `native/src/`: the game code.

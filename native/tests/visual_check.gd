@@ -50,4 +50,11 @@ func run(g):
 	g.close_overlay();g.open_review();await capture("20-review")
 	g.open_settings();g.selected=8;g.setting(8);await capture("21-restart")
 	g.close_overlay();g.talk("rivera");await capture("22-andres")
+	g.close_overlay();g.duel.begin(true);await capture("23-live")
+	g.duel.action("hz_a");await capture("24-warning")
+	g.duel.pause=true;await capture("25-pause")
+	g.duel.exit();g.close_overlay()
+	g.profile.d.expedition={};g.journey.start("barrio")
+	if not g.journey.active().is_empty():
+		g.pos=g.journey.origin();g.journey.visit("mural");await capture("26-search")
 	g.get_tree().quit()

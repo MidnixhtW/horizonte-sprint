@@ -1574,7 +1574,19 @@
   "b038": "b_feel_like",
   "b039": "b_next_year",
   "b040": "b_if_i_had",
-  "b041": "b_plan_to"
+  "b041": "b_plan_to",
+  "search_mural": "north",
+  "search_forest_shrine": "north",
+  "search_coast_lamp": "north",
+  "search_old_chest": "right",
+  "search_orchard_bridge": "right",
+  "search_trail_cross": "right",
+  "search_mango": "south",
+  "search_forest_camp": "south",
+  "search_coast_shell": "south",
+  "search_fountain": "left",
+  "search_orchard_well": "left",
+  "search_coast_dock": "left"
  },
  "dialogues": [
   {

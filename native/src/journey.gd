@@ -1,12 +1,17 @@
 extends RefCounted
 # Expedition state is checkpointed independently of any overlay. A landmark
-# clue and a sentence have separate recall tickets; retries never award mastery.
+# clue and a physical search have separate recall tickets.
 var g
 var routes:Array
 var route_index={}
 var by_concept={}
 var puzzle={}
 var finished_message=""
+func offer_route()->bool:
+	if active().is_empty() or g.profile.d.expedition.hint:return false
+	open()
+	g.selected=1
+	return true
 func _init(game):
 	g=game
 	routes=g.content.read_json("expeditions",[])
@@ -36,11 +41,38 @@ func hint():
 	if active().is_empty():return
 	g.profile.d.expedition.hint=true;g.profile.d.expedition.assisted=true
 	g.route_on=true;g.checkpoint();g.refresh_route()
-func goal()->Vector2:
-	var st=step()
-	if st.is_empty() or not g.profile.d.expedition.get("hint",false):return Vector2(-999,-999)
-	var site=g.living.site_index[st.site]
+const SIDES=[Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]
+func origin()->Vector2:
+	var site=g.living.site_index[step().site]
 	return Vector2(site.x,site.y)
+func searching()->bool:
+	return g.profile.d.expedition.get("found",false) and not step().is_empty()
+func clue()->Dictionary:
+	var st=step()
+	if not searching():return st
+	return {"line":st.search,"en":st.translation}
+func cache_pos()->Vector2:
+	return origin()+SIDES[int(step().side)]
+func goal()->Vector2:
+	if step().is_empty() or not g.profile.d.expedition.hint:return Vector2(-999,-999)
+	return cache_pos() if searching() else origin()
+func search():
+	if not searching():return
+	var a=g.profile.d.expedition
+	var st=step()
+	var good=g.pos.round()==cache_pos()
+	if a.build_ticket.is_empty():a.build_ticket=g.profile.memory.begin(g.profile.d)
+	g.profile.remember("search_"+st.site,good,a.hint or a.build_wrong or a.build_help or g.profile.d.english,"exploration",a.build_ticket)
+	if not good:
+		a.build_wrong=true
+		g.sound("no")
+		g.announce(["Mira arriba, al norte.","Mira a la derecha.","Mira abajo, al sur.","Mira a la izquierda."][int(st.side)])
+		g.checkpoint()
+		return
+	g.sound("ok")
+	g.pulse(.3,.5,.15)
+	advance()
+	g.announce(st.result,4,finished_message)
 func menu_action(i:int):
 	if active().is_empty():
 		if i>=0 and i<routes.size():
@@ -66,24 +98,25 @@ func visit(id:String):
 		a.found=true
 		a.build_ticket=g.profile.memory.begin(g.profile.d)
 		g.checkpoint()
-	if str(a.build_ticket).is_empty():a.build_ticket=g.profile.memory.begin(g.profile.d);g.checkpoint()
-	var q=by_concept.get(st.concept,{})
-	if q.is_empty():return
-	start_puzzle(q,"exploration",func():advance(),a.build_ticket,a.build_help,a.build_wrong)
+	g.refresh_route()
+	g.announce("Busca en los círculos con A. RT para ver la pista.",3)
 func advance():
 	var a=g.profile.d.expedition
 	var r=active()
 	if r.is_empty() or not a.found:return
 	if not a.assisted and not a.hint and not a.build_help and not a.build_wrong and not g.profile.d.english:a.clean+=1
 	a.step+=1
+	finished_message=""
 	if int(a.step)>=r.steps.size():
 		var clean=int(a.clean)
 		var first=not g.profile.d.expedition_badges.has(r.id)
 		g.profile.d.expedition_days[r.id]=g.profile.d.day
 		if first:g.profile.d.expedition_badges.append(r.id)
 		g.profile.d.expedition={}
-		g.reward(int(r.cash)+(12*clean if first else 4*clean),int(r.xp) if first else 25+clean*5)
-		g.announce(("¡Medalla! "+r.badge) if first else "¡Expedición completada!",4)
+		var bonus=clean*(12 if first else 4)
+		var xp=int(r.xp) if first else 25+clean*5
+		g.reward(int(r.cash)+bonus,xp)
+		finished_message=("Medalla · "+r.badge if first else "Ruta repetida")+"   $%d + $%d   ·   %d EXP"%[int(r.cash),bonus,xp]
 	else:
 		a.clue_ticket=g.profile.memory.begin(g.profile.d);a.build_ticket=""
 		a.hint=false;a.assisted=false;a.wrong_sites=[];a.found=false;a.build_help=false;a.build_wrong=false
