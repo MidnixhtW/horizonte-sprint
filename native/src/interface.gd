@@ -235,7 +235,12 @@ func world_hud():
 				paragraph(guide,at+Vector2(19,43),350,17,LIGHT,3)
 		footer(keys)
 	else:
-		if game.hunt.spots.is_empty() or not game.hunt.available():
+		if game.brisa.available():
+			game.brisa.hud(self)
+			if game.brisa.active:
+				footer([["← →","Ride"],["LB","Repeat"],["Y","Meaning"],["B","Walk"]])
+				return
+		elif game.hunt.spots.is_empty() or not game.hunt.available():
 			game.storm.hud(self)
 			if game.coast.notice<=0 and game.toast_timer<=0:game.city.overhear(self)
 			game.coast.nearby(self)
@@ -303,12 +308,12 @@ func dialogue():
 	if d.get("key","")=="invite":
 		image(game.content.sprite("shopGear","lantern"),Rect2(112,195,95,126))
 		txt("El viento se llevó el farol."+("   ·   The wind took our lantern!" if d.help else ""),Vector2(298,384),22,LIGHT)
-		txt(d.line,Vector2(298,426),31,GREEN)
+		txt(d.line+" ¿Y tú?",Vector2(298,426),31,GREEN)
 		if d.help:
-			txt("Voy a = I’m going to     buscar = look for     seguir = follow     el farol = the lantern",Vector2(298,472),20,LIGHT)
-		txt("Choose a trail. Say your plan aloud, then press A." if d.help else "¿Y tú? ¿Qué vas a hacer?",Vector2(298,513),20,GOLD)
+			txt("I’m going to look for the lantern.    ¿Y tú? = And you?",Vector2(298,472),20,LIGHT)
+		txt("Voy a = I’m going to. Say your plan aloud, then A." if d.help else "¿Y tú? ¿Qué vas a hacer?",Vector2(298,513),20,GOLD)
 		for i in range(3):
-			var extra=["Look for feathers behind Customs","Look for the cat by the church","Follow the whistle near the mural"][i]
+			var extra=["I’m going to look for the feathers.  ·  Customs","I’m going to look for the cat.  ·  Church","I’m going to follow the whistle.  ·  Mural"][i]
 			button(Rect2(298,551+i*52,904,47),d.choices[i]+("     /     "+extra if d.help else ""),game.selected==i,i)
 		footer([["↑↓","Trail"],["A","Go","hz_a"],["LB","Hear Emily","hz_lb"],["Y","English","hz_y"],["B","Back","hz_b"]])
 		return

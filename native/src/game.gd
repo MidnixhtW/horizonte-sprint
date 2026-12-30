@@ -71,6 +71,7 @@ var relay=preload("res://src/relay.gd").new(self)
 var hunt=preload("res://src/hunt.gd").new(self)
 var coast=preload("res://src/coast.gd").new(self)
 var farol=preload("res://src/farol.gd").new(self)
+var brisa=preload("res://src/brisa.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
 var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
@@ -251,6 +252,8 @@ func _physics_process(delta):
 	if mode!="world" or focus_paused or motion_grace>0:
 		moving=false
 		return
+	if brisa.active:
+		brisa.tick(delta,Input.get_axis("hz_left","hz_right"));return
 	if not hunt.spots.is_empty() and (not hunt.available() or hunt.delta(hunt.spots[0]).length()>710):hunt.spots.clear()
 	var input=Input.get_vector("hz_left","hz_right","hz_up","hz_down")
 	burst_wait=maxf(0,burst_wait-delta)
@@ -412,9 +415,9 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		ui.click(event.position)
 		return
-	for a in ["hz_track","hz_skill","hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
+	for a in ["hz_track","hz_skill","hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_rb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
 		if event.is_action_pressed(a):
-			if mode=="world" and a in ["hz_up","hz_down","hz_left","hz_right"]: return
+			if mode=="world" and not brisa.active and a in ["hz_up","hz_down","hz_left","hz_right"]: return
 			handle(a)
 			get_viewport().set_input_as_handled()
 			return
@@ -447,7 +450,13 @@ func handle(a: String):
 		plaza.action(a);return
 	if mode=="duel":
 		duel.action(a);return
+	if mode=="world" and brisa.active:
+		if a=="hz_menu":brisa.stop();open_settings()
+		else:brisa.action(a)
+		return
 	if mode=="world" and hunt.input(a):return
+	if a=="hz_lb" and brisa.available():
+		brisa.begin();return
 	if mode!="world" and a in ["hz_left","hz_right","hz_up","hz_down","hz_prev","hz_next"]: input_delay=.13
 	if a=="hz_lb":
 		if mode=="construct" and not journey.puzzle.get("help",false):return

@@ -5,7 +5,7 @@ const GLOSS={
 	"muy":"very","Camilo":"Camilo","Emily":"Emily","Getsemaní":"a neighborhood in Cartagena",
 	"a":"to / at","abre":"open!","abrimos":"we open","abrir":"to open","abrió":"opened","abrí":"I opened",
 	"acabo":"acabo de = I just…","afán":"tengo afán = I’m in a hurry","agua":"water","al":"to the","alto":"tall",
-	"amiga":"friend","amigo":"friend","ayer":"yesterday","años":"years","bien":"well / fine","buscamos":"we look for","buscando":"looking for",
+	"todo":"all","buenas":"good","tardes":"afternoons","Dios":"God","amiga":"friend","amigo":"friend","ayer":"yesterday","años":"years","bien":"well / fine","buscamos":"we look for","buscando":"looking for",
 	"buscar":"to look for","busco":"I look for","busqué":"I looked for","caja":"box","casa":"house","como":"as / like",
 	"comí":"I ate","conozco":"I know, I’m familiar with","corriendo":"running","corro":"I run","corta":"short",
 	"cuatro":"four","cuerdas":"ropes","de":"of / from","desde":"since","di":"I gave","dos":"two","doy":"I give",
@@ -97,7 +97,7 @@ func nearby(u):
 	if d.chapter<9 and (d.storm or d.chapter==0) and d.expedition.is_empty() and d.contract.is_empty():
 		var step=[
 			["Voy a buscar el farol.","I’m going to look for the lantern."],
-			["Ve a la izquierda.","Go left. Derecha means right."],
+			["Sigue las huellas.","Follow the tracks."],
 			["Ve al centro.","Go to the middle. Ve tells someone to move."],
 			["Está en el centro.","It’s in the middle. Está gives a location."],
 			["Estaba aquí. Ahora está allá.","It was here. Now it’s over there."],
@@ -125,6 +125,14 @@ func select_call(i):
 	if g.voice:g.voice.stop();g.voice_end=-1;g.if_music_volume()
 	if g.profile.d.settings.get("tts",false) and not g.test_mode:DisplayServer.tts_stop()
 
+	if index==0:listen(scene.line)
+
+func example():
+	return "Todo bien, gracias a Dios. ¿Y usted?" if index==0 and revisit else lesson.example
+
+func translation():
+	return "All good, thank God. And you?" if index==0 and revisit else lesson.en
+
 func tag():
 	return str(index)+("b" if revisit else "a")
 
@@ -140,7 +148,9 @@ func assist():
 	bank=[]
 	for word in scene.answers[0].split(" "):
 		if not word in bank:bank.append(word)
-	if index==0 and not revisit:bank.append("muy")
+	if index==0:
+		bank.append("muy")
+		if revisit:bank.append_array(["buenas","tardes","todo","a","Dios"])
 	if index==2 and not revisit:bank.append_array(["amiga","un","una","el","la","yo"])
 	for word in ["usted","yo","no","el","a","tú","la","en","bien","de"]:
 		if bank.size()>=10:break
@@ -156,6 +166,7 @@ func accept(text):
 	var s=g.voices.clean(text)
 	for opt in scene.answers:
 		var clean=g.voices.clean(opt)
+		if index==0 and revisit and s.trim_prefix("buenas tardes ")==clean:return true
 		var prefixes=["","pues ","bueno ","listo ","claro ","hola ","buenas "]
 		if scene.who in ["rivera","vega","boone"]:prefixes.append_array(["ajá ","oye "])
 		for prefix in prefixes:
@@ -172,7 +183,9 @@ func submit():
 		prior=draft;draft="";attempts+=1;assist()
 		line="Try the pattern below. I only recognize some ways of saying it."
 		if index==0:
-			line="With Doña Rosa, try ¿Y usted?" if revisit else "With Andrés, try ¿Y tú?"
+			if "bien" not in s.split(" "):line="Start by saying how you are. Bien means well."
+			elif " y " not in s and "como" not in s:line="Ask back with "+("¿Y usted?" if revisit else "¿Y tú?")
+			else:line="With Doña Rosa, try ¿Y usted?" if revisit else "With Andrés, try ¿Y tú?"
 		g.sound("no");return
 	accepted=true
 	var d=g.profile.d;var a=d.air;var id=str(index)
@@ -196,23 +209,32 @@ func leave():
 
 func action(a):
 	if a=="hz_b":leave();return
+	if phase=="oral":
+		if a=="hz_lb":listen(scene.line)
+		if a=="hz_a":
+			result="Spoken practice only. No microphone or score."
+			draft="";phase="reply";listen(scene.answer)
+		return
 	if phase=="tune":
 		if a in ["hz_up","hz_down","hz_left","hz_right"]:g.input_delay=.11
 		match a:
 			"hz_left","hz_right":select_call(index+(1 if a=="hz_right" else -1))
 			"hz_up","hz_down":select_call(index+(5 if a=="hz_down" else -5))
-			"hz_a":assist();phase="model";listen(lesson.example)
+			"hz_a":assist();phase="model";listen(example())
+			"hz_lb":if index==0:listen(scene.line)
 			"hz_x":start(false)
 		return
 	if phase=="model":
-		if a=="hz_lb":listen(lesson.extra[0] if extra else lesson.example)
+		if index==0 and a=="hz_rb":
+			phase="oral";listen(scene.line);return
+		if a=="hz_lb":listen(lesson.extra[0] if extra else example())
 		if a=="hz_x" and lesson.has("extra"):
 			extra=not extra;listen(lesson.extra[0] if extra else lesson.example)
 		if a=="hz_a":start(true)
 		return
 	if phase=="reply":
 		if a=="hz_a":leave()
-		elif a=="hz_x":select_call(recommend())
+		elif a=="hz_x":select_call(1 if index==0 and draft=="" else recommend())
 		elif a=="hz_lb":g.speak(g.last_voice)
 		return
 	match a:
@@ -220,7 +242,7 @@ func action(a):
 		"hz_lb":
 			listen(scene.line)
 			if not spoken:line="No recording here. Y gives you the meaning."
-		"hz_prev":assist();line=lesson.example+"   /   "+lesson.en;listen(lesson.example)
+		"hz_prev":assist();line=example()+"   /   "+translation();listen(example())
 		"hz_y":assist();line="Try saying it first. "+scene.answers[0]
 		"hz_x":draft=draft.substr(0,maxi(0,draft.rfind(" ")))
 		"hz_a","hz_left","hz_right","hz_up","hz_down":
@@ -257,9 +279,21 @@ func draw(u):
 		var r=air.calls.get(str(i),{})
 		var ink=color if r.get("later","")!="" else (u.GOLD if not r.is_empty() else u.MUTE)
 		u.draw_line(Vector2(136+i*34.7,182),Vector2(136+i*34.7,154 if i==index else 173),ink,5)
-	u.image(g.content.portrait(scene.who),Rect2(112,234,233,287))
-	u.centered(NAMES[scene.who],Rect2(100,530,260,45),22,u.GOLD)
+	u.image(g.content.character("hero",0,0,g.profile.d.fit) if index==0 and phase=="model" else g.content.portrait(scene.who),Rect2(112,234,233,287))
+	u.centered("Your reply" if index==0 and phase=="model" else NAMES[scene.who],Rect2(100,530,260,45),22,u.GOLD)
 	var r=Rect2(369,211,785,61)
+	if phase=="oral":
+		u.centered(scene.line,r,26,u.LIGHT)
+		u.centered(scene.translation,Rect2(365,280,800,49),22,color)
+		u.centered("Say how you’re doing and ask back. Then press A.",Rect2(365,402,800,53),23,u.GOLD)
+		u.centered("Practice aloud. No microphone or score.",Rect2(365,475,800,48),21,u.MUTE)
+		u.footer([["A","Continue"],["LB","Repeat"],["B","Explore"]]);return
+	if phase=="tune" and index==0:
+		u.centered(scene.line,r,26,u.LIGHT)
+		u.centered(scene.translation,Rect2(365,280,800,49),22,color)
+		u.centered("Mijo is affectionate here. Answer Doña Rosa politely." if revisit else "Mi llave means buddy here. Andrés is a friend.",Rect2(365,363,800,48),22,u.LIGHT)
+		u.centered("A    Show me how           X    Try on my own",Rect2(373,439,783,60),24,color)
+		u.footer([["← →","Tune"],["↑ ↓","Jump five"],["A","Guide"],["X","Solo"],["LB","Repeat"],["B","Explore"]]);return
 	if phase=="tune":
 		u.centered(("Otro día    ·    " if revisit else "")+lesson.skill,r,30,u.LIGHT)
 		u.paragraph("A new neighbor needs the same skill. Try answering before opening the example." if revisit else "Start here or choose a situation you want to try. Skipping ahead gives no credit for earlier calls.",Vector2(397,305),714,24,u.MUTE,3)
@@ -270,6 +304,13 @@ func draw(u):
 			later+=int(v.later!="")
 		u.centered("Calls %d   ·   Later calls %d   ·   Unaided text %d"%[air.calls.size(),later,solo],Rect2(116,603,1046,51),20,u.GOLD)
 		u.footer([["← →","Tune"],["↑ ↓","Jump five"],["A","Guide"],["X","Solo"],["B","Explore"]]);return
+	if phase=="model" and index==0:
+		u.centered(example(),r,28,u.LIGHT)
+		u.centered(translation(),Rect2(373,274,780,49),22,color)
+		u.centered("Todo bien = all good    ·    gracias a Dios = thank God" if revisit else "Muy bien = very well    ·    gracias = thanks",Rect2(367,354,787,50),23,u.GOLD)
+		u.centered("¿Y usted? = And you?   ·   Respectful here" if revisit else "¿Y tú? = And you?   ·   With a friend",Rect2(367,415,787,50),22,u.GOLD)
+		u.centered("A   Build your reply     ·     RB   Say it aloud (ungraded)",Rect2(365,512,790,55),22,color)
+		u.footer([["A","Write"],["RB","Speak"],["LB","Repeat"],["B","Explore"]]);return
 	if phase=="model":
 		u.centered(lesson.extra[0] if extra else lesson.example,r,29,u.LIGHT)
 		u.centered(lesson.extra[1] if extra else lesson.en,Rect2(373,274,780,49),22,color)
@@ -281,9 +322,11 @@ func draw(u):
 		u.footer(buttons);return
 	u.centered(scene.line,r,27,u.LIGHT)
 	if phase=="reply":
-		u.centered("Tú    ·    "+draft,Rect2(372,292,788,57),24,color)
+		u.centered("Tú    ·    "+draft if draft!="" else "Compare with “"+example()+"”",Rect2(372,292,788,57),24,color)
 		u.paragraph(result,Vector2(387,396),742,23,u.GOLD,3)
 		u.centered(NAMES[scene.who]+"   ·   "+scene.answer,Rect2(367,489,781,55),23,u.GOLD)
+		if hint and index==0:
+			u.centered("Fine, thank God." if revisit else "All good, thanks.",Rect2(367,545,781,41),20,color)
 		if hint and index in [1,2] and not revisit:
 			u.centered("There goes the light!" if index==1 else "Come on in, son.",Rect2(367,545,781,41),20,color)
 		var follow="Tell someone what happened. Have them change a detail. Reply without looking." if index==29 else "Say it again without looking. Change one detail to make it yours."
@@ -300,6 +343,6 @@ func draw(u):
 			var box=Rect2(372+i%5*157,484+int(i/5)*44,149,40)
 			u.box(box,color if cursor==i else u.PANEL)
 			u.centered(bank[i],box,22,u.DARK if cursor==i else u.LIGHT)
-		u.centered(prior+"   →   "+scene.answers[0] if prior!="" else lesson.note,Rect2(106,606,1068,46),20,u.LIGHT)
+		u.centered(prior+"   →   "+scene.answers[0] if prior!="" else ("Buenas tardes = good afternoon. ¿Y usted? = And you? (respectful)" if index==0 and revisit else lesson.note),Rect2(106,606,1068,46),20,u.LIGHT)
 	u.centered("Enter  Send      Tab  Word      F1  Help      F2  Repeat      Esc  Leave",Rect2(118,661,1040,36),17,u.MUTE)
 	u.footer([["A","Word"],["X","Undo"],["RT","Send"],["Y","Help"],["LB","Repeat"],["LT","Model"],["B","Leave"]])

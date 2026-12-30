@@ -700,6 +700,8 @@ func run(game):
 	print("TEST: Dos luces replay, pause and save isolation")
 	load("res://tests/relay_test.gd").new().watch(self)
 	load("res://tests/field_test.gd").new().run(self)
+	print("TEST: Brisa live routes, greeting register and ungraded speech")
+	load("res://tests/brisa_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

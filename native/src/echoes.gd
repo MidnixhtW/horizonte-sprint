@@ -330,15 +330,17 @@ func draw(u):
 	var detail="Dodge first. Move under the named echo and press X. One shot per opening."
 	var keys="A   Luchar       B   Salir"
 	if route>=0:keys+="       X   Viajar a "+NAMES[route]
-	if first and state=="intro" and g.storm.at(1) and g.profile.d.immersion:
+	if first and state=="intro" and g.storm.at(1) and (g.profile.d.immersion or g.profile.d.english):
+		title="¡Una emboscada!   /   Ambush!"
+		keys="A   Luchar / Fight       B   Salir / Leave before fighting"
 		line=["La ola = wave   ·   B to dash through the wave.","La sombra = shadow   ·   Move out of the red shadow.","Las plumas = feathers   ·   Find a gap between them."][index]
-		detail="Then line up with the echo and throw with X. Take your time. Y shows you where."
+		detail="In battle, line up with the echo and throw with X. Y shows you where."
 	if paused:
 		title="En pausa";line="A   Seguir       Y   Salir";detail="";keys=""
 	elif state=="lost":
 		title="Se perdió el rastro";line=message
 		detail="Watch the red warning. After dodging, press Y to reveal the real echo."
-		keys="A   Reintentar       B   Volver"
+		keys="A   Reintentar / Retry       B   Volver / Return"
 	elif state=="won":
 		var missing=rumor()
 		title="¡Senda abierta!" if first else "¡Otra victoria!"

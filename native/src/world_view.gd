@@ -356,6 +356,11 @@ func _draw():
 			draw_circle(ring,17,Color("#16251cb0"))
 			draw_arc(ring,17,0,TAU,32,Color("#ffcc60") if marked or near else Color("#f8edce"),3,true)
 			if marked:draw_circle(ring,7,Color("#ffcc60"))
+	if game.brisa.active and game.brisa.flying and not game.profile.d.reduce_motion:
+		var p=foot(game.pos)
+		for i in range(3):
+			var q=p+Vector2(0,8*i-18)
+			draw_line(q,q+Vector2((1-2*game.brisa.side)*(52+11*i),0),Color("#92ffe0b0"),3)
 	if game.route_on and game.room_id.is_empty():
 		for i in range(0,mini(game.route.size(),30),2):
 			var p=foot(Vector2(game.route[i]))

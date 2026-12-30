@@ -4,6 +4,14 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Brisa
+
+Choose a lead with Emily and finish or skip the practice jumps. When the street opens, LB (Q) catches the wind. Listen for the **last word** of Emily’s recorded practice call, then tap left for izquierda or right for derecha. The words about blocks belong to the example. The wind carries you along the actual street until the next turn. Let go between turns. LB repeats, Y explains, and B returns to walking. A mistake lets you try again safely. A moving neighbor can change the route or a different ambush can interrupt you. After fleeing, move away and return.
+
+The first radio greeting now starts with the caller. Press A to hear a reply. Then A builds a reply and RB (Shift) lets you practice aloud without a word tray. Press A to compare. No microphone, score, dash or written credit for speaking practice. X on the reply tunes the next call. A later visit with Doña Rosa uses usted. Emily reuses “¿Y tú?” when you choose a trail.
+
+The ride exercises recognition, with an example and help available. It gives no independent writing or speaking credit. You can still explore freely. Routes, turns and speech practice never replace the normal fight, save rewards or story checks.
+
 ## Aguacero
 
 On the title screen press Y or Tab to watch a simulated controller run of the final rescue. Watch for the wrong deadline and how the player recovers by asking “¿A qué hora?” Press A to pause or B to exit. The replay uses fixed positions and word order.

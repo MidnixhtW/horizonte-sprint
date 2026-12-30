@@ -17,7 +17,10 @@
           "todo bien y tú",
           "todo bien mi llave y tú",
           "bien y tú",
-          "todo bien gracias mi llave y tú"
+          "todo bien gracias mi llave y tú",
+          "muy bien y tú",
+          "bien gracias cómo estás",
+          "todo bien y tú cómo vas"
         ],
         "translation": "What’s up, buddy? All good?",
         "answer": "Todo bien, gracias."
@@ -33,7 +36,10 @@
           "estoy bien gracias y usted",
           "buenas tardes bien y usted",
           "bien y usted",
-          "buenas tardes bien gracias y usted"
+          "buenas tardes bien gracias y usted",
+          "todo bien gracias a Dios y usted",
+          "bien gracias a Dios y usted",
+          "bien gracias cómo está usted"
         ],
         "translation": "Good afternoon, dear. How are you?",
         "answer": "Bien, gracias a Dios."
