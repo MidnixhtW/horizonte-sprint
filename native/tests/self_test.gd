@@ -102,6 +102,8 @@ func run(game):
 	if not check(g.mode=="dialog","opening dialogue"):g.get_tree().quit(1);return
 	pad(JOY_BUTTON_B);check(g.profile.d.chapter==0,"closing invitation cannot advance")
 	g.talk("boone");g.choose_dialog(2)
+	check(g.mode=="farol","first invitation starts the guided run")
+	pad(JOY_BUTTON_B)
 	check(g.profile.d.storm and g.profile.d.trail_id==2,"third trail selection")
 	# Recreate a pre-storm save without new fields to exercise both legacy shifts.
 	var legacy=g.profile.d.duplicate(true)

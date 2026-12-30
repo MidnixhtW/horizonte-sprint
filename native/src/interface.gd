@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="farol" and not game.focus_paused:
+		game.farol.draw(self);return
 	if game.mode=="voices" and not game.focus_paused:
 		game.voices.draw(self);return
 	if game.mode=="radio" and not game.focus_paused:
@@ -268,6 +270,18 @@ func dialogue():
 		for n in game.npcs:
 			if n.id==d.who:who=n.n;break
 	txt(who,Vector2(298,347),22,GOLD)
+	if d.get("key","")=="invite":
+		image(game.content.sprite("shopGear","lantern"),Rect2(112,195,95,126))
+		txt("El viento se llevó el farol."+("   ·   The wind took our lantern!" if d.help else ""),Vector2(298,384),22,LIGHT)
+		txt(d.line,Vector2(298,426),31,GREEN)
+		if d.help:
+			txt("Voy a = I’m going to     buscar = look for     seguir = follow     el farol = the lantern",Vector2(298,472),20,LIGHT)
+		txt("Choose a trail. Say your plan aloud, then press A." if d.help else "¿Y tú? ¿Qué vas a hacer?",Vector2(298,513),20,GOLD)
+		for i in range(3):
+			var extra=["Look for feathers behind Customs","Look for the cat by the church","Follow the whistle near the mural"][i]
+			button(Rect2(298,551+i*52,904,47),d.choices[i]+("     /     "+extra if d.help else ""),game.selected==i,i)
+		footer([["↑↓","Trail"],["A","Go","hz_a"],["LB","Hear Emily","hz_lb"],["Y","English","hz_y"],["B","Back","hz_b"]])
+		return
 	if d.has("follow"):
 		paragraph(d.follow[0],Vector2(298,390),880,29,LIGHT,3)
 		if d.help:paragraph(d.follow[1],Vector2(298,500),880,21,MUTE,2)
@@ -319,6 +333,7 @@ func journal():
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
 	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
 	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
+	keys.append(["RT","Lantern run","hz_next"])
 	if q.chapter==9:keys.append(["X","Fiesta","hz_x"])
 	footer(keys)
 

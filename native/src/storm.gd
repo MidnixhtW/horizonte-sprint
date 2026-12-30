@@ -120,10 +120,11 @@ func search():
 	var d=g.profile.d
 	var correct=picked==side()
 	if not d.wind_tried:
-		g.profile.remember("wind_"+TERMS[side()],correct,d.wind_aid or d.english,"exploration",g.profile.memory.begin(d))
+		g.profile.remember("wind_"+TERMS[side()],correct,d.wind_aid or d.english or (d.immersion and side() in [0,2]),"exploration",g.profile.memory.begin(d))
 		d.wind_tried=true
 	if not correct:
-		g.sound("no");g.announce("Ahí solo hay polvo. Escucha otra vez.  ·  RT  Pista",2.6)
+		d.wind_aid=true
+		g.sound("no");g.announce("Mira el círculo verde.   ·   "+EN[side()].capitalize()+" "+TRANSLATIONS[d.wind_step],3)
 		g.speak(line());g.checkpoint();return
 	var i=d.wind_step
 	var id=SITES[i]
@@ -159,10 +160,13 @@ func hud(u):
 	if at(4):
 		var d=g.profile.d
 		var hint="A   Busca en un círculo   ·   RT   Pista"
+		if d.immersion and side() in [0,2]:
+			hint="encima = above   ·   debajo = below   ·   A to search"
 		if d.wind_aid or d.english:hint=EN[side()].capitalize()+" "+TRANSLATIONS[d.wind_step]+"   ·   A"
 		u.centered(hint,Rect2(32,222,378,36),18,u.GREEN)
 	elif g.profile.d.english or g.profile.d.immersion:
 		var help={1:g.echoes.RUMORS_EN[g.profile.d.trail_id],2:"Lure him to the named lantern.",3:"Market: faster dodges. West: counters.",5:"Two witnesses and a call to Baye.",6:"Win by talking or fighting.",7:"Dodge, then attack or talk."}
+		if at(1):help[1]=["detrás de = behind    ·    plumas = feathers","al este de = east of    ·    iglesia = church","al otro lado = on the other side"][g.profile.d.trail_id]
 		if at(6) and not guard_needed():help[6]="Tell the priest what happened."
 		u.centered(help.get(g.profile.d.chapter,""),Rect2(32,222,378,36),17,u.GREEN)
 

@@ -4,11 +4,29 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## Chispa
+
+On a new game, talk to Emily. Listen to "Voy a buscar el farol" (I’m going to look for the lantern). Say your own plan by changing what you’re looking for. Choose a trail and press A. With adaptive immersion on, Emily shows you how to follow two recorded directions. Jump with left or right. There is no countdown. LB repeats, Y shows you what the words mean and B skips the run. On any save, open the journal with Y outdoors and press RT to play again. Catch both solo jumps without help on the first try to earn a lantern that absorbs one hit per ambush.
+
+### Teaching sequence
+
+| Situation | Model and practice | Later use |
+| --- | --- | --- |
+| Missing lantern | Hear voy a buscar, then pick a trail. Voy a + an action expresses a plan. | Use voy a hablar to volunteer to speak. |
+| Rooftops | Follow Emily. Derecho here means straight ahead. A la derecha means to the right. | Track the real echo, then use the direction beside a new landmark. |
+| Plaza and workshop | Combine left or right with arriba or abajo. Learn del as de + el. | Locate windblown evidence relative to the mural, chest and fountain. |
+| Witnesses | Change ¿Dónde está la carta? into ¿Dónde estaba Camilo? Ask for repetition when needed. | Tell the priest what happened and what Camilo was doing at the time. |
+| Festival | Hear a meeting time with nos vemos. | Confirm a meeting place that depends on the plan you chose. |
+
+Use LT or F3 to hear a worked example while writing. Highlight a word to see its meaning. Examples and the word bank count as support. The game cannot tell whether a spoken answer is correct. The lantern is a combat perk, not an assessment.
+
+This sequence draws on the Instituto Cervantes [functions](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm) and [general notions](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/08_nociones_generales_inventario_a1-a2.htm) inventories for A1 and A2. It uses the [Council of Europe beginner descriptors](https://rm.coe.int/1680697fca) and the [IES guide to worked examples and retrieval](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf). These are design references. Progress through this campaign does not certify a CEFR level.
+
 ## La Mantarraya
 
 In a Vendaval campaign, ask Abuela Carmen about the crash and explain what happened to Padre Juan. Every unfinished campaign now closes with a conversation with Emily. Tell her your plan, then agree where to meet. Completed campaigns keep their ending.
 
-Use the D-pad and A to build a reply one word at a time. Press X to undo, RT to send, LB to hear the question again, Y for help or B to leave. You can also type directly and press Enter. Arrow keys and Tab select and insert words. F1 gives help and F2 repeats the prompt with optional system speech. Ask “¿Puedes repetir?” to get simpler guidance. After three misses the character offers an example. The offline matcher understands a limited range of phrasings. The journal counts guided and unaided replies separately. It does not assess speech. Drafts stay out of the save file.
+Use the D-pad and A to build a reply one word at a time. Press X to undo, RT to send, LB to repeat the question or hear a recorded model, Y for help or B to leave. You can also type directly and press Enter. Arrow keys and Tab select and insert words. F1 gives help and F2 repeats the prompt with optional system speech. Ask “¿Puedes repetir?” to get simpler guidance. After three misses the character offers an example. The offline matcher understands a limited range of phrasings. The journal counts guided and unaided replies separately. It does not assess speech. Drafts stay out of the save file.
 
 Before a live duel, use X to switch between a quick saber and a slower spear. Strike from the tip of the spear or counter after a dodge for extra damage. Clean wins raise the next fight’s pace. Losses ease it. Spanish support follows your conversations separately.
 

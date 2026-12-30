@@ -67,6 +67,7 @@ var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
 var voices=preload("res://src/voices.gd").new(self)
 var city=preload("res://src/city.gd").new(self)
+var farol=preload("res://src/farol.gd").new(self)
 var storm=preload("res://src/storm.gd").new(self)
 var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
@@ -175,7 +176,7 @@ func _ready():
 	# Normal launch is at a safe exterior position; no stranded activity UI.
 	refresh_route()
 	play_music("town")
-	if profile.d.chapter==0: announce("¡Bienvenido al barrio! Habla con Emily.",5)
+	if profile.d.chapter==0: announce("Habla con Emily.   ·   Press A beside Emily to talk.",5)
 	if visual_test:call_deferred("run_visual_qa")
 	elif test_mode: call_deferred("run_self_test")
 	elif profile.d.activity.is_empty():mode="title";selected=0
@@ -218,6 +219,9 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 
 func _physics_process(delta):
 	if content==null or view==null: return
+	if mode=="farol":
+		if not focus_paused:farol.tick(delta)
+		return
 	if mode=="echo":
 		if not focus_paused:echoes.tick(delta,Input.get_axis("hz_left","hz_right"))
 		return
@@ -311,7 +315,7 @@ func _process(delta):
 				direction=("hz_right" if stick.x>0 else "hz_left") if absf(stick.x)>absf(stick.y) else ("hz_down" if stick.y>0 else "hz_up")
 				break
 		stick_repeat=maxf(0,stick_repeat-delta)
-		if direction!="" and (direction!=stick_last or stick_repeat<=0):
+		if direction!="" and (direction!=stick_last or (mode!="farol" and stick_repeat<=0)):
 			handle(direction);stick_repeat=.35 if direction!=stick_last else .16
 		stick_last=direction
 	else:stick_last="";stick_repeat=0
@@ -404,6 +408,7 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="farol":farol.action(a);return
 	if mode=="voices":voices.action(a);return
 	if mode=="radio":
 		if a in ["hz_up","hz_down","hz_left","hz_right"]:input_delay=.09
@@ -506,7 +511,8 @@ func handle(a: String):
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
 		"journal":
-			if a=="hz_x" and profile.d.chapter==9:festival.open()
+			if a=="hz_next":farol.begin(true)
+			elif a=="hz_x" and profile.d.chapter==9:festival.open()
 			elif a in ["hz_b","hz_y"]: close_overlay()
 			elif a=="hz_a":
 				match selected:
@@ -597,7 +603,9 @@ func choose_dialog(index: int):
 	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
 	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
 	close_overlay();sound("ok");pulse(.13,.35,.06)
-	if invitation:storm.invite(index)
+	if invitation:
+		storm.invite(index)
+		if storm.at(1) and (profile.d.immersion or profile.d.english):farol.begin()
 	elif ending:festival.choose(index)
 	elif cb.is_valid():cb.call()
 	if (not contract_offer.is_empty() or reminder) and index==1:living.greet(who)
@@ -621,7 +629,7 @@ func talk(id: String):
 		return
 	var ch=profile.d.chapter
 	if id=="boone" and ch==0:
-		open_dialog(id,"¡Amor! Esta noche celebramos la Noche de los Faroles. Rosa necesita ayuda y un farol desapareció. ¿Me ayudas a preparar la fiesta?","Love! Tonight is Lantern Night. Rosa needs help and a lantern is missing. Will you help?",["Voy por las plumas detrás de la Aduana.","Voy a investigar los ruidos junto a la iglesia.","Voy a seguir el silbido cerca del mural."],-1,Callable(),"invite")
+		open_dialog(id,farol.MODEL,"I’m going to look for the lantern.",["Voy a buscar las plumas.","Voy a buscar al gato.","Voy a seguir el silbido."],-1,Callable(),"invite")
 	elif (id=="marsh" and storm.at(1)) or (id=="vega" and storm.at(4)):
 		announce(storm.tip(),4)
 	elif id=="marsh" and ch>=1:

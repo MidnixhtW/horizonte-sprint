@@ -164,6 +164,9 @@ func begin():
 func leave():
 	g.close_overlay();g.play_music("town");g.checkpoint()
 
+func coaching():
+	return g.storm.at(2) and not veteran and (g.profile.d.english or g.profile.d.immersion)
+
 func next_attack():
 	var old=target
 	target=rng.randi_range(0,3)
@@ -237,7 +240,8 @@ func settle(success:bool,parry=false):
 
 func tick(dt:float,axis:Vector2):
 	if paused or state not in ["hunt","lock","rush","wave","return"]:return
-	elapsed+=dt;timer-=dt
+	elapsed+=dt
+	if not (state=="hunt" and coaching()):timer-=dt
 	moving=axis.length()>.18
 	if moving:heading=axis.normalized()
 	var delta=axis*365*dt
@@ -251,7 +255,10 @@ func tick(dt:float,axis:Vector2):
 			var inside=false
 			if ignored>=0 and hero.distance_to(POSTS[ignored])>64:ignored=-1
 			for i in range(4):
-				if i!=ignored and hero.distance_to(POSTS[i])<=64:inside=true
+				if i!=ignored and hero.distance_to(POSTS[i])<=64:
+					if coaching() and i!=target:
+						guided=true
+					else:inside=true
 			charge=minf(HOLD,charge+dt) if inside else 0.0
 			if charge>=HOLD or timer<=0:
 				state="lock";timer=(.49 if veteran else .68)-hits*.07
@@ -292,6 +299,9 @@ func draw(u):
 	u.centered("%.1f s"%elapsed,Rect2(982,86,230,37),20,GOLD)
 	var cue=clue()
 	var sub=(EN[target] if guided else "Y   Pista") + "      LB   ¿Puedes repetir?"
+	if coaching() and state=="hunt":
+		sub="arriba = top    ·    abajo = bottom    ·    Y   Help" if hits<2 else "del = of the    ·    mercado = market    ·    Y   Help"
+		if guided:sub=EN[target]+"    ·    "+sub
 	if state=="wave":
 		cue=warning()
 		sub=(EN[refuge] if guided else "Y   Pista")+"     LB   ¿Puedes repetir?     B   Impulso"
@@ -311,7 +321,7 @@ func draw(u):
 	u.centered(cue,Rect2(287,35,706,50),31,Color.WHITE)
 	u.centered(sub,Rect2(287,88,706,35),20,MINT)
 	if state in ["hunt","lock","rush"]:
-		u.meter(Rect2(309,130,662,12),maxf(timer,0),limit if state!="lock" else (.49 if veteran else .68)-hits*.07,GOLD)
+		if not (state=="hunt" and coaching()):u.meter(Rect2(309,130,662,12),maxf(timer,0),limit if state!="lock" else (.49 if veteran else .68)-hits*.07,GOLD)
 		var line_color=Color("#ff795744") if state!="hunt" else Color("#f9e8b117")
 		if aim.distance_to(MID)>1:u.draw_line(MID,aim,line_color,94)
 		u.draw_arc(aim,47,0,TAU,40,RED if state!="hunt" else GOLD,3,true)

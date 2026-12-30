@@ -50,7 +50,9 @@ func blow():
 		hint="¡Evita "+decoy+"! Corre hacia "+item[2]+"."
 	guided=g.profile.d.english or (g.profile.d.immersion and count==0 and not g.combat.story)
 	repeat=false
-	d.duration=5.2 if not g.combat.story else 4.4;d.timer=d.duration
+	d.duration=5.2 if not g.combat.story else 4.4
+	if g.profile.d.immersion and not g.combat.get("rival",false):d.duration+=3
+	d.timer=d.duration
 	d.dash=0;d.recharge=0
 	g.speak(hint)
 
@@ -112,12 +114,17 @@ func draw(u):
 		u.draw_circle(p,76,Color("#091725bb"))
 		u.draw_arc(p,76,0,TAU,56,edge,5 if d.hero.distance_to(p)<=76 else 2,true)
 		u.image(g.content.sprite(item[0],item[1]),Rect2(p-Vector2(56,82),Vector2(112,95)))
-		if guided and i==destination:u.centered("AQUÍ",Rect2(p.x-66,p.y+16,132,40),21,color)
+		if guided:
+			u.box(Rect2(p.x-121,p.y+32,242,37),d.INK)
+			u.centered(item[2]+"  /  "+item[3],Rect2(p.x-121,p.y+32,242,37),19,edge)
 	if g.combat.get("rival",false):g.city.ray(u,Vector2(640,480),d.clock)
 	else:u.image(u.scene_image(g.combat.art),Rect2(568,327,144,165))
 	u.image(g.content.character("hero",0 if d.heading.x>=0 else 3,int(d.clock*12)%4 if d.moving else 0,g.profile.d.fit),Rect2(d.hero-Vector2(40,85),Vector2(80,98)))
 	u.box(Rect2(173,145,934,55),d.INK,d.GOLD,12)
 	u.centered(hint,Rect2(178,151,924,40),24,d.WHITE)
+	if guided or g.profile.d.immersion:
+		var note="Evita = avoid    ·    Corre hacia = run toward" if hint.begins_with("¡Evita") else "Busca refugio = take shelter    ·    donde está = where it is"
+		u.centered(note,Rect2(302,214,676,40),20,d.WHITE)
 	if not g.combat.get("storm_turn",false):u.meter(Rect2(318,207,644,10),d.timer,d.duration,d.RED if progress>.75 else color)
 	var sub="Vendaval   %d / 2"%(count+1)
 	if guided:sub+="   ·   "+ITEMS[order[destination]][3]

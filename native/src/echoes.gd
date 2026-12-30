@@ -46,6 +46,9 @@ var walking=false
 var clock=0.0
 var flash=0.0
 var dodged=false
+var shield=false
+var lesson=false
+var retry_line=""
 var first=false
 var route=-1
 
@@ -101,6 +104,8 @@ func travel():
 
 func begin():
 	hp=3;hits=0;hero=640;dash=0;wait=0;bolt=0;flash=0;round_count=0
+	shield=g.profile.d.spark
+	lesson=g.storm.at(1) and (g.profile.d.immersion or g.profile.d.english)
 	g.play_music("battle");windup()
 
 func windup():
@@ -117,10 +122,13 @@ func open_shot():
 	target=rng.randi_range(0,2) if round_count==1 else (target+rng.randi_range(1,2))%3
 	limit=(2.5 if first else 2.0)-hits*.12
 	timer=limit;assisted=g.profile.d.english or (g.profile.d.immersion and hits==0 and first)
+	retry_line=""
+	if lesson and hits==0:target=rng.randi_range(0,1)*2
+	if lesson and target==1:assisted=true
 	repeated=false;g.speak(cue())
 
 func cue():
-	if first and hits<2:return DIRECTIONS[target]
+	if first and (hits<2 or lesson):return DIRECTIONS[target]
 	return ["¡El primero por la izquierda!","¡Entre los otros dos!","¡El primero por la derecha!"][target]
 
 func action(a):
@@ -151,6 +159,9 @@ func action(a):
 		dash=.19;wait=.64;g.pulse(.17,.19,.07)
 
 func hurt(line):
+	if shield:
+		shield=false;message="¡El farol te protegió!   ·   Hit blocked"
+		state="break";timer=1.3;g.sound("ok");return
 	hp-=1;flash=.24;g.sound("no");g.pulse(.5,.62,.16)
 	state="lost" if hp<=0 else "break";timer=.86;message=line
 
@@ -158,6 +169,10 @@ func resolve():
 	if state!="flight":return
 	g.storm.read_lane(target,absf(shot-LANES[target])<=110,assisted,1)
 	if absf(shot-LANES[target])>110:
+		if lesson:
+			state="shot";assisted=true;bolt=0;dash=0;timer=limit
+			retry_line="Move under "+["izquierda = left","centro = middle","derecha = right"][target]+" and press X."
+			g.speak(cue());g.sound("no");return
 		hurt("Era "+["el de la izquierda","el del centro","el de la derecha"][target]);return
 	hits+=1;g.sound("hit");g.pulse(.25,.41,.1)
 	if hits<(4 if index==3 else 3):
@@ -177,7 +192,7 @@ func tick(dt:float,axis:float):
 	var motion=axis*570*dt
 	if dash>0:motion=heading*1370*minf(dt,dash)
 	hero=clampf(hero+motion,155,1125)
-	timer-=dt
+	if not (lesson and state=="shot"):timer-=dt
 	match state:
 		"wind":
 			if timer<=0:
@@ -197,7 +212,7 @@ func tick(dt:float,axis:float):
 			if collision and not dodged:hurt("¡Te alcanzó!")
 			elif timer<=0:open_shot()
 		"shot":
-			if timer<=0:hurt("¡Se escapó!")
+			if not lesson and timer<=0:hurt("¡Se escapó!")
 		"flight":
 			if timer<=0:resolve()
 		"break":
@@ -237,7 +252,7 @@ func draw(u):
 	u.box(Rect2(60,156,1160,558),Color("#0c192cd8"),RED if flash>0 else color,22)
 	u.box(Rect2(60,30,1160,111),INK,color,18)
 	u.centered(NAMES[index],Rect2(70,40,292,46),25,color)
-	u.centered("Vida %d / 3"%hp,Rect2(70,82,292,39),21,GOLD)
+	u.centered(("Vida %d / 3"%hp)+("  +  Farol" if shield and state not in ["won","intro","lost"] else ""),Rect2(70,82,292,39),21,GOLD)
 	u.centered("Ecos %d / %d"%[hits,4 if index==3 else 3],Rect2(1000,50,209,58),24,color)
 	var attacking=state in ["wind","attack"]
 	var aiming=state in ["shot","flight"]
@@ -246,12 +261,17 @@ func draw(u):
 	u.centered(label,Rect2(355,39,636,47),29,Color.WHITE)
 	var hint=""
 	if aiming:hint=("X   "+ENGLISH[target] if assisted else "X   Lanzar")+"      LB   Repetir      Y   Pista"
+	if aiming and lesson:
+		hint="Move under the echo. X to throw.   ·   Y   Help"
+		if assisted:hint=["izquierda = left","centro = middle","derecha = right"][target]+"    ·    X   Throw"
+		if target==1:hint="El del centro = the one in the middle   ·   X"
+		if retry_line!="":hint=retry_line
 	if attacking:
 		hint=["B   Cruza la ola","Muévete","Busca un hueco"][pattern]
-		if g.profile.d.english or (first and hits==0 and g.profile.d.immersion):
+		if g.profile.d.english or lesson or (first and hits==0 and g.profile.d.immersion):
 			hint=["Press B as the wave reaches you","Run out of the shadow","Stand between the feathers"][pattern]
 	u.centered(hint,Rect2(355,82,636,34),20,color)
-	if state in ["wind","shot","attack"]:u.meter(Rect2(372,118,602,8),maxf(timer,0),limit,RED if attacking else GOLD)
+	if state in ["wind","shot","attack"] and not (lesson and state=="shot"):u.meter(Rect2(372,118,602,8),maxf(timer,0),limit,RED if attacking else GOLD)
 	if aiming:
 		for i in range(3):
 			var x=LANES[i]
@@ -262,6 +282,7 @@ func draw(u):
 			var bob=0 if g.profile.d.reduce_motion else sin(clock*4+i)*6
 			u.draw_arc(Vector2(x,276+bob),82,0,TAU,48,color if ok else Color("#718e9d"),3,true)
 			u.image(image,Rect2(x-64,205+bob,128,148))
+			if aiming and lesson and assisted:u.centered(["izquierda","centro","derecha"][i],Rect2(x-100,407,200,42),22,GOLD)
 			if ok:u.centered("AQUÍ",Rect2(x-95,366,190,40),23,color)
 		if bolt>0:
 			var p=Vector2(shot,300+280*timer/bolt)
@@ -309,6 +330,9 @@ func draw(u):
 	var detail="Dodge first. Move under the named echo and press X. One shot per opening."
 	var keys="A   Luchar       B   Salir"
 	if route>=0:keys+="       X   Viajar a "+NAMES[route]
+	if first and state=="intro" and g.storm.at(1) and g.profile.d.immersion:
+		line=["La ola = wave   ·   B to dash through the wave.","La sombra = shadow   ·   Move out of the red shadow.","Las plumas = feathers   ·   Find a gap between them."][index]
+		detail="Then line up with the echo and throw with X. Take your time. Y shows you where."
 	if paused:
 		title="En pausa";line="A   Seguir       Y   Salir";detail="";keys=""
 	elif state=="lost":

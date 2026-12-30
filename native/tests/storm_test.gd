@@ -38,6 +38,8 @@ func run(t):
 		g.close_overlay();g.pos=Vector2(17,21);g.profile.d=g.profile.fresh();g.profile.d.immersion=novice
 		e.avoid=-1;e.rng.seed=31415;p.rng.seed=923
 		t.npc("boone",0 if novice else 1)
+		if novice:await preload("res://tests/farol_test.gd").new().run(t)
+		else:t.check(g.mode=="world","experienced route skips demonstration")
 		t.check(s.at(1) and g.target_location()==e.DENS[0 if novice else 1],"first destination is a den")
 		g.start_cafe(true)
 		t.check(g.job.is_empty() and s.at(1),"no cafe skip")
@@ -45,6 +47,17 @@ func run(t):
 		walk(t,den);e.explore()
 		if not t.check(g.mode=="echo","trail springs an ambush"):return
 		t.pad(JOY_BUTTON_A)
+		if novice:
+			e.open_shot()
+			var target=e.target
+			e.hero=e.LANES[2-target]
+			t.pad(JOY_BUTTON_X)
+			for j in range(180):e.tick(1.0/60,0)
+			t.check(e.state=="shot" and e.target==target and e.assisted and e.shield and e.hp==3,"wrong throw pauses to teach without damage")
+			t.check(e.retry_line!="" and e.timer>0,"correction survives flight timeout")
+			e.hurt("physical hit")
+			t.check(not e.shield and e.hp==3,"spark absorbs one physical hit")
+			e.begin()
 		load("res://tests/echo_test.gd").new().fight(t,60)
 		t.pad(JOY_BUTTON_B)
 		t.check(s.at(2) and g.target_location()==p.GATE,"echo opens plaza hunt")
@@ -53,6 +66,10 @@ func run(t):
 		g.close_overlay()
 		t.check(t.reach("plaza","calle",p.GATE),"can reach plaza")
 		t.pad(JOY_BUTTON_A);t.pad(JOY_BUTTON_A)
+		if novice:
+			p.hero=p.POSTS[(p.target+1)%4]
+			p.tick(12,Vector2.ZERO)
+			t.check(p.state=="hunt" and p.health==3 and p.guided,"wrong ring gives help before charging")
 		load("res://tests/plaza_test.gd").new().play(t,novice,60)
 		t.pad(JOY_BUTTON_B)
 		t.check(s.at(3) and g.profile.d.roofs,"rooftops open")

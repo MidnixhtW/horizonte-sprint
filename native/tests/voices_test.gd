@@ -21,6 +21,11 @@ func reply(t,line,pad):
 
 func interview(t,pad):
 	var g=t.g
+	t.check(g.voices.modeling==pad,"first question modeled only for beginners")
+	if pad:
+		var stamp=g.profile.d.memory.clock
+		t.trigger(JOY_AXIS_TRIGGER_LEFT)
+		t.check(g.last_voice==g.voices.MODELS[0][0] and g.voices.draft=="" and g.profile.d.memory.clock==stamp,"listening does not submit or score")
 	reply(t,"dónde estaba camilo" if pad else "¿Qué le pasó al farol?",pad)
 	t.check(("conmigo" in g.voices.prompt)==pad,"follow up uses the question")
 	reply(t,"camilo trajo pan" if pad else "Primero llegó Camilo.",pad)
