@@ -128,6 +128,9 @@ func run(game):
 	await g.get_tree().process_frame
 	fight(true);check(g.profile.d.chapter==8,"chapter 8")
 	npc("boone",0);check(g.profile.d.chapter==9,"campaign completion")
+	check(g.mode=="festival" and g.profile.d.promise=="juntos","shared lantern ending")
+	await g.get_tree().process_frame
+	pad(JOY_BUTTON_B)
 	var completed=g.profile.d.duplicate(true)
 
 	print("TEST: defeat, retry, and alternate battle")
@@ -670,6 +673,8 @@ func run(game):
 	await load("res://tests/plaza_test.gd").new().run(self)
 	print("TEST: live fights, perk combinations and peaceful settlement")
 	await load("res://tests/duel_test.gd").new().run(self)
+	print("TEST: lantern ending, legacy choices and guardian gauntlet")
+	await load("res://tests/festival_test.gd").new().run(self)
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)

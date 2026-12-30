@@ -8,6 +8,18 @@ const WHITE=Color("#fff6df")
 const INK=Color("#102323ee")
 var g
 var practice=false
+var festival_run=false
+var order=[0,1,2]
+var remaining=24
+var truces=0
+
+func begin_run():
+	if g.mode!="festival" or g.profile.d.chapter!=9 or g.profile.d.promise=="":return
+	begin(true,true)
+
+func brave()->bool:
+	return festival_run and g.profile.d.promise=="valor"
+
 var enraged=false
 var wave=0
 var traits=[]
@@ -49,7 +61,14 @@ var trail=Vector2.ZERO
 var flash=0.0
 func _init(game):
 	g=game
-func begin(training=false):
+func begin(training=false,festival=false):
+	festival_run=festival
+	remaining=24;truces=0
+	order=[0,1,2]
+	if festival_run:
+		for i in [2,1]:
+			var j=rng.randi_range(0,i)
+			var tmp=order[i];order[i]=order[j];order[j]=tmp
 	practice=training
 	perfects=0;hits_taken=0;elapsed=0;retries=0
 	traits=[]
@@ -61,8 +80,9 @@ func begin(training=false):
 	reset()
 func reset():
 	if practice:
+		var rival=order[wave]
 		var life=[26,40,58][wave]
-		g.combat={"name":["El Vigía","La Marea","El Guardián"][wave],"art":"g"+str(wave+1),"enemy":life,"max_enemy":life,"damage":4+wave,"max_hp":24,"hp":24,"respect":0,"respect_goal":6+wave*2,"finished":false,"impact":0.0}
+		g.combat={"name":["El Vigía","La Marea","El Guardián"][rival],"art":"g"+str(rival+1),"enemy":life,"max_enemy":life,"damage":4+wave,"max_hp":24,"hp":remaining,"respect":0,"respect_goal":6+wave*2,"finished":false,"impact":0.0}
 	else:
 		g.combat.hp=g.combat.max_hp
 		g.combat.enemy=g.combat.max_enemy
@@ -76,7 +96,9 @@ func reset():
 	dash=0;recharge=0;swing=0;riposte=0;stagger=0;text_time=0;moving=false;attack=""
 func exit():
 	g.combat={};g.close_overlay();g.play_music("town")
-	if practice:g.mode="title"
+	if festival_run:
+		festival_run=false;g.open_journal()
+	elif practice:g.mode="title"
 	else:g.checkpoint()
 func say(s):
 	message=s;text_time=1.05
@@ -86,13 +108,17 @@ func action(a):
 		elif a in ["hz_b","hz_menu","hz_a"]:pause=false
 		return
 	if state in ["lost","won"]:
-		if a=="hz_a" and state=="lost":retries+=1;reset()
+		if a=="hz_a" and state=="lost":
+			if festival_run:begin(true,true)
+			else:retries+=1;reset()
 		elif a in ["hz_a","hz_b"]:exit()
 		return
 	if a=="hz_menu":pause=true;return
 	if state=="perk":
 		if a in ["hz_a","hz_x"]:
 			traits.append([["brisa","fuego"],["vida","eco"]][wave][int(a=="hz_x")])
+			if festival_run:
+				remaining=mini(24,g.combat.hp+(0 if brave() else 6))
 			wave+=1;reset()
 		return
 	if state=="ready":
@@ -110,7 +136,7 @@ func action(a):
 		g.pulse(.1,.15,.08)
 	if a=="hz_y" and committed=="" and safe and state=="recover" and hero.distance_to(boss)<200 and timer>.08:
 		committed="talk"
-		var earned=2+int(g.profile.bonus("calm"))+int(riposte>0)
+		var earned=2+int(g.profile.bonus("calm"))+int(riposte>0)+int(brave() and riposte>0)
 		riposte=0
 		g.combat.respect+=earned
 		say("Te escucha. +%d respeto"%earned);g.sound("ok");timer=.05;finish()
@@ -123,6 +149,7 @@ func action(a):
 			combo=0;return
 		var damage=(6 if strong else 3)+int(g.profile.bonus("attack"))
 		if counter:
+			if brave():damage+=4
 			damage+=9 if "fuego" in traits else 5
 			riposte=0
 			if "vida" in traits:g.combat.hp=mini(g.combat.max_hp,g.combat.hp+3)
@@ -144,6 +171,12 @@ func finish():
 	c.finished=true
 	if practice:
 		state="perk" if wave<2 else "won"
+		if festival_run:
+			truces+=int(c.respect>=c.respect_goal)
+			if state=="won" and elapsed>0:
+				var d=g.profile.d
+				if d.luz_best<=0 or elapsed<d.luz_best:d.luz_best=elapsed
+				g.checkpoint()
 		g.sound("win")
 	else:
 		state="won";g.settle_victory()
@@ -287,8 +320,9 @@ func draw(u):
 		var ang=(boss-hero).angle()
 		u.draw_arc(hero-Vector2(0,30),86,ang-1.3,ang+1.3,24,GOLD,6,true)
 	if riposte>0:u.draw_arc(hero,39,0,TAU,36,JADE,4,true)
-	u.footer([["A","Golpe"],["X","Fuerte"],["B","Esquivar"],["Y","Hablar"],["≡","Pausa"]])
-	if state in ["warn","pursue","recover"] and not pause:return
+	if state in ["warn","pursue","recover"] and not pause:
+		u.footer([["A","Golpe"],["X","Fuerte"],["B","Esquivar"],["Y","Hablar"],["≡","Pausa"]])
+		return
 	var title="El duelo"
 	var info="Esquiva el rojo con B. Luego ataca con X o habla con Y."
 	var hint="A   Empezar            B   Volver"
@@ -296,18 +330,31 @@ func draw(u):
 		info="Dodge red with B. Hit X or talk with Y during the opening."
 	if not traits.is_empty() and state=="ready":
 		title="Duelo  ·  "+", ".join(traits).capitalize()
+	if festival_run and state=="ready":
+		title="La última luz   ·   "+c.name
+		info="Una vida para tres duelos. "+("Valor · Mejora tus contraataques y tu voz." if brave() else "Juntos · Recupera 6 PV entre duelos.")
+		if g.profile.d.english or g.profile.d.immersion:
+			info="One life. Dodge with B, then X to strike or Y to talk. Defeat resets the run."
 	if pause:
 		title="En pausa";info="El combate se reinicia si sales.";hint="A   Seguir            Y   Salir"
 	elif state=="perk":
 		title="Elige una mejora"
 		info="A   Brisa: esquiva más a menudo      X   Fuego: mejor contraataque" if wave==0 else "A   Cura 3 PV al contraatacar      X   Más daño cada tercer golpe"
 		hint="La mejora dura hasta el final de la prueba."
+		if festival_run:
+			hint="Siguiente duelo · %d / 24 PV"%mini(24,c.hp+(0 if brave() else 6))
+			if g.profile.d.english or g.profile.d.immersion:
+				info="A   Faster dodge recharge       X   Stronger counterattack" if wave==0 else "A   Heal 3 HP on counters       X   More damage every third hit"
 	elif state=="lost":
 		title="¡Otra vez!";info="Esquiva justo antes del golpe. Busca el círculo verde.";hint="A   Reintentar            B   Salir"
 	elif state=="won":
 		title="¡Ganaste su respeto!" if c.respect>=c.respect_goal else "¡Victoria!"
 		info="%.1f s   ·   %d esquivas perfectas   ·   %d golpes recibidos   ·   %d reintentos"%[elapsed,perfects,hits_taken,retries]
 		hint="A   Continuar"
+		if festival_run:
+			title=["Los tres cayeron","Un guardián se unió a la fiesta","Dos guardianes se unieron a la fiesta","Cuatro voces bajo el farol"][truces]
+			hint="A   Bitácora    ·    Récord %.1f s"%g.profile.d.luz_best
+	if festival_run and state=="lost" and not pause:hint="A   Desde el primer duelo       B   Bitácora"
 	u.box(Rect2(174,289,932,208),INK,GOLD,18)
 	u.centered(title,Rect2(180,307,920,50),33,GOLD)
 	u.centered(info,Rect2(180,371,920,44),21,WHITE)

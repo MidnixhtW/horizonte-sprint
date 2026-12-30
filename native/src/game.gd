@@ -64,6 +64,7 @@ var dialog_callback: Callable
 var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
+var festival=preload("res://src/festival.gd").new(self)
 var plaza=preload("res://src/plaza.gd").new(self)
 var chained=false
 var burst_left=0.0
@@ -212,6 +213,9 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 
 func _physics_process(delta):
 	if content==null or view==null: return
+	if mode=="festival":
+		if not focus_paused:festival.clock+=delta
+		return
 	if mode=="roof":
 		if not focus_paused:plaza.fly(delta)
 		return
@@ -386,6 +390,7 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if mode=="festival":festival.action(a);return
 	if mode=="roof":return
 	if mode=="plaza":
 		plaza.action(a);return
@@ -480,7 +485,8 @@ func handle(a: String):
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
 		"journal":
-			if a in ["hz_b","hz_y"]: close_overlay()
+			if a=="hz_x" and profile.d.chapter==9:festival.open()
+			elif a in ["hz_b","hz_y"]: close_overlay()
 			elif a=="hz_a":
 				match selected:
 					0:
@@ -559,6 +565,7 @@ func choose_dialog(index: int):
 		dialog.wrong=true
 		announce(memory_feedback(dialog.key,"Casi. Escucha otra vez."),2.5);sound("no");pulse(.12,0,.06);checkpoint()
 		return
+	var ending=dialog.get("key","")=="finale" and dialog.who=="boone"
 	var cb=dialog_callback
 	var contract_offer=dialog.get("contract_offer","")
 	last_answer_clean=not dialog.help and not dialog.wrong and not dialog.get("transcript",false)
@@ -566,7 +573,8 @@ func choose_dialog(index: int):
 	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
 	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
 	close_overlay();sound("ok");pulse(.13,.35,.06)
-	if cb.is_valid():cb.call()
+	if ending:festival.choose(index)
+	elif cb.is_valid():cb.call()
 	if (not contract_offer.is_empty() or reminder) and index==1:living.greet(who)
 	elif not role_menu.is_empty():
 		if index==1:living.greet(who)
@@ -623,7 +631,7 @@ func talk(id: String):
 		else:
 			open_dialog(id,"¿Qué más, mi llave? Hoy el monte está alborotado; esos bichos no dejan trabajar.","What's up, my friend? The hills are restless today; those critters won't let anyone work.",["Vamos juntos. Yo te acompaño.","Qué bueno que el monte está tranquilo.","Entonces hoy vamos a la playa."],0,func():start_battle(ch==7),"guardian")
 	elif id=="boone" and ch==8:
-		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,func():progress(80,70);announce(guardian_memory(),5),"finale")
+		open_dialog(id,"¡Mira qué hermosa quedó la plaza! Rosa contó lo que hiciste, y todo el barrio está aquí. ¿Qué fue lo más importante para ti?","Look how beautiful the square turned out! Rosa told everyone what you did, and the whole neighborhood is here. What mattered most to you?",["Que pudimos ayudarnos unos a otros.","Que encontré el valor para seguir adelante."],-1,Callable(),"finale")
 	elif id=="kennel":
 		role_dialog(id,"¡Hola! Estos animalitos necesitan un compañero y tú tienes cara de buena gente.","Hi! These little animals need a companion, and you look like a good person.","Ver compañeros","kennel")
 	elif id=="hayes":
@@ -733,7 +741,7 @@ func objective() -> String:
 	if family!=null and family.only_call_left():return "Llama a Baye"
 	if profile.d.chapter<9:
 		return str(content.campaign.QUESTS_V[profile.d.chapter].task)
-	return "Explora el barrio · Encargos diarios"
+	return "Bitácora · X para revivir la fiesta"
 
 func objective_en() -> String:
 	if not job.is_empty():return "Prepare the order" if job.kind=="cafe" else "Gather the supplies"
@@ -741,7 +749,7 @@ func objective_en() -> String:
 	if not profile.d.contract.is_empty():return "Return to your neighbor" if profile.d.contract.get("found",false) else "Find the item using your journal"
 	if family!=null and family.only_call_left():return "Call Baye · Y opens the journal"
 	if profile.d.chapter<9:return str(content.campaign.QUESTS_V[profile.d.chapter].taskEn)
-	return "Explore the neighborhood"
+	return "Journal · X for Lantern Night"
 
 func pathfind(start: Vector2i,dest: Vector2i, room: String="") -> Array:
 	var queue=[start]

@@ -47,3 +47,11 @@ Progress is stored in guardianes.json beside camino_barrio.json. First launch im
 After beating El Blindado, return and press X on the ready screen. Each successful bait triggers a wave. Read the escape relative to the red ring. Cross horizontally, change rows on the same side, or go diagonally. A parry buys 0.55 seconds. B dashes. Stop inside a ring and press A to resolve early or wait there until the water reaches the top. A wrong guess costs a heart. Y marks safety and LB repeats the call with optional Spanish system speech. Three escapes win. This mode keeps its own best time.
 
 Design reference for the animated crest and foam was the [MIT licensed Godot water demo](https://github.com/emilje/godot-water-shader). The arena uses original 2D drawing code. No shader or assets were imported.
+
+## La última luz
+
+At the lantern festival, Emily remembers how the guardian encounter ended. Your reply also picks a permanent advantage for the optional final challenge. The first reply restores 6 HP between fights. The second adds 4 damage to a perfect counter or 1 extra respect if you talk after a perfect dodge.
+
+At the celebration, try answering Emily aloud before X shows an example. Y toggles English and LB repeats the story with optional system speech. B returns to the neighborhood. Open the journal with Y and press X to revisit the celebration. A completed save from an older version can choose a reply here without collecting the story reward again.
+
+Press A at the celebration to face all three guardians in shuffled order. You share one health bar across fights. Pick an upgrade after each of the first two wins. A loss restarts the challenge on retry. Talking and fighting both count. The ending reflects how many guardians joined the celebration. Only your best combat time is saved for the challenge. Your campaign health, money and XP stay intact.

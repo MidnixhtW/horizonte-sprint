@@ -125,6 +125,8 @@ func _draw():
 	targets.clear()
 	if game.mode=="title":
 		title_screen();return
+	if game.mode=="festival" and not game.focus_paused:
+		game.festival.draw(self);return
 	if game.mode=="plaza" and not game.focus_paused:
 		game.plaza.draw(self);return
 	if game.mode=="roof" and not game.focus_paused:return
@@ -278,6 +280,10 @@ func dialogue():
 	var bh=minf(49, (705-start)/maxi(1,count)-4)
 	for i in range(count):
 		button(Rect2(298,start+i*(bh+5),904,bh),str(d.choices[i]),game.selected==i,i)
+	if d.get("key","")=="finale":
+		var tip="Elección permanente · 1   Cura 6 PV entre duelos      2   Mejora las esquivas perfectas"
+		if d.help:tip="Permanent choice · 1   Together heals 6 HP between fights      2   Courage boosts perfect dodges"
+		centered(tip,Rect2(298,660,904,40),18,GOLD)
 	footer([["↑↓","Elegir",""],["A","Confirmar","hz_a"],["B","Volver","hz_b"],["Y","Pista en inglés","hz_y"],["LB","Escuchar","hz_lb"]])
 
 func journal():
@@ -300,7 +306,9 @@ func journal():
 	txt("Habilidades %d · Medallas %d / %d"%[game.living.skills_points(),q.expedition_badges.size(),game.journey.routes.size()],Vector2(120,642),19,GOLD)
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
 	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
-	footer([["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]])
+	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
+	if q.chapter==9:keys.append(["X","Fiesta","hz_x"])
+	footer(keys)
 
 func shop():
 	draw_rect(Rect2(0,0,1280,800),Color("#10221bdd"))
