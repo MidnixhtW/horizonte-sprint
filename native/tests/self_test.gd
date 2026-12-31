@@ -687,6 +687,7 @@ func run(game):
 	await load("res://tests/festival_test.gd").new().run(self)
 	print("TEST: four hidden ambushes, counters and linked routes")
 	await load("res://tests/echo_test.gd").new().run(self)
+	load("res://tests/wave_test.gd").new().run(self)
 	print("TEST: radio rescue, role swaps, spoken follow-ups and ungraded practice")
 	await load("res://tests/radio_test.gd").new().run(self)
 	print("TEST: new campaign, both rooftop routes and guardian decisions")

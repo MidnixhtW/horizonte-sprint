@@ -168,7 +168,11 @@ Press A at the celebration to face all three guardians in shuffled order. You sh
 
 Look for pairs of glowing tracks off the main roads. Follow them on foot or burst into a hideout. B backs out of a surprise encounter. Walk away and come back to try again. Hideouts stay quiet during shifts and active landmark searches.
 
-Move sideways. Dash through a wave with B as it reaches you, run out of a shadow, or slip between falling feathers. When three echoes appear, follow the Spanish call. Fire with X under the real one. X can stop a dash to take the shot. LB repeats the call with optional Spanish system speech. Y reveals the target. One shot per opening. Start pauses and Y leaves from pause.
+At the customs house, the Salt Goose sends a wave across the street. “¡Cuidado a la izquierda!” warns you it’s coming from the left. Wait for the gold “¡Ahora!” signal and tap B once. You’ll catch the wave when it reaches you. Listen again. This time the direction tells you where the goose went.
+
+Tap the D-pad left, up for the middle, or right to surf to one echo. You can press X during the ride to throw on landing. The stick still lets you walk. LB repeats a call. Y explains the warning or reveals the target. Try the last call without it.
+
+In the other ambushes, dash through a wave with B as it reaches you, run out of a shadow, or slip between falling feathers. When three echoes appear, follow the Spanish call. Fire with X under the real one. X can stop a dash to take the shot. LB repeats the call with optional Spanish system speech. Y reveals the target. One shot per opening. Start pauses and Y leaves from pause.
 
 A cleared hideout hints at another. Return and press A to fight again or X on its welcome screen to ride to the next linked hideout once you have two. Finding them all gives faster outdoor bursts. Hideouts never spend campaign health or award repeat cash or experience.
 

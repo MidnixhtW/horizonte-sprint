@@ -52,6 +52,37 @@ var retry_line=""
 var first=false
 var route=-1
 
+# Goose: catch the wave on B, then steer once before throwing.
+const CALLS=["¡A la izquierda!","¡Por el centro!","¡A la derecha!"]
+const ESCAPE=["¡Se fue por la izquierda!","¡Se fue por el centro!","¡Se fue por la derecha!"]
+const SURF_WINDOW=.44
+var braced=false
+var riding=false
+var rail=-1
+var queued=false
+var release=false
+var early=false
+var wave_help=false
+
+func warning():
+	return "¡Cuidado a la izquierda!" if sign_dir==1 else "¡Cuidado a la derecha!"
+
+func can_brace():
+	if index!=0 or state not in ["attack","wind"] or braced or dodged or wait>0:return false
+	var x=threat if state=="attack" else (65 if sign_dir>0 else 1215)
+	var distance=(hero-x)*sign_dir
+	var arrival=(timer if state=="wind" else 0.0)+(distance-61)*.87/1150
+	return distance>=0 and arrival<=SURF_WINDOW
+
+func surf(side):
+	if not riding or state!="shot":return
+	riding=false;rail=side;dash=0
+	release=true
+	g.sound("ok");g.pulse(.12,.25,.07)
+
+func reset_wave():
+	braced=false;riding=false;early=false;release=false;queued=false;rail=-1;wave_help=false
+
 func _init(game):
 	g=game
 
@@ -86,6 +117,7 @@ func explore():
 func enter(i):
 	if g.mode!="world" or not g.room_id.is_empty() or not available(i) or g.pos.distance_to(DENS[i])>=1.7:return
 	hp=3;hits=0;flash=0;heading=1;dash=0;clock=0;bolt=0
+	reset_wave()
 	index=i;avoid=i;route=next_den(i) if cleared(i) else -1
 	first=not cleared(i);paused=false;state="intro";g.mode="echo"
 	g.burst_left=0;g.moving=false;g.toast_timer=0;g.input_delay=.22
@@ -109,15 +141,22 @@ func begin():
 	g.play_music("battle");windup()
 
 func windup():
+	reset_wave()
 	state="wind";dodged=false
 	pattern=index if index<3 else (pattern+rng.randi_range(1,2))%3
 	sign_dir=1 if rng.randi_range(0,1)==0 else -1
 	mark=hero
 	limit=(1.15 if first else .94)-minf(.24,hits*.07)
+	if index==0:
+		limit=maxf(limit,1.42)
+		g.speak(warning())
 	timer=limit;round_count+=1
 	message=["¡Atraviesa la ola!","¡Sal de la sombra!","¡Entre las plumas!"][pattern]
 
 func open_shot():
+	riding=index==0 and braced and dodged
+	braced=false;rail=-1;queued=false
+	release=riding and absf(Input.get_axis("hz_left","hz_right"))>.18
 	state="shot";bolt=0
 	target=rng.randi_range(0,2) if round_count==1 else (target+rng.randi_range(1,2))%3
 	limit=(2.5 if first else 2.0)-hits*.12
@@ -128,6 +167,7 @@ func open_shot():
 	repeated=false;g.speak(cue())
 
 func cue():
+	if index==0:return ESCAPE[target] if hits>=2 else CALLS[target]
 	if first and (hits<2 or lesson):return DIRECTIONS[target]
 	return ["¡El primero por la izquierda!","¡Entre los otros dos!","¡El primero por la derecha!"][target]
 
@@ -143,22 +183,38 @@ func action(a):
 		elif a=="hz_y":assisted=true if state=="won" else not assisted
 		return
 	if a=="hz_menu":paused=true;return
+	if index==0 and state in ["wind","attack"]:
+		if a=="hz_y":wave_help=true;return
+		if a=="hz_lb":g.speak(warning());return
+		if a=="hz_b":
+			if can_brace():
+				braced=true;dash=0;heading=-sign_dir
+				g.pulse(.3,.5,.1)
+			elif not braced and not dodged:
+				early=true;wait=.55
+			return
 	if state=="shot":
+		if riding and a in ["hz_left","hz_up","hz_right"]:
+			surf(["hz_left","hz_up","hz_right"].find(a));return
+		if rail>=0 and a=="hz_x":queued=true;return
+		if rail>=0 and a=="hz_b":return
 		if a=="hz_y":assisted=true;return
 		if a=="hz_lb":
 			if not repeated:timer+=1.6;limit+=1.6;repeated=true
 			g.speak(cue());return
 		if a=="hz_x":
-			dash=0;shot=hero;bolt=.22
+			riding=false;dash=0;shot=hero;bolt=.22
 			state="flight";timer=bolt
 			return
 	if a=="hz_b" and wait<=0 and state in ["wind","attack","shot"]:
+		riding=false
 		var axis=Input.get_axis("hz_left","hz_right")
 		if absf(axis)>.18:heading=1 if axis>0 else -1
 		elif pattern==0 and state in ["wind","attack"]:heading=-sign_dir
 		dash=.19;wait=.64;g.pulse(.17,.19,.07)
 
 func hurt(line):
+	reset_wave()
 	if shield:
 		shield=false;message="¡El farol te protegió!   ·   Hit blocked"
 		state="break";timer=1.3;g.sound("ok");return
@@ -186,13 +242,23 @@ func resolve():
 
 func tick(dt:float,axis:float):
 	if paused or state in ["intro","lost","won"]:return
-	clock+=dt;walking=absf(axis)>.18
+	clock+=dt
+	if index==0:
+		if absf(axis)<=.18:release=false
+		if release or rail>=0 or (braced and not dodged):axis=0
+	walking=absf(axis)>.18
 	wait=maxf(0,wait-dt);flash=maxf(0,flash-dt)
 	if dash<=0 and absf(axis)>.18:heading=1 if axis>0 else -1
 	var motion=axis*570*dt
 	if dash>0:motion=heading*1370*minf(dt,dash)
-	hero=clampf(hero+motion,155,1125)
-	if not (lesson and state=="shot"):timer-=dt
+	if rail>=0:
+		hero=move_toward(hero,LANES[rail],dt*2450)
+		if hero==LANES[rail]:
+			rail=-1
+			if queued:
+				queued=false;action("hz_x");return
+	else:hero=clampf(hero+motion,155,1125)
+	if not ((lesson or queued) and state=="shot"):timer-=dt
 	match state:
 		"wind":
 			if timer<=0:
@@ -208,8 +274,13 @@ func tick(dt:float,axis:float):
 				2:
 					for n in range(5):
 						if absf(hero-(200+n*220))<69:collision=true
+			if collision and braced and not dodged:
+				dash=.19;heading=-sign_dir;dodged=true
+				g.sound("crit");g.pulse(.32,.45,.1)
 			if collision and dash>0:dodged=true
-			if collision and not dodged:hurt("¡Te alcanzó!")
+			if collision and not dodged:
+				var miss="Too soon. Wait for gold, then tap B." if early else "Missed the wave. Tap B on gold."
+				hurt(miss if index==0 else "¡Te alcanzó!")
 			elif timer<=0:open_shot()
 		"shot":
 			if not lesson and timer<=0:hurt("¡Se escapó!")
@@ -257,6 +328,7 @@ func draw(u):
 	var attacking=state in ["wind","attack"]
 	var aiming=state in ["shot","flight"]
 	var label=cue() if aiming else message
+	if index==0 and attacking:label=warning()
 	if state in ["intro","won","lost"]:label="Huellas del barrio"
 	u.centered(label,Rect2(355,39,636,47),29,Color.WHITE)
 	var hint=""
@@ -265,14 +337,31 @@ func draw(u):
 		hint="Move under the echo. X to throw.   ·   Y   Help"
 		if assisted:hint=["izquierda = left","centro = middle","derecha = right"][target]+"    ·    X   Throw"
 		if target==1:hint="El del centro = the one in the middle   ·   X"
+		if index==0:
+			if hits>=2:
+				hint="Se fue = It went…   ·   Aim for the last word.   Y   Help"
+				if assisted:hint="It went "+["left","down the middle","right"][target]+".   ·   X   Throw"
+			elif target==1:hint="Por el centro = Down the middle   ·   X   Throw"
 		if retry_line!="":hint=retry_line
 	if attacking:
 		hint=["B   Cruza la ola","Muévete","Busca un hueco"][pattern]
 		if g.profile.d.english or lesson or (first and hits==0 and g.profile.d.immersion):
 			hint=["Press B as the wave reaches you","Run out of the shadow","Stand between the feathers"][pattern]
-	u.centered(hint,Rect2(355,82,636,34),20,color)
+	if index==0 and attacking:
+		hint="Wave from the "+("left" if sign_dir==1 else "right")+". Wait for gold."
+		if wave_help:hint="Cuidado = Watch out!   ·   "+("izquierda = left" if sign_dir==1 else "derecha = right")
+		if early and wait>0:hint="Too early. Let go, then tap B on gold."
+		if can_brace():hint="¡Ahora!   ·   B now!"
+		if braced:hint="Wave caught!   ·   Get ready to steer."
+	u.centered(hint,Rect2(355,82,636,34),20,GOLD if can_brace() else color)
 	if state in ["wind","shot","attack"] and not (lesson and state=="shot"):u.meter(Rect2(372,118,602,8),maxf(timer,0),limit,RED if attacking else GOLD)
 	if aiming:
+		if riding or rail>=0:
+			var guide="D-pad surf!    ←  Left       ↑  Middle       →  Right       X  Throw"
+			if rail>=0:guide="Throw ready!" if queued else "X   Throw on landing"
+			u.centered(guide,Rect2(166,155,948,43),23,GOLD)
+			for i in range(5):
+				u.draw_arc(Vector2(hero,633+i*5),48+i*9,.15,PI-.15,22,GOLD if i==0 else color,4,true)
 		for i in range(3):
 			var x=LANES[i]
 			var ok=assisted and i==target
@@ -306,6 +395,13 @@ func draw(u):
 		var danger=Color("#f75458ad") if active else Color("#f754583e")
 		if pattern==0:
 			var x=threat if active else (96 if sign_dir>0 else 1184)
+			if index==0:
+				if can_brace():danger=GOLD
+				if braced:danger=color
+				var cue_text="Wait for gold" if not can_brace() else "B   NOW"
+				if braced:cue_text="Ride!" if dodged else "Ready!"
+				u.box(Rect2(hero-108,458,216,58),INK,danger,12)
+				u.centered(cue_text,Rect2(hero-108,460,216,52),26,GOLD if can_brace() else Color.WHITE)
 			u.draw_line(Vector2(92,606),Vector2(1188,606),danger,58)
 			for i in range(5):
 				var p=Vector2(x-sign_dir*i*12,606)
@@ -324,6 +420,11 @@ func draw(u):
 		u.image(g.content.character("hero",0 if heading>0 else 3,int(clock*12)%4 if walking else 0,g.profile.d.fit),Rect2(hero-40,543,80,100))
 		u.meter(Rect2(hero-41,666,82,9),1-wait/.64,1,color)
 	if not paused and state not in ["intro","won","lost"]:
+		if index==0:
+			if attacking:u.footer([["B","Catch wave"],["LB","Repeat"],["Y","Meaning"],["≡","Pause"]])
+			elif state=="shot":u.footer([["↔","Move"],["X","Throw"],["LB","Repeat"],["Y","Show me"],["≡","Pause"]])
+			else:u.footer([["≡","Pause"]])
+			return
 		u.footer([["↔","Mover"],["B","Impulso"],["X","Lanzar"],["≡","Pausa"]]);return
 	var title="¡Una emboscada!" if first else NAMES[index]
 	var line="Esquiva el ataque. Ponte bajo el eco que escuches y lanza con X."
@@ -335,11 +436,17 @@ func draw(u):
 		keys="A   Luchar / Fight       B   Salir / Leave before fighting"
 		line=["La ola = wave   ·   B to dash through the wave.","La sombra = shadow   ·   Move out of the red shadow.","Las plumas = feathers   ·   Find a gap between them."][index]
 		detail="In battle, line up with the echo and throw with X. Y shows you where."
+	if index==0 and state=="intro":
+		line="La ola = wave.   ¡Cuidado a la izquierda! = Watch out on the left!"
+		detail="Wait for gold. ¡Ahora! means now. Tap B to catch the wave, then aim and throw with X."
+		keys="A   Fight       B   Leave"
+		if route>=0:keys+="       X   Travel to "+NAMES[route]
 	if paused:
 		title="En pausa";line="A   Seguir       Y   Salir";detail="";keys=""
 	elif state=="lost":
 		title="Se perdió el rastro";line=message
 		detail="Watch the red warning. After dodging, press Y to reveal the real echo."
+		if index==0:detail="Wait for the gold B NOW signal. After the wave, Y reveals the real echo."
 		keys="A   Reintentar / Retry       B   Volver / Return"
 	elif state=="won":
 		var missing=rumor()
@@ -357,7 +464,7 @@ func draw(u):
 			keys="A   Back to town     ·     "+("Connect two shelters for fast travel." if next_den(index)<0 else "At a shelter press A, then X to travel.")
 			if first and g.storm.at(2):
 				title="¡Senda abierta!   /   Path open"
-				detail="A scale! El Blindado blocks the roofs. Challenge him in the plaza."
+				detail="A scale! El Blindado is blocking the way to the rooftops. Challenge him in the plaza."
 				keys="A   Return to town and follow the route to the plaza." if g.route_on else "A   Back to town. Press X there to show the route to the plaza."
 	u.box(Rect2(90,372,1100,290),INK,color,19)
 	u.centered(title,Rect2(106,395,1068,57),34,GOLD)
