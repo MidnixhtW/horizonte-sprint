@@ -88,7 +88,6 @@ var phase:="idle"           # offer, brief, ask, right, wrong, ko, end
 var cards:Array=[]
 var card:=0
 var revealed:=true
-var reveal_t:=0.0
 var english:=false
 # Fight
 var items:Array=[]
@@ -97,6 +96,7 @@ var current:=-1
 var order:Array=[]          # slot -> choice index for the prompt on screen
 var picked:=-1
 var safe_rehearsal:=false    # first attempt at an unfamiliar concept in a guided brief
+var reply_pending:=false     # optional aloud attempt before any reply cards are shown
 var english_seen:=false     # English shown before answering: the answer is assisted
 var attempts:Dictionary={}  # item id -> answers so far (kept across a KO)
 var first:Dictionary={}     # item id -> right on its first answer
@@ -314,7 +314,7 @@ func counter_bonus()->float:
 # A listen-first line is a heard Counter: reading it through LB is always fine, but the bonus
 # goes to an answer given before LB.
 func counter_open()->bool:
-	return has_layer() and phase=="ask" and counter_t<counter_win and not english_seen and not peeked and not missed.has(str(item().get("id","")))
+	return has_layer() and phase=="ask" and counter_t<counter_win and not reply_pending and not english_seen and not peeked and not missed.has(str(item().get("id","")))
 # A recorded line is still playing through the game's voice player (game.voice). The counter
 # window waits for it to finish, so hearing the whole line never costs the bonus.
 func voice_busy()->bool:
@@ -471,9 +471,9 @@ func stars()->int:
 # Brief -------------------------------------------------------------------------
 func show_card():
 	var c=cards[card]
-	# An example is heard before it is shown, but only when there is a recording to hear.
-	revealed=str(c.get("kind",""))!="example" or not voiced(c)
-	reveal_t=0.0
+	# A listening card waits for an explicit reveal. Never change A from "see" to
+	# "next" while the player is deciding. Muted/missing recordings show text immediately.
+	revealed=str(c.get("kind",""))!="example" or not hearable(c)
 	if str(c.get("kind","")) in ["scene","example"] and voiced(c):say(str(c.get("es","")))
 
 func next_card():
@@ -557,6 +557,10 @@ func present():
 		first_contact=int(row.get("attempts",0))==0 and safe_rehearsal
 	english=(deck=="train" and (missed.has(str(it.id)) or first_contact)) or (deck!="elite" and game!=null and game.profile!=null and game.profile.d.get("english",false))
 	english_seen=english
+	# In selected changed situations, give a first-time learner a chance to answer
+	# in their own words before showing any options. It is always skippable, ungraded,
+	# and opens only after at least two successful guided responses this run.
+	reply_pending=first_contact and right>=2 and it.get("rehearse",false)==true
 	phase="ask"
 	# Fight turn: the intent is up and the counter window opens with the line.
 	countered=false;counter_t=0.0
@@ -580,7 +584,7 @@ func toggle_english():
 	if english:english_seen=true
 
 func answer(slot:int):
-	if slot<0 or slot>=order.size():return
+	if phase!="ask" or reply_pending or slot<0 or slot>=order.size():return
 	var it=item()
 	var id=str(it.id)
 	picked=int(order[slot])
@@ -741,6 +745,15 @@ func restart_after_ko():
 func fight_action(a:String):
 	match phase:
 		"ask":
+			# Revealing the reply cards is not a submitted reply. It cannot create
+			# a ticket, a hit or a spoken result; the normal selection comes next.
+			if reply_pending:
+				match a:
+					"hz_a","hz_next":reply_pending=false
+					"hz_prev":toggle_english()
+					"hz_lb":say(str(item().get("es","")))
+					"hz_menu":leave()
+				return
 			var slot=SLOTS.find(a)
 			if slot>=0:answer(slot)
 			elif a=="hz_prev":toggle_english()
@@ -810,9 +823,6 @@ func tick(dt:float):
 	for s in sparks:
 		s.p+=s.v*dt;s.v.y+=520.0*dt;s.life-=dt
 	sparks=sparks.filter(func(s):return s.life>0)
-	if phase=="brief" and not revealed:
-		reveal_t+=dt
-		if reveal_t>=3.0:revealed=true
 	if phase=="right" and not strike_done:
 		strike_t+=dt
 		if strike_t>=STRIKE_WINDOW:
@@ -876,13 +886,14 @@ func draw_brief(ui):
 				if str(cards[k].get("kind",""))=="example":n+=1
 			ui.txt("Ejemplo %d"%n,Vector2(180,y),22,GOLD)
 			if not revealed:
-				ui.centered("Escucha…",Rect2(180,y+120,920,60),40,LIGHT)
-				ui.centered("LB para oír otra vez  ·  A para ver la frase",Rect2(180,y+190,920,34),20,MUTE)
+				ui.centered("Escucha · Listen",Rect2(180,y+120,920,60),40,LIGHT)
+				ui.centered("LB · Repeat     A · See the line",Rect2(180,y+190,920,34),20,MUTE)
 			else:
 				var h3=ui.paragraph(str(c.get("es","")),Vector2(180,y+60),920,38,LIGHT,3)
 				ui.paragraph(str(c.get("en","")),Vector2(180,y+80+h3),920,23,MUTE,2)
 				ui.box(Rect2(170,y+170+h3,940,90),PANEL,Color("#597465"),12)
 				ui.paragraph(str(c.get("why","")),Vector2(192,y+186+h3),900,21,LIGHT,3)
+				ui.centered("Dilo tú · Try saying it aloud",Rect2(180,y+274+h3,920,34),20,GREEN)
 		"trap":
 			ui.heading("Ojo con esto",Vector2(180,y),31,GOLD)
 			var h4=ui.paragraph(str(c.get("en","")),Vector2(180,y+60),920,25,LIGHT,4)
@@ -1024,6 +1035,15 @@ func draw_fight(ui):
 	# Feedback strip
 	if phase in ["right","wrong"]:draw_feedback(ui,it)
 	elif phase=="ask" and has_layer():draw_counter(ui)
+	# Before the cards, the player can try an original spoken reply. No timer,
+	# microphone or score for this. All normal reply and feedback cards follow.
+	if phase=="ask" and reply_pending:
+		ui.box(Rect2(55,584,1167,150),PANEL,GREEN,12)
+		ui.centered("Tu turno · Your turn",Rect2(75,596,1127,38),28,GREEN)
+		ui.centered("Say a reply in Spanish in your own words, or reveal the options.",Rect2(75,637,1127,36),21,LIGHT)
+		ui.centered("Speaking is private and ungraded.",Rect2(75,678,1127,32),18,MUTE)
+		ui.footer([["A","Ver respuestas · Show replies","hz_a"],["LB","Escuchar","hz_lb"],["LT","Inglés","hz_prev"],["≡","Salir","hz_menu"]])
+		return
 	# Choice cards
 	var good=correct_index(it)
 	for slot in range(order.size()):

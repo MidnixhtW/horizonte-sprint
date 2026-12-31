@@ -216,8 +216,11 @@ func run(_g = null) -> Array:
 		for i in range(bitems.size()):
 			check_item(cid, "b", i, bitems[i], item_ids, cast_ids, voices)
 		var rib = c.get("ribbon", {})
-		if not (rib is Dictionary and has_text(rib, "name") and has_text(rib, "en") and str(rib.en).begins_with("You can now")):
-			fail(cid, "ribbon needs name and an en line starting «You can now»")
+		# Chapter 1 now offers ungraded speech before supported selections. Its
+		# ribbon reports practice rather than claiming that speaking was assessed.
+		var ribbon_start="You practiced" if cid=="c01" else "You can now"
+		if not (rib is Dictionary and has_text(rib, "name") and has_text(rib, "en") and str(rib.en).begins_with(ribbon_start)):
+			fail(cid, "ribbon needs name and an en line starting «"+ribbon_start+"»")
 	return fails
 
 func check_speaker(where: String, d: Dictionary, cast_ids: Dictionary) -> void:

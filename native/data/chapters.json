@@ -42,12 +42,12 @@
     {
      "kind": "rule",
      "title": "Dos maneras de decir «you»",
-     "en": "Spanish has two words for 'you'. Tú is for people you would share a sofa with: Emily, Tari and Fredo. Usted is for respect: señorita Rina, Tía Tachi and Abuela. They will still call you tú and «mijo». That is normal: respect goes up, warmth comes down."
+     "en": "In this family, use two singular forms of 'you'. Tú is for Emily, Tari and Fredo. Use usted with señorita Rina, Tía Tachi and Abuela to show respect. They may call you tú or «mijo» (dear). Mijo is affectionate, not a grammar rule."
     },
     {
      "kind": "rule",
      "title": "Soy y estoy",
-     "en": "To say who you are, use soy: «Soy el novio de Emily». To say how you feel today, use estoy: «Estoy bien». Look for one letter: «¿cómo estás?» with an S is tú. «¿Cómo está?» with no S is usted. Careful: in Cartagena people often swallow the final S («¿cómo ehtá?»), so by ear also listen for «usted», «tú» or «mijo»."
+     "en": "Soy tells who you are: «Soy el novio de Emily» (I'm Emily's boyfriend). Estoy tells how you feel: «Estoy bien» (I'm fine). Estás goes with tú, está with usted. In Cartagena, final s can sound faint or disappear. Keep standard spelling and listen to whom the speaker is addressing."
     },
     {
      "kind": "example",
@@ -160,6 +160,7 @@
     },
     {
      "id": "c01_t03",
+     "rehearse": true,
      "concept": "c01_tu_hermano",
      "who": "tari",
      "mode": "respond",
@@ -350,6 +351,7 @@
     },
     {
      "id": "c01_t08",
+     "rehearse": true,
      "concept": "c01_buenas_tardes",
      "who": "rina",
      "mode": "respond",
@@ -697,7 +699,7 @@
    },
    "ribbon": {
     "name": "La puerta",
-    "en": "You can now greet each relative the right way and say who you are."
+    "en": "You practiced greeting each relative and saying who you are."
    }
   },
   {

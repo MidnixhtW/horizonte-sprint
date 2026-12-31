@@ -74,7 +74,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t)
 
 # Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
 # Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
@@ -494,7 +494,7 @@ func brief(t):
 		var c=tr.cards[tr.card]
 		if str(c.kind)=="example":
 			examples+=1
-			if tr.voiced(c):
+			if tr.hearable(c):
 				t.check(not tr.revealed,"voiced example %d is heard before it is shown"%examples)
 				var at=tr.card
 				tr.action("hz_a")
@@ -506,17 +506,29 @@ func brief(t):
 	t.check(int(d.memory.clock)==clock,"the brief grades nothing")
 	tr.tick(120.0)
 	t.check(tr.phase=="ask" and int(d.memory.clock)==clock,"no answer clock: waiting changes nothing")
-	# Auto reveal after the example has played
+	# A listening example never silently changes the meaning of A.
 	var tr2=Training.new(stub(t));tr2.open("c01","brief")
 	var g2=0
 	while g2<20 and not (str(tr2.cards[tr2.card].kind)=="example" and not tr2.revealed):
 		g2+=1;tr2.action("hz_a")
+	t.check(tr2.phase=="brief" and not tr2.revealed,"a recorded example reached")
 	if tr2.phase=="brief" and not tr2.revealed:
-		tr2.tick(3.1);t.check(tr2.revealed,"example text shows after the audio")
+		var at=tr2.card
+		tr2.tick(30.0);t.check(not tr2.revealed and tr2.card==at,"waiting never changes See the line into Next")
+		tr2.action("hz_lb");t.check(not tr2.revealed and tr2.card==at,"replaying never skips the example")
+		tr2.action("hz_a");t.check(tr2.revealed and tr2.card==at,"A after any wait reveals the same example")
+		tr2.tick(30.0);t.check(tr2.revealed and tr2.card==at,"revealed model waits until the player advances")
+		tr2.action("hz_a");t.check(tr2.card==at+1,"only the next A advances")
 	# An unvoiced example card is shown straight away.
 	var tr3=Training.new(stub(t));tr3.open("c01","brief")
 	tr3.cards=[{"kind":"example","es":"Línea sin grabación de prueba.","en":"Test line.","why":"x"}];tr3.card=0;tr3.show_card()
 	t.check(tr3.revealed,"no recording: the example is not hidden behind Escucha")
+	tr3.cards[0].voiced=true;tr3.show_card()
+	t.check(tr3.revealed,"an authored voice marker without a file does not hide the text")
+	var muted=stub(t);muted.profile.d.voice=false
+	var m=Training.new(muted);m.open("c01","brief")
+	m.cards=[ch.brief[6]];m.card=0;m.show_card()
+	t.check(m.revealed,"voices disabled: a recorded example is readable immediately")
 
 func order(t):
 	var g=stub(t);var a=Training.new(g);var b=Training.new(g)
@@ -811,3 +823,52 @@ func guided_intro(t):
 	var b=stub(t);b.profile.d.chapters["c01"]={"train_done":true}
 	var repeat=Training.new(b);repeat.open("c01","brief");repeat.action("hz_rb")
 	t.check(not repeat.safe_rehearsal and not repeat.english,"completed chapter stays a normal rematch")
+
+
+# A changed greeting in the main training fight: attempt aloud or reveal the choices.
+func guided_reply(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c01","brief");tr.action("hz_rb")
+	right_and_next(tr);right_and_next(tr)
+	t.check(tr.item().id=="c01_t03" and tr.reply_pending and tr.english,"a new familiar-register situation offers an open reply before cards")
+	var at=str(tr.item().id);var clock=int(d.memory.clock);var health=tr.pv;var respect=tr.respect;var cash=tr.pesos;var xp=tr.xp;var heard=g.spoken.size()
+	tr.tick(60.0);tr.action("hz_lb")
+	t.check(tr.reply_pending and tr.item().id==at and g.spoken.size()==heard+1,"spoken attempt waits without a timer and can repeat the question")
+	tr.action("hz_b");tr.action("hz_x");tr.action("hz_y");tr.answer(0)
+	t.check(tr.reply_pending and tr.phase=="ask" and int(d.memory.clock)==clock and tr.pv==health,"hidden choices cannot submit or score")
+	tr.action("hz_prev");t.check(not tr.english and tr.english_seen,"hiding meanings during an open reply cannot erase assistance")
+	tr.action("hz_prev");tr.action("hz_a")
+	t.check(not tr.reply_pending and tr.item().id==at and tr.phase=="ask" and int(d.memory.clock)==clock and tr.respect==respect and tr.pesos==cash and tr.xp==xp,"A shows options without awarding a hit, memory, or money")
+	pick(tr,false)
+	t.check(tr.phase=="wrong" and tr.safe_rehearsal and tr.pv==health,"wrong visible selection gets normal guided safe correction")
+	tr.action("hz_a");right_and_next(tr)
+	t.check(tr.item().id==at and not tr.reply_pending and tr.english,"retry returns to normal visible choices with meanings")
+	var concept=str(tr.item().concept);pick(tr,true)
+	t.check(int(row(g,concept).cold)==0 and int(row(g,concept).get("assisted",0))>0,"only the selected assisted answer is credited, never speech")
+	tr.tick(1.2);tr.action("hz_a")
+	var steps=0
+	while tr.phase=="ask" and tr.item().id!="c01_t08" and steps<12:
+		steps+=1;right_and_next(tr)
+	t.check(tr.item().id=="c01_t08" and tr.reply_pending and tr.english,"later changed elder greeting offers another open reply")
+	var dclock=int(d.memory.clock);tr.action("hz_menu")
+	t.check(not tr.active and int(d.memory.clock)==dclock,"leaving before selecting cannot grade speech")
+	# Reload compatible progress: a previously selected greeting does not prompt again,
+	# while an unsubmitted greeting still offers the oral attempt with no reward.
+	g.profile.d=g.profile.normalise(d.duplicate(true))
+	var resumed=Training.new(g);resumed.open("c01","brief");resumed.action("hz_rb")
+	right_and_next(resumed);right_and_next(resumed)
+	t.check(resumed.item().id==at and not resumed.reply_pending,"reentry with a previously answered concept has no repeat oral gate")
+	var n=0
+	while resumed.phase=="ask" and resumed.item().id!="c01_t08" and n<12:
+		n+=1;right_and_next(resumed)
+	t.check(resumed.item().id=="c01_t08" and resumed.reply_pending,"reentry offers the still unsubmitted changed greeting")
+	var rclock=int(g.profile.d.memory.clock);resumed.action("hz_a")
+	t.check(int(g.profile.d.memory.clock)==rclock and not resumed.reply_pending,"reentry reveal has no reward")
+	pick(resumed,true)
+	t.check(resumed.phase=="right" and int(g.profile.d.memory.clock)==rclock+1 and int(row(g,str(resumed.item().concept)).cold)==0,"the later visible elder reply can succeed with assisted credit only")
+	var advanced=stub(t);advanced.profile.d.immersion=false
+	var a=Training.new(advanced);a.open("c01","brief");a.action("hz_rb");right_and_next(a);right_and_next(a)
+	t.check(a.item().id==at and not a.reply_pending and not a.english,"advanced route has ordinary combat, without automatic spoken prompt")
+	var rematch=stub(t);rematch.profile.d.chapters.c01={"train_done":true}
+	var r=Training.new(rematch);r.open("c01","brief");r.action("hz_rb");right_and_next(r);right_and_next(r)
+	t.check(r.item().id==at and not r.reply_pending,"completed chapter preserves existing rematch rhythm")
