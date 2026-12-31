@@ -116,7 +116,7 @@ func draw(u):
 	if spots.is_empty():
 		var tag=Rect2(578,22,266,36)
 		u.box(tag,Color("#182f24e8"),u.GOLD,10)
-		u.centered("R3 / V   ·   Optional hunt",tag,17,u.LIGHT)
+		u.centered("R3 / V   ·   Búsqueda opcional",tag,17,u.LIGHT)
 		return
 	for i in range(2):
 		var obj=item(pair[i])

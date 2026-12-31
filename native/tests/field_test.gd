@@ -39,11 +39,9 @@ func run(t):
 	g.pos=Vector2(22.13,21.25)
 	t.check(g.nearest().get("id","")=="rivera","witness before shortcut")
 	g.talk("rivera");replies(t)
-	g.close_overlay();g.family.dial("baye")
-	replies(t)
-	g.choose_dialog(g.dialog.correct)
-	t.check(not g.last_answer_clean,"translation counts as support")
-	replies(t)
+	# The old «Bien, Baye…» reply translations are retired with the lantern trail.
+	for line in ["Bien, Baye. ¿Usted sabe qué pasó con el farol?","Bien, Baye. ¿Usted quiere comprar un farol?","Son las tres, Baye."]:
+		t.check(not g.ui.REPLY_HELP.has(line),"no old Baye reply row: "+line)
 	g.close_overlay();g.family.call={}
 	d.chapter=7;g.talk("rivera");replies(t)
 	t.check("X" in g.combat_tip("guard"),"explain shield response")

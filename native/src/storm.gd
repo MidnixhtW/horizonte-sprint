@@ -14,7 +14,18 @@ var g
 func _init(game):
 	g=game
 
+# The chapter loop (data/chapters.json, src/living.gd) replaces the old lantern trail, its
+# echo dens, El Blindado and the witness calls. An old save still loads with its flags kept;
+# the trail just no longer runs, and the board's «Sigue» move is the one goal. Only the tests
+# that cover the old systems switch `legacy` on.
+var legacy=false
+func retired()->bool:
+	if legacy:return false
+	var lv=g.get("living")
+	return lv!=null and lv.get("chapters") is Array and not lv.chapters.is_empty()
+
 func active():
+	if retired():return false
 	return g.profile.d.storm and g.profile.d.chapter in [1,2,3,4,5,6,7]
 
 func on_trail():
@@ -24,7 +35,7 @@ func at(ch):
 	return active() and g.profile.d.chapter==ch
 
 func invite(index):
-	if g.profile.d.chapter!=0 or index not in [0,1,2]:return
+	if retired() or g.profile.d.chapter!=0 or index not in [0,1,2]:return
 	var d=g.profile.d
 	d.storm=true;d.trail_id=index
 	g.progress(15,20)
@@ -72,6 +83,7 @@ func guard_needed():
 	return at(6) and not (g.profile.d.bosses.has("huerto") or g.profile.d.bosses.has("sendero"))
 
 func goal():
+	if not active():return HIDDEN
 	match g.profile.d.chapter:
 		1:return g.echoes.DENS[g.profile.d.trail_id]
 		2:return g.plaza.GATE
@@ -82,6 +94,7 @@ func goal():
 	return HIDDEN
 
 func objective(en):
+	if not active():return ""
 	var i=1 if en else 0
 	match g.profile.d.chapter:
 		1:return ["Sigue las huellas","Follow the tracks or hunt any echo"][i]
@@ -99,7 +112,7 @@ func tip():
 		2:return "La escama azul es suya. Atrae su ataque hacia el farol que te nombren."
 		3:return "El viento arrancó el farol. Mercado: esquivas rápidas. Oeste: contraataques fuertes."
 		4:return line()
-		5:return "¿Fue Camilo o el viento? Habla con dos vecinos y llama a Baye."
+		5:return "¿Fue Camilo o el viento? Habla con dos vecinos."
 		6:
 			if guard_needed():return "Ve al Huerto o sigue al este hasta el Sendero. Derrota al guardián o gana su respeto."
 			return "Camilo estaba ayudando. ¿Qué le vas a contar al padre Juan?"
@@ -175,7 +188,7 @@ func hud(u):
 		if d.wind_aid or d.english:hint=EN[side()].capitalize()+" "+TRANSLATIONS[d.wind_step]+"   ·   A"
 		u.centered(hint,Rect2(32,222,378,36),18,u.GREEN)
 	elif g.profile.d.english or g.profile.d.immersion:
-		var help={1:g.echoes.RUMORS_EN[g.profile.d.trail_id],2:"Lure him to the named lantern.",3:"Market: faster dodges. West: counters.",5:"Two witnesses and a call to Baye.",6:"Win by talking or fighting.",7:"Dodge, then attack or talk."}
+		var help={1:g.echoes.RUMORS_EN[g.profile.d.trail_id],2:"Lure him to the named lantern.",3:"Market: faster dodges. West: counters.",5:"Talk to two witnesses.",6:"Win by talking or fighting.",7:"Dodge, then attack or talk."}
 		if at(1):help[1]=["detrás de = behind    ·    plumas = feathers","al este de = east of    ·    iglesia = church","al otro lado = on the other side"][g.profile.d.trail_id]
 		if at(6) and not guard_needed():help[6]="Tell the priest what happened."
 		u.centered(help.get(g.profile.d.chapter,""),Rect2(32,222,378,36),17,u.GREEN)

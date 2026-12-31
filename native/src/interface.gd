@@ -6,14 +6,19 @@ var targets: Array=[]
 var cached: Dictionary={}
 var map_image: Texture2D
 var map_gate=-1
-const DARK=Color("#14231ff8")
-const DEEP=Color("#111f1bf3")
-const PANEL=Color("#213b32ed")
-const LIGHT=Color("#f7ecd4")
+const Ladder=preload("res://src/escalera.gd")
+const Pick=preload("res://src/pick.gd")
+const DEEP=Color("#090d1ef3")
+const DARK=Color("#0f172af8")
+const PANEL=Color("#151d36ed")
+const PANEL_HI=Color("#1e293b")
+const LIGHT=Color("#f4f1ea")
 const GOLD=Color("#f2cf87")
 const MUTE=Color("#b7c8be")
 const GREEN=Color("#98d4a8")
-const RED=Color("#efa391")
+const RED=Color("#fb7185")
+const RIM=Color("#d4af37")
+const RIM_LT=Color("#fce09b")
 var gold_edge=Color("#b79455")
 
 func _ready():
@@ -26,9 +31,19 @@ func _ready():
 
 func box(rect: Rect2,color: Color,border: Color=Color.TRANSPARENT,radius=14):
 	var st=StyleBoxFlat.new()
-	st.bg_color=color;st.border_color=border;st.set_border_width_all(2 if border.a>0 else 0)
+	st.bg_color=color;st.border_color=border;st.set_border_width_all(1 if border.a>0 else 0)
 	st.set_corner_radius_all(radius)
+	# Broad panels need a little separation from busy painted backgrounds. Keep the
+	# shadow off small controls and meters so the dense UI stays crisp.
+	if rect.size.x>=180 and rect.size.y>=42:
+		st.shadow_color=Color(0.015,0.035,0.027,.42)
+		st.shadow_size=14
+		st.shadow_offset=Vector2(0,10)
 	draw_style_box(st,rect)
+	# A quiet top edge catches light and makes the gold/green outline read cleanly.
+	if border.a>0 and rect.size.x>36 and rect.size.y>12:
+		var inset=maxf(7.0,float(radius))
+		draw_line(rect.position+Vector2(inset,1),Vector2(rect.end.x-inset,rect.position.y+1),Color(1,1,.86,.12),1.0,true)
 
 func txt(text: String,p: Vector2,size: int=22,color: Color=LIGHT):
 	draw_string(font,p+Vector2(0,size*.83),text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
@@ -73,7 +88,7 @@ func scene_image(id: String) -> Texture2D:
 
 func keycap(key: String,label: String,p: Vector2,action: String="",label_size:int=18,gap:int=24) -> float:
 	var width=maxf(31,font.get_string_size(key,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+15)
-	box(Rect2(p,Vector2(width,30)),Color("#31463c"),Color("#789184"),6)
+	box(Rect2(p,Vector2(width,30)),PANEL_HI,Color("#718096"),6)
 	centered(key,Rect2(p,Vector2(width,30)),16,GOLD)
 	txt(label,p+Vector2(width+7,4),label_size,LIGHT)
 	var whole=width+12+font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
@@ -86,37 +101,127 @@ func ui_word(key:String)->String:
 func mixed(message:String,full:bool=false)->String:
 	return game.profile.memory.blend(game.profile.d,message,full)
 
+# One language rule for every footer (barrio, fight, board, Clínica, La Sombra, El Director,
+# the ending): the Spanish label first, the English word small after it, «Escuchar · Listen».
+# It never flips with progress or settings. A caller may pass either language; both map here.
+const FOOTER_EN={
+	"Interactuar":"Interact","Ruta":"Route","Marcar ruta":"Mark route","Bitácora":"Journal","Mapa":"Map","Encargos":"Errands",
+	"Correr":"Run","Ajustes":"Settings","Volver":"Back","Cerrar":"Close","Confirmar":"Confirm","Elegir":"Choose","Elige":"Choose",
+	"Seleccionar":"Choose","Abrir":"Open","Escuchar":"Listen","Escucha":"Listen","Escuchar otra vez":"Listen again","Escuchar y ver":"Listen and view","Repetir":"Repeat",
+	"Repite":"Repeat","Pista":"Hint","Pista en inglés":"English hint","Inglés":"English","Ayuda":"Help","Significado":"Meaning",
+	"Muéstrame":"Show me","Recoger / servir":"Collect / serve","Servir / recoger":"Serve / collect","Quitar / salir":"Undo / exit",
+	"Salir":"Exit","Continuar":"Continue","Seguir":"Continue","Siguiente":"Next","Atrás":"Back","Saltar":"Skip","Omitir":"Skip",
+	"Pausa":"Pause","Responder":"Answer","Contesta":"Answer","Contestar":"Answer","Responder a la intención":"Answer the intent",
+	"Impulso":"Dash","Esquivar":"Dodge","Desviar":"Parry","Golpe":"Strike","¡Golpe!":"Strike!","Fuerte":"Heavy","Hablar":"Talk",
+	"Refugiarse":"Take shelter","Origen":"Origin","Duelo":"Duel","Marea alta":"High tide","Ejemplo":"Example","Explorar":"Explore",
+	"Moverte":"Move","Mover":"Move","Atrapar":"Catch","Atrapa":"Catch","Columpiarte":"Swing","Contraatacar":"Counter","Lanzar":"Throw",
+	"Elige carril":"Pick a lane","¡Ya!":"Now!","¡A correr!":"Run!","Otra persecución":"Next chase","La misma otra vez":"Same one again",
+	"Otra vez":"Again","Revancha":"Rematch","Revancha otra vez":"Rematch again","Cómo funciona":"How it works","Radio Bahía":"Bay radio",
+	"La Torre":"The Tower","Órdenes":"Orders","Órdenes de hoy":"Today's orders","Esta noche":"Tonight","Todas":"All chases",
+	"Póntela":"Put it on","Subir":"Climb","Llévatela":"Take it","Termina la subida":"End the climb","Sube otra vez":"Climb again",
+	"Volver a La Torre":"Back to the Tower","Escoge reliquia":"Pick a relic","Ir":"Go","Cobrar":"Collect","Clínica":"Clinic",
+	"La Sombra":"La Sombra","Saltar tarea":"Skip task","Tratar":"Treat","Cuaderno":"Notebook","Gracias":"Thanks",
+	"A ver si te sale":"Try it","Ver la frase":"See the line","A pelear":"Fight","Saltar a la pelea":"Skip to the fight",
+	"Curarme gratis":"Heal for free","Pelear así":"Fight as I am","Volver al barrio":"Back to the barrio",
+	"Volver a la Bitácora":"Back to the Journal","La última luz":"The last light","Final":"Ending","Fiesta":"Festival",
+	"Carrera del farol":"Lantern run","Mejorar":"Upgrade","Dejar compañero":"Leave companion","Categoría":"Category",
+	"Mover / página":"Move / page","Cambiar":"Switch","Doble":"Double","Doble +$8":"Double +$8","Leer":"Read","Jalar":"Pull",
+	"Aprender · 1 punto":"Learn · 1 point","Ver respuestas":"See replies","Colgar":"Hang up","Sigue":"Continue","Guía":"Guide",
+	"Solo":"Solo","Sintoniza":"Tune","Salta cinco":"Skip five","Dilo":"Say it","Otra llamada":"Another call","Modelo":"Model",
+	"Barrio":"Barrio","Aguacero":"Downpour","Espera":"Wait","Salta":"Jump","Montar":"Ride","Caminar":"Walk","Rastro":"Trail",
+	"Oír a Emily":"Hear Emily","Otro mapa":"Another map","Comenzar aventura":"Begin adventure","Expediciones":"Expeditions",
+	"Llamar":"Call","Buscar":"Search","Texto":"Text","Ocultar":"Hide","Otra pista":"Another hint","Ver mapa":"See map",
+	"Salir del desafío":"Leave the challenge","Sí, empezar de nuevo":"Yes, start over","Atacar":"Attack","Concentrarse":"Focus",
+	"Dialogar":"Talk","Recoger":"Collect","Sí":"Yes","No":"No","Vuelve al ejemplo":"Back to the example","Dos personas":"Two people"}
+const FOOTER_ES={
+	"Interact":"Interactuar","Route":"Ruta","Journal":"Bitácora","Map":"Mapa","Errands":"Encargos","Run":"Correr","Settings":"Ajustes",
+	"Back":"Volver","Confirm":"Confirmar","Choose":"Elegir","Listen":"Escuchar","English hint":"Pista en inglés","Hint":"Pista",
+	"Continue":"Continuar","Exit":"Salir","Pause":"Pausa","Ride":"Montar","Repeat":"Repetir","Meaning":"Significado","Walk":"Caminar",
+	"Trail":"Rastro","Go":"Ir","Hear Emily":"Oír a Emily","English":"Inglés","Help":"Ayuda","Translate":"Traducir","Dash":"Impulso",
+	"Lantern run":"Carrera del farol","Expeditions":"Expediciones","Collect / serve":"Recoger / servir","Undo / exit":"Quitar / salir",
+	"Attack":"Atacar","Dodge":"Esquivar","Focus":"Concentrarse","Talk":"Dialogar","Begin adventure":"Comenzar aventura"}
+
+# [Spanish label, English word] for one footer label. Unknown labels stay as given with no gloss.
+func footer_pair(label:String)->Array:
+	var s=label.strip_edges()
+	if s.begins_with("Shelter "):return ["Refugio "+s.substr(8),"Shelter "+s.substr(8)]
+	if FOOTER_ES.has(s):s=FOOTER_ES[s]
+	if s=="Traducir":return [s,"Translate"]
+	var en=str(FOOTER_EN.get(s,""))
+	return [s,"" if en==s else en]
+
 func footer(items: Array):
-	box(Rect2(30,743,1220,43),DEEP,Color("#526f5d"),10)
-	var x=48.0
-	var labels={"Interactuar":"interact","Ruta":"route","Marcar ruta":"route","Bitácora":"journal","Mapa":"map","Encargos":"errands","Correr":"run","Ajustes":"settings","Volver":"back","Cerrar":"back","Confirmar":"confirm","Elegir":"choose","Escuchar":"listen","Pista":"hint","Pista en inglés":"hint","Recoger / servir":"collect","Quitar / salir":"undo","Salir":"exit","Continuar":"continue","Seleccionar":"choose","Abrir":"confirm"}
-	var translated=[]
+	box(Rect2(30,743,1220,43),DEEP,Color("#566176"),10)
+	var rows=[]
 	for i in items:
-		translated.append([i[0],ui_word(labels[i[1]]) if labels.has(i[1]) else str(i[1]),i[2] if i.size()>2 else ""])
-	var label_size=18;var spacing=24
-	for attempt in range(8):
-		var total=0.0
-		for i in translated:total+=maxf(31,font.get_string_size(i[0],HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+15)+12+font.get_string_size(i[1],HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x+spacing
-		if total<=1185:break
-		if spacing>8:spacing-=4
-		else:label_size=maxi(14,label_size-1)
-	for i in translated:x+=keycap(i[0],i[1],Vector2(x,750),i[2],label_size,spacing)
+		var pair=footer_pair(str(i[1]))
+		rows.append([str(i[0]),pair[0],pair[1],i[2] if i.size()>2 else ""])
+	var layout=footer_layout(rows)
+	var label_size=int(layout.size);var spacing=float(layout.spacing);var stacked=bool(layout.stacked)
+	var small_size=14 if stacked else maxi(14,label_size-3)
+	var x=48.0
+	for r in rows:
+		var cap=maxf(31,font.get_string_size(r[0],HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+15)
+		box(Rect2(Vector2(x,750),Vector2(cap,30)),PANEL_HI,Color("#718096"),6)
+		centered(r[0],Rect2(Vector2(x,750),Vector2(cap,30)),16,GOLD)
+		var lw=font.get_string_size(r[1],HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
+		var gw=0.0
+		var lx=x+cap+7
+		if stacked:
+			# Crowded footers stack the English word under the Spanish one, same rule, same sizes floor.
+			txt(r[1],Vector2(lx,745),label_size,LIGHT)
+			if not r[2].is_empty():
+				txt(r[2],Vector2(lx,746+label_size),small_size,MUTE)
+				gw=maxf(0,font.get_string_size(r[2],HORIZONTAL_ALIGNMENT_LEFT,-1,small_size).x-lw)
+		else:
+			txt(r[1],Vector2(lx,754),label_size,LIGHT)
+			if not r[2].is_empty():
+				var g_text=" · "+r[2]
+				txt(g_text,Vector2(lx+lw,754+(label_size-small_size)*.83),small_size,MUTE)
+				gw=font.get_string_size(g_text,HORIZONTAL_ALIGNMENT_LEFT,-1,small_size).x
+		var whole=cap+12+lw+gw
+		if not r[3].is_empty():targets.append({"rect":Rect2(Vector2(x,750),Vector2(whole,32)),"action":r[3]})
+		x+=whole+spacing
+
+# Inline «Escuchar · Listen» when it fits (gaps shrink first, then the type down to 15/14 px);
+# a crowded footer stacks the English word under the Spanish one instead of dropping it.
+func footer_layout(rows:Array)->Dictionary:
+	for stacked in [false,true]:
+		var label_size=18 if not stacked else 16;var spacing=24
+		while true:
+			var small=14 if stacked else maxi(14,label_size-3)
+			var total=0.0
+			for r in rows:
+				var lw=font.get_string_size(r[1],HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
+				var gw=0.0
+				if not r[2].is_empty():
+					if stacked:gw=maxf(0,font.get_string_size(r[2],HORIZONTAL_ALIGNMENT_LEFT,-1,small).x-lw)
+					else:gw=font.get_string_size(" · "+r[2],HORIZONTAL_ALIGNMENT_LEFT,-1,small).x
+				total+=maxf(31,font.get_string_size(r[0],HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+15)+12+lw+gw+spacing
+			if total<=1185:return {"size":label_size,"spacing":spacing,"stacked":stacked}
+			if spacing>8:spacing-=4
+			elif label_size>15:label_size-=1
+			else:break
+	return {"size":15,"spacing":8,"stacked":true}
 
 func button(rect: Rect2,label: String,active: bool,index: int=-1,action: String=""):
-	box(rect,Color("#3a5948") if active else Color("#1d352c"),GOLD if active else Color("#597465"),10)
-	if active:draw_rect(Rect2(rect.position+Vector2(7,8),Vector2(4,rect.size.y-16)),GOLD)
+	box(rect,PANEL_HI if active else PANEL,GOLD if active else Color("#566176"),10)
+	if active:
+		draw_rect(rect.grow(3),Color(GOLD,.22),false,1)
+		draw_rect(rect.grow(1),RIM_LT,false,2)
+		draw_rect(Rect2(rect.position+Vector2(7,7),Vector2(3,rect.size.y-14)),GOLD)
 	if font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x>rect.size.x-38 and rect.size.y>=44:
 		paragraph(label,rect.position+Vector2(23,4),rect.size.x-38,18,LIGHT,2)
 	else:paragraph(label,rect.position+Vector2(23,(rect.size.y-23)*.5),rect.size.x-38,21,LIGHT,1)
 	if index>=0 or not action.is_empty():targets.append({"rect":rect,"index":index,"action":action})
 
 func panel(rect: Rect2,title: String,subtitle: String=""):
-	box(rect,DARK,Color("#718b78"),18)
+	box(rect,DARK,Color("#6b7790"),18)
 	heading(title,rect.position+Vector2(24,17),33,GOLD)
 	if not subtitle.is_empty():txt(subtitle,rect.position+Vector2(24,57),17,MUTE)
 
 func meter(r: Rect2,val: float,maxval: float,c: Color):
-	box(r,Color("#101b17"),Color("#476052"),8)
+	box(r,Color("#0b1220"),Color("#3a4558"),8)
 	var f=clampf(val/maxf(1,maxval),0,1)
 	if f>0.01:box(Rect2(r.position+Vector2(3,3),Vector2((r.size.x-6)*f,r.size.y-6)),c,Color.TRANSPARENT,5)
 
@@ -141,11 +246,19 @@ func _draw():
 		game.echoes.draw(self);return
 	if game.mode=="festival" and not game.focus_paused:
 		game.festival.draw(self);return
+	if game.mode=="ending" and not game.focus_paused:
+		game.ending.draw(self);return
 	if game.mode=="plaza" and not game.focus_paused:
 		game.plaza.draw(self);return
 	if game.mode=="roof" and not game.focus_paused:return
 	if game.mode=="duel" and not game.focus_paused:
 		game.duel.draw(self);return
+	if game.mode=="training" and not game.focus_paused and game.training!=null:
+		game.training.draw(self);return
+	if game.mode=="orders" and not game.focus_paused and game.orders!=null:
+		game.orders.draw(self);return
+	if game.mode=="director" and not game.focus_paused and game.director!=null:
+		game.director.draw(self);return
 	if game.mode=="world":weather_overlay()
 	hud()
 	match game.mode:
@@ -166,10 +279,12 @@ func _draw():
 		"family": family_screen()
 		"restart": restart_screen()
 		"expedition": expedition_screen()
+		"chapter": chapter_card()
 	if game.toast_timer>0 and not game.toast_text.is_empty():
+		# Menus dim the HUD, so the toast sits over it there and never covers a panel.
 		var r=Rect2(365,111 if game.mode in ["world","dialog"] else 32,550,54)
 		box(r,Color("#182f24f9"),GOLD,12)
-		centered(game.toast_text,r,19,LIGHT)
+		centered(game.toast_text,r,18,LIGHT)
 		if game.mode=="world" and not game.journey.finished_message.is_empty():
 			var extra=Rect2(433,172,600,46)
 			box(extra,DEEP,GOLD,10)
@@ -182,15 +297,18 @@ func _draw():
 func hud():
 	var p=game.profile.d
 	box(Rect2(24,20,535,84),DEEP,Color("#506d5f"),12)
-	var steps=["Meet Emily","Track","Listen","Move","Find","Ask","Explain","Defend","Direct","Fiesta"]
-	var part=(" %d/9   ·   "%(p.chapter+1)+steps[p.chapter]+"   /   ") if p.chapter<9 else ""
-	txt(part+(game.living.region_name() if game.room_id.is_empty() else str(game.room_data.get("title","Interior"))).to_upper(),Vector2(43,30),15,GOLD)
+	# Where you stand, then the board's «Sigue» (src/living.gd hud_place): a chapter number
+	# only ever sits next to its own building.
+	var place=game.living.hud_place().to_upper()
+	var place_size=15
+	while place_size>12 and font.get_string_size(place,HORIZONTAL_ALIGNMENT_LEFT,-1,place_size).x>500:place_size-=1
+	txt(place,Vector2(43,30),place_size,GOLD)
 	paragraph(game.objective(),Vector2(43,54),490,24,LIGHT,1)
 	if p.english or p.immersion:paragraph(mixed(game.objective_en(),p.english),Vector2(43,80),490,14,MUTE,1)
 	box(Rect2(853,20,403,84),DEEP,Color("#506d5f"),12)
 	txt("Día %d  ·  %s"%[p.day,game.living.time_label()],Vector2(873,31),20,LIGHT)
 	txt("$ %d"%p.cash,Vector2(1106,29),24,GOLD)
-	txt("%s  ·  NV %d"%[game.living.weather_now(),1+int(p.xp)/100],Vector2(873,66),16,MUTE)
+	txt("%s  ·  Nivel %d"%[game.living.weather_now(),Ladder.nivel(p)],Vector2(873,66),16,MUTE)
 	txt("%d EXP"%p.xp,Vector2(1107,68),15,MUTE)
 
 func world_hud():
@@ -243,7 +361,7 @@ func world_hud():
 				footer([["← →","Ride"],["LB","Repeat"],["Y","Meaning"],["B","Walk"]])
 				return
 		elif game.hunt.spots.is_empty() or not game.hunt.available():
-			game.storm.hud(self)
+			# No storm-trail tip box: the objective line above is the board's «Sigue» move.
 			if game.coast.notice<=0 and game.toast_timer<=0:game.city.overhear(self)
 			game.coast.nearby(self)
 		if not game.profile.d.expedition.is_empty():
@@ -254,6 +372,7 @@ func world_hud():
 				paragraph(st.line,Vector2(45,158),362,21,LIGHT,4)
 				txt(("A · Buscar en el círculo" if game.journey.searching() else "LT · Mapa") + "    RT · Pista",Vector2(45,267),16,MUTE)
 		if not game.context.is_empty():interact_prompt(game.context.name)
+		hub_chips()
 		footer([["A","Interactuar","hz_a"],["X","Ruta","hz_x"],["Y","Bitácora","hz_y"],["LT","Mapa","hz_prev"],["RT","Pista" if game.storm.on_trail() and game.storm.at(4) else "Encargos" if game.profile.d.expedition.is_empty() else ui_word("expedition"),"hz_next"],["RB","Impulso",""],["≡","Ajustes","hz_menu"]])
 	if game.room_id.is_empty():
 		var target=game.target_location()
@@ -270,6 +389,36 @@ func world_hud():
 
 	game.hunt.draw(self)
 
+# Two small chips under the clock: today's orders (O, or click) and an incoming family call.
+var hub_pct:=-1
+var hub_at:=-100000
+func hub_chips():
+	if game.orders==null:return
+	var t=Time.get_ticks_msec()
+	if hub_pct==-1 or t-hub_at>5000:
+		hub_at=t
+		var info=game.orders.readiness()
+		hub_pct=int(info.get("pct",0)) if float(info.get("coverage",0))>0 else -2
+	var r=Rect2(930,112,326,36)
+	box(r,DEEP,Color("#506d5f"),10)
+	# The View button (or O) opens the board straight away.
+	var label="Órdenes de hoy" if hub_pct<0 else "Órdenes de hoy · %d%% listo"%hub_pct
+	var cap=Rect2(r.position+Vector2(4,3),Vector2(54,30))
+	box(cap,Color("#31463c"),Color("#789184"),6)
+	centered("View",cap,15,GOLD)
+	var chip_size=16
+	while chip_size>12 and font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,chip_size).x>r.size.x-76:chip_size-=1
+	txt(label,r.position+Vector2(66,(r.size.y-chip_size)*.5-1),chip_size,GOLD)
+	targets.append({"rect":r,"action":"hz_orders"})
+	var call=game.incoming_call()
+	if call.is_empty():return
+	var c=Rect2(930,154,326,36)
+	box(c,Color("#243d31"),GREEN,10)
+	var line="Llamada de %s · Y › Familia"%str(call.get("name",""))
+	var size=16
+	while size>12 and font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x>c.size.x-28:size-=1
+	txt(line,c.position+Vector2(14,(c.size.y-size)*.5-1),size,GREEN)
+
 func interact_prompt(name: String):
 	var width=clampf(font.get_string_size(name,HORIZONTAL_ALIGNMENT_LEFT,-1,24).x+102,240,720)
 	var r=Rect2(640-width/2,674,width,56)
@@ -281,9 +430,6 @@ const REPLY_HELP={
 	"Había mucho viento y Camilo estaba ayudando.":"It was windy and Camilo was helping.",
 	"No había viento y Camilo estaba dormido.":"There was no wind. Camilo was asleep.",
 	"Camilo apagó la vela detrás de la iglesia.":"Camilo put out the candle behind the church.",
-	"Bien, Baye. ¿Usted sabe qué pasó con el farol?":"Do you know what happened to the lantern?",
-	"Bien, Baye. ¿Usted quiere comprar un farol?":"Do you want to buy a lantern?",
-	"Son las tres, Baye.":"It’s three o’clock, Baye.",
 	"La cuerda se reventó. Nadie la soltó.":"The rope snapped. Nobody untied it.",
 	"Alguien soltó los nudos.":"Someone undid the knots.",
 	"Jairo soltó la cuerda.":"Jairo let go of the rope.",
@@ -306,7 +452,9 @@ func dialogue():
 		image(game.content.portrait(d.who),Rect2(67,351,223,343))
 		for n in game.npcs:
 			if n.id==d.who:who=n.n;break
-	txt(who,Vector2(298,347),22,GOLD)
+	var name_width=minf(390,font.get_string_size(who,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x+30)
+	box(Rect2(288,342,name_width,34),Color("#243d31"),Color("#8b7650"),8)
+	txt(who,Vector2(302,348),22,GOLD)
 	if d.get("key","")=="invite":
 		image(game.content.sprite("shopGear","lantern"),Rect2(112,195,95,126))
 		txt("El viento se llevó el farol."+("   ·   The wind took our lantern!" if d.help else ""),Vector2(298,384),22,LIGHT)
@@ -315,7 +463,7 @@ func dialogue():
 			txt("I’m going to look for the lantern.    ¿Y tú? = And you?",Vector2(298,472),20,LIGHT)
 		txt("Voy a = I’m going to. Say your plan aloud, then A." if d.help else "¿Y tú? ¿Qué vas a hacer?",Vector2(298,513),20,GOLD)
 		for i in range(3):
-			var extra=["I’m going to look for the feathers.  ·  Customs","I’m going to look for the cat.  ·  Church","I’m going to follow the whistle.  ·  Mural"][i]
+			var extra=["I’m going to look for the feathers.  ·  la Aduana","I’m going to look for the cat.  ·  la Iglesia","I’m going to follow the whistle.  ·  el Mural"][i]
 			button(Rect2(298,551+i*52,904,47),d.choices[i]+("     /     "+extra if d.help else ""),game.selected==i,i)
 		footer([["↑↓","Trail"],["A","Go","hz_a"],["LB","Hear Emily","hz_lb"],["Y","English","hz_y"],["B","Back","hz_b"]])
 		return
@@ -348,9 +496,9 @@ func dialogue():
 		centered("YOUR REPLY",Rect2(73,523,200,32),16,GREEN)
 		paragraph(meaning,Vector2(80,561),186,18,LIGHT,5)
 	if d.get("key","")=="finale":
-		var tip="Elección permanente · 1   Cura 6 PV entre duelos      2   Mejora las esquivas perfectas"
-		if d.help:tip="Permanent choice · 1   Together heals 6 HP between fights      2   Courage boosts perfect dodges"
-		centered(tip,Rect2(298,660,904,40),18,GOLD)
+		# Spanish first; the English sits under it in a smaller line when help is on.
+		centered("Elección permanente · Juntos: recuperas 6 PV entre duelos   ·   Valor: la esquiva perfecta rinde más",Rect2(298,652,904,30),18,GOLD)
+		if d.help:centered("Permanent choice. Together: recover 6 HP between fights. Courage: a perfect dodge counts for more.",Rect2(298,682,904,24),16,MUTE)
 	footer([["↑↓","Elegir",""],["A","Confirmar","hz_a"],["B","Volver","hz_b"],["Y","Pista en inglés","hz_y"],["LB","Escuchar","hz_lb"]])
 
 func journal():
@@ -373,11 +521,15 @@ func journal():
 	txt("Habilidades %d · Medallas %d / %d"%[game.living.skills_points(),q.expedition_badges.size(),game.journey.routes.size()],Vector2(120,642),19,GOLD)
 	txt("Respuestas · %d con ayuda · %d sin pistas"%[q.supported+q.rain_help,q.written+q.rain_text],Vector2(120,669),16,MUTE)
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
-	for i in range(buttons.size()):button(Rect2(585,209+i*45,592,41),buttons[i],game.selected==i,i)
+	if game.orders!=null:buttons.append("Órdenes de hoy")
+	# Twelve rows still fit the panel: 41 px apart once the hub's row is in.
+	var step=45 if buttons.size()<=11 else 41
+	for i in range(buttons.size()):button(Rect2(585,209+i*step,592,step-4),buttons[i],game.selected==i,i)
 	var keys=[["↑↓","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["Y","Cerrar","hz_y"]]
-	keys.append(["LT","La Sombra","hz_prev"])
+	keys.append(["LT","Órdenes" if game.orders!=null else "La Sombra","hz_prev"])
 	keys.append(["RT","Lantern run","hz_next"])
-	if q.chapter==9:keys.append(["X","Fiesta","hz_x"])
+	if game.ending.unlocked():keys.append(["X","Final","hz_x"])
+	elif q.chapter==9:keys.append(["X","Fiesta","hz_x"])
 	footer(keys)
 
 func shop():
@@ -415,6 +567,7 @@ func shop():
 	for i in range(5):
 		var r=Rect2(83+i*224,199,215,46)
 		box(r,GOLD if game.category==i else PANEL,Color("#78917d"),8)
+		if game.category==i:draw_rect(r.grow(2),Color("#fff0c6"),false,2)
 		centered(game.CAT_LABEL[i],r,19,Color("#162a22") if game.category==i else LIGHT)
 		targets.append({"rect":r,"category":i})
 	var first=int(game.shop_focus/9)*9
@@ -423,7 +576,11 @@ func shop():
 		var col=(i-first)%3
 		var row=floori((i-first)/3.0)
 		var r=Rect2(83+col*375,259+row*145,360,135)
-		box(r,Color("#39584a") if game.shop_focus==i else PANEL,GOLD if game.shop_focus==i else Color("#5e7664"),12)
+		var active=game.shop_focus==i
+		box(r,Color("#456650") if active else PANEL,GOLD if active else Color("#5e7664"),12)
+		if active:
+			draw_rect(r.grow(3),Color("#ffe5a8"),false,2)
+			draw_rect(Rect2(r.position+Vector2(8,12),Vector2(5,r.size.y-24)),GOLD)
 		image(game.content.shop_icon(item),Rect2(r.position+Vector2(8,8),Vector2(124,117)))
 		paragraph(item.es,r.position+Vector2(142,16),202,20,LIGHT,2)
 		var owned=st.owned.has(item.id)
@@ -456,7 +613,7 @@ func combat():
 	if not str(b.message).is_empty() and not b.finished:centered(b.message,Rect2(350,467,580,39),21,GOLD)
 	if not b.finished and b.help:
 		centered(game.combat_tip(b.intent),Rect2(276,552,728,39),20,LIGHT)
-	if not b.finished and b.combo>1:centered("Racha ×%d · %s"%[b.combo,b.status],Rect2(400,520,480,30),19,GREEN)
+	if not b.finished and b.combo>1:centered("Golpes seguidos ×%d · %s"%[b.combo,b.status],Rect2(400,520,480,30),19,GREEN)
 	if not b.finished and b.turn==0:centered("RT   Duelo en tiempo real  /  Live fight",Rect2(350,518,580,39),21,GREEN)
 	if b.finished:
 		button(Rect2(390,625,500,70),"Intentar otra vez" if b.hp<=0 else "Continuar",true,-1,"hz_a")
@@ -513,10 +670,18 @@ func caller(who: Dictionary,r: Rect2):
 	if not ref.is_empty():
 		var bits=ref.split(":");image(game.content.sprite(bits[0],bits[1]),r);return
 	var center=r.get_center();var radius=minf(r.size.x,r.size.y)*.36
-	draw_circle(center,radius,Color(str(who.color)));draw_arc(center,radius,0,TAU,48,GOLD,3,true)
-	var initial=str(who.name).split(" ")[-1].left(1);var size=int(radius*1.1)
+	draw_circle(center,radius+8,Color("#f2cf87"));draw_circle(center,radius+4,Color("#18271f"))
+	draw_circle(center,radius,Color(str(who.color)))
+	draw_arc(center,radius,0,TAU,64,GOLD,3,true)
+	draw_arc(center,radius-10,0,TAU,64,Color(1,.9,.68,.58),1.5,true)
+	for i in range(8):
+		var a=TAU*i/8.0-PI/2
+		draw_circle(center+Vector2(cos(a),sin(a))*(radius-18),3,GOLD)
+	var initial=str(who.name).split(" ")[-1].left(1);var size=int(radius*1.0)
 	var w=head.get_string_size(initial,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
 	heading(initial,center-Vector2(w*.5,size*.5),size,LIGHT)
+	var name_size=16
+	centered(str(who.name),Rect2(center.x-radius-12,center.y+radius+15,(radius+12)*2,26),name_size,GOLD)
 
 func family_screen():
 	draw_rect(Rect2(0,0,1280,800),Color("#0b1b14dd"))
@@ -524,7 +689,10 @@ func family_screen():
 	var f=game.family
 	for i in range(f.people.size()):
 		var p=f.people[i];var r=Rect2(102,206+i*98,620,88)
-		box(r,Color("#3a5948") if game.selected==i else PANEL,GOLD if game.selected==i else Color("#617d69"),12)
+		box(r,Color("#456650") if game.selected==i else PANEL,GOLD if game.selected==i else Color("#617d69"),12)
+		if game.selected==i:
+			draw_rect(r.grow(2),Color("#ffe5a8"),false,2)
+			draw_rect(Rect2(r.position+Vector2(9,12),Vector2(5,r.size.y-24)),GOLD)
 		txt(p.name,r.position+Vector2(24,14),25,LIGHT)
 		var state=f.status(p.id)
 		txt(p.note,r.position+Vector2(24,51),18,MUTE)
@@ -543,7 +711,18 @@ func family_screen():
 	var oral=not t.is_empty() and f.FOLLOW.has(t.id)
 	var stage="Escucha y responde" if int(game.profile.d.talks.get(t.get("id",""),{}).get("clean",0))>0 else "Lee y responde"
 	centered(stage if oral else "A · Llamar",Rect2(758,634,410,34),20,GREEN if not t.is_empty() else MUTE)
-	footer([["↑↓","Elegir"],["A","Llamar","hz_a"],["X","Hablar","hz_x"],["RT","Rescate / Rescue","hz_next"],["B","Volver","hz_b"]])
+	var keys=[["↑↓","Elegir"],["A","Llamar","hz_a"],["X","Hablar","hz_x"],["RT","Rescate / Rescue","hz_next"],["B","Volver","hz_b"]]
+	# An incoming call: Rina or Tachi wants to go over a line you missed (El Director).
+	var call=game.incoming_call()
+	if not call.is_empty():
+		var r=Rect2(748,128,430,66)
+		box(r,Color("#243d31"),GREEN,12)
+		draw_rect(r.grow(2),Color("#bfe7c4"),false,2)
+		txt("Llamada entrante · %s"%str(call.get("name","")),r.position+Vector2(18,9),21,GREEN)
+		txt("RB · Contestar   ·   Incoming call",r.position+Vector2(18,39),16,LIGHT)
+		targets.append({"rect":r,"action":"hz_rb"})
+		keys.insert(2,["RB","Contestar","hz_rb"])
+	footer(keys)
 
 func restart_screen():
 	draw_rect(Rect2(0,0,1280,800),Color("#0b1b14e0"))
@@ -736,28 +915,83 @@ func expedition_screen():
 		for i in range(3):button(Rect2(838,250+i*93,371,73),options[i],game.selected==i,i)
 	footer([["D-pad","Elegir"],["A","Confirmar","hz_a"],["B / RT","Volver","hz_b"]])
 
+# Sentence practice: the line someone said, then three ways to answer it on A, B, X.
 func construct_screen():
 	var p=game.journey.puzzle
 	if p.is_empty():return
 	draw_rect(Rect2(0,0,1280,800),Color("#101e18df"))
-	panel(Rect2(52,112,1176,611),"Construye la frase","Ordena todas las fichas. X confirma. B retira la última ficha.")
+	panel(Rect2(52,112,1176,611),"Elige la frase","Escucha, lee y elige lo que dirías.   ·   Pick what you would say.")
 	var q=p.q.construct
-	box(Rect2(80,204,1120,110),PANEL,Color("#80937f"),12)
-	paragraph(q.en,Vector2(101,222),1080,26,LIGHT,2)
-	if p.help:paragraph(q.sentence,Vector2(103,280),1070,18,GOLD,1)
-	else:txt("Significado · "+game.profile.memory.label(p.q.concept)+" / "+game.profile.memory.meaning(p.q.concept) if game.profile.d.english else "Forma la frase en español.",Vector2(103,279),17,MUTE)
-	box(Rect2(80,331,1120,113),DEEP,GOLD,12)
-	var formed=" ".join(p.used.map(func(i):return p.tiles[i]))
-	if formed.is_empty():txt("Tu frase aparecerá aquí",Vector2(105,364),23,MUTE)
-	else:paragraph(formed,Vector2(105,350),1063,27,LIGHT,3)
-	for i in range(p.tiles.size()):
-		var rr=Rect2(80+(i%2)*566,464+floori(i/2.0)*66,554,58)
-		if i in p.used:
-			box(rr,Color("#16261e"),Color("#486252"),9)
-			paragraph(p.tiles[i]+"  ✓",rr.position+Vector2(22,18),510,21,MUTE,1)
-		else:button(rr,p.tiles[i],game.selected==i,i)
-	var filled=p.used.size()==p.tiles.size()
-	var br=Rect2(834,666,366,40)
-	box(br,GOLD if filled else Color("#475e50"),Color.TRANSPARENT,8)
-	centered("X · Confirmar" if filled else "%d / %d fichas"%[p.used.size(),p.tiles.size()],br,20,Color("#10251a") if filled else MUTE)
-	footer([["D-pad","Mover"],["A","Añadir","hz_a"],["B","Quitar / salir","hz_b"],["X","Confirmar","hz_x"],["Y","Pista","hz_y"]])
+	box(Rect2(80,204,1120,130),PANEL,Color("#80937f"),12)
+	paragraph(str(p.q.get("line","")),Vector2(101,220),1080,25,LIGHT,2)
+	paragraph(q.en,Vector2(103,290),1070,18,MUTE,1)
+	Pick.draw(self,p.options,Rect2(80,356,1120,140),GOLD,p.tried,22)
+	if p.help:paragraph(q.sentence,Vector2(103,520),1070,21,GOLD,1)
+	else:txt("Y   Escúchala   ·   Hear it (counts as help)",Vector2(103,520),18,MUTE)
+	if p.wrong:txt("Casi. Prueba otra tarjeta.   ·   Not quite, try another card.",Vector2(103,566),18,MUTE)
+	footer([[Pick.keys(p.options.size()),"Responder"],["Y","Pista","hz_y"],["LB","Escuchar","hz_lb"],["≡","Salir","hz_menu"]])
+func star(center: Vector2,radius: float,filled: bool):
+	var pts=PackedVector2Array()
+	for i in range(10):
+		var a=-PI/2+TAU*i/10.0
+		pts.append(center+Vector2(cos(a),sin(a))*(radius if i%2==0 else radius*.45))
+	if filled:draw_colored_polygon(pts,GOLD)
+	else:draw_colored_polygon(pts,Color("#22382f"))
+	pts.append(pts[0]);draw_polyline(pts,GOLD if filled else Color("#7d8f80"),2.0,true)
+
+# The door card of a chapter building: teacher, place, can-do, stars and the menu.
+func chapter_card():
+	var cid=game.chapter_id
+	var c=game.living.chapter_index.get(cid,{})
+	if c.is_empty():return
+	var p=game.profile.d
+	var row=game.living.chapter_row(cid)
+	var open=game.living.chapter_open(cid)
+	var teacher=game.living.chapter_teacher(cid)
+	draw_rect(Rect2(0,0,1280,800),Color("#0d1a15c4"))
+	var n=game.living.chapter_number(cid)
+	# The door card is not a quiz: its English sub-lines always show, small, under the Spanish.
+	panel(Rect2(70,116,1140,612),str(c.name),"Capítulo %d de %d"%[n,game.living.chapters.size()]+"   ·   "+str(c.get("name_en","")))
+	# Teacher card on the left, in the same frame style as phone calls.
+	var card=Rect2(96,202,300,432)
+	box(card,PANEL,Color("#68826d"),14)
+	if not teacher.person.is_empty():caller(teacher.person,Rect2(116,214,260,300))
+	else:image(game.content.portrait(teacher.cast),Rect2(116,214,260,300))
+	centered(teacher.name,Rect2(106,536,280,34),24,GOLD)
+	centered("Por videollamada desde Florida" if teacher.call else "Te enseña aquí",Rect2(106,574,280,28),17,MUTE)
+	# Right column: what you can do after this place, stars and marks.
+	var x=424.0
+	txt("PODRÁS…   ·   YOU WILL BE ABLE TO…",Vector2(x,206),16,GOLD)
+	var h=paragraph(str(c.can_do[0]) if c.can_do.size()>0 else "",Vector2(x,232),760,27,LIGHT,2)
+	if c.can_do.size()>1:h+=paragraph(str(c.can_do[1]),Vector2(x,236+h),760,17,MUTE,2)
+	var y=246+h+8
+	for i in range(3):star(Vector2(x+20+i*44,y+18),17,int(row.stars_best)>i)
+	var marks=("Entrenamiento listo" if row.train_done else "Entrenamiento pendiente")+"   ·   "+("Jefe vencido" if row.boss_won else "Jefe por vencer")
+	var marks_en=("Training done" if row.train_done else "Training to do")+"   ·   "+("Boss beaten" if row.boss_won else "Boss to beat")
+	if row.elite_won:
+		marks+="   ·   Revancha ganada";marks_en+="   ·   Rematch won"
+	txt(marks,Vector2(x+150,y-2),18,GREEN if row.boss_won else LIGHT)
+	txt(marks_en,Vector2(x+150,y+20),14,MUTE)
+	if row.ribbon:
+		var at=Vector2(x,y+48)
+		draw_colored_polygon(PackedVector2Array([at,at+Vector2(26,0),at+Vector2(26,34),at+Vector2(13,26),at+Vector2(0,34)]),GOLD)
+		txt("Cinta · "+str(c.get("ribbon",{}).get("name","")),at+Vector2(38,4),20,GOLD)
+	var menu=game.living.chapter_menu(cid)
+	var top=y+96.0
+	if not open:
+		box(Rect2(x,top-6,760,72),DEEP,Color("#a68b55"),10)
+		paragraph(game.living.chapter_lock_reason(cid),Vector2(x+18,top+6),728,20,GOLD,1)
+		paragraph(game.living.chapter_lock_reason_en(cid),Vector2(x+18,top+36),728,16,MUTE,1)
+		top+=84
+	var bh=minf(50.0,(700.0-top)/maxi(1,menu.size())-6)
+	for i in range(menu.size()):
+		var e=menu[i]
+		var label=str(e.label)
+		if not e.get("ok",true):
+			label+="   ·   "+str(e.get("reason",""))
+			# The English goes along only while the row still fits on one line.
+			var en_part="  ("+str(e.get("reason_en",""))+")"
+			if not str(e.get("reason_en","")).is_empty() and font.get_string_size(label+en_part,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x<=760-38:label+=en_part
+		button(Rect2(x,top+i*(bh+6),760,bh),label,game.selected==i,i)
+		if not e.get("ok",true):draw_rect(Rect2(x,top+i*(bh+6),760,bh),Color("#0d1a1580"))
+	footer([["↑↓","Elegir"],["A","Confirmar","hz_a"],["LB","Escuchar","hz_lb"],["B","Volver","hz_b"]])

@@ -1,11 +1,11 @@
 extends RefCounted
-# Each round has a private message from Andrés, a reply to Emily and a live catch.
+# Each round has a private message from Andrés, a picked reply to Emily and a live catch.
+# Replies are cards on A, B and X; nobody types or builds a line.
 const MOVE=["a la izquierda","al centro","a la derecha"]
 const PLACE=["a la izquierda","en el centro","a la derecha"]
 const EN=["left","center","right"]
 const X=[280,640,1000]
-const WORDS={"ve":"go","a":"to / on","la":"the","izquierda":"left","al":"to the","centro":"center","derecha":"right","ahora":"now","está":"is","estaba":"was","en":"in","el":"the","yo":"I","voy":"I go","y":"and"}
-const FRAMES=["ve a la izquierda al centro derecha voy","estaba a la izquierda en el centro derecha ahora está y","ve a la izquierda al centro derecha yo voy y"]
+const Pick=preload("res://src/pick.gd")
 const INK=Color("#0b1929f5")
 const SEA=Color("#86efd0")
 const GOLD=Color("#ffcf70")
@@ -21,8 +21,8 @@ var task=""
 var pattern=""
 var example=""
 var draft=""
-var bank=[]
-var cursor=0
+var options=[]
+var tried=[]
 var hint=false
 var repair=""
 var missed=0
@@ -82,9 +82,7 @@ func prepare():
 	radio()
 
 func radio():
-	bank=Array(FRAMES[stage].split(" "))
-	if not watching:bank.shuffle()
-	phase="radio";clock=0;cursor=0;missed=0;slow=false;draft="";repair=""
+	phase="radio";clock=0;missed=0;slow=false;draft="";repair=""
 	hero=640;emily=640
 	hint=stage==0 or (not watching and g.profile.d.english)
 	prompt=[
@@ -97,6 +95,11 @@ func radio():
 		"Estaba = was. Ahora está = now it is. For a location, use en el centro.",
 		"El tuyo = yours. El de Emily = Emily’s. Ve = go. Yo voy = I’m going."][stage]
 	example=["Ve "+MOVE[ally]+".","Estaba "+PLACE[old]+". Ahora está "+PLACE[ally]+".","Ve "+MOVE[ally]+" y yo voy "+MOVE[mine]+"."][stage]
+	# The right order and two that send someone to the wrong lantern.
+	var wrong=[["Ve "+MOVE[mine]+".","Ve "+MOVE[old]+"."],
+		["Estaba "+PLACE[ally]+". Ahora está "+PLACE[old]+".","Estaba "+PLACE[old]+". Ahora está "+PLACE[mine]+"."],
+		["Ve "+MOVE[mine]+" y yo voy "+MOVE[ally]+".","Ve "+MOVE[old]+" y yo voy "+MOVE[mine]+"."]][stage]
+	options=Pick.deal([example]+wrong,watching);tried=[]
 	g.speak(prompt)
 
 func accepts(s):
@@ -123,20 +126,28 @@ func accepts(s):
 func submit():
 	if phase=="rain":rain.submit();return
 	if phase!="radio":return
-	if g.voices.clean(draft) in ["otra vez","no entiendo","puedes repetir","mas despacio"]:
-		draft="";hint=true;g.speak(prompt);return
 	if not accepts(draft):
 		missed+=1;hint=true;g.sound("no")
 		repair=["Emily needs ve and a direction.","Start with estaba. Keep the old place first.","Give Emily an order with ve, then your own plan with yo voy."][stage]
 		if stage==2 and missed>=2:repair="Emily goes "+EN[ally]+". You go "+EN[mine]+". Use ve … y yo voy …"
 		if "derecho" in draft.to_lower():repair="Derecho is straight ahead. Derecha means right."
-		draft="";cursor=0;return
+		draft="";return
 	phase="run";repair="";clock=0;remaining=4.3-.55*stage+(.9 if stage==1 else 0.0)
 	g.sound("ok");g.speak("¡Listo! Voy "+MOVE[ally]+".")
 
+func pick(i):
+	if i<0 or i>=options.size() or i in tried:return
+	if phase=="rain":rain.pick(i);return
+	if phase!="radio":return
+	draft=options[i]
+	var before=missed
+	submit()
+	if missed>before:tried.append(i)
+
+# While a reply is open, B is the middle card; ≡ always leaves.
 func action(a):
 	if phase=="done":return
-	if a=="hz_b":
+	if a=="hz_menu" or (a=="hz_b" and phase not in ["radio","rain"]):
 		if practice:g.festival.open()
 		else:g.close_overlay()
 		return
@@ -145,11 +156,8 @@ func action(a):
 			if rain.audio:g.speak(rain.prompt)
 			else:rain.help()
 			return
-		if a=="hz_x" and rain.listening:rain.listening=false;return
+		if a=="hz_prev" and rain.listening:rain.listening=false;return
 		if a=="hz_y":rain.help();return
-		if not rain.bank_open and a=="hz_a":
-			rain.bank_open=true;rain.support();return
-		if not rain.bank_open and a not in ["hz_next","hz_x"]:return
 	if a=="hz_lb":g.speak(prompt);hint=true;return
 	if a=="hz_y":hint=true;return
 	if phase=="run":
@@ -162,39 +170,14 @@ func action(a):
 				phase="lit";clock=0;g.sound("win");g.pulse(.18,.31,.11)
 		return
 	if phase not in ["radio","rain"]:return
-	match a:
-		"hz_left":cursor=posmod(cursor-1,bank.size())
-		"hz_right":cursor=(cursor+1)%bank.size()
-		"hz_up":cursor=posmod(cursor-6,bank.size())
-		"hz_down":cursor=(cursor+6)%bank.size()
-		"hz_a":
-			if draft.length()<90:draft=(draft+" "+bank[cursor]).strip_edges()
-		"hz_x":draft=draft.rsplit(" ",true,1)[0] if " " in draft else ""
-		"hz_next":submit()
-
-func key(e):
-	if g.input_delay>0:return
-	match e.keycode:
-		KEY_ESCAPE:action("hz_b")
-		KEY_ENTER,KEY_KP_ENTER:submit()
-		KEY_BACKSPACE:draft=draft.left(maxi(0,draft.length()-1))
-		KEY_TAB:action("hz_a")
-		KEY_F1:action("hz_y")
-		KEY_F2:action("hz_lb")
-		KEY_F3:if phase=="rain":rain.listening=false
-		KEY_LEFT:action("hz_left")
-		KEY_RIGHT:action("hz_right")
-		KEY_UP:action("hz_up")
-		KEY_DOWN:action("hz_down")
-		_:
-			if e.unicode>=32 and draft.length()<90:draft+=String.chr(e.unicode)
-
+	var n=Pick.slot(a)
+	if n>=0:pick(n)
 func tick(dt,axis):
 	if paused or g.focus_paused or g.mode!="relay":return
 	if watching:
 		while step<events.size() and events[step][0]<=elapsed:
 			var a=events[step][1];step+=1;label=a
-			button={"next":"RT  Send","stop":"Stick released","a":"A  Add","x":"X  Catch","y":"Y  Help"}.get(a,("Stick " if phase=="run" else "D-pad ")+a)
+			button={"stop":"Stick released","a":"A  Elige","b":"B  Elige","x":"X  Atrapa" if phase=="run" else "X  Elige","y":"Y  Ayuda"}.get(a,"Stick "+a)
 			if a!="stop" and (phase in ["radio","rain"] or a not in ["left","right"]):action("hz_"+a)
 		elapsed+=1
 		axis=-1 if label=="left" else (1 if label=="right" else 0)
@@ -255,16 +238,12 @@ func draw(u):
 	u.image(g.content.character("hero",0,anim),Rect2(hero+4,393,82,104))
 	u.box(Rect2(58,500,1164,224),INK,SEA)
 	if phase=="radio":
-		u.centered(draft+" ▏" if draft!="" else "Reply to Emily   ·   Type or build with A",Rect2(80,506,1120,39),22,SEA)
-		for i in range(bank.size()):
-			var r=Rect2(95+i%6*182,554+int(i/6)*42,174,39)
-			u.box(r,SEA if i==cursor else u.PANEL)
-			u.centered(bank[i],r,21,INK if i==cursor else Color.WHITE)
-		u.centered(bank[cursor]+"   /   "+WORDS[bank[cursor]]+"      "+repair,Rect2(75,640,1130,34),19,GOLD)
+		u.centered("Responde a Emily   ·   Pick your reply to Emily",Rect2(80,506,1120,39),22,SEA)
+		Pick.draw(u,options,Rect2(95,548,1090,124),SEA,tried,20)
 		var model=["Ve "+MOVE[ally]+".","Estaba en el centro. Ahora está a la derecha.","Ve a la derecha y yo voy al centro."][stage]
 		if stage==1 and old==1 and ally==2:model="Estaba a la izquierda. Ahora está en el centro."
 		if stage==2 and ally==2 and mine==1:model="Ve a la izquierda y yo voy a la derecha."
-		u.centered((("Example    " if stage==0 or (missed>=2 and stage<2) else "Pattern only • different lanes    ")+(example if missed>=2 and stage<2 else model)) if hint else "A   Add    X   Undo    RT   Send    /    Enter   Send",Rect2(75,677,1130,36),20,Color.WHITE)
+		u.centered((("Example    " if stage==0 or (missed>=2 and stage<2) else "Pattern only • different lanes    ")+(example if missed>=2 and stage<2 else model)) if hint and repair=="" else (repair if repair!="" else "A B X   Elige   ·   Y   Ayuda   ·   LB   Escuchar"),Rect2(75,677,1130,36),20,GOLD if repair!="" else Color.WHITE)
 	else:
 		u.centered("¡Prendimos los dos faroles!" if phase!="run" else "Emily    ·    ¡Listo! Voy "+MOVE[ally]+".",Rect2(76,524,1128,46),26,GOLD)
 		u.centered(repair if phase=="run" and repair!="" else ("You cover "+EN[mine]+"." if hint else "¡Pilas!"),Rect2(76,580,1128,43),22,Color.WHITE)
@@ -276,5 +255,9 @@ func controls(u):
 		u.box(Rect2(300,738,680,46),INK,GOLD)
 		u.centered("WATCH   ·   "+("Complete" if phase=="done" else button)+"     /     A   "+("Resume" if paused else "Pause")+"      B   Exit",Rect2(40,738,1200,46),22,GOLD)
 	elif phase=="rain":
-		u.footer([["A","Words"],["X","Read / F3" if rain.listening else "Undo"],["RT","Send"],["Y","Help"],["LB","Repeat" if rain.audio else "Meaning"],["B","Leave"]])
-	else:u.footer([["A","Word"],["X","Undo" if phase in ["radio","rain"] else "Catch"],["RT","Send"],["Y","Help"],["LB","Repeat"],["B","Leave"]])
+		var keys=[[Pick.keys(options.size()),"Responder"]]
+		if rain.listening:keys.append(["LT","Leer","hz_prev"])
+		keys.append_array([["Y","Ayuda","hz_y"],["LB","Escuchar" if rain.audio else "Meaning","hz_lb"],["≡","Salir","hz_menu"]])
+		u.footer(keys)
+	elif phase=="radio":u.footer([[Pick.keys(options.size()),"Responder"],["Y","Ayuda","hz_y"],["LB","Escuchar","hz_lb"],["≡","Salir","hz_menu"]])
+	else:u.footer([["X","Atrapa","hz_x"],["Y","Ayuda","hz_y"],["LB","Escuchar","hz_lb"],["B","Salir","hz_b"]])

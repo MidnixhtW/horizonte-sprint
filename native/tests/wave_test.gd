@@ -87,5 +87,22 @@ func run(t):
 		t.pad(JOY_BUTTON_X)
 		e.tick(1.0/60,0)
 	t.check(e.state=="lost" and not e.cleared(0) and g.profile.d.written==0,"blind throwing cannot unlock shortcut or writing credit")
+	# In the chapter loop the dens are retired: LT on the La Sombra board still opens the wave.
+	var legacy=g.storm.legacy
+	g.storm.legacy=false
+	g.close_overlay()
+	t.check(g.storm.retired(),"the chapter loop retires the dens")
+	if g.storm.retired():
+		t.check(not e.available(0),"den stays retired in the chapter loop")
+		g.chase.open()
+		t.check(g.mode=="chase" and g.chase.phase=="pick","board open")
+		g.chase.action("hz_prev")
+		t.check(g.mode=="echo" and e.index==0 and e.from_board and e.state=="intro" and e.route==-1,"LT on the board opens the Salt Goose wave")
+		e.begin()
+		t.check(e.state=="wind" and ("izquierda" in e.warning() or "derecha" in e.warning()),"board wave uses the voiced warning")
+		e.leave()
+		t.check(g.mode=="chase" and not e.from_board,"leaving the wave returns to the board")
+		g.chase.leave()
+	g.storm.legacy=legacy
 	e.avoid=-1;e.rng.state=seed_state
 	g.profile.d=original;g.pos=old_pos;g.close_overlay()

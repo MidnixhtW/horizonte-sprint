@@ -5,7 +5,9 @@ func run(t):
 	var old=g.profile.d;var pos=g.pos
 	t.check(g.profile.normalise({"hunts":[true,1,1.0,1.5,{},7,-1,6]}).hunts==[1,6],"hunt recovery")
 	g.profile.d=g.profile.fresh();g.pos=Vector2(17,21);g.room_id="";g.job={}
-	g.mode="title";g.selected=0;t.pad(JOY_BUTTON_A);t.pad(JOY_BUTTON_B)
+	g.mode="title";g.selected=0;t.pad(JOY_BUTTON_A)
+	t.check(g.mode=="world","title A goes straight to the barrio")
+	t.pad(JOY_BUTTON_B);t.check(g.mode=="world","B in the open barrio opens no menu")
 	t.check(h.spots.is_empty(),"story takes priority over optional hunt")
 	t.pad(JOY_BUTTON_RIGHT_STICK)
 	if not t.check(h.spots.size()==2 and h.level==0,"start optional hunt"):return

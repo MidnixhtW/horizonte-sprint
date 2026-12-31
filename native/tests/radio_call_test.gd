@@ -64,7 +64,8 @@ func run(t):
 			t.check(c.gap==gap and c.charge==1+int(independent),"one reward for independent choice only")
 			if who!="marsh":
 				var restored=g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d)))
-				t.check(restored.chase.runs["0"].step==(3 if independent else 1),"review interval updates once across reload")
+				# A miss or a helped answer keeps the step it earned (misses cost nothing) and the line comes back sooner.
+				t.check(restored.chase.runs["0"].step==(3 if independent else 2),"review interval updates once across reload")
 			t.check(c.question("0",b.which).replies==original and g.profile.d.air.calls.is_empty() and g.profile.d.written==0,"no mutation or production credit")
 	c.today=clock
 	c.phase="pick"

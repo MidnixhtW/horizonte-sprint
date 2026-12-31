@@ -84,41 +84,48 @@ func trigger(axis:int):
 	var e=InputEventJoypadMotion.new();e.axis=axis;e.axis_value=0.0;e.device=0
 	g._input(e);e.axis_value=1.0;g._input(e);e.axis_value=0;g._input(e)
 
-func build_pad():
-	var tiles=g.journey.puzzle.q.construct.tiles.duplicate()
-	for tile in tiles:
-		var target=g.journey.puzzle.tiles.find(tile)
-		while g.selected!=target:pad(JOY_BUTTON_DPAD_RIGHT)
-		pad(JOY_BUTTON_A)
-	pad(JOY_BUTTON_X)
+# Sentence practice: press the face button of the card that holds the line.
+func answer_pad():
+	var p=g.journey.puzzle
+	pad([JOY_BUTTON_A,JOY_BUTTON_B,JOY_BUTTON_X][p.options.find(p.q.construct.sentence)])
 
 func run(game):
 	g=game
+	# The native campaign below and the old-system tests run the retired lantern trail on purpose.
+	g.storm.legacy=true
 	print("TEST: native campaign")
 	await g.get_tree().process_frame
 	check(g.profile.d.chapter==0,"fresh chapter")
 	check(reach("npc","boone",g.npc_position("boone")),"opening NPC reachable")
 	g.interact()
 	if not check(g.mode=="dialog","opening dialogue"):g.get_tree().quit(1);return
-	pad(JOY_BUTTON_B);check(g.profile.d.chapter==0,"closing invitation cannot advance")
-	g.talk("boone");g.choose_dialog(2)
-	check(g.mode=="farol","first invitation starts the guided run")
-	pad(JOY_BUTTON_B)
-	check(g.profile.d.storm and g.profile.d.trail_id==2,"third trail selection")
+	pad(JOY_BUTTON_B);check(g.profile.d.chapter==0 and not g.profile.d.storm,"closing the opening changes nothing")
+	# One story, one objective: Emily's opening points at chapter 1, no lantern trail.
+	g.talk("boone")
+	var first_scene=g.living.chapters[0].brief.filter(func(b):return b.kind=="scene" and b.who=="emily")[0]
+	check(g.mode=="dialog" and g.dialog.get("opening",false) and g.dialog.line==str(first_scene.es),"Emily's opening is chapter 1's own scene line")
+	g.choose_dialog(1)
+	check(g.mode=="world" and not g.profile.d.storm and g.profile.d.chapter==0 and g.route_on,"the opening starts no lantern trail and turns the route on")
+	g.orders.refresh()
+	check(g.objective()==str(g.orders.cached_moves[0].es) and g.objective_en()==str(g.orders.cached_moves[0].en),"HUD objective is the board's Sigue move")
+	check(g.orders.cached_moves[0].id=="c01" and g.target_location()==g.living.chapter_door("c01"),"the marker is chapter 1's door")
 	# Recreate a pre-storm save without new fields to exercise both legacy shifts.
 	var legacy=g.profile.d.duplicate(true)
-	legacy.erase("storm");legacy.erase("trail_id")
+	legacy.erase("storm");legacy.erase("trail_id");legacy.chapter=1
 	g.profile.d=g.profile.normalise(legacy)
 	check(not g.profile.d.storm and g.profile.d.chapter==1,"old chapter 1 resumes")
 	npc("marsh",0);job_orders()
 	check(g.profile.d.chapter==2,"chapter 2")
 	npc("vet",0);check(g.profile.d.chapter==3,"chapter 3")
-	if check(reach("lantern","story",Vector2(g.lantern_pos)),"lost lantern reachable"):g.interact()
+	# The old lost-lantern pickup is retired; an old save steps on as the story did.
+	check(not reach("lantern","story",Vector2(g.lantern_pos)),"the old lost lantern is gone from the map")
+	check(g.target_location()==g.living.board_target() and g.target_location()!=Vector2(g.lantern_pos),"chapter 3's marker is the board's move, not the lantern")
+	g.progress()
 	check(g.profile.d.chapter==4,"chapter 4")
 	npc("vega",0);job_orders()
 	check(g.profile.d.chapter==5,"chapter 5")
 	for id in ["rivera","bell"]:npc(id,1)
-	check(g.profile.d.chapter==5 and g.objective()=="Llama a Baye" and g.target_location().x==-999,"last witness is a phone call")
+	check(g.profile.d.chapter==5 and g.family.only_call_left() and g.objective()==g.living.board_objective() and g.target_location()==g.living.board_target(),"last witness is a phone call; the objective stays the board's move")
 	check(not g.npcs.any(func(n):return n.id in ["okafor","lee","torres"]),"family never on the map")
 	pad(JOY_BUTTON_Y);check(g.mode=="journal" and g.selected==10,"journal points at the call")
 	pad(JOY_BUTTON_A);check(g.mode=="family" and g.family.people[g.selected].id=="baye","family screen points at Baye")
@@ -317,16 +324,21 @@ func run(game):
 		var opts=g.living.options(c)
 		check(opts.size()==3 and opts.count(c.line)==1 and opts[0]!=opts[1] and opts[1]!=opts[2] and opts[0]!=opts[2],"plausible unique options "+c.id)
 	var id=g.living.cards[0].id
-	g.profile.d.learn.erase(id)
+	# One memory (FSRS) on a fake clock: real local days, not game days, space the review.
+	var mm=g.profile.memory;var t0=int(Time.get_unix_time_from_system());mm.now_override=t0
+	g.profile.d.learn.erase(id);g.profile.d.memory.concepts.erase(mm.card_id(id))
+	mm.expose_id(g.profile.d,mm.card_id(id),"review",t0-1300)
 	g.living.review_record(id,true,false)
-	check(g.profile.d.learn[id].stage==1 and g.profile.d.learn[id].due_day==g.profile.d.day+1,"initial recall schedules next day")
+	check(mm.row(g.profile.d,id).stage==1 and not mm.due(g.profile.d,id),"initial recall is not due again today")
 	g.living.review_record(id,true,false)
-	check(g.profile.d.learn[id].stage==1,"same session cannot grind mastery")
-	g.profile.d.day+=1
+	check(mm.row(g.profile.d,id).stage==1 and mm.row(g.profile.d,id).good_days==1,"same session cannot grind mastery")
+	g.profile.d.day+=1;mm.now_override=t0+86400
 	g.living.review_record(id,true,false)
-	check(g.profile.d.learn[id].stage==2,"due independent recall advances")
+	check(mm.row(g.profile.d,id).stage==2,"next-day independent recall advances")
+	var earned=int(mm.row(g.profile.d,id).stage)
 	g.living.review_record(id,false,false)
-	check(g.profile.d.learn[id].stage==0 and g.profile.d.learn[id].lapses==1,"missed phrase becomes due")
+	check(mm.row(g.profile.d,id).stage==earned and mm.row(g.profile.d,id).lapses==1 and not mm.row(g.profile.d,id).wound.is_empty(),"missed phrase keeps its stage and comes back")
+	mm.now_override=t0+86400+1300
 	var queue=g.living.review_queue()
 	check(queue.size()==5 and queue[0].id==id,"weak phrase prioritized")
 	check(AudioStreamMP3.load_from_file("res://assets/audio/rain_ambient.mp3")!=null,"generated rain decodes")
@@ -344,7 +356,8 @@ func run(game):
 	check(pf.save(),"expanded profile save")
 	var original=pf.d.duplicate(true);pf.d=pf.fresh();pf.load_profile()
 	check(pf.d.completed.size()==original.completed.size() and pf.d.bosses.size()==original.bosses.size() and pf.d.skills==original.skills,"expanded progress persistence")
-	check(pf.d.learn[id].stage==0 and pf.d.learn[id].lapses==1,"spaced repetition persistence")
+	check(pf.memory.row(pf.d,id).stage==earned and pf.memory.row(pf.d,id).lapses==1 and not pf.memory.row(pf.d,id).wound.is_empty(),"spaced repetition persistence")
+	mm.now_override=-1
 	for file in [pf.save_path,pf.save_path+".bak",pf.save_path+".tmp"]:
 		if FileAccess.file_exists(file):DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
 
@@ -353,6 +366,7 @@ func run(game):
 	g.profile.d=g.profile.fresh()
 	var d=g.profile.d
 	var now=int(Time.get_unix_time_from_system())
+	model.now_override=now
 	model.cache_epoch=""
 	check(model.stats(d).total==205,"shared concepts indexed")
 	check(model.blend(d,"A coffee without sugar and two breads.")=="A coffee without sugar and two breads.","new learner sees English scaffolding")
@@ -366,7 +380,8 @@ func run(game):
 	model.record(d,"order_unsweet","cafe",model.begin(d),true,true,now)
 	check(model.row(d,"without").stage==0 and model.row(d,"without").assisted==1,"English hint cannot award acquisition")
 	model.record(d,"ambient_d000","dialogue",model.begin(d),true,false,now)
-	check(model.due(d,"without",now),"two other learning events make error due")
+	check(model.due(d,"without",now+1300),"a missed line comes back later today")
+	model.now_override=now+1300
 	var chosen=model.rank(d,["order_unsweet","order_one","ambient_d000"])
 	check(model.concept(chosen[0])=="without","weak concept prioritized")
 	d.chapter=2
@@ -384,7 +399,7 @@ func run(game):
 	if not g.job.is_empty():
 		for ingredient in g.current_order().items:obj("pick:"+ingredient)
 		obj("deliver")
-	d.day+=1
+	d.day+=1;model.now_override=now+86400+1300
 	var adaptive=g.living.adaptive_dialogue("marsh")
 	check(not adaptive.is_empty() and adaptive.concept=="without","cafe error resurfaces in relevant NPC conversation")
 	g.living.greet("marsh")
@@ -401,6 +416,7 @@ func run(game):
 	check(model.blend(d,"without sugar")=="without sugar" and model.ui(d,"map")=="Mapa","optional immersion toggle")
 	d.immersion=true
 	check(model.row(d,"without").contexts.has("cafe") and model.row(d,"without").contexts.has("dialogue"),"independent context evidence retained")
+	model.now_override=-1
 
 	# Every NPC can select a role-specific prompt and the resulting screen
 	# is a real graded conversation, not just a data row.
@@ -471,6 +487,7 @@ func run(game):
 	pf=load("res://src/profile.gd").new(g.content,true);pf.tests=false
 	pf.save_path="user://memory_test_%d.json"%Time.get_ticks_msec()
 	var ticket=pf.memory.begin(pf.d)
+	pf.memory.expose_id(pf.d,"without","cafe",now-1300)
 	pf.memory.record(pf.d,"order_unsweet","cafe",ticket,true,false,now)
 	pf.d.errands["daily_mural"]=pf.d.day
 	check(pf.save(),"shared memory saved")
@@ -481,53 +498,50 @@ func run(game):
 	for file in [pf.save_path,pf.save_path+".bak",pf.save_path+".tmp"]:
 		if FileAccess.file_exists(file):DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
 
-	print("TEST: 117 authored construction prompts and controller-only sentence assembly")
+	print("TEST: 117 authored sentence prompts answered by picking a card")
 	if not g.room_id.is_empty():g.leave_room()
 	g.profile.d=g.profile.fresh();g.profile.d.chapter=9;g.mode="world"
-	check(g.journey.by_concept.size()==117,"117 construction concepts")
+	check(g.journey.by_concept.size()==117,"117 sentence concepts")
 	for q in g.journey.by_concept.values():
-		check(q.construct.tiles.size()>=2 and q.construct.tiles.size()<=6 and " ".join(q.construct.tiles)==q.choices[0] and model.concept("construct_"+q.id)==q.concept,"coherent construction data "+q.id)
-		for tile in q.construct.tiles:
-			check(g.ui.font.get_string_size(tile,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x<=510,"tile fits deck "+q.id+" "+tile)
+		check(q.choices.size()==3 and q.construct.sentence==q.choices[0] and not q.construct.has("tiles") and model.concept("construct_"+q.id)==q.concept,"coherent sentence data "+q.id)
+		for c in q.choices:
+			check(g.ui.font.get_string_size(c,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x<=960,"card fits three lines "+q.id+" "+c)
 		g.journey.start_puzzle(q,"review",Callable())
-		check(g.journey.puzzle.tiles!=q.construct.tiles,"unsolved tile shuffle "+q.id)
-		g.journey.puzzle.used=q.construct.tiles.map(func(t):return g.journey.puzzle.tiles.find(t))
-		g.journey.submit()
+		check(g.journey.puzzle.options.size()==3 and q.construct.sentence in g.journey.puzzle.options,"three cards hold the line "+q.id)
+		g.journey.pick(g.journey.puzzle.options.find(q.construct.sentence))
 		check(g.mode=="world","sentence accepted "+q.id)
-	check(model.stats(g.profile.d).acquired==117,"all authored sentence responses independently recorded")
+	check(model.stats(g.profile.d).encountered==117 and model.stats(g.profile.d).cold==0,"all authored sentence responses recorded once; first sight is not yet from memory")
 	g.profile.d=g.profile.fresh();g.profile.d.chapter=2
 	var phrase=g.journey.by_concept["v4_key"]
 	g.journey.start_puzzle(phrase,"dialogue",Callable())
 	await g.get_tree().process_frame
-	pad(JOY_BUTTON_A);check(g.journey.puzzle.used.size()==1,"A selects tile")
-	pad(JOY_BUTTON_B);check(g.journey.puzzle.used.is_empty(),"B undoes tile")
-	pad(JOY_BUTTON_X);check(g.mode=="construct" and model.row(g.profile.d,"v4_key").attempts==0,"incomplete submission not graded")
-	# Reverse order is invalid; the retry uses the same ticket and cannot inflate recall.
-	for tile in phrase.construct.tiles.duplicate():
-		var k=phrase.construct.tiles.find(tile)
-		var target=g.journey.puzzle.tiles.find(phrase.construct.tiles[-1-k])
-		while g.selected!=target:pad(JOY_BUTTON_DPAD_RIGHT)
-		pad(JOY_BUTTON_A)
-	pad(JOY_BUTTON_X)
-	check(g.mode=="construct" and g.journey.puzzle.wrong and model.row(g.profile.d,"v4_key").lapses==1,"incorrect sequence is graded once")
-	while not g.journey.puzzle.used.is_empty():pad(JOY_BUTTON_B)
-	pad(JOY_BUTTON_Y);check(g.journey.puzzle.help,"controller English/Spanish reference")
-	build_pad()
+	var faces=[JOY_BUTTON_A,JOY_BUTTON_B,JOY_BUTTON_X]
+	var wrong_card=0 if g.journey.puzzle.options[0]!=phrase.construct.sentence else 1
+	pad(JOY_BUTTON_DPAD_RIGHT);check(g.mode=="construct" and model.row(g.profile.d,"v4_key").attempts==0,"moving is not an answer")
+	# A wrong card is graded once on this ticket; it dims, and the retry cannot inflate recall.
+	pad(faces[wrong_card])
+	check(g.mode=="construct" and g.journey.puzzle.wrong and wrong_card in g.journey.puzzle.tried and model.row(g.profile.d,"v4_key").lapses==1,"wrong card is graded once")
+	pad(faces[wrong_card]);check(model.row(g.profile.d,"v4_key").attempts==1,"a dimmed card cannot be graded again")
+	check(int(model.row(g.profile.d,"v4_key").stage)==0 and g.profile.d.cash==g.profile.fresh().cash,"a miss costs no progress and no pesos")
+	pad(JOY_BUTTON_Y);check(g.journey.puzzle.help and g.last_voice==phrase.construct.sentence,"Y plays the line as help")
+	answer_pad()
 	check(g.mode=="world" and model.row(g.profile.d,"v4_key").cold==0 and model.row(g.profile.d,"v4_key").attempts==1,"hint and retry are not independent recall")
 	g.profile.d=g.profile.fresh();g.profile.d.chapter=2
 	pad(JOY_BUTTON_Y)
 	for i in range(9):pad(JOY_BUTTON_DPAD_DOWN)
 	pad(JOY_BUTTON_A);check(g.mode=="construct","new sentence practice from journal only by controller")
-	pad(JOY_BUTTON_B);check(g.mode=="world","exit empty puzzle using B")
-	# A due concept seen in dialogue returns as productive word ordering.
+	pad(JOY_BUTTON_START);check(g.mode=="world","leave sentence practice with the menu button")
+	# A due concept seen in dialogue returns as a sentence pick.
 	g.profile.d=g.profile.fresh();g.profile.d.chapter=2
-	model.record(g.profile.d,"ambient_v4_key","dialogue",model.begin(g.profile.d),true,false)
-	g.profile.d.day+=1
+	var t1=int(Time.get_unix_time_from_system())
+	model.expose_id(g.profile.d,"v4_key","dialogue",t1-1300)
+	model.record(g.profile.d,"ambient_v4_key","dialogue",model.begin(g.profile.d),true,false,t1)
+	g.profile.d.day+=1;model.now_override=t1+7*86400
 	g.living.greet("boone")
-	check(g.mode=="construct" and g.journey.puzzle.q.concept=="v4_key","NPC adapts from recognition to sentence construction")
-	if g.mode=="construct":build_pad()
-	check(model.row(g.profile.d,"v4_key").stage==2 and model.row(g.profile.d,"v4_key").variants.size()==2,"NPC productive variant spaced promotion")
-
+	check(g.mode=="construct" and g.journey.puzzle.q.concept=="v4_key","NPC adapts from recognition to the sentence pick")
+	if g.mode=="construct":answer_pad()
+	check(model.row(g.profile.d,"v4_key").stage>=2 and model.row(g.profile.d,"v4_key").variants.size()==2,"NPC productive variant spaced promotion")
+	model.now_override=-1
 	print("TEST: four physical expeditions, twelve landmarks, save and repeat protections")
 	g.profile.d=g.profile.fresh();g.profile.d.chapter=0;g.mode="world"
 	check(not g.journey.start("costa"),"coastal route chapter gate")
@@ -679,6 +693,9 @@ func run(game):
 	g.close_overlay()
 	print("TEST: paired orders, RT, speech fallback, retries, save and tips")
 	await load("res://tests/double_order_test.gd").new().run(self)
+	# The old lantern trail, its echo dens and El Blindado are retired while the chapter loop is
+	# on (src/storm.gd retired). Their own tests switch them back on; story_test checks they stay off.
+	g.storm.legacy=true
 	print("TEST: plaza pursuit, parry, rooftop shortcuts and save safety")
 	await load("res://tests/plaza_test.gd").new().run(self)
 	print("TEST: live fights, perk combinations and peaceful settlement")
@@ -692,9 +709,14 @@ func run(game):
 	await load("res://tests/radio_test.gd").new().run(self)
 	print("TEST: new campaign, both rooftop routes and guardian decisions")
 	await load("res://tests/storm_test.gd").new().run(self)
+	print("TEST: one story, one objective, drawn grammar cards and the fresh example")
+	g.storm.legacy=false
+	load("res://tests/story_test.gd").new().run(self)
+	g.storm.legacy=true
 	print("TEST: city rumors, adaptive combat, weapons and returning rival")
 	await load("res://tests/city_test.gd").new().run(self)
-	print("TEST: La Sombra chase, thirty streets, eight family nights and real-day returns")
+	print("TEST: La Sombra chase, thirty streets, thirty eight family nights, a boss and real-day returns")
+	print("TEST: tú and usted street calls, and the Relevo rehearsal with Emily")
 	load("res://tests/radio_call_test.gd").new().run(self)
 	load("res://tests/order_test.gd").new().run(self)
 	load("res://tests/chase_test.gd").new().run(self)
@@ -707,6 +729,310 @@ func run(game):
 	load("res://tests/field_test.gd").new().run(self)
 	print("TEST: Brisa live routes, greeting register and ungraded speech")
 	load("res://tests/brisa_test.gd").new().run(self)
+	g.storm.legacy=false
+	print("TEST: rules guard, no typing, no word tiles, no level claims, Costeño Spanish only")
+	load("res://tests/rules_guard_test.gd").new().run(self)
+	print("TEST: one memory, FSRS-4.5, wounds, lock-in and version 4 migration")
+	load("res://tests/memory_fsrs_test.gd").new().run(self)
+	print("TEST: Órdenes de hoy, La escalera v3, the Clinic deck, coins, ceremony and the boss offer")
+	load("res://tests/orders_test.gd").new().run(self)
+	print("TEST: El Director lessons and Ritmo pacing")
+	load("res://tests/director_test.gd").new().run(self)
+	print("TEST: chapter training and boss fights: intents, counters, shield, rhythm stars, phases, finale")
+	load("res://tests/training_test.gd").new().run(self)
+	print("TEST: hub wiring: orders, Clinic, ceremony, Director markers and calls, Ritmo in the fight")
+	hub_wiring()
+	print("TEST: chapter shell, fourteen buildings, gating, unlocks and La Sombra bosses")
+	await chapter_shell()
+	print("TEST: the ending after the La Torre boss, the dinner, the credits and the post-game barrio")
+	load("res://tests/ending_test.gd").new().run(self)
+	print("TEST: chapters.json content, register and family rules")
+	var chapter_fails=load("res://tests/chapters_check.gd").new().run(g)
+	for cf in chapter_fails:print("  "+str(cf))
+	check(chapter_fails.is_empty(),"chapters.json passes the content check (%d problems)"%chapter_fails.size())
 	failures+=load("res://tests/audit.gd").new().run(g)
 	print("RESULT: %d checks; %d failures"%[checks,failures])
 	g.get_tree().quit(0 if failures==0 else 1)
+
+func press(a:String):
+	g.input_delay=0;g.handle(a)
+
+# The orders hub, Clinic, ceremony, El Director and Ritmo as the game wires them.
+func hub_wiring():
+	var saved=g.profile.d.duplicate(true);var saved_pos=g.pos
+	if not g.room_id.is_empty():g.leave_room()
+	g.close_overlay();g.chapter_chase={}
+	g.profile.d=g.profile.fresh();g.pos=Vector2(17,21)
+	if not check(g.orders!=null and g.director!=null and g.ritmo!=null,"game owns orders, director and ritmo"):return
+	check(g.profile.escalera!=null,"profile feeds the ladder")
+	check(g.profile.d.get("director") is Dictionary,"a fresh save keeps the director's day state")
+	check(g.profile.normalise(g.profile.d).has("director"),"the director's state survives a reload")
+	check("director" in g.profile.memory.AREAS,"lesson answers keep their own context")
+	# Entry points: journal row, journal LT, the HUD chip / O key.
+	g.open_journal();g.selected=11;press("hz_a")
+	check(g.mode=="orders" and g.orders.active and g.orders.phase=="hub","journal row 12 opens Órdenes de hoy")
+	press("hz_b");check(g.mode=="world" and not g.orders.active,"B on the hub goes back to the barrio")
+	g.open_journal();press("hz_prev");check(g.mode=="orders","journal LT opens the hub")
+	press("hz_b");press("hz_orders");check(g.mode=="orders","the HUD chip (O) opens the hub")
+	# Y: La Sombra's board inside the hub, and its B comes back here.
+	press("hz_y");check(g.mode=="chase" and g.chase.from_orders,"hub Y opens the La Sombra board")
+	press("hz_b");check(g.mode=="orders" and g.orders.active,"board B returns to the hub")
+	# Go on the next chapter: you land at its door with the chapter card open.
+	var at=-1
+	for i in range(g.orders.cached_moves.size()):
+		if at<0 and g.orders.cached_moves[i].kind=="chapter":at=i
+	if check(at>=0,"the hub offers the next chapter"):
+		var m=g.orders.cached_moves[at];g.orders.at=at;press("hz_a")
+		check(g.mode=="chapter" and g.chapter_id==str(m.id),"Go opens that chapter's card")
+		var door=g.living.chapter_door(str(m.id))
+		check(g.room_id==str(m.building) or g.pos.distance_to(door)<1.7,"Go travels to the chapter building")
+		var entry=g.living.chapter_menu(str(m.id))[g.selected]
+		check(str(entry.id)==("boss" if m.deck=="boss" else "brief"),"Go points at the right card row")
+		g.close_overlay()
+		if not g.room_id.is_empty():g.leave_room()
+	# Clinic: hub X, Dra. Valencia's heal, the clinic building's card, a finished treatment.
+	g.profile.d.hp=3;g.orders.open();press("hz_x")
+	check(g.mode=="orders" and g.orders.phase=="clinic" and g.profile.d.hp==g.max_health(),"hub X opens the Clinic and heals")
+	press("hz_b");press("hz_b")
+	g.profile.d.hp=3;g.talk("hayes");g.choose_dialog(0)
+	check(g.mode=="orders" and g.orders.phase=="clinic" and g.profile.d.hp==g.max_health(),"Dra. Valencia's care opens the Clinic")
+	g.orders.close()
+	var clinic_cid=""
+	for c in g.living.chapters:
+		if c.building=="clinic":clinic_cid=c.id
+	if check(not clinic_cid.is_empty(),"a chapter lives in the Clinic building"):
+		check("clinic" in menu_ids(clinic_cid),"the Clinic building's card offers the Clinic")
+		g.open_chapter(clinic_cid);g.chapter_choose({"id":"clinic","ok":true})
+		check(g.mode=="orders" and g.orders.phase=="clinic","the card's Clinic row opens the Clinic screen")
+		g.orders.close()
+	g._on_training_finished({"clinic":true,"won":true})
+	check(g.mode=="orders" and g.orders.phase=="clinic","a finished treatment goes back to the Clinic")
+	g.orders.close()
+	check(g.mode=="world","closing the hub leaves no overlay")
+	# A rank-up shows its ceremony once the player is back in the barrio.
+	var Esc=preload("res://src/escalera.gd")
+	var cash=int(g.profile.d.cash)
+	Esc.state(g.profile.d).best=1
+	g.mode="world";g._process(.016)
+	check(g.mode=="orders" and g.orders.phase=="ceremony","a rank-up opens its ceremony")
+	press("hz_a");check(not g.orders.ceremony_due() and int(g.profile.d.cash)==cash+50,"the ceremony pays once and is acknowledged")
+	press("hz_b");g.mode="world";g._process(.016)
+	check(g.mode=="world","no second ceremony for the same rank")
+	# El Director: a marked neighbour teaches; Rina's lesson rings on the family phone.
+	g.director.load_data()
+	var item=""
+	for k in g.director.order:
+		if item.is_empty() and str(g.director.items[k].cid)=="c01":item=str(k)
+	if check(not item.is_empty(),"the director knows chapter 1's lines"):
+		var vet=g.npcs.filter(func(n):return n.id=="vet")
+		g.director.offers["vet"]={"item":item,"cid":"c01","since":0}
+		check(g.director.markers().any(func(x):return x.npc_id=="vet") and not vet.is_empty(),"the marked neighbour gets a green i")
+		g.close_overlay();g.talk("vet")
+		check(g.mode=="director" and g.director.active,"talking to a marked neighbour runs the lesson")
+		press("hz_menu");check(g.mode=="world" and not g.director.has_lesson("vet"),"leaving the lesson uses it up")
+		g.director.offers["call:rina"]={"item":item,"cid":"c01","since":0}
+		check(not g.incoming_call().is_empty(),"Rina's lesson shows as an incoming call")
+		g.family.open();press("hz_rb")
+		check(g.mode=="director" and g.director.lesson.get("call",false)==true,"RB on the family phone answers the call")
+		press("hz_menu");check(g.mode=="world" and g.incoming_call().is_empty(),"the call is answered once")
+	g.director.offers.clear()
+	# Ritmo sees the real fight: the prompt clock and each answer.
+	g.ritmo.reset();var before=int(g.ritmo.answers)
+	g.start_training("c01","train")
+	if check(g.mode=="training" and g.training.phase=="ask","chapter 1 training opens"):
+		var it=g.training.item()
+		check(g.ritmo.shown_id==str(it.id),"Ritmo starts the clock on the shown prompt")
+		var slot=-1
+		for s in range(g.training.order.size()):
+			if slot<0 and it.choices[int(g.training.order[s])].get("ok",false)==true:slot=s
+		g.training.answer(slot)
+		check(int(g.ritmo.answers)==before+1 and g.ritmo.last_id==str(it.id),"Ritmo counts the answer")
+		g.training.leave()
+	g.training.active=false;g.close_overlay();g.ritmo.reset()
+	g.profile.d=saved;g.pos=saved_pos;g.close_overlay()
+
+func menu_ids(cid:String)->Array:
+	return g.living.chapter_menu(cid).map(func(e):return str(e.id))
+
+func pick(cid:String,id:String):
+	g.selected=menu_ids(cid).find(id);press("hz_a")
+
+func won_rows(count:int):
+	for i in range(count):
+		g.profile.d.chapters[g.living.chapters[i].id]={"stars_best":3,"train_done":true,"boss_won":true,"elite_won":false,"ribbon":true}
+
+func chapter_shell():
+	var saved=g.profile.d.duplicate(true);var saved_pos=g.pos
+	if not g.room_id.is_empty():g.leave_room()
+	g.close_overlay();g.chapter_chase={}
+	var real=g.training
+	var stub=load("res://tests/training_stub.gd").new(g)
+	g.setup_training(stub)
+	g.profile.d=g.profile.fresh();g.pos=Vector2(17,21)
+	var L=g.living
+	check(L.chapters.size()==14,"fourteen chapters loaded")
+	for c in L.chapters:
+		var b=L.chapter_building(c.id)
+		if not check(not b.is_empty(),"chapter building on the map "+c.id):continue
+		check(str(b.n)==str(c.name),"map plate uses the Spanish chapter name "+c.id)
+		check(c.building=="spire" or g.content.rooms.has(c.building),"chapter room exists "+c.id)
+		if g.content.rooms.has(c.building):
+			check(g.content.rooms[c.building].objects.any(func(o):return o.get("action","")=="chapter"),"lesson sign inside "+c.id)
+			check(str(g.content.rooms[c.building].title)==str(c.name),"room title is the chapter name "+c.id)
+		var t=L.chapter_teacher(c.id)
+		check(not str(t.name).is_empty(),"teacher named "+c.id)
+		check(not t.person.is_empty() or g.content.portrait(t.cast)!=null,"teacher portrait or phone card "+c.id)
+		if t.id in ["rina","tachi"]:check(t.call,"Florida teacher only by video call "+c.id)
+	for room in ["huerto_casa","forest_cabin","coast_hut"]:
+		check(not g.content.rooms[room].objects.any(func(o):return o.get("action","")=="chapter"),"side copy has no lesson "+room)
+	check(not g.npcs.any(func(n):return n.id in ["okafor","lee","torres","rina","tachi","fredo","tari"]),"family still never on the map")
+	# Walk to every chapter door with real steps: first everything but c01 is closed, then all open.
+	for pass_no in range(2):
+		for c in L.chapters:
+			var b=L.chapter_building(c.id)
+			if not check(reach("enter",b.id,Vector2(b.dx,b.dy)),"reach chapter door "+c.id):continue
+			check(str(g.nearest().name).contains(str(c.name)),"door prompt names the chapter "+c.id)
+			g.interact()
+			if not check(g.mode=="chapter" and g.chapter_id==c.id,"door opens the chapter card "+c.id):
+				g.close_overlay();continue
+			var open=L.chapter_open(c.id)
+			check(open==(pass_no==1 or c.id=="c01"),"unlock state %s pass %d"%[c.id,pass_no])
+			var inside=g.content.rooms.has(b.id) and (open or not g.content.rooms[b.id].get("chapter_only",false))
+			check((g.room_id==b.id)==inside,"door enters the building when it should "+c.id)
+			var ids=menu_ids(c.id)
+			if open:check(ids.slice(0,2)==["brief","boss"] and ids[-1]=="exit","open card menu "+c.id)
+			else:
+				var reason=L.chapter_lock_reason(c.id)
+				check(not "brief" in ids and not "boss" in ids and reason.contains(str(L.chapters[L.chapter_number(c.id)-2].name)),"closed door names the chapter that opens it "+c.id)
+			check(("tower" in ids)==(c.building=="spire"),"La Torre stays reachable from its door "+c.id)
+			await g.get_tree().process_frame
+			pick(c.id,"exit")
+			check(g.mode=="world" and g.room_id=="","Salir returns to the map "+c.id)
+		if pass_no==0:won_rows(14)
+	# Menu gating, finish -> stars -> fixed pay once -> unlock.
+	g.profile.d=g.profile.fresh();g.pos=Vector2(17,21)
+	check(L.next_chapter()=="c01" and g.target_location()==L.chapter_door("c01") and g.objective().contains(str(L.chapters[0].name)),"Next move points at the first chapter")
+	g.open_chapter("c01")
+	var menu=L.chapter_menu("c01")
+	check(not menu[1].ok and not str(menu[1].get("reason","")).is_empty(),"boss closed until training, with a reason")
+	pick("c01","boss")
+	check(g.mode=="chapter" and stub.opened.is_empty(),"a closed boss stays on the card")
+	pick("c01","brief")
+	check(g.mode=="training" and stub.deck=="brief" and stub.chapter=="c01","brief opens the training module")
+	stub.finish(true,0)
+	check(g.mode=="training" and stub.deck=="train","the brief leads into the training fight")
+	var cash=g.profile.d.cash;var xp=g.profile.d.xp
+	stub.finish(true,2)
+	var row=L.chapter_row("c01")
+	check(g.mode=="chapter" and row.train_done and row.stars_best==2,"training clear records stars")
+	check(g.profile.d.cash==cash+25 and g.profile.d.xp==xp+20,"first training clear pays fixed pesos and XP")
+	for s in [1,0,3]:
+		g.start_training("c01","train");stub.finish(s>0,s)
+	row=L.chapter_row("c01")
+	check(row.train_done and row.stars_best==3 and g.profile.d.cash==cash+25,"replays and losses only raise stars, no second pay")
+	check(menu_ids("c01")[1]=="boss" and L.chapter_menu("c01")[1].ok and not "elite" in menu_ids("c01"),"boss opens after training; no Revancha yet")
+	pick("c01","boss")
+	check(g.mode=="training" and stub.deck=="boss","room boss opens the boss deck")
+	stub.finish(false,0)
+	check(not L.chapter_row("c01").boss_won and not L.chapter_open("c02") and g.profile.d.cash==cash+25,"a lost boss changes nothing")
+	g.start_training("c01","boss");stub.finish(true,3)
+	row=L.chapter_row("c01")
+	check(row.boss_won and row.ribbon and g.profile.d.cash==cash+70,"boss win: ribbon and fixed pay")
+	check(L.chapter_open("c02") and L.next_chapter()=="c02" and g.target_location()==L.chapter_door("c02"),"next chapter opens and Next move moves on")
+	check("elite" in menu_ids("c01"),"Revancha after the boss")
+	pick("c01","elite");check(stub.deck=="elite","Revancha opens the elite deck")
+	stub.finish(true,3);check(L.chapter_row("c01").elite_won and g.profile.d.cash==cash+100,"elite win pays once")
+	g.start_training("c01","boss");stub.finish(false,0)
+	check(L.chapter_row("c01").boss_won and L.chapter_row("c01").ribbon,"a later loss never takes the ribbon")
+	g.start_training("c01","elite");stub.finish(true,3);check(g.profile.d.cash==cash+100,"no second elite pay")
+	check(not L.chapter_open("c03") and L.chapter_lock_reason("c03").contains(str(L.chapters[1].name)),"route order: c03 waits for c02")
+	# Old story chapter keeps the districts working.
+	check(g.blocked(Vector2i(57,14),"") and g.profile.d.chapter==0,"El Huerto closed before c03")
+	for cid in ["c02","c03"]:
+		L.chapter_record({"chapter":cid,"deck":"train","won":true,"stars":3});L.chapter_record({"chapter":cid,"deck":"boss","won":true,"stars":3})
+	check(g.profile.d.chapter==2 and not g.blocked(Vector2i(57,14),""),"c03 boss lifts the story to chapter 2 and opens El Huerto")
+	L.chapter_record({"chapter":"c01","deck":"boss","won":true,"stars":3})
+	check(g.profile.d.chapter==2,"the story chapter never goes back down")
+	for cid in L.STORY_FOR:check(int(L.STORY_FOR[cid])>=0 and int(L.STORY_FOR[cid])<=9,"story mapping in range "+cid)
+	check(int(L.STORY_FOR.c07)>=5 and int(L.STORY_FOR.c14)==9,"El Sendero by c07, La Costa after c14")
+	# B closes the card inside the room; the lesson sign opens it again.
+	g.enter_room("clinic");g.open_chapter("c02");press("hz_b")
+	check(g.mode=="world" and g.room_id=="clinic","B keeps you in the room")
+	obj("chapter");check(g.mode=="chapter" and g.chapter_id=="c02","the lesson sign reopens the card")
+	pick("c02","exit");check(g.room_id=="","Salir leaves the room")
+	# The chapter record survives a save normalisation and cannot be inflated.
+	var raw=g.profile.d.duplicate(true)
+	raw.chapters["c99x"]={"boss_won":true};raw.chapters["c05"]={"stars_best":9,"ribbon":true}
+	var norm=g.profile.normalise(raw)
+	check(norm.chapters.c01.boss_won and norm.chapters.c01.stars_best==3 and not norm.chapters.has("c99x"),"chapter marks survive a reload")
+	check(norm.chapters.c05.stars_best==3 and not norm.chapters.c05.ribbon,"a ribbon needs a boss win")
+	# Chapters 11-14: the boss is a La Sombra chase; a catch is the win.
+	g.profile.d=g.profile.fresh();g.pos=Vector2(17,21)
+	won_rows(10)
+	g.profile.d.chapters["c11"]={"stars_best":2,"train_done":true,"boss_won":false,"elite_won":false,"ribbon":false}
+	g.open_chapter("c11");pick("c11","boss")
+	check(g.mode=="chase" and str(g.chase.key())=="f32" and g.chase.phase=="run" and not g.chase.elite,"c11 boss starts the f32 chase")
+	g.chase.caught=false;g.chase.phase="end";g.chapter_chase_check()
+	check(not L.chapter_row("c11").boss_won,"a chase without a catch is not a win")
+	g.chase.leave();g.chapter_chase_check()
+	check(g.mode=="chapter" and g.chapter_id=="c11","leaving the chase brings back the card")
+	pick("c11","boss");g.chase.caught=true;g.chase.phase="end";g.chapter_chase_check()
+	row=L.chapter_row("c11")
+	check(row.boss_won and row.ribbon and L.chapter_open("c12") and g.profile.d.chapter>=7,"a catch wins the c11 boss")
+	g.chase.leave();g.chapter_chase_check()
+	g.profile.d.chapters["c12"]={"stars_best":1,"train_done":true,"boss_won":false,"elite_won":false,"ribbon":false}
+	var ids=L.chapter_index.c12.boss.chase_ids.map(func(v):return str(v))
+	var first=""
+	for id in ids:
+		if not g.chase.data().runs.has(id):first=id;break
+	g.open_chapter("c12");pick("c12","boss")
+	check(g.mode=="chase" and str(g.chase.key())==(first if not first.is_empty() else str(g.chase.key())) and str(g.chase.key()) in ids,"c12 boss starts one of its own chases")
+	g.chase.leave();g.chapter_chase_check()
+	for c in L.chapters.slice(10):
+		for id in c.boss.chase_ids:check(g.chase.order_list.has(str(id)),"chase id exists %s %s"%[c.id,id])
+	g.close_overlay()
+	# Without the training module the card says so and stays put.
+	g.training=null;g.open_chapter("c01");pick("c01","brief")
+	check(g.mode=="chapter","no training module: the card stays open")
+	g.close_overlay();g.chapter_chase={}
+	g.training=null
+	if real!=null:
+		# The real module: the card opens it and B brings you back to the card with nothing recorded.
+		g.setup_training(real)
+		var before=L.chapter_row("c01")
+		g.open_chapter("c01");pick("c01","brief")
+		check(g.mode=="training" and real.active,"the card opens the real training module")
+		await g.get_tree().process_frame
+		for i in range(8):
+			if g.mode!="training":break
+			press("hz_b")
+		check(g.mode=="chapter" and g.chapter_id=="c01" and L.chapter_row("c01")==before,"leaving the training returns to the card, nothing recorded")
+		# A win is saved when the fight ends: quitting from the end card loses nothing, closing pays nothing twice.
+		g.profile.d=g.profile.fresh();g.pos=Vector2(17,21)
+		var cash0=int(g.profile.d.cash)
+		g.start_training("c01","train")
+		var guard=0
+		while real.active and real.phase!="end" and guard<80:
+			guard+=1
+			var it=real.item()
+			for s in range(real.order.size()):
+				if it.choices[int(real.order[s])].get("ok",false)==true:real.action(real.SLOTS[s]);break
+			real.tick(1.2);real.action("hz_a")
+		check(real.phase=="end" and L.chapter_row("c01").train_done and int(g.profile.d.cash)>cash0,"the win and its pay are saved before the end card closes")
+		var saved_disk=g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d)))
+		check(saved_disk.chapters.c01.train_done,"the saved profile already holds the clear")
+		var cash1=int(g.profile.d.cash)
+		check(real.paid_line().contains("+%d pesos"%(cash1-cash0)),"the end card shows the pesos really paid")
+		real.action("hz_a")
+		check(g.mode=="chapter" and int(g.profile.d.cash)==cash1,"closing the end card pays nothing twice")
+		g.start_training("c01","train");guard=0
+		while real.active and real.phase!="end" and guard<80:
+			guard+=1
+			var it2=real.item()
+			for s in range(real.order.size()):
+				if it2.choices[int(real.order[s])].get("ok",false)==true:real.action(real.SLOTS[s]);break
+			real.tick(1.2);real.action("hz_a")
+		check(int(g.profile.d.cash)==cash1 and real.paid_line().contains("sin pesos nuevos"),"a replay pays nothing and the card says so")
+		real.action("hz_a")
+		g.close_overlay()
+	g.profile.d=saved;g.pos=saved_pos;g.refresh_route()

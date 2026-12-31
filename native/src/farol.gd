@@ -19,10 +19,12 @@ var t=0.0
 var phase=""
 var coach=false
 var correction=""
+var correction_en=""
 var clock=0.0
 var clean=0
 var replay=false
 var assisted=false
+var nudge=false
 var rng=RandomNumberGenerator.new()
 
 func _init(game):
@@ -40,7 +42,7 @@ func next():
 	else:target=1-target
 	coach=step<2
 	assisted=coach
-	early=false;correction="";picked=-1;t=0
+	early=false;correction="";correction_en="";picked=-1;t=0
 	phase="demo" if step<2 else "run"
 	demo_length=LENGTHS[target] if g.profile.d.voice else .95
 	g.speak(CALLS[target])
@@ -58,12 +60,17 @@ func action(a):
 		if a=="hz_a":leave()
 		return
 	if a=="hz_lb":g.speak(CALLS[target]);return
+	# A has no job while you wait for the call: it repeats it and points at the arrows.
+	if a=="hz_a" and phase in ["demo","run"]:
+		if phase=="demo":early=true
+		else:g.speak(CALLS[target]);nudge=true
+		return
 	if a=="hz_y":
 		coach=true;assisted=true;return
 	if phase=="demo" and a in ["hz_left","hz_right"]:early=true;return
 	if phase!="run" or a not in ["hz_left","hz_right"]:return
 	picked=int(a=="hz_right")
-	phase="jump";t=0
+	phase="jump";t=0;nudge=false
 	g.pulse(.15,.24,.08)
 
 func tick(dt):
@@ -77,7 +84,7 @@ func tick(dt):
 	elif phase=="return":
 		phase="run";picked=-1;g.input_delay=.12
 	elif picked!=target:
-		correction="You went "+EN[picked]+" ("+SIDE[picked]+"). Listen for "+SIDE[target]+" = "+EN[target]+"."
+		correction="Fuiste a la "+SIDE[picked]+". Escucha bien: "+SIDE[target]+".";correction_en="You went "+EN[picked]+". Listen for "+SIDE[target]+" = "+EN[target]+"."
 		coach=true;assisted=true;phase="return"
 		g.speak(CALLS[target])
 	else:
@@ -126,17 +133,27 @@ func draw(u):
 	u.box(Rect2(110,30,1060,148),u.DARK,amber)
 	if phase=="done":
 		u.centered("¡Lo tienes!   ·   You caught it!",Rect2(125,42,1030,58),32,amber)
-		u.centered("Your lantern will block one hit in each ambush." if g.profile.d.spark else "Land both solo jumps without hints to shield your next fights. Y then RT to replay.",Rect2(125,105,1030,49),22,u.LIGHT)
-		u.footer([["A","Continue","hz_a"]]);return
+		if g.profile.d.spark:
+			u.centered("Tu farol te aguanta un golpe en cada emboscada.",Rect2(125,100,1030,36),22,u.LIGHT)
+			u.centered("Your lantern will block one hit in each ambush.",Rect2(125,136,1030,26),17,u.MUTE)
+		else:
+			u.centered("Haz los dos saltos tú solo, sin pistas, y tus próximas peleas van protegidas. Para repetir: Y, luego RT.",Rect2(125,100,1030,36),21,u.LIGHT)
+			u.centered("Land both solo jumps without hints to shield your next fights. Y then RT to replay.",Rect2(125,136,1030,26),17,u.MUTE)
+		u.footer([["A","Sigue","hz_a"]]);return
 	u.centered(CALLS[target],Rect2(125,42,1030,55),31,u.LIGHT)
-	var line="Your turn. Listen for the last word. Y shows the meaning."
-	if coach:line=MEANING[target]+"   ·   "+("derecho = straight" if target==0 else "derecho = straight, derecha = right")
-	if correction!="":line=correction
-	u.centered(line,Rect2(125,101,1030,54),22,amber)
+	var line=["Te toca. Escucha la última palabra. Y te dice qué significa.","Your turn. Listen for the last word. Y shows the meaning."]
+	if coach:line=[CALLS[target],MEANING[target]+"   ·   "+("derecho = straight" if target==0 else "derecho = straight, derecha = right")]
+	if correction!="":line=[correction,correction_en]
+	if coach and correction=="":u.centered(line[1],Rect2(125,104,1030,40),22,amber)
+	else:
+		u.centered(line[0],Rect2(125,98,1030,34),22,amber)
+		u.centered(line[1],Rect2(125,132,1030,26),17,u.MUTE)
 	for i in range(4):u.draw_circle(Vector2(586+i*36,205),9,amber if i<step else u.MUTE)
 	u.box(Rect2(255,677,770,53),u.DARK)
-	var cue="Your turn! Jump left or right. LB repeats the call."
-	if phase=="demo":cue="Wait for your turn. Press again after Emily lands." if early else "Watch Emily first. Listen for izquierda or derecha."
-	if phase in ["jump","return"]:cue="Landing…" if phase=="jump" else "Try the same call again."
-	u.centered(cue,Rect2(260,677,760,53),21,amber if phase=="run" else u.LIGHT)
-	u.footer([["← →","Jump" if phase=="run" else "Wait"],["LB","Repeat","hz_lb"],["Y","Show me","hz_y"],["B","Back" if replay else "Skip","hz_b"]])
+	var cue=["¡Te toca! Salta a la izquierda o a la derecha. LB repite.","Your turn! Jump left or right. LB repeats the call."]
+	if phase=="demo":cue=["Espera tu turno. Intenta otra vez cuando Emily llegue.","Wait for your turn. Press again after Emily lands."] if early else ["Mira a Emily primero. Escucha: izquierda o derecha.","Watch Emily first. Listen for izquierda or derecha."]
+	if phase=="run" and nudge:cue=["Salta con ← o →. LB repite la llamada.","Jump with ← or →. LB repeats the call."]
+	if phase in ["jump","return"]:cue=["Saltando…","Landing…"] if phase=="jump" else ["Otra vez la misma.","Try the same call again."]
+	u.centered(cue[0],Rect2(260,676,760,30),21,amber if phase=="run" else u.LIGHT)
+	u.centered(cue[1],Rect2(260,704,760,24),16,u.MUTE)
+	u.footer([["← →","Salta" if phase=="run" else "Espera"],["LB","Repite","hz_lb"],["Y","Muéstrame","hz_y"],["B","Atrás" if replay else "Omitir","hz_b"]])

@@ -90,6 +90,9 @@ func cleared(i):
 	return g.profile.d.echoes.has(ANIMALS[i])
 
 func available(i):
+	# The echo dens are part of the retired lantern trail (src/storm.gd retired): no ambush,
+	# track or den marker while the chapter loop is on. Echoes already caught stay in the save.
+	if g.storm.retired():return false
 	return i>=0 and i<DENS.size() and (i<3 or (cleared(0) and cleared(1) and cleared(2) and g.profile.d.chapter>=2))
 
 func next_den(i):
@@ -116,15 +119,30 @@ func explore():
 
 func enter(i):
 	if g.mode!="world" or not g.room_id.is_empty() or not available(i) or g.pos.distance_to(DENS[i])>=1.7:return
+	from_board=false
+	start(i)
+
+# The chapter loop retires the dens, but the Salt Goose wave (den 0, the customs house) stays
+# playable: LT on the La Sombra board opens it here, and leaving goes back to the board.
+var from_board=false
+func open_wave():
+	g.close_overlay()
+	from_board=true
+	start(0)
+
+func start(i):
 	hp=3;hits=0;flash=0;heading=1;dash=0;clock=0;bolt=0
 	reset_wave()
-	index=i;avoid=i;route=next_den(i) if cleared(i) else -1
+	index=i;avoid=i;route=next_den(i) if cleared(i) and not from_board else -1
 	first=not cleared(i);paused=false;state="intro";g.mode="echo"
 	g.burst_left=0;g.moving=false;g.toast_timer=0;g.input_delay=.22
 	g.pulse(.34,.54,.14);g.sound("hit" if first else "ok")
 
 func leave():
 	g.close_overlay();g.play_music("town");g.checkpoint()
+	if from_board:
+		from_board=false
+		if g.get("chase")!=null:g.chase.open()
 
 func travel():
 	if state!="intro" or route<0 or not cleared(index) or route!=next_den(index):return
@@ -439,8 +457,8 @@ func draw(u):
 	if index==0 and state=="intro":
 		line="La ola = wave.   ¡Cuidado a la izquierda! = Watch out on the left!"
 		detail="Wait for gold. ¡Ahora! means now. Tap B to catch the wave, then aim and throw with X."
-		keys="A   Fight       B   Leave"
-		if route>=0:keys+="       X   Travel to "+NAMES[route]
+		keys="A   Luchar / Fight       B   Salir / Leave"
+		if route>=0:keys+="       X   Viajar a / Travel to "+NAMES[route]
 	if paused:
 		title="En pausa";line="A   Seguir       Y   Salir";detail="";keys=""
 	elif state=="lost":
@@ -466,6 +484,13 @@ func draw(u):
 				title="¡Senda abierta!   /   Path open"
 				detail="A scale! El Blindado is blocking the way to the rooftops. Challenge him in the plaza."
 				keys="A   Return to town and follow the route to the plaza." if g.route_on else "A   Back to town. Press X there to show the route to the plaza."
+		# Opened from the La Sombra board: no dens to link, and every exit goes back to the board.
+		if from_board:
+			title="¡Atrapaste la ola!" if first else "¡Otra ola!"
+			line="El Ganso de Sal vuelve cuando quieras: LT en el tablero."
+			detail="The Salt Goose comes back whenever you like: LT on the board." if assisted else ""
+			keys="A   Volver al tablero      Y   English" if not assisted else "A   Back to the board"
+	if from_board and not paused and state in ["intro","lost"]:keys=keys.replace("Salir / Leave","Tablero / Board").replace("Volver / Return","Tablero / Board")
 	u.box(Rect2(90,372,1100,290),INK,color,19)
 	u.centered(title,Rect2(106,395,1068,57),34,GOLD)
 	u.centered(line,Rect2(106,466,1068,44),24,Color.WHITE)

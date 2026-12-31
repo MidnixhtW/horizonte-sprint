@@ -18,8 +18,7 @@ func run(t):
 	t.check(c.revisit and "usted" in g.last_voice and g.content.voices.has(g.last_voice),"caller and response use same register")
 	t.check(c.accept("Buenas tardes, muy bien, gracias. ¿Y usted?") and not c.accept("Muy bien, gracias. ¿Y tú?"),"respectful transfer")
 	t.pad(JOY_BUTTON_A)
-	for word in ["buenas","tardes","todo","bien","gracias","a","Dios","y","usted"]:
-		t.check(word in c.bank and word in c.GLOSS,"formal model word "+word)
+	t.check(c.phase=="call" and c.options.size()==3 and c.nice(c.scene.answers[0]) in c.options and c.options.filter(func(o):return c.accept(o)).size()==1,"one respectful reply among three cards")
 	for i in range(3):
 		for hz in [40,60]:
 			g.close_overlay();g.profile.d=g.profile.fresh();var d=g.profile.d

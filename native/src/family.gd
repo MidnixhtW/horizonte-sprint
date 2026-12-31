@@ -9,19 +9,19 @@ var call={}
 # Optional oral prompts never grade speech or request microphone access.
 const FOLLOW={
 	"rina_calor":["¿Cómo está el día por allá?","Describe today's weather where you are.","Aquí hace calor, pero hay brisa."],
-	"rina_arepa":["¿Qué cocinan en tu casa los domingos?","Tell her about Sunday meals at home.","En mi casa hacemos arroz con pollo."],
-	"rina_tari":["¿A quién extrañas cuando estás lejos de casa?","Say who you miss and why.","Extraño a mi mamá porque hablamos de todo."],
-	"tachi_comer":["¿Qué comiste hoy? ¿Quién cocinó?","Tell her about a meal you had today.","Hoy comí pescado. Lo preparó mi tío."],
+	"rina_arepa":["¿Qué comiste hoy, mijo?","Tell her what you ate today.","Hoy comí arroz con coco donde Doña Rosa."],
+	"rina_tari":["¿A quién extrañas cuando estás lejos de casa?","Say who you miss and why.","Extraño a Emily cuando estoy lejos, porque hablamos de todo."],
+	"tachi_comer":["¿Qué comiste hoy? ¿Quién cocinó?","Tell her about a meal you had today.","Hoy comí pescado en el muelle. Estaba muy rico."],
 	"tachi_chisme":["¿Cómo le cuentas a un amigo lo que pasó sin decir nombres?","Retell what happened without naming anyone.","Una señora estaba triste porque nadie le avisó."],
 	"tachi_abanico":["¿Cómo me pides que hable más despacio?","Ask her to slow down politely.","Tía, ¿me lo repite más despacio, por favor?"],
 	"baye_tinto":["¿Cómo te tomas el tinto?","Tell him how you like your coffee.","Me gusta sin azúcar. ¿Y a usted?"],
-	"baye_quibbe":["¿Qué plato de tu familia me enseñarías a preparar?","Choose a family dish and explain the first step.","Le enseñaría a hacer arepas. Primero mezclamos la harina con agua."],
-	"baye_pesca":["¿Qué hacías de niño los fines de semana?","Talk about something you used to do.","Los sábados iba al río con mi papá."],
-	"fredo_junior":["Si fuéramos al estadio, ¿a quién invitarías?","Invite someone to a match and explain why.","Invitaría a mi hermano. Le encanta el fútbol."],
+	"baye_quibbe":["¿Qué plato de aquí te gustaría aprender a preparar?","Name a dish from here you would like to learn.","Me gustaría aprender a hacer arroz con coco."],
+	"baye_pesca":["¿Qué van a hacer este fin de semana?","Say what you and Emily plan for the weekend.","Emily y yo vamos a ir a la playa, si Dios quiere."],
+	"fredo_junior":["Si fuéramos al estadio, ¿a quién invitarías?","Invite someone to a match and explain why.","Invitaría a Tari. Así vamos los tres juntos."],
 	"fredo_champeta":["¿Cómo me enseñarías un paso de baile?","Teach him a dance step in your own words.","Primero mueve el pie derecho. Ahora da una vuelta."],
 	"fredo_gustos":["¿Qué hacemos el sábado si llueve?","Suggest a rainy day plan and ask what he thinks.","Si llueve, jugamos en casa. ¿Te parece?"],
 	"tari_espanol":["¿Cuándo te cuesta más hablar español?","Explain when speaking Spanish gets hard.","Me cuesta cuando todos hablan al mismo tiempo."],
-	"tari_guayos":["Cuéntame de alguien que siempre estuvo contigo.","Tell a memory about someone who showed up for you.","Mi mamá trabajaba mucho, pero siempre iba a mis partidos."],
+	"tari_guayos":["Cuéntame de alguien que siempre estuvo contigo.","Tell a memory about someone who showed up for you.","Emily siempre estuvo conmigo cuando aprendía español."],
 	"tari_familia":["¿Qué significa para ti cuidar a la familia?","Explain what caring for family means to you.","Para mí es estar presente, incluso cuando estoy lejos."]
 }
 func _init(game):
@@ -33,6 +33,8 @@ func person(id:String)->Dictionary:
 		if p.id==id:return p
 	return {}
 func story_due()->bool:
+	# Baye's lantern call belongs to the retired trail (src/storm.gd retired).
+	if g.storm.retired():return false
 	return g.profile.d.chapter==5 and not g.profile.d.clues.has("okafor")
 func only_call_left()->bool:
 	return story_due() and g.profile.d.clues.has("rivera") and g.profile.d.clues.has("bell")

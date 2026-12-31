@@ -1,6 +1,8 @@
 extends RefCounted
 # Expedition state is checkpointed independently of any overlay. A landmark
-# clue and a physical search have separate recall tickets.
+# clue and a physical search have separate recall tickets. The sentence practice is a
+# pick from three lines on A, B and X; nobody types or builds a line from tiles.
+const Pick=preload("res://src/pick.gd")
 var g
 var routes:Array
 var route_index={}
@@ -133,10 +135,7 @@ func open_practice():
 	if q.is_empty():g.announce("Todavía no hay frases.");return
 	start_puzzle(q,"review",Callable())
 func start_puzzle(q:Dictionary,context:String,callback:Callable,ticket:String="",help:bool=false,wrong:bool=false):
-	var tiles=q.construct.tiles.duplicate();tiles.shuffle()
-	# Avoid an already solved shuffle, with distinct authored tile strings.
-	if tiles==q.construct.tiles:tiles.push_back(tiles.pop_front())
-	puzzle={"q":q,"tiles":tiles,"used":[],"context":context,"callback":callback,"ticket":g.profile.memory.begin(g.profile.d) if ticket.is_empty() else ticket,"help":help or g.profile.d.english,"wrong":wrong}
+	puzzle={"q":q,"options":Pick.deal(q.choices),"tried":[],"context":context,"callback":callback,"ticket":g.profile.memory.begin(g.profile.d) if ticket.is_empty() else ticket,"help":help or g.profile.d.english,"wrong":wrong}
 	g.mode="construct";g.selected=0;g.input_delay=.1
 	g.last_voice=""
 func sync_route_help():
@@ -145,40 +144,26 @@ func sync_route_help():
 		g.checkpoint()
 func input(action:String):
 	if puzzle.is_empty():g.close_overlay();return
-	var size=puzzle.tiles.size()
+	var n=Pick.slot(action)
+	if n>=0:pick(n);return
 	match action:
-		"hz_left":g.selected=posmod(g.selected-1,size)
-		"hz_right":g.selected=posmod(g.selected+1,size)
-		"hz_up":g.selected=posmod(g.selected-2,size)
-		"hz_down":g.selected=posmod(g.selected+2,size)
-		"hz_a":
-			if g.selected not in puzzle.used:
-				puzzle.used.append(g.selected);g.sound("ok")
-				for offset in range(1,size+1):
-					var candidate=posmod(g.selected+offset,size)
-					if candidate not in puzzle.used:g.selected=candidate;break
-		"hz_b":
-			if not puzzle.used.is_empty():
-				g.selected=puzzle.used.pop_back()
-			else:g.close_overlay()
 		"hz_y":
 			puzzle.help=true;sync_route_help()
 			g.speak(puzzle.q.construct.sentence)
-		"hz_x":submit()
-func submit():
-	if puzzle.used.size()!=puzzle.tiles.size():
-		g.announce("Usa todas las fichas antes de confirmar.");return
-	var answer=puzzle.used.map(func(i):return puzzle.tiles[i])
-	var good=answer==puzzle.q.construct.tiles
-	g.profile.remember("construct_"+puzzle.q.id,good,puzzle.help or puzzle.wrong,puzzle.context,puzzle.ticket)
+		"hz_menu":g.close_overlay()
+# One pick is graded once per ticket; a wrong card dims and the retry is not recall.
+func pick(i:int):
+	if i<0 or i>=puzzle.options.size() or i in puzzle.tried:return
+	var good=puzzle.options[i]==puzzle.q.construct.sentence
+	var helped=puzzle.help or puzzle.wrong
+	g.profile.remember("construct_"+puzzle.q.id,good,helped,puzzle.context,puzzle.ticket,0 if helped else puzzle.options.size())
 	if not good:
-		puzzle.wrong=true;sync_route_help();g.checkpoint()
-		g.announce("Casi. Usa B para corregir el orden, o Y para ver la frase.",3);g.sound("no")
+		puzzle.wrong=true;puzzle.tried.append(i);sync_route_help();g.checkpoint()
+		g.announce("Casi. Y para oírla, luego elige otra.",3);g.sound("no")
 		return
 	var cb=puzzle.callback
-	var support=puzzle.help or puzzle.wrong
 	g.speak(puzzle.q.construct.sentence)
 	g.close_overlay();puzzle={}
 	if cb.is_valid():cb.call()
-	if not cb.is_valid():g.announce("¡Muy bien! "+("Con ayuda" if support else "Sin ayuda"),2)
+	if not cb.is_valid():g.announce("¡Muy bien! "+("Con ayuda" if helped else "Sin ayuda"),2)
 	g.checkpoint()

@@ -1,39 +1,34 @@
 extends RefCounted
+const FACES=[JOY_BUTTON_A,JOY_BUTTON_B,JOY_BUTTON_X]
 
-func reply(t,line,pad):
+# Press the face button of the card that shows this line.
+func reply(t,line):
 	var g=t.g;var v=g.voices
 	if not t.check(g.mode=="voices","conversation active"):return
-	if pad:
-		if not v.bank:t.pad(JOY_BUTTON_A)
-		for word in line.split(" "):
-			if not t.check(v.words.has(word),"controller can say "+word):return
-			for i in range(v.words.size()):
-				if v.words[v.cursor]==word:break
-				t.pad(JOY_BUTTON_DPAD_RIGHT)
-			t.pad(JOY_BUTTON_A)
-		t.trigger(JOY_AXIS_TRIGGER_RIGHT)
-	else:
-		g.input_delay=0
-		for ch in line+"\n":
-			var event=InputEventKey.new();event.pressed=true;event.unicode=ch.unicode_at(0)
-			event.keycode=KEY_ENTER if ch=="\n" else ch.to_upper().unicode_at(0)
-			g._input(event)
+	if not t.check(v.options.size()==3,"three reply cards"):return
+	var i=v.options.find(line)
+	if not t.check(i>=0,"card on screen: "+line):return
+	t.pad(FACES[i])
 
 func interview(t,pad):
-	var g=t.g
-	t.check(g.voices.modeling==pad,"first question modeled only for beginners")
+	var g=t.g;var v=g.voices
+	t.check(v.modeling==pad,"first question modeled only for beginners")
 	if pad:
 		var stamp=g.profile.d.memory.clock
 		t.trigger(JOY_AXIS_TRIGGER_LEFT)
-		t.check(g.last_voice==g.voices.MODELS[0][0] and g.voices.draft=="" and g.profile.d.memory.clock==stamp,"listening does not submit or score")
-	reply(t,"dónde estaba camilo" if pad else "¿Qué le pasó al farol?",pad)
-	t.check(("conmigo" in g.voices.prompt)==pad,"follow up uses the question")
-	reply(t,"camilo trajo pan" if pad else "Primero llegó Camilo.",pad)
+		t.check(g.last_voice==v.MODELS[0][0] and v.draft=="" and g.profile.d.memory.clock==stamp,"listening does not submit or score")
+	reply(t,"¿Dónde estaba Camilo?")
+	t.check("conmigo" in v.prompt,"follow up uses the question")
+	if pad:
+		var cash=g.profile.d.cash
+		reply(t,"Primero cayó el farol.")
+		t.check(v.turn==1 and v.tried.size()==1 and g.profile.d.cash==cash and not "bell" in g.profile.d.clues,"wrong order is a dimmed card, nothing taken")
+	reply(t,"Camilo trajo pan.")
 	t.check(g.mode=="world" and "bell" in g.profile.d.clues,"two way testimony")
 
-func testify(t,pad):
-	reply(t,"fue el viento" if pad else "Padre, el viento rompió la cuerda.",pad)
-	reply(t,"camilo estaba ayudando" if pad else "Estaba recogiendo las mesas.",pad)
+func testify(t,_pad):
+	reply(t,"Fue el viento.")
+	reply(t,"Camilo estaba ayudando.")
 	t.check(t.g.profile.d.chapter==7,"reconstruction")
 
 func ending(t,pad):
@@ -44,18 +39,18 @@ func ending(t,pad):
 	g.festival.choose(0)
 	t.check(d.chapter==8,"old choice cannot skip conversation")
 	if pad:
-		reply(t,"¿Puedes repetir?",false)
+		t.pad(JOY_BUTTON_Y)
 		t.check(v.guided and v.turn==4,"clarify without skipping")
-		t.pad(JOY_BUTTON_B);g.talk("boone")
+		t.pad(JOY_BUTTON_START);g.talk("boone")
 		t.check(v.asked and g.profile.normalise(JSON.parse_string(JSON.stringify(d))).asked_at==8,"support retained on reentry and reload")
-		reply(t,"vamos juntos",true)
-		reply(t,"nos vemos en el mural",true)
-		t.check(d.chapter==8 and v.turn==5,"wrong location rejected")
-		for i in range(5):t.pad(JOY_BUTTON_X)
-		reply(t,"nos vemos en la plaza",true)
+		reply(t,"Vamos juntos.")
+		var support=d.spanish
+		reply(t,"Nos vemos en el mural.")
+		t.check(d.chapter==8 and v.turn==5 and d.spanish==support,"wrong location rejected without lowering anything")
+		reply(t,"Nos vemos en la plaza.")
 	else:
-		reply(t,"Voy a hablar con los vecinos.",false)
-		reply(t,"Te espero junto al mural.",false)
+		reply(t,"Voy a hablar con los vecinos.")
+		reply(t,"Nos vemos en el mural.")
 	t.check(d.pace==old_pace and (not pad or d.spanish<=old_support),"asking for help cannot increase difficulty")
 	preload("res://tests/relay_test.gd").new().finish(t,pad)
 	t.check(g.mode=="festival" and d.written+d.supported==before+2,"only completed pair recorded")

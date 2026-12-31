@@ -2,11 +2,12 @@ extends RefCounted
 
 func finish(t,pad):
 	var g=t.g;var r=g.relay
+	var rain=preload("res://tests/rain_test.gd").new()
 	for n in range(3):
 		if not t.check(g.mode=="relay" and r.stage==n and g.profile.d.chapter==8,"required rescue round "+str(n)):return
 		g.festival.choose(0,true)
 		t.check(g.profile.d.chapter==8,"no premature festival")
-		t.pad(JOY_BUTTON_B)
+		t.pad(JOY_BUTTON_START)
 		g.profile.d.relay=r.restore(JSON.parse_string(JSON.stringify(g.profile.d.relay)))
 		g.talk("boone")
 		t.check(g.mode=="relay" and r.stage==n,"resume the current signal")
@@ -16,21 +17,12 @@ func finish(t,pad):
 		var s=r.example
 		t.check(not r.accepts("No "+s) and not r.accepts(s+" no") and r.accepts(s),"direction and negation")
 		t.check(not r.accepts(["Ve "+r.MOVE[r.mine],"Estaba "+r.PLACE[r.ally]+". Ahora está "+r.PLACE[r.old],"Ve "+r.MOVE[r.mine]+" y yo voy "+r.MOVE[r.ally]][n]),"swapped places rejected")
-		t.pad(JOY_BUTTON_Y);t.trigger(JOY_AXIS_TRIGGER_RIGHT)
-		t.check(r.phase=="radio" and r.hint,"mistakes give help")
-		if pad:
-			for word in s.to_lower().replace(".","").split(" "):
-				if not t.check(word in r.bank,"buildable "+word):return
-				for i in range(r.bank.size()):
-					if r.bank[r.cursor]==word:break
-					t.pad(JOY_BUTTON_DPAD_RIGHT)
-				t.pad(JOY_BUTTON_A)
-			t.trigger(JOY_AXIS_TRIGGER_RIGHT)
-		else:
-			for ch in s+"\n":
-				var e=InputEventKey.new();e.pressed=true;e.unicode=ch.unicode_at(0)
-				e.keycode=KEY_ENTER if ch=="\n" else ch.to_upper().unicode_at(0)
-				g.input_delay=0;g._input(e)
+		t.check(r.options.size()==3 and r.options.filter(func(o):return r.accepts(o)).size()==1 and s in r.options,"one right order among three cards")
+		var wrong=r.options.filter(func(o):return not r.accepts(o))[0]
+		var cash=g.profile.d.cash
+		rain.send(t,wrong)
+		t.check(r.phase=="radio" and r.hint and r.tried.size()==1 and g.profile.d.cash==cash,"a wrong card gives help and costs nothing")
+		rain.send(t,s)
 		if not t.check(r.phase=="run" and r.repair=="","submitted a valid order"):return
 		var before=r.remaining
 		g.focus_paused=true;r.tick(5,1);g.focus_paused=false
@@ -52,16 +44,16 @@ func finish(t,pad):
 		t.trigger(JOY_AXIS_TRIGGER_RIGHT)
 		if not t.check(g.mode=="relay" and r.practice and r.phase=="rain","festival practice"):return
 		var friend=r.stage==1
-		test.send(t,"Me prestas el paraguas hasta mañana" if friend else "Me presta la linterna hasta mañana",false)
-		test.send(t,"esta noche" if friend else "esta tarde",false)
+		test.send(t,"¿Me prestas el paraguas hasta mañana?" if friend else "¿Me presta la linterna hasta mañana?")
+		test.send(t,"Te lo devuelvo esta noche." if friend else "Se la devuelvo esta tarde.")
 		t.check(r.phase=="rain" and r.rain.turn==1,"old time cannot solve return visit")
-		test.send(t,"esta tarde" if friend else "esta noche",false)
+		test.send(t,"Te lo devuelvo esta tarde." if friend else "Se la devuelvo esta noche.")
 		t.check(r.phase=="radio","new return time")
 		if round_no==1:
-			test.send(t,r.example,false)
+			test.send(t,r.example)
 			for i in range(255):r.tick(1.0/60,signf(r.X[r.mine]-r.hero))
 			t.pad(JOY_BUTTON_X);r.tick(1.2,0)
-		else:t.pad(JOY_BUTTON_B)
+		else:t.pad(JOY_BUTTON_START)
 		t.check(g.festival.retell==(round_no==1),"retell only after the catch")
 		t.check(g.mode=="festival" and before_practice==g.profile.d,"practice never changes the save")
 

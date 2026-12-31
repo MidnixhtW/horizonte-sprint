@@ -7,8 +7,8 @@ func run(t):
 	var g=t.g;var f=g.farol;var d=g.profile.d
 	if not t.check(g.mode=="farol","beginner lantern run"):return
 	var stamp=d.memory.clock
-	for bank in g.voices.BANKS:
-		for word in bank[0].split(" "):t.check(g.voices.WORDS.has(word),"beginner meaning for "+word)
+	for row in g.voices.REPLIES:
+		t.check(row[0].size()+row[1].size()==3,"three reply cards per turn")
 	for pair in g.voices.MODELS:
 		t.check(g.content.voices.has(pair[0]) and FileAccess.file_exists("res://assets/audio/"+g.content.voices[pair[0]][0]),"conversation recording "+pair[0])
 	for s in [f.MODEL]+f.CALLS:

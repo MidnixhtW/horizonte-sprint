@@ -76,19 +76,25 @@ func draw(u):
 	for i in range(3):
 		u.image(g.content.character(["vega","hero","boone"][i],[0,1,3][i],0,d.fit),Rect2(477+i*113,405,107,131))
 	u.box(Rect2(78,533,1124,188),INK,SEA,18)
-	var prompt="¿Qué le dirías a Camilo mañana?"+("   /   What would you tell Camilo tomorrow?" if help else "")
-	if example:prompt="Gracias por traer la escalera. ¿Me ayudas otra vez mañana?" if together else "Te creí desde el principio. ¿Cómo te sientes ahora?"
-	if retell:
-		prompt="Tell a partner who lent what and when you’ll return it. Have them change the time. X shows an example."
-		if example:
-			prompt="Doña Rosa me prestó la linterna. Se la devuelvo esta noche." if g.relay.stage==2 else "Andrés me prestó el paraguas. Se lo devuelvo esta tarde."
-	u.centered(prompt,Rect2(90,542,1100,42),23,Color.WHITE)
-	var boon="Juntos · Recuperas 6 PV entre duelos." if together else "Valor · Esquiva perfecta para ganar más respeto o hacer más daño."
-	if help:boon="Recover 6 HP between fights." if together else "Perfect dodge for +1 respect when talking or +4 counter damage."
-	if retell:
-		boon="Ask them to correct one detail. Speech is ungraded."
-		if example:boon="Doña Rosa lent me the flashlight. I’ll return it to her tonight." if g.relay.stage==2 else "Andrés lent me the umbrella. I’ll return it to him this afternoon."
-	u.centered(boon,Rect2(93,595,1094,38),21,SEA)
+	# Spanish first, the English under it in a smaller line. Saying it aloud is never graded.
+	var lines2=prompt_lines(together)
+	u.centered(lines2[0],Rect2(90,540,1100,34),22,Color.WHITE)
+	if help and lines2[1]!="":u.centered(lines2[1],Rect2(90,572,1100,22),16,SEA)
+	u.centered(lines2[2],Rect2(93,598,1094,30),19,SEA)
+	if help and lines2[3]!="":u.centered(lines2[3],Rect2(93,626,1094,20),15,Color("#c9e8f0"))
 	var record="   ·   Récord %.1f s"%d.luz_best if d.luz_best>0 else ""
-	u.centered("La última luz   ·   Tres guardianes, una sola vida"+record,Rect2(90,648,1100,47),25,GOLD)
+	u.centered("La última luz   ·   Tres guardianes, una sola vida"+record,Rect2(90,652,1100,44),24,GOLD)
 	u.footer([["A","La última luz","hz_a"],["RT","Aguacero","hz_next"],["X","Ejemplo","hz_x"],["LB","Repetir","hz_lb"],["Y","English","hz_y"],["B","Barrio","hz_b"]])
+
+# [prompt, prompt in English, reward or hint, its English] for the lower panel.
+func prompt_lines(together:bool)->Array:
+	var out=["¿Qué le dirías a Camilo mañana? Dilo en voz alta.","What would you tell Camilo tomorrow? Say it out loud.","",""]
+	if example:out=["Gracias por traer la escalera. ¿Me ayudas otra vez mañana?" if together else "Te creí desde el principio. ¿Cómo te sientes ahora?","Thanks for bringing the ladder. Will you help me again tomorrow?" if together else "I believed you from the start. How do you feel now?","",""]
+	out[2]="Juntos · En La última luz recuperas 6 PV entre guardianes." if together else "Valor · En La última luz, la esquiva perfecta da más respeto o más daño."
+	out[3]="Together: in La última luz you recover 6 HP between guardians." if together else "Courage: in La última luz a perfect dodge gives more respect or damage."
+	if retell:
+		out=["Cuéntale a alguien quién te prestó qué y cuándo lo devuelves.","Tell someone who lent you what and when you'll return it.","Que te cambie la hora y corrige un detalle. No se califica.","Have them change the time; fix one detail. Nothing is graded."]
+		if example:
+			out[0]="Doña Rosa me prestó la linterna. Se la devuelvo esta noche." if g.relay.stage==2 else "Andrés me prestó el paraguas. Se lo devuelvo esta tarde."
+			out[1]="Doña Rosa lent me the flashlight. I'll return it to her tonight." if g.relay.stage==2 else "Andrés lent me the umbrella. I'll return it to him this afternoon."
+	return out

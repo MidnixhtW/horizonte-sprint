@@ -497,7 +497,7 @@
      "line": "¡Ey, hermano! ¿Tú juegas o qué?",
      "en": "Hey, bro! Do you play or what?",
      "choices": [
-      "¡Claro! Me gusta mucho el fútbol.",
+      "¿Al fútbol? ¡Enséñame, hermano!",
       "¡Claro! Me gusta mucho leer.",
       "¡Claro! Me gusta mucho el arroz."
      ]
@@ -590,7 +590,7 @@
      "line": "Hermano, ¿qué te gusta hacer?",
      "en": "Bro, what do you like to do?",
      "choices": [
-      "Me gusta hacer deporte.",
+      "De todo un poco. ¿Y a ti?",
       "Me gustaría un tinto.",
       "Me voy a las cinco."
      ]
@@ -599,7 +599,7 @@
      "line": "¿Sí? ¿Cuál es tu favorito?",
      "en": "Yeah? What's your favorite?",
      "choices": [
-      "El baloncesto.",
+      "Todavía no sé. ¿Y el tuyo?",
       "Los domingos.",
       "Con mis amigos."
      ]

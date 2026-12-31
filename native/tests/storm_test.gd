@@ -37,10 +37,15 @@ func run(t):
 	for novice in [true,false]:
 		g.close_overlay();g.pos=Vector2(17,21);g.profile.d=g.profile.fresh();g.profile.d.immersion=novice
 		e.avoid=-1;e.rng.seed=31415;p.rng.seed=923
-		t.npc("boone",0 if novice else 1)
+		# The opening no longer starts the lantern trail (src/living.gd opening_scene). Saves made
+		# before the chapter loop still carry it: start one the way the old invitation did.
+		t.check(not s.active(),"a fresh save has no lantern trail")
+		s.invite(0 if novice else 1)
+		if s.at(1) and (g.profile.d.immersion or g.profile.d.english):g.farol.begin()
 		if novice:await preload("res://tests/farol_test.gd").new().run(t)
 		else:t.check(g.mode=="world","experienced route skips demonstration")
-		t.check(s.at(1) and g.target_location()==e.DENS[0 if novice else 1],"first destination is a den")
+		t.check(s.at(1) and s.goal()==e.DENS[0 if novice else 1],"first destination is a den")
+		t.check(g.target_location()==g.living.board_target() and g.objective()==g.living.board_objective(),"an old trail save: the HUD still follows the board")
 		g.start_cafe(true)
 		t.check(g.job.is_empty() and s.at(1),"no cafe skip")
 		var den=e.DENS[0 if novice else 1]
@@ -60,7 +65,7 @@ func run(t):
 			e.begin()
 		load("res://tests/echo_test.gd").new().fight(t,60)
 		t.pad(JOY_BUTTON_B)
-		t.check(s.at(2) and g.target_location()==p.GATE,"echo opens plaza hunt")
+		t.check(s.at(2) and s.goal()==p.GATE and g.target_location()==g.living.board_target(),"echo opens plaza hunt; the marker stays on the board")
 		g.talk("vet")
 		t.check(g.dialog.get("key","")!="lantern_clue","old clue cannot skip guardian")
 		g.close_overlay()
@@ -115,7 +120,7 @@ func run(t):
 		var boss=g.living.encounter_index[id]
 		t.check(t.reach("encounter",id,Vector2(boss.x,boss.y)),"walk to chosen guardian")
 		t.pad(JOY_BUTTON_A);live(t,novice)
-		t.check(not s.guard_needed() and g.target_location()==g.npc_position("ruiz"),"guardian opens testimony")
+		t.check(not s.guard_needed() and g.target_location()==g.living.board_target(),"guardian opens testimony; the marker stays on the board")
 		t.check(t.reach("npc","ruiz",g.npc_position("ruiz")),"testify")
 		t.pad(JOY_BUTTON_A)
 		preload("res://tests/voices_test.gd").new().testify(t,novice)

@@ -122,7 +122,11 @@ func _init(game):
 	g=game
 
 func points()->Array:
-	var a=[{"kind":"plaza","id":"calle","name":"El Blindado  ·  Duelo" if not g.profile.d.roofs else "El Blindado  ·  Revancha","p":GATE}]
+	var a=[]
+	# El Blindado belongs to the retired lantern trail (src/storm.gd retired): with the chapter
+	# loop on he is off the barrio map. Rooftop crossings a save already earned stay usable.
+	if not g.storm.retired():
+		a.append({"kind":"plaza","id":"calle","name":"El Blindado  ·  Duelo" if not g.profile.d.roofs else "El Blindado  ·  Revancha","p":GATE})
 	if g.profile.d.roofs:
 		for i in range(ROOFS.size()):
 			a.append({"kind":"roof","id":str(i),"name":"Saltar por los techos  ·  "+["Mercado","Plaza","Oeste","Este"][i],"p":ROOFS[i]})
@@ -151,6 +155,7 @@ func airborne()->Vector2:
 	return route_from.lerp(route_to,flight)
 
 func begin():
+	if g.storm.retired():return
 	g.mode="plaza";g.burst_left=0;g.toast_timer=0;g.input_delay=.15
 	state="ready";paused=false;hero=Vector2(640,641);boss=MID
 	hits=0;health=3;elapsed=0;perfect=0;moving=false

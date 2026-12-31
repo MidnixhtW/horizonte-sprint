@@ -36,6 +36,8 @@ func run(t):
 		t.check(q.chapter==9 and q.promise==["juntos","valor"][path],"final choice remembered")
 		t.check(q.cash==135 and q.xp==70,"one completion award")
 		t.check(g.mode=="festival" and g.festival.help==(path==0),"ending scaffold")
+		var pl=g.festival.prompt_lines(path==0)
+		t.check(pl[0].begins_with("¿") and pl[1]!="" and pl[2].contains("La última luz") and not (pl[2]+pl[3]).contains("fights"),"the festival panel is Spanish first, English under it, and names the run its reward is for")
 		t.check(("escalera" in g.last_voice)==(path==0) and ("Andrés" in g.last_voice)==(path==1),"ending reflects two choices")
 		var memory=q.memory.duplicate(true)
 		t.pad(JOY_BUTTON_Y);t.pad(JOY_BUTTON_X);t.pad(JOY_BUTTON_LEFT_SHOULDER)

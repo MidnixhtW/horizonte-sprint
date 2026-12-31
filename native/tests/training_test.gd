@@ -1,0 +1,787 @@
+extends RefCounted
+# Headless checks for src/training.gd: brief -> train, right and wrong paths, requeue,
+# KO restart, one grade per ticket, stars, boss and elite results. Uses its own fresh
+# test profile and a fixed clock, so it never touches the running game's save.
+# Call run(t) where t has check(ok,detail) and t.g (the game, or null).
+const Training=preload("res://src/training.gd")
+const NOW=1800000000
+
+class Stub:
+	extends RefCounted
+	var profile
+	var content
+	var last_voice=""
+	var spoken=[]
+	var sounds=[]
+	func speak(line):
+		last_voice=line;spoken.append(line)
+	func sound(n):
+		sounds.append(n)
+
+# A caller that records wins the way game.gd does (training_cleared at the end of the fight).
+class Recorder:
+	extends Stub
+	var calls=[]
+	var pay={"cash":0,"xp":0,"ribbon":false,"unlocked":"","first":false}
+	func training_cleared(r):
+		calls.append(r);return pay
+
+# The game's voice player as training.gd sees it (game.voice.playing).
+class FakeVoice:
+	extends RefCounted
+	var playing=true
+class VoiceStub:
+	extends Stub
+	var voice=FakeVoice.new()
+
+var content
+var chapters={}
+
+func stub(t)->Stub:
+	var s=Stub.new()
+	if content==null:
+		content=t.g.content if t.g!=null and t.g.get("content")!=null else load("res://src/content.gd").new()
+	s.content=content
+	s.profile=load("res://src/profile.gd").new(content,true)
+	s.profile.memory.now_override=NOW
+	return s
+
+func slot_for(tr,want_ok:bool)->int:
+	var it=tr.item()
+	for s in range(tr.order.size()):
+		if (it.choices[int(tr.order[s])].get("ok",false)==true)==want_ok:return s
+	return -1
+func pick(tr,want_ok:bool):
+	tr.action(tr.SLOTS[slot_for(tr,want_ok)])
+# Right answer, strike ignored, then on to the next prompt.
+func right_and_next(tr):
+	pick(tr,true);tr.tick(1.2);tr.action("hz_a")
+func crit_and_next(tr):
+	pick(tr,true);tr.tick(tr.STRIKE_CENTER);tr.action("hz_a");tr.action("hz_a")
+func wrong_and_next(tr):
+	pick(tr,false);tr.action("hz_a")
+# Wait out the counter window (never required: the turn stays open).
+func late(tr):
+	tr.tick(tr.counter_win+.1)
+func row(g,concept:String)->Dictionary:
+	var m=g.profile.memory
+	return m.row(g.profile.d,m.card_id(concept))
+
+func run(t):
+	var probe=Training.new(null)
+	probe.game=stub(t)
+	for c in probe.chapters():chapters[str(c.id)]=c
+	t.check(chapters.size()==14,"training reads 14 chapters")
+	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
+	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t)
+
+# Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
+# Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
+func train_layer(t):
+	var g=stub(t);var d=g.profile.d
+	var tr=Training.new(g);tr.open("c01","train")
+	var it=tr.item()
+	var plain=clampf(2.5+str(it.es).length()*.045,tr.COUNTER_MIN,tr.COUNTER_MAX)
+	t.check(tr.has_layer() and not tr.is_boss() and tr.counter_open(),"a training turn opens a «¡Contra!» window")
+	t.check(is_equal_approx(tr.counter_win,plain*tr.TRAIN_WINDOW_SCALE) and tr.counter_win>plain,"the training window is longer than a boss's")
+	t.check(tr.TRAIN_COUNTER_BONUS<tr.COUNTER_BONUS,"the training bonus is smaller than a boss's")
+	var cash=int(d.cash);var clock=int(d.memory.clock)
+	pick(tr,true)
+	t.check(tr.countered and tr.counters==1 and tr.shield==1 and int(d.memory.clock)==clock+1,"a quick right answer in training is a Counter, graded once")
+	tr.tick(1.2)
+	t.check(is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT-tr.TRAIN_COUNTER_BONUS),"a training Counter takes the smaller bonus")
+	t.check(is_equal_approx(float(tr.beats[-1]),float(tr.BEAT_SCORE[""])),"a training Counter does not raise the rhythm stars")
+	t.check(int(d.cash)==cash and tr.pesos==2,"a training Counter pays nothing extra")
+	tr.action("hz_a")
+	t.check(not tr.next_intent().is_empty() or tr.queue.is_empty(),"training shows the next move after a hit")
+	right_and_next(tr)
+	t.check(tr.combo==2,"Golpes seguidos counts in training")
+	right_and_next(tr)
+	t.check(tr.shield==tr.SHIELD_AT,"three training Counters fill the Escudo")
+	var pv=tr.pv;var sid=str(tr.item().id);var c2=int(d.memory.clock)
+	pick(tr,false)
+	t.check(tr.pv==pv and tr.shielded and tr.shield==0 and tr.missed.has(sid) and int(d.memory.clock)==c2+1,"the training Escudo blocks the PV; the miss is still graded")
+	tr.action("hz_a");right_and_next(tr)
+	t.check(tr.english and not tr.counter_open(),"a training retry shows English, so it has no Counter")
+	t.check(tr.intent.get("serious",false)==false and not tr.serious,"training never changes phase")
+	# Waiting is always fine in training too.
+	var w=Training.new(stub(t));w.open("c02","train")
+	for i in range(30):w.tick(1.0)
+	t.check(w.phase=="ask" and not w.counter_open(),"past the window the training turn is still yours")
+	pick(w,true)
+	t.check(not w.countered and w.phase=="right","a late training answer is a normal hit")
+
+# Serious phase: voiced lines are listen-first (text behind LB or the answer, no English).
+func listen_first(t):
+	var g=stub(t);var d=g.profile.d
+	var tr=Training.new(g);tr.open("c11","boss");tr.action("hz_a")
+	t.check(tr.voiced(tr.item()) and not tr.listen_first and not tr.line_hidden(),"before the second phase a voiced line shows its text")
+	tr.serious=true;tr.present()
+	t.check(tr.voiced(tr.item()) and tr.listen_first and tr.line_hidden(),"serious: a voiced line hides its text")
+	t.check(g.last_voice==str(tr.item().es),"the line still plays on its own")
+	tr.action("hz_prev")
+	t.check(not tr.english and not tr.english_seen and not tr.message.is_empty(),"serious: no English on a listen-first line")
+	var heard=g.spoken.size()
+	var lid=str(tr.item().id)
+	tr.action("hz_lb")
+	t.check(not tr.line_hidden() and g.spoken.size()==heard+1,"LB replays the line and shows its text")
+	t.check(not tr.counter_open() and tr.peeked,"a heard Counter: after LB the bonus window closes")
+	pick(tr,true)
+	t.check(not tr.countered and not tr.english_seen and not tr.missed.has(lid) and tr.phase=="right","reading through LB is not help: the answer is unaided, a normal hit")
+	# Answered before LB: a heard Counter.
+	var hc=Training.new(stub(t));hc.open("c11","boss");hc.action("hz_a");hc.serious=true;hc.present()
+	t.check(hc.line_hidden() and hc.counter_open(),"a hidden line keeps the Counter open")
+	pick(hc,true)
+	t.check(hc.countered and hc.line_shown,"answered from the ear: a heard Counter, and the line shows")
+	# Voices off: nothing to hear, so the line is not hidden.
+	var mute=Training.new(stub(t));mute.game.profile.d["voice"]=false;mute.open("c11","boss");mute.action("hz_a");mute.serious=true;mute.present()
+	t.check(mute.voiced(mute.item()) and not mute.hearable(mute.item()) and not mute.listen_first and not mute.line_hidden(),"voices off: a serious line keeps its text")
+	var nofile=Training.new(stub(t))
+	t.check(not nofile.hearable({"es":"Una línea sin grabación.","voiced":true}),"a line flagged voiced but with no recording is not hidden")
+	# Answering without LB reveals the line on the feedback screen.
+	var a=Training.new(stub(t));a.open("c11","boss");a.action("hz_a");a.serious=true;a.present()
+	pick(a,false)
+	t.check(a.phase=="wrong" and not a.line_hidden() and a.line_shown,"the answer shows the line")
+	# An unvoiced line keeps its text in the second phase.
+	var u=Training.new(stub(t));u.open("c11","boss");u.action("hz_a")
+	var k=-1
+	for q in range(u.items.size()):
+		if not u.voiced(u.items[q]):k=q
+	t.check(k>=0,"c11 has an unvoiced boss line")
+	if k>=0:
+		u.serious=true;u.queue.erase(k);u.queue.push_front(k);u.present()
+		t.check(not u.listen_first and not u.line_hidden(),"serious: an unvoiced line keeps its text")
+		u.action("hz_prev");t.check(u.english,"and its English toggle still works")
+	# Reached in a real fight: after «¡Se puso serio!» the next voiced line is listen-first.
+	var r=Training.new(stub(t));r.open("c11","boss");r.action("hz_a")
+	var guard=0;var seen=false
+	while r.phase=="ask" and guard<20:
+		guard+=1
+		if r.serious and r.voiced(r.item()):
+			seen=r.line_hidden();break
+		right_and_next(r)
+	t.check(seen,"after «¡Se puso serio!» a voiced line is listen-first")
+	# Training never does this.
+	var tn=Training.new(stub(t));tn.open("c11","train");tn.serious=true;tn.present()
+	t.check(not tn.listen_first,"training lines are never listen-first")
+	# No timer: waiting on a hidden line changes nothing.
+	var n=Training.new(stub(t));n.open("c11","boss");n.action("hz_a");n.serious=true;n.present()
+	var clock=int(n.game.profile.d.memory.clock);var id=str(n.item().id)
+	for i in range(60):n.tick(1.0)
+	t.check(n.phase=="ask" and n.line_hidden() and str(n.item().id)==id and int(n.game.profile.d.memory.clock)==clock,"a listen-first line waits for you")
+
+# The counter window starts after the recorded line finishes (game.voice.playing).
+func voice_wait(t):
+	var g=VoiceStub.new()
+	var base=stub(t);g.content=base.content;g.profile=base.profile
+	var tr=Training.new(g);tr.open("c01","boss");tr.action("hz_a")
+	t.check(tr.voiced(tr.item()) and tr.voice_busy(),"a recorded boss line is playing")
+	tr.tick(30.0)
+	t.check(tr.counter_t==0.0 and tr.counter_open(),"the window waits while the line plays")
+	g.voice.playing=false
+	tr.tick(1.0)
+	t.check(is_equal_approx(tr.counter_t,1.0) and not tr.voice_busy(),"then it starts counting")
+	tr.tick(tr.counter_win)
+	t.check(not tr.counter_open() and tr.phase=="ask","and closes as before, with the turn still open")
+	# An unvoiced line never waits on the player.
+	var u=Training.new(g);u.open("c01","boss");u.action("hz_a")
+	var k=-1
+	for q in range(u.items.size()):
+		if not u.voiced(u.items[q]):k=q;break
+	if k>=0:
+		g.voice.playing=true
+		u.queue.erase(k);u.queue.push_front(k);u.present();u.tick(1.0)
+		t.check(not u.voice_busy() and is_equal_approx(u.counter_t,1.0),"an unvoiced line counts at once")
+	# Training waits the same way.
+	g.voice.playing=true
+	var tn=Training.new(g);tn.open("c01","train")
+	if tn.voiced(tn.item()):
+		tn.tick(20.0);t.check(tn.counter_t==0.0 and tn.counter_open(),"training waits for the recorded line too")
+	# No voice player (tests, headless): the window counts at once.
+	var plain=Training.new(stub(t));plain.open("c01","boss");plain.action("hz_a");plain.tick(1.0)
+	t.check(not plain.voice_busy() and is_equal_approx(plain.counter_t,1.0),"no voice player: the window counts at once")
+
+# Boss fights ------------------------------------------------------------------
+func boss_item(cid:String,id:String)->Dictionary:
+	for it in chapters[cid].boss.items:
+		if str(it.id)==id:return it
+	return {}
+
+func intents(t):
+	var BI=load("res://src/boss_intent.gd")
+	var bad=[]
+	for cid in chapters:
+		for it in chapters[cid].boss.items:
+			var i=BI.for_item(it)
+			if str(i.get("es","")).is_empty() or str(i.get("en","")).is_empty() or not str(i.get("icon","")) in BI.ICONS:bad.append(str(it.id))
+			if str(i.get("es","")).length()>44:bad.append(str(it.id)+" long")
+	t.check(bad.is_empty(),"every boss line has a short Spanish intent, an English sub-line and an icon %s"%str(bad))
+	t.check(BI.for_item(boss_item("c01","c01_b02")).key=="own" and BI.for_item(boss_item("c01","c01_b02")).icon=="ask","a first try at Abuela's question reads as her own question, with no register")
+	t.check(BI.for_item(boss_item("c01","c01_b02"),false,true).key=="ask_usted","after a miss the retry reads «con usted»")
+	t.check(BI.for_item(boss_item("c01","c01_b02"),false,true,chapters["c01"].intents).key=="ask_usted","the retry's register cue wins over the authored scene")
+	t.check(BI.for_item(boss_item("c01","c01_b01")).key=="talk" and BI.for_item(boss_item("c01","c01_b01"),false,true).key=="usted","Abuela's compliment: usted only as help on the retry")
+	t.check(BI.for_item(boss_item("c01","c01_b06"),false,true).key in ["ask_tu","tu"],"Tari again: the tú cue on a register line")
+	t.check(not BI.for_item(boss_item("c01","c01_b03"),false,true).key in ["ask_tu","tu","ask_usted","usted"],"a ser miss gets no register cue on the retry")
+	var leaks=[]
+	for cid in chapters:
+		for it in chapters[cid].boss.items:
+			var k=str(BI.for_item(it).key)
+			if k in ["usted","tu","ask_usted","ask_tu"] or str(BI.for_item(it).es).contains("usted") or str(BI.for_item(it).es).contains(" tú"):leaks.append(str(it.id))
+	t.check(leaks.is_empty(),"no first-try intent names the answer's register %s"%str(leaks))
+	t.check(BI.tense("Ayer está cerrado.")=="" and BI.tense("Siempre voy al mercado.")=="","time words alone never decide the tense")
+	t.check(BI.for_item(boss_item("c09","c09_b01")).key=="pret","a finished event reads as «algo que pasó»")
+	t.check(BI.for_item(boss_item("c10","c10_b01")).key=="imp","«tenía» reads as the background past")
+	t.check(BI.for_item(boss_item("c11","c11_b01")).key=="mix","telón plus flash reads as the past mix")
+	t.check(BI.for_item(boss_item("c04","c04_b01")).key=="fast","a long direction line is fast talk")
+	t.check(BI.for_item(boss_item("c07","c07_b01")).key=="order","«Tráeme…» is an order")
+	t.check(BI.for_item(boss_item("c09","c09_b04")).key=="ask_past","«¿Qué hiciste anoche?» asks about the past")
+	var own={"es":"x","mode":"listen","intent":{"es":"Te va a cantar","en":"A song","icon":"listen"}}
+	t.check(BI.for_item(own).es=="Te va a cantar","an explicit intent on the line wins")
+	t.check(BI.for_item(boss_item("c09","c09_b01"))==BI.for_item(boss_item("c09","c09_b01")),"the same line always shows the same intent")
+	var tr=Training.new(stub(t));tr.open("c01","boss");tr.action("hz_a")
+	var c01i=chapters["c01"].intents
+	t.check(tr.phase=="ask" and tr.intent.get("key","")==BI.for_item(tr.item(),false,false,c01i).key and tr.intent.es==str(c01i[str(tr.item().concept)].es),"the boss turn shows its authored intent")
+	pick(tr,true)
+	var nxt=tr.next_intent()
+	t.check(not nxt.is_empty() and nxt.es==BI.for_item(tr.items[int(tr.queue[0])],false,false,c01i).es,"after a hit the next move is shown")
+	var tn=Training.new(stub(t));tn.open("c01","train")
+	t.check(not tn.intent.is_empty() and tn.intent.es==str(c01i[str(tn.item().concept)].es),"training fights show the intent line too")
+	authored(t)
+
+# Authored per-concept intents (chapters.json "intents"): every line of every chapter has one,
+# short, in Spanish with an English sub-line, and none names the register.
+func authored(t):
+	var BI=load("res://src/boss_intent.gd")
+	var bad=[];var leaks=[];var fallback=[]
+	for cid in chapters:
+		var a=chapters[cid].get("intents",{})
+		for k in a:
+			var e=a[k]
+			var es=str(e.get("es",""));var en=str(e.get("en",""))
+			if es.is_empty() or en.is_empty() or es.length()>44 or en.length()>40 or not str(e.get("icon","")) in BI.ICONS:bad.append(cid+":"+str(k))
+			var low=" "+es.to_lower()+" "
+			for w in ["usted"," tú ","de tú","con tú"," ud.","en confianza","con respeto"]:
+				if low.contains(w):leaks.append(cid+":"+str(k))
+			if en.to_lower().contains("usted") or en.to_lower().contains("formal") or en.to_lower().contains("casual"):leaks.append(cid+":"+str(k)+" en")
+		for it in chapters[cid].train+chapters[cid].boss.items:
+			var i=BI.for_item(it,false,false,a)
+			if not str(i.key) in ["concept","own"]:fallback.append(str(it.id))
+	t.check(bad.is_empty(),"authored intents are short, in Spanish and English, with a known icon %s"%str(bad))
+	t.check(leaks.is_empty(),"no authored intent names usted or tú %s"%str(leaks))
+	t.check(fallback.is_empty(),"every training and boss line has an authored intent on its first try %s"%str(fallback))
+	# A "concept|mode" key wins over the plain concept key.
+	var c05=chapters["c05"].intents
+	t.check(BI.for_item(boss_item("c05","c05_b02"),false,false,c05).es==str(c05["c05_gustar|listen"].es) and BI.for_item(chapters["c05"].train[0],false,false,c05).es==str(c05["c05_gustar"].es),"a mode-specific intent wins for that mode only")
+	# The heuristics stay as the fallback when the chapter has no intent for a concept.
+	var odd=boss_item("c09","c09_b01").duplicate(true);odd["concept"]="c09_none"
+	t.check(BI.for_item(odd,false,false,chapters["c09"].intents).key=="pret","no authored intent: the heuristics read the line")
+	t.check(BI.authored_for(odd,{}).is_empty() and BI.authored_for({"concept":"x"},{"x":{"es":""}}).is_empty(),"empty or missing authored intents are ignored")
+	var own={"es":"x","mode":"listen","concept":"c09_evento","intent":{"es":"Te va a cantar","en":"A song","icon":"listen"}}
+	t.check(BI.for_item(own,false,false,chapters["c09"].intents).es=="Te va a cantar","an explicit intent on the line still wins")
+	var long=BI.authored_for(boss_item("c11","c11_b01"),chapters["c11"].intents)
+	t.check(long.get("fast",false)==true,"a long listen line still reads «Larga» with an authored intent")
+
+func counter(t):
+	var g=stub(t);var d=g.profile.d
+	var tr=Training.new(g);tr.open("c01","boss");tr.action("hz_a")
+	t.check(tr.counter_open() and tr.counter_win>=tr.COUNTER_MIN,"the «¡Contra!» window opens with the boss line")
+	var cash=int(d.cash)
+	pick(tr,true)
+	t.check(tr.countered and tr.counters==1,"a right answer inside the window is a Counter")
+	tr.tick(1.2)
+	t.check(is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT-tr.COUNTER_BONUS),"a Counter takes bonus Respeto")
+	t.check(int(d.cash)==cash,"a Counter pays no pesos on its own")
+	var slow=Training.new(stub(t));slow.open("c01","boss");slow.action("hz_a")
+	slow.tick(slow.counter_win+.1)
+	t.check(not slow.counter_open() and slow.phase=="ask","past the window the turn is still yours")
+	pick(slow,true)
+	t.check(not slow.countered and slow.phase=="right","answering after the window is a normal hit")
+	slow.tick(1.2)
+	t.check(is_equal_approx(slow.respect,slow.respect_max-slow.BASE_HIT),"a normal hit takes the base Respeto")
+	# Heavier hit: longer hit stop, bigger lunge, more sparks.
+	var a=Training.new(stub(t));a.open("c01","boss");a.action("hz_a");pick(a,true)
+	var sp_counter=a.sparks.size();var lunge_counter=a.lunge_len
+	a.resolve(1.0);var stop_counter=a.hitstop
+	var b=Training.new(stub(t));b.open("c01","boss");b.action("hz_a");b.tick(b.counter_win+.1);pick(b,true)
+	var sp_plain=b.sparks.size();var lunge_plain=b.lunge_len
+	b.resolve(1.0)
+	t.check(stop_counter>b.hitstop and lunge_counter>lunge_plain and sp_counter>sp_plain,"a Counter hits heavier (hit stop, lunge, sparks)")
+	t.check(a.combo==1 and a.result().get("counters",0)==1,"Golpes seguidos and the Counter count are kept")
+	# English seen before answering: no Counter, the answer still lands.
+	var e=Training.new(stub(t));e.open("c01","boss");e.action("hz_a");e.action("hz_prev")
+	t.check(not e.counter_open(),"English seen closes the Counter window")
+	pick(e,true);t.check(not e.countered and e.phase=="right","with help it is a normal hit")
+	# The Clinic never has a Counter (training has a light one: see train_layer).
+	var cl=Training.new(stub(t));cl.open_items(chapters["c01"].train.slice(0,3))
+	t.check(cl.deck=="clinic" and cl.intent.is_empty() and not cl.counter_open(),"the Clinic has no intent and no Counter")
+	pick(cl,true)
+	t.check(not cl.countered and cl.counters==0 and cl.shield==0,"a Clinic answer is never a Counter")
+	# A miss in a boss still costs PV only.
+	var m=Training.new(g);m.open("c01","boss");m.action("hz_a")
+	var cash2=int(d.cash);var xp2=int(d.xp)
+	pick(m,false)
+	t.check(m.pv==m.pv_max-m.MISS_COST.boss and int(d.cash)==cash2 and int(d.xp)==xp2 and m.combo==0,"a boss miss costs PV only")
+	# Three Counters fill the shield; it blocks the PV of the next miss, which is still graded.
+	var s=Training.new(stub(t));s.open("c01","boss");s.action("hz_a")
+	for i in range(s.SHIELD_AT):right_and_next(s)
+	t.check(s.shield==s.SHIELD_AT,"three Counters fill the shield")
+	var spv=s.pv;var sclock=int(s.game.profile.d.memory.clock);var sid=str(s.item().id)
+	pick(s,false)
+	t.check(s.pv==spv and s.shielded and s.shield==0 and s.missed.has(sid) and int(s.game.profile.d.memory.clock)==sclock+1,"a full shield blocks the PV; the miss is still graded")
+	s.action("hz_a");pick(s,false)
+	t.check(s.pv==spv-s.MISS_COST.boss,"an empty shield: the next miss costs PV as before")
+
+func no_timer(t):
+	var g=stub(t);var d=g.profile.d
+	var tr=Training.new(g);tr.open("c02","boss");tr.action("hz_a")
+	var clock=int(d.memory.clock);var id=str(tr.item().id);var pv=tr.pv
+	for i in range(120):tr.tick(1.0)
+	t.check(tr.phase=="ask" and str(tr.item().id)==id and tr.pv==pv and int(d.memory.clock)==clock,"two minutes of waiting in a boss turn changes nothing")
+	t.check(not tr.counter_open(),"only the bonus window closes")
+	pick(tr,true)
+	t.check(tr.phase=="right" and tr.right==1 and int(d.memory.clock)==clock+1,"the late answer still counts")
+	for i in range(30):tr.tick(1.0)
+	t.check(tr.phase=="right","the hit screen waits for you too")
+
+func serious(t):
+	var tr=Training.new(stub(t));tr.open("c01","boss");tr.action("hz_a")
+	var hard=tr.hard_concept()
+	t.check(hard==str(chapters["c01"].boss.get("hard","")),"the boss's hardest point comes from chapters.json")
+	crit_and_next(tr)
+	t.check(not tr.serious and tr.answered()==1,"a perfect first line (Counter and critical) does not skip phase 1")
+	pick(tr,true);tr.tick(1.2)
+	t.check(tr.serious and tr.banner_t>0 and tr.answered()==tr.serious_after() and tr.serious_after()==2,"after a third of the lines (two of six): «¡Se puso serio!»")
+	t.check(tr.queue.size()>=3,"the second phase starts with at least three lines left")
+	var hard_left=0
+	for q in tr.queue:if str(tr.items[int(q)].concept)==hard:hard_left+=1
+	var front_ok=true
+	for k in range(hard_left):front_ok=front_ok and str(tr.items[int(tr.queue[k])].concept)==hard
+	t.check(hard_left==0 or front_ok,"its hardest lines move to the front")
+	t.check(tr.next_intent().get("serious",false)==true,"the next move reads as serious")
+	var size=tr.queue.size()
+	tr.action("hz_a")
+	t.check(tr.intent.get("serious",false)==true and tr.queue.size()==size,"nothing is added: only the order shifts")
+	t.check(Training.new(null).hard_concept()=="","no chapter: no hard point")
+	var guard=0
+	while tr.phase=="ask" and guard<20:
+		guard+=1;right_and_next(tr)
+	t.check(tr.won and tr.stars()==3,"a serious boss still ends in a clean win")
+	var tn=Training.new(stub(t));tn.open("c01","train")
+	while tn.phase=="ask":right_and_next(tn)
+	t.check(not tn.serious,"training never gets serious")
+
+func boss_art(t):
+	var g=stub(t)
+	var tr=Training.new(g);tr.open("c01","boss")
+	t.check(tr.boss_art_ref()=="portraits:carmen" and tr.boss_portrait()!=null,"Abuela's boss slot is her own portrait")
+	var missing=[]
+	for cid in chapters:
+		var b=Training.new(g);b.open(cid,"boss")
+		if not b.boss_art_ref().is_empty() and b.boss_portrait()==null:missing.append(cid)
+	t.check(missing.is_empty(),"every boss art key points at an existing portrait %s"%str(missing))
+	var c08=Training.new(g);c08.open("c08","boss")
+	t.check(c08.boss_art_ref()=="" and c08.boss_portrait()==null and str(c08.person(str(c08.chapter.boss.who)).name)!="","no portrait: the speaker's own name card fills the big slot (no stand-in guardian)")
+	var odd=Training.new(g);odd.open("c01","boss")
+	odd.chapter=odd.chapter.duplicate(true);odd.chapter.boss["art"]="portraits:nobody"
+	t.check(odd.boss_portrait()==null,"an unknown art key falls back to the guardian")
+	odd.chapter.boss["art"]="nonsense";t.check(odd.boss_art_ref()=="","a malformed art key is ignored")
+	odd.chapter.boss.erase("art");t.check(odd.boss_art_ref()=="","no art key: guardian")
+	var c13=Training.new(g);c13.open("c13","boss")
+	t.check(c13.boss_on_call(),"Tía Tachi's boss is framed as a video call")
+	t.check(not tr.boss_on_call(),"Abuela is there in person")
+
+func finale(t):
+	var g=stub(t);var tr=Training.new(g);var got=[]
+	tr.finished.connect(func(r):got.append(r))
+	tr.open("c01","boss");tr.action("hz_a")
+	for i in range(tr.items.size()-1):right_and_next(tr)
+	pick(tr,true);tr.tick(1.2)
+	t.check(tr.queue.is_empty() and tr.slowmo>0,"the final blow starts slow motion")
+	tr.tick(.3)
+	t.check(tr.slowmo<tr.SLOWMO_TIME,"slow motion runs in real time")
+	tr.action("hz_a")
+	t.check(tr.phase=="end" and tr.finale_t<tr.FINALE_TIME and tr.active,"the win moment plays before the card")
+	tr.tick(.5);t.check(tr.stamp==0.0,"the card waits for the ribbon to land")
+	tr.action("hz_a")
+	t.check(tr.active and tr.finale_t>=tr.FINALE_TIME and got.is_empty(),"A skips the win moment to the card")
+	tr.action("hz_a")
+	t.check(not tr.active and got.size()==1 and got[0].won,"then A closes the card")
+	g.profile.d.reduce_motion=true
+	var calm=Training.new(g);calm.open("c01","boss");calm.action("hz_a")
+	while calm.phase=="ask":right_and_next(calm)
+	t.check(calm.phase=="end" and calm.slowmo==0.0 and calm.finale_t>=calm.FINALE_TIME,"reduced motion: no slow motion, straight to the card")
+	g.profile.d.reduce_motion=false
+
+func saved_at_end(t):
+	var g=Recorder.new()
+	var base=stub(t);g.content=base.content;g.profile=base.profile
+	var tr=Training.new(g);var got=[]
+	tr.finished.connect(func(r):got.append(r))
+	tr.open("c02","train")
+	var guard=0
+	while tr.phase!="end" and guard<60:
+		guard+=1;right_and_next(tr)
+	t.check(tr.phase=="end" and g.calls.size()==1 and tr.recorded,"the win is recorded when the fight ends, before the end card closes")
+	t.check(g.calls.size()==1 and g.calls[0].get("won",false) and g.calls[0].get("recorded",false),"the recorded result is a win flagged as recorded")
+	t.check(tr.paid_line().contains("sin pesos nuevos"),"a replay that pays nothing says so on the card")
+	g.pay={"cash":31,"xp":24,"ribbon":false,"unlocked":"","first":true};tr.payout=g.pay
+	t.check(tr.paid_line().contains("+31 pesos") and tr.paid_line().contains("+24 XP"),"the card shows what was really paid")
+	tr.action("hz_a")
+	t.check(got.size()==1 and got[0].get("recorded",false) and g.calls.size()==1,"closing the card emits once and records nothing new")
+	# A boss win carries the ribbon and the unlocked chapter onto the card.
+	var b=Training.new(g);b.open("c01","boss");b.action("hz_a")
+	g.pay={"cash":45,"xp":40,"ribbon":true,"unlocked":"c02","first":true}
+	guard=0
+	while b.phase!="end" and guard<40:
+		guard+=1;right_and_next(b)
+	t.check(b.payout.get("ribbon",false) and b.unlocked_name().contains(str(chapters["c02"].name)),"boss end card names the chapter it opens")
+	t.check(not b.ribbon_text().contains(str(chapters["c01"].ribbon.en)) and b.ribbon_text_en()==str(chapters["c01"].ribbon.en),"ribbon line: Spanish and English on separate lines")
+
+func feel(t):
+	var g=stub(t);var tr=Training.new(g)
+	tr.open("c01","train")
+	t.check(tr.choice_keys()==" ".join(tr.KEYS.slice(0,tr.order.size())),"footer lists only the keys on screen")
+	pick(tr,true)
+	t.check(tr.sparks.size()>=9,"a right answer throws combo sparks")
+	tr.resolve(1.0)
+	t.check(tr.hitstop>0 and tr.jolt>0,"the hit starts a hit stop and a camera jolt")
+	var lunge=tr.lunge;var sparks=tr.sparks.duplicate(true)
+	tr.tick(.05)
+	t.check(tr.lunge==lunge and tr.sparks.size()==sparks.size() and tr.sparks[0].p==sparks[0].p,"hit stop freezes the whole scene")
+	tr.tick(.1)
+	t.check(tr.hitstop==0.0,"then the scene moves again")
+	g.profile.d.reduce_motion=true
+	var calm=Training.new(g);calm.open("c01","train");pick(calm,true)
+	t.check(calm.sparks.is_empty(),"reduced motion: no sparks")
+	t.check(tr.foe_name()=="Guardián del entrenamiento","training foe is the room's guardian")
+	var b=Training.new(g);b.open("c01","boss")
+	t.check(b.foe_name()==str(b.person(str(chapters["c01"].boss.who)).name) and b.guardian_art()!=tr.guardian_art(),"the boss has its own name and art")
+	# The chapter hook shows only when it names a word of this line.
+	var it={"hook":"Elders get usted.","choices":[{"es":"Muy bien, ¿y usted?","ok":true},{"es":"No, gracias.","ok":false}],"es":"x"}
+	t.check(tr.hook_fits(it,it.choices[0]) and tr.hook_fits(it,it.choices[1]),"hook shown when the right line uses its word")
+	var it2={"hook":"Elders get usted.","choices":[{"es":"Sí, con gusto.","ok":true},{"es":"No, gracias.","ok":false}],"es":"x"}
+	t.check(not tr.hook_fits(it2,it2.choices[1]),"hook hidden when it is not about this line")
+	var it3={"hook":"Emily and the brothers get eres.","choices":[{"es":"Soy el novio de Emily.","ok":true},{"es":"Es el novio de Emily.","ok":false}],"es":"x"}
+	t.check(not tr.hook_fits(it3,it3.choices[0]),"a name in the hook is not a reason to show it")
+
+func decks(t):
+	var tr=Training.new(stub(t))
+	for id in chapters:
+		tr.chapter=chapters[id]
+		t.check(tr.deck_items("train").size()==chapters[id].train.size(),"every training item of %s is playable"%id)
+		t.check(tr.deck_items("boss").size()==chapters[id].boss.items.size(),"every boss item of %s is playable"%id)
+
+func brief(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	var clock=int(d.memory.clock)
+	tr.open("c01","brief")
+	var ch=chapters["c01"]
+	t.check(tr.active and tr.phase=="brief" and tr.cards.size()==ch.brief.size(),"door opens the brief cards in order")
+	t.check(tr.deck=="train","a brief open becomes the training deck")
+	tr.action("hz_a")
+	t.check(tr.card==1 and g.last_voice==str(ch.brief[1].es),"voiced scene line plays on its card")
+	tr.action("hz_y");t.check(tr.english,"Y shows English in the brief")
+	tr.action("hz_y");t.check(not tr.english,"Y hides English again")
+	var heard=g.spoken.size()
+	tr.action("hz_lb");t.check(g.spoken.size()==heard+1 and g.last_voice==str(ch.brief[1].es),"LB replays the card")
+	tr.action("hz_b");t.check(tr.card==0 and tr.phase=="brief","B goes back one card")
+	tr.action("hz_a")
+	var examples=0;var guard=0
+	while tr.phase=="brief" and guard<40:
+		guard+=1
+		var c=tr.cards[tr.card]
+		if str(c.kind)=="example":
+			examples+=1
+			if tr.voiced(c):
+				t.check(not tr.revealed,"voiced example %d is heard before it is shown"%examples)
+				var at=tr.card
+				tr.action("hz_a")
+				t.check(tr.revealed and tr.card==at,"first A reveals the example text")
+			else:t.check(tr.revealed,"example %d with no recording shows at once (no silent wait)"%examples)
+		tr.action("hz_a")
+	t.check(examples==3,"three examples in the brief")
+	t.check(tr.phase=="ask" and tr.items.size()==ch.train.size() and tr.pv==tr.pv_max,"brief flows into the training fight")
+	t.check(int(d.memory.clock)==clock,"the brief grades nothing")
+	tr.tick(120.0)
+	t.check(tr.phase=="ask" and int(d.memory.clock)==clock,"no answer clock: waiting changes nothing")
+	# Auto reveal after the example has played
+	var tr2=Training.new(stub(t));tr2.open("c01","brief")
+	var g2=0
+	while g2<20 and not (str(tr2.cards[tr2.card].kind)=="example" and not tr2.revealed):
+		g2+=1;tr2.action("hz_a")
+	if tr2.phase=="brief" and not tr2.revealed:
+		tr2.tick(3.1);t.check(tr2.revealed,"example text shows after the audio")
+	# An unvoiced example card is shown straight away.
+	var tr3=Training.new(stub(t));tr3.open("c01","brief")
+	tr3.cards=[{"kind":"example","es":"Línea sin grabación de prueba.","en":"Test line.","why":"x"}];tr3.card=0;tr3.show_card()
+	t.check(tr3.revealed,"no recording: the example is not hidden behind Escucha")
+
+func order(t):
+	var g=stub(t);var a=Training.new(g);var b=Training.new(g)
+	a.open("c02","train");b.open("c02","train")
+	t.check(a.order==b.order and a.order.size()==a.item().choices.size(),"choice order is the same for the same item and day")
+	var changed=0
+	for it in a.items:
+		var x=a.shuffle_for(it,0)
+		a.day+=1
+		if a.shuffle_for(it,0)!=x:changed+=1
+		a.day-=1
+		t.check(a.shuffle_for(it,1).find(a.correct_index(it))!=x.find(a.correct_index(it)),"a retry moves the right answer "+str(it.id))
+	t.check(changed>0,"another day reshuffles some items")
+
+func right_path(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c01","train")
+	var cash=int(d.cash);var clock=int(d.memory.clock)
+	var it=tr.item();var id=str(it.id)
+	t.check(tr.phase=="ask" and g.last_voice==str(it.es),"voiced prompt plays on its own")
+	# These checks are about strikes, so each answer comes after the training counter window.
+	late(tr);pick(tr,true)
+	t.check(tr.phase=="right" and int(d.memory.clock)==clock+1,"right answer graded once")
+	var tk=str(tr.run_tickets.get("%s#0"%id,""))
+	t.check(not tk.is_empty() and d.memory.tickets.has(tk),"each answer gets its own memory ticket")
+	t.check(str(d.memory.tickets.get(tk,{}).get("context",""))=="chapter","training answers keep the chapter context")
+	t.check(tr.respect==tr.respect_max and not tr.strike_done,"strike bar open after a right answer")
+	tr.action("hz_lb");t.check(g.last_voice==str(it.choices[tr.picked].es),"LB replays the right line")
+	tr.tick(1.2)
+	t.check(tr.strike_done and is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT),"ignored strike still deals baseline damage")
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.current==1 and tr.right==1,"next prompt after a right answer")
+	late(tr);pick(tr,true);tr.tick(tr.STRIKE_CENTER);tr.action("hz_a")
+	t.check(tr.strike_grade=="crit" and tr.crits==1 and is_equal_approx(tr.respect,tr.respect_max-3*tr.BASE_HIT),"center strike is a critical x2")
+	tr.action("hz_a")
+	late(tr);pick(tr,true);tr.tick(.01);tr.action("hz_a")
+	t.check(tr.strike_grade=="glance" and tr.right==3,"late or early strike is a glance and still counts")
+	t.check(int(d.cash)==cash and tr.pesos==6 and tr.xp==12,"fixed rewards are tallied for the caller, not paid here")
+	t.check(g.sounds.has("ok") and g.sounds.has("crit"),"right and crit sounds")
+
+func wrong_path(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c01","train")
+	var cash=int(d.cash);var xp=int(d.xp);var clock=int(d.memory.clock)
+	var it=tr.item();var id=str(it.id);var miss_index=tr.current
+	var first_slot=slot_for(tr,true)
+	var before=row(g,str(it.concept))
+	pick(tr,false)
+	t.check(tr.phase=="wrong" and tr.pv==tr.pv_max-tr.MISS_COST.train,"wrong answer spends PV inside the fight")
+	t.check(g.last_voice==str(it.choices[tr.correct_index(it)].es),"the right line is spoken")
+	t.check(int(tr.queue[1])==miss_index and int(tr.queue[0])!=miss_index,"missed line returns after one other prompt")
+	t.check(int(d.memory.clock)==clock+1 and tr.missed==[id] and tr.first[id]==false,"miss graded once and listed")
+	var note=g.profile.memory.journal(d)
+	t.check(not note.is_empty() and str(note[0].get("why",""))==str(it.choices[tr.picked].why),"the clinic notebook keeps why the pick was wrong")
+	t.check(int(d.cash)==cash and int(d.xp)==xp,"a miss costs no pesos or XP")
+	t.check(int(row(g,str(it.concept)).get("stage",0))>=int(before.get("stage",0)),"a miss never lowers the stage")
+	tr.action("hz_lb");t.check(g.last_voice==str(it.choices[tr.correct_index(it)].es),"LB replays the right line after a miss")
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.current!=miss_index,"one other prompt comes first")
+	right_and_next(tr)
+	t.check(tr.current==miss_index and int(tr.attempts[id])==1,"then the missed line is back")
+	t.check(slot_for(tr,true)!=first_slot,"the right answer moved on the retry")
+	t.check(tr.english and tr.english_seen,"training retry shows the English line")
+	var assisted=int(row(g,str(it.concept)).get("assisted",0))
+	pick(tr,true)
+	t.check(int(row(g,str(it.concept)).get("assisted",0))==assisted+1,"a retry after a miss is graded as assisted")
+	t.check(tr.first[id]==false,"first try stays a miss on the card")
+	t.check(tr.pesos==4 and tr.xp==8,"the retry still pays the line: a miss never costs its pesos")
+
+func tickets(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c03","train")
+	var clock=int(d.memory.clock)
+	pick(tr,true)
+	for a in ["hz_b","hz_x","hz_y","hz_lb"]:tr.action(a)
+	t.check(int(d.memory.clock)==clock+1,"buttons after an answer never grade it again")
+	tr.tick(1.2);tr.action("hz_a")
+	t.check(int(d.memory.clock)==clock+1,"moving on does not grade")
+	# English before answering counts as help.
+	var it=tr.item();var assisted=int(row(g,str(it.concept)).get("assisted",0))
+	tr.action("hz_prev");t.check(tr.english and tr.english_seen,"LT shows English in the fight")
+	tr.action("hz_prev");t.check(not tr.english and tr.english_seen,"hiding it again still counts as seen")
+	pick(tr,true)
+	t.check(int(row(g,str(it.concept)).get("assisted",0))==assisted+1,"English seen before answering is assisted")
+	# A new run the same day is new evidence: its answers are graded, misses included.
+	var again=Training.new(g);again.open("c03","train")
+	var c2=int(d.memory.clock)
+	pick(again,false)
+	t.check(int(d.memory.clock)==c2+1,"a replay the same day grades its answers (fresh tickets)")
+	t.check(again.run_tickets.size()==1,"one ticket for that one answer")
+	for a in ["hz_lb","hz_b","hz_x","hz_y"]:again.action(a)
+	t.check(int(d.memory.clock)==c2+1,"buttons after the replay's answer do not grade it again")
+	# The same answer processed twice reuses its ticket.
+	var key=again.run_tickets.keys()[0]
+	var r1=g.profile.remember(str(again.items[0].concept),true,false,"chapter",str(again.run_tickets[key]),3)
+	t.check(int(d.memory.clock)==c2+1 and r1.get("grade",-1)==0,"reprocessing one answer is not a second grade")
+
+func ko(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c02","train")
+	right_and_next(tr)
+	var pesos=tr.pesos;var cash=int(d.cash)
+	var misses=int(ceil(float(tr.pv_max)/float(tr.MISS_COST.train)))
+	for i in range(misses):
+		t.check(tr.phase=="ask","still fighting before miss %d"%(i+1))
+		pick(tr,false)
+		if i<misses-1:tr.action("hz_a")
+	t.check(tr.pv==0 and tr.phase=="wrong","last miss still shows its feedback first")
+	tr.action("hz_a")
+	t.check(tr.phase=="ko","then the KO card")
+	var clock=int(d.memory.clock)
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.pv==tr.pv_max and tr.kos==1,"KO restarts the fight at full PV")
+	t.check(tr.queue.size()==tr.items.size() and tr.respect==tr.respect_max,"the whole deck comes back")
+	t.check(tr.pesos==pesos and int(d.cash)==cash and int(d.memory.clock)==clock,"KO keeps rewards and grades nothing")
+	t.check(tr.missed.size()>=1 and tr.wrong==misses,"misses stay listed after a KO")
+	var guard=0
+	while tr.phase!="end" and guard<60:
+		guard+=1;right_and_next(tr)
+	t.check(tr.phase=="end" and tr.won,"the restarted fight can be won")
+
+func stars(t):
+	var g=stub(t);var tr=Training.new(g)
+	var got=[]
+	tr.finished.connect(func(r):got.append(r))
+	tr.open("c03","train")
+	var clock=int(g.profile.d.memory.clock)
+	while tr.phase=="ask":crit_and_next(tr)
+	t.check(tr.phase=="end" and tr.won and tr.stars()==3 and tr.respect==0.0,"on-time run: three stars and no Respeto left")
+	t.check(int(g.profile.d.memory.clock)==clock+tr.items.size(),"one grade per answer over the run")
+	tr.action("hz_a")
+	t.check(not tr.active and got.size()==1,"finished emits once")
+	var r=got[0] if got.size()==1 else {}
+	t.check(r.get("chapter","")=="c03" and r.get("deck","")=="train" and r.get("stars",0)==3 and r.get("won",false) and r.get("right",0)==tr.items.size() and r.get("wrong",-1)==0 and r.get("missed_ids",[1])==[],"result fields after a clean run")
+	tr.action("hz_a");t.check(got.size()==1,"no second emit")
+	var tr2=Training.new(stub(t));tr2.open("c04","train")
+	var guard=0;var misses=0
+	while tr2.phase=="ask" and guard<60:
+		guard+=1
+		if misses<3 and int(tr2.attempts.get(str(tr2.item().id),0))==0:
+			misses+=1;wrong_and_next(tr2)
+		else:crit_and_next(tr2)
+	var r2=tr2.result()
+	t.check(r2.won and r2.wrong==3 and r2.missed_ids.size()==3 and r2.right==tr2.items.size(),"misses are counted and listed")
+	t.check(r2.stars==3,"misses never lower the stars: on-time strikes keep all three")
+	t.check(tr2.paid_line().contains("Bien a la primera: %d de %d"%[tr2.items.size()-3,tr2.items.size()]),"first-try accuracy stays on the card as feedback")
+	var tr3=Training.new(stub(t));tr3.open("c03","train")
+	while tr3.phase=="ask":right_and_next(tr3)
+	t.check(tr3.won and tr3.stars()==1,"ignored strikes: a win with one star")
+	var tr4=Training.new(stub(t));tr4.open("c03","train")
+	while tr4.phase=="ask":
+		pick(tr4,true);tr4.tick(tr4.STRIKE_CENTER+.2);tr4.action("hz_a");tr4.action("hz_a")
+	t.check(tr4.won and tr4.stars()==2,"strikes near the mark: two stars")
+
+func boss(t):
+	var g=stub(t);var tr=Training.new(g)
+	var ch=chapters["c01"]
+	tr.open("c01","boss")
+	t.check(tr.phase=="brief" and tr.cards.size()==1 and str(tr.cards[0].es)==str(ch.boss.intro.es),"boss opens with its intro")
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.deck=="boss" and tr.items.size()==ch.boss.items.size() and str(tr.item().id)==str(ch.boss.items[0].id),"boss deck uses the boss lines")
+	t.check(not tr.english,"boss starts with no English")
+	var it=tr.item();var assisted=int(row(g,str(it.concept)).get("assisted",0))
+	tr.action("hz_prev");pick(tr,true)
+	t.check(int(row(g,str(it.concept)).get("assisted",0))==assisted+1,"English pressed in a boss fight is assisted")
+	tr.tick(1.2);tr.action("hz_a")
+	var miss_id=str(tr.item().id)
+	wrong_and_next(tr);right_and_next(tr)
+	t.check(str(tr.item().id)==miss_id and not tr.english,"boss retry gets no English unless pressed")
+	var guard=0
+	while tr.phase=="ask" and guard<40:
+		guard+=1;right_and_next(tr)
+	var r=tr.result()
+	t.check(r.won and r.deck=="boss" and r.boss_kind=="room" and r.get("ribbon",{}).get("name","")==str(ch.ribbon.name),"boss win carries the ribbon")
+	t.check(r.stars==3 and r.missed_ids==[miss_id],"a boss miss does not lower the stars")
+	var waited=Training.new(stub(t));waited.open("c01","boss");waited.action("hz_a")
+	while waited.phase=="ask":
+		waited.tick(waited.counter_win+.1);right_and_next(waited)
+	t.check(waited.won and waited.stars()==1 and waited.result().counters==0,"no counters and no strikes: one star (the counter changes the outcome)")
+	# Chase bosses report their chase ids for the caller.
+	var c11=Training.new(stub(t));c11.open("c11","boss");c11.action("hz_a")
+	while c11.phase=="ask":right_and_next(c11)
+	t.check(c11.result().boss_kind=="chase" and c11.result().chase_ids==chapters["c11"].boss.chase_ids,"chase boss result names its chase")
+	# Elite: boss lines only, mirror order, no hints.
+	var el=Training.new(stub(t));el.open("c01","elite");el.action("hz_a")
+	var ids=[];for x in el.items:ids.append(str(x.id))
+	var want=[];for x in ch.boss.items:want.push_front(str(x.id))
+	t.check(el.deck=="elite" and ids==want,"elite is the boss lines in mirror order")
+	el.action("hz_prev")
+	t.check(not el.english and not el.english_seen and not el.message.is_empty(),"elite has no English hint")
+	t.check(el.pv_max==el.PV_MAX.elite and el.MISS_COST.elite>el.MISS_COST.train,"elite hits harder")
+	while el.phase=="ask":right_and_next(el)
+	t.check(el.result().won and not el.result().has("ribbon"),"elite win gives no second ribbon")
+
+func leave(t):
+	var g=stub(t);var tr=Training.new(g);var got=[]
+	tr.finished.connect(func(r):got.append(r))
+	tr.open("c05","train");right_and_next(tr)
+	var clock=int(g.profile.d.memory.clock)
+	tr.action("hz_menu")
+	t.check(not tr.active and got.size()==1 and got[0].left and not got[0].won and got[0].stars==0,"menu leaves the fight without a win")
+	t.check(int(g.profile.d.memory.clock)==clock,"leaving grades nothing")
+	var b=Training.new(stub(t));var got2=[]
+	b.finished.connect(func(r):got2.append(r))
+	b.open("c05","brief");b.action("hz_b")
+	t.check(not b.active and got2.size()==1 and got2[0].left,"B on the first brief card returns to the building")
+	var bad=Training.new(stub(t));bad.open("c99","train")
+	t.check(not bad.active,"unknown chapter does not open")
+	tr.action("hz_a");t.check(got.size()==1,"actions after closing do nothing")
+
+# Skill can end a boss early: two thirds of the lines in, Respeto may break. Spared lines are
+# paid, never graded and never a miss; a pending retry or an unpracticed point is never spared.
+func early_break(t):
+	var g=stub(t);var d=g.profile.d
+	# The chapter's training comes first, as in the game: its points are met before the boss.
+	var pre=Training.new(g);pre.open("c01","train")
+	var pg=0
+	while pre.phase=="ask" and pg<40:
+		pg+=1;right_and_next(pre)
+	var tr=Training.new(g);tr.open("c01","boss");tr.action("hz_a")
+	var clock=int(d.memory.clock);var asked=0;var guard=0
+	while tr.phase=="ask" and guard<20:
+		guard+=1;asked+=1;crit_and_next(tr)
+	t.check(tr.won and tr.phase=="end","an all-Counter boss run is won")
+	t.check(asked>=tr.break_after() and asked<tr.items.size() and asked+tr.spared.size()==tr.items.size(),"a clean Counter run breaks the boss early (%d of %d lines asked)"%[asked,tr.items.size()])
+	t.check(int(d.memory.clock)==clock+asked,"spared lines are never graded")
+	var spared_missed=false
+	for sid in tr.spared:spared_missed=spared_missed or tr.missed.has(sid)
+	t.check(not spared_missed and tr.missed.is_empty(),"spared lines are never misses")
+	t.check(tr.pesos==4*tr.items.size() and tr.xp==8*tr.items.size(),"spared lines are paid like right answers: skill never pays less")
+	t.check(tr.result().get("spared",[]).size()==tr.spared.size() and tr.paid_line().contains("de %d"%asked),"the card counts only the lines asked")
+	var lost=[]
+	for it in tr.items:
+		if tr.spared.has(str(it.id)) and not tr.practiced(str(it.concept)):lost.append(str(it.id))
+	t.check(lost.is_empty(),"a break never skips a point not met yet %s"%str(lost))
+	# A fresh save (no training met): a point never seen is never spared.
+	var cold=Training.new(stub(t));cold.open("c01","boss");cold.action("hz_a")
+	guard=0
+	while cold.phase=="ask" and guard<20:
+		guard+=1;crit_and_next(cold)
+	var cold_lost=[]
+	for it in cold.items:
+		if cold.spared.has(str(it.id)) and not cold.cleared.keys().any(func(x):return str(cold.items.filter(func(o):return str(o.id)==str(x))[0].concept)==str(it.concept)):cold_lost.append(str(it.id))
+	t.check(cold.won and cold_lost.is_empty(),"with nothing practiced, only points already answered in the fight are spared %s"%str(cold_lost))
+	# Without Counters or strikes every line is asked, as before.
+	var slow=Training.new(stub(t));slow.open("c01","boss");slow.action("hz_a")
+	var n=0;guard=0
+	while slow.phase=="ask" and guard<20:
+		guard+=1;n+=1;late(slow);right_and_next(slow)
+	t.check(slow.won and n==slow.items.size() and slow.spared.is_empty(),"plain hits ask every line")
+	# A missed line waiting for its retry is never spared.
+	var m=Training.new(stub(t));m.open("c01","boss");m.action("hz_a")
+	crit_and_next(m);crit_and_next(m);crit_and_next(m)
+	var mid=str(m.item().id)
+	wrong_and_next(m)
+	guard=0
+	while m.phase=="ask" and guard<20:
+		guard+=1;crit_and_next(m)
+	t.check(m.won and not m.spared.has(mid) and int(m.attempts.get(mid,0))>=2,"a pending retry is asked again before the boss breaks")
+	# Training never breaks early.
+	var tn=Training.new(stub(t));tn.open("c01","train")
+	var tq=0;guard=0
+	while tn.phase=="ask" and guard<30:
+		guard+=1;tq+=1;crit_and_next(tn)
+	t.check(tn.won and tq==tn.items.size() and tn.spared.is_empty(),"training always asks every line")
+	# A KO restart asks the whole boss again and starts phase 1 over.
+	var k=Training.new(stub(t));k.open("c01","boss");k.action("hz_a")
+	crit_and_next(k);crit_and_next(k);k.restart_after_ko()
+	t.check(k.answered()==0 and not k.serious and k.spared.is_empty() and k.queue.size()==k.items.size(),"after a KO the count starts over")

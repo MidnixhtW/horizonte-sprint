@@ -215,6 +215,69 @@ func house(b: Dictionary):
 	var hide=box.has_point(playerfoot-Vector2(0,40)) and game.pos.x+game.pos.y < x+y+(w+h)*.75
 	sprite_at(t,f,height,width,str(b.door)=="top",Color(1,1,1,.48) if hide else Color.WHITE)
 
+# Local offset that moves a plate below the top HUD cards (and the toast when one shows).
+func keep_clear(r:Rect2)->Vector2:
+	var xf=get_global_transform_with_canvas()
+	var a=xf*r.position;var b=xf*r.end
+	var sr=Rect2(a,b-a).abs()
+	var blocks=[Rect2(24,20,535,84),Rect2(853,20,403,84)]
+	if game.toast_timer>0 and not game.toast_text.is_empty():blocks.append(Rect2(365,111,550,54))
+	var push=0.0
+	for k in blocks:
+		var moved=Rect2(sr.position+Vector2(0,push),sr.size)
+		if moved.intersects(k):push+=k.end.y+6-moved.position.y
+	var sy=absf(xf.y.y) if absf(xf.y.y)>.01 else 1.0
+	return Vector2(0,push/sy)
+
+# Chapter buildings get a slate name plate: always for the next chapter, nearby for the rest.
+# A small gold ribbon marks a cleared chapter.
+func chapter_plates():
+	var next=game.living.next_chapter()
+	for b in game.builds:
+		var cid=str(game.living.chapter_at.get(b.id,""))
+		if cid.is_empty():continue
+		var w=float(b.w);var h=float(b.h)
+		var f=iso(Vector2(float(b.x)+w*.5,float(b.y)+h*.5))+Vector2(0,(w+h)*HH*.43)
+		if not in_view(f,120):continue
+		var is_next=cid==next
+		var near=game.pos.distance_to(Vector2(b.dx,b.dy))<7.0
+		var row=game.living.chapter_row(cid)
+		if not is_next and not near and not row.ribbon:continue
+		var pic=EXT.get(b.id,["house","townhouse","culture","workshop"][absi(hash(b.id))%4])
+		var t=data.sprite("exterior",pic)
+		var width=(w+h)*HW*.96
+		var height=minf(width*float(t.get_height())/maxf(1,t.get_width()),310) if t!=null else 160.0
+		var top=f-Vector2(0,height*.86)
+		if is_next or near:
+			var label="%d · %s"%[game.living.chapter_number(cid),str(b.n)]
+			var size=wall_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,19)
+			var gloss=str(game.living.chapter_index[cid].get("name_en","")) if game.profile.d.english else ""
+			var gsize=wall_font.get_string_size(gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14)
+			var bw=maxf(size.x,gsize.x)+22
+			var bh=30.0+(18.0 if not gloss.is_empty() else 0.0)
+			var r=Rect2(top-Vector2(bw*.5,bh),Vector2(bw,bh))
+			# Keep the plate out from under the top HUD cards and the toast.
+			r.position+=keep_clear(r)
+			top=Vector2(top.x,r.end.y)
+			draw_rect(r,Color("#102119d9"))
+			draw_rect(r,Color("#f2cf87") if is_next else Color("#7d8f80"),false,2.0 if is_next else 1.0)
+			var ink=Color("#ffdfa0") if game.living.chapter_open(cid) else Color("#b7c8be")
+			draw_string(wall_font,Vector2(top.x-size.x*.5,r.position.y+22),label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
+			if not gloss.is_empty():draw_string(wall_font,Vector2(top.x-gsize.x*.5,r.position.y+40),gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("#b7c8be"))
+			if is_next:
+				var y=sin(motion_time*3)*3 if not game.profile.d.reduce_motion else 0.0
+				var c=Vector2(top.x,r.position.y-14+y)
+				draw_colored_polygon(PackedVector2Array([c+Vector2(0,9),c+Vector2(9,0),c-Vector2(0,9),c-Vector2(9,0)]),Color("#f9d681"))
+			# The ribbon hangs just right of the plate, never over its letters.
+			top=Vector2(r.end.x+16,r.position.y+2)
+		else:top-=Vector2(0,26)
+		if row.ribbon:
+			var a=top+Vector2(-10,0)
+			draw_colored_polygon(PackedVector2Array([a,a+Vector2(20,0),a+Vector2(20,26),a+Vector2(10,20),a+Vector2(0,26)]),Color("#f2cf87"))
+			draw_polyline(PackedVector2Array([a,a+Vector2(20,0),a+Vector2(20,26),a+Vector2(10,20),a+Vector2(0,26),a]),Color("#b79455"),1.5,true)
+
+# El Director's green "i": neighbours with a short lesson on a line you missed.
+var lesson_ids:={}
 func draw_actor(a: Dictionary):
 	var p=foot(a.p)
 	var id=str(a.id)
@@ -244,12 +307,20 @@ func draw_actor(a: Dictionary):
 		if show:
 			draw_circle(p-Vector2(0,height+16),11,Color("#2b3022"))
 			draw_string(wall_font,p-Vector2(4,height+9),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color("#ffdb91"))
+	if not player and lesson_ids.has(id):
+		var at=p-Vector2(-26 if game.room_id.is_empty() and not game.living.quest_giver(id).is_empty() else 0,height+16)
+		draw_circle(at,12,Color("#173a26"))
+		draw_arc(at,12,0,TAU,24,Color("#7fdc8f"),2.0,true)
+		draw_string(wall_font,at-Vector2(3,-7),"i",HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("#9ff0a8"))
 	if player and game.profile.d.hat=="sombrero":
 		sprite_at(data.sprite("shopGear","hat"),p-Vector2(0,height*.82),22,50)
 
 func _draw():
 	if game==null: return
 	room_walls()
+	lesson_ids.clear()
+	if game.get("director")!=null:
+		for m in game.director.markers():lesson_ids[str(m.npc_id)]=true
 	if game.room_id.is_empty():game.echoes.tracks(self)
 	var entries=[]
 	for s in scenery:
@@ -271,8 +342,7 @@ func _draw():
 	if not game.profile.d.pet.is_empty():
 		entries.append({"kind":"actor","id":"pet","pet":true,"p":game.pet_pos,"depth":game.pet_pos.x+game.pet_pos.y+1})
 	if game.mode!="roof":entries.append({"kind":"actor","id":"hero","p":game.pos,"depth":game.pos.x+game.pos.y+1})
-	if game.room_id.is_empty() and game.profile.d.chapter==3 and not game.storm.at(3):
-		entries.append({"kind":"lantern","p":Vector2(game.lantern_pos),"depth":game.lantern_pos.x+game.lantern_pos.y+1})
+	# The old story's lost lantern is retired: the board's «Sigue» move is the one goal.
 	if game.room_id.is_empty() and game.profile.d.chapter>=9:
 		for f in game.daily_spots:
 			if not game.profile.d.daily.get("hunt_found",[]).has(f.id):
@@ -335,6 +405,7 @@ func _draw():
 				var p=foot(s.p)
 				draw_circle(p-Vector2(0,30),24+sin(motion_time*3)*4,Color("#e8c76a22"))
 				sprite_at(data.sprite("shopGear","lantern"),p,58,38)
+	if game.room_id.is_empty() and game.mode!="roof":chapter_plates()
 	if game.mode=="roof":
 		var t=game.plaza.flight
 		var p=foot(game.plaza.airborne())
@@ -366,7 +437,9 @@ func _draw():
 			var p=foot(Vector2(game.route[i]))
 			draw_circle(p,4,Color("#ffde8bda"))
 	var target=game.target_location()
-	if target!=Vector2(-999,-999):
+	# The next chapter's plate carries its own gold marker; a second one would cover its name.
+	var plate_target=game.room_id.is_empty() and game.mode!="roof" and target==game.living.chapter_door(game.living.next_chapter())
+	if target!=Vector2(-999,-999) and not plate_target:
 		var p=foot(target)
 		if in_view(p,0):
 			var y=sin(motion_time*3)*4 if not game.profile.d.reduce_motion else 0.0

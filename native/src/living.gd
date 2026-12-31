@@ -71,7 +71,10 @@ func build_world():
 	for pair in [["huerto_casa","casa_hogar"],["forest_cabin","heritage"],["coast_hut","casa_muelle"]]:
 		var r=g.content.rooms[pair[1]].duplicate(true);r.title=g.builds.filter(func(b):return b.id==pair[0])[0].n
 		if pair[0]=="huerto_casa":r.objects=r.objects.filter(func(o):return o.get("action","")!="rest")
+		# The copied interiors are side places, not chapter buildings.
+		r.objects=r.objects.filter(func(o):return o.get("action","")!="chapter")
 		g.content.rooms[pair[0]]=r
+	load_chapters()
 
 func clear_access(p: Vector2i):
 	for dy in range(-1,2):
@@ -289,20 +292,23 @@ func train(i: int) -> bool:
 	g.checkpoint();g.sound("ok");return true
 
 func review_queue() -> Array:
+	# One memory decides: due lines (Clinic wounds first, then lowest recall), new lines, then the rest.
+	var m=g.profile.memory;var d=g.profile.d
 	var due=[]
 	var fresh=[]
 	var ready=[]
 	for c in cards:
-		var r=g.profile.d.learn.get(c.id,{})
-		if r.is_empty():fresh.append(c)
-		elif int(r.get("due_day",0))<=g.profile.d.day or int(r.get("due_at",0))<=int(Time.get_unix_time_from_system()):due.append(c)
+		var r=m.row(d,c.id)
+		if int(r.attempts)==0:fresh.append(c)
+		elif m.due(d,c.id):due.append(c)
 		else:ready.append(c)
 	due.sort_custom(func(a,b):
-		var ra=g.profile.d.learn[a.id];var rb=g.profile.d.learn[b.id]
-		return int(ra.get("stage",0))*100000+int(ra.get("due_day",0))<int(rb.get("stage",0))*100000+int(rb.get("due_day",0)))
+		var wa=0 if m.row(d,a.id).wound.is_empty() else 1;var wb=0 if m.row(d,b.id).wound.is_empty() else 1
+		if wa!=wb:return wa>wb
+		return m.retrievability(d,a.id)<m.retrievability(d,b.id))
 	fresh.shuffle();ready.shuffle()
-	fresh.sort_custom(func(a,b):return g.profile.memory.priority(g.profile.d,a.id)>g.profile.memory.priority(g.profile.d,b.id))
-	ready.sort_custom(func(a,b):return g.profile.memory.priority(g.profile.d,a.id)>g.profile.memory.priority(g.profile.d,b.id))
+	fresh.sort_custom(func(a,b):return m.priority(d,a.id)>m.priority(d,b.id))
+	ready.sort_custom(func(a,b):return m.priority(d,a.id)>m.priority(d,b.id))
 	var out=due+fresh+ready
 	return out.slice(0,mini(5,out.size()))
 func options(c: Dictionary) -> Array:
@@ -311,29 +317,18 @@ func options(c: Dictionary) -> Array:
 	var opts=[c.line]
 	for i in range(mini(2,same.size())):opts.append(same[i].line)
 	opts.shuffle();return opts
+# The porch review grades through the one memory hook; a miss never lowers a stage.
 func review_record(id: String, good: bool, assisted: bool,ticket:String=""):
-	var row=g.profile.d.learn.get(id,{})
-	var was_due=row.is_empty() or int(row.get("due_day",0))<=g.profile.d.day or int(row.get("due_at",0))<=int(Time.get_unix_time_from_system())
-	g.profile.remember(id,good,assisted,"review",ticket)
-	row=g.profile.d.learn[id]
-	var stage=int(row.get("stage",0))
-	if not good:
-		stage=0;row.lapses=int(row.get("lapses",0))+1
-	elif assisted:stage=maxi(0,stage-1)
-	elif was_due:stage=mini(5,stage+1)
-	var interval=[0,1,2,4,7,14][stage]
-	row.stage=stage
-	if not good or assisted or was_due:
-		row.due_day=g.profile.d.day+interval;row.due_at=int(Time.get_unix_time_from_system())+interval*86400
-	g.profile.d.learn[id]=row
+	g.profile.remember(id,good,assisted,"review",ticket,3)
 func learning_stats() -> Dictionary:
+	var m=g.profile.memory;var d=g.profile.d
 	var stats={"seen":0,"mastered":0,"due":0,"cold":0}
 	for c in cards:
-		var row=g.profile.d.learn.get(c.id,{})
-		if row.is_empty():continue
-		stats.seen+=1;stats.cold+=int(row.get("cold",0))
-		if int(row.get("stage",0))>=4:stats.mastered+=1
-		if int(row.get("due_day",0))<=g.profile.d.day or int(row.get("due_at",0))<=int(Time.get_unix_time_from_system()):stats.due+=1
+		var r=m.row(d,c.id)
+		if int(r.attempts)==0:continue
+		stats.seen+=1;stats.cold+=int(r.cold)
+		if r.locked==true or int(r.stage)>=4 or int(d.learn.get(c.id,{}).get("stage",0))>=4:stats.mastered+=1
+		if m.due(d,c.id):stats.due+=1
 	return stats
 func plot_action(i: int):
 	if i<0 or i>=4:return
@@ -373,3 +368,220 @@ func cook():
 	if int(g.profile.d.crops.get("maíz",0))<1 or int(g.profile.d.crops.get("tomate",0))<1:g.announce("Necesitas maíz y tomate de tu huerto.");return
 	g.profile.d.crops["maíz"]-=1;g.profile.d.crops["tomate"]-=1
 	g.profile.d.meal=mini(30,9+int(g.profile.bonus("meal")));g.reward(0,8);g.announce("¡Comida del huerto! +%d PV"%g.profile.d.meal);g.checkpoint()
+
+# ---- Chapter buildings (data/chapters.json): the route through the barrio. ----
+# Each chapter lives in one real building. c01 is open; each next one opens when the
+# boss before it is won. Every open building stays replayable. Marks only go up.
+# Boss wins also lift the old story chapter (profile.d.chapter 0-9) so the districts
+# and older systems keep their gates: see STORY_FOR.
+const STORY_FOR={"c01":0,"c02":1,"c03":2,"c04":3,"c05":4,"c06":4,"c07":5,"c08":5,"c09":6,"c10":6,"c11":7,"c12":7,"c13":8,"c14":9}
+const CHAPTER_PAY={"train":[25,20],"boss":[45,40],"elite":[30,30]}
+const FLORIDA=["rina","tachi"]
+var chapters=[]
+var chapter_index={}
+var chapter_at={}
+var teacher_cast={}
+var teacher_names={}
+
+func load_chapters():
+	var raw=g.content.read_json("chapters",{})
+	chapters=raw.get("chapters",[]) if raw is Dictionary else []
+	for n in raw.get("new_cast",[]) if raw is Dictionary else []:
+		teacher_cast[str(n.id)]=str(n.get("cast",n.id));teacher_names[str(n.id)]=str(n.get("name",n.id))
+	for c in chapters:
+		chapter_index[c.id]=c;chapter_at[c.building]=c.id
+		# The building shows the chapter's Spanish place name on the map and in the HUD.
+		for b in g.builds:
+			if b.id==c.building:b.n=c.name
+		if g.content.rooms.has(c.building):g.content.rooms[c.building].title=c.name
+
+func chapter_number(cid:String)->int:
+	for i in range(chapters.size()):
+		if chapters[i].id==cid:return i+1
+	return 0
+
+func chapter_row(cid:String)->Dictionary:
+	var row=g.profile.d.get("chapters",{}).get(cid,{})
+	var out={"stars_best":0,"train_done":false,"boss_won":false,"elite_won":false,"ribbon":false}
+	for k in out:
+		if row.has(k):out[k]=row[k]
+	return out
+
+func chapter_open(cid:String)->bool:
+	var n=chapter_number(cid)
+	if n<=0:return false
+	return n==1 or chapter_row(chapters[n-2].id).boss_won
+
+func chapter_lock_reason(cid:String)->String:
+	var n=chapter_number(cid)
+	if n<=1 or chapter_open(cid):return ""
+	var prev=chapters[n-2]
+	return "Se abre al ganar el jefe de «%s» (capítulo %d)."%[prev.name,n-1]
+func chapter_lock_reason_en(cid:String)->String:
+	var n=chapter_number(cid)
+	if n<=1 or chapter_open(cid):return ""
+	var prev=chapters[n-2]
+	return "Opens when you beat the boss of “%s” (chapter %d)."%[str(prev.get("name_en",prev.name)),n-1]
+
+func next_chapter()->String:
+	for c in chapters:
+		if not chapter_row(c.id).boss_won:return c.id
+	return ""
+
+func chapter_building(cid:String)->Dictionary:
+	var c=chapter_index.get(cid,{})
+	for b in g.builds:
+		if b.id==c.get("building",""):return b
+	return {}
+
+func chapter_door(cid:String)->Vector2:
+	var b=chapter_building(cid)
+	return Vector2(b.dx,b.dy) if not b.is_empty() else Vector2(-999,-999)
+
+# Who teaches the chapter: a barrio cast id (portrait) or a family member (phone card).
+func chapter_teacher(cid:String)->Dictionary:
+	var c=chapter_index.get(cid,{})
+	var id=str(c.get("teacher",""))
+	var person=g.family.person(id) if g.family!=null else {}
+	var name=str(person.get("name","")) if not person.is_empty() else str(teacher_names.get(id,id.capitalize()))
+	var calls=id in FLORIDA or c.has("teacher_call")
+	return {"id":id,"name":name,"cast":str(teacher_cast.get(id,id)),"person":person,"call":calls}
+
+func chapter_menu(cid:String)->Array:
+	var c=chapter_index.get(cid,{})
+	if c.is_empty():return [{"id":"exit","label":"Salir","ok":true}]
+	var out=[]
+	var tower=c.building=="spire"
+	if chapter_open(cid):
+		var row=chapter_row(cid)
+		out.append({"id":"brief","label":"Brief y entrenamiento","ok":true})
+		var boss=c.get("boss",{})
+		var boss_label="Jefe · "+str(boss.get("title","El jefe"))
+		# Chase bosses say La Sombra once: not again when the title already names her.
+		if str(boss.get("kind",""))=="chase" and not boss_label.contains("Sombra"):boss_label+=" · La Sombra"
+		out.append({"id":"boss","label":boss_label,"ok":row.train_done,"reason":"" if row.train_done else "Primero termina el entrenamiento.","reason_en":"" if row.train_done else "Finish the training first."})
+		if row.boss_won:out.append({"id":"elite","label":"Revancha","ok":true})
+	if tower:out.append({"id":"tower","label":"La Torre · tres carreras","ok":true})
+	# Dra. Valencia's building is also the Clinic: wounded lines and the mistake notebook.
+	if c.building=="clinic" and g.get("orders")!=null:out.append({"id":"clinic","label":"Clínica · curar y repasar","ok":true})
+	out.append({"id":"exit","label":"Salir","ok":true})
+	return out
+
+# One story, one objective -----------------------------------------------------------
+# The HUD objective and the route marker follow the Órdenes board's «Sigue» move
+# (src/orders.gd moves()[0]): the Clinic when lines are due today, else the next chapter's
+# brief or boss. The old lantern / footprints / storm trail no longer sets either; saves
+# that are still on it load and play as before, the objective just points at the board.
+var sigue_cache:={}
+var sigue_key:=""
+func sigue()->Dictionary:
+	var o=g.get("orders")
+	var mem=g.profile.memory
+	var d=g.profile.d
+	var key="%d|%d|%d|%d|%d"%[Time.get_ticks_msec()/500,mem.now_override,int(d.get("memory",{}).get("clock",0)),hash(d.get("chapters",{})),d.get("memory",{}).get("concepts",{}).size()]
+	if key==sigue_key and not sigue_cache.is_empty():return sigue_cache
+	sigue_key=key
+	var out={}
+	var due=0
+	if o!=null and d.has("memory"):due=mem.wounds_due(d).size()
+	if due>0:
+		out={"kind":"clinic","id":"clinic","building":o.CLINIC_BUILDING,"why":"clinic","es":"Clínica: %d %s para hoy"%[due,"línea" if due==1 else "líneas"],"en":"Clinic: %d %s to treat today"%[due,"line" if due==1 else "lines"]}
+	else:
+		var next=next_chapter()
+		if not next.is_empty():
+			if o!=null:out=o.chapter_move(next,"next")
+			else:out={"kind":"chapter","id":next,"building":str(chapter_index[next].building),"why":"next","es":chapter_objective(next),"en":chapter_objective(next,true)}
+	sigue_cache=out
+	return out
+
+func board_objective(english:bool=false)->String:
+	var m=sigue()
+	if not m.is_empty():return str(m.en if english else m.es)
+	if g.ending.unlocked():return "Today's orders, the Clinic and La Sombra" if english else "Órdenes de hoy · Clínica y La Sombra"
+	return "Journal · X for Lantern Night" if english else "Bitácora · X para revivir la fiesta"
+
+# The HUD's top line: where the player stands, then the board's «Sigue». A chapter number is
+# only ever printed next to its own building, so «Capítulo 4/14 · La Tienda de Camilo» (the
+# number of one place on another) cannot happen. Inside a chapter building: «Capítulo 3/14 ·
+# La Tienda de Camilo · Sigue: capítulo 4»; anywhere else: «Getsemaní · Sigue: capítulo 4/14»
+# (the objective line under it names the place); with lines due: «… · Sigue: Clínica».
+func hud_place()->String:
+	var total=chapters.size()
+	var here=region_name() if g.room_id.is_empty() else str(g.room_data.get("title","Interior"))
+	if total==0:return here
+	var room_cid=str(chapter_at.get(g.room_id,"")) if not g.room_id.is_empty() else ""
+	var m=sigue()
+	var next=str(m.get("id","")) if str(m.get("kind",""))=="chapter" else ""
+	var tail=""
+	if str(m.get("kind",""))=="clinic":tail="Sigue: Clínica"
+	elif not next.is_empty():
+		var n=chapter_number(next)
+		if next==room_cid:tail=""
+		elif not room_cid.is_empty():tail="Sigue: capítulo %d"%n
+		else:tail="Sigue: capítulo %d/%d"%[n,total]
+	elif next_chapter().is_empty():tail="Barrio completo"
+	var head=here
+	if not room_cid.is_empty():head="Capítulo %d/%d · %s"%[chapter_number(room_cid),total,here]
+	return head if tail.is_empty() else head+"   ·   "+tail
+
+func board_target()->Vector2:
+	var m=sigue()
+	if m.is_empty():return Vector2(-999,-999)
+	if str(m.kind)=="chapter":return chapter_door(str(m.id))
+	for b in g.builds:
+		if str(b.id)==str(m.get("building","")):return Vector2(b.dx,b.dy)
+	return Vector2(-999,-999)
+
+# The opening: Emily at the door of the house points at chapter 1 (its own scene line),
+# instead of the old lantern invitation. It plays until chapter 1's brief and training are done.
+func opening_due()->bool:
+	return not chapters.is_empty() and not chapter_row(str(chapters[0].id)).train_done
+func opening_scene():
+	var c=chapters[0]
+	var line={}
+	for b in c.get("brief",[]):
+		if b is Dictionary and str(b.get("kind",""))=="scene" and str(b.get("who",""))=="emily":line=b;break
+	if line.is_empty():line={"es":chapter_objective(str(c.id)),"en":chapter_objective(str(c.id),true)}
+	g.open_dialog("boone",str(line.es),str(line.en),["¡Vamos!","Listo, ya voy."],-1,func():
+		g.route_on=true;g.refresh_route()
+		g.announce("Capítulo 1 · "+str(c.name),4,str(c.get("name_en",""))))
+	g.dialog["opening"]=true
+
+func chapter_objective(cid:String,english:bool=false)->String:
+	var c=chapter_index.get(cid,{})
+	if c.is_empty():return ""
+	if english:return "Next: %s · Chapter %d"%[str(c.get("name_en",c.name)),chapter_number(cid)]
+	return "Ve a %s · Capítulo %d"%[c.name,chapter_number(cid)]
+
+# One place records every chapter result. Rewards are fixed and paid once per first clear.
+# A loss or a miss never takes a mark, a star, pesos or a ribbon away.
+func chapter_record(result:Dictionary)->Dictionary:
+	var cid=str(result.get("chapter",""))
+	var deck=str(result.get("deck",""))
+	var out={"cash":0,"xp":0,"ribbon":false,"unlocked":"","first":false}
+	if not chapter_index.has(cid) or not deck in ["train","boss","elite"]:return out
+	var row=chapter_row(cid)
+	var won=result.get("won",false)==true
+	var stars=clampi(int(result.get("stars",0)) if (result.get("stars",0) is int or result.get("stars",0) is float) else 0,0,3)
+	if won:row.stars_best=maxi(int(row.stars_best),stars)
+	var flag={"train":"train_done","boss":"boss_won","elite":"elite_won"}[deck]
+	if won and not row[flag]:
+		row[flag]=true;out.first=true
+		out.cash=CHAPTER_PAY[deck][0];out.xp=CHAPTER_PAY[deck][1]
+		# The fight's own per-line pesos/XP are paid with the first clear only, so a replay never farms.
+		for k in [["pesos","cash"],["xp","xp"]]:
+			var v=result.get(k[0],0)
+			if v is int or v is float:out[k[1]]+=clampi(int(v),0,200)
+		if deck=="boss":
+			row.train_done=true;row.ribbon=true;out.ribbon=true
+	if not g.profile.d.has("chapters") or not g.profile.d.chapters is Dictionary:g.profile.d.chapters={}
+	g.profile.d.chapters[cid]=row
+	if out.ribbon:
+		var n=chapter_number(cid)
+		if n<chapters.size():out.unlocked=chapters[n].id
+		var story=int(STORY_FOR.get(cid,0))
+		if story>int(g.profile.d.chapter):
+			g.profile.d.chapter=mini(9,story);g.coast.notice=8
+	if out.cash>0 or out.xp>0:g.reward(out.cash,out.xp)
+	g.checkpoint();g.refresh_route()
+	return out

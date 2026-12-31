@@ -33,7 +33,7 @@ func run(g):
 	g.journey.menu_action(2)
 	g.journey.start_puzzle(g.journey.by_concept["v4_key"],"review",Callable())
 	await capture("07-sentence-construction")
-	g.journey.puzzle.used=[0,1];g.journey.puzzle.help=true
+	g.journey.puzzle.tried=[1];g.journey.puzzle.wrong=true;g.journey.puzzle.help=true
 	await capture("08-construction-hint")
 	g.close_overlay();g.open_journal();g.selected=8;await capture("09-journal")
 	g.open_shop(1);await capture("10-shop")

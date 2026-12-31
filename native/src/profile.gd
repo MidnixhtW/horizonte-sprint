@@ -2,6 +2,7 @@ extends RefCounted
 const PATH = "user://guardianes.json"
 const Memory = preload("res://src/memory.gd")
 var memory
+var escalera=null
 var save_path = PATH
 var d: Dictionary
 var content
@@ -11,6 +12,7 @@ var error: String = ""
 func _init(c, testing: bool = false):
 	content = c
 	memory=Memory.new(c)
+	escalera=preload("res://src/escalera.gd").new(c,memory)
 	tests = testing
 	d = fresh()
 	if not tests:
@@ -26,10 +28,11 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"version":4,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{}}
+	return {"version":5,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{},"chapters":{},"director":{},"ending_pending":false}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
+	var was=int(raw.get("version",0)) if (raw.get("version") is int or raw.get("version") is float) else 0
 	for key in out:
 		if raw.has(key) and typeof(raw[key]) == typeof(out[key]):
 			out[key] = raw[key]
@@ -37,7 +40,8 @@ func normalise(raw: Dictionary) -> Dictionary:
 			out[key] = raw[key]
 	for k in ["chapter","cash","xp","day","hp","meal","care_day","fish"]:
 		out[k] = int(clampf(float(out[k]),0.0,100000000.0))
-	out.version=4
+	# Version 5: one FSRS memory card per concept. Older saves migrate without losing anything.
+	out.version=5
 	var hunt_ids=[]
 	if out.hunts is Array:
 		for v in out.hunts:
@@ -132,9 +136,12 @@ func normalise(raw: Dictionary) -> Dictionary:
 			values[field]=clampi(int(v) if v is int or v is float else 0,0,4102444800 if field=="due_at" else (5 if field=="stage" else 100000000))
 		values.correct=mini(values.correct,values.seen)
 		values.cold=mini(values.cold,values.correct)
+		# An imported half-life (days) seeds FSRS stability on migration.
+		var half=row.get("h")
+		if (half is int or half is float) and float(half)>0:values.h=clampf(float(half),0,36500)
 		learn[k]=values
 	out.learn=learn
-	out.memory=memory.normalise(out.memory,learn,out.day)
+	out.memory=memory.normalise(out.memory,learn,out.day,was<5,out.chase.get("wounds",{}) if was<5 and out.chase is Dictionary else {})
 	var activity=out.activity
 	out.activity={}
 	if activity is Dictionary and activity.get("kind","") in ["cafe","market"] and activity.has("orders") and activity.has("tray") and activity.orders is Array and activity.tray is Array:
@@ -193,6 +200,17 @@ func normalise(raw: Dictionary) -> Dictionary:
 	for id in out.bosses:
 		if id in enemy_ids and out.bosses[id] in ["peace","victory"]:boss[id]=out.bosses[id]
 	out.bosses=boss
+	# Chapter buildings (c01..c14): best stars and one-way marks. Nothing here ever goes back down.
+	var rows={}
+	for cid in out.chapters:
+		var row=out.chapters[cid]
+		if not cid is String or not row is Dictionary or cid.length()!=3 or not cid.begins_with("c") or not cid.substr(1).is_valid_int():continue
+		var stars=row.get("stars_best",0)
+		var clean={"stars_best":clampi(int(stars) if stars is int or stars is float else 0,0,3)}
+		for k in ["train_done","boss_won","elite_won","ribbon"]:clean[k]=row.get(k,false)==true
+		clean.ribbon=clean.ribbon and clean.boss_won
+		rows[cid]=clean
+	out.chapters=rows
 	var active=out.contract
 	out.contract={}
 	if active.get("id","") in all_q_ids and not out.completed.has(active.id) and int(out.errands.get(active.id,0))<out.day:
@@ -401,15 +419,26 @@ func buy(id: String, action: String) -> Dictionary:
 		return {"ok":false,"msg":"No se guardó; no se descontó dinero"}
 	return {"ok":true,"msg":"¡Listo!"}
 
-func remember(key: String, correct: bool, assisted: bool,context: String="",ticket: String=""):
+# The one answer hook. Every graded pick in the game comes here once per ticket.
+# options = how many choices were on screen (2+ turns on the guess correction).
+# detail (optional) fills the Clinic notebook on a miss: line, picked, intended, why, hook.
+# A miss never takes pesos, XP, stages, lock-ins or ribbons.
+func remember(key: String, correct: bool, assisted: bool,context: String="",ticket: String="",options: int=0,detail: Dictionary={}) -> Dictionary:
+	if key.is_empty():return {}
+	var out=memory.record(d,key,context,ticket,correct,assisted,-1,options)
+	if not out.get("first",false):return out
+	if escalera!=null:escalera.observe(d,key,correct,assisted,context,options,out,detail)
+	# profile.learn is the old per-phrase tally, kept for screens that read it.
 	var row = d.learn.get(key,{"seen":0,"correct":0,"cold":0})
 	if not row is Dictionary: row={"seen":0,"correct":0,"cold":0}
 	row.seen = int(row.get("seen",0))+1
 	if correct:
 		row.correct = int(row.get("correct",0))+1
 		if not assisted: row.cold = int(row.get("cold",0))+1
+	else:row.lapses = int(row.get("lapses",0))+1
 	d.learn[key] = row
-	if not context.is_empty():memory.record(d,key,context,ticket,correct,assisted)
+	if not correct and not detail.is_empty():memory.note(d,key,detail)
+	return out
 
 func import_legacy(path: String) -> bool:
 	var f=FileAccess.open(path,FileAccess.READ)

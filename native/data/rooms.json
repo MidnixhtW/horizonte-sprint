@@ -11,6 +11,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 6,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "rug",
         "x": 1,
         "y": 3,
@@ -204,6 +213,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 6,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "counter",
         "x": 1,
         "y": 1,
@@ -338,6 +356,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 9,
+        "y": 3,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "rug",
         "x": 3,
         "y": 4,
@@ -465,6 +492,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 4,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "barrel",
         "x": 1,
         "y": 1,
@@ -582,6 +618,15 @@
       "y": 6
     },
     "objects": [
+      {
+        "type": "sign",
+        "x": 5,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
       {
         "type": "sign",
         "x": 5,
@@ -711,6 +756,15 @@
       "y": 6
     },
     "objects": [
+      {
+        "type": "sign",
+        "x": 8,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
       {
         "type": "table",
         "x": 3,
@@ -843,6 +897,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 6,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "counter",
         "x": 1,
         "y": 1,
@@ -940,6 +1003,15 @@
       "y": 6
     },
     "objects": [
+      {
+        "type": "sign",
+        "x": 8,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
       {
         "type": "table",
         "x": 3,
@@ -1062,6 +1134,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 7,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "counter",
         "x": 1,
         "y": 1,
@@ -1155,6 +1236,15 @@
     },
     "objects": [
       {
+        "type": "sign",
+        "x": 5,
+        "y": 0,
+        "name": "Lección del capítulo",
+        "action": "chapter",
+        "w": 1,
+        "h": 1
+      },
+      {
         "type": "shelf",
         "x": 0,
         "y": 0,
@@ -1235,5 +1325,68 @@
         "y": 2
       }
     ]
+  },
+  "fin": {
+    "title": "La Plaza",
+    "style": "stone",
+    "wall": "#cdb99a",
+    "chapter_only": true,
+    "w": 10,
+    "h": 8,
+    "spawn": {"x": 8, "y": 6},
+    "objects": [
+      {"type": "sign", "x": 4, "y": 1, "name": "Lección del capítulo", "action": "chapter", "w": 1, "h": 1},
+      {"type": "bench", "x": 1, "y": 2, "name": "Banco", "action": "", "w": 2, "h": 1},
+      {"type": "bench", "x": 7, "y": 2, "name": "Banco", "action": "", "w": 2, "h": 1},
+      {"type": "cart", "x": 4, "y": 4, "name": "Carrito de raspao", "action": "", "w": 2, "h": 1},
+      {"type": "lamp", "x": 2, "y": 5, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "lamp", "x": 7, "y": 5, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "plant", "x": 0, "y": 0, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "plant", "x": 9, "y": 0, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "plant", "x": 0, "y": 7, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "door", "x": 9, "y": 7, "name": "Salir", "action": "exit", "w": 1, "h": 1, "pass": true}
+    ],
+    "actors": [{"id": "rivera", "x": 6, "y": 1}]
+  },
+  "sq": {
+    "title": "El Mural",
+    "style": "stone",
+    "wall": "#c9b48f",
+    "chapter_only": true,
+    "w": 10,
+    "h": 8,
+    "spawn": {"x": 8, "y": 6},
+    "objects": [
+      {"type": "sign", "x": 5, "y": 1, "name": "Lección del capítulo", "action": "chapter", "w": 1, "h": 1},
+      {"type": "table", "x": 1, "y": 1, "name": "Pinturas", "action": "", "w": 3, "h": 1},
+      {"type": "crate", "x": 1, "y": 4, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "bench", "x": 6, "y": 4, "name": "Banco", "action": "", "w": 2, "h": 1},
+      {"type": "lamp", "x": 8, "y": 1, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "plant", "x": 9, "y": 0, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "plant", "x": 0, "y": 6, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "door", "x": 9, "y": 7, "name": "Salir", "action": "exit", "w": 1, "h": 1, "pass": true}
+    ],
+    "actors": [{"id": "ct_muralista", "x": 4, "y": 3}]
+  },
+  "mpf": {
+    "title": "El Mercado",
+    "style": "wood",
+    "wall": "#c7b08c",
+    "chapter_only": true,
+    "w": 10,
+    "h": 8,
+    "spawn": {"x": 8, "y": 6},
+    "objects": [
+      {"type": "sign", "x": 6, "y": 0, "name": "Lección del capítulo", "action": "chapter", "w": 1, "h": 1},
+      {"type": "counter", "x": 1, "y": 1, "name": "El puesto", "action": "", "w": 4, "h": 1},
+      {"type": "crate", "x": 0, "y": 4, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "crate", "x": 1, "y": 5, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "barrel", "x": 0, "y": 6, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "cart", "x": 4, "y": 4, "name": "Frutas", "action": "", "w": 2, "h": 1},
+      {"type": "table", "x": 7, "y": 3, "name": "Verduras", "action": "", "w": 2, "h": 1},
+      {"type": "plant", "x": 9, "y": 0, "name": "", "action": "", "w": 1, "h": 1},
+      {"type": "door", "x": 9, "y": 7, "name": "Salir", "action": "exit", "w": 1, "h": 1, "pass": true}
+    ],
+    "actors": [{"id": "marsh", "x": 5, "y": 2}]
   }
 }

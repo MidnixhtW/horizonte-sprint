@@ -6708,7 +6708,7 @@
   },
   {
    "id": "drill",
-   "n": "Drill Hall",
+   "n": "El Salón",
    "x": 37,
    "y": 2,
    "w": 6,
@@ -6724,7 +6724,7 @@
   },
   {
    "id": "studio",
-   "n": "Quiz Night",
+   "n": "La Peña",
    "x": 46,
    "y": 2,
    "w": 7,
@@ -6756,7 +6756,7 @@
   },
   {
    "id": "comm",
-   "n": "Assessment",
+   "n": "La Galería",
    "x": 46,
    "y": 8,
    "w": 6,
@@ -6855,14 +6855,14 @@
   },
   {
    "id": "vega",
-   "n": "Primo Camilo",
+   "n": "Camilo",
    "x": 10,
    "y": 21,
    "c": "#7A1F2B"
   },
   {
    "id": "vet",
-   "n": "Tío Jairo",
+   "n": "Don Jairo",
    "x": 6,
    "y": 12,
    "c": "#5A5A5A"
@@ -6876,7 +6876,7 @@
   },
   {
    "id": "cook",
-   "n": "Sargento Ríos",
+   "n": "Señor Ríos",
    "x": 27,
    "y": 12,
    "c": "#C0392B"
@@ -6888,7 +6888,7 @@
    "x": 1,
    "y": 12,
    "loot": [
-    "intel",
+    "notas",
     1
    ]
   },
@@ -6897,7 +6897,7 @@
    "x": 34,
    "y": 20,
    "loot": [
-    "mre",
+    "almuerzo",
     1
    ]
   },
@@ -6915,7 +6915,7 @@
    "x": 1,
    "y": 26,
    "loot": [
-    "wingman",
+    "amigo",
     1
    ]
   },
@@ -6933,7 +6933,7 @@
    "x": 54,
    "y": 2,
    "loot": [
-    "intel",
+    "notas",
     3
    ]
   },
@@ -6942,7 +6942,7 @@
    "x": 54,
    "y": 29,
    "loot": [
-    "mnet",
+    "red",
     1
    ]
   },
@@ -6951,7 +6951,7 @@
    "x": 36,
    "y": 30,
    "loot": [
-    "wingman",
+    "amigo",
     3
    ]
   }

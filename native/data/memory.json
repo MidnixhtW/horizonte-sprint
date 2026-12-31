@@ -2368,13 +2368,7 @@
    "voiced": false,
    "construct": {
     "en": "I need a key to open the door.",
-    "sentence": "Necesito una llave para abrir la puerta.",
-    "tiles": [
-     "Necesito",
-     "una llave",
-     "para abrir",
-     "la puerta."
-    ]
+    "sentence": "Necesito una llave para abrir la puerta."
    },
    "tier": 0
   },
@@ -2395,13 +2389,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to open the window now.",
-    "sentence": "Voy a abrir la ventana ahora.",
-    "tiles": [
-     "Voy a",
-     "abrir",
-     "la ventana",
-     "ahora."
-    ]
+    "sentence": "Voy a abrir la ventana ahora."
    },
    "tier": 0
   },
@@ -2422,13 +2410,7 @@
    "voiced": false,
    "construct": {
     "en": "We put the plates on the table.",
-    "sentence": "Ponemos los platos sobre la mesa.",
-    "tiles": [
-     "Ponemos",
-     "los platos",
-     "sobre",
-     "la mesa."
-    ]
+    "sentence": "Ponemos los platos sobre la mesa."
    },
    "tier": 0
   },
@@ -2449,13 +2431,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll bring a chair for you.",
-    "sentence": "Te traigo una silla para que te sientes.",
-    "tiles": [
-     "Te traigo",
-     "una silla",
-     "para que",
-     "te sientes."
-    ]
+    "sentence": "Te traigo una silla para que te sientes."
    },
    "tier": 0
   },
@@ -2476,13 +2452,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll give him a blanket to keep warm.",
-    "sentence": "Le doy una manta para que no tenga frío.",
-    "tiles": [
-     "Le doy",
-     "una manta",
-     "para que",
-     "no tenga frío."
-    ]
+    "sentence": "Le doy una manta para que no tenga frío."
    },
    "tier": 0
   },
@@ -2503,13 +2473,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll dry him with a towel.",
-    "sentence": "Lo seco con una toalla limpia.",
-    "tiles": [
-     "Lo seco",
-     "con",
-     "una toalla",
-     "limpia."
-    ]
+    "sentence": "Lo seco con una toalla limpia."
    },
    "tier": 0
   },
@@ -2530,13 +2494,7 @@
    "voiced": false,
    "construct": {
     "en": "I need the leash before we go out.",
-    "sentence": "Necesito la correa antes de salir.",
-    "tiles": [
-     "Necesito",
-     "la correa",
-     "antes de",
-     "salir."
-    ]
+    "sentence": "Necesito la correa antes de salir."
    },
    "tier": 0
   },
@@ -2557,13 +2515,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm looking for the brush for the cat.",
-    "sentence": "Busco el cepillo para el gato.",
-    "tiles": [
-     "Busco",
-     "el cepillo",
-     "para",
-     "el gato."
-    ]
+    "sentence": "Busco el cepillo para el gato."
    },
    "tier": 0
   },
@@ -2584,13 +2536,7 @@
    "voiced": false,
    "construct": {
     "en": "I put the food in a bowl.",
-    "sentence": "Pongo la comida en un tazón.",
-    "tiles": [
-     "Pongo",
-     "la comida",
-     "en",
-     "un tazón."
-    ]
+    "sentence": "Pongo la comida en un tazón."
    },
    "tier": 0
   },
@@ -2611,13 +2557,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll follow the instructions for the medicine.",
-    "sentence": "Sigo las instrucciones de la medicina.",
-    "tiles": [
-     "Sigo",
-     "las instrucciones",
-     "de",
-     "la medicina."
-    ]
+    "sentence": "Sigo las instrucciones de la medicina."
    },
    "tier": 1
   },
@@ -2638,13 +2578,7 @@
    "voiced": false,
    "construct": {
     "en": "I'd like to make an appointment for Thursday.",
-    "sentence": "Quiero pedir una cita para el jueves.",
-    "tiles": [
-     "Quiero",
-     "pedir",
-     "una cita",
-     "para el jueves."
-    ]
+    "sentence": "Quiero pedir una cita para el jueves."
    },
    "tier": 1
   },
@@ -2665,13 +2599,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll put everything in a bag.",
-    "sentence": "Pongo todo en una bolsa.",
-    "tiles": [
-     "Pongo",
-     "todo",
-     "en",
-     "una bolsa."
-    ]
+    "sentence": "Pongo todo en una bolsa."
    },
    "tier": 0
   },
@@ -2692,13 +2620,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll put the cheese on the arepa.",
-    "sentence": "Pongo el queso sobre la arepa.",
-    "tiles": [
-     "Pongo",
-     "el queso",
-     "sobre",
-     "la arepa."
-    ]
+    "sentence": "Pongo el queso sobre la arepa."
    },
    "tier": 0
   },
@@ -2719,13 +2641,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll add a little salt to the soup.",
-    "sentence": "Le pongo un poco de sal a la sopa.",
-    "tiles": [
-     "Le pongo",
-     "un poco de",
-     "sal",
-     "a la sopa."
-    ]
+    "sentence": "Le pongo un poco de sal a la sopa."
    },
    "tier": 0
   },
@@ -2746,13 +2662,7 @@
    "voiced": false,
    "construct": {
     "en": "I eat the soup with a spoon.",
-    "sentence": "Como la sopa con una cuchara.",
-    "tiles": [
-     "Como",
-     "la sopa",
-     "con",
-     "una cuchara."
-    ]
+    "sentence": "Como la sopa con una cuchara."
    },
    "tier": 0
   },
@@ -2773,12 +2683,7 @@
    "voiced": false,
    "construct": {
     "en": "Could you bring me the fork, please?",
-    "sentence": "¿Me trae el tenedor, por favor?",
-    "tiles": [
-     "¿Me trae",
-     "el tenedor,",
-     "por favor?"
-    ]
+    "sentence": "¿Me trae el tenedor, por favor?"
    },
    "tier": 0
   },
@@ -2799,13 +2704,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll take a bottle of water with me.",
-    "sentence": "Me llevo una botella de agua conmigo.",
-    "tiles": [
-     "Me llevo",
-     "una botella",
-     "de agua",
-     "conmigo."
-    ]
+    "sentence": "Me llevo una botella de agua conmigo."
    },
    "tier": 0
   },
@@ -2826,13 +2725,7 @@
    "voiced": false,
    "construct": {
     "en": "We can serve rice with the fish.",
-    "sentence": "Podemos servir arroz con el pescado.",
-    "tiles": [
-     "Podemos",
-     "servir",
-     "arroz",
-     "con el pescado."
-    ]
+    "sentence": "Podemos servir arroz con el pescado."
    },
    "tier": 0
   },
@@ -2853,13 +2746,7 @@
    "voiced": false,
    "construct": {
     "en": "Let's cook the beans for lunch.",
-    "sentence": "Vamos a cocinar los frijoles para el almuerzo.",
-    "tiles": [
-     "Vamos a",
-     "cocinar",
-     "los frijoles",
-     "para el almuerzo."
-    ]
+    "sentence": "Vamos a cocinar los frijoles para el almuerzo."
    },
    "tier": 0
   },
@@ -2880,13 +2767,7 @@
    "voiced": false,
    "construct": {
     "en": "I'd like to buy the fresh fish.",
-    "sentence": "Quiero comprar el pescado fresco.",
-    "tiles": [
-     "Quiero",
-     "comprar",
-     "el pescado",
-     "fresco."
-    ]
+    "sentence": "Quiero comprar el pescado fresco."
    },
    "tier": 1
   },
@@ -2907,13 +2788,7 @@
    "voiced": false,
    "construct": {
     "en": "I need a green plantain to make patacones.",
-    "sentence": "Necesito un plátano verde para hacer patacones.",
-    "tiles": [
-     "Necesito",
-     "un plátano",
-     "verde",
-     "para hacer patacones."
-    ]
+    "sentence": "Necesito un plátano verde para hacer patacones."
    },
    "tier": 0
   },
@@ -2934,13 +2809,7 @@
    "voiced": false,
    "construct": {
     "en": "Let's make pineapple juice.",
-    "sentence": "Hagamos un jugo de piña.",
-    "tiles": [
-     "Hagamos",
-     "un jugo",
-     "de",
-     "piña."
-    ]
+    "sentence": "Hagamos un jugo de piña."
    },
    "tier": 0
   },
@@ -2961,13 +2830,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll squeeze some lime over the fish.",
-    "sentence": "Exprimo un poco de limón sobre el pescado.",
-    "tiles": [
-     "Exprimo",
-     "un poco de",
-     "limón",
-     "sobre el pescado."
-    ]
+    "sentence": "Exprimo un poco de limón sobre el pescado."
    },
    "tier": 0
   },
@@ -2988,12 +2851,7 @@
    "voiced": false,
    "construct": {
     "en": "Let's have breakfast before we leave.",
-    "sentence": "Desayunemos antes de salir.",
-    "tiles": [
-     "Desayunemos",
-     "antes de",
-     "salir."
-    ]
+    "sentence": "Desayunemos antes de salir."
    },
    "tier": 0
   },
@@ -3014,13 +2872,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to prepare lunch for everyone.",
-    "sentence": "Voy a preparar el almuerzo para todos.",
-    "tiles": [
-     "Voy a",
-     "preparar",
-     "el almuerzo",
-     "para todos."
-    ]
+    "sentence": "Voy a preparar el almuerzo para todos."
    },
    "tier": 0
   },
@@ -3041,13 +2893,7 @@
    "voiced": false,
    "construct": {
     "en": "We're going to have dinner together.",
-    "sentence": "Vamos a cenar todos juntos.",
-    "tiles": [
-     "Vamos a",
-     "cenar",
-     "todos",
-     "juntos."
-    ]
+    "sentence": "Vamos a cenar todos juntos."
    },
    "tier": 0
   },
@@ -3068,13 +2914,7 @@
    "voiced": false,
    "construct": {
     "en": "Could you give me the receipt for the purchase?",
-    "sentence": "¿Me da el recibo de la compra?",
-    "tiles": [
-     "¿Me da",
-     "el recibo",
-     "de",
-     "la compra?"
-    ]
+    "sentence": "¿Me da el recibo de la compra?"
    },
    "tier": 1
   },
@@ -3095,12 +2935,7 @@
    "voiced": false,
    "construct": {
     "en": "They give me back two pesos.",
-    "sentence": "Me devuelven dos pesos.",
-    "tiles": [
-     "Me devuelven",
-     "dos",
-     "pesos."
-    ]
+    "sentence": "Me devuelven dos pesos."
    },
    "tier": 1
   },
@@ -3121,13 +2956,7 @@
    "voiced": false,
    "construct": {
     "en": "That hat is too expensive for me.",
-    "sentence": "Ese sombrero es demasiado caro para mí.",
-    "tiles": [
-     "Ese sombrero",
-     "es",
-     "demasiado caro",
-     "para mí."
-    ]
+    "sentence": "Ese sombrero es demasiado caro para mí."
    },
    "tier": 1
   },
@@ -3148,13 +2977,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to buy the cheaper one.",
-    "sentence": "Voy a comprar la que es más barata.",
-    "tiles": [
-     "Voy a",
-     "comprar",
-     "la que es",
-     "más barata."
-    ]
+    "sentence": "Voy a comprar la que es más barata."
    },
    "tier": 1
   },
@@ -3175,13 +2998,7 @@
    "voiced": false,
    "construct": {
     "en": "Do you have this shirt in my size?",
-    "sentence": "¿Tiene esta camisa en mi talla?",
-    "tiles": [
-     "¿Tiene",
-     "esta camisa",
-     "en",
-     "mi talla?"
-    ]
+    "sentence": "¿Tiene esta camisa en mi talla?"
    },
    "tier": 1
   },
@@ -3202,13 +3019,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm looking for a blue shirt.",
-    "sentence": "Busco una camisa de color azul.",
-    "tiles": [
-     "Busco",
-     "una camisa",
-     "de color",
-     "azul."
-    ]
+    "sentence": "Busco una camisa de color azul."
    },
    "tier": 0
   },
@@ -3229,13 +3040,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to put on a shirt.",
-    "sentence": "Voy a ponerme una camisa limpia.",
-    "tiles": [
-     "Voy a",
-     "ponerme",
-     "una camisa",
-     "limpia."
-    ]
+    "sentence": "Voy a ponerme una camisa limpia."
    },
    "tier": 0
   },
@@ -3256,12 +3061,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll put on my sturdy shoes.",
-    "sentence": "Me pongo unos zapatos resistentes.",
-    "tiles": [
-     "Me pongo",
-     "unos zapatos",
-     "resistentes."
-    ]
+    "sentence": "Me pongo unos zapatos resistentes."
    },
    "tier": 0
   },
@@ -3282,13 +3082,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll wear a hat to protect my head.",
-    "sentence": "Llevo un sombrero para protegerme del sol.",
-    "tiles": [
-     "Llevo",
-     "un sombrero",
-     "para protegerme",
-     "del sol."
-    ]
+    "sentence": "Llevo un sombrero para protegerme del sol."
    },
    "tier": 0
   },
@@ -3309,13 +3103,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll put everything in my backpack.",
-    "sentence": "Guardo todo en mi mochila.",
-    "tiles": [
-     "Guardo",
-     "todo",
-     "en",
-     "mi mochila."
-    ]
+    "sentence": "Guardo todo en mi mochila."
    },
    "tier": 0
   },
@@ -3336,13 +3124,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll look at a map to find the way.",
-    "sentence": "Miro un mapa para encontrar el camino.",
-    "tiles": [
-     "Miro",
-     "un mapa",
-     "para encontrar",
-     "el camino."
-    ]
+    "sentence": "Miro un mapa para encontrar el camino."
    },
    "tier": 0
   },
@@ -3363,13 +3145,7 @@
    "voiced": false,
    "construct": {
     "en": "We can cross over the bridge.",
-    "sentence": "Podemos cruzar por el puente.",
-    "tiles": [
-     "Podemos",
-     "cruzar",
-     "por",
-     "el puente."
-    ]
+    "sentence": "Podemos cruzar por el puente."
    },
    "tier": 1
   },
@@ -3390,13 +3166,7 @@
    "voiced": false,
    "construct": {
     "en": "Let's go get water from the well.",
-    "sentence": "Vamos a sacar agua del pozo.",
-    "tiles": [
-     "Vamos a",
-     "sacar agua",
-     "del",
-     "pozo."
-    ]
+    "sentence": "Vamos a sacar agua del pozo."
    },
    "tier": 1
   },
@@ -3417,13 +3187,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll rest under the tree.",
-    "sentence": "Voy a descansar debajo del árbol.",
-    "tiles": [
-     "Voy a",
-     "descansar",
-     "debajo",
-     "del árbol."
-    ]
+    "sentence": "Voy a descansar debajo del árbol."
    },
    "tier": 1
   },
@@ -3444,13 +3208,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll stop at the corner.",
-    "sentence": "Me detengo en la esquina del barrio.",
-    "tiles": [
-     "Me detengo",
-     "en",
-     "la esquina",
-     "del barrio."
-    ]
+    "sentence": "Me detengo en la esquina del barrio."
    },
    "tier": 0
   },
@@ -3471,12 +3229,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll walk straight ahead until the square.",
-    "sentence": "Sigo derecho hasta la plaza.",
-    "tiles": [
-     "Sigo derecho",
-     "hasta",
-     "la plaza."
-    ]
+    "sentence": "Sigo derecho hasta la plaza."
    },
    "tier": 0
   },
@@ -3497,13 +3250,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll look between the fountain and the church.",
-    "sentence": "Busco entre la fuente y la iglesia.",
-    "tiles": [
-     "Busco",
-     "entre",
-     "la fuente",
-     "y la iglesia."
-    ]
+    "sentence": "Busco entre la fuente y la iglesia."
    },
    "tier": 0
   },
@@ -3524,13 +3271,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm looking behind the mural.",
-    "sentence": "Busco la nota detrás del mural.",
-    "tiles": [
-     "Busco",
-     "la nota",
-     "detrás del",
-     "mural."
-    ]
+    "sentence": "Busco la nota detrás del mural."
    },
    "tier": 0
   },
@@ -3551,12 +3292,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll wait in front of the house.",
-    "sentence": "Espero delante de la casa.",
-    "tiles": [
-     "Espero",
-     "delante de",
-     "la casa."
-    ]
+    "sentence": "Espero delante de la casa."
    },
    "tier": 0
   },
@@ -3577,13 +3313,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll look under the table.",
-    "sentence": "Busco la caja debajo de la mesa.",
-    "tiles": [
-     "Busco",
-     "la caja",
-     "debajo de",
-     "la mesa."
-    ]
+    "sentence": "Busco la caja debajo de la mesa."
    },
    "tier": 0
   },
@@ -3604,13 +3334,7 @@
    "voiced": false,
    "construct": {
     "en": "The book is on top of the table.",
-    "sentence": "El libro está encima de la mesa.",
-    "tiles": [
-     "El libro",
-     "está",
-     "encima de",
-     "la mesa."
-    ]
+    "sentence": "El libro está encima de la mesa."
    },
    "tier": 0
   },
@@ -3631,13 +3355,7 @@
    "voiced": false,
    "construct": {
     "en": "The letter is inside the box.",
-    "sentence": "La carta está dentro de la caja.",
-    "tiles": [
-     "La carta",
-     "está",
-     "dentro de",
-     "la caja."
-    ]
+    "sentence": "La carta está dentro de la caja."
    },
    "tier": 0
   },
@@ -3658,13 +3376,7 @@
    "voiced": false,
    "construct": {
     "en": "The dog is waiting outside the house.",
-    "sentence": "El perro espera fuera de la casa.",
-    "tiles": [
-     "El perro",
-     "espera",
-     "fuera de",
-     "la casa."
-    ]
+    "sentence": "El perro espera fuera de la casa."
    },
    "tier": 0
   },
@@ -3685,13 +3397,7 @@
    "voiced": false,
    "construct": {
     "en": "The fountain is only a few steps away.",
-    "sentence": "La fuente está a pocos pasos de aquí.",
-    "tiles": [
-     "La fuente",
-     "está",
-     "a pocos pasos",
-     "de aquí."
-    ]
+    "sentence": "La fuente está a pocos pasos de aquí."
    },
    "tier": 0
   },
@@ -3712,13 +3418,7 @@
    "voiced": false,
    "construct": {
     "en": "The shelter is far from here.",
-    "sentence": "El refugio queda lejos de aquí.",
-    "tiles": [
-     "El refugio",
-     "queda",
-     "lejos",
-     "de aquí."
-    ]
+    "sentence": "El refugio queda lejos de aquí."
    },
    "tier": 0
   },
@@ -3739,13 +3439,7 @@
    "voiced": false,
    "construct": {
     "en": "I have to get up early tomorrow.",
-    "sentence": "Tengo que levantarme temprano mañana.",
-    "tiles": [
-     "Tengo que",
-     "levantarme",
-     "temprano",
-     "mañana."
-    ]
+    "sentence": "Tengo que levantarme temprano mañana."
    },
    "tier": 0
   },
@@ -3766,13 +3460,7 @@
    "voiced": false,
    "construct": {
     "en": "I arrived too late to buy bread.",
-    "sentence": "Llegué demasiado tarde para comprar pan.",
-    "tiles": [
-     "Llegué",
-     "demasiado tarde",
-     "para comprar",
-     "pan."
-    ]
+    "sentence": "Llegué demasiado tarde para comprar pan."
    },
    "tier": 0
   },
@@ -3793,12 +3481,7 @@
    "voiced": false,
    "construct": {
     "en": "I visited the market yesterday.",
-    "sentence": "Ayer visité el mercado.",
-    "tiles": [
-     "Ayer",
-     "visité",
-     "el mercado."
-    ]
+    "sentence": "Ayer visité el mercado."
    },
    "tier": 0
   },
@@ -3819,13 +3502,7 @@
    "voiced": false,
    "construct": {
     "en": "We'll go to the square tomorrow.",
-    "sentence": "Mañana iremos a la plaza.",
-    "tiles": [
-     "Mañana",
-     "iremos",
-     "a",
-     "la plaza."
-    ]
+    "sentence": "Mañana iremos a la plaza."
    },
    "tier": 0
   },
@@ -3846,12 +3523,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll turn off the heat right now.",
-    "sentence": "Apago el fuego ahora mismo.",
-    "tiles": [
-     "Apago",
-     "el fuego",
-     "ahora mismo."
-    ]
+    "sentence": "Apago el fuego ahora mismo."
    },
    "tier": 0
   },
@@ -3872,13 +3544,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll wash my hands before eating.",
-    "sentence": "Me lavo las manos antes de comer.",
-    "tiles": [
-     "Me lavo",
-     "las manos",
-     "antes de",
-     "comer."
-    ]
+    "sentence": "Me lavo las manos antes de comer."
    },
    "tier": 0
   },
@@ -3899,13 +3565,7 @@
    "voiced": false,
    "construct": {
     "en": "We'll rest after finishing the work.",
-    "sentence": "Descansamos después de terminar el trabajo.",
-    "tiles": [
-     "Descansamos",
-     "después de",
-     "terminar",
-     "el trabajo."
-    ]
+    "sentence": "Descansamos después de terminar el trabajo."
    },
    "tier": 0
   },
@@ -3926,13 +3586,7 @@
    "voiced": false,
    "construct": {
     "en": "I always drink water with breakfast.",
-    "sentence": "Siempre tomo agua con el desayuno.",
-    "tiles": [
-     "Siempre",
-     "tomo agua",
-     "con",
-     "el desayuno."
-    ]
+    "sentence": "Siempre tomo agua con el desayuno."
    },
    "tier": 0
   },
@@ -3953,13 +3607,7 @@
    "voiced": false,
    "construct": {
     "en": "I never leave the puppy without water.",
-    "sentence": "Nunca dejo al cachorro sin agua.",
-    "tiles": [
-     "Nunca",
-     "dejo al cachorro",
-     "sin",
-     "agua."
-    ]
+    "sentence": "Nunca dejo al cachorro sin agua."
    },
    "tier": 0
   },
@@ -3980,13 +3628,7 @@
    "voiced": false,
    "construct": {
     "en": "Sometimes it rains in the afternoon.",
-    "sentence": "A veces llueve por la tarde.",
-    "tiles": [
-     "A veces",
-     "llueve",
-     "por",
-     "la tarde."
-    ]
+    "sentence": "A veces llueve por la tarde."
    },
    "tier": 0
   },
@@ -4007,13 +3649,7 @@
    "voiced": false,
    "construct": {
     "en": "We need to prepare the lanterns today.",
-    "sentence": "Hoy tenemos que preparar los faroles.",
-    "tiles": [
-     "Hoy",
-     "tenemos que",
-     "preparar",
-     "los faroles."
-    ]
+    "sentence": "Hoy tenemos que preparar los faroles."
    },
    "tier": 0
   },
@@ -4034,13 +3670,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll find shelter from the rain.",
-    "sentence": "Busco un refugio para protegerme de la lluvia.",
-    "tiles": [
-     "Busco",
-     "un refugio",
-     "para protegerme",
-     "de la lluvia."
-    ]
+    "sentence": "Busco un refugio para protegerme de la lluvia."
    },
    "tier": 0
   },
@@ -4061,13 +3691,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll protect the lanterns from the wind.",
-    "sentence": "Protejo los faroles del viento.",
-    "tiles": [
-     "Protejo",
-     "los faroles",
-     "del",
-     "viento."
-    ]
+    "sentence": "Protejo los faroles del viento."
    },
    "tier": 0
   },
@@ -4088,12 +3712,7 @@
    "voiced": false,
    "construct": {
     "en": "It's cloudy this morning.",
-    "sentence": "Esta mañana el cielo está nublado.",
-    "tiles": [
-     "Esta mañana",
-     "el cielo",
-     "está nublado."
-    ]
+    "sentence": "Esta mañana el cielo está nublado."
    },
    "tier": 0
   },
@@ -4114,13 +3733,7 @@
    "voiced": false,
    "construct": {
     "en": "It's cold, so we'll stay inside.",
-    "sentence": "Hace frío, así que nos quedamos dentro.",
-    "tiles": [
-     "Hace frío,",
-     "así que",
-     "nos quedamos",
-     "dentro."
-    ]
+    "sentence": "Hace frío, así que nos quedamos dentro."
    },
    "tier": 0
   },
@@ -4141,13 +3754,7 @@
    "voiced": false,
    "construct": {
     "en": "It's hot; let's find some shade.",
-    "sentence": "Hace calor; busquemos un lugar a la sombra.",
-    "tiles": [
-     "Hace calor;",
-     "busquemos",
-     "un lugar",
-     "a la sombra."
-    ]
+    "sentence": "Hace calor; busquemos un lugar a la sombra."
    },
    "tier": 0
   },
@@ -4168,13 +3775,7 @@
    "voiced": false,
    "construct": {
     "en": "The shop is open; let's go in.",
-    "sentence": "La tienda está abierta; vamos a entrar.",
-    "tiles": [
-     "La tienda",
-     "está abierta;",
-     "vamos a",
-     "entrar."
-    ]
+    "sentence": "La tienda está abierta; vamos a entrar."
    },
    "tier": 0
   },
@@ -4195,13 +3796,7 @@
    "voiced": false,
    "construct": {
     "en": "The shop is closed; we'll return tomorrow.",
-    "sentence": "La tienda está cerrada; volvemos mañana.",
-    "tiles": [
-     "La tienda",
-     "está cerrada;",
-     "volvemos",
-     "mañana."
-    ]
+    "sentence": "La tienda está cerrada; volvemos mañana."
    },
    "tier": 0
   },
@@ -4222,12 +3817,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm lost. Could you help me?",
-    "sentence": "Estoy perdido. ¿Me puede ayudar?",
-    "tiles": [
-     "Estoy perdido.",
-     "¿Me puede",
-     "ayudar?"
-    ]
+    "sentence": "Estoy perdido. ¿Me puede ayudar?"
    },
    "tier": 1
   },
@@ -4248,13 +3838,7 @@
    "voiced": false,
    "construct": {
     "en": "I don't understand; please speak slower.",
-    "sentence": "No entiendo; hable más despacio, por favor.",
-    "tiles": [
-     "No entiendo;",
-     "hable",
-     "más despacio,",
-     "por favor."
-    ]
+    "sentence": "No entiendo; hable más despacio, por favor."
    },
    "tier": 0
   },
@@ -4275,13 +3859,7 @@
    "voiced": false,
    "construct": {
     "en": "Sorry, I don't know what time it is.",
-    "sentence": "Lo siento, no sé qué hora es.",
-    "tiles": [
-     "Lo siento,",
-     "no sé",
-     "qué hora",
-     "es."
-    ]
+    "sentence": "Lo siento, no sé qué hora es."
    },
    "tier": 1
   },
@@ -4302,12 +3880,7 @@
    "voiced": false,
    "construct": {
     "en": "May I come in, please?",
-    "sentence": "¿Puedo entrar, por favor?",
-    "tiles": [
-     "¿Puedo",
-     "entrar,",
-     "por favor?"
-    ]
+    "sentence": "¿Puedo entrar, por favor?"
    },
    "tier": 0
   },
@@ -4328,13 +3901,7 @@
    "voiced": false,
    "construct": {
     "en": "I need water to make tea.",
-    "sentence": "Necesito agua para preparar té.",
-    "tiles": [
-     "Necesito",
-     "agua",
-     "para preparar",
-     "té."
-    ]
+    "sentence": "Necesito agua para preparar té."
    },
    "tier": 0
   },
@@ -4355,12 +3922,7 @@
    "voiced": false,
    "construct": {
     "en": "I'd like a coffee, please.",
-    "sentence": "Quisiera un café, por favor.",
-    "tiles": [
-     "Quisiera",
-     "un café,",
-     "por favor."
-    ]
+    "sentence": "Quisiera un café, por favor."
    },
    "tier": 0
   },
@@ -4381,13 +3943,7 @@
    "voiced": false,
    "construct": {
     "en": "I have a rope in my backpack.",
-    "sentence": "Tengo una cuerda en mi mochila.",
-    "tiles": [
-     "Tengo",
-     "una cuerda",
-     "en",
-     "mi mochila."
-    ]
+    "sentence": "Tengo una cuerda en mi mochila."
    },
    "tier": 0
   },
@@ -4408,13 +3964,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to visit the market first.",
-    "sentence": "Primero voy a visitar el mercado.",
-    "tiles": [
-     "Primero",
-     "voy a",
-     "visitar",
-     "el mercado."
-    ]
+    "sentence": "Primero voy a visitar el mercado."
    },
    "tier": 0
   },
@@ -4435,13 +3985,7 @@
    "voiced": false,
    "construct": {
     "en": "I would like to learn to cook an arepa.",
-    "sentence": "Me gustaría aprender a preparar una arepa.",
-    "tiles": [
-     "Me gustaría",
-     "aprender",
-     "a preparar",
-     "una arepa."
-    ]
+    "sentence": "Me gustaría aprender a preparar una arepa."
    },
    "tier": 1
   },
@@ -4462,13 +4006,7 @@
    "voiced": false,
    "construct": {
     "en": "I have to return the supplies today.",
-    "sentence": "Tengo que devolver los materiales hoy.",
-    "tiles": [
-     "Tengo que",
-     "devolver",
-     "los materiales",
-     "hoy."
-    ]
+    "sentence": "Tengo que devolver los materiales hoy."
    },
    "tier": 1
   },
@@ -4489,12 +4027,7 @@
    "voiced": false,
    "construct": {
     "en": "You should rest for a little while.",
-    "sentence": "Deberías descansar un rato.",
-    "tiles": [
-     "Deberías",
-     "descansar",
-     "un rato."
-    ]
+    "sentence": "Deberías descansar un rato."
    },
    "tier": 1
   },
@@ -4515,13 +4048,7 @@
    "voiced": false,
    "construct": {
     "en": "I stayed home because it was raining.",
-    "sentence": "Me quedé en casa porque llovía.",
-    "tiles": [
-     "Me quedé",
-     "en casa",
-     "porque",
-     "llovía."
-    ]
+    "sentence": "Me quedé en casa porque llovía."
    },
    "tier": 1
   },
@@ -4542,13 +4069,7 @@
    "voiced": false,
    "construct": {
     "en": "We went out although it was raining.",
-    "sentence": "Salimos aunque estaba lloviendo.",
-    "tiles": [
-     "Salimos",
-     "aunque",
-     "estaba",
-     "lloviendo."
-    ]
+    "sentence": "Salimos aunque estaba lloviendo."
    },
    "tier": 2
   },
@@ -4569,12 +4090,7 @@
    "voiced": false,
    "construct": {
     "en": "If it rains, I'll look for shelter.",
-    "sentence": "Si llueve, buscaré un refugio.",
-    "tiles": [
-     "Si llueve,",
-     "buscaré",
-     "un refugio."
-    ]
+    "sentence": "Si llueve, buscaré un refugio."
    },
    "tier": 2
   },
@@ -4595,13 +4111,7 @@
    "voiced": false,
    "construct": {
     "en": "First the well, then the bridge.",
-    "sentence": "Primero voy al pozo; luego al puente.",
-    "tiles": [
-     "Primero",
-     "voy al pozo;",
-     "luego",
-     "al puente."
-    ]
+    "sentence": "Primero voy al pozo; luego al puente."
    },
    "tier": 1
   },
@@ -4622,13 +4132,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll do Rosa's errand first.",
-    "sentence": "Primero haré el encargo de Rosa.",
-    "tiles": [
-     "Primero",
-     "haré",
-     "el encargo",
-     "de Rosa."
-    ]
+    "sentence": "Primero haré el encargo de Rosa."
    },
    "tier": 1
   },
@@ -4649,13 +4153,7 @@
    "voiced": false,
    "construct": {
     "en": "At the end, we'll return to the square.",
-    "sentence": "Al final, volveremos a la plaza.",
-    "tiles": [
-     "Al final,",
-     "volveremos",
-     "a",
-     "la plaza."
-    ]
+    "sentence": "Al final, volveremos a la plaza."
    },
    "tier": 1
   },
@@ -4676,12 +4174,7 @@
    "voiced": false,
    "construct": {
     "en": "I've already finished eating.",
-    "sentence": "Ya terminé de comer.",
-    "tiles": [
-     "Ya",
-     "terminé",
-     "de comer."
-    ]
+    "sentence": "Ya terminé de comer."
    },
    "tier": 1
   },
@@ -4702,13 +4195,7 @@
    "voiced": false,
    "construct": {
     "en": "The dog is still sleeping peacefully.",
-    "sentence": "El perro todavía duerme tranquilo.",
-    "tiles": [
-     "El perro",
-     "todavía",
-     "duerme",
-     "tranquilo."
-    ]
+    "sentence": "El perro todavía duerme tranquilo."
    },
    "tier": 1
   },
@@ -4729,12 +4216,7 @@
    "voiced": false,
    "construct": {
     "en": "Dinner isn't ready yet.",
-    "sentence": "La cena todavía no está lista.",
-    "tiles": [
-     "La cena",
-     "todavía no",
-     "está lista."
-    ]
+    "sentence": "La cena todavía no está lista."
    },
    "tier": 1
   },
@@ -4755,13 +4237,7 @@
    "voiced": false,
    "construct": {
     "en": "Could you give me a little more water?",
-    "sentence": "¿Me da un poco más de agua, por favor?",
-    "tiles": [
-     "¿Me da",
-     "un poco más",
-     "de agua,",
-     "por favor?"
-    ]
+    "sentence": "¿Me da un poco más de agua, por favor?"
    },
    "tier": 1
   },
@@ -4782,12 +4258,7 @@
    "voiced": false,
    "construct": {
     "en": "Next time, less sugar, please.",
-    "sentence": "La próxima vez, menos azúcar, por favor.",
-    "tiles": [
-     "La próxima vez,",
-     "menos azúcar,",
-     "por favor."
-    ]
+    "sentence": "La próxima vez, menos azúcar, por favor."
    },
    "tier": 1
   },
@@ -4808,13 +4279,7 @@
    "voiced": false,
    "construct": {
     "en": "We have enough flour for the arepas.",
-    "sentence": "Tenemos suficiente harina para las arepas.",
-    "tiles": [
-     "Tenemos",
-     "suficiente harina",
-     "para",
-     "las arepas."
-    ]
+    "sentence": "Tenemos suficiente harina para las arepas."
    },
    "tier": 1
   },
@@ -4835,12 +4300,7 @@
    "voiced": false,
    "construct": {
     "en": "Let's go along the trail together.",
-    "sentence": "Vamos por el sendero juntos.",
-    "tiles": [
-     "Vamos",
-     "por el sendero",
-     "juntos."
-    ]
+    "sentence": "Vamos por el sendero juntos."
    },
    "tier": 0
   },
@@ -4861,12 +4321,7 @@
    "voiced": false,
    "construct": {
     "en": "I don't want to leave him alone.",
-    "sentence": "No quiero dejarlo solo.",
-    "tiles": [
-     "No quiero",
-     "dejarlo",
-     "solo."
-    ]
+    "sentence": "No quiero dejarlo solo."
    },
    "tier": 0
   },
@@ -4887,13 +4342,7 @@
    "voiced": false,
    "construct": {
     "en": "I have to move faster to dodge.",
-    "sentence": "Tengo que moverme más rápido para esquivar.",
-    "tiles": [
-     "Tengo que",
-     "moverme",
-     "más rápido",
-     "para esquivar."
-    ]
+    "sentence": "Tengo que moverme más rápido para esquivar."
    },
    "tier": 1
   },
@@ -4914,13 +4363,7 @@
    "voiced": false,
    "construct": {
     "en": "We'll take the safe path around the river.",
-    "sentence": "Tomamos el camino seguro alrededor del río.",
-    "tiles": [
-     "Tomamos",
-     "el camino seguro",
-     "alrededor del",
-     "río."
-    ]
+    "sentence": "Tomamos el camino seguro alrededor del río."
    },
    "tier": 1
   },
@@ -4941,12 +4384,7 @@
    "voiced": false,
    "construct": {
     "en": "He's strong, but I can dodge.",
-    "sentence": "Es fuerte, pero puedo esquivar.",
-    "tiles": [
-     "Es fuerte,",
-     "pero puedo",
-     "esquivar."
-    ]
+    "sentence": "Es fuerte, pero puedo esquivar."
    },
    "tier": 1
   },
@@ -4967,12 +4405,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm tired and need to rest.",
-    "sentence": "Estoy cansado y necesito descansar.",
-    "tiles": [
-     "Estoy cansado",
-     "y necesito",
-     "descansar."
-    ]
+    "sentence": "Estoy cansado y necesito descansar."
    },
    "tier": 0
   },
@@ -4993,12 +4426,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm happy because I helped my neighbor.",
-    "sentence": "Estoy feliz porque ayudé a mi vecino.",
-    "tiles": [
-     "Estoy feliz",
-     "porque ayudé",
-     "a mi vecino."
-    ]
+    "sentence": "Estoy feliz porque ayudé a mi vecino."
    },
    "tier": 0
   },
@@ -5019,12 +4447,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm worried about my companion.",
-    "sentence": "Estoy preocupado por mi compañero.",
-    "tiles": [
-     "Estoy preocupado",
-     "por",
-     "mi compañero."
-    ]
+    "sentence": "Estoy preocupado por mi compañero."
    },
    "tier": 1
   },
@@ -5045,12 +4468,7 @@
    "voiced": false,
    "construct": {
     "en": "Thank you very much for helping me.",
-    "sentence": "Muchas gracias por ayudarme.",
-    "tiles": [
-     "Muchas gracias",
-     "por",
-     "ayudarme."
-    ]
+    "sentence": "Muchas gracias por ayudarme."
    },
    "tier": 0
   },
@@ -5071,12 +4489,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm sorry for arriving late.",
-    "sentence": "Perdón por llegar tarde.",
-    "tiles": [
-     "Perdón",
-     "por llegar",
-     "tarde."
-    ]
+    "sentence": "Perdón por llegar tarde."
    },
    "tier": 0
   },
@@ -5097,12 +4510,7 @@
    "voiced": false,
    "construct": {
     "en": "Excuse me, may I pass?",
-    "sentence": "Disculpe, ¿puedo pasar?",
-    "tiles": [
-     "Disculpe,",
-     "¿puedo",
-     "pasar?"
-    ]
+    "sentence": "Disculpe, ¿puedo pasar?"
    },
    "tier": 0
   },
@@ -5123,12 +4531,7 @@
    "voiced": false,
    "construct": {
     "en": "Nice to meet you, I'm Emily's boyfriend.",
-    "sentence": "Mucho gusto, soy el novio de Emily.",
-    "tiles": [
-     "Mucho gusto,",
-     "soy el novio",
-     "de Emily."
-    ]
+    "sentence": "Mucho gusto, soy el novio de Emily."
    },
    "tier": 1
   },
@@ -5149,12 +4552,7 @@
    "voiced": false,
    "construct": {
     "en": "Do you want to come to the party with me?",
-    "sentence": "¿Quieres venir a la fiesta conmigo?",
-    "tiles": [
-     "¿Quieres venir",
-     "a la fiesta",
-     "conmigo?"
-    ]
+    "sentence": "¿Quieres venir a la fiesta conmigo?"
    },
    "tier": 1
   },
@@ -5175,13 +4573,7 @@
    "voiced": false,
    "construct": {
     "en": "I have to return to the neighbor.",
-    "sentence": "Tengo que regresar con el vecino.",
-    "tiles": [
-     "Tengo que",
-     "regresar",
-     "con",
-     "el vecino."
-    ]
+    "sentence": "Tengo que regresar con el vecino."
    },
    "tier": 1
   },
@@ -5202,12 +4594,7 @@
    "voiced": false,
    "construct": {
     "en": "I found the box I was looking for.",
-    "sentence": "Encontré la caja que buscaba.",
-    "tiles": [
-     "Encontré",
-     "la caja",
-     "que buscaba."
-    ]
+    "sentence": "Encontré la caja que buscaba."
    },
    "tier": 1
   },
@@ -5228,13 +4615,7 @@
    "voiced": false,
    "construct": {
     "en": "Could you lend me the map for an hour?",
-    "sentence": "¿Me prestas el mapa por una hora?",
-    "tiles": [
-     "¿Me prestas",
-     "el mapa",
-     "por",
-     "una hora?"
-    ]
+    "sentence": "¿Me prestas el mapa por una hora?"
    },
    "tier": 1
   },
@@ -5255,13 +4636,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll lend you my rope until tomorrow.",
-    "sentence": "Te presto mi cuerda hasta mañana.",
-    "tiles": [
-     "Te presto",
-     "mi cuerda",
-     "hasta",
-     "mañana."
-    ]
+    "sentence": "Te presto mi cuerda hasta mañana."
    },
    "tier": 1
   },
@@ -5282,13 +4657,7 @@
    "voiced": false,
    "construct": {
     "en": "I'll carry the bread to the square.",
-    "sentence": "Llevo el pan a la plaza.",
-    "tiles": [
-     "Llevo",
-     "el pan",
-     "a",
-     "la plaza."
-    ]
+    "sentence": "Llevo el pan a la plaza."
    },
    "tier": 1
   },
@@ -5309,13 +4678,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to fix the lantern's rope.",
-    "sentence": "Voy a arreglar la cuerda del farol.",
-    "tiles": [
-     "Voy a",
-     "arreglar",
-     "la cuerda",
-     "del farol."
-    ]
+    "sentence": "Voy a arreglar la cuerda del farol."
    },
    "tier": 1
   },
@@ -5336,13 +4699,7 @@
    "voiced": false,
    "construct": {
     "en": "I have to choose one of the shirts.",
-    "sentence": "Tengo que elegir una de las camisas.",
-    "tiles": [
-     "Tengo que",
-     "elegir",
-     "una de",
-     "las camisas."
-    ]
+    "sentence": "Tengo que elegir una de las camisas."
    },
    "tier": 1
   },
@@ -5363,13 +4720,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to listen carefully to the guide.",
-    "sentence": "Voy a escuchar con atención al guía.",
-    "tiles": [
-     "Voy a",
-     "escuchar",
-     "con atención",
-     "al guía."
-    ]
+    "sentence": "Voy a escuchar con atención al guía."
    },
    "tier": 1
   },
@@ -5390,13 +4741,7 @@
    "voiced": false,
    "construct": {
     "en": "I remember the word we learned yesterday.",
-    "sentence": "Recuerdo la palabra que aprendimos ayer.",
-    "tiles": [
-     "Recuerdo",
-     "la palabra",
-     "que aprendimos",
-     "ayer."
-    ]
+    "sentence": "Recuerdo la palabra que aprendimos ayer."
    },
    "tier": 1
   },
@@ -5417,12 +4762,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm sorry; I forgot your name.",
-    "sentence": "Lo siento; olvidé tu nombre.",
-    "tiles": [
-     "Lo siento;",
-     "olvidé",
-     "tu nombre."
-    ]
+    "sentence": "Lo siento; olvidé tu nombre."
    },
    "tier": 1
   },
@@ -5443,12 +4783,7 @@
    "voiced": false,
    "construct": {
     "en": "I want to learn Spanish by talking.",
-    "sentence": "Quiero aprender español hablando.",
-    "tiles": [
-     "Quiero",
-     "aprender español",
-     "hablando."
-    ]
+    "sentence": "Quiero aprender español hablando."
    },
    "tier": 1
   },
@@ -5469,13 +4804,7 @@
    "voiced": false,
    "construct": {
     "en": "I'm going to practice the sentence again.",
-    "sentence": "Voy a practicar la frase otra vez.",
-    "tiles": [
-     "Voy a",
-     "practicar",
-     "la frase",
-     "otra vez."
-    ]
+    "sentence": "Voy a practicar la frase otra vez."
    },
    "tier": 1
   },
@@ -7856,8 +7185,8 @@
    "chapter": 4
   },
   "construct": {
-   "en": "Speak in sentences",
-   "es": "Construir frases",
+   "en": "Pick the right line",
+   "es": "Elige la frase",
    "chapter": 4
   },
   "family": {

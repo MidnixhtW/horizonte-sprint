@@ -29,6 +29,7 @@ const GOODS = {"tinto":"Tinto","leche":"Leche","azucar":"Azúcar","arepa":"Arepa
 const GOODS_EN = {"tinto":"Black coffee","leche":"Milk","azucar":"Sugar","arepa":"Corn cake","agua":"Water","pan":"Bread","papel":"Paper","cuerda":"Cord","vela":"Candle"}
 const CAT = ["fits","pets","gear","home","business"]
 const CAT_LABEL = ["Vestuario","Compañeros","Equipo","Mi casa","Inversiones"]
+const JOURNAL_ROWS = 12   # the journal list; row 11 is "Órdenes de hoy"
 var content
 var living
 var journey
@@ -65,6 +66,7 @@ var context: Dictionary={}
 var target: Dictionary={}
 var route_on=true
 var festival=preload("res://src/festival.gd").new(self)
+var ending=preload("res://src/ending.gd").new(self)
 var voices=preload("res://src/voices.gd").new(self)
 var city=preload("res://src/city.gd").new(self)
 var relay=preload("res://src/relay.gd").new(self)
@@ -78,6 +80,14 @@ var radio=preload("res://src/radio.gd").new(self)
 var echoes=preload("res://src/echoes.gd").new(self)
 var plaza=preload("res://src/plaza.gd").new(self)
 var chained=false
+# Chapter shell: the open chapter card, the training fight (src/training.gd) and a pending La Sombra boss.
+var training=null
+# Today's orders hub (src/orders.gd), El Director's barrio lessons and Ritmo's in-fight pacing.
+var orders=null
+var director=null
+var ritmo=null
+var chapter_id=""
+var chapter_chase: Dictionary={}
 var burst_left=0.0
 var burst_wait=0.0
 var burst_vector=Vector2.ZERO
@@ -148,6 +158,8 @@ func _ready():
 		npc_origin[n.id]=Vector2i(n.x,n.y);npc_visual[n.id]=Vector2(n.x,n.y)
 	add_home()
 	living=Living.new(self);living.build_world();journey=Journey.new(self);family=Family.new(self)
+	setup_training()
+	setup_hub()
 	daily_spots=[{"id":"farol_1","p":Vector2i(8,13)},{"id":"farol_2","p":Vector2i(24,14)},{"id":"farol_3","p":Vector2i(30,21)}]
 	Engine.max_fps=int(profile.d.settings.get("fps",60))
 	# Explicitly keep the initial interaction within reach.
@@ -187,14 +199,14 @@ func _ready():
 	refresh_route()
 	play_music("town")
 	if profile.d.chapter<9:coast.notice=10
-	if profile.d.chapter==0: announce("Habla con Emily.   ·   Press A beside Emily to talk.",5)
+	if profile.d.chapter==0 and living.chapters.is_empty(): announce("Habla con Emily.   ·   Press A beside Emily to talk.",5)
 	if visual_test:call_deferred("run_visual_qa")
 	elif test_mode: call_deferred("run_self_test")
 	elif profile.d.activity.is_empty():mode="title";selected=0
 
 func add_inputs():
-	var keys={"hz_track":[KEY_V],"hz_skill":[KEY_F],"hz_left":[KEY_A,KEY_LEFT],"hz_right":[KEY_D,KEY_RIGHT],"hz_up":[KEY_W,KEY_UP],"hz_down":[KEY_S,KEY_DOWN],"hz_a":[KEY_E,KEY_ENTER,KEY_SPACE],"hz_b":[KEY_ESCAPE,KEY_BACKSPACE],"hz_x":[KEY_X],"hz_y":[KEY_Y,KEY_TAB],"hz_lb":[KEY_Q],"hz_rb":[KEY_SHIFT],"hz_menu":[KEY_F1],"hz_prev":[KEY_Z],"hz_next":[KEY_C]}
-	var buttons={"hz_track":JOY_BUTTON_RIGHT_STICK,"hz_skill":JOY_BUTTON_LEFT_STICK,"hz_a":JOY_BUTTON_A,"hz_b":JOY_BUTTON_B,"hz_x":JOY_BUTTON_X,"hz_y":JOY_BUTTON_Y,"hz_lb":JOY_BUTTON_LEFT_SHOULDER,"hz_rb":JOY_BUTTON_RIGHT_SHOULDER,"hz_menu":JOY_BUTTON_START,"hz_up":JOY_BUTTON_DPAD_UP,"hz_down":JOY_BUTTON_DPAD_DOWN,"hz_left":JOY_BUTTON_DPAD_LEFT,"hz_right":JOY_BUTTON_DPAD_RIGHT}
+	var keys={"hz_track":[KEY_V],"hz_skill":[KEY_F],"hz_left":[KEY_A,KEY_LEFT],"hz_right":[KEY_D,KEY_RIGHT],"hz_up":[KEY_W,KEY_UP],"hz_down":[KEY_S,KEY_DOWN],"hz_a":[KEY_E,KEY_ENTER,KEY_SPACE],"hz_b":[KEY_ESCAPE,KEY_BACKSPACE],"hz_x":[KEY_X],"hz_y":[KEY_Y,KEY_TAB],"hz_lb":[KEY_Q],"hz_rb":[KEY_SHIFT],"hz_menu":[KEY_F1],"hz_prev":[KEY_Z],"hz_next":[KEY_C],"hz_orders":[KEY_O]}
+	var buttons={"hz_track":JOY_BUTTON_RIGHT_STICK,"hz_skill":JOY_BUTTON_LEFT_STICK,"hz_a":JOY_BUTTON_A,"hz_b":JOY_BUTTON_B,"hz_x":JOY_BUTTON_X,"hz_y":JOY_BUTTON_Y,"hz_lb":JOY_BUTTON_LEFT_SHOULDER,"hz_rb":JOY_BUTTON_RIGHT_SHOULDER,"hz_menu":JOY_BUTTON_START,"hz_orders":JOY_BUTTON_BACK,"hz_up":JOY_BUTTON_DPAD_UP,"hz_down":JOY_BUTTON_DPAD_DOWN,"hz_left":JOY_BUTTON_DPAD_LEFT,"hz_right":JOY_BUTTON_DPAD_RIGHT}
 	for action in keys:
 		if not InputMap.has_action(action): InputMap.add_action(action,0.23)
 		for key in keys[action]:
@@ -235,6 +247,7 @@ func _physics_process(delta):
 		return
 	if mode=="chase":
 		if not focus_paused:chase.tick(delta)
+		chapter_chase_check()
 		return
 	if mode=="farol":
 		if not focus_paused:farol.tick(delta)
@@ -242,6 +255,7 @@ func _physics_process(delta):
 	if mode=="echo":
 		if not focus_paused:echoes.tick(delta,Input.get_axis("hz_left","hz_right"))
 		return
+	if mode=="ending" and not focus_paused:ending.clock+=delta
 	if mode=="festival":
 		if not focus_paused:festival.clock+=delta
 		return
@@ -319,7 +333,14 @@ func _process(delta):
 	motion_grace=maxf(0,motion_grace-delta);route_wait=maxf(0,route_wait-delta)
 	if voice.playing and voice_end>=0 and voice.get_playback_position()>=voice_end:
 		voice.stop();voice_end=-1; if_music_volume()
+	if mode=="training" and training!=null and not focus_paused:training.tick(delta)
+	if mode=="orders" and orders!=null and not focus_paused:orders.tick(delta)
+	if not chapter_chase.is_empty():chapter_chase_check()
 	if mode=="world" and not focus_paused:
+		if director!=null:director.tick(delta)
+		# A rank-up from anywhere (a fight, a chase, a lesson) gets its ceremony back in the barrio.
+		if orders!=null and job.is_empty() and orders.ceremony_due():
+			orders.open();return
 		var day_before=profile.d.day
 		living.update(delta);update_neighbors(delta)
 		if profile.d.day!=day_before:coast.notice=10
@@ -411,17 +432,12 @@ func _input(event):
 		return
 	if not event.is_pressed() or event.is_echo(): return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]:return
-	if mode=="relay" and not relay.watching and relay.phase in ["radio","rain"] and event is InputEventKey and not focus_paused:
-		relay.key(event);get_viewport().set_input_as_handled();return
-	if mode=="coast" and coast.phase=="call" and event is InputEventKey and not focus_paused:
-		coast.key(event);get_viewport().set_input_as_handled();return
-	if mode=="voices" and event is InputEventKey and not focus_paused:
-		voices.key(event);get_viewport().set_input_as_handled();return
+	# Replies are picked with the face buttons in every mode; no mode reads typed text.
 	if event is InputEventJoypadButton: gamepad_id=event.device
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		ui.click(event.position)
 		return
-	for a in ["hz_track","hz_skill","hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_rb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
+	for a in ["hz_orders","hz_track","hz_skill","hz_menu","hz_a","hz_b","hz_x","hz_y","hz_lb","hz_rb","hz_prev","hz_next","hz_up","hz_down","hz_left","hz_right"]:
 		if event.is_action_pressed(a):
 			if mode=="world" and not brisa.active and a in ["hz_up","hz_down","hz_left","hz_right"]: return
 			handle(a)
@@ -444,6 +460,23 @@ func handle(a: String):
 		else:relay.action(a)
 		return
 	if mode=="coast":coast.action(a);return
+	if mode=="training":
+		if training!=null:training.action(a)
+		else:open_chapter(chapter_id)
+		return
+	if mode=="orders":
+		if orders!=null:orders.action(a)
+		else:close_overlay()
+		return
+	if mode=="director":
+		if director!=null and director.active:director.action(a)
+		else:close_overlay()
+		return
+	if a=="hz_orders":
+		if mode in ["world","journal"] and orders!=null and job.is_empty():orders.open()
+		return
+	if mode=="family" and a=="hz_rb" and answer_call():return
+	if mode=="chapter":chapter_input(a);return
 	if mode=="chase":chase.action(a);return
 	if mode=="farol":farol.action(a);return
 	if mode=="voices":voices.action(a);return
@@ -452,6 +485,7 @@ func handle(a: String):
 		radio.action(a);return
 	if mode=="echo":echoes.action(a);return
 	if mode=="festival":festival.action(a);return
+	if mode=="ending":ending.action(a);return
 	if mode=="roof":return
 	if mode=="plaza":
 		plaza.action(a);return
@@ -474,6 +508,7 @@ func handle(a: String):
 	if a=="hz_menu":
 		if mode in ["world","title"]: open_settings()
 		elif mode=="settings": close_settings()
+		elif mode=="construct": close_overlay()
 		elif mode=="combat" and not combat.finished: pause_battle(not combat.get("paused",false))
 		return
 	match mode:
@@ -484,7 +519,10 @@ func handle(a: String):
 			elif a=="hz_a":
 				if selected==0:
 					close_overlay();motion_grace=.3
-					if profile.d.chapter==0 and not profile.d.air.intro:chase.open(true)
+					# With the chapter route, a new game starts in the barrio with one goal: chapter 1.
+					if profile.d.chapter==0 and not profile.d.air.intro and living.chapters.is_empty():chase.open(true)
+					# The game closed in the middle of the ending: play it again from the start.
+					elif profile.d.get("ending_pending",false)==true and ending.unlocked():ending.open()
 				elif selected==1:open_settings()
 				else:checkpoint();get_tree().quit()
 		"map":
@@ -545,7 +583,8 @@ func handle(a: String):
 					if not job.is_empty() and not job.get("tray",[]).is_empty():
 						job.tray.pop_back();checkpoint();announce("Quitaste el último ingrediente",1.5)
 					else: ask_leave()
-				else: open_settings()
+				# Out in the barrio B is not a menu key (a "back" reflex after leaving a room);
+				# Ajustes stays on Start.
 		"dialog":
 			if family.oral_input(a):return
 			if a=="hz_x" and dialog.get("listen",false):
@@ -558,8 +597,11 @@ func handle(a: String):
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
 		"journal":
-			if a=="hz_prev":chase.open()
+			if a=="hz_prev":
+				if orders!=null:orders.open()
+				else:chase.open()
 			elif a=="hz_next":farol.begin(true)
+			elif a=="hz_x" and ending.unlocked():ending.open("journal")
 			elif a=="hz_x" and profile.d.chapter==9:festival.open()
 			elif a in ["hz_b","hz_y"]: close_overlay()
 			elif a=="hz_a":
@@ -577,8 +619,10 @@ func handle(a: String):
 					8:journey.open()
 					9:journey.open_practice()
 					10:family.open()
-			elif a=="hz_down": selected=posmod(selected+1,11)
-			elif a=="hz_up": selected=posmod(selected-1,11)
+					11:
+						if orders!=null:orders.open()
+			elif a=="hz_down": selected=posmod(selected+1,JOURNAL_ROWS)
+			elif a=="hz_up": selected=posmod(selected-1,JOURNAL_ROWS)
 		"shop": shop_input(a)
 		"combat": battle_input(a)
 		"care":
@@ -639,7 +683,7 @@ func choose_dialog(index: int):
 	if mode!="dialog" or index<0 or index>=dialog.choices.size(): return
 	if dialog.get("think",false) or dialog.has("follow"):return
 	if dialog.correct>=0 and index!=dialog.correct:
-		if not dialog.key.is_empty():profile.remember(dialog.key,false,dialog.help,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
+		if not dialog.key.is_empty():profile.remember(dialog.key,false,dialog.help,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket,dialog.choices.size(),{"line":dialog.line,"line_en":dialog.en,"picked":str(dialog.choices[index]),"intended":str(dialog.choices[dialog.correct]),"who":dialog.who})
 		dialog.wrong=true
 		announce(memory_feedback(dialog.key,"Casi. Escucha otra vez."),2.5);sound("no");pulse(.12,0,.06);checkpoint()
 		return
@@ -650,7 +694,7 @@ func choose_dialog(index: int):
 	last_answer_clean=not dialog.help and not dialog.wrong and not dialog.get("transcript",false)
 	var role_menu=dialog.get("role_menu","");var who=dialog.who;var reminder=dialog.get("contract_reminder",false)
 	if not contract_offer.is_empty() and index==0:living.accept_quest(contract_offer,dialog.help)
-	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket)
+	if not dialog.key.is_empty() and dialog.correct>=0:profile.remember(dialog.key,true,not last_answer_clean,"home" if dialog.key=="cocinar" else "dialogue",dialog.ticket,dialog.choices.size())
 	close_overlay();sound("ok");pulse(.13,.35,.06)
 	if invitation:
 		storm.invite(index)
@@ -666,7 +710,11 @@ func choose_dialog(index: int):
 				"market":start_market(false)
 				"battle":start_battle(false)
 				"kennel":open_shop(1)
-				"heal":profile.d.hp=max_health();announce("¡Que te mejores!")
+				"heal":
+					profile.d.hp=max_health();announce("¡Que te mejores!")
+					if training!=null and training.has_method("refill"):training.refill()
+					# Dra. Valencia's care is the Clinic: the wounded lines and the notebook.
+					if orders!=null:orders.open_clinic()
 	checkpoint()
 
 func role_dialog(id:String,line:String,en:String,service:String,key:String):
@@ -676,9 +724,12 @@ func talk(id: String):
 	if not job.is_empty() and id in ["marsh","vega"]:
 		orders_duo.replay();announce("Reúne los pedidos y vuelve al mostrador.")
 		return
+	# A green "i" over a neighbour: El Director has a short lesson on a line you missed.
+	if open_lesson(id):return
 	var ch=profile.d.chapter
-	if id=="boone" and ch==0:
-		open_dialog(id,farol.MODEL,"I’m going to look for the lantern.",["Voy a buscar las plumas.","Voy a buscar al gato.","Voy a seguir el silbido."],-1,Callable(),"invite")
+	# The opening scene points at chapter 1 (src/living.gd); the old lantern invitation is retired.
+	if id=="boone" and ch==0 and living.opening_due():
+		living.opening_scene()
 	elif (id=="marsh" and storm.at(1)) or (id=="vega" and storm.at(4)):
 		announce(storm.tip(),4)
 	elif id=="marsh" and ch>=1:
@@ -742,9 +793,11 @@ func nearest() -> Dictionary:
 			candidates.append({"kind":"npc","id":n.id,"name":n.n,"p":Vector2(n.x,n.y)})
 		for b in builds:
 			if content.rooms.has(b.id) or b.id in ["fin","spire"]:
-				candidates.append({"kind":"enter","id":b.id,"name":b.n,"p":Vector2(b.dx,b.dy)})
-		if profile.d.chapter==3 and not storm.at(3):
-			candidates.append({"kind":"lantern","id":"story","name":"Farol perdido","p":Vector2(lantern_pos)})
+				var label=str(b.n)
+				var cid=str(living.chapter_at.get(b.id,""))
+				if not cid.is_empty():
+					label="%d · %s"%[living.chapter_number(cid),b.n]+("" if living.chapter_open(cid) else " · Cerrado")
+				candidates.append({"kind":"enter","id":b.id,"name":label,"p":Vector2(b.dx,b.dy)})
 		if profile.d.chapter>=9:
 			for f in daily_spots:
 				if not profile.d.daily.get("hunt_found",[]).has(f.id):
@@ -797,8 +850,12 @@ func interact():
 		"encounter":start_battle(false,n.id)
 		"trial":start_battle(false,n.id,true)
 		"enter":
-			if n.id=="fin": announce("La Plaza · Noche de los Faroles",2)
-			elif n.id=="spire": start_battle(profile.d.chapter==7) if profile.d.chapter>=7 else announce("Andrés te guiará cuando estés listo.")
+			var cid=str(living.chapter_at.get(n.id,""))
+			# In story chapter seven La Torre still holds the guardian fight.
+			if n.id=="spire" and profile.d.chapter==7: start_battle(true)
+			elif not cid.is_empty(): enter_chapter(n.id,cid)
+			elif n.id=="spire": chase.open_tower()
+			elif n.id=="fin": announce("La Plaza · Noche de los Faroles",2)
 			else: enter_room(n.id)
 		"lantern":
 			if n.id=="story" and profile.d.chapter==3 and not storm.at(3):profile.memory.expose(profile.d,"story_farol","exploration");progress(22,20)
@@ -818,17 +875,8 @@ func target_location() -> Vector2:
 		return Vector2(-999,-999)
 	if not profile.d.contract.is_empty():return living.route_goal()
 	if journey!=null and not journey.active().is_empty():return journey.goal()
-	if storm.on_trail() and storm.goal()!=storm.HIDDEN:return storm.goal()
-	if profile.d.chapter==3 and not storm.at(3): return Vector2(lantern_pos)
-	if profile.d.chapter==5:
-		for id in ["rivera","bell"]:
-			if not profile.d.clues.has(id):
-				return npc_position(id)
-		return Vector2(-999,-999)
-	if profile.d.chapter<9:
-		var q=content.campaign.QUESTS_V[profile.d.chapter]
-		if q.has("npc"):return npc_position(q.npc)
-	return Vector2(-999,-999)
+	# One story, one objective: the Órdenes board's «Sigue» move (src/living.gd board_target).
+	return living.board_target()
 
 func npc_position(id: String) -> Vector2:
 	for n in npcs:
@@ -840,20 +888,13 @@ func objective() -> String:
 		return "Prepara el pedido" if job.kind=="cafe" else "Reúne los materiales"
 	if journey!=null and not journey.active().is_empty():return str(journey.active().name)+" · "+str(int(profile.d.expedition.step)+1)+"/3"
 	if not profile.d.contract.is_empty():return str(living.active_quest().get("title","Encargo"))+(" · Regresa" if profile.d.contract.get("found",false) else " · Busca")
-	if family!=null and family.only_call_left():return "Llama a Baye"
-	if profile.d.chapter<9:
-		if storm.active() and storm.objective(false)!="":return storm.objective(false)
-		return str(content.campaign.QUESTS_V[profile.d.chapter].task)
-	return "Bitácora · X para revivir la fiesta"
+	return living.board_objective()
 
 func objective_en() -> String:
 	if not job.is_empty():return "Prepare the order" if job.kind=="cafe" else "Gather the supplies"
 	if journey!=null and not journey.active().is_empty():return "Expedition · read the clue (RT)"
 	if not profile.d.contract.is_empty():return "Return to your neighbor" if profile.d.contract.get("found",false) else "Find the item using your journal"
-	if family!=null and family.only_call_left():return "Call Baye · Y opens the journal"
-	if storm.active() and storm.objective(true)!="":return storm.objective(true)
-	if profile.d.chapter<9:return str(content.campaign.QUESTS_V[profile.d.chapter].taskEn)
-	return "Journal · X for Lantern Night"
+	return living.board_objective(true)
 
 func pathfind(start: Vector2i,dest: Vector2i, room: String="") -> Array:
 	var queue=[start]
@@ -903,11 +944,12 @@ func ask_leave():
 	# Leaving drops the current order, so it takes a second press.
 	if job.is_empty() or leave_ask>0:
 		leave_ask=0;leave_room();return
-	leave_ask=3.0;announce("Vas a perder este pedido. Otra vez para salir.",3)
+	leave_ask=3.0;announce("¿Salir? El pedido queda para otro rato. Pulsa otra vez para salir.",3)
 
 func leave_room():
 	if room_id.is_empty():return
 	orders_duo.listening=false
+	if training!=null and training.has_method("refill"):training.refill()
 	room_id="";room_data={};job={};profile.d.activity={}
 	pos=return_pos
 	if blocked(Vector2i(pos.round()),""):pos=Vector2(17,21)
@@ -947,6 +989,9 @@ func room_action(action: String):
 			job.tray.append(action.substr(5));sound("ok");pulse(.11,.15,.03);checkpoint()
 			announce("+"+GOODS[action.substr(5)],1)
 		return
+	# The Clinic's counter is the Clinic screen.
+	if room_id=="clinic" and action in ["legacy","rest"] and orders!=null:
+		orders.open_clinic();return
 	match action:
 		"deliver": deliver()
 		"exit": ask_leave()
@@ -963,6 +1008,10 @@ func room_action(action: String):
 			var key="room_"+room_id
 			if not profile.d.chests.has(key):profile.d.chests.append(key);reward(18,10);checkpoint()
 			else:announce("Ya lo encontraste.")
+		"chapter":
+			var cid=str(living.chapter_at.get(room_id,""))
+			if cid.is_empty():announce("Aquí no hay lección.")
+			else:open_chapter(cid)
 		"clue","bell","book","map","legacy": open_review()
 		_: open_review()
 
@@ -1205,6 +1254,8 @@ func settle_victory():
 		var spec=living.encounter_index[combat.encounter]
 		profile.d.bosses[combat.encounter]=outcome;refresh_route();reward(int(spec.cash)+int(profile.bonus("job")),int(spec.xp));checkpoint()
 	else:profile.d.daily.battle=profile.d.day;reward(34+int(profile.bonus("job")),30);checkpoint()
+	# Today's "win 2 fights" task counts barrio fights too.
+	preload("res://src/escalera.gd").bump(profile.d,"wins",profile.memory.local_day(profile.memory.clock_now()))
 	sound("win")
 
 func guardian_memory()->String:
@@ -1283,7 +1334,7 @@ func care_question():
 func care_answer(i: int):
 	if not mode=="care" or i<0 or i>=care.order.size():return
 	var ok=care.order[i]==0
-	profile.remember("care_"+str(care.id),ok,care.help or care.wrong,"care",care.ticket)
+	profile.remember("care_"+str(care.id),ok,care.help or care.wrong,"care",care.ticket,care.order.size())
 	if not ok:
 		care.wrong=true;announce(memory_feedback("care_"+str(care.id),"Casi. Prueba otra vez."));sound("no");checkpoint();return
 	if not care.help and not care.wrong:care.clean+=1
@@ -1299,7 +1350,7 @@ func review_question():
 	var q=review.queue[int(review.index)]
 	review.q=q;review.options=living.options(q);review.help=profile.d.english;review.full_help=profile.d.english;review.wrong=false;review.ticket=profile.memory.begin(profile.d);selected=0
 	var row=profile.d.learn.get(q.id,{})
-	review.listen_only=profile.d.voice and not profile.d.english and maxi(int(row.get("stage",0)),int(profile.memory.row(profile.d,profile.memory.concept(q.id)).stage))>=2 and content.voices.has(q.line) and not test_mode
+	review.listen_only=profile.d.voice and not profile.d.english and maxi(int(row.get("stage",0)),int(profile.memory.row(profile.d,q.id).stage))>=2 and content.voices.has(q.line) and not test_mode
 	last_voice=""
 	if review.listen_only:speak(q.line)
 func review_answer(i: int):
@@ -1398,6 +1449,8 @@ func speak(line: String):
 		cached_voice=AudioStreamMP3.load_from_file("res://assets/audio/"+str(m[0]));cached_voice_file=str(m[0])
 	if cached_voice==null:
 		voice.stop();voice_end=-1;if_music_volume();return
+	# Ritmo's struggle support slows recorded lines to .9x during a fight.
+	voice.pitch_scale=ritmo.voice_scale() if ritmo!=null and mode=="training" else 1.0
 	voice.stream=cached_voice;voice.play(float(m[1]));voice_end=float(m[2]) if m.size()>2 and m[2]!=null else -1.0
 	if_music_volume()
 func update_ambience():
@@ -1425,6 +1478,219 @@ func sound(name: String):
 func pulse(weak: float,strong: float,duration: float):
 	if test_mode or not profile.d.settings.get("rumble",true) or gamepad_id<0 or not Input.get_connected_joypads().has(gamepad_id):return
 	Input.start_joy_vibration(gamepad_id,weak,strong,duration)
+
+# ---- Chapter shell: buildings are chapters (data/chapters.json, model in living.gd). ----
+# The training fight lives in src/training.gd: open(cid,deck), action, tick, draw, signal finished.
+func setup_training(t=null):
+	if t==null:
+		var path="res://src/training.gd"
+		if not ResourceLoader.exists(path):return
+		var script=load(path)
+		if script==null or not script.can_instantiate():return
+		t=script.new(self)
+	training=t
+	if training!=null and training.has_signal("finished") and not training.finished.is_connected(_on_training_finished):
+		training.finished.connect(_on_training_finished)
+
+func enter_chapter(building:String,cid:String):
+	var open=living.chapter_open(cid)
+	# Old rooms keep their shop, jobs and rest even before the lesson opens.
+	if content.rooms.has(building) and (open or not content.rooms[building].get("chapter_only",false)):enter_room(building)
+	open_chapter(cid)
+	# The card itself says why (Spanish and English); the toast only flags it.
+	if not open:announce("Cerrado por ahora   ·   Closed for now",2.2)
+
+func open_chapter(cid:String):
+	if not living.chapter_index.has(cid):close_overlay();return
+	chapter_id=cid;mode="chapter";selected=0;input_delay=.12;motion_grace=.18
+
+func chapter_input(a:String):
+	var menu=living.chapter_menu(chapter_id)
+	if a in ["hz_up","hz_down","hz_left","hz_right"]:input_delay=.13
+	match a:
+		"hz_b":close_overlay()
+		"hz_up","hz_left":selected=posmod(selected-1,menu.size())
+		"hz_down","hz_right":selected=posmod(selected+1,menu.size())
+		"hz_lb":
+			var brief=living.chapter_index[chapter_id].get("brief",[])
+			if not brief.is_empty():speak(str(brief[0].get("es","")))
+		"hz_a":chapter_choose(menu[clampi(selected,0,menu.size()-1)])
+
+func chapter_choose(entry:Dictionary):
+	if not entry.get("ok",true):
+		announce(str(entry.get("reason","Todavía no.")),3);sound("no");return
+	var cid=chapter_id
+	match str(entry.id):
+		"brief":start_training(cid,"brief")
+		"boss":
+			if str(living.chapter_index[cid].get("boss",{}).get("kind",""))=="chase":start_chapter_chase(cid)
+			else:start_training(cid,"boss")
+		"elite":start_training(cid,"elite")
+		"tower":close_overlay();chase.open_tower()
+		"clinic":
+			if orders!=null:orders.open_clinic()
+		"exit":
+			close_overlay()
+			if not room_id.is_empty():leave_room()
+
+func start_training(cid:String,deck:String):
+	if training==null:
+		announce("El entrenamiento todavía no está listo.",2.5);return
+	chapter_id=cid
+	training.open(cid,deck)
+	if training.active:mode="training";selected=0;input_delay=.15
+	elif mode=="training":open_chapter(cid)
+
+# Called by training.gd the moment a fight is won, before its end card: the clear, the
+# ribbon and the fixed pay are saved now, so quitting from the card loses nothing.
+func training_cleared(result:Dictionary)->Dictionary:
+	var out=living.chapter_record(result)
+	if out.get("ribbon",false):
+		sound("rank")
+		# A boss win can close a Nivel on the ladder; the ceremony waits for the barrio.
+		if orders!=null:orders.refresh()
+	return out
+
+func _on_training_finished(result:Dictionary):
+	# A Clinic treatment goes back to the Clinic, never to a chapter card.
+	if result.get("clinic",false)==true:
+		if orders!=null:orders.open_clinic()
+		else:close_overlay()
+		return
+	var cid=str(result.get("chapter",chapter_id))
+	var deck=str(result.get("deck",""))
+	if deck=="brief":
+		# The brief has no grade. Finishing it goes straight into the training fight.
+		if result.get("won",false)==true:
+			start_training(cid,"train")
+			if mode=="training":return
+		open_chapter(cid);return
+	# A win the module already recorded is not recorded twice.
+	var out={}
+	if result.get("recorded",false)==true:
+		var paid=training.get("payout") if training!=null else null
+		out=paid if paid is Dictionary else {}
+	else:
+		out=living.chapter_record(result)
+		if out.get("ribbon",false) and orders!=null:orders.refresh()
+	open_chapter(cid)
+	if out.get("ribbon",false):
+		var c=living.chapter_index.get(cid,{})
+		announce("Cinta: "+str(c.get("ribbon",{}).get("name",""))+(" · Se abre el capítulo %d"%living.chapter_number(out.unlocked) if not str(out.unlocked).is_empty() else ""),2.5)
+		if result.get("recorded",false)!=true:sound("rank")
+	elif out.get("first",false) and deck=="train":announce("Entrenamiento completo · El jefe te espera.",2.5)
+
+func start_chapter_chase(cid:String):
+	var ids=living.chapter_index[cid].get("boss",{}).get("chase_ids",[]).map(func(v):return str(v)).filter(func(v):return chase.order_list.has(v) and not chase.held(v))
+	if ids.is_empty():announce("La Sombra no está por aquí ahora.",2.5);return
+	var pick=""
+	for id in ids:
+		if not chase.data().runs.has(id):pick=id;break
+	if pick.is_empty():pick=ids[posmod(int(profile.d.day),ids.size())]
+	chase.open()
+	if mode!="chase":announce("La Sombra no está por aquí ahora.",2.5);return
+	chase.spot=chase.order_list.find(pick);chase.elite=false;chase.perk=-1;chase.tower=false
+	chase.begin()
+	chapter_chase={"cid":cid,"id":pick,"done":false,"won":false}
+	announce("Jefe del capítulo %d · %s"%[living.chapter_number(cid),str(living.chapter_index[cid].get("boss",{}).get("title",""))],3)
+
+# A catch on the chapter's chase is the boss win. Leaving the chase brings the chapter card back.
+func chapter_chase_check():
+	if chapter_chase.is_empty():return
+	if mode=="chase":
+		if not chapter_chase.done and chase.phase=="end":
+			chapter_chase.done=true
+			if chase.caught and not chase.elite and str(chase.key())==chapter_chase.id:
+				chapter_chase.won=true
+				var rec=living.chapter_record({"chapter":chapter_chase.cid,"deck":"boss","won":true,"stars":3,"right":0,"wrong":chase.missed.size(),"missed_ids":[],"won_by":"chase"})
+				chapter_chase.first=rec.get("first",false)==true
+				if orders!=null:orders.refresh()
+		return
+	var cid=str(chapter_chase.cid);var won=chapter_chase.won;var first=chapter_chase.get("first",false)==true
+	chapter_chase={}
+	if mode=="world":
+		# The first win on the last boss plays the ending straight away (B skips it).
+		if won and first and cid==ending.LAST_CHAPTER:
+			ending.open();return
+		open_chapter(cid)
+		if won:announce("Cinta: "+str(living.chapter_index[cid].get("ribbon",{}).get("name","")),4)
+
+# ---- Órdenes de hoy, El Director and Ritmo ----
+func setup_hub():
+	orders=preload("res://src/orders.gd").new(self)
+	orders.go.connect(_on_orders_go)
+	orders.closed.connect(close_overlay)
+	director=preload("res://src/director.gd").new(self)
+	director.finished.connect(_on_director_finished)
+	ritmo=preload("res://src/ritmo.gd").new(self)
+
+# A free tile beside a door, nearest first, so a Go from the hub lands where A enters.
+func door_tile(door:Vector2)->Vector2:
+	var best=Vector2(-999,-999);var dist=INF
+	for dy in range(-2,3):
+		for dx in range(-2,3):
+			var p=Vector2i(int(round(door.x))+dx,int(round(door.y))+dy)
+			if blocked(p,"") or living.locked(p):continue
+			var dd=Vector2(p).distance_to(door)
+			if dd<1.0 or dd>=1.7:continue
+			if dd<dist:best=Vector2(p);dist=dd
+	return best
+
+# Walk-free travel: the hub's Go puts you at the target's door (the route marker would lead
+# there anyway). Returns false when no free tile was found; the route still points there.
+func travel_to(building:String)->bool:
+	var door=Vector2(-999,-999)
+	for b in builds:
+		if str(b.id)==building:door=Vector2(b.dx,b.dy)
+	if door.x==-999:return false
+	if not room_id.is_empty():leave_room()
+	var spot=door_tile(door)
+	if spot.x==-999:
+		route_on=true;refresh_route();return false
+	pos=spot;pet_pos=spot;burst_left=0;moving=false
+	view.rebuild();checkpoint();refresh_route();context=nearest()
+	return true
+
+func _on_orders_go(t:Dictionary):
+	var kind=str(t.get("kind",""))
+	close_overlay()
+	match kind:
+		"chapter":
+			var cid=str(t.get("id",""))
+			if not living.chapter_index.has(cid):return
+			var building=str(t.get("building",living.chapter_index[cid].get("building","")))
+			travel_to(building)
+			enter_chapter(building,cid)
+			if mode!="chapter":return
+			var want="boss" if str(t.get("deck",""))=="boss" else "brief"
+			var menu=living.chapter_menu(cid)
+			for i in range(menu.size()):
+				if str(menu[i].id)==want and menu[i].get("ok",true):selected=i
+		"clinic":
+			travel_to(str(t.get("building","clinic")))
+			if orders!=null:orders.open_clinic()
+		"chase":
+			chase.open_from_orders(str(t.get("id","")))
+			if mode!="chase" and orders!=null:orders.open()
+
+func open_lesson(id:String)->bool:
+	if director==null or not director.has_lesson(id):return false
+	if director.open_lesson(id).is_empty():return false
+	mode="director";selected=0;input_delay=.15
+	return true
+
+# An incoming call card on the family phone: Rina or Tachi going over a missed line.
+func incoming_call()->Dictionary:
+	if director==null:return {}
+	var list=director.calls()
+	return list[0] if not list.is_empty() else {}
+func answer_call()->bool:
+	var c=incoming_call()
+	if c.is_empty():return false
+	return open_lesson(str(c.npc_id))
+
+func _on_director_finished(_r):
+	if mode=="director":close_overlay()
 
 func run_self_test():
 	var runner=load("res://tests/self_test.gd").new()
