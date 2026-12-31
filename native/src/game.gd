@@ -91,6 +91,8 @@ var chapter_chase: Dictionary={}
 var burst_left=0.0
 var burst_wait=0.0
 var burst_vector=Vector2.ZERO
+var flow_flash=0.0
+var burst_flow=false
 func burst(axis:Vector2):
 	if mode!="world" or not room_id.is_empty() or axis.length()<.2 or burst_left>0:return
 	if burst_wait>0 and (not profile.d.roofs or chained):
@@ -99,7 +101,15 @@ func burst(axis:Vector2):
 		checkpoint()
 	chained=burst_wait>0
 	burst_vector=axis.normalized()
-	burst_left=.16
+	# Follow the plotted route closely to extend the dash.
+	burst_flow=false
+	if route_on and not route.is_empty():
+		var d=Vector2(route[0])-pos
+		var screen_dir=Vector2((d.x-d.y)*40,(d.x+d.y)*20)
+		if screen_dir.length()>2 and burst_vector.dot(screen_dir.normalized())>.88:
+			burst_flow=true
+			flow_flash=.8
+	burst_left=.21 if burst_flow else .16
 	burst_wait=.50 if echoes.cleared(3) else .76
 	pulse(.09,.14,.065)
 
@@ -114,9 +124,13 @@ var care: Dictionary={}
 var review: Dictionary={}
 var category=0
 var shop_focus=0
+var shop_filter=0
+var chest_result:Dictionary={}
+var chest_elapsed=0.0
 var shop_detail=false
 var shop_confirm=""
 var toast_text=""
+var toast_mode="world"
 var toast_timer=0.0
 var cooldown=0.0
 var save_timer=0.0
@@ -242,6 +256,7 @@ func blocked(p: Vector2i, room: String="__current") -> bool:
 	return false
 
 func _physics_process(delta):
+	flow_flash=maxf(0,flow_flash-delta)
 	if content==null or view==null: return
 	if mode=="relay":
 		if not focus_paused:relay.tick(delta,Input.get_axis("hz_left","hz_right"))
@@ -325,6 +340,7 @@ func move_grid(delta: Vector2):
 
 func _process(delta):
 	if ui==null: return
+	if mode=="chest":chest_elapsed+=delta
 	if not combat.is_empty():combat.impact=maxf(0,float(combat.get("impact",0))-delta)
 	toast_timer=maxf(0,toast_timer-delta)
 	cooldown=maxf(0,cooldown-delta)
@@ -630,7 +646,12 @@ func handle(a: String):
 						if orders!=null:orders.open()
 			elif a=="hz_down": selected=posmod(selected+1,JOURNAL_ROWS)
 			elif a=="hz_up": selected=posmod(selected-1,JOURNAL_ROWS)
+			elif a in ["hz_left","hz_right"]:selected=posmod(selected+6,JOURNAL_ROWS)
 		"shop": shop_input(a)
+		"chest":
+			if a in ["hz_a","hz_b"]:
+				if chest_elapsed<.4:chest_elapsed=.4
+				else:close_overlay()
 		"combat": battle_input(a)
 		"care":
 			if a=="hz_b": close_overlay()
@@ -658,7 +679,7 @@ func close_overlay():
 	if ui: ui.queue_redraw()
 
 func announce(text: String,seconds: float=2.5,detail: String=""):
-	toast_text=text;toast_timer=seconds
+	toast_text=text;toast_timer=seconds;toast_mode=mode
 	if journey!=null:journey.finished_message=detail
 
 func reward(cash: int,xp: int):
@@ -819,9 +840,11 @@ func nearest() -> Dictionary:
 			var n=npcs.filter(func(v):return v.id==a.id)
 			candidates.append({"kind":"npc","id":a.id,"name":n[0].n if not n.is_empty() else str(a.id),"p":Vector2(a.x,a.y)})
 		for o in room_data.objects:
-			if not str(o.get("action","")).is_empty():
+			if o.get("type","")=="chest" or not str(o.get("action","")).is_empty():
 				var q=Vector2(clampf(pos.x,float(o.x),float(o.x)+float(o.get("w",1))-1),clampf(pos.y,float(o.y),float(o.y)+float(o.get("h",1))-1))
-				candidates.append({"kind":"object","id":o.action,"name":o.name,"p":q})
+				if o.get("type","")=="chest":
+					candidates.append({"kind":"chest","id":"room_"+room_id,"name":"Cofre abierto" if profile.d.chests.has("room_"+room_id) else "Abrir cofre","p":q})
+				else:candidates.append({"kind":"object","id":o.action,"name":o.name,"p":q})
 	var best={}
 	var dist=1.7
 	for cand in candidates:
@@ -880,9 +903,36 @@ func interact():
 					if found.size()==daily_spots.size():reward(18,15)
 					checkpoint()
 		"chest":
-			if not profile.d.chests.has(n.id):
-				profile.d.chests.append(n.id);reward(12,6);checkpoint()
+			open_chest(str(n.id))
 		"object": room_action(n.id)
+
+func chest_key_at(p:Vector2)->String:
+	if not room_id.is_empty():return "room_"+room_id
+	for chest in content.world.CHESTS:
+		if Vector2(chest.x,chest.y).distance_to(p)<.75:return str(chest.id)
+	return ""
+
+func open_chest(id:String):
+	if id.is_empty():return
+	if profile.d.chests.has(id):
+		announce("Este cofre ya está abierto.");return
+	var loot_names={"notas":"Notas del barrio","almuerzo":"Recuerdo del almuerzo","hook":"Recuerdo del muelle","amigo":"Recuerdo de amistad","coffee":"Café del barrio","red":"Recuerdo de la red"}
+	var title="Recuerdo del barrio"
+	var cash=18
+	var xp=10
+	for chest in content.world.CHESTS:
+		if str(chest.id)==id:
+			var loot=chest.get("loot",[])
+			if loot.size()>0:title=loot_names.get(str(loot[0]),"Recuerdo del barrio")
+			cash=12+int(loot[1] if loot.size()>1 else 1)*3
+			xp=6
+			break
+	profile.d.chests.append(id)
+	reward(cash,xp)
+	chest_result={"id":id,"title":title,"cash":cash,"xp":xp}
+	chest_elapsed=0
+	mode="chest"
+	checkpoint()
 
 func target_location() -> Vector2:
 	if not room_id.is_empty():
@@ -1013,6 +1063,9 @@ func add_furniture():
 			var o=options[key]
 			room_data.objects=room_data.objects.filter(func(v):return not(v.type==o.type and v.x==o.x and v.y==o.y))
 			room_data.objects.append(o)
+	var decor=content.items.get(profile.d.get("decor",""),{})
+	if not decor.is_empty():
+		room_data.objects.append({"type":"collectible","art":str(decor.illustration),"x":5,"y":2,"w":1,"h":1,"pass":true,"action":"","name":str(decor.es)})
 
 func room_action(action: String):
 	if action.begins_with("plot:"):
@@ -1043,8 +1096,7 @@ func room_action(action: String):
 			else:profile.d.daily.harvest=profile.d.day;reward(12,5);checkpoint()
 		"treasure":
 			var key="room_"+room_id
-			if not profile.d.chests.has(key):profile.d.chests.append(key);reward(18,10);checkpoint()
-			else:announce("Ya lo encontraste.")
+			open_chest(key)
 		"chapter":
 			var cid=str(living.chapter_at.get(room_id,""))
 			if cid.is_empty():announce("Aquí no hay lección.")
@@ -1302,13 +1354,29 @@ func open_journal():
 	mode="journal";selected=10 if family.only_call_left() else 0;input_delay=.09
 
 func open_shop(cat=0):
-	mode="shop";category=clampi(cat,0,4);shop_focus=0;shop_detail=false;shop_confirm="";input_delay=.1
+	mode="shop";category=clampi(cat,0,4);shop_focus=0;shop_filter=0;shop_detail=false;shop_confirm="";input_delay=.1
 
 func shop_items() -> Array:
-	return content.catalog.filter(func(i):return i.cat==CAT[category])
+	return content.catalog.filter(func(i):
+		if i.cat!=CAT[category]:return false
+		if shop_detail:return true
+		var owned=profile.d.owned.has(i.id)
+		if shop_filter==1:return owned
+		if shop_filter==2:return not owned and int(i.price)<=int(profile.d.cash)
+		return true
+	)
+
+func open_shop_detail(index:int):
+	var visible=shop_items()
+	if index<0 or index>=visible.size():return
+	var id=visible[index].id
+	shop_detail=true
+	shop_focus=shop_items().find_custom(func(i):return i.id==id)
 
 func shop_action(item: Dictionary) -> String:
 	if not profile.d.owned.has(item.id):return "buy"
+	if item.has("loadout"):return "" if profile.d.get("active_"+str(item.loadout),"")==item.id else "equip"
+	if item.get("slot","")=="decor":return "remove" if profile.d.get("decor","")==item.id else "equip"
 	if item.get("slot","")=="hat":return "remove" if profile.d.hat==item.id else "equip"
 	if item.cat=="fits":return "" if profile.d.fit==item.id else "equip"
 	if item.cat=="pets" and profile.d.pet!=item.id:return "equip"
@@ -1318,12 +1386,17 @@ func shop_action(item: Dictionary) -> String:
 
 func shop_input(a: String):
 	var items=shop_items()
-	if items.is_empty():return
 	if a=="hz_b":
 		if not shop_confirm.is_empty():shop_confirm=""
-		elif shop_detail:shop_detail=false
+		elif shop_detail:shop_detail=false;shop_focus=0
 		else:close_overlay()
 		return
+	if not shop_detail and shop_confirm.is_empty():
+		if a=="hz_x":
+			shop_filter=posmod(shop_filter+1,3);shop_focus=0;return
+		if a in ["hz_prev","hz_next"]:
+			category=posmod(category+(-1 if a=="hz_prev" else 1),5);shop_focus=0;return
+	if items.is_empty():return
 	if not shop_confirm.is_empty():
 		if a=="hz_a":
 			var res=profile.buy(items[shop_focus].id,shop_confirm)
@@ -1344,13 +1417,11 @@ func shop_input(a: String):
 			profile.buy(item.id,"remove")
 		return
 	match a:
-		"hz_prev": category=posmod(category-1,5);shop_focus=0
-		"hz_next": category=posmod(category+1,5);shop_focus=0
 		"hz_right": shop_focus=posmod(shop_focus+1,items.size())
 		"hz_left": shop_focus=posmod(shop_focus-1,items.size())
-		"hz_up": shop_focus=posmod(shop_focus-3,items.size())
-		"hz_down": shop_focus=posmod(shop_focus+3,items.size())
-		"hz_a": shop_detail=true
+		"hz_up": shop_focus=posmod(shop_focus-2,items.size())
+		"hz_down": shop_focus=posmod(shop_focus+2,items.size())
+		"hz_a": open_shop_detail(shop_focus)
 
 func start_care():
 	if profile.d.pet.is_empty():announce("Adopta y equipa un compañero primero.");close_overlay();return

@@ -77,11 +77,23 @@ func portrait(id: String) -> Texture2D:
 	return sprite(ref[0], ref[1])
 
 func hero_sheet(fit: String) -> String:
-	if fit.begins_with("hoodie"):
+	var base=str(items.get(fit,{}).get("base",fit))
+	if base.begins_with("hoodie"):
 		return "shopHoodie"
-	if fit.begins_with("feria"):
+	if base.begins_with("feria"):
 		return "shopFeria"
 	return "heroWalk"
+
+func collectible(id:String)->Texture2D:
+	var key="collectible:"+id
+	if regions.has(key):return regions[key]
+	var path="res://assets/collectibles/"+id+".png"
+	if not FileAccess.file_exists(path):return null
+	var im=Image.load_from_file(path)
+	if im==null or im.is_empty():return null
+	var t=ImageTexture.create_from_image(im)
+	regions[key]=t
+	return t
 
 func character(id: String, direction: int, frame: int, fit: String = "hoodie") -> Texture2D:
 	if id == "hero":
@@ -117,12 +129,28 @@ func recolor(sheet: String,id: String,fit: String) -> Texture2D:
 			var apply=(h>=185 and h<=270 and c.v<.89) if sheet=="shopHoodie" else (h>=150 and h<=205 and c.v<.93)
 			if apply:
 				var new_color=Color.from_hsv(hue,c.s,c.v,c.a)
+				var pattern=int(items[fit].get("pattern",0))
+				if pattern>0:
+					var nx=float(x)/maxi(1,img.get_width())
+					var ny=float(y)/maxi(1,img.get_height())
+					var stripe= false
+					match pattern:
+						1:stripe=absf(ny-.55)<.014 or absf(ny-.60)<.012
+						2:stripe=absf(nx-.43)<.014 or absf(nx-.57)<.014
+						3:stripe=absf(ny-.53)<.023
+						4:stripe=absf(nx-.5)<.023
+						5:stripe=(int(x/5)+int(y/5))%4==0
+						6:stripe=absf(ny-.63)<.018
+					if stripe:new_color=Color.from_hsv(.12,.67,minf(1,c.v*1.23),c.a)
 				img.set_pixel(x,y,new_color)
 	var t=ImageTexture.create_from_image(img)
 	recolors[key]=t
 	return t
 
 func shop_icon(item: Dictionary) -> Texture2D:
+	if item.has("illustration"):
+		var t=collectible(str(item.illustration))
+		if t!=null:return t
 	if item.get("slot","") == "hat":
 		return sprite("shopGear","hat")
 	if item.cat == "fits":

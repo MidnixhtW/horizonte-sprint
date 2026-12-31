@@ -28,7 +28,7 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"version":5,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{},"chapters":{},"director":{},"ending_pending":false}
+	return {"active_gear":"","active_business":"","decor":"","version":5,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{},"chapters":{},"director":{},"ending_pending":false}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
@@ -90,8 +90,14 @@ func normalise(raw: Dictionary) -> Dictionary:
 		out.fit = "hoodie"
 	if content.items.get(out.pet,{}).get("cat","") != "pets":
 		out.pet = ""
-	if out.hat != "sombrero":
+	if content.items.get(out.hat,{}).get("slot","")!="hat":
 		out.hat = ""
+	for slot in ["gear","business"]:
+		var key="active_"+slot
+		var id=str(out.get(key,""))
+		if not owned.has(id) or content.items.get(id,{}).get("loadout","")!=slot:out[key]=""
+	var decor=str(out.get("decor",""))
+	if not owned.has(decor) or content.items.get(decor,{}).get("slot","")!="decor":out.decor=""
 	var levels = {}
 	for k in owned:
 		var maximum = int(content.items[k].get("level",1))
@@ -356,6 +362,8 @@ func bonus(key: String) -> float:
 	var value = 0.0
 	for id in d.owned:
 		var item = content.items.get(id,{})
+		var loadout=str(item.get("loadout",""))
+		if not loadout.is_empty() and d.get("active_"+loadout,"")!=id:continue
 		if item.get("effect","") != key:
 			continue
 		if item.cat == "pets" and d.pet!=id:
@@ -390,10 +398,10 @@ func buy(id: String, action: String) -> Dictionary:
 			return {"ok":false,"msg":"Nivel máximo"}
 		cost = int(item.train)*level(id)
 	elif action=="equip":
-		if not owns or not item.cat in ["fits","pets"]:
+		if not owns or (not item.cat in ["fits","pets"] and not item.has("loadout") and item.get("slot","")!="decor"):
 			return {"ok":false,"msg":"No disponible"}
 	elif action=="remove":
-		if d.pet!=id and d.hat!=id:
+		if d.pet!=id and d.hat!=id and d.get("decor","")!=id:
 			return {"ok":false,"msg":"No está equipado"}
 	else:
 		return {"ok":false,"msg":"Acción no disponible"}
@@ -408,12 +416,15 @@ func buy(id: String, action: String) -> Dictionary:
 	if action=="upgrade":
 		d.levels[id]=level(id)+1
 	if action in ["buy","equip"]:
-		if item.cat=="pets": d.pet=id
+		if item.has("loadout"):d["active_"+str(item.loadout)]=id
+		elif item.get("slot","")=="decor":d.decor=id
+		elif item.cat=="pets": d.pet=id
 		elif item.get("slot","")=="hat": d.hat=id
 		elif item.cat=="fits": d.fit=id
 	if action=="remove":
 		if d.pet==id: d.pet=""
 		if d.hat==id: d.hat=""
+		if d.get("decor","")==id:d.decor=""
 	if not save():
 		d=before
 		return {"ok":false,"msg":"No se guardó; no se descontó dinero"}

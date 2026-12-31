@@ -57,4 +57,25 @@ func run(g):
 	g.profile.d.expedition={};g.journey.start("barrio")
 	if not g.journey.active().is_empty():
 		g.pos=g.journey.origin();g.journey.visit("mural");await capture("26-search")
+	g.close_overlay();g.open_shop(1)
+	for i in range(g.shop_items().size()):
+		if g.shop_items()[i].id=="pet_duck":g.shop_focus=i
+	await capture("27-duck-shop")
+	g.close_overlay();g.open_shop(0)
+	for i in range(g.shop_items().size()):
+		if g.shop_items()[i].id=="atelier_festival_0":g.shop_focus=i
+	await capture("28-outfit-shop")
+	g.close_overlay();g.open_shop(1)
+	for i in range(g.shop_items().size()):
+		if g.shop_items()[i].id=="c2_pets_0_0":g.shop_focus=i
+	g.shop_detail=true
+	await capture("29-collection-pet-perk")
+	g.close_overlay();g.open_shop(1);g.shop_filter=2
+	await capture("30-shop-filter")
+	g.close_overlay();g.open_chest("c1")
+	g.chest_elapsed=1
+	await capture("31-chest-open")
+	g.close_overlay();g.profile.d.expedition={};g.job={};g.pos=Vector2(17,21);g.hunt.start()
+	g.view.world_cam.position=g.view.target_camera()
+	await capture("32-hunt-grass")
 	g.get_tree().quit()

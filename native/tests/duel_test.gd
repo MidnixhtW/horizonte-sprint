@@ -103,7 +103,8 @@ func run(t):
 	var facing=g.burst_vector
 	g.burst(Vector2.LEFT)
 	t.check(g.burst_vector==facing,"burst has a cooldown")
-	for frame in range(12):
+	# A route-aligned burst can last up to 0.21 seconds.
+	for frame in range(13):
 		g._physics_process(1.0/60)
 		t.check(not g.blocked(Vector2i(g.pos.round())),"burst stays in walkable area")
 	t.check(g.burst_left<=0 and g.pos!=initial,"burst moves and ends")

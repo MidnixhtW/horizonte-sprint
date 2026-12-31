@@ -91,6 +91,9 @@ func answer_pad():
 
 func run(game):
 	g=game
+	test_route_dash()
+	test_collectibles()
+	test_chests()
 	# The native campaign below and the old-system tests run the retired lantern trail on purpose.
 	g.storm.legacy=true
 	print("TEST: native campaign")
@@ -209,6 +212,7 @@ func run(game):
 		check(not g.profile.buy(item.id,"upgrade").ok,"no upgrade above cap "+item.id)
 		check(g.content.shop_icon(item)!=null,"shop artwork "+item.id)
 	check(g.profile.buy("dog","equip").ok and g.profile.d.pet=="dog","equip companion")
+	check(g.profile.buy("sombrero","equip").ok,"equip original hat")
 	check(g.profile.buy("sombrero","remove").ok and g.profile.d.hat=="","remove hat")
 	g.open_shop(1);await g.get_tree().process_frame
 	g.shop_input("hz_a");await g.get_tree().process_frame
@@ -789,6 +793,70 @@ func run(game):
 
 func press(a:String):
 	g.input_delay=0;g.handle(a)
+
+func test_route_dash():
+	var saved=[g.mode,g.room_id,g.route_on,g.route,g.burst_left,g.burst_wait,g.chained,g.burst_vector,g.burst_flow,g.flow_flash]
+	g.mode="world";g.room_id="";g.route_on=true
+	g.route=[g.pos+Vector2(1,0)]
+	g.burst_left=0;g.burst_wait=0;g.flow_flash=0
+	g.burst(Vector2(40,20))
+	check(g.burst_flow and g.burst_left>.16 and g.flow_flash>0,"route-aligned dash gains range and feedback")
+	g.burst_left=0;g.burst_wait=0;g.flow_flash=0
+	g.burst(Vector2(-40,-20))
+	check(not g.burst_flow and is_equal_approx(g.burst_left,.16) and g.flow_flash==0,"opposite dash keeps normal range")
+	g.mode=saved[0];g.room_id=saved[1];g.route_on=saved[2];g.route=saved[3]
+	g.burst_left=saved[4];g.burst_wait=saved[5];g.chained=saved[6];g.burst_vector=saved[7];g.burst_flow=saved[8];g.flow_flash=saved[9]
+
+func test_chests():
+	var saved=g.profile.d.duplicate(true)
+	var old_mode=g.mode
+	g.profile.d=g.profile.fresh()
+	var before=int(g.profile.d.cash)
+	g.open_chest("c1")
+	check(g.mode=="chest" and g.profile.d.chests.has("c1"),"chest opens and records state")
+	check(g.profile.d.cash>before and g.chest_result.cash>0,"chest pays reward")
+	var balance=int(g.profile.d.cash)
+	g.open_chest("c1")
+	check(g.profile.d.cash==balance,"opened chest cannot pay twice")
+	var restored=g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d)))
+	check(restored.chests.has("c1"),"opened chest persists")
+	g.profile.d=saved;g.mode=old_mode;g.chest_result={}
+
+func test_collectibles():
+	var saved=g.profile.d.duplicate(true)
+	g.profile.d=g.profile.fresh()
+	var counts={}
+	for item in g.content.catalog:
+		if str(item.id).begins_with("c2_"):
+			counts[item.cat]=int(counts.get(item.cat,0))+1
+		if item.cat!="pets":continue
+		g.profile.d=g.profile.fresh()
+		g.profile.d.owned.append(item.id)
+		g.profile.d.pet=item.id
+		var effect=str(item.get("effect",""))
+		var baseline=g.profile.bonus(effect)
+		check(not effect.is_empty() and baseline>0,"active pet perk "+str(item.id))
+		g.profile.d.levels[item.id]=int(item.get("level",1))
+		check(g.profile.bonus(effect)>=baseline,"upgraded pet perk "+str(item.id))
+		g.profile.d.pet=""
+		check(g.profile.bonus(effect)==0,"unequipped pet perk disabled "+str(item.id))
+	for cat in ["fits","pets","gear","home","business"]:
+		check(int(counts.get(cat,0))>=50,"50 new items in "+cat)
+	g.profile.d=g.profile.fresh()
+	g.profile.d.cash=10000
+	for item in g.content.catalog:
+		if item.has("illustration"):
+			check(FileAccess.file_exists("res://assets/collectibles/"+str(item.illustration)+".png"),"collectible art "+str(item.id))
+	check(g.profile.buy("pet_duck","buy").ok and g.profile.d.pet=="pet_duck","adopt duck")
+	check(g.profile.bonus("fish")==2,"duck fishing benefit")
+	check(g.profile.buy("hat_beret","buy").ok and g.profile.d.hat=="hat_beret","equip new hat")
+	check(g.profile.buy("collect_backpack","buy").ok and g.profile.d.active_gear=="collect_backpack","equip new gear")
+	check(g.profile.buy("collect_compass","buy").ok and g.profile.d.active_gear=="collect_compass","switch gear slot")
+	check(g.profile.bonus("job")==0 and g.profile.bonus("speed")>=.05,"only active new gear contributes")
+	check(g.profile.buy("decor_hammock","buy").ok and g.profile.d.decor=="decor_hammock","place decor")
+	var restored=g.profile.normalise(JSON.parse_string(JSON.stringify(g.profile.d)))
+	check(restored.pet=="pet_duck" and restored.hat=="hat_beret" and restored.decor=="decor_hammock" and restored.active_gear=="collect_compass","collectibles survive save normalization")
+	g.profile.d=saved
 
 # The orders hub, Clinic, ceremony, El Director and Ritmo as the game wires them.
 func hub_wiring():

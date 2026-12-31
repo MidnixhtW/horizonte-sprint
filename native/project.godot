@@ -25,3 +25,6 @@ common/physics_ticks_per_second=60
 
 [audio]
 general/text_to_speech=true
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/horizonte_studio/plugin.cfg")

@@ -1,5 +1,7 @@
 extends Node2D
+const Badges=preload("res://src/badges.gd")
 const TerrainChunk = preload("res://src/terrain_chunk.gd")
+const ChestArt = preload("res://src/chest_art.gd")
 const HW = 40.0
 const HH = 20.0
 const EXT = {"orderly":"cafe","clinic":"cafe","bx":"market","gym":"church","chapel":"church","casa_hogar":"house","casa_muelle":"fisher","huerto_casa":"house","forest_cabin":"fisher","coast_hut":"fisher","farm":"culture","motor":"workshop","heritage":"culture","lib":"culture","fin":"pavilion","lounge":"house","hq":"townhouse","mpf":"townhouse","pme":"culture","bmt":"house"}
@@ -176,6 +178,18 @@ func prop(o: Dictionary):
 	var w=float(o.get("w",1))
 	var h=float(o.get("h",1))
 	var f=iso(p+Vector2(w*.5,h*.5))+Vector2(0,(w+h)*HH*.4)
+	if type=="chest":
+		var key=game.chest_key_at(p)
+		var opened=not key.is_empty() and game.profile.d.chests.has(key)
+		shade(f,64,18)
+		ChestArt.draw(self,f,1.05,opened)
+		if not opened:
+			draw_circle(f-Vector2(0,56),3,Color("#ffe2a0"))
+		return
+	if type=="collectible":
+		shade(f,54,17)
+		sprite_at(data.collectible(str(o.get("art",""))),f,72)
+		return
 	if type=="door" or type=="fishspot":
 		diamond(foot(p),Color("#e8c77a70"),.72)
 		return
@@ -242,7 +256,7 @@ func chapter_plates():
 		var is_next=cid==next
 		var near=game.pos.distance_to(Vector2(b.dx,b.dy))<7.0
 		var row=game.living.chapter_row(cid)
-		if not is_next and not near and not row.ribbon:continue
+		if not is_next and not near:continue
 		var pic=EXT.get(b.id,["house","townhouse","culture","workshop"][absi(hash(b.id))%4])
 		var t=data.sprite("exterior",pic)
 		var width=(w+h)*HW*.96
@@ -253,20 +267,24 @@ func chapter_plates():
 			var size=wall_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,19)
 			var gloss=str(game.living.chapter_index[cid].get("name_en","")) if game.profile.d.english else ""
 			var gsize=wall_font.get_string_size(gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14)
-			var bw=maxf(size.x,gsize.x)+22
+			var bw=maxf(size.x,gsize.x)+55
 			var bh=30.0+(18.0 if not gloss.is_empty() else 0.0)
 			var r=Rect2(top-Vector2(bw*.5,bh),Vector2(bw,bh))
 			# Keep the plate out from under the top HUD cards and the toast.
 			r.position+=keep_clear(r)
 			top=Vector2(top.x,r.end.y)
-			draw_rect(r,Color("#102119d9"))
-			draw_rect(r,Color("#f2cf87") if is_next else Color("#7d8f80"),false,2.0 if is_next else 1.0)
-			var ink=Color("#ffdfa0") if game.living.chapter_open(cid) else Color("#b7c8be")
-			draw_string(wall_font,Vector2(top.x-size.x*.5,r.position.y+22),label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
-			if not gloss.is_empty():draw_string(wall_font,Vector2(top.x-gsize.x*.5,r.position.y+40),gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("#b7c8be"))
-			# The ribbon hangs just right of the plate, never over its letters.
-			top=Vector2(r.end.x+16,r.position.y+2)
-		else:top-=Vector2(0,26)
+			draw_rect(r,Color("#102b2aee"))
+			draw_rect(r,Badges.SUN if is_next else Color("#63877d"),false,2.0 if is_next else 1.0)
+			Badges.draw_badge(self,Vector2(r.position.x+18,r.get_center().y),12,"story" if is_next or row.ribbon else "talk")
+			var ink=Color("#fff0b8") if game.living.chapter_open(cid) else Color("#b7c8be")
+			draw_string(wall_font,Vector2(r.position.x+36,r.position.y+22),label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
+			if not gloss.is_empty():draw_string(wall_font,Vector2(r.position.x+36,r.position.y+40),gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("#b7c8be"))
+			if is_next:
+				var y=sin(motion_time*3)*3 if not game.profile.d.reduce_motion else 0.0
+				var c=Vector2(top.x,r.position.y-14+y)
+				draw_colored_polygon(PackedVector2Array([c+Vector2(0,9),c+Vector2(9,0),c-Vector2(0,9),c-Vector2(9,0)]),Color("#f9d681"))
+			# Completed ribbons sit beside the plate only while nearby.
+			top=Vector2(r.end.x+14,r.position.y+2)
 		if row.ribbon:
 			var a=top+Vector2(-10,0)
 			draw_colored_polygon(PackedVector2Array([a,a+Vector2(20,0),a+Vector2(20,26),a+Vector2(10,20),a+Vector2(0,26)]),Color("#f2cf87"))
@@ -304,6 +322,14 @@ func draw_actor(a: Dictionary):
 	if a.get("pet",false):
 		var pet=game.profile.d.pet
 		var frame=int(game.walk_phase)%4 if game.moving else 0
+		var item=data.items.get(pet,{})
+		if item.has("illustration"):
+			var pet_pic=data.collectible(str(item.illustration))
+			var pet_height=46.0 if pet in ["pet_capybara","pet_flamingo"] else 35.0
+			var bob=absf(sin(game.walk_phase*PI)) * 2 if game.moving and not game.profile.d.reduce_motion else 0.0
+			shade(p,pet_height*.7,12)
+			sprite_at(pet_pic,p-Vector2(0,bob),pet_height,0,game.facing in [1,3])
+			return
 		var t=data.sprite("shopPetWalk",pet+"_"+str(frame))
 		var ht=float({"dog":43,"cat":35,"rabbit":31,"parakeet":29,"donkey":64,"goose":43}.get(pet,36))
 		shade(p,ht*.65,13)
@@ -318,26 +344,37 @@ func draw_actor(a: Dictionary):
 	if player:
 		if game.burst_left>0 and not game.profile.d.reduce_motion:
 			for i in [3,2,1]:
-				var tint=Color(1,.74,.28,.47-.1*i) if game.echoes.cleared(3) else Color(.65,1,.9,.34-.08*i)
+				var tint=Color(1,.83,.25,.60-.12*i) if game.burst_flow else Color(.21,1,.81,.48-.09*i)
 				sprite_at(t,p-game.burst_vector*17*i,height,0,false,tint)
-		draw_arc(p,22,0,TAU,32,Color("#f4d787b5"),2.0,true)
+		draw_arc(p,22,0,TAU,32,Badges.TIDE,2.0,true)
 	sprite_at(t,p,height)
 	if not player and game.room_id.is_empty() and (not game.living.quest_giver(id).is_empty() or game.living.active_quest().get("giver","")==id):
 		var show=game.profile.d.contract.is_empty() or game.living.active_quest().get("giver","")==id
 		if show:
-			draw_circle(p-Vector2(0,height+16),11,Color("#2b3022"))
-			draw_string(wall_font,p-Vector2(4,height+9),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color("#ffdb91"))
+			Badges.draw_badge(self,p-Vector2(0,height+18),13,"story")
 	if not player and lesson_ids.has(id):
 		var at=p-Vector2(-26 if game.room_id.is_empty() and not game.living.quest_giver(id).is_empty() else 0,height+16)
-		draw_circle(at,12,Color("#173a26"))
-		draw_arc(at,12,0,TAU,24,Color("#7fdc8f"),2.0,true)
-		draw_string(wall_font,at-Vector2(3,-7),"i",HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("#9ff0a8"))
-	if player and game.profile.d.hat=="sombrero":
-		sprite_at(data.sprite("shopGear","hat"),p-Vector2(0,height*.82),22,50)
+		Badges.draw_badge(self,at,12,"talk")
+	if player and not game.profile.d.hat.is_empty():
+		var hat=data.items.get(game.profile.d.hat,{})
+		if hat.has("illustration"):
+			var hat_pic=data.collectible(str(hat.illustration))
+			sprite_at(hat_pic,p-Vector2(0,height*.82),22,48)
+		elif game.profile.d.hat=="sombrero":
+			sprite_at(data.sprite("shopGear","hat"),p-Vector2(0,height*.82),22,50)
 
 func _draw():
 	if game==null: return
 	room_walls()
+	if game.room_id.is_empty():
+		for spot in game.hunt.spots:
+			var origin=Vector2(spot)
+			for i in range(22):
+				var a=TAU*i/11.0
+				var radius=.35+floori(i/11.0)*.65+float(i%3)*.17
+				var p=foot(origin+Vector2(cos(a),sin(a))*radius)
+				var tuft=data.collectible("grass_tuft_"+str(i%6))
+				if tuft!=null:sprite_at(tuft,p,24+float(i%4)*3,39)
 	lesson_ids.clear()
 	if game.get("director")!=null:
 		for m in game.director.markers():lesson_ids[str(m.npc_id)]=true
@@ -455,9 +492,13 @@ func _draw():
 	if game.route_on and game.room_id.is_empty():
 		for i in range(0,mini(game.route.size(),30),2):
 			var p=foot(Vector2(game.route[i]))
-			draw_circle(p,4,Color("#ffde8bda"))
+			var following=foot(Vector2(game.route[mini(i+1,game.route.size()-1)]))
+			var d=p.direction_to(following)
+			if d.length_squared()<.1:continue
+			var side=d.orthogonal()
+			draw_polyline(PackedVector2Array([p-d*7+side*6,p+d*4,p-d*7-side*6]),Color("#36dfc5df"),3,true)
 		if game.route.size()>0 and game.route.size()<=30 and game.route.size()%2==0:
-			draw_circle(foot(Vector2(game.route.back())),4,Color("#ffde8bda"))
+			draw_circle(foot(Vector2(game.route.back())),4,Color("#36dfc5df"))
 	var target=game.target_location()
 	var door=game.campaign_door()
 	if not door.is_empty() and target==Vector2(door.dx,door.dy):
