@@ -107,7 +107,7 @@ func mixed(message:String,full:bool=false)->String:
 const FOOTER_EN={
 	"Interactuar":"Interact","Ruta":"Route","Marcar ruta":"Mark route","Bitácora":"Journal","Mapa":"Map","Encargos":"Errands",
 	"Correr":"Run","Ajustes":"Settings","Volver":"Back","Cerrar":"Close","Confirmar":"Confirm","Elegir":"Choose","Elige":"Choose",
-	"Seleccionar":"Choose","Abrir":"Open","Escuchar":"Listen","Escucha":"Listen","Escuchar otra vez":"Listen again","Escuchar y ver":"Listen and view","Repetir":"Repeat",
+	"Seleccionar":"Choose","Abrir":"Open","Escuchar":"Listen","Oír respuesta":"Hear reply","Escucha":"Listen","Escuchar otra vez":"Listen again","Escuchar y ver":"Listen and view","Repetir":"Repeat",
 	"Repite":"Repeat","Pista":"Hint","Pista en inglés":"English hint","Inglés":"English","Ayuda":"Help","Significado":"Meaning",
 	"Muéstrame":"Show me","Recoger / servir":"Collect / serve","Servir / recoger":"Serve / collect","Quitar / salir":"Undo / exit",
 	"Salir":"Exit","Continuar":"Continue","Seguir":"Continue","Siguiente":"Next","Atrás":"Back","Saltar":"Skip","Omitir":"Skip",
@@ -483,6 +483,21 @@ func dialogue():
 		paragraph(question,Vector2(298,550),880,26,GOLD,2)
 		paragraph("Say your reply first. Press A to compare. Your voice stays private.",Vector2(298,608),880,20,MUTE,2)
 		footer([["A","Ver respuestas","hz_a"],["LB","Repetir","hz_lb"],["Y","English","hz_y"],["B","Volver","hz_b"]])
+		return
+	# The opening is a conversation, not a scored question. Both useful replies are
+	# visible with their meanings and can be heard individually before committing.
+	if d.get("opening",false):
+		var recorded=game.content.voices.get(str(d.line),[])
+		var line_audio=recorded is Array and not recorded.is_empty() and FileAccess.file_exists("res://assets/audio/"+str(recorded[0]))
+		paragraph("Say your reply aloud if you like. Your voice stays private."+("  Emily’s line: text only." if not line_audio else ""),Vector2(298,514),900,17,GOLD,1)
+		for i in range(d.choices.size()):
+			var reply=str(d.choices[i])
+			var gloss=str(d.get("reply_glosses",{}).get(reply,"")) if d.help else ""
+			button(Rect2(298,550+i*57,904,49),reply+("    ·    "+gloss if not gloss.is_empty() else ""),game.selected==i,i)
+		var controls=[["↑↓","Elegir",""],["A","Confirmar","hz_a"],["X","Oír respuesta","hz_x"]]
+		if line_audio:controls.append(["LB","Oír a Emily","hz_lb"])
+		controls.append_array([["Y","Inglés","hz_y"],["B","Volver","hz_b"]])
+		footer(controls)
 		return
 	var start=545 if d.help else 530
 	var count=d.choices.size()

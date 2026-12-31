@@ -542,10 +542,13 @@ func opening_scene():
 	for b in c.get("brief",[]):
 		if b is Dictionary and str(b.get("kind",""))=="scene" and str(b.get("who",""))=="emily":line=b;break
 	if line.is_empty():line={"es":chapter_objective(str(c.id)),"en":chapter_objective(str(c.id),true)}
-	g.open_dialog("boone",str(line.es),str(line.en),["¡Vamos!","Listo, ya voy."],-1,func():
+	g.open_dialog("boone",str(line.es),str(line.en),["Vamos juntos.","¡Ya voy!"],-1,func():
 		g.route_on=true;g.refresh_route()
 		g.announce("Capítulo 1 · "+str(c.name),4,str(c.get("name_en",""))))
 	g.dialog["opening"]=true
+	# Both are real, recorded replies. A newcomer can understand and rehearse either.
+	g.dialog["reply_glosses"]={"Vamos juntos.":"Let’s go together.","¡Ya voy!":"I’m coming!"}
+	g.dialog.full_help=g.dialog.help
 
 func chapter_objective(cid:String,english:bool=false)->String:
 	var c=chapter_index.get(cid,{})

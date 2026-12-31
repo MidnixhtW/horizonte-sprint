@@ -12,7 +12,7 @@ TEST: adaptive acquisition, retrieval, language substitution and transfer
 TEST: all 18 adaptive NPCs and daily errands
 TEST: controller-only navigation through actual input event routing
 TEST: adaptive save and ticket deduplication after reload
-TEST: 117 authored construction prompts and controller-only sentence assembly
+TEST: 117 authored sentence prompts answered by picking a card
 TEST: four physical expeditions, twelve landmarks, save and repeat protections
 TEST: guardian rematches, defensive adaptation and daily caps
 TEST: family calls, leaving a fight, settings and starting over
@@ -23,12 +23,17 @@ TEST: lantern ending, legacy choices and guardian gauntlet
 TEST: four hidden ambushes, counters and linked routes
 TEST: radio rescue, role swaps, spoken follow-ups and ungraded practice
 TEST: new campaign, both rooftop routes and guardian decisions
-STORM novice=true  { "total": 205, "encountered": 11, "acquired": 3, "transfer": 1, "consolidated": 0, "due": 7, "cold": 5, "by_context": { "combat": 4, "exploration": 1 } }  ["goose"]  { "huerto": "peace" }
-STORM novice=false  { "total": 205, "encountered": 10, "acquired": 7, "transfer": 1, "consolidated": 0, "due": 6, "cold": 9, "by_context": { "combat": 4, "exploration": 2, "dialogue": 2 } }  ["cat"]  { "sendero": "victory" }
+STORM novice=true  { "total": 205, "encountered": 11, "acquired": 0, "transfer": 0, "consolidated": 0, "due": 0, "cold": 0, "by_context": {  }, "locked": 0, "wounds": 1, "wounds_due": 0 }  ["goose"]  { "huerto": "peace" }
+STORM novice=false  { "total": 205, "encountered": 11, "acquired": 0, "transfer": 0, "consolidated": 0, "due": 0, "cold": 0, "by_context": {  }, "locked": 0, "wounds": 0, "wounds_due": 0 }  ["cat"]  { "sendero": "victory" }
+TEST: one story, one objective, drawn grammar cards and the fresh example
 TEST: city rumors, adaptive combat, weapons and returning rival
-TEST: La Sombra chase, thirty streets, eight family nights and real-day returns
-CHASE first 98.6 s gap 0.0 heard 8/8
-CHASE caught of 38 { "ears": 38, "learner": 38, "reflex": 0, "idle": 0, "blind": 13 } mean gap { "ears": 0.0, "learner": 4.50754385965596, "reflex": 35.606491228087, "idle": 85.035964912285, "blind": 0.0 } time 74.7-98.9 slow share 0.0
+TEST: La Sombra chase, thirty streets, thirty eight family nights, a boss and real-day returns
+TEST: tú and usted street calls, and the Relevo rehearsal with Emily
+CHASE first 89.0 s gap 0.0 heard 8/8
+CHASE caught of 68 { "ears": 68, "learner": 68, "reflex": 0, "idle": 0, "blind": 27 } mean gap { "ears": 0.0, "learner": 1.93156862745395, "reflex": 32.7234803921759, "idle": 80.4468137254981, "blind": 0.0 } time 82.2-108.7 slow share 0.0
+CHASE pair calls heard 1 of 1 calls
+CHASE barrios [8, 8, 3, 5, 5, 3, 8, 8, 8, 6, 6] bosses ["f3", "f7", "9", "f11", "14", "f15", "f19", "f23", "f27", "f31", "f35"]
+CHASE Y helps 3 on 3 lit gates, caught false
 TEST: Radio Bahía, thirty topics, sixty situations, safeguards and placement
 TEST: seven shadow hunts and guardian transfer
 TEST: Dos luces replay, pause and save isolation
@@ -39,5 +44,25 @@ BRISA 1 40 1 echo (36.0, 13.13918)
 BRISA 1 60 1 echo (36.0, 13.17469)
 BRISA 2 40 4 echo (51.0, 24.81251)
 BRISA 2 60 4 echo (51.0, 24.86466)
+TEST: rules guard, no typing, no word tiles, no level claims, Costeño Spanish only
+TEST: one memory, FSRS-4.5, wounds, lock-in and version 4 migration
+TEST: one memory, FSRS-4.5 grades and guess correction
+TEST: massed same-day rights never advance
+TEST: a miss never costs learning, ribbons or pesos
+TEST: wounds heal today, +1, +2, only by due unaided rights
+TEST: Asegurada lock-in boundary at 20 hours
+TEST: due, chapter readiness
+TEST: version 4 save migrates without loss
+TEST: Órdenes de hoy, La escalera v3, the Clinic deck, coins, ceremony and the boss offer
+ORDERS: 90 checks; 0 failures
+TEST: El Director lessons and Ritmo pacing
+TEST: El Director picker, teachers, Florida calls, one lesson per NPC per day
+TEST: Ritmo rules, cooldowns, idle check-in and struggle support
+TEST: chapter training and boss fights: intents, counters, shield, rhythm stars, phases, finale
+TEST: hub wiring: orders, Clinic, ceremony, Director markers and calls, Ritmo in the fight
+TEST: chapter shell, fourteen buildings, gating, unlocks and La Sombra bosses
+TEST: the ending after the La Torre boss, the dinner, the credits and the post-game barrio
+TEST: chapters.json content, register and family rules
 FAMILY AUDIT: 105 calls, 2406 checks, 0 failures
-RESULT: 8137 checks; 0 failures
+RESULT: 11955 checks; 0 failures
+Audit passed.

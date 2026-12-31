@@ -74,7 +74,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t)
 
 # Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
 # Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
@@ -481,8 +481,9 @@ func brief(t):
 	t.check(tr.deck=="train","a brief open becomes the training deck")
 	tr.action("hz_a")
 	t.check(tr.card==1 and g.last_voice==str(ch.brief[1].es),"voiced scene line plays on its card")
-	tr.action("hz_y");t.check(tr.english,"Y shows English in the brief")
-	tr.action("hz_y");t.check(not tr.english,"Y hides English again")
+	t.check(tr.english,"guided brief opens with meaning")
+	tr.action("hz_y");t.check(not tr.english,"Y hides English in the brief")
+	tr.action("hz_y");t.check(tr.english,"Y restores English again")
 	var heard=g.spoken.size()
 	tr.action("hz_lb");t.check(g.spoken.size()==heard+1 and g.last_voice==str(ch.brief[1].es),"LB replays the card")
 	tr.action("hz_b");t.check(tr.card==0 and tr.phase=="brief","B goes back one card")
@@ -785,3 +786,28 @@ func early_break(t):
 	var k=Training.new(stub(t));k.open("c01","boss");k.action("hz_a")
 	crit_and_next(k);crit_and_next(k);k.restart_after_ko()
 	t.check(k.answered()==0 and not k.serious and k.spared.is_empty() and k.queue.size()==k.items.size(),"after a KO the count starts over")
+
+func guided_intro(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	tr.open("c01","brief");tr.action("hz_rb")
+	t.check(tr.phase=="ask" and tr.english and tr.english_seen and tr.safe_rehearsal,"first guided turn gives meanings even if the brief was skipped")
+	var first_id=str(tr.item().id);var concept=str(tr.item().concept);var pv=tr.pv
+	tr.action("hz_prev")
+	t.check(not tr.english and tr.english_seen and not tr.counter_open(),"hiding seen meanings cannot manufacture a clean Counter")
+	pick(tr,false)
+	t.check(tr.phase=="wrong" and tr.pv==pv and tr.safe_rehearsal and tr.missed.has(first_id),"first unfamiliar guided miss keeps HP and queues correction")
+	t.check(int(row(g,concept).cold)==0,"safe miss gives no independent evidence")
+	tr.action("hz_a");right_and_next(tr)
+	t.check(str(tr.item().id)==first_id and tr.english and not tr.safe_rehearsal,"missed line returns with meanings; subsequent attempt is a normal combat turn")
+	var before=int(row(g,concept).get("assisted",0))
+	pick(tr,true)
+	t.check(int(row(g,concept).get("assisted",0))==before+1 and int(row(g,concept).cold)==0,"helped retry records only assisted recognition")
+	# An advanced entry can start unaided; requesting English still works.
+	var a=stub(t);a.profile.d.immersion=false
+	var advanced=Training.new(a);advanced.open("c01","brief");advanced.action("hz_rb")
+	t.check(not advanced.english and not advanced.safe_rehearsal and advanced.counter_open(),"advanced entry keeps ordinary combat")
+	advanced.action("hz_prev");t.check(advanced.english and advanced.english_seen,"advanced entry can request meanings")
+	# Reopening a completed chapter must not turn a repeat into free practice.
+	var b=stub(t);b.profile.d.chapters["c01"]={"train_done":true}
+	var repeat=Training.new(b);repeat.open("c01","brief");repeat.action("hz_rb")
+	t.check(not repeat.safe_rehearsal and not repeat.english,"completed chapter stays a normal rematch")

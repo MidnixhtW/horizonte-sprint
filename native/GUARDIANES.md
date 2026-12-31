@@ -4,6 +4,12 @@
 
 The Family release supplies the engine and assets. Extract its Linux ZIP into a fresh folder, then copy the contents of the repository's native directory into that folder, merging directories. Keep the existing runtime and assets. In the assembled folder run `bash launch.sh`. If the runtime lost its permissions, run `chmod +x runtime/godot` first. A complete Guardianes ZIP already includes these files.
 
+## First steps in Capítulos
+
+Talk to Emily at the start. Both replies have meanings with adaptive immersion enabled. X plays the highlighted recorded reply, Y hides or restores English, and A confirms. Emily’s opening greeting has no recording; it remains readable. Try saying the reply before confirming; this is private, ungraded practice.
+
+During a first chapter brief, adaptive immersion opens with meanings. The first encounter with an unfamiliar concept in its training fight shows both the question and reply meanings. A first mistaken attempt at an unfamiliar concept in that guided brief costs no PV, explains the mistake and returns the line later. Repeat attempts, ordinary training rematches and bosses keep their normal combat rules. LT shows or hides the available English, including reply meanings. Seeing help never earns unaided credit. Disable adaptive immersion in settings for an unassisted start. Speaking is voluntary and is never scored.
+
 ## La Sombra (chase)
 
 A new game opens on a street chase. La Sombra stole the lantern and the street ahead is dark. Andrés and Emily can see what you can’t, so they shout. “¡A la izquierda!” means go left. Move before the carts appear and you gain on her. Early moves on the right call gradually fade the translation and then the recorded line’s text. Missing a call or showing its meaning never advances this count. LB repeats and Y brings the meaning back.

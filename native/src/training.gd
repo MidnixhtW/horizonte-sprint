@@ -96,6 +96,7 @@ var queue:Array=[]          # indices into items, front is on screen
 var current:=-1
 var order:Array=[]          # slot -> choice index for the prompt on screen
 var picked:=-1
+var safe_rehearsal:=false    # first attempt at an unfamiliar concept in a guided brief
 var english_seen:=false     # English shown before answering: the answer is assisted
 var attempts:Dictionary={}  # item id -> answers so far (kept across a KO)
 var first:Dictionary={}     # item id -> right on its first answer
@@ -260,6 +261,7 @@ func open(id:String,which:String="brief"):
 	message="";last_memory={};items=deck_items(deck);day=today();reset_boss()
 	active=true
 	if which=="brief":
+		english=guided_brief() or (game!=null and game.profile!=null and game.profile.d.get("english",false))
 		for c in chapter.get("brief",[]):
 			if c is Dictionary:cards.append(c)
 	elif deck in ["boss","elite"]:
@@ -496,6 +498,12 @@ func brief_action(a:String):
 		"hz_menu":leave()
 
 # Fight -------------------------------------------------------------------------
+# The brief is the safe introduction. A normal rematch or boss keeps its combat rules.
+func guided_brief()->bool:
+	if opened_as!="brief" or game==null or game.profile==null:return false
+	var d=game.profile.d
+	return (d.get("immersion",true) or d.get("english",false)) and not d.get("chapters",{}).get(chapter_id,{}).get("train_done",false)
+
 func start_fight():
 	cards=[];card=0
 	if items.is_empty():
@@ -540,7 +548,14 @@ func present():
 	order=shuffle_for(it,int(attempts.get(str(it.id),0)))
 	picked=-1;message="";strike_done=true;strike_grade="";hitstop=0.0;shielded=false
 	# A retry in training shows the English line again; the boss and elite never do.
-	english=deck=="train" and missed.has(str(it.id))
+	safe_rehearsal=false
+	var first_contact=false
+	if guided_brief():
+		var m=game.profile.memory
+		var row=m.row(game.profile.d,m.card_id(str(it.get("concept",it.id))))
+		safe_rehearsal=int(row.get("cold",0))==0 and int(attempts.get(str(it.id),0))==0
+		first_contact=int(row.get("attempts",0))==0 and safe_rehearsal
+	english=(deck=="train" and (missed.has(str(it.id)) or first_contact)) or (deck!="elite" and game!=null and game.profile!=null and game.profile.d.get("english",false))
 	english_seen=english
 	phase="ask"
 	# Fight turn: the intent is up and the counter window opens with the line.
@@ -551,7 +566,7 @@ func present():
 	# it can really be heard (voices on, recording on disk); otherwise the text shows as usual.
 	listen_first=serious and is_boss() and hearable(it)
 	line_shown=not listen_first;peeked=false
-	if listen_first:english=false
+	if listen_first:english=false;english_seen=false
 	var rt=pacer()
 	if rt!=null:rt.shown(str(it.id))
 	if voiced(it):say(str(it.get("es","")))
@@ -615,7 +630,10 @@ func answer(slot:int):
 	else:
 		wrong+=1;combo=0
 		if not missed.has(id):missed.append(id)
-		if has_layer() and shield>=SHIELD_AT:
+		if safe_rehearsal:
+			# A first unfamiliar response is rehearsal, even if the player hides English.
+			pass
+		elif has_layer() and shield>=SHIELD_AT:
 			# A full shield takes this hit: no PV lost. The miss is still graded as a miss.
 			shield=0;shielded=true
 			message="¡Tu escudo paró el golpe!  ·  Shield: no PV lost"
@@ -957,6 +975,8 @@ func draw_fight(ui):
 	ui.meter(Rect2(70,140,260,12),pv,pv_max,GREEN if pv*3>pv_max else RED)
 	ui.txt("%d / %d PV"%[pv,pv_max],Vector2(70,160),18,LIGHT)
 	if has_layer():draw_shield(ui)
+	if safe_rehearsal and phase in ["ask","wrong"]:
+		ui.paragraph("Práctica segura · Safe attempt",Vector2(70,248),265,15,GREEN,1)
 	# Foe name fits its column: shrink before it would be clipped.
 	var fname=foe_name();var fs=21
 	while fs>15 and ui.font.get_string_size(fname,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>260:fs-=1
@@ -992,9 +1012,14 @@ func draw_fight(ui):
 		h=ui.paragraph(LISTEN_FIRST_ES,Vector2(422,232),488,fit_size(ui,LISTEN_FIRST_ES,24,488,16),GOLD,1)
 		ui.paragraph(LISTEN_FIRST_EN,Vector2(422,236+h),488,fit_size(ui,LISTEN_FIRST_EN,15,488,12),MUTE,1)
 		h+=26
-	else:h=ui.paragraph(str(it.get("es","")),Vector2(370,230),540,28,LIGHT,3)
+	else:
+		var phrase=str(it.get("es",""))
+		var bilingual=english and not listen_first
+		h=ui.paragraph(phrase,Vector2(370,230),540,fit_lines(ui,phrase,540,28,2) if bilingual else 28,LIGHT,2 if bilingual else 3)
 	ui.txt(str(it.get("ask","")),Vector2(370,240+h),21,GOLD)
-	if english and not listen_first:ui.paragraph(str(it.get("en",""))+"  ("+str(it.get("ask_en",""))+")",Vector2(370,272+h),540,18,MUTE,3)
+	if english and not listen_first:
+		var meaning=str(it.get("en",""))+"  ("+str(it.get("ask_en",""))+")"
+		ui.paragraph(meaning,Vector2(370,272+h),540,fit_lines(ui,meaning,540,18,2),MUTE,2)
 	if not message.is_empty():ui.centered(message,Rect2(350,364,580,30),17,GOLD)
 	# Feedback strip
 	if phase in ["right","wrong"]:draw_feedback(ui,it)
@@ -1015,7 +1040,11 @@ func draw_fight(ui):
 		ui.box(r,fill,edge,12)
 		ui.draw_rect(Rect2(r.position+Vector2(1,9),Vector2(3,r.size.y-18)),Color(GOLD,.45) if phase=="ask" else GOLD)
 		ui.keycap(KEYS[slot],"",r.position+Vector2(14,12),SLOTS[slot] if phase=="ask" else "",14,0)
-		ui.paragraph(str(ch.get("es","")),r.position+Vector2(16,50),247,19,LIGHT,3)
+		if english and not listen_first:
+			var es=str(ch.get("es",""));var en=str(ch.get("en",""))
+			ui.paragraph(es,r.position+Vector2(16,44),247,fit_lines(ui,es,247,18,2),LIGHT,2)
+			ui.paragraph(en,r.position+Vector2(16,94),247,fit_lines(ui,en,247,15,2),MUTE,2)
+		else:ui.paragraph(str(ch.get("es","")),r.position+Vector2(16,50),247,19,LIGHT,3)
 	if banner_t>0:draw_banner(ui)
 	if phase=="ask":
 		var items_f=[[choice_keys(),"Responder"],["LB","Escuchar y ver" if line_hidden() else "Escuchar","hz_lb"]]

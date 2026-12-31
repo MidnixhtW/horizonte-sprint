@@ -503,6 +503,7 @@ func handle(a: String):
 		if mode=="construct" and not journey.puzzle.get("help",false):return
 		if mode=="world" and storm.on_trail() and storm.at(4):speak(storm.line())
 		elif mode=="world" and not job.is_empty():orders_duo.replay()
+		elif mode=="dialog" and dialog.get("opening",false):speak(dialog.line)
 		elif not last_voice.is_empty(): speak(last_voice)
 		return
 	if a=="hz_menu":
@@ -587,12 +588,16 @@ func handle(a: String):
 				# Ajustes stays on Start.
 		"dialog":
 			if family.oral_input(a):return
-			if a=="hz_x" and dialog.get("listen",false):
+			if a=="hz_x" and dialog.get("opening",false):
+				speak(str(dialog.choices[selected]))
+			elif a=="hz_x" and dialog.get("listen",false):
 				dialog.listen=false;dialog.transcript=true
 			elif a=="hz_up": selected=posmod(selected-1,dialog.choices.size())
 			elif a=="hz_down": selected=posmod(selected+1,dialog.choices.size())
 			elif a=="hz_y":
-				dialog.help=true;dialog.full_help=true;dialog.listen=false
+				if dialog.get("opening",false):
+					dialog.help=not dialog.help;dialog.full_help=dialog.help
+				else:dialog.help=true;dialog.full_help=true;dialog.listen=false
 				if dialog.has("contract_reminder") and not profile.d.contract.is_empty():profile.d.contract.assisted=true;checkpoint()
 			elif a=="hz_a": choose_dialog(selected)
 			elif a=="hz_b": close_overlay()
@@ -690,6 +695,7 @@ func choose_dialog(index: int):
 	var invitation=dialog.get("key","")=="invite" and dialog.who=="boone"
 	var ending=dialog.get("key","")=="finale" and dialog.who=="boone"
 	var cb=dialog_callback
+	if dialog.get("opening",false):speak(str(dialog.choices[index]))
 	var contract_offer=dialog.get("contract_offer","")
 	last_answer_clean=not dialog.help and not dialog.wrong and not dialog.get("transcript",false)
 	var role_menu=dialog.get("role_menu","");var who=dialog.who;var reminder=dialog.get("contract_reminder",false)
