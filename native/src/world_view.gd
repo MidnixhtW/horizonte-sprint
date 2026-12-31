@@ -264,10 +264,6 @@ func chapter_plates():
 			var ink=Color("#ffdfa0") if game.living.chapter_open(cid) else Color("#b7c8be")
 			draw_string(wall_font,Vector2(top.x-size.x*.5,r.position.y+22),label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
 			if not gloss.is_empty():draw_string(wall_font,Vector2(top.x-gsize.x*.5,r.position.y+40),gloss,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("#b7c8be"))
-			if is_next:
-				var y=sin(motion_time*3)*3 if not game.profile.d.reduce_motion else 0.0
-				var c=Vector2(top.x,r.position.y-14+y)
-				draw_colored_polygon(PackedVector2Array([c+Vector2(0,9),c+Vector2(9,0),c-Vector2(0,9),c-Vector2(9,0)]),Color("#f9d681"))
 			# The ribbon hangs just right of the plate, never over its letters.
 			top=Vector2(r.end.x+16,r.position.y+2)
 		else:top-=Vector2(0,26)
@@ -275,6 +271,30 @@ func chapter_plates():
 			var a=top+Vector2(-10,0)
 			draw_colored_polygon(PackedVector2Array([a,a+Vector2(20,0),a+Vector2(20,26),a+Vector2(10,20),a+Vector2(0,26)]),Color("#f2cf87"))
 			draw_polyline(PackedVector2Array([a,a+Vector2(20,0),a+Vector2(20,26),a+Vector2(10,20),a+Vector2(0,26),a]),Color("#b79455"),1.5,true)
+
+# The ring is at the same ground point used for interaction and route finding.
+# Its label changes only when A will actually enter this building.
+func draw_campaign_door(door:Dictionary):
+	var p=foot(Vector2(door.dx,door.dy))
+	if not in_view(p,60):return
+	var ready=game.campaign_door_ready(door)
+	var ink=Color("#90f1c5") if ready else Color("#ffdb85")
+	var outline=PackedVector2Array()
+	for i in range(40):
+		var a=TAU*float(i)/40.0
+		outline.append(p+Vector2(cos(a)*27,sin(a)*13))
+	draw_colored_polygon(outline,Color("#17282099"))
+	outline.append(outline[0])
+	draw_polyline(outline,Color("#15231dee"),7,true)
+	draw_polyline(outline,ink,3,true)
+	if game.pos.distance_to(Vector2(door.dx,door.dy))>=7.0:return
+	var label="Entrar" if ready else "La puerta"
+	if game.profile.d.english or game.profile.d.immersion:label+=" · Enter" if ready else " · Door"
+	var size=wall_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,18)
+	var r=Rect2(p+Vector2(-size.x*.5-12,20),Vector2(size.x+24,30))
+	draw_rect(r,Color("#102119ee"))
+	draw_rect(r,ink,false,1.5)
+	draw_string(wall_font,r.position+Vector2(12,21),label,HORIZONTAL_ALIGNMENT_LEFT,-1,18,ink)
 
 # El Director's green "i": neighbours with a short lesson on a line you missed.
 var lesson_ids:={}
@@ -436,10 +456,13 @@ func _draw():
 		for i in range(0,mini(game.route.size(),30),2):
 			var p=foot(Vector2(game.route[i]))
 			draw_circle(p,4,Color("#ffde8bda"))
+		if game.route.size()>0 and game.route.size()<=30 and game.route.size()%2==0:
+			draw_circle(foot(Vector2(game.route.back())),4,Color("#ffde8bda"))
 	var target=game.target_location()
-	# The next chapter's plate carries its own gold marker; a second one would cover its name.
-	var plate_target=game.room_id.is_empty() and game.mode!="roof" and target==game.living.chapter_door(game.living.next_chapter())
-	if target!=Vector2(-999,-999) and not plate_target:
+	var door=game.campaign_door()
+	if not door.is_empty() and target==Vector2(door.dx,door.dy):
+		draw_campaign_door(door)
+	elif target!=Vector2(-999,-999):
 		var p=foot(target)
 		if in_view(p,0):
 			var y=sin(motion_time*3)*4 if not game.profile.d.reduce_motion else 0.0

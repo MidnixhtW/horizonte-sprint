@@ -118,6 +118,30 @@ func run(game):
 	g.orders.refresh()
 	check(g.objective()==str(g.orders.cached_moves[0].es) and g.objective_en()==str(g.orders.cached_moves[0].en),"HUD objective is the board's Sigue move")
 	check(g.orders.cached_moves[0].id=="c01" and g.target_location()==g.living.chapter_door("c01"),"the marker is chapter 1's door")
+	var first_door=g.campaign_door()
+	check(not first_door.is_empty() and first_door.id==g.living.chapters[0].building and Vector2(first_door.dx,first_door.dy)==g.target_location(),"gold ring shares the first route's real interaction point")
+	var prior_context=g.context
+	g.context={"kind":"npc","id":first_door.id}
+	check(not g.campaign_door_ready(first_door),"door is not ready over an NPC prompt")
+	g.context={"kind":"enter","id":first_door.id}
+	check(g.campaign_door_ready(first_door),"door is ready only for its own enter prompt")
+	g.context=prior_context
+	var saved_contract=g.profile.d.contract
+	g.profile.d.contract={"id":"test"}
+	check(g.campaign_door().is_empty(),"a contract hides the campaign door ring")
+	g.profile.d.contract=saved_contract
+	var old_pos=g.pos
+	g.pos=Vector2(-100,-100)
+	g.interact()
+	check(g.toast_text=="Acércate al círculo dorado." and g.journey.finished_message.contains("gold door marker"),"out-of-range A provides actionable bilingual route help")
+	var old_english=g.profile.d.english;var old_immersion=g.profile.d.immersion
+	g.profile.d.english=false;g.profile.d.immersion=false;g.route_on=false
+	g.interact()
+	check(g.toast_text.contains("X muestra la ruta") and g.journey.finished_message.is_empty(),"Spanish-only navigation includes the route toggle, without forced English")
+	g.profile.d.english=old_english;g.profile.d.immersion=old_immersion;g.route_on=true
+	g.pos=old_pos
+	g.refresh_route()
+
 	# Recreate a pre-storm save without new fields to exercise both legacy shifts.
 	var legacy=g.profile.d.duplicate(true)
 	legacy.erase("storm");legacy.erase("trail_id");legacy.chapter=1
@@ -895,6 +919,35 @@ func chapter_shell():
 	for room in ["huerto_casa","forest_cabin","coast_hut"]:
 		check(not g.content.rooms[room].objects.any(func(o):return o.get("action","")=="chapter"),"side copy has no lesson "+room)
 	check(not g.npcs.any(func(n):return n.id in ["okafor","lee","torres","rina","tachi","fredo","tari"]),"family still never on the map")
+	# Every chapter's board move points to the actual door, with a reachable route endpoint.
+	for i in range(L.chapters.size()):
+		g.profile.d.chapters={}
+		won_rows(i)
+		L.sigue_key=""
+		var c=L.chapters[i]
+		var door=g.campaign_door()
+		check(not door.is_empty() and str(door.id)==str(c.building) and Vector2(door.dx,door.dy)==g.target_location(),"campaign marker aligns with chapter "+c.id)
+		g.route_on=true;g.refresh_route()
+		var path=g.route
+		check(not path.is_empty() and Vector2(path.back())==g.target_location(),"breadcrumb route reaches the actual door "+c.id)
+		if not path.is_empty():
+			var at=g.pos
+			g.pos=Vector2(path.back())
+			var nearby=g.nearest()
+			check(nearby.get("kind","")=="enter" and nearby.get("id","")==door.id,"route endpoint offers the intended building "+c.id)
+			g.pos=at
+	# Migrated late saves have daily lanterns near doors (notably the library).
+	g.profile.d.chapters={};won_rows(9);g.profile.d.chapter=9
+	L.sigue_key="";g.refresh_route()
+	var late_door=g.campaign_door()
+	check(not late_door.is_empty() and late_door.id==L.chapters[9].building and not g.route.is_empty() and Vector2(g.route.back())==g.target_location(),"legacy daily lantern never replaces the main route endpoint")
+	if not g.route.is_empty():
+		var at=g.pos;g.pos=Vector2(g.route.back())
+		check(g.nearest().get("id","")==late_door.id,"legacy daily lantern does not intercept A at the door")
+		g.pos=at
+	g.profile.d.chapter=0
+	g.profile.d.chapters={}
+	L.sigue_key="";g.refresh_route()
 	# Walk to every chapter door with real steps: first everything but c01 is closed, then all open.
 	for pass_no in range(2):
 		for c in L.chapters:

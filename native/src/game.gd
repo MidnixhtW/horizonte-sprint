@@ -104,6 +104,7 @@ func burst(axis:Vector2):
 	pulse(.09,.14,.065)
 
 var route: Array=[]
+var route_target=Vector2(-999,-999)
 var route_cell=Vector2i(-99,-99)
 var lantern_pos=Vector2i(8,13)
 var daily_spots: Array=[]
@@ -343,6 +344,7 @@ func _process(delta):
 			orders.open();return
 		var day_before=profile.d.day
 		living.update(delta);update_neighbors(delta)
+		if route_on and room_id.is_empty() and target_location()!=route_target:refresh_route()
 		if profile.d.day!=day_before:coast.notice=10
 		if coast.notice>0 and toast_timer<=0 and room_id=="" and job.is_empty():coast.notice-=delta
 		context=nearest()
@@ -839,7 +841,13 @@ func interact():
 	if mode!="world": return
 	var n=nearest()
 	if n.is_empty():
-		announce("Acércate a una persona o a un lugar.",1.5)
+		var aid=profile.d.english or profile.d.immersion
+		if not campaign_door().is_empty():
+			var es="Acércate al círculo dorado." if route_on else "Acércate al círculo dorado. X muestra la ruta."
+			var en="Walk to the gold door marker." if route_on else "Walk to the gold door marker. X shows the route."
+			announce(es,2.6,en if aid else "")
+		else:
+			announce("Acércate a una persona o a un lugar.",2.6,"Move closer to a person or place." if aid else "")
 		return
 	match n.kind:
 		"ember":city.investigate()
@@ -884,6 +892,20 @@ func target_location() -> Vector2:
 	# One story, one objective: the Órdenes board's «Sigue» move (src/living.gd board_target).
 	return living.board_target()
 
+# Use the same building/door as the active board move, never a chapter roof.
+# Contract and expedition targets retain their own markers.
+func campaign_door() -> Dictionary:
+	if not room_id.is_empty() or not profile.d.contract.is_empty():return {}
+	if journey!=null and not journey.active().is_empty():return {}
+	var move=living.sigue()
+	if move.is_empty():return {}
+	for b in builds:
+		if str(b.id)==str(move.get("building","")):return b
+	return {}
+
+func campaign_door_ready(door:Dictionary) -> bool:
+	return not door.is_empty() and context.get("kind","")=="enter" and context.get("id","")==door.id
+
 func npc_position(id: String) -> Vector2:
 	for n in npcs:
 		if n.id==id:return Vector2(n.x,n.y)
@@ -902,14 +924,14 @@ func objective_en() -> String:
 	if not profile.d.contract.is_empty():return "Return to your neighbor" if profile.d.contract.get("found",false) else "Find the item using your journal"
 	return living.board_objective(true)
 
-func pathfind(start: Vector2i,dest: Vector2i, room: String="") -> Array:
+func pathfind(start: Vector2i,dest: Vector2i, room: String="", exact:bool=false) -> Array:
 	var queue=[start]
 	var prev={start:start}
 	var head=0
 	var goal=Vector2i(-999,-999)
 	while head<queue.size() and head<7000:
 		var at: Vector2i=queue[head];head+=1
-		if abs(at.x-dest.x)+abs(at.y-dest.y)<=1:
+		if at==dest or (not exact and abs(at.x-dest.x)+abs(at.y-dest.y)<=1):
 			goal=at;break
 		for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
 			var p=at+d
@@ -922,10 +944,19 @@ func pathfind(start: Vector2i,dest: Vector2i, room: String="") -> Array:
 	return out
 
 func refresh_route():
+	route_target=Vector2(-999,-999)
 	if not route_on or not room_id.is_empty():route=[];return
 	var target=target_location()
+	route_target=target
 	if target.x==-999:route=[];return
-	route=pathfind(Vector2i(pos.round()),Vector2i(target))
+	var start=Vector2i(pos.round())
+	var dest=Vector2i(target)
+	# Reach the actual door tile where possible: an adjacent lantern or NPC
+	# should not be the endpoint of the main campaign's breadcrumbs.
+	if not campaign_door().is_empty() and not blocked(dest):
+		route=pathfind(start,dest,"",true)
+		if start==dest or not route.is_empty():return
+	route=pathfind(start,dest)
 
 func enter_room(id: String,task=false):
 	burst_left=0
