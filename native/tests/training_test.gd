@@ -74,7 +74,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t)
 
 # Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
 # Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
@@ -872,3 +872,28 @@ func guided_reply(t):
 	var rematch=stub(t);rematch.profile.d.chapters.c01={"train_done":true}
 	var r=Training.new(rematch);r.open("c01","brief");r.action("hz_rb");right_and_next(r);right_and_next(r)
 	t.check(r.item().id==at and not r.reply_pending,"completed chapter preserves existing rematch rhythm")
+
+# End-card counts describe selections only. A retry and a translation count as
+# help; an early guard break, KO and another button press cannot inflate the tally.
+func choice_feedback(t):
+	var g=stub(t);var tr=Training.new(g)
+	tr.open("c01","train")
+	tr.action("hz_prev")
+	tr.action("hz_prev")
+	right_and_next(tr)
+	t.check(tr.choice_summary()=={"help":1,"no_help":0},"toggling translation off cannot change a helped choice")
+	right_and_next(tr)
+	t.check(tr.choice_summary()=={"help":1,"no_help":1},"no-English choice kept separate from help")
+	var retry=str(tr.item().id)
+	wrong_and_next(tr)
+	var guard=0
+	while guard<12 and tr.phase=="ask" and str(tr.item().id)!=retry:
+		right_and_next(tr);guard+=1
+	if tr.phase=="ask" and str(tr.item().id)==retry:right_and_next(tr)
+	t.check(tr.choice_help.get(retry,false)==true and tr.result().choice_help.help==2,"retry counts as helped in the result")
+	var counts=tr.choice_summary()
+	tr.restart_after_ko()
+	right_and_next(tr)
+	t.check(tr.choice_summary()==counts,"KO repeat cannot overwrite or duplicate first correct choice")
+	tr.open("c01","train")
+	t.check(tr.choice_summary()=={"help":0,"no_help":0},"new run resets result evidence")

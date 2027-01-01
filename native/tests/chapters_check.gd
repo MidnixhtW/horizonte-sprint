@@ -215,6 +215,17 @@ func run(_g = null) -> Array:
 			bitems = bitems if bitems is Array else []
 		for i in range(bitems.size()):
 			check_item(cid, "b", i, bitems[i], item_ids, cast_ids, voices)
+		var revisit=c.get("revisit",[])
+		if not revisit is Array:
+			fail(cid,"revisit must be an array")
+			revisit=[]
+		var taught=train.map(func(it):return str(it.get("concept",""))).filter(func(k):return not k.is_empty())
+		for i in range(revisit.size()):
+			var it=revisit[i]
+			check_item(cid,"r",i,it,item_ids,cast_ids,voices)
+			if not it is Dictionary or not has_text(it,"context_es") or not has_text(it,"context_en") or not str(it.get("concept","")) in taught:
+				fail(cid,"revisit needs a changed context and previously taught concept")
+			else:spanish_lint(cid+" revisit context",str(it.context_es))
 		var rib = c.get("ribbon", {})
 		# Chapter 1 now offers ungraded speech before supported selections. Its
 		# ribbon reports practice rather than claiming that speaking was assessed.

@@ -13,6 +13,8 @@ class FakeGame:
 	var pos:=Vector2(17,21)
 	var room_id:=""
 	var living=null
+	var snapshots:Array=[]
+	func checkpoint():snapshots.append(profile.d.duplicate(true))
 
 var t
 var pf
@@ -188,6 +190,7 @@ func run(test):
 		if dup.has(id):once=false
 		dup[id]=true
 	t.check(once,"no NPC teaches two lines in one day")
+	return_visits()
 	ritmo_tests()
 
 func ritmo_tests():
@@ -257,3 +260,80 @@ func ritmo_tests():
 	t.check(k.slow_but_right("slow") and not k.slow_but_right("fast"),"slow but right is flagged")
 	t.check(k.top_confusions(1)==["w|Muy bien, ¿y tú?"],"confusions are counted")
 	t.check(k.accuracy("respond")<1.0 and k.accuracy("oir")==.5,"accuracy tracked per skill")
+
+func return_visits():
+	print("TEST: delayed barrio return visits for previously supported greetings")
+	setup()
+	var c=chapter("c01")
+	var visits=c.get("revisit",[])
+	t.check(visits.size()==3,"three changed greeting situations are authored")
+	var k=str(visits[0].concept)
+	var k2=str(visits[1].concept)
+	var k3=str(visits[2].concept)
+	m.now_override=at(0,8)
+	for key in [k,k2,k3]:pf.remember(key,true,true,"chapter",m.begin(pf.d),3)
+	m.now_override=at(5,10)
+	t.check(dir.pick().is_empty(),"no return visit before completing the chapter")
+	open_all(1)
+	m.now_override=at(0,18)
+	t.check(dir.pick().is_empty(),"game progression cannot replace real spacing")
+	m.now_override=at(5,10)
+	var pool=dir.pick()
+	t.check(pool.size()==3 and pool.all(func(it):return it.practice),"due supported concepts get changed visits without any wounds")
+	t.check(m.wounded(pf.d).is_empty(),"support alone did not manufacture a wound")
+	dir.update()
+	t.check(dir.has_lesson("marsh") and dir.has_lesson("rivera") and dir.offers.size()==2,"actual speakers carry the optional visits, one per neighbor")
+	t.check(dir.markers().size()==2 and dir.markers().all(func(it):return it.practice),"return visits advertise their own green information marker")
+	var ls=dir.open_lesson("marsh")
+	t.check(ls.get("practice",false) and dir.phase=="rehearse" and ls.teacher=="rosa","return starts with an original reply opportunity at Doña Rosa")
+	t.check(g.snapshots.size()==1 and g.snapshots[0].director.used.has("marsh"),"opening visit checkpoints the daily guard before seeing any help")
+	var before=int(m.row(pf.d,ls.concept).attempts)
+	dir.action("hz_x")
+	dir.action("hz_prev")
+	dir.action("hz_prev")
+	dir.action("hz_a")
+	t.check(dir.phase=="check" and dir.english_seen and int(m.row(pf.d,ls.concept).attempts)==before,"show/hide help and reveal cards are ungraded")
+	var good=0
+	for i in range(ls.check.choices.size()):
+		if ls.check.choices[i].ok:good=i
+	dir.action(dir.SLOTS[good])
+	t.check(dir.right and dir.memory_out.grade==2 and int(m.row(pf.d,ls.concept).attempts)==before+1,"a translated choice is Hard, no independent credit")
+	var after=int(m.row(pf.d,ls.concept).attempts)
+	dir.answer(good)
+	t.check(int(m.row(pf.d,ls.concept).attempts)==after,"duplicate input cannot grade twice")
+	dir.close()
+	var dnew=pf.normalise(pf.d.duplicate(true))
+	pf.d=dnew
+	dir.update()
+	t.check(not dir.has_lesson("marsh"),"reloaded daily state prevents repeated practice for credit")
+	ls=dir.open_lesson("rivera")
+	var a2=int(m.row(pf.d,ls.concept).attempts)
+	dir.action("hz_b")
+	t.check(not dir.active and int(m.row(pf.d,ls.concept).attempts)==a2,"declining an optional visit does not grade")
+	dir.update()
+	t.check(not dir.has_lesson("rivera"),"declined visit waits until another day, no rehearse/reopen exploit")
+	m.now_override=at(10,10)
+	dir.update()
+	ls=dir.open_lesson("rivera")
+	t.check(ls.get("practice",false) and dir.phase=="rehearse","untaken visit returns on a later day")
+	dir.action("hz_a")
+	for i in range(ls.check.choices.size()):
+		if ls.check.choices[i].ok:good=i
+	dir.action(dir.SLOTS[good])
+	t.check(dir.memory_out.grade==3 and int(m.row(pf.d,ls.concept).cold)==1,"no-translation delayed selection is recorded as recognition, not speech")
+	dir.close()
+	m.now_override=at(20,10)
+	t.check(dir.pick().all(func(it):return it.concept!=k2),"already from-memory concept not repeatedly offered")
+	dir.update()
+	ls=dir.open_lesson("marsh")
+	dir.action("hz_a")
+	var bad=0
+	for i in range(ls.check.choices.size()):
+		if not ls.check.choices[i].ok:bad=i;break
+	var hp=pf.d.hp;var cash=pf.d.cash
+	dir.action(dir.SLOTS[bad])
+	t.check(not dir.right and dir.memory_out.grade==1 and pf.d.hp==hp and pf.d.cash==cash,"wrong return choice has specific correction, no combat or cash penalty")
+	t.check(not m.journal(pf.d).is_empty() and m.journal(pf.d)[0].line==ls.check.es,"missed changed line is saved for ordinary remediation")
+	dir.close()
+	m.now_override=at(21,10)
+	t.check(dir.pick().any(func(it):return it.item==ls.item and not it.practice),"a mistaken return line can be revisited by the existing teaching system")

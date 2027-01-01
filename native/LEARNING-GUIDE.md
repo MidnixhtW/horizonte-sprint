@@ -22,6 +22,20 @@ delayed performance. Contextual response models come from the authored game
 dialogue. Several natural replies may fit a situation. The model is one example.
 Audio availability depends on the recording or system voice for that line.
 
+## Returning to the neighborhood
+
+After Chapter 1, a greeting or introduction you answered with help can return
+through a green information marker over Doña Rosa or Andrés. The return is
+optional and appears only when the existing memory schedule is due, at least
+20 real hours after the last answer and on a different calendar day. Resting
+inside the game does not advance this clock.
+
+Try your own response before pressing A to see the choices. LT reveals English
+and marks that selection as supported even if you hide it again. A choice
+without translation is recognition in a changed situation, not verified speech.
+There is no health loss or reward for taking the visit. You can leave; that
+neighbor can offer another visit on a later day.
+
 ## What the evidence supports
 
 Spacing and retrieval are useful practice design choices. The intervals here

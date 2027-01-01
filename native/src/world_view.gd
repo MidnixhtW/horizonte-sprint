@@ -314,7 +314,7 @@ func draw_campaign_door(door:Dictionary):
 	draw_rect(r,ink,false,1.5)
 	draw_string(wall_font,r.position+Vector2(12,21),label,HORIZONTAL_ALIGNMENT_LEFT,-1,18,ink)
 
-# El Director's green "i": neighbours with a short lesson on a line you missed.
+# El Director: coral conversation badge for missed-line lessons; green i for a due return.
 var lesson_ids:={}
 func draw_actor(a: Dictionary):
 	var p=foot(a.p)
@@ -354,7 +354,7 @@ func draw_actor(a: Dictionary):
 			Badges.draw_badge(self,p-Vector2(0,height+18),13,"story")
 	if not player and lesson_ids.has(id):
 		var at=p-Vector2(-26 if game.room_id.is_empty() and not game.living.quest_giver(id).is_empty() else 0,height+16)
-		Badges.draw_badge(self,at,12,"talk")
+		Badges.draw_badge(self,at,12,"revisit" if lesson_ids[id] else "talk")
 	if player and not game.profile.d.hat.is_empty():
 		var hat=data.items.get(game.profile.d.hat,{})
 		if hat.has("illustration"):
@@ -377,7 +377,7 @@ func _draw():
 				if tuft!=null:sprite_at(tuft,p,24+float(i%4)*3,39)
 	lesson_ids.clear()
 	if game.get("director")!=null:
-		for m in game.director.markers():lesson_ids[str(m.npc_id)]=true
+		for m in game.director.markers():lesson_ids[str(m.npc_id)]=m.get("practice",false)
 	if game.room_id.is_empty():game.echoes.tracks(self)
 	var entries=[]
 	for s in scenery:

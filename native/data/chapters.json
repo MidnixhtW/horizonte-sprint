@@ -697,6 +697,116 @@
     ],
     "chase_ids": []
    },
+   "revisit": [
+    {
+     "id": "c01_r01",
+     "concept": "c01_usted_back",
+     "who": "rosa",
+     "mode": "respond",
+     "context_es": "Doña Rosa te saluda cerca del café.",
+     "context_en": "Doña Rosa greets you near the café.",
+     "es": "¡Buenas, mijo! ¿Todo bien?",
+     "en": "Hi, dear! Everything good?",
+     "ask": "¿Qué le contestas?",
+     "ask_en": "What do you answer?",
+     "choices": [
+      {
+       "es": "Todo bien, gracias. ¿Y usted?",
+       "en": "All good, thanks. And you?",
+       "ok": true,
+       "why": "Return her greeting warmly with usted.",
+       "voiced": false
+      },
+      {
+       "es": "Todo bien, gracias. ¿Y tú?",
+       "en": "All good, thanks. And you (familiar)?",
+       "ok": false,
+       "why": "Meaning fits, but in this relationship you address Doña Rosa as usted.",
+       "voiced": false
+      },
+      {
+       "es": "Chao, doña Rosa. Que esté bien.",
+       "en": "Bye, Doña Rosa. Take care.",
+       "ok": false,
+       "why": "She just greeted you. This is a goodbye.",
+       "voiced": false
+      }
+     ],
+     "voiced": false
+    },
+    {
+     "id": "c01_r02",
+     "concept": "c01_tu_hermano",
+     "who": "andres",
+     "mode": "respond",
+     "context_es": "Andrés te encuentra en el barrio.",
+     "context_en": "Andrés runs into you around the neighborhood.",
+     "es": "¡Ajá! ¿Cómo vas?",
+     "en": "Hey! How is it going?",
+     "ask": "¿Qué le contestas?",
+     "ask_en": "What do you answer?",
+     "choices": [
+      {
+       "es": "Bien, gracias. ¿Y tú?",
+       "en": "Fine, thanks. And you?",
+       "ok": true,
+       "why": "Bien answers his question, and ¿Y tú? asks it back with familiar address.",
+       "voiced": true
+      },
+      {
+       "es": "Soy de los Estados Unidos.",
+       "en": "I am from the United States.",
+       "ok": false,
+       "why": "He asked how you are doing, not where you are from.",
+       "voiced": true
+      },
+      {
+       "es": "Chao, Andrés. Nos vemos.",
+       "en": "Bye, Andrés. See you.",
+       "ok": false,
+       "why": "He just started the conversation. This is a goodbye.",
+       "voiced": false
+      }
+     ],
+     "voiced": false
+    },
+    {
+     "id": "c01_r03",
+     "concept": "c01_quien_soy",
+     "who": "rosa",
+     "mode": "respond",
+     "context_es": "Doña Rosa quiere conocerte.",
+     "context_en": "Doña Rosa wants to get to know you.",
+     "es": "¿Y tú eres el novio de Emily?",
+     "en": "And are you Emily’s boyfriend?",
+     "ask": "¿Qué le contestas?",
+     "ask_en": "What do you answer?",
+     "choices": [
+      {
+       "es": "Sí, soy el novio de Emily.",
+       "en": "Yes, I am Emily’s boyfriend.",
+       "ok": true,
+       "why": "Soy is for yourself. Eres refers to the person being asked.",
+       "voiced": false
+      },
+      {
+       "es": "Sí, es el novio de Emily.",
+       "en": "Yes, he is Emily’s boyfriend.",
+       "ok": false,
+       "why": "Es points to someone else. She asked about you.",
+       "voiced": false
+      },
+      {
+       "es": "No, soy de los Estados Unidos.",
+       "en": "No, I am from the United States.",
+       "ok": false,
+       "why": "This denies being Emily’s boyfriend and gives your origin instead.",
+       "voiced": false
+      }
+     ],
+     "voiced": false
+    }
+   ],
    "ribbon": {
     "name": "La puerta",
     "en": "You practiced greeting each relative and saying who you are."

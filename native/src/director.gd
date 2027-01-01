@@ -1,5 +1,5 @@
 extends RefCounted
-# El Director: barrio neighbours who teach the lines you missed.
+# El Director: barrio neighbours who teach missed lines and offer delayed return visits.
 # Every 2 s it picks candidate lines: chapter lines (training and boss decks) from open
 # chapters that the player has missed at least once, or whose wound is due, and that
 # were not taught today. Score: U=exp(-((R-tg)/.15)^2/2)*(1+.6*weak), cold lines first.
@@ -18,6 +18,7 @@ const GrammarCard:=preload("res://src/grammar_card.gd")
 
 const TICK:=2.0
 const MAX_OFFERS:=3
+const RETURN_GAP:=72000     # real seconds, not in-game sleep; memory must also be due
 const HOLD:=90            # a messenger keeps its line at least 90 s
 const NEAR:=14            # Manhattan tiles from the chapter door
 const RELAX_MISS:=90      # two misses in a row: relax 90 s
@@ -80,6 +81,7 @@ var picked:=-1
 var graded:=false
 var right:=false
 var english:=false
+var english_seen:=false       # sticky on a return visit, even if the player hides the gloss
 var memory_out:={}
 
 func _init(g=null):
@@ -145,6 +147,11 @@ func load_data():
 		for it in deck:
 			if valid(it) and not items.has(str(it.id)):
 				items[str(it.id)]={"item":it,"cid":str(c.id)}
+				order.append(str(it.id))
+		# Optional authored changed situations, outside training and boss decks.
+		for it in c.get("revisit",[]):
+			if valid(it) and not items.has(str(it.id)):
+				items[str(it.id)]={"item":it,"cid":str(c.id),"revisit":true}
 				order.append(str(it.id))
 
 # A teachable line: one right answer and at least two wrong ones (a 3-pick check).
@@ -260,6 +267,14 @@ func tag_table()->Dictionary:
 			table[tg]=[row[0]+fails,row[1]+tries]
 	return table
 
+# A delayed return is for a skill practiced with help but not yet shown through a
+# from-memory choice. Do not interrupt the chapter, turn it into a wound, or let
+# advancing the game day create another attempt.
+func return_due(cid:String,r:Dictionary,t:int)->bool:
+	var m=mem()
+	var answered=int(r.get("answered",0))
+	return dd().get("chapters",{}).get(cid,{}).get("boss_won",false)==true and int(r.get("assisted",0))>0 and int(r.get("cold",0))==0 and r.get("wound",{}).is_empty() and answered>0 and t-answered>=RETURN_GAP and m.local_day(answered)!=m.local_day(t) and m.due_row(r,t)
+
 # Candidates, best first. Deterministic: same save and clock give the same list.
 func pick(t:int=-1)->Array:
 	load_data()
@@ -281,7 +296,14 @@ func pick(t:int=-1)->Array:
 		if s.taught.has("c:"+key):continue
 		var r=m.row(d,key)
 		var wound=m.wound_due(r,t)
-		if int(r.get("lapses",0))<1 and not wound:continue
+		var revisit=e.get("revisit",false)==true
+		var j=journal.get(key,{})
+		# A missed return line is eligible for ordinary remediation, with its own
+		# correction. Unseen return lines never leak into the old teaching pool.
+		var missed_here=not j.is_empty() and str(j.get("line",""))==str(it.get("es",""))
+		var practice=revisit and return_due(cid,r,t)
+		if revisit and not practice and not missed_here:continue
+		if not practice and int(r.get("lapses",0))<1 and not wound:continue
 		var R=m.r_of(r,t)
 		var answered=int(r.get("answered",0))
 		var cold=answered<=0 or m.local_day(answered)!=day
@@ -291,9 +313,12 @@ func pick(t:int=-1)->Array:
 			weak=maxf(weak,(float(row[0])+1.0)/(float(row[1])+2.0))
 		var cand={"item":id,"cid":cid,"concept":key,"r":R,"u":utility(R,tg,weak),"cold":cold,"wound":wound,"weak":weak,"rank":order.find(id)}
 		# Mirror lines share a card: keep the line the player actually missed, else the first.
-		var j=journal.get(key,{})
-		cand["missed_here"]=not j.is_empty() and str(j.get("line",""))==str(it.get("es",""))
-		if best_for.has(key) and (best_for[key].missed_here or not cand.missed_here):continue
+		cand["missed_here"]=missed_here
+		cand["practice"]=practice
+		if best_for.has(key):
+			var prev=best_for[key]
+			# A due return gets its changed scene; a real mistake still takes priority.
+			if prev.missed_here or (not cand.missed_here and (prev.practice or not practice)):continue
 		best_for[key]=cand
 	var out=best_for.values()
 	# Peak (three rights in a row): the one challenge is the hardest due line, so it sorts
@@ -301,11 +326,13 @@ func pick(t:int=-1)->Array:
 	if pace_now(t)=="peak":
 		for c in out:c["due"]=c.wound or float(c.r)<m.DUE_R
 		out.sort_custom(func(a,b):
+			if a.practice!=b.practice:return not a.practice
 			if a.due!=b.due:return a.due
 			if absf(a.r-b.r)>.000001:return a.r<b.r
 			return a.rank<b.rank)
 		return out
 	out.sort_custom(func(a,b):
+		if a.practice!=b.practice:return not a.practice
 		if a.cold!=b.cold:return a.cold
 		if absf(a.u-b.u)>.000001:return a.u>b.u
 		if a.wound!=b.wound:return a.wound
@@ -340,6 +367,14 @@ func messenger(cand:Dictionary)->String:
 	var s=st()
 	var c=chapter_of.get(cand.cid,{})
 	var teacher=str(c.get("teacher",""))
+	# Return visits are conversations with the actual speaker. If that neighbour
+	# is busy, wait rather than presenting a stranger as Doña Rosa or Andrés.
+	if cand.get("practice",false):
+		teacher=str(items[cand.item].item.get("who",""))
+		var who=str(cast_of.get(teacher,""))
+		var person=npc_by_id(who)
+		if not person.is_empty() and eligible(person) and not busy(who,s):return who
+		return ""
 	if teacher in CALLERS:
 		var call="call:"+teacher
 		if not busy(call,s):return call
@@ -372,13 +407,13 @@ func update(t:int=-1):
 	for id in offers.keys():
 		var o=offers[id]
 		# A line that was taught or is no longer a candidate goes; a held messenger stays 90 s.
-		if not live.has(o.item) or s.used.has(id):offers.erase(id);continue
+		if not live.has(o.item) or s.used.has(id) or o.get("practice",false)!=live[o.item].practice:offers.erase(id);continue
 		if t-int(o.since)>=HOLD and not str(id).begins_with("call:"):
 			var c=live[o.item]
 			offers.erase(id)
 			var again=messenger(c)
 			if again.is_empty():again=id
-			offers[again]={"item":o.item,"cid":o.cid,"since":t if again!=id else int(o.since)}
+			offers[again]={"item":o.item,"cid":o.cid,"since":t if again!=id else int(o.since),"practice":c.practice}
 	var offered={}
 	for id in offers:offered[offers[id].item]=true
 	for c in cands:
@@ -386,7 +421,7 @@ func update(t:int=-1):
 		if offered.has(c.item):continue
 		var who=messenger(c)
 		if who.is_empty():continue
-		offers[who]={"item":c.item,"cid":c.cid,"since":t}
+		offers[who]={"item":c.item,"cid":c.cid,"since":t,"practice":c.practice}
 		offered[c.item]=true
 		# The one peak challenge is out: relax for 60 s.
 		if pace_now(t)=="peak":pace="relax";pace_until=t+RELAX_PEAK
@@ -405,7 +440,7 @@ func markers()->Array:
 		if str(id).begins_with("call:"):continue
 		var n=npc_by_id(str(id))
 		if n.is_empty():continue
-		out.append({"npc_id":str(id),"tile":Vector2i(int(n.x),int(n.y))})
+		out.append({"npc_id":str(id),"tile":Vector2i(int(n.x),int(n.y)),"practice":offers[id].get("practice",false)})
 	out.sort_custom(func(a,b):return a.npc_id<b.npc_id)
 	return out
 # Phone cards: señorita Rina or Tía Tachi wants to go over a line with you.
@@ -472,7 +507,7 @@ func fresh_example(it:Dictionary,cid:String)->Dictionary:
 	var best={};var score=-1
 	for id in order:
 		var e=items[id]
-		if str(e.cid)!=cid or str(id)==str(it.get("id","")):continue
+		if e.get("revisit",false) or str(e.cid)!=cid or str(id)==str(it.get("id","")):continue
 		var other=e.item
 		if str(other.get("es",""))==str(it.get("es","")):continue
 		if str(other.choices[correct_index(other)].get("es",""))==own_answer:continue
@@ -501,6 +536,10 @@ func script_for(npc_id:String,o:Dictionary)->Dictionary:
 	if e.is_empty():return {}
 	var it=e.item;var c=chapter_of.get(e.cid,{})
 	var key=card_key(it)
+	if o.get("practice",false):
+		return {"npc_id":npc_id,"teacher":str(it.who),"name":person_name(str(it.who)),"call":false,"practice":true,
+			"item":str(it.id),"chapter":str(e.cid),"concept":key,"context_es":str(it.get("context_es","")),"context_en":str(it.get("context_en","")),
+			"check":{"who":str(it.who),"es":str(it.es),"en":str(it.en),"ask":str(it.ask),"ask_en":str(it.ask_en),"choices":check_choices(it,"",today())}}
 	var j={}
 	var m=mem()
 	if m!=null:
@@ -530,6 +569,8 @@ func open_lesson(npc_id:String)->Dictionary:
 	load_data()
 	if not offers.has(npc_id):return {}
 	var o=offers[npc_id]
+	if o.get("practice",false) and not pick().any(func(c):return c.item==o.item and c.practice):
+		offers.erase(npc_id);return {}
 	var out=script_for(npc_id,o)
 	offers.erase(npc_id)
 	if out.is_empty():return {}
@@ -538,6 +579,12 @@ func open_lesson(npc_id:String)->Dictionary:
 	lesson=out;step=0;phase="steps";picked=-1;graded=false;right=false;memory_out={}
 	var p=prof()
 	english=p!=null and p.d.get("english",false)==true
+	english_seen=english
+	if out.get("practice",false):
+		phase="rehearse"
+		# Persist the one-visit-per-neighbour limit before any model can be revealed.
+		# A hard quit after opening help cannot turn the same prompt into cold credit.
+		if game!=null and game.has_method("checkpoint"):game.checkpoint()
 	active=true
 	say_step()
 	return out
@@ -549,7 +596,10 @@ func say_step():
 	if phase=="steps":
 		var s=lesson.steps[step]
 		if str(s.kind)=="example":say(str(s.es))
-	elif phase=="check":say(str(lesson.check.es))
+	elif phase in ["check","rehearse"]:say(str(lesson.check.es))
+	elif phase=="done" and lesson.get("practice",false):
+		for ch in lesson.check.choices:
+			if ch.get("ok",false):say(str(ch.es));break
 
 func answer(slot:int):
 	if phase!="check" or graded or slot<0 or slot>=lesson.check.choices.size():return
@@ -566,9 +616,11 @@ func answer(slot:int):
 				if c.get("ok",false)==true:good=c
 			detail={"line":str(lesson.check.es),"line_en":str(lesson.check.en),"picked":str(ch.get("es","")),"picked_en":str(ch.get("en","")),
 				"intended":str(good.get("es","")),"intended_en":str(good.get("en","")),"why":str(ch.get("why","")),"hook":"","who":str(lesson.check.who)}
-		# The lesson just showed the answer, so a right pick is helped (Hard), never Good:
-		# it cannot heal a wound or count toward Asegurada on its own.
-		memory_out=p.remember(str(lesson.concept),right,true,"director",p.memory.begin(p.d),lesson.check.choices.size(),detail)
+		# Ordinary lessons are supported. A return visit starts with no model or
+		# answer cards; only the later selection is graded, with sticky translation help.
+		var assisted=not lesson.get("practice",false) or english_seen
+		memory_out=p.remember(str(lesson.concept),right,assisted,"director",p.memory.begin(p.d),lesson.check.choices.size(),detail)
+		if lesson.get("practice",false) and game!=null and game.has_method("checkpoint"):game.checkpoint()
 	phase="done"
 	if game!=null and game.has_method("sound"):game.sound("ok" if right else "no")
 	if not right:
@@ -583,6 +635,12 @@ func close():
 func action(a:String):
 	if not active:return
 	match phase:
+		"rehearse":
+			match a:
+				"hz_a":phase="check"
+				"hz_lb":say_step()
+				"hz_y","hz_prev":english=not english;english_seen=english_seen or english
+				"hz_b","hz_menu":close()
 		"steps":
 			match a:
 				"hz_a","hz_right","hz_down":
@@ -597,7 +655,7 @@ func action(a:String):
 			var slot=SLOTS.find(a)
 			if slot>=0:answer(slot)
 			elif a=="hz_lb":say_step()
-			elif a in ["hz_y","hz_prev"]:english=not english
+			elif a in ["hz_y","hz_prev"]:english=not english;english_seen=english_seen or english
 			elif a=="hz_menu":close()
 		"done":
 			if a in ["hz_a","hz_b","hz_menu"]:close()
@@ -625,6 +683,8 @@ func draw(ui):
 	if not active or lesson.is_empty():return
 	ui.draw_rect(Rect2(0,0,1280,800),Color("#090d1ed8"))
 	var r=Rect2(130,60,1020,640)
+	if lesson.get("practice",false):
+		draw_return(ui,r);return
 	var sub="Videollamada desde Florida" if lesson.call else "Te enseña una frase"
 	ui.panel(r,str(lesson.name),sub+("  ·  "+("Video call" if lesson.call else "A quick lesson") if english else ""))
 	face(ui,str(lesson.teacher),Rect2(170,170,190,190))
@@ -697,3 +757,63 @@ func draw(ui):
 		ui.centered("¡Eso es!" if right else "Casi. Ya la vas a ver otra vez.",Rect2(170,606,944,30),22,GREEN if right else RED)
 		ui.centered(why,Rect2(170,638,944,26),16,MUTE)
 		ui.footer([["A","Gracias","hz_a"],["LB","Escuchar","hz_lb"]])
+
+
+# Do not advertise listening for a text-only prompt. A matching original clip
+# or an actually configured system voice may still be used for a model reply.
+func return_audio(line:String)->bool:
+	var p=prof()
+	var content=game.get("content") if game!=null else null
+	if p==null or not p.d.get("voice",true) or content==null:return false
+	var clip=content.voices.get(line)
+	if clip is Array and not clip.is_empty() and FileAccess.file_exists("res://assets/audio/"+str(clip[0])):return true
+	return p.d.get("settings",{}).get("tts",false)==true and not str(game.get("tts_voice") if game.get("tts_voice")!=null else "").is_empty()
+
+# A short in-world return conversation. The setting is visible in both languages,
+# but the prompt/answer gloss is controlled separately. The aloud attempt is private.
+func draw_return(ui,r:Rect2):
+	ui.panel(r,str(lesson.name),"Nos volvemos a encontrar  ·  A return visit")
+	face(ui,str(lesson.teacher),Rect2(165,155,185,185))
+	ui.centered(str(lesson.name),Rect2(155,344,205,28),19,GOLD)
+	var ck=lesson.check
+	ui.paragraph(str(lesson.context_es),Vector2(390,156),715,21,GOLD,2)
+	ui.paragraph(str(lesson.context_en),Vector2(390,190),715,17,MUTE,2)
+	var h=ui.paragraph("«%s»"%str(ck.es),Vector2(390,245),715,33,LIGHT,2)
+	if english or phase=="done":ui.paragraph(str(ck.en),Vector2(390,255+h),715,20,MUTE,2)
+	if phase=="rehearse":
+		ui.box(Rect2(390,405,710,176),PANEL,GOLD,14)
+		ui.txt("Tu turno  ·  Your turn",Vector2(415,425),29,GOLD)
+		ui.paragraph("Try your own reply aloud or silently. Any fitting reply is fine. Nothing you say is scored.",Vector2(415,472),660,21,LIGHT,3)
+		ui.paragraph("A shows choices. LT shows the meaning. Leave whenever you like.",Vector2(415,541),660,17,MUTE,2)
+		var keys=[["A","See choices","hz_a"],["LT","Inglés","hz_prev"],["B","Volver","hz_b"]]
+		if return_audio(str(ck.es)):keys.insert(2,["LB","Escuchar","hz_lb"])
+		ui.footer(keys)
+		return
+	for i in range(ck.choices.size()):
+		var ch=ck.choices[i]
+		var cr=Rect2(158+i*326,405,312,154)
+		var edge=GOLD;var fill=PANEL
+		if phase=="done":
+			edge=GREEN if ch.get("ok",false) else (RED if i==picked else MUTE)
+			fill=Color("#243d31") if ch.get("ok",false) else (Color("#3b1f2a") if i==picked else PANEL)
+		ui.box(cr,fill,edge,12)
+		ui.keycap(KEYS[i],"",cr.position+Vector2(14,10),SLOTS[i] if phase=="check" else "",14,0)
+		var ht=ui.paragraph(str(ch.es),cr.position+Vector2(15,40),282,21,LIGHT,2)
+		if english or phase=="done":ui.paragraph(str(ch.en),cr.position+Vector2(15,47+ht),282,16,MUTE,3)
+	if phase=="check":
+		ui.centered("Choose the reply that fits. LT reveals meanings, with no penalty.",Rect2(160,575,960,32),18,MUTE)
+		var keys=[["A B X","Responder"],["LT","Inglés","hz_prev"],["≡","Salir","hz_menu"]]
+		if return_audio(str(ck.es)):keys.insert(2,["LB","Escuchar","hz_lb"])
+		ui.footer(keys)
+	else:
+		var ch=ck.choices[picked]
+		var label="¡Eso es!  ·  Correct choice" if right else "Casi.  ·  Let's see why"
+		ui.centered(label,Rect2(160,571,960,30),24,GREEN if right else GOLD)
+		ui.paragraph(str(ch.why),Vector2(185,611),910,18,LIGHT,2)
+		var note="With translation help. Try again another day." if english_seen else "Choice recorded without translation. Speech was not assessed."
+		if not right:note="The green card is one fitting reply. You'll see the idea again."
+		ui.centered(note,Rect2(160,663,960,24),15,MUTE)
+		var keys=[["A","Gracias","hz_a"]]
+		for reply in ck.choices:
+			if reply.get("ok",false) and return_audio(str(reply.es)):keys.append(["LB","Escuchar","hz_lb"]);break
+		ui.footer(keys)

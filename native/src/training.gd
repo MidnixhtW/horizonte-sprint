@@ -100,6 +100,7 @@ var reply_pending:=false     # optional aloud attempt before any reply cards are
 var english_seen:=false     # English shown before answering: the answer is assisted
 var attempts:Dictionary={}  # item id -> answers so far (kept across a KO)
 var first:Dictionary={}     # item id -> right on its first answer
+var choice_help:Dictionary={} # item id -> help on its first correct selection this run
 var missed:Array=[]
 var right:=0
 var wrong:=0
@@ -255,7 +256,7 @@ func open(id:String,which:String="brief"):
 	chapter_id=id;opened_as=which
 	deck="train" if which in ["brief","train"] else (which if which in ["boss","elite"] else "train")
 	start_share=1.0;coins_new=[]
-	cards=[];card=0;english=false;attempts={};first={};missed=[];right=0;wrong=0
+	cards=[];card=0;english=false;attempts={};first={};choice_help={};missed=[];right=0;wrong=0
 	kos=0;crits=0;pesos=0;xp=0;rewarded={};graded={};run_tickets={};combo=0;won=false;left=false
 	recorded=false;payout={};jolt=0.0;sparks=[];stamp=0.0;fx_rng.seed=hash(id+which)
 	message="";last_memory={};items=deck_items(deck);day=today();reset_boss()
@@ -282,7 +283,7 @@ func open_items(list:Array,which:String="clinic"):
 	load_data()
 	chapter={"id":which,"name":"La Clínica","name_en":"The Clinic","building":"clinic","boss":{},"train":list}
 	chapter_id=which;opened_as=which;deck="clinic"
-	cards=[];card=0;english=false;attempts={};first={};missed=[];right=0;wrong=0
+	cards=[];card=0;english=false;attempts={};first={};choice_help={};missed=[];right=0;wrong=0
 	kos=0;crits=0;pesos=0;xp=0;rewarded={};graded={};run_tickets={};combo=0;won=false;left=false
 	recorded=false;payout={};jolt=0.0;sparks=[];stamp=0.0;fx_rng.seed=hash("clinic%d"%list.size())
 	message="";last_memory={};day=today();start_share=1.0;coins_new=[];reset_boss()
@@ -442,7 +443,8 @@ func leave():
 
 func result()->Dictionary:
 	var r={"chapter":chapter_id,"deck":deck,"stars":stars(),"right":right,"wrong":wrong,"missed_ids":missed.duplicate(),"won":won,
-		"left":left,"kos":kos,"crits":crits,"pesos":pesos,"xp":xp,"brief":opened_as=="brief","recorded":recorded}
+		"left":left,"kos":kos,"crits":crits,"pesos":pesos,"xp":xp,"brief":opened_as=="brief","recorded":recorded,
+		"choice_help":choice_summary()}
 	if deck=="clinic":r["clinic"]=true
 	if not coins_new.is_empty():r["coins"]=coins_new.duplicate()
 	if deck in ["boss","elite"]:
@@ -616,6 +618,7 @@ func answer(slot:int):
 			last_memory=game.profile.remember(str(it.get("concept",id)),ok,assisted,"clinic" if deck=="clinic" else "chapter",ticket,it.choices.size(),detail)
 	queue.pop_front()
 	if ok:
+		if not choice_help.has(id):choice_help[id]=assisted
 		right+=1;combo+=1
 		# Paid on the first right answer to the line, retry or not: a miss never costs its pay.
 		if not rewarded.has(id):
@@ -1361,6 +1364,14 @@ func draw_stamp(ui,center:Vector2):
 	ui.draw_colored_polygon(PackedVector2Array([p,p+Vector2(w,0),p+Vector2(w,h),p+Vector2(w*.5,h*.78),p+Vector2(0,h)]),Color(GOLD,a))
 	ui.draw_polyline(PackedVector2Array([p,p+Vector2(w,0),p+Vector2(w,h),p+Vector2(w*.5,h*.78),p+Vector2(0,h),p]),Color(Color("#b79455"),a),2.0,true)
 
+# This reports the first correct choice for each line, not a speech or recall score.
+# A repeated right after a KO cannot replace the original assisted answer.
+func choice_summary()->Dictionary:
+	var helped=0
+	for id in choice_help:
+		if choice_help[id]:helped+=1
+	return {"help":helped,"no_help":choice_help.size()-helped}
+
 func draw_end(ui):
 	var r=Rect2(230,100,820,600)
 	ui.panel(r,"¡Lo lograste!" if deck!="train" else "¡Entrenamiento completo!",str(chapter.get("name","")))
@@ -1385,11 +1396,18 @@ func draw_end(ui):
 	if not coins_new.is_empty():
 		ui.txt("Moneda de reto: %s  ·  +%d pesos  ·  A coin for this chapter"%[str(chapter.get("name","")),20*coins_new.size()],Vector2(r.position.x+40,y),18,GREEN)
 		y+=30;cap=3
+	var choices=choice_summary()
+	ui.txt("Respuestas correctas: %d con ayuda · %d sin ayuda"%[choices.help,choices.no_help],Vector2(r.position.x+40,y),19,GREEN)
+	ui.txt("Correct choices: %d with help · %d without English or retries"%[choices.help,choices.no_help],Vector2(r.position.x+40,y+24),16,MUTE)
+	y+=50;cap-=1
 	if missed.is_empty():
-		ui.txt("Ninguna línea para repasar. ¡Bien hecho!",Vector2(r.position.x+40,y),20,GREEN)
-		ui.txt("Nothing to review. Well done!",Vector2(r.position.x+40,y+26),16,MUTE)
+		ui.txt("Ningún error. Repasa otro día; hablar no se califica.",Vector2(r.position.x+40,y),18,GOLD)
+		ui.txt("No missed lines. Practice again later; speech is not assessed.",Vector2(r.position.x+40,y+24),15,MUTE)
+		if chapter_id=="c01" and deck in ["train","boss"] and choices.help>0:
+			ui.txt("Otro día: busca una i verde sobre los vecinos.",Vector2(r.position.x+40,y+55),17,GREEN)
+			ui.txt("On later days, look for green i markers to reuse greetings.",Vector2(r.position.x+40,y+78),15,MUTE)
 	else:
-		ui.txt("Para repasar  ·  To review",Vector2(r.position.x+40,y),20,GOLD)
+		ui.txt("Errores para repasar  ·  Missed lines",Vector2(r.position.x+40,y),18,GOLD)
 		var shown=0
 		for it in items:
 			if shown>=cap or not missed.has(str(it.id)):continue

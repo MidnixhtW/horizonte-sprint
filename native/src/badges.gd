@@ -3,6 +3,7 @@ extends RefCounted
 const SUN = Color("#ffd35c")
 const TIDE = Color("#36dfc5")
 const CORAL = Color("#ff765f")
+const RETURN_GREEN = Color("#a8eab0")
 const INK = Color("#122b2a")
 
 static func shape(c:Vector2, r:float, points:Array)->PackedVector2Array:
@@ -12,12 +13,16 @@ static func shape(c:Vector2, r:float, points:Array)->PackedVector2Array:
 
 # Draw at the point of use so the same symbols read on the map and in the HUD.
 static func draw_badge(canvas:CanvasItem,c:Vector2,r:float,kind:String):
-	var col=TIDE if kind in ["dash","map","route","expedition"] else CORAL if kind in ["talk","care","family"] else SUN
+	var col=RETURN_GREEN if kind=="revisit" else TIDE if kind in ["dash","map","route","expedition"] else CORAL if kind in ["talk","care","family"] else SUN
 	var rim=shape(c,r,[Vector2(-.85,-.5),Vector2(0,-1),Vector2(.85,-.5),Vector2(.85,.5),Vector2(0,1),Vector2(-.85,.5)])
 	canvas.draw_colored_polygon(rim,INK)
 	rim.append(rim[0])
 	canvas.draw_polyline(rim,col,2,true)
-	if kind in ["map","route","expedition"]:
+	if kind=="revisit":
+		# The delayed practice marker must match the first-chapter end card's green i.
+		canvas.draw_circle(c-Vector2(0,r*.42),r*.12,col)
+		canvas.draw_line(c-Vector2(0,r*.12),c+Vector2(0,r*.48),col,2.7,true)
+	elif kind in ["map","route","expedition"]:
 		canvas.draw_circle(c,r*.49,INK)
 		canvas.draw_arc(c,r*.49,0,TAU,24,col,2,true)
 		canvas.draw_colored_polygon(shape(c,r,[Vector2(.27,-.54),Vector2(-.37,.29),Vector2(-.05,.12),Vector2(.11,.39)]),col)
