@@ -1,38 +1,24 @@
 extends RefCounted
 # Chapter brief and training fight, one building at a time (data/chapters.json).
 # Brief: scene lines, rule cards, three examples heard before they are shown, a trap.
-# Fight: the speaker says a line, the player answers with A/B/X/Y. A right answer
-# lunges and lowers the foe's Respeto, with an optional 1.1 s strike bar that is only
-# a bonus; its timing sets the stars, which measure rhythm, not accuracy. A miss shows
-# the right line and why the pick means something else, then the line comes back
-# after one other prompt. PV is tension inside the fight only:
-# a KO restarts the fight at full PV and keeps everything earned. Every graded answer
-# goes through profile.remember() exactly once per ticket. No timers on answers.
-# Boss and elite fights add a fight layer on top (never a timer): the boss shows its next
-# move as an intent (src/boss_intent.gd), a «¡Contra!» window opens while the line plays and
-# a right, unaided answer inside it is a Counter (more Respeto, heavier hit, "Golpes
-# seguidos"). Three Counters fill a shield that blocks the PV of the next miss. Waiting past
-# the window is always fine: the answer still lands as a normal hit. A third of the lines in,
-# the boss gets serious and its chapter's hardest lines come first; from then on a voiced
-# line is listen-first: its transcript stays hidden until LB or the answer, with no English,
-# and its Counter must be heard (answered before LB). Two thirds in, Respeto can break: a strong
-# run ends the boss early and the unasked lines are spared (paid, never graded).
-# The speaker's own portrait fills the big slot (chapters.json boss.art); with none, the
-# guardian does.
-# Training fights get a light version of the same layer (has_layer): the intent line, a
-# longer and gentler counter window with a smaller bonus, Golpes seguidos and the Escudo,
-# but no second phase and no rhythm-star bonus for a Counter. The Clinic has none of it.
-# The counter window starts counting only after a recorded line has finished playing.
+# A correct reply opens an optional, player-started timing strike. Questions
+# and their corrections wait indefinitely; translation/replay/retries affect
+# learning evidence only. A well-timed strike counters and charges the shield,
+# regardless of help. B takes a normal hit without timing. A miss gives a
+# specific correction and repeats after another prompt. Each reply grades once.
+# Bosses telegraph intent and change phase; a voiced line in phase two starts
+# hidden until replay or answer. Near the end practiced lines can be spared
+# without grading; new concepts and pending corrections cannot be skipped.
+# Training uses a wider target and smaller counter bonus than bosses; the
+# elite has a tighter target. The Clinic has no counter or shield.
 signal finished(result)
 
 const BossIntent=preload("res://src/boss_intent.gd")
-# Counter window: opens with the boss line, longer for longer lines. Only a bonus.
-const COUNTER_MIN:=3.0
-const COUNTER_MAX:=6.5
+# A visible target on the optional, player-started timing bar. Training is
+# more forgiving, elite less so. Neither language speed nor aid affects this.
 const COUNTER_BONUS:=5.0
-# Training: a longer window and a smaller bonus (lower stakes than a boss).
-const TRAIN_WINDOW_SCALE:=1.5
 const TRAIN_COUNTER_BONUS:=2.5
+const COUNTER_RADIUS:={"train":.18,"boss":.12,"elite":.09}
 # Serious phase: a voiced line is heard before it is read.
 const LISTEN_FIRST_ES:="Escucha primero. LB muestra la frase."
 const LISTEN_FIRST_EN:="Listen first: LB shows the line. No English here."
@@ -118,6 +104,7 @@ var xp:=0
 var rewarded:Dictionary={}
 var strike_t:=0.0
 var strike_done:=true
+var strike_started:=false
 var strike_grade:=""
 var strike_mult:=1.0
 var lunge:=0.0
@@ -148,8 +135,6 @@ var offer_share:=1.0
 var coins_new:Array=[]
 # Boss fight layer (boss and elite decks only).
 var intent:Dictionary={}      # the move on screen (for the line being asked)
-var counter_t:=0.0            # time since the line was shown
-var counter_win:=0.0          # the bonus window for this line
 var countered:=false          # this right answer was a Counter
 var counters:=0
 var serious:=false            # second phase: after a third of the boss's lines
@@ -162,7 +147,7 @@ var finale_t:=0.0
 var lunge_len:=.26
 var listen_first:=false       # serious phase, voiced line: heard before it is read
 var line_shown:=true          # the transcript is on screen (LB or the answer shows it)
-var peeked:=false             # listen-first line read through LB before answering (no heard Counter)
+var peeked:=false             # listen-first line read through LB before answering
 var asked:Dictionary={}       # item id -> answered in this run (reset on a KO restart)
 var cleared:Dictionary={}     # item id -> answered right in this run
 var spared:Array=[]           # boss lines left unasked when Respeto broke early
@@ -296,7 +281,7 @@ func open_items(list:Array,which:String="clinic"):
 	if active:start_fight()
 
 func reset_boss():
-	intent={};counter_t=0.0;counter_win=0.0;countered=false;counters=0;serious=false
+	intent={};countered=false;counters=0;serious=false
 	banner_t=0.0;slowmo=0.0;finale_t=0.0;lunge_len=.26;shield=0;shielded=false;beats=[]
 	listen_first=false;line_shown=true;peeked=false;asked={};cleared={};spared=[]
 
@@ -306,24 +291,17 @@ func is_boss()->bool:
 func has_layer()->bool:
 	return deck in ["train","boss","elite"]
 
-# The bonus window grows with the line: a long line needs more time to hear and read.
-# Training gets a longer, gentler window.
-func counter_window_for(it:Dictionary)->float:
-	var w=clampf(2.5+str(it.get("es","")).length()*.045,COUNTER_MIN,COUNTER_MAX)
-	return w*TRAIN_WINDOW_SCALE if deck=="train" else w
 func counter_bonus()->float:
 	return COUNTER_BONUS if is_boss() else TRAIN_COUNTER_BONUS
-# The «¡Contra!» prompt is up: line on screen, inside the window, no English seen, first try.
-# A listen-first line is a heard Counter: reading it through LB is always fine, but the bonus
-# goes to an answer given before LB.
-func counter_open()->bool:
-	return has_layer() and phase=="ask" and counter_t<counter_win and not reply_pending and not english_seen and not peeked and not missed.has(str(item().get("id","")))
-# A recorded line is still playing through the game's voice player (game.voice). The counter
-# window waits for it to finish, so hearing the whole line never costs the bonus.
-func voice_busy()->bool:
-	if game==null or not game is Object or not voiced(item()):return false
-	var v=game.get("voice")
-	return v!=null and v is Object and v.get("playing")==true
+
+func counter_radius()->float:
+	return float(COUNTER_RADIUS.get(deck,0.0))
+
+# The optional combat action opens only once a correct reply has been graded.
+# Neither the time spent on the reply nor language assistance changes this.
+func strike_available()->bool:
+	return phase=="right" and not strike_done
+
 # Serious phase, voiced line, not yet revealed: the transcript is hidden.
 func line_hidden()->bool:
 	return listen_first and not line_shown and phase=="ask"
@@ -556,7 +534,7 @@ func present():
 	current=int(queue[0])
 	var it=item()
 	order=shuffle_for(it,int(attempts.get(str(it.id),0)))
-	picked=-1;message="";strike_done=true;strike_grade="";hitstop=0.0;shielded=false
+	picked=-1;message="";strike_done=true;strike_started=false;strike_grade="";hitstop=0.0;shielded=false
 	# A retry in training shows the English line again; the boss and elite never do.
 	safe_rehearsal=false
 	var first_contact=false
@@ -572,9 +550,8 @@ func present():
 	# and opens only after at least two successful guided responses this run.
 	reply_pending=first_contact and right>=2 and it.get("rehearse",false)==true
 	phase="ask"
-	# Fight turn: the intent is up and the counter window opens with the line.
-	countered=false;counter_t=0.0
-	counter_win=counter_window_for(it) if has_layer() else 0.0
+	# Fight turn: show intent and wait for the reply, without a combat timer.
+	countered=false
 	intent=BossIntent.for_item(it,serious,missed.has(str(it.id)),authored_intents()) if has_layer() else {}
 	# Serious phase: a recorded line is heard first; LB or the answer shows its text. Only when
 	# it can really be heard (voices on, recording on disk); otherwise the text shows as usual.
@@ -608,8 +585,8 @@ func answer(slot:int):
 	var ticket=str(run_tickets[key])
 	attempts[id]=n+1
 	var assisted=english_seen or missed.has(id)
-	# A Counter: right, unaided, inside the window. Missing the window only loses the bonus.
-	countered=ok and counter_open()
+	# Combat timing is a separate, optional action after the reply is graded.
+	countered=false
 	line_shown=true;asked[id]=true
 	if ok:cleared[id]=true
 	if not first.has(id):first[id]=ok
@@ -635,12 +612,9 @@ func answer(slot:int):
 			else:
 				pesos+=4 if deck!="train" else 2
 				xp+=8 if deck!="train" else 4
-		phase="right";strike_t=0.0;strike_done=false;strike_mult=1.0;strike_grade=""
-		lunge_len=.38 if countered else .26
-		lunge=lunge_len
-		burst(8+mini(combo,8)+(10 if countered else 0))
-		if countered:
-			counters+=1;shield=mini(SHIELD_AT,shield+1)
+		phase="right";strike_t=0.0;strike_done=false;strike_started=false;strike_mult=1.0;strike_grade=""
+		lunge_len=.26;lunge=lunge_len
+		burst(8+mini(combo,8))
 		sfx("ok")
 	else:
 		wrong+=1;combo=0
@@ -667,7 +641,12 @@ func answer(slot:int):
 	if dr!=null and dr.has_method("observe"):dr.observe(ok)
 
 func strike():
+	if not strike_available() or not strike_started:return
 	var off=absf(strike_t-STRIKE_CENTER)
+	# A counter is earned by the physical hit, never by answering faster.
+	if has_layer() and off<=counter_radius():
+		countered=true;counters+=1;shield=mini(SHIELD_AT,shield+1)
+		lunge_len=.38;lunge=lunge_len;burst(10)
 	if off<=.06:
 		strike_grade="crit";resolve(2.0);crits+=1;sfx("crit")
 	elif off<=.12:
@@ -679,7 +658,7 @@ func strike():
 
 func resolve(mult:float):
 	if strike_done:return
-	strike_done=true;strike_mult=mult
+	strike_done=true;strike_started=false;strike_mult=mult
 	# Respeto keeps one point per line still to ask, except in a boss once two thirds are
 	# answered: then only the lines that cannot be spared hold it up, and a strong run breaks it.
 	var left_ids={}
@@ -769,17 +748,22 @@ func fight_action(a:String):
 			if slot>=0:answer(slot)
 			elif a=="hz_prev":toggle_english()
 			elif a=="hz_lb":
-				# LB replays the line; in a listen-first turn it also shows the text. Reading is not
-				# help (the answer is graded unaided), but the heard Counter needs an answer before LB.
+				# LB replays the line; in a listen-first turn it also shows the text.
+				# Transcript access never changes the combat timing opportunity.
 				if listen_first and not line_shown:peeked=true
 				line_shown=true;say(str(item().get("es","")))
 			elif a=="hz_menu":leave()
 		"right":
 			if a=="hz_a":
-				if not strike_done and strike_t<STRIKE_WINDOW:strike()
-				else:
-					resolve(1.0);present()
-			elif a in ["hz_b","hz_x","hz_y","hz_right","hz_next"] and strike_done:present()
+				if strike_done:present()
+				elif not strike_started:
+					# Explicit ready press after feedback. No countdown while reading it.
+					strike_started=true;strike_t=0.0
+				else:strike()
+			elif a=="hz_b":
+				if strike_done:present()
+				else:resolve(1.0)
+			elif a in ["hz_x","hz_y","hz_right","hz_next"] and strike_done:present()
 			elif a=="hz_lb":say(str(item().choices[picked].get("es","")) if picked>=0 else "")
 			elif a=="hz_menu":resolve(1.0);leave()
 		"wrong":
@@ -822,9 +806,6 @@ func tick(dt:float):
 		hitstop-=held;dt-=held
 		if dt<=0:return
 	banner_t=maxf(0,banner_t-dt)
-	# The «¡Contra!» window only counts time; it never ends the turn. It starts once a
-	# recorded line has finished playing (game.voice), so the whole line is heard first.
-	if phase=="ask" and has_layer() and not voice_busy():counter_t+=dt
 	if phase=="end" and finale_t<FINALE_TIME:finale_t=minf(FINALE_TIME,finale_t+dt)
 	# Final blow: the scene moves in slow motion for a moment (real time runs the slow-mo itself).
 	if slowmo>0:
@@ -834,7 +815,7 @@ func tick(dt:float):
 	for s in sparks:
 		s.p+=s.v*dt;s.v.y+=520.0*dt;s.life-=dt
 	sparks=sparks.filter(func(s):return s.life>0)
-	if phase=="right" and not strike_done:
+	if strike_available() and strike_started:
 		strike_t+=dt
 		if strike_t>=STRIKE_WINDOW:
 			strike_grade="";resolve(1.0)
@@ -1086,7 +1067,11 @@ func draw_fight(ui):
 		items_f.append(["≡","Salir","hz_menu"])
 		ui.footer(items_f)
 	elif phase=="right":
-		ui.footer([["A","¡Golpe!" if not strike_done else "Seguir","hz_a"],["LB","Escuchar","hz_lb"]])
+		if strike_done:
+			ui.footer([["A","Seguir","hz_a"],["LB","Escuchar","hz_lb"]])
+		else:
+			ui.footer([["A","Golpear · Strike" if strike_started else "Preparar · Ready","hz_a"],
+				["B","Golpe normal · Normal hit","hz_b"],["LB","Escuchar","hz_lb"]])
 	else:
 		ui.footer([["A","Seguir","hz_a"],["LB","Escuchar otra vez","hz_lb"]])
 
@@ -1174,35 +1159,13 @@ func draw_intent_icon(ui,icon:String,c:Vector2,rad:float,col:Color):
 		_:
 			ui.draw_circle(c-Vector2(rad*.32,0),2.5,col);ui.draw_circle(c,2.5,col);ui.draw_circle(c+Vector2(rad*.32,0),2.5,col)
 
-# The «¡Contra!» prompt while the window is open; afterwards a calm "no rush" line.
+# Combat preview, without a language timer or aid penalty.
 func draw_counter(ui):
 	var r=Rect2(350,412,580,112)
-	if counter_open():
-		# The bar stays full while the recorded line plays; the window starts after it.
-		var k=1.0-clampf(counter_t/maxf(.01,counter_win),0,1)
-		var pulse=1.0 if reduced() else .75+.25*sin(counter_t*9.0)
-		ui.box(r,DEEP,Color(GOLD,pulse),12)
-		ui.heading("¡Contra!",r.position+Vector2(20,12),36,GOLD)
-		if line_hidden():
-			# A heard Counter: answer from the ear, before LB shows the line.
-			ui.paragraph("De oído: responde antes de LB y pega más fuerte.",r.position+Vector2(200,16),360,18,LIGHT,2)
-			ui.paragraph("Heard counter: answer before LB. Reading is fine too.",r.position+Vector2(200,62),360,14,MUTE,2)
-		else:
-			ui.paragraph("Responde ya y el golpe pega más fuerte.",r.position+Vector2(200,16),360,18,LIGHT,2)
-			ui.paragraph("Counter: answer now for a heavier hit. Waiting is fine too.",r.position+Vector2(200,62),360,14,MUTE,2)
-		var bar=Rect2(r.position.x+20,r.end.y-22,160,10)
-		ui.box(bar,Color("#0b1220"),Color("#3a4558"),4)
-		ui.draw_rect(Rect2(bar.position+Vector2(2,2),Vector2((bar.size.x-4)*k,bar.size.y-4)),GOLD)
-	else:
-		ui.box(r,Color(DEEP,.7),Color("#3a4558"),12)
-		var helped=english_seen or missed.has(str(item().get("id","")))
-		var es="Con ayuda no hay contra, pero el golpe cuenta igual." if helped else "Sin prisa: responde cuando quieras. El golpe cuenta igual."
-		var en="With help there is no counter; the hit still lands." if helped else "No rush: answer whenever you like. It still lands."
-		if peeked and not helped:
-			es="Leíste la frase: sin contra de oído. El golpe cuenta igual."
-			en="You read the line: no heard counter. The hit still lands."
-		ui.paragraph(es,r.position+Vector2(20,24),540,18,LIGHT,2)
-		ui.paragraph(en,r.position+Vector2(20,70),540,14,MUTE,1)
+	ui.box(r,DEEP,Color("#3a4558"),12)
+	ui.paragraph("Responde sin prisa. La ayuda no cambia el golpe.",r.position+Vector2(20,16),540,18,LIGHT,2)
+	ui.paragraph("Take your time. Help never weakens your hit.",r.position+Vector2(20,43),540,15,MUTE,1)
+	ui.paragraph("Después: apunta al oro.  ·  Then time your strike on gold.",r.position+Vector2(20,75),540,16,GOLD,1)
 
 # A third of the lines in: the boss gets serious. The cue sits on the chapter crest, never over
 # the line or the answers.
@@ -1255,15 +1218,18 @@ func draw_feedback(ui,it:Dictionary):
 		if hook_fits(it,good):
 			var hook_r="Truco: "+str(it.get("hook",""));var room_r=3 if hw<=24 else 2
 			ui.paragraph(hook_r,r.position+Vector2(18,maxf(66,hw+22)),544,fit_lines(ui,hook_r,544,15,room_r),MUTE,room_r)
-		var bar=Rect2(r.position.x+18,r.end.y-34,420,18)
+		var bar=Rect2(r.position.x+18,r.end.y-34,350,18)
 		ui.box(bar,Color("#0b1220"),Color("#3a4558"),6)
 		var zone=STRIKE_CENTER/STRIKE_WINDOW
 		ui.draw_rect(Rect2(bar.position.x+bar.size.x*(zone-.3/STRIKE_WINDOW),bar.position.y+3,bar.size.x*.6/STRIKE_WINDOW,bar.size.y-6),Color("#456650"))
-		ui.draw_rect(Rect2(bar.position.x+bar.size.x*(zone-.06/STRIKE_WINDOW),bar.position.y+2,bar.size.x*.12/STRIKE_WINDOW,bar.size.y-4),GOLD)
+		var radius=counter_radius() if has_layer() else .06
+		ui.draw_rect(Rect2(bar.position.x+bar.size.x*(zone-radius/STRIKE_WINDOW),bar.position.y+2,bar.size.x*2.0*radius/STRIKE_WINDOW,bar.size.y-4),GOLD)
 		var f=clampf(strike_t/STRIKE_WINDOW,0,1)
 		ui.draw_rect(Rect2(bar.position.x+bar.size.x*f-2,bar.position.y-4,4,bar.size.y+8),LIGHT)
-		var label={"crit":"¡Crítico! ×2","great":"¡Muy bien! ×1.5","hit":"Golpe ×1.1","glance":"Rozón ×0.8"}.get(strike_grade,"A: golpe extra" if not strike_done else "Golpe")
-		ui.txt(label,Vector2(bar.end.x+14,bar.position.y-4),17,GOLD)
+		var label={"crit":"Crítico ×2","great":"Golpe ×1.5","hit":"Golpe ×1.1","glance":"Rozón ×0.8"}.get(strike_grade,"Golpe normal")
+		if not strike_done:label="A: Listo · Ready" if not strike_started else "A: ¡Golpe!"
+		elif countered:label="¡Contra! + escudo"
+		ui.txt(label,Vector2(bar.end.x+12,bar.position.y-4),fit_size(ui,label,17,178,14),GOLD)
 	else:
 		ui.box(r,DEEP,RED,12)
 		var ch=it.choices[picked] if picked>=0 else good

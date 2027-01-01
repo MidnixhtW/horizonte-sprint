@@ -53,16 +53,18 @@ func slot_for(tr,want_ok:bool)->int:
 	return -1
 func pick(tr,want_ok:bool):
 	tr.action(tr.SLOTS[slot_for(tr,want_ok)])
-# Right answer, strike ignored, then on to the next prompt.
+# Right answer, ordinary hit, then on to the next prompt.
 func right_and_next(tr):
-	pick(tr,true);tr.tick(1.2);tr.action("hz_a")
+	pick(tr,true);tr.action("hz_b");tr.action("hz_a")
 func crit_and_next(tr):
-	pick(tr,true);tr.tick(tr.STRIKE_CENTER);tr.action("hz_a");tr.action("hz_a")
+	pick(tr,true);timed(tr);tr.action("hz_a")
 func wrong_and_next(tr):
 	pick(tr,false);tr.action("hz_a")
-# Wait out the counter window (never required: the turn stays open).
+# Time spent before answering or reading feedback is deliberately irrelevant.
 func late(tr):
-	tr.tick(tr.counter_win+.1)
+	tr.tick(120.0)
+func timed(tr,offset:=0.0):
+	tr.action("hz_a");tr.tick(tr.STRIKE_CENTER+offset);tr.action("hz_a")
 func row(g,concept:String)->Dictionary:
 	var m=g.profile.memory
 	return m.row(g.profile.d,m.card_id(concept))
@@ -74,43 +76,35 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t);guided_combat(t)
 
-# Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
-# Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
+# A correct answer opens a separate action phase. Training uses the widest
+# target and a smaller damage bonus; retries/English never change its radius.
 func train_layer(t):
 	var g=stub(t);var d=g.profile.d
 	var tr=Training.new(g);tr.open("c01","train")
-	var it=tr.item()
-	var plain=clampf(2.5+str(it.es).length()*.045,tr.COUNTER_MIN,tr.COUNTER_MAX)
-	t.check(tr.has_layer() and not tr.is_boss() and tr.counter_open(),"a training turn opens a «¡Contra!» window")
-	t.check(is_equal_approx(tr.counter_win,plain*tr.TRAIN_WINDOW_SCALE) and tr.counter_win>plain,"the training window is longer than a boss's")
-	t.check(tr.TRAIN_COUNTER_BONUS<tr.COUNTER_BONUS,"the training bonus is smaller than a boss's")
+	t.check(tr.has_layer() and not tr.is_boss() and not tr.strike_available(),"training waits for a reply before timing")
+	t.check(tr.counter_radius()>float(tr.COUNTER_RADIUS.boss) and tr.TRAIN_COUNTER_BONUS<tr.COUNTER_BONUS,"training has a wider counter target and smaller bonus")
 	var cash=int(d.cash);var clock=int(d.memory.clock)
+	tr.action("hz_prev")
 	pick(tr,true)
-	t.check(tr.countered and tr.counters==1 and tr.shield==1 and int(d.memory.clock)==clock+1,"a quick right answer in training is a Counter, graded once")
-	tr.tick(1.2)
-	t.check(is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT-tr.TRAIN_COUNTER_BONUS),"a training Counter takes the smaller bonus")
-	t.check(is_equal_approx(float(tr.beats[-1]),float(tr.BEAT_SCORE[""])),"a training Counter does not raise the rhythm stars")
-	t.check(int(d.cash)==cash and tr.pesos==2,"a training Counter pays nothing extra")
-	tr.action("hz_a")
-	t.check(not tr.next_intent().is_empty() or tr.queue.is_empty(),"training shows the next move after a hit")
-	right_and_next(tr)
-	t.check(tr.combo==2,"Golpes seguidos counts in training")
-	right_and_next(tr)
-	t.check(tr.shield==tr.SHIELD_AT,"three training Counters fill the Escudo")
+	t.check(tr.strike_available() and not tr.strike_started and tr.counters==0 and int(d.memory.clock)==clock+1,"a supported reply grades once and prepares a strike")
+	tr.tick(120.0);t.check(tr.strike_t==0.0 and not tr.strike_done and tr.respect==tr.respect_max,"feedback waits until the player is ready")
+	timed(tr,.15)
+	t.check(tr.countered and tr.counters==1 and tr.shield==1,"the wider gold target gives a supported counter")
+	t.check(is_equal_approx(tr.respect,tr.respect_max-1.1*tr.BASE_HIT-tr.TRAIN_COUNTER_BONUS),"training counter uses timed hit and smaller bonus")
+	t.check(is_equal_approx(float(tr.beats[-1]),float(tr.BEAT_SCORE.hit)),"training counter keeps the actual rhythm score")
+	t.check(int(d.cash)==cash and tr.pesos==2 and int(d.memory.clock)==clock+1,"the counter pays and grades nothing extra")
+	tr.action("hz_a");crit_and_next(tr);crit_and_next(tr)
+	t.check(tr.combo==3 and tr.shield==tr.SHIELD_AT,"three timed counters fill the shield")
 	var pv=tr.pv;var sid=str(tr.item().id);var c2=int(d.memory.clock)
 	pick(tr,false)
-	t.check(tr.pv==pv and tr.shielded and tr.shield==0 and tr.missed.has(sid) and int(d.memory.clock)==c2+1,"the training Escudo blocks the PV; the miss is still graded")
+	t.check(tr.pv==pv and tr.shielded and tr.shield==0 and tr.missed.has(sid) and int(d.memory.clock)==c2+1,"shield blocks PV while the miss is still graded")
 	tr.action("hz_a");right_and_next(tr)
-	t.check(tr.english and not tr.counter_open(),"a training retry shows English, so it has no Counter")
-	t.check(tr.intent.get("serious",false)==false and not tr.serious,"training never changes phase")
-	# Waiting is always fine in training too.
-	var w=Training.new(stub(t));w.open("c02","train")
-	for i in range(30):w.tick(1.0)
-	t.check(w.phase=="ask" and not w.counter_open(),"past the window the training turn is still yours")
-	pick(w,true)
-	t.check(not w.countered and w.phase=="right","a late training answer is a normal hit")
+	t.check(tr.english,"training retry shows meanings")
+	pick(tr,true);timed(tr)
+	t.check(tr.countered and tr.shield==1,"a supported retry earns the same counter")
+	t.check(not tr.serious,"training never changes phase")
 
 # Serious phase: voiced lines are listen-first (text behind LB or the answer, no English).
 func listen_first(t):
@@ -126,14 +120,15 @@ func listen_first(t):
 	var lid=str(tr.item().id)
 	tr.action("hz_lb")
 	t.check(not tr.line_hidden() and g.spoken.size()==heard+1,"LB replays the line and shows its text")
-	t.check(not tr.counter_open() and tr.peeked,"a heard Counter: after LB the bonus window closes")
+	t.check(tr.peeked and not tr.strike_available(),"LB reveals the transcript without opening a timing action")
 	pick(tr,true)
-	t.check(not tr.countered and not tr.english_seen and not tr.missed.has(lid) and tr.phase=="right","reading through LB is not help: the answer is unaided, a normal hit")
-	# Answered before LB: a heard Counter.
+	t.check(tr.strike_available() and not tr.english_seen and not tr.missed.has(lid),"reading through LB keeps the same strike opportunity")
+	timed(tr);t.check(tr.countered,"revealed transcript permits a timed counter")
+	# Answered before LB: same physical timing, no speech claim.
 	var hc=Training.new(stub(t));hc.open("c11","boss");hc.action("hz_a");hc.serious=true;hc.present()
-	t.check(hc.line_hidden() and hc.counter_open(),"a hidden line keeps the Counter open")
+	t.check(hc.line_hidden() and not hc.strike_available(),"a hidden line waits for an answer")
 	pick(hc,true)
-	t.check(hc.countered and hc.line_shown,"answered from the ear: a heard Counter, and the line shows")
+	timed(hc);t.check(hc.countered and hc.line_shown and hc.shield==tr.shield and is_equal_approx(hc.respect,tr.respect),"same timing with or without transcript has identical combat effect")
 	# Voices off: nothing to hear, so the line is not hidden.
 	var mute=Training.new(stub(t));mute.game.profile.d["voice"]=false;mute.open("c11","boss");mute.action("hz_a");mute.serious=true;mute.present()
 	t.check(mute.voiced(mute.item()) and not mute.hearable(mute.item()) and not mute.listen_first and not mute.line_hidden(),"voices off: a serious line keeps its text")
@@ -171,36 +166,19 @@ func listen_first(t):
 	for i in range(60):n.tick(1.0)
 	t.check(n.phase=="ask" and n.line_hidden() and str(n.item().id)==id and int(n.game.profile.d.memory.clock)==clock,"a listen-first line waits for you")
 
-# The counter window starts after the recorded line finishes (game.voice.playing).
+# Recorded prompts and feedback can be replayed without any running timer.
 func voice_wait(t):
 	var g=VoiceStub.new()
 	var base=stub(t);g.content=base.content;g.profile=base.profile
 	var tr=Training.new(g);tr.open("c01","boss");tr.action("hz_a")
-	t.check(tr.voiced(tr.item()) and tr.voice_busy(),"a recorded boss line is playing")
-	tr.tick(30.0)
-	t.check(tr.counter_t==0.0 and tr.counter_open(),"the window waits while the line plays")
-	g.voice.playing=false
-	tr.tick(1.0)
-	t.check(is_equal_approx(tr.counter_t,1.0) and not tr.voice_busy(),"then it starts counting")
-	tr.tick(tr.counter_win)
-	t.check(not tr.counter_open() and tr.phase=="ask","and closes as before, with the turn still open")
-	# An unvoiced line never waits on the player.
-	var u=Training.new(g);u.open("c01","boss");u.action("hz_a")
-	var k=-1
-	for q in range(u.items.size()):
-		if not u.voiced(u.items[q]):k=q;break
-	if k>=0:
-		g.voice.playing=true
-		u.queue.erase(k);u.queue.push_front(k);u.present();u.tick(1.0)
-		t.check(not u.voice_busy() and is_equal_approx(u.counter_t,1.0),"an unvoiced line counts at once")
-	# Training waits the same way.
-	g.voice.playing=true
-	var tn=Training.new(g);tn.open("c01","train")
-	if tn.voiced(tn.item()):
-		tn.tick(20.0);t.check(tn.counter_t==0.0 and tn.counter_open(),"training waits for the recorded line too")
-	# No voice player (tests, headless): the window counts at once.
-	var plain=Training.new(stub(t));plain.open("c01","boss");plain.action("hz_a");plain.tick(1.0)
-	t.check(not plain.voice_busy() and is_equal_approx(plain.counter_t,1.0),"no voice player: the window counts at once")
+	t.check(tr.voiced(tr.item()),"the prompt has an original recording")
+	tr.tick(60.0);tr.action("hz_lb")
+	t.check(tr.phase=="ask" and not tr.strike_available(),"even during playback no answer timer")
+	g.voice.playing=false;tr.tick(60.0);pick(tr,true)
+	t.check(tr.strike_available() and not tr.strike_started,"even a delayed reply prepares a strike")
+	tr.action("hz_lb");tr.tick(60.0)
+	t.check(tr.strike_t==0.0 and tr.strike_available(),"replaying feedback does not consume the optional action")
+	timed(tr);t.check(tr.countered,"waiting and replaying cannot reduce the counter")
 
 # Boss fights ------------------------------------------------------------------
 func boss_item(cid:String,id:String)->Dictionary:
@@ -283,54 +261,48 @@ func authored(t):
 	t.check(long.get("fast",false)==true,"a long listen line still reads «Larga» with an authored intent")
 
 func counter(t):
-	var g=stub(t);var d=g.profile.d
-	var tr=Training.new(g);tr.open("c01","boss");tr.action("hz_a")
-	t.check(tr.counter_open() and tr.counter_win>=tr.COUNTER_MIN,"the «¡Contra!» window opens with the boss line")
-	var cash=int(d.cash)
-	pick(tr,true)
-	t.check(tr.countered and tr.counters==1,"a right answer inside the window is a Counter")
-	tr.tick(1.2)
-	t.check(is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT-tr.COUNTER_BONUS),"a Counter takes bonus Respeto")
-	t.check(int(d.cash)==cash,"a Counter pays no pesos on its own")
-	var slow=Training.new(stub(t));slow.open("c01","boss");slow.action("hz_a")
-	slow.tick(slow.counter_win+.1)
-	t.check(not slow.counter_open() and slow.phase=="ask","past the window the turn is still yours")
-	pick(slow,true)
-	t.check(not slow.countered and slow.phase=="right","answering after the window is a normal hit")
-	slow.tick(1.2)
-	t.check(is_equal_approx(slow.respect,slow.respect_max-slow.BASE_HIT),"a normal hit takes the base Respeto")
-	# Heavier hit: longer hit stop, bigger lunge, more sparks.
-	var a=Training.new(stub(t));a.open("c01","boss");a.action("hz_a");pick(a,true)
-	var sp_counter=a.sparks.size();var lunge_counter=a.lunge_len
-	a.resolve(1.0);var stop_counter=a.hitstop
-	var b=Training.new(stub(t));b.open("c01","boss");b.action("hz_a");b.tick(b.counter_win+.1);pick(b,true)
-	var sp_plain=b.sparks.size();var lunge_plain=b.lunge_len
-	b.resolve(1.0)
-	t.check(stop_counter>b.hitstop and lunge_counter>lunge_plain and sp_counter>sp_plain,"a Counter hits heavier (hit stop, lunge, sparks)")
-	t.check(a.combo==1 and a.result().get("counters",0)==1,"Golpes seguidos and the Counter count are kept")
-	# English seen before answering: no Counter, the answer still lands.
-	var e=Training.new(stub(t));e.open("c01","boss");e.action("hz_a");e.action("hz_prev")
-	t.check(not e.counter_open(),"English seen closes the Counter window")
-	pick(e,true);t.check(not e.countered and e.phase=="right","with help it is a normal hit")
-	# The Clinic never has a Counter (training has a light one: see train_layer).
-	var cl=Training.new(stub(t));cl.open_items(chapters["c01"].train.slice(0,3))
-	t.check(cl.deck=="clinic" and cl.intent.is_empty() and not cl.counter_open(),"the Clinic has no intent and no Counter")
-	pick(cl,true)
-	t.check(not cl.countered and cl.counters==0 and cl.shield==0,"a Clinic answer is never a Counter")
-	# A miss in a boss still costs PV only.
-	var m=Training.new(g);m.open("c01","boss");m.action("hz_a")
-	var cash2=int(d.cash);var xp2=int(d.xp)
-	pick(m,false)
-	t.check(m.pv==m.pv_max-m.MISS_COST.boss and int(d.cash)==cash2 and int(d.xp)==xp2 and m.combo==0,"a boss miss costs PV only")
-	# Three Counters fill the shield; it blocks the PV of the next miss, which is still graded.
-	var s=Training.new(stub(t));s.open("c01","boss");s.action("hz_a")
-	for i in range(s.SHIELD_AT):right_and_next(s)
-	t.check(s.shield==s.SHIELD_AT,"three Counters fill the shield")
-	var spv=s.pv;var sclock=int(s.game.profile.d.memory.clock);var sid=str(s.item().id)
-	pick(s,false)
-	t.check(s.pv==spv and s.shielded and s.shield==0 and s.missed.has(sid) and int(s.game.profile.d.memory.clock)==sclock+1,"a full shield blocks the PV; the miss is still graded")
-	s.action("hz_a");pick(s,false)
-	t.check(s.pv==spv-s.MISS_COST.boss,"an empty shield: the next miss costs PV as before")
+	# Equal semantic answers and identical timing: English/timing wait must
+	# change the memory grade, never fight damage, shield, stars, or pay.
+	var a=Training.new(stub(t));a.open("c01","boss");a.action("hz_a")
+	var b=Training.new(stub(t));b.open("c01","boss");b.action("hz_a")
+	var concept=str(a.item().concept)
+	for f in [a,b]:
+		var m=f.game.profile.memory
+		m.expose_id(f.game.profile.d,m.card_id(concept),"chapter",NOW-86400)
+	b.action("hz_prev");b.action("hz_prev");late(b)
+	pick(a,true);pick(b,true)
+	t.check(a.strike_available() and b.strike_available() and not a.countered and not b.countered,"both reply paths prepare the same counter")
+	var memory_b=int(b.game.profile.d.memory.clock)
+	timed(a);timed(b)
+	t.check(a.countered and b.countered and a.shield==1 and b.shield==1 and a.counters==b.counters and is_equal_approx(a.respect,b.respect) and a.beats==b.beats and a.pesos==b.pesos,"help, hiding help, and waiting do not affect counter or rewards")
+	t.check(int(row(b.game,concept).get("assisted",0))==1 and int(row(a.game,concept).get("cold",0))==1,"assisted recognition remains separate")
+	t.check(int(b.game.profile.d.memory.clock)==memory_b and b.result().choice_help.help==1,"strike never creates an extra memory grade")
+	var hp=b.pv;var xp=b.xp;var before=b.respect
+	b.strike();b.resolve(2.0)
+	t.check(b.counters==1 and b.shield==1 and b.respect==before and b.pv==hp and b.xp==xp,"a completed hit cannot be farmed by repeated dispatch")
+	# B or timer expiry on the actual action gives ordinary damage.
+	var slow=Training.new(stub(t));slow.open("c01","boss");slow.action("hz_a");pick(slow,true)
+	slow.action("hz_b")
+	t.check(slow.strike_done and not slow.countered and is_equal_approx(slow.respect,slow.respect_max-slow.BASE_HIT),"B takes a normal hit without timing")
+	var expired=Training.new(stub(t));expired.open("c01","boss");expired.action("hz_a");pick(expired,true)
+	expired.action("hz_a");expired.tick(2.0)
+	t.check(expired.strike_done and not expired.countered and is_equal_approx(expired.respect,expired.respect_max-expired.BASE_HIT),"timing out the started strike still lands normally")
+	t.check(a.hitstop>slow.hitstop and a.lunge_len>slow.lunge_len and a.sparks.size()>slow.sparks.size(),"a counter has heavier feedback")
+	# Clinic retains plain strikes, elite is a narrower mechanical challenge.
+	var cl=Training.new(stub(t));cl.open_items(chapters["c01"].train.slice(0,3));pick(cl,true);timed(cl)
+	t.check(not cl.has_layer() and not cl.countered and cl.shield==0 and cl.counters==0,"Clinic timed strike gives no shield")
+	var el=Training.new(stub(t));el.open("c01","elite");el.action("hz_a");pick(el,true);timed(el,.105)
+	t.check(not el.countered and el.counter_radius()<a.counter_radius(),"elite target is narrower than boss target")
+	# Shield blocks one miss independent of which language support was used.
+	var sh=Training.new(stub(t));sh.open("c01","boss");sh.action("hz_a")
+	for i in range(sh.SHIELD_AT):
+		sh.action("hz_prev");crit_and_next(sh)
+	t.check(sh.shield==sh.SHIELD_AT,"three counters with available English fill the shield")
+	var pv=sh.pv;var clock=int(sh.game.profile.d.memory.clock);var id=str(sh.item().id)
+	pick(sh,false)
+	t.check(sh.pv==pv and sh.shielded and sh.shield==0 and sh.missed.has(id) and int(sh.game.profile.d.memory.clock)==clock+1,"shield blocks one miss but records its evidence")
+	sh.action("hz_a");pick(sh,false)
+	t.check(sh.pv==pv-sh.MISS_COST.boss,"empty shield: next miss costs normal PV")
 
 func no_timer(t):
 	var g=stub(t);var d=g.profile.d
@@ -338,11 +310,11 @@ func no_timer(t):
 	var clock=int(d.memory.clock);var id=str(tr.item().id);var pv=tr.pv
 	for i in range(120):tr.tick(1.0)
 	t.check(tr.phase=="ask" and str(tr.item().id)==id and tr.pv==pv and int(d.memory.clock)==clock,"two minutes of waiting in a boss turn changes nothing")
-	t.check(not tr.counter_open(),"only the bonus window closes")
+	t.check(not tr.strike_available(),"no combat action is available before a response")
 	pick(tr,true)
 	t.check(tr.phase=="right" and tr.right==1 and int(d.memory.clock)==clock+1,"the late answer still counts")
 	for i in range(30):tr.tick(1.0)
-	t.check(tr.phase=="right","the hit screen waits for you too")
+	t.check(tr.phase=="right" and tr.strike_available() and tr.strike_t==0.0,"the feedback and ready screen wait too")
 
 func serious(t):
 	var tr=Training.new(stub(t));tr.open("c01","boss");tr.action("hz_a")
@@ -350,7 +322,7 @@ func serious(t):
 	t.check(hard==str(chapters["c01"].boss.get("hard","")),"the boss's hardest point comes from chapters.json")
 	crit_and_next(tr)
 	t.check(not tr.serious and tr.answered()==1,"a perfect first line (Counter and critical) does not skip phase 1")
-	pick(tr,true);tr.tick(1.2)
+	pick(tr,true);tr.action("hz_b")
 	t.check(tr.serious and tr.banner_t>0 and tr.answered()==tr.serious_after() and tr.serious_after()==2,"after a third of the lines (two of six): «¡Se puso serio!»")
 	t.check(tr.queue.size()>=3,"the second phase starts with at least three lines left")
 	var hard_left=0
@@ -365,7 +337,7 @@ func serious(t):
 	t.check(Training.new(null).hard_concept()=="","no chapter: no hard point")
 	var guard=0
 	while tr.phase=="ask" and guard<20:
-		guard+=1;right_and_next(tr)
+		guard+=1;crit_and_next(tr)
 	t.check(tr.won and tr.stars()==3,"a serious boss still ends in a clean win")
 	var tn=Training.new(stub(t));tn.open("c01","train")
 	while tn.phase=="ask":right_and_next(tn)
@@ -396,7 +368,7 @@ func finale(t):
 	tr.finished.connect(func(r):got.append(r))
 	tr.open("c01","boss");tr.action("hz_a")
 	for i in range(tr.items.size()-1):right_and_next(tr)
-	pick(tr,true);tr.tick(1.2)
+	pick(tr,true);tr.action("hz_b")
 	t.check(tr.queue.is_empty() and tr.slowmo>0,"the final blow starts slow motion")
 	tr.tick(.3)
 	t.check(tr.slowmo<tr.SLOWMO_TIME,"slow motion runs in real time")
@@ -549,7 +521,7 @@ func right_path(t):
 	var cash=int(d.cash);var clock=int(d.memory.clock)
 	var it=tr.item();var id=str(it.id)
 	t.check(tr.phase=="ask" and g.last_voice==str(it.es),"voiced prompt plays on its own")
-	# These checks are about strikes, so each answer comes after the training counter window.
+	# These checks are about strikes, after an intentionally long reply pause.
 	late(tr);pick(tr,true)
 	t.check(tr.phase=="right" and int(d.memory.clock)==clock+1,"right answer graded once")
 	var tk=str(tr.run_tickets.get("%s#0"%id,""))
@@ -557,14 +529,14 @@ func right_path(t):
 	t.check(str(d.memory.tickets.get(tk,{}).get("context",""))=="chapter","training answers keep the chapter context")
 	t.check(tr.respect==tr.respect_max and not tr.strike_done,"strike bar open after a right answer")
 	tr.action("hz_lb");t.check(g.last_voice==str(it.choices[tr.picked].es),"LB replays the right line")
-	tr.tick(1.2)
+	tr.action("hz_a");tr.tick(1.2)
 	t.check(tr.strike_done and is_equal_approx(tr.respect,tr.respect_max-tr.BASE_HIT),"ignored strike still deals baseline damage")
 	tr.action("hz_a")
 	t.check(tr.phase=="ask" and tr.current==1 and tr.right==1,"next prompt after a right answer")
-	late(tr);pick(tr,true);tr.tick(tr.STRIKE_CENTER);tr.action("hz_a")
-	t.check(tr.strike_grade=="crit" and tr.crits==1 and is_equal_approx(tr.respect,tr.respect_max-3*tr.BASE_HIT),"center strike is a critical x2")
+	late(tr);pick(tr,true);timed(tr)
+	t.check(tr.strike_grade=="crit" and tr.crits==1 and is_equal_approx(tr.respect,tr.respect_max-3*tr.BASE_HIT-tr.TRAIN_COUNTER_BONUS),"center strike is a critical x2")
 	tr.action("hz_a")
-	late(tr);pick(tr,true);tr.tick(.01);tr.action("hz_a")
+	late(tr);pick(tr,true);tr.action("hz_a");tr.tick(.01);tr.action("hz_a")
 	t.check(tr.strike_grade=="glance" and tr.right==3,"late or early strike is a glance and still counts")
 	t.check(int(d.cash)==cash and tr.pesos==6 and tr.xp==12,"fixed rewards are tallied for the caller, not paid here")
 	t.check(g.sounds.has("ok") and g.sounds.has("crit"),"right and crit sounds")
@@ -603,9 +575,9 @@ func tickets(t):
 	tr.open("c03","train")
 	var clock=int(d.memory.clock)
 	pick(tr,true)
-	for a in ["hz_b","hz_x","hz_y","hz_lb"]:tr.action(a)
+	for a in ["hz_x","hz_y","hz_lb"]:tr.action(a)
 	t.check(int(d.memory.clock)==clock+1,"buttons after an answer never grade it again")
-	tr.tick(1.2);tr.action("hz_a")
+	tr.action("hz_b");tr.action("hz_a")
 	t.check(int(d.memory.clock)==clock+1,"moving on does not grade")
 	# English before answering counts as help.
 	var it=tr.item();var assisted=int(row(g,str(it.concept)).get("assisted",0))
@@ -680,7 +652,7 @@ func stars(t):
 	t.check(tr3.won and tr3.stars()==1,"ignored strikes: a win with one star")
 	var tr4=Training.new(stub(t));tr4.open("c03","train")
 	while tr4.phase=="ask":
-		pick(tr4,true);tr4.tick(tr4.STRIKE_CENTER+.2);tr4.action("hz_a");tr4.action("hz_a")
+		pick(tr4,true);timed(tr4,.2);tr4.action("hz_a")
 	t.check(tr4.won and tr4.stars()==2,"strikes near the mark: two stars")
 
 func boss(t):
@@ -694,19 +666,19 @@ func boss(t):
 	var it=tr.item();var assisted=int(row(g,str(it.concept)).get("assisted",0))
 	tr.action("hz_prev");pick(tr,true)
 	t.check(int(row(g,str(it.concept)).get("assisted",0))==assisted+1,"English pressed in a boss fight is assisted")
-	tr.tick(1.2);tr.action("hz_a")
+	timed(tr);tr.action("hz_a")
 	var miss_id=str(tr.item().id)
-	wrong_and_next(tr);right_and_next(tr)
+	wrong_and_next(tr);crit_and_next(tr)
 	t.check(str(tr.item().id)==miss_id and not tr.english,"boss retry gets no English unless pressed")
 	var guard=0
 	while tr.phase=="ask" and guard<40:
-		guard+=1;right_and_next(tr)
+		guard+=1;crit_and_next(tr)
 	var r=tr.result()
 	t.check(r.won and r.deck=="boss" and r.boss_kind=="room" and r.get("ribbon",{}).get("name","")==str(ch.ribbon.name),"boss win carries the ribbon")
 	t.check(r.stars==3 and r.missed_ids==[miss_id],"a boss miss does not lower the stars")
 	var waited=Training.new(stub(t));waited.open("c01","boss");waited.action("hz_a")
 	while waited.phase=="ask":
-		waited.tick(waited.counter_win+.1);right_and_next(waited)
+		late(waited);right_and_next(waited)
 	t.check(waited.won and waited.stars()==1 and waited.result().counters==0,"no counters and no strikes: one star (the counter changes the outcome)")
 	# Chase bosses report their chase ids for the caller.
 	var c11=Training.new(stub(t));c11.open("c11","boss");c11.action("hz_a")
@@ -805,7 +777,7 @@ func guided_intro(t):
 	t.check(tr.phase=="ask" and tr.english and tr.english_seen and tr.safe_rehearsal,"first guided turn gives meanings even if the brief was skipped")
 	var first_id=str(tr.item().id);var concept=str(tr.item().concept);var pv=tr.pv
 	tr.action("hz_prev")
-	t.check(not tr.english and tr.english_seen and not tr.counter_open(),"hiding seen meanings cannot manufacture a clean Counter")
+	t.check(not tr.english and tr.english_seen,"hiding seen meanings cannot manufacture unaided evidence")
 	pick(tr,false)
 	t.check(tr.phase=="wrong" and tr.pv==pv and tr.safe_rehearsal and tr.missed.has(first_id),"first unfamiliar guided miss keeps HP and queues correction")
 	t.check(int(row(g,concept).cold)==0,"safe miss gives no independent evidence")
@@ -817,7 +789,7 @@ func guided_intro(t):
 	# An advanced entry can start unaided; requesting English still works.
 	var a=stub(t);a.profile.d.immersion=false
 	var advanced=Training.new(a);advanced.open("c01","brief");advanced.action("hz_rb")
-	t.check(not advanced.english and not advanced.safe_rehearsal and advanced.counter_open(),"advanced entry keeps ordinary combat")
+	t.check(not advanced.english and not advanced.safe_rehearsal and not advanced.strike_available(),"advanced entry waits for a reply")
 	advanced.action("hz_prev");t.check(advanced.english and advanced.english_seen,"advanced entry can request meanings")
 	# Reopening a completed chapter must not turn a repeat into free practice.
 	var b=stub(t);b.profile.d.chapters["c01"]={"train_done":true}
@@ -845,7 +817,7 @@ func guided_reply(t):
 	t.check(tr.item().id==at and not tr.reply_pending and tr.english,"retry returns to normal visible choices with meanings")
 	var concept=str(tr.item().concept);pick(tr,true)
 	t.check(int(row(g,concept).cold)==0 and int(row(g,concept).get("assisted",0))>0,"only the selected assisted answer is credited, never speech")
-	tr.tick(1.2);tr.action("hz_a")
+	tr.action("hz_b");tr.action("hz_a")
 	var steps=0
 	while tr.phase=="ask" and tr.item().id!="c01_t08" and steps<12:
 		steps+=1;right_and_next(tr)
@@ -941,3 +913,20 @@ func cafe_counter(t):
 			t.check(str(it.ask).contains("sin azúcar") and it.choices[0].es=="Con azúcar, por favor." and not it.choices[0].ok,"sugar choice is judged against Emily's explicit order")
 		if it.id=="c02_t03":
 			t.check(str(it.ask).contains("camino") and it.choices[0].es=="Aquí, por favor." and not it.choices[0].ok,"here or to go is judged against a travel goal")
+
+func guided_combat(t):
+	var g=stub(t);var tr=Training.new(g);tr.open("c01","brief");tr.action("hz_rb")
+	var clock=int(g.profile.d.memory.clock);var old_cash=int(g.profile.d.cash)
+	for i in range(3):
+		if tr.reply_pending:tr.action("hz_a")
+		t.check(tr.english,"fresh beginner chooses with meanings")
+		pick(tr,true);tr.tick(30.0)
+		t.check(tr.strike_available() and tr.strike_t==0.0,"read correction before starting timing")
+		timed(tr);tr.action("hz_a")
+	t.check(tr.shield==3 and tr.counters==3 and tr.result().choice_help.help==3 and int(g.profile.d.memory.clock)==clock+3,"three supported first responses earn shield and assisted evidence only")
+	t.check(int(g.profile.d.cash)==old_cash,"timing gives no duplicated pay before win")
+	var snapshot=g.profile.normalise(g.profile.d.duplicate(true))
+	tr.action("hz_menu")
+	g.profile.d=snapshot
+	var resumed=Training.new(g);resumed.open("c01","brief");resumed.action("hz_rb")
+	t.check(resumed.shield==0 and resumed.counters==0 and not resumed.strike_started,"reentry resets combat state without touching saved learning")
