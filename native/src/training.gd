@@ -50,6 +50,7 @@ const LOW_PV=.5
 const Escalera=preload("res://src/escalera.gd")
 const GrammarCard=preload("res://src/grammar_card.gd")
 const CafeCounter=preload("res://src/cafe_counter.gd")
+const DoorVisit=preload("res://src/door_visit.gd")
 const SLOTS=["hz_a","hz_b","hz_x","hz_y"]
 const KEYS=["A","B","X","Y"]
 const MODE_LABEL={"listen":"Escucha","read":"Lee","respond":"Responde"}
@@ -77,6 +78,7 @@ var card:=0
 var revealed:=true
 var english:=false
 var cafe_counter=CafeCounter.new()
+var door_visit=DoorVisit.new()
 # Fight
 var items:Array=[]
 var queue:Array=[]          # indices into items, front is on screen
@@ -454,6 +456,7 @@ func stars()->int:
 func show_card():
 	var c=cards[card]
 	if c.get("counter",false)==true:cafe_counter.reset()
+	if c.get("door_visit",false)==true:door_visit.reset()
 	# A listening card waits for an explicit reveal. Never change A from "see" to
 	# "next" while the player is deciding. Muted/missing recordings show text immediately.
 	revealed=str(c.get("kind",""))!="example" or not hearable(c)
@@ -472,6 +475,18 @@ func prev_card():
 	card-=1;show_card();revealed=true
 
 func brief_action(a:String):
+	if cards[card].get("door_visit",false)==true and a not in ["hz_b","hz_rb","hz_menu"]:
+		if a=="hz_lb":
+			var line=door_visit.audio_line()
+			if not line.is_empty() and hearable({"es":line}):say(line)
+			return
+		var result=door_visit.action(a)
+		if result=="done":next_card()
+		elif result in ["prompt","reply"]:
+			if result=="reply":sfx("ok")
+			var line=door_visit.audio_line()
+			if hearable({"es":line}):say(line)
+		return
 	if cards[card].get("counter",false)==true and a not in ["hz_b","hz_rb","hz_menu"]:
 		var result=cafe_counter.action(a)
 		if result=="done":next_card()
@@ -794,6 +809,7 @@ func pacer():
 
 func tick(dt:float):
 	if not active:return
+	if phase=="brief" and cards[card].get("door_visit",false)==true:door_visit.tick(dt,reduced())
 	if phase=="ask":
 		var rt=pacer()
 		if rt!=null:
@@ -854,6 +870,8 @@ func draw_brief(ui):
 		ui.draw_circle(p,7,GOLD if i==card else (Color("#7a8f80") if i<card else Color("#2e4a3d")))
 	if c.get("counter",false)==true:
 		cafe_counter.draw(ui);return
+	if c.get("door_visit",false)==true:
+		door_visit.draw(ui,self);return
 	var kind=str(c.get("kind",""))
 	var y=r.position.y+110
 	match kind:

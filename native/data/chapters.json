@@ -67,11 +67,12 @@
      "kind": "example",
      "es": "Soy el novio de Emily.",
      "en": "I'm Emily's boyfriend.",
-     "why": "Ser says who you are. Spanish has no apostrophe, so it is «el novio de Emily».",
+     "why": "Ser says who you are. For possession, use de instead of English apostrophe-s: «el novio de Emily».",
      "voiced": true
     },
     {
      "kind": "trap",
+     "door_visit": true,
      "en": "Answering señorita Rina with «¿Y tú?». It sounds like you are talking to a buddy.",
      "hook": "The S is for the sofa crowd: estás, eres, tienes go to Emily and the brothers. No S for the señorita. On the coast the S is often whispered, so also listen for usted."
     }
@@ -663,6 +664,11 @@
       "concept": "c01_tu_hermano",
       "who": "tari",
       "mode": "respond",
+      "intent": {
+       "es": "Tari se despide",
+       "en": "Tari is leaving",
+       "icon": "talk"
+      },
       "es": "Bueno, hermano, me voy. Nos vemos.",
       "en": "Well, bro, I'm off. See you.",
       "ask": "¿Qué le contestas?",

@@ -76,7 +76,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t);guided_combat(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t);door_visit(t);guided_combat(t)
 
 # A correct answer opens a separate action phase. Training uses the widest
 # target and a smaller damage bonus; retries/English never change its radius.
@@ -472,6 +472,8 @@ func brief(t):
 				tr.action("hz_a")
 				t.check(tr.revealed and tr.card==at,"first A reveals the example text")
 			else:t.check(tr.revealed,"example %d with no recording shows at once (no silent wait)"%examples)
+		if c.get("door_visit",false)==true and tr.door_visit.stage=="visit":
+			while tr.door_visit.selected!=int(tr.door_visit.entry().target):tr.action("hz_right")
 		tr.action("hz_a")
 	t.check(examples==3,"three examples in the brief")
 	t.check(tr.phase=="ask" and tr.items.size()==ch.train.size() and tr.pv==tr.pv_max,"brief flows into the training fight")
@@ -930,3 +932,62 @@ func guided_combat(t):
 	g.profile.d=snapshot
 	var resumed=Training.new(g);resumed.open("c01","brief");resumed.action("hz_rb")
 	t.check(resumed.shield==0 and resumed.counters==0 and not resumed.strike_started,"reentry resets combat state without touching saved learning")
+
+# The new front-door rehearsal is a real brief interaction, not a quiz grade.
+func open_door_visit(tr):
+	tr.open("c01","brief")
+	var guard=0
+	while tr.phase=="brief" and not tr.cards[tr.card].get("door_visit",false) and guard<20:
+		tr.action("hz_a");guard+=1
+
+func door_visit(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	var prior=d.duplicate(true)
+	open_door_visit(tr)
+	t.check(tr.phase=="brief" and tr.door_visit.stage=="model","front door opens a worked model before the visit")
+	var v=tr.door_visit
+	t.check(v.entry().model.contains("Nice to meet you") and v.entry().model_reply.contains("pleasure"),"meeting and reply meanings before use")
+	tr.action("hz_a")
+	t.check(v.stage=="visit" and v.help and v.help_seen and v.selected==1,"beginner visit defaults to support")
+	t.check(g.last_voice==v.entry().es,"actual meeting recording played")
+	var heard=g.spoken.size()
+	tr.action("hz_lb");t.check(g.spoken.size()==heard+1 and g.last_voice==v.entry().es,"LB replays without advancing")
+	tr.action("hz_a")
+	t.check(v.error and v.stage=="visit" and v.help and v.feedback.contains("Nice to meet you"),"wrong physical action restores and explains meaning")
+	tr.tick(120.0)
+	t.check(v.stage=="visit" and d==prior,"unlimited wait and failed practice do not mutate save")
+	tr.action("hz_prev")
+	t.check(not v.help and v.help_seen,"hiding meaning cannot erase help")
+	tr.action("hz_left");tr.tick(.2)
+	t.check(v.selected==0 and is_equal_approx(v.player_pos,0.0),"controller movement carries hero to welcome station")
+	tr.action("hz_a")
+	t.check(v.stage=="reply" and v.recommend_help and g.last_voice==v.entry().reply,"supported action reveals spoken model, retains future help")
+	tr.action("hz_a");t.check(v.round==1 and v.stage=="model","next round models origin")
+	tr.action("hz_x")
+	t.check(v.stage=="visit" and not v.help and not v.help_seen,"explicit try without English is available even after help")
+	tr.action("hz_a")
+	t.check(v.stage=="reply" and not v.recommend_help and g.last_voice==v.entry().reply,"clean no-gloss attempt recommends fading")
+	tr.action("hz_a");t.check(v.stage=="model" and v.round==2,"farewell model before changed situation")
+	tr.action("hz_a");t.check(not v.help and not v.help_seen,"following practice fades English after clean action")
+	tr.action("hz_prev");tr.action("hz_prev")
+	t.check(not v.help and v.help_seen,"revealed help remains recorded")
+	heard=g.spoken.size()
+	tr.action("hz_lb");t.check(g.spoken.size()==heard,"missing recording remains text-only without inventing audio")
+	tr.action("hz_right");tr.action("hz_a")
+	t.check(v.stage=="reply" and v.entry().reply_en.contains("same to you") and v.recommend_help,"farewell action models reciprocal meaning")
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.pv==tr.pv_max and tr.english and d==prior,"brief ends at ordinary supported C01 training with no grades, cash or XP")
+	# Reset all transient state on exiting or revisiting the card.
+	open_door_visit(tr);tr.action("hz_x");tr.action("hz_b")
+	t.check(tr.phase=="brief" and not tr.cards[tr.card].get("door_visit",false),"B returns to previous card")
+	tr.action("hz_a")
+	t.check(tr.door_visit.stage=="model" and tr.door_visit.round==0 and tr.door_visit.recommend_help,"reentry restores worked model")
+	tr.action("hz_x");tr.action("hz_rb")
+	t.check(tr.phase=="ask" and d==prior,"RB skips from practice to fight without payment or grading")
+	var advanced=stub(t);advanced.profile.d.immersion=false;advanced.profile.d.english=false
+	var ta=Training.new(advanced);open_door_visit(ta);ta.action("hz_rb")
+	t.check(ta.phase=="ask" and not ta.english and not ta.safe_rehearsal,"advanced skip retains unassisted combat")
+	var mute=stub(t);mute.profile.d.voice=false
+	var tm=Training.new(mute);open_door_visit(tm);heard=mute.spoken.size()
+	tm.action("hz_a");tm.action("hz_lb");tm.action("hz_left");tm.action("hz_a")
+	t.check(tm.door_visit.stage=="reply" and mute.spoken.size()==heard,"muted rehearsal is fully readable and playable")
