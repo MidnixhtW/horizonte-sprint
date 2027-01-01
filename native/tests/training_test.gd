@@ -74,7 +74,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t)
 
 # Training's light boss layer: intent, a gentler counter window, Golpes seguidos, the Escudo.
 # Lower stakes than a boss: a smaller bonus, no rhythm-star bonus, no second phase.
@@ -897,3 +897,47 @@ func choice_feedback(t):
 	t.check(tr.choice_summary()==counts,"KO repeat cannot overwrite or duplicate first correct choice")
 	tr.open("c01","train")
 	t.check(tr.choice_summary()=={"help":0,"no_help":0},"new run resets result evidence")
+
+# The café's physical practice is an optional, replayable model rather than a
+# graded lesson. A wrong pickup or delivery cannot hurt, pay or unlock anything.
+func cafe_counter(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	var prior=d.duplicate(true)
+	tr.open("c02","brief");tr.action("hz_a")
+	t.check(tr.card==1 and tr.cafe_counter.stage=="model","cafe counter has a worked meaning model before play")
+	tr.action("hz_a");tr.action("hz_a")
+	t.check(tr.cafe_counter.stage=="pickup" and tr.cafe_counter.error and tr.cafe_counter.feedback.contains("la arepa"),"wrong pickup explains intended item and does not progress")
+	tr.tick(90.0)
+	t.check(tr.cafe_counter.stage=="pickup" and d==prior,"wait and wrong pickup cannot affect save or memory")
+	tr.action("hz_right");tr.action("hz_a")
+	t.check(tr.cafe_counter.stage=="delivery","correct pickup puts one arepa on tray")
+	tr.action("hz_right");tr.action("hz_a")
+	t.check(tr.cafe_counter.stage=="delivery" and tr.cafe_counter.error and tr.cafe_counter.feedback.contains("aquí"),"wrong delivery explains here versus to go safely")
+	tr.action("hz_left");tr.action("hz_a")
+	t.check(tr.cafe_counter.stage=="receipt" and tr.cafe_counter.order==0,"first delivery has a receipt")
+	tr.action("hz_a")
+	t.check(tr.cafe_counter.order==1 and tr.cafe_counter.stage=="pickup" and tr.cafe_counter.help,"support remains after a mistake on the other order")
+	tr.action("hz_prev");t.check(not tr.cafe_counter.help,"LT hides meaning")
+	tr.action("hz_prev");t.check(tr.cafe_counter.help,"LT restores meaning")
+	tr.action("hz_left");tr.action("hz_left");tr.action("hz_a")
+	t.check(tr.cafe_counter.stage=="delivery","plural coffee pickup succeeds")
+	tr.action("hz_right");tr.action("hz_a");tr.action("hz_a")
+	t.check(tr.card==2 and tr.phase=="brief" and d==prior,"second delivery advances the brief without grading or awarding")
+	tr.action("hz_b")
+	t.check(tr.card==1 and tr.cafe_counter.stage=="model" and tr.cafe_counter.order==0,"reentering counter starts at worked example")
+	tr.action("hz_a");tr.action("hz_b")
+	t.check(tr.card==0 and tr.phase=="brief","B leaves counter for prior card")
+	tr.action("hz_a");tr.action("hz_a");tr.action("hz_rb")
+	t.check(tr.phase=="ask" and tr.pv==tr.pv_max and d==prior,"RB skips practice for experienced players without awarding or penalizing")
+	var clean=Training.new(g);clean.open("c02","brief");clean.action("hz_a");clean.action("hz_a")
+	clean.action("hz_right");clean.action("hz_a");clean.action("hz_a");clean.action("hz_a")
+	t.check(clean.cafe_counter.order==1 and not clean.cafe_counter.help,"second support fades after a clean first order, never a mastery claim")
+	clean.action("hz_a")
+	t.check(clean.cafe_counter.error and clean.cafe_counter.help,"an unfamiliar wrong pickup restores the gloss")
+	var u=Training.new(g);u.open("c02","train")
+	t.check(u.phase=="ask" and u.cafe_counter.stage=="model","returning training path is unchanged")
+	for it in u.items:
+		if it.id=="c02_t02":
+			t.check(str(it.ask).contains("sin azúcar") and it.choices[0].es=="Con azúcar, por favor." and not it.choices[0].ok,"sugar choice is judged against Emily's explicit order")
+		if it.id=="c02_t03":
+			t.check(str(it.ask).contains("camino") and it.choices[0].es=="Aquí, por favor." and not it.choices[0].ok,"here or to go is judged against a travel goal")

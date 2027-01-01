@@ -63,6 +63,7 @@ const MISS_COST={"train":8,"boss":10,"elite":15,"clinic":0}
 const LOW_PV=.5
 const Escalera=preload("res://src/escalera.gd")
 const GrammarCard=preload("res://src/grammar_card.gd")
+const CafeCounter=preload("res://src/cafe_counter.gd")
 const SLOTS=["hz_a","hz_b","hz_x","hz_y"]
 const KEYS=["A","B","X","Y"]
 const MODE_LABEL={"listen":"Escucha","read":"Lee","respond":"Responde"}
@@ -89,6 +90,7 @@ var cards:Array=[]
 var card:=0
 var revealed:=true
 var english:=false
+var cafe_counter=CafeCounter.new()
 # Fight
 var items:Array=[]
 var queue:Array=[]          # indices into items, front is on screen
@@ -473,6 +475,7 @@ func stars()->int:
 # Brief -------------------------------------------------------------------------
 func show_card():
 	var c=cards[card]
+	if c.get("counter",false)==true:cafe_counter.reset()
 	# A listening card waits for an explicit reveal. Never change A from "see" to
 	# "next" while the player is deciding. Muted/missing recordings show text immediately.
 	revealed=str(c.get("kind",""))!="example" or not hearable(c)
@@ -491,6 +494,11 @@ func prev_card():
 	card-=1;show_card();revealed=true
 
 func brief_action(a:String):
+	if cards[card].get("counter",false)==true and a not in ["hz_b","hz_rb","hz_menu"]:
+		var result=cafe_counter.action(a)
+		if result=="done":next_card()
+		elif result in ["pickup","serve"]:sfx("ok")
+		return
 	match a:
 		"hz_a","hz_right","hz_down":next_card()
 		"hz_b","hz_left","hz_up":prev_card()
@@ -863,6 +871,8 @@ func draw_brief(ui):
 	for i in range(cards.size()):
 		var p=Vector2(r.end.x-40-(cards.size()-1-i)*22,r.position.y+34)
 		ui.draw_circle(p,7,GOLD if i==card else (Color("#7a8f80") if i<card else Color("#2e4a3d")))
+	if c.get("counter",false)==true:
+		cafe_counter.draw(ui);return
 	var kind=str(c.get("kind",""))
 	var y=r.position.y+110
 	match kind:
@@ -1030,7 +1040,8 @@ func draw_fight(ui):
 		var phrase=str(it.get("es",""))
 		var bilingual=english and not listen_first
 		h=ui.paragraph(phrase,Vector2(370,230),540,fit_lines(ui,phrase,540,28,2) if bilingual else 28,LIGHT,2 if bilingual else 3)
-	ui.txt(str(it.get("ask","")),Vector2(370,240+h),21,GOLD)
+	var ask=str(it.get("ask",""))
+	ui.txt(ask,Vector2(370,240+h),fit_size(ui,ask,21,540,15),GOLD)
 	if english and not listen_first:
 		var meaning=str(it.get("en",""))+"  ("+str(it.get("ask_en",""))+")"
 		ui.paragraph(meaning,Vector2(370,272+h),540,fit_lines(ui,meaning,540,18,2),MUTE,2)

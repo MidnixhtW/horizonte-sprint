@@ -843,16 +843,15 @@
      "voiced": false
     },
     {
-     "kind": "scene",
-     "who": "emily",
-     "es": "Amor, en la tienda nadie dice «dame». Aquí se dice «¿me regala?».",
-     "en": "Love, nobody at the counter says 'give me'. Here you say 'would you gift me?'.",
-     "voiced": false
+     "kind": "rule",
+     "title": "El mostrador",
+     "en": "Learn el/la and los/las with café items, collect two orders and deliver them here or to go.",
+     "counter": true
     },
     {
      "kind": "rule",
      "title": "¿Me regala…?",
-     "en": "In Colombia, with a server or an elder, you rarely say 'give me'. You ask «¿Me regala un tinto?», literally 'will you gift me a coffee?'. It is normal and polite, even when you pay. «¿Me da…?» and «Quisiera…» work too. (Among friends «dame» is fine.)"
+     "en": "With a server or an elder in Colombia, a warmer way to ask is «¿Me regala un tinto?», literally 'will you gift me a coffee?'. It is normal and polite, even when you pay. «¿Me da…?» and «Quisiera…» work too. (Among friends «dame» is fine.)"
     },
     {
      "kind": "rule",
@@ -863,7 +862,7 @@
      "kind": "example",
      "es": "¿Me regala un tinto sin azúcar, por favor?",
      "en": "Can I have a black coffee, no sugar, please?",
-     "why": "Polite request frame, plus sin for without.",
+     "why": "Polite request frame. Sin azúcar = without sugar; con azúcar = with sugar.",
      "voiced": false
     },
     {
@@ -894,14 +893,14 @@
      "mode": "respond",
      "es": "¡Ajá, mijo! ¿Qué te provoca hoy?",
      "en": "Hey there, dear! What do you feel like today?",
-     "ask": "¿Qué le contestas?",
-     "ask_en": "What do you answer?",
+     "ask": "Emily quiere un tinto. Pídelo.",
+     "ask_en": "Emily wants a coffee. Order it.",
      "choices": [
       {
        "es": "¿Me regala un tinto, por favor?",
        "en": "Can I have a black coffee, please?",
        "ok": true,
-       "why": "«¿Me regala?» is the warm Colombian way to order.",
+       "why": "«¿Me regala?» is a warm, common Colombian way to order.",
        "voiced": false
       },
       {
@@ -930,21 +929,21 @@
      "mode": "respond",
      "es": "¿Con azúcar o sin azúcar?",
      "en": "With sugar or without?",
-     "ask": "¿Qué le contestas?",
-     "ask_en": "What do you answer?",
+     "ask": "Emily lo quiere sin azúcar.",
+     "ask_en": "Emily wants it without sugar.",
      "choices": [
       {
-       "es": "Con mucho gusto, Doña Rosa.",
-       "en": "You're welcome, Doña Rosa.",
+       "es": "Con azúcar, por favor.",
+       "en": "With sugar, please.",
        "ok": false,
-       "why": "That answers a thank-you. She asked about sugar.",
+       "why": "Con means with. Emily asked for no sugar.",
        "voiced": false
       },
       {
        "es": "Sin azúcar, por favor.",
        "en": "Without sugar, please.",
        "ok": true,
-       "why": "Sin means without.",
+       "why": "Sin means without. That's Emily's order.",
        "voiced": false
       },
       {
@@ -966,14 +965,14 @@
      "mode": "respond",
      "es": "¿Para tomar aquí o para llevar?",
      "en": "For here or to go?",
-     "ask": "¿Qué le contestas?",
-     "ask_en": "What do you answer?",
+     "ask": "Emily lo toma en el camino.",
+     "ask_en": "Emily will drink it on the way.",
      "choices": [
       {
-       "es": "Por favor, llévame.",
-       "en": "Please take me with you.",
+       "es": "Aquí, por favor.",
+       "en": "For here, please.",
        "ok": false,
-       "why": "Llévame means take ME. Funny, but not an answer.",
+       "why": "Aquí is here. Emily needs to take the coffee with her.",
        "voiced": false
       },
       {
@@ -987,7 +986,7 @@
        "es": "Para llevar, por favor.",
        "en": "To go, please.",
        "ok": true,
-       "why": "Para llevar means takeout.",
+       "why": "Para llevar means to go. Emily can take the coffee with her.",
        "voiced": false
       }
      ],
@@ -1002,8 +1001,8 @@
      "mode": "respond",
      "es": "¿Ya comiste, mijo?",
      "en": "Have you eaten yet, dear?",
-     "ask": "¿Qué le contestas?",
-     "ask_en": "What do you answer?",
+     "ask": "Aún no has comido.",
+     "ask_en": "You haven't eaten yet.",
      "choices": [
       {
        "es": "Todavía no. Tengo mucha hambre.",
@@ -1013,10 +1012,10 @@
        "voiced": true
       },
       {
-       "es": "Sí, ya comí. Tengo mucha hambre.",
-       "en": "Yes, I already ate. I'm very hungry.",
+       "es": "Sí, ya comí. Estoy lleno.",
+       "en": "Yes, I've eaten. I'm full.",
        "ok": false,
-       "why": "You just ate and you are starving? The two halves fight.",
+       "why": "Ya comí means I already ate. You haven't eaten yet.",
        "voiced": false
       },
       {
@@ -1412,14 +1411,14 @@
       "mode": "respond",
       "es": "¿Te empaco una arepa para el camino?",
       "en": "Shall I wrap an arepa for the road?",
-      "ask": "¿Qué le contestas?",
-      "ask_en": "What do you answer?",
+      "ask": "Necesitas la arepa para el camino.",
+      "ask_en": "You need the arepa for the road.",
       "choices": [
        {
         "es": "No, gracias, tengo mucha hambre.",
         "en": "No, thanks, I'm very hungry.",
         "ok": false,
-        "why": "Hungry and saying no to food? The halves fight.",
+        "why": "No, gracias refuses the arepa; you need one for the road.",
         "voiced": false
        },
        {
@@ -1448,8 +1447,8 @@
       "mode": "respond",
       "es": "Hermano, pide un jugo para mí también.",
       "en": "Bro, order a juice for me too.",
-      "ask": "¿Qué le contestas?",
-      "ask_en": "What do you answer?",
+      "ask": "Pide uno para cada uno.",
+      "ask_en": "Order one for each of you.",
       "choices": [
        {
         "es": "Doña Rosa, dame dos jugos.",
