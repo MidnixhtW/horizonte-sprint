@@ -1,4 +1,5 @@
 extends Control
+const Guides=preload("res://src/local_guides.gd")
 var game
 var font: Font=ThemeDB.fallback_font
 var head: Font=ThemeDB.fallback_font
@@ -285,6 +286,7 @@ func _draw():
 		"world": world_hud()
 		"dialog": dialogue()
 		"journal": journal()
+		"guides": guides_screen()
 		"shop": shop()
 		"chest": chest_screen()
 		"combat": combat()
@@ -557,7 +559,7 @@ func dialogue():
 		if d.help:centered("Permanent choice. Together: recover 6 HP between fights. Courage: a perfect dodge counts for more.",Rect2(298,682,904,24),16,MUTE)
 	footer([["↑↓","Elegir",""],["A","Confirmar","hz_a"],["B","Volver","hz_b"],["Y","Pista en inglés","hz_y"],["LB","Escuchar","hz_lb"]])
 
-const JOURNAL_ICONS=["route","shop","care","review","skills","errands","map","settings","expedition","construct","family","orders"]
+const JOURNAL_ICONS=["route","shop","care","review","skills","errands","map","settings","expedition","construct","family","orders","review"]
 const JOURNAL_DETAILS=[
 	"Activa la ruta hacia tu objetivo actual.",
 	"Compra equipo, ropa y compañeros.",
@@ -570,7 +572,8 @@ const JOURNAL_DETAILS=[
 	"Busca pistas y consigue medallas.",
 	"Practica respuestas en contexto.",
 	"Llama a tus familiares.",
-	"Consulta los objetivos de hoy y tu progreso."
+	"Consulta los objetivos de hoy y tu progreso.",
+	"Tres guías locales para aprender y explorar."
 ]
 
 func journal():
@@ -579,7 +582,8 @@ func journal():
 	var q=game.profile.d
 	var memory=game.profile.memory.stats(q)
 	var buttons=[ui_word("route"),ui_word("shop"),ui_word("care"),ui_word("review"),ui_word("skills"),ui_word("errands"),ui_word("mapmenu"),ui_word("settings"),ui_word("expedition"),ui_word("construct"),ui_word("family")]
-	if game.orders!=null:buttons.append("Órdenes de hoy")
+	buttons.append("Órdenes de hoy")
+	buttons.append("Guías locales · IA")
 	var idx=clampi(game.selected,0,buttons.size()-1)
 	var feature=Rect2(73,204,383,494)
 	box(feature,Color("#1c3540"),Color("#45616a"),10)
@@ -596,22 +600,48 @@ func journal():
 	txt("Historia · %d / 9"%q.chapter,Vector2(95,534),19,LIGHT)
 	txt("Exploración · %d / %d"%[q.discovered.size(),game.living.data.sites.size()],Vector2(95,565),18,MUTE)
 	txt("Encargos · %d / %d"%[q.completed.size(),game.living.data.quests.size()],Vector2(95,594),18,MUTE)
-	txt("Repaso pendiente · %d"%memory.due,Vector2(95,623),18,MUTE)
+	txt("Repaso · %d  /  Memoria · %d"%[memory.due,game.recall_due_count()],Vector2(95,623),18,MUTE)
 	txt("Medallas · %d / %d"%[q.expedition_badges.size(),game.journey.routes.size()],Vector2(95,652),18,Badges.SUN)
 	for i in range(buttons.size()):
-		var col=int(i/6)
-		var row=i%6
-		var r=Rect2(476+col*365,204+row*82,351,72)
+		var col=int(i/7)
+		var row=i%7
+		var r=Rect2(476+col*365,204+row*70,351,65)
 		var active=idx==i
 		box(r,Color("#284b55") if active else Color("#203640"),Badges.TIDE if active else Color("#405762"),8)
 		if active:draw_rect(Rect2(r.position+Vector2(0,13),Vector2(3,46)),Badges.TIDE)
-		Badges.draw_badge(self,r.position+Vector2(35,36),19,JOURNAL_ICONS[i])
+		Badges.draw_badge(self,r.position+Vector2(35,32),19,JOURNAL_ICONS[i])
 		paragraph(str(buttons[i]),r.position+Vector2(65,12),271,20,LIGHT,1)
-		paragraph(JOURNAL_DETAILS[i],r.position+Vector2(65,39),270,14,MUTE,2)
+		paragraph(JOURNAL_DETAILS[i],r.position+Vector2(65,36),270,14,MUTE,2)
 		targets.append({"rect":r,"index":i})
 	var keys=[["↑↓←→","Elegir"],["A","Abrir","hz_a"],["B","Volver","hz_b"],["LT","Órdenes" if game.orders!=null else "La Sombra","hz_prev"],["RT","Farol","hz_next"]]
 	if game.ending.unlocked():keys.append(["X","Final","hz_x"])
 	elif q.chapter==9:keys.append(["X","Fiesta","hz_x"])
+	footer(keys)
+
+func guides_screen():
+	draw_rect(Rect2(0,0,1280,800),Color("#0d1a15e8"))
+	panel(Rect2(54,112,1172,610),"Guías locales","Tres guías sin conexión · Datos locales")
+	if game.guide_confirm:
+		paragraph("¿Borrar las preferencias y el historial de las tres guías?",Vector2(98,270),1060,28,LIGHT,3)
+		paragraph("Tu historia y tus objetos se conservan.",Vector2(98,353),1060,21,MUTE,2)
+		button(Rect2(98,480,515,66),"Borrar datos",true,-1,"hz_a")
+		button(Rect2(635,480,515,66),"Cancelar",false,-1,"hz_b")
+		footer([["A","Confirmar","hz_a"],["B","Cancelar","hz_b"]]);return
+	var names=["Español","Diversión","Apoyo"]
+	for i in range(3):
+		var r=Rect2(88+i*370,199,352,57)
+		var active=game.guide_tab==i
+		box(r,Color("#284b55") if active else Color("#203640"),Badges.TIDE if active else Color("#405762"),9)
+		centered(names[i],r,22,LIGHT if active else MUTE)
+		targets.append({"rect":r,"action":"guide_tab_"+str(i)})
+	var enabled=Guides.enabled(game.profile.d.guides,game.guide_kind())
+	txt("ACTIVA" if enabled else "EN PAUSA",Vector2(91,274),15,Badges.TIDE if enabled else MUTE)
+	paragraph(game.guide_reason(),Vector2(91,302),1090,20,LIGHT,2)
+	var rows=game.guide_rows()
+	for i in range(rows.size()):
+		button(Rect2(91,365+i*66,1090,59),str(rows[i].label),game.selected==i,i)
+	var keys=[["←→","Guía"],["↑↓","Elegir"],["A","Abrir","hz_a"],["Y","Pausar / activar","hz_y"],["B","Bitácora","hz_b"]]
+	if game.guide_tab==1:keys=[["←→","Guía"],["↑↓","Elegir"],["A","Más / abrir","hz_a"],["X","Menos","hz_x"],["Y","Pausar","hz_y"],["B","Volver","hz_b"]]
 	footer(keys)
 
 const SHOP_ACCENTS=[Color("#ffc66e"),Color("#4de0bc"),Color("#83baff"),Color("#f58c94"),Color("#c7a0ff")]
@@ -798,6 +828,7 @@ func care():
 	footer([["↑↓","Elegir"],["A","Confirmar","hz_a"],["Y","Pista","hz_y"],["B","Volver","hz_b"]])
 
 func review():
+	if not game.recall_ui.is_empty():recall_screen();return
 	var v=game.review
 	if v.is_empty() or not v.has("q"):return
 	panel(Rect2(91,247,1098,475),"Español en contexto","%s · Frase %d de %d"%[v.q.topic,v.index+1,v.queue.size()])
@@ -1055,7 +1086,9 @@ func expedition_screen():
 			var unlocked=p.chapter>=int(route.gate)
 			box(rect,Color("#405746") if game.selected==i else Color("#203a30"),GOLD if game.selected==i else Color("#728977"),12)
 			draw_circle(rect.position+Vector2(37,52),19,Color("#1c3029"));centered(str(i+1),Rect2(rect.position+Vector2(12,27),Vector2(50,50)),22,GOLD)
-			paragraph(route.name,rect.position+Vector2(72,14),540,26,LIGHT if unlocked else MUTE,1)
+			paragraph(route.name,rect.position+Vector2(72,14),480,26,LIGHT if unlocked else MUTE,1)
+			if route.id==game.journey.suggested_route:
+				txt("Sugerida",rect.position+Vector2(602,16),16,Badges.TIDE)
 			var status="Capítulo %d requerido"%route.gate if not unlocked else ("Completado hoy" if int(p.expedition_days.get(route.id,0))==p.day else ("Medalla conseguida · Repetible" if route.id in p.expedition_badges else "3 pistas · 3 hallazgos"))
 			txt(status,rect.position+Vector2(72,54),18,GREEN if route.id in p.expedition_badges else MUTE)
 			if unlocked:txt("$%d"%route.cash,rect.position+Vector2(603,65),20,GOLD)
@@ -1086,6 +1119,7 @@ func expedition_screen():
 
 # Sentence practice: the line someone said, then three ways to answer it on A, B, X.
 func construct_screen():
+	if not game.recall_ui.is_empty():recall_screen();return
 	var p=game.journey.puzzle
 	if p.is_empty():return
 	draw_rect(Rect2(0,0,1280,800),Color("#101e18df"))
@@ -1099,6 +1133,31 @@ func construct_screen():
 	else:txt("Y   Escúchala   ·   Hear it (counts as help)",Vector2(103,520),18,MUTE)
 	if p.wrong:txt("Casi. Prueba otra tarjeta.   ·   Not quite, try another card.",Vector2(103,566),18,MUTE)
 	footer([[Pick.keys(p.options.size()),"Responder"],["Y","Pista","hz_y"],["LB","Escuchar","hz_lb"],["≡","Salir","hz_menu"]])
+
+func recall_screen():
+	var r=game.recall_ui
+	draw_rect(Rect2(0,0,1280,800),Color("#101e18df"))
+	panel(Rect2(64,150,1152,568),"Práctica de memoria","Responde a la situación" if r.kind=="say" else "Recuerda la frase en español")
+	box(Rect2(94,243,1092,144),Color("#17332ff5"),Badges.TIDE,12)
+	paragraph(str(r.cue),Vector2(118,259),1042,27,LIGHT,3)
+	if r.translated and not str(r.translation).is_empty():
+		paragraph(str(r.translation),Vector2(118,349),1042,18,MUTE,2)
+	if int(r.phase)==0:
+		paragraph("Dila en voz alta o en silencio.",Vector2(118,424),1035,25,GOLD,2)
+		paragraph("Say it before revealing the model. No microphone needed. You can skip to the choices.",Vector2(118,474),1035,20,MUTE,2)
+		button(Rect2(118,561,520,65),"Revelar modelo",true,-1,"hz_a")
+		button(Rect2(654,561,520,65),"Ir a las opciones",false,-1,"hz_b")
+		if r.kind=="say":
+			footer([["A","Revelar","hz_a"],["Y","Traducir","hz_y"],["LB","Escuchar","hz_lb"],["B","Opciones","hz_b"]])
+		else:footer([["A","Revelar","hz_a"],["B","Opciones","hz_b"]])
+		return
+	paragraph(str(r.model),Vector2(118,407),1040,25,GOLD,2)
+	if not str(r.model_en).is_empty():paragraph(str(r.model_en),Vector2(118,464),1040,18,MUTE,2)
+	paragraph("¿Cómo te fue? Acepta también otras respuestas naturales.",Vector2(118,501),1040,19,LIGHT,1)
+	var labels=["Necesité el modelo","Lo recordé despacio","Lo recordé bien"]
+	for i in range(3):
+		button(Rect2(118+i*354,552,340,67),labels[i],int(r.rating)==i,-1,"recall_rate_"+str(i))
+	footer([["↑↓","Elegir"],["A","Guardar valoración","hz_a"],["B","Seguir sin valorar","hz_b"]])
 func star(center: Vector2,radius: float,filled: bool):
 	var pts=PackedVector2Array()
 	for i in range(10):

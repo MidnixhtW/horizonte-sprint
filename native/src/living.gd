@@ -272,6 +272,7 @@ func route_goal() -> Vector2:
 	return Vector2(-999,-999)
 
 func open_contracts():
+	g.guide_activity("neighbors")
 	if g.profile.d.english and not g.profile.d.contract.is_empty():g.profile.d.contract.assisted=true;g.checkpoint()
 	g.mode="contracts";g.selected=0
 func contract_action(i: int):
@@ -292,30 +293,58 @@ func train(i: int) -> bool:
 	g.checkpoint();g.sound("ok");return true
 
 func review_queue() -> Array:
-	# One memory decides: due lines (Clinic wounds first, then lowest recall), new lines, then the rest.
+	# Reserve room for delayed recall and new material so a large recognition
+	# backlog cannot starve either. Clinic wounds still take priority.
 	var m=g.profile.memory;var d=g.profile.d
+	var recall=preload("res://src/recall.gd")
+	var guides=preload("res://src/local_guides.gd")
+	var now=m.clock_now()
 	var due=[]
+	var oral=[]
 	var fresh=[]
 	var ready=[]
 	for c in cards:
 		var r=m.row(d,c.id)
-		if int(r.attempts)==0:fresh.append(c)
+		if recall.is_due(d.recall,"read_"+str(c.id),now):oral.append(c)
+		elif int(r.attempts)==0:fresh.append(c)
 		elif m.due(d,c.id):due.append(c)
 		else:ready.append(c)
 	due.sort_custom(func(a,b):
 		var wa=0 if m.row(d,a.id).wound.is_empty() else 1;var wb=0 if m.row(d,b.id).wound.is_empty() else 1
 		if wa!=wb:return wa>wb
-		return m.retrievability(d,a.id)<m.retrievability(d,b.id))
+		var ra=m.retrievability(d,a.id)-.08*guides.focus(d.guides,m.card_id(a.id))
+		var rb=m.retrievability(d,b.id)-.08*guides.focus(d.guides,m.card_id(b.id))
+		return ra<rb)
 	fresh.shuffle();ready.shuffle()
-	fresh.sort_custom(func(a,b):return m.priority(d,a.id)>m.priority(d,b.id))
+	oral.sort_custom(func(a,b):return int(d.recall["read_"+str(a.id)].due)<int(d.recall["read_"+str(b.id)].due))
+	fresh.sort_custom(func(a,b):
+		return m.priority(d,a.id)+4.0*guides.focus(d.guides,m.card_id(a.id))>m.priority(d,b.id)+4.0*guides.focus(d.guides,m.card_id(b.id)))
 	ready.sort_custom(func(a,b):return m.priority(d,a.id)>m.priority(d,b.id))
-	var out=due+fresh+ready
-	return out.slice(0,mini(5,out.size()))
+	var out=due.slice(0,3)+oral.slice(0,1)+fresh.slice(0,1)
+	for c in due+oral+fresh+ready:
+		if out.size()>=5:break
+		if not out.has(c):out.append(c)
+	return out
 func options(c: Dictionary) -> Array:
-	var same=cards.filter(func(a):return a.topic==c.topic and a.id!=c.id)
-	same.shuffle()
+	var stage=int(g.profile.memory.row(g.profile.d,c.id).stage)
+	var candidates=[]
+	var words=str(c.line).to_lower().split(" ",false)
+	for a in cards:
+		if a.id==c.id or str(a.line).to_lower()==str(c.line).to_lower() or str(a.en).to_lower()==str(c.en).to_lower():continue
+		var overlap=0
+		var aw=str(a.line).to_lower().split(" ",false)
+		for w in aw:
+			if w.length()>3 and words.has(w):overlap+=1
+		var score=(5.0 if a.topic==c.topic else 0.0)-absf(float(aw.size()-words.size()))*.18
+		score+=minf(3.0,float(overlap))*(1.0 if stage>=2 else -.5)
+		candidates.append({"line":a.line,"en":a.en,"score":score+randf()*.8})
+	candidates.sort_custom(func(a,b):return float(a.score)>float(b.score))
 	var opts=[c.line]
-	for i in range(mini(2,same.size())):opts.append(same[i].line)
+	var meanings=[str(c.en).to_lower()]
+	for a in candidates:
+		if opts.has(a.line) or meanings.has(str(a.en).to_lower()):continue
+		opts.append(a.line);meanings.append(str(a.en).to_lower())
+		if opts.size()>=3:break
 	opts.shuffle();return opts
 # The porch review grades through the one memory hook; a miss never lowers a stage.
 func review_record(id: String, good: bool, assisted: bool,ticket:String=""):

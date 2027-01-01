@@ -1,6 +1,8 @@
 extends RefCounted
 const PATH = "user://guardianes.json"
 const Memory = preload("res://src/memory.gd")
+const Recall = preload("res://src/recall.gd")
+const Guides = preload("res://src/local_guides.gd")
 var memory
 var escalera=null
 var save_path = PATH
@@ -28,7 +30,7 @@ func _init(c, testing: bool = false):
 		load_profile()
 
 func fresh() -> Dictionary:
-	return {"active_gear":"","active_business":"","decor":"","version":5,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{},"chapters":{},"director":{},"ending_pending":false}
+	return {"active_gear":"","active_business":"","decor":"","version":5,"relay":{},"rain_text":0,"rain_help":0,"hunts":[],"air":preload("res://src/coast.gd").restore({}),"chase":preload("res://src/chase.gd").restore({}),"spark":false,"pace":0,"spanish":0,"asked_at":0,"voice_help":0,"supported":0,"written":0,"rival_day":0,"rival_wins":0,"rival_method":"","storm":false,"trail_id":0,"wind_order":[1,3,0],"wind_step":0,"wind_aid":false,"wind_tried":false,"wind_read":[],"roof_power":"","echoes":[],"promise":"","luz_best":0.0,"roofs":false,"plaza_best":0.0,"tide_best":0.0,"chapter":0,"cash":55,"xp":0,"day":1,"hp":24,"meal":0,"fit":"hoodie","hat":"","pet":"","owned":["trail","hoodie"],"levels":{},"clues":[],"chests":[],"care_day":0,"daily":{},"room":"","x":17.0,"y":21.0,"learn":{},"outcome":"","fish":0,"english":false,"immersion":true,"music":true,"voice":true,"reduce_motion":false,"hints":true,"settings":{"rumble":true,"fps":60,"tts":false},"activity":{},"minute":540,"skills":{"explorer":0,"speaker":0,"guardian":0},"contract":{},"completed":[],"discovered":[],"bosses":{},"memories":[],"bonds":{},"greeted":{},"plots":[{},{},{},{}],"crops":{},"pet_affinity":{},"memory":memory.fresh(),"recall":{},"guides":Guides.fresh(),"errands":{},"expedition":{},"expedition_badges":[],"expedition_days":{},"trial_days":{},"trial_wins":{},"calls":{},"talks":{},"chapters":{},"director":{},"ending_pending":false}
 
 func normalise(raw: Dictionary) -> Dictionary:
 	var out = fresh()
@@ -38,6 +40,12 @@ func normalise(raw: Dictionary) -> Dictionary:
 			out[key] = raw[key]
 		elif raw.has(key) and (typeof(out[key]) in [TYPE_INT,TYPE_FLOAT]) and (typeof(raw[key]) in [TYPE_INT,TYPE_FLOAT]):
 			out[key] = raw[key]
+	out.guides=Guides.restore(raw.get("guides",{}) if raw.get("guides",{}) is Dictionary else {})
+	var allowed={}
+	for q in content.read_json("learning",[]):allowed["read_"+str(q.id)]=true
+	for q in memory.data.dialogues:
+		if q.has("construct"):allowed["say_"+str(q.id)]=true
+	out.recall=Recall.restore(out.recall,allowed)
 	for k in ["chapter","cash","xp","day","hp","meal","care_day","fish"]:
 		out[k] = int(clampf(float(out[k]),0.0,100000000.0))
 	# Version 5: one FSRS memory card per concept. Older saves migrate without losing anything.
@@ -352,6 +360,7 @@ func restart() -> bool:
 	var before=d
 	d=fresh()
 	for k in ["english","immersion","music","voice","reduce_motion","settings"]:d[k]=before[k]
+	d.guides.enabled=before.guides.enabled.duplicate()
 	if not save():d=before;return false
 	return true
 
@@ -438,6 +447,7 @@ func remember(key: String, correct: bool, assisted: bool,context: String="",tick
 	if key.is_empty():return {}
 	var out=memory.record(d,key,context,ticket,correct,assisted,-1,options)
 	if not out.get("first",false):return out
+	Guides.answer(d.guides,memory.card_id(key),correct,assisted)
 	if escalera!=null:escalera.observe(d,key,correct,assisted,context,options,out,detail)
 	# profile.learn is the old per-phrase tally, kept for screens that read it.
 	var row = d.learn.get(key,{"seen":0,"correct":0,"cold":0})

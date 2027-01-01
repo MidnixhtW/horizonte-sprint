@@ -771,6 +771,8 @@ func run(game):
 	load("res://tests/rules_guard_test.gd").new().run(self)
 	print("TEST: one memory, FSRS-4.5, wounds, lock-in and version 4 migration")
 	load("res://tests/memory_fsrs_test.gd").new().run(self)
+	load("res://tests/recall_test.gd").new().run(self)
+	load("res://tests/local_guides_test.gd").new().run(self)
 	print("TEST: Órdenes de hoy, La escalera v3, the Clinic deck, coins, ceremony and the boss offer")
 	load("res://tests/orders_test.gd").new().run(self)
 	print("TEST: El Director lessons and Ritmo pacing")

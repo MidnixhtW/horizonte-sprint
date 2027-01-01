@@ -5,6 +5,8 @@ const WorldView = preload("res://src/world_view.gd")
 const UI = preload("res://src/interface.gd")
 const Living = preload("res://src/living.gd")
 const Journey = preload("res://src/journey.gd")
+const Recall = preload("res://src/recall.gd")
+const Guides = preload("res://src/local_guides.gd")
 const Family = preload("res://src/family.gd")
 const CARE = [
 	["Tu compañero tiene sed. ¿Qué haces?","Your companion is thirsty. What do you do?","Le doy agua fresca.","Le doy una manta.","Le cierro la puerta."],
@@ -29,7 +31,7 @@ const GOODS = {"tinto":"Tinto","leche":"Leche","azucar":"Azúcar","arepa":"Arepa
 const GOODS_EN = {"tinto":"Black coffee","leche":"Milk","azucar":"Sugar","arepa":"Corn cake","agua":"Water","pan":"Bread","papel":"Paper","cuerda":"Cord","vela":"Candle"}
 const CAT = ["fits","pets","gear","home","business"]
 const CAT_LABEL = ["Vestuario","Compañeros","Equipo","Mi casa","Inversiones"]
-const JOURNAL_ROWS = 12   # the journal list; row 11 is "Órdenes de hoy"
+const JOURNAL_ROWS = 13
 var content
 var living
 var journey
@@ -122,6 +124,11 @@ var job: Dictionary={}
 var combat: Dictionary={}
 var care: Dictionary={}
 var review: Dictionary={}
+var recall_ui: Dictionary={}
+var recall_offered: Dictionary={}
+var guide_tab=0
+var guide_confirm=false
+var guide_clock=0.0
 var category=0
 var shop_focus=0
 var shop_filter=0
@@ -354,6 +361,15 @@ func _process(delta):
 	if mode=="orders" and orders!=null and not focus_paused:orders.tick(delta)
 	if not chapter_chase.is_empty():chapter_chase_check()
 	if mode=="world" and not focus_paused:
+		if not test_mode:
+			guide_clock+=delta
+			if guide_clock>=2.0:
+				guide_clock=0.0
+				var now=profile.memory.clock_now()
+				if toast_timer<=0 and room_id.is_empty() and job.is_empty() and Guides.prompt_due(profile.d.guides,now):
+					Guides.prompted(profile.d.guides,now)
+					announce("Tu guía tiene una sugerencia. Abre la bitácora → Guías locales.",4)
+					checkpoint()
 		if director!=null:director.tick(delta)
 		# A rank-up from anywhere (a fight, a chase, a lesson) gets its ceremony back in the barrio.
 		if orders!=null and job.is_empty() and orders.ceremony_due():
@@ -471,6 +487,12 @@ func handle(a: String):
 		input_delay=.12
 		return
 	if input_delay>0: return
+	if not recall_ui.is_empty():
+		recall_input(a)
+		return
+	if mode=="guides":
+		guide_input(a)
+		return
 	if mode=="relay":
 		if relay.watching:
 			if a=="hz_b":mode="title";selected=0;input_delay=.18
@@ -644,9 +666,10 @@ func handle(a: String):
 					10:family.open()
 					11:
 						if orders!=null:orders.open()
+					12:open_guides()
 			elif a=="hz_down": selected=posmod(selected+1,JOURNAL_ROWS)
 			elif a=="hz_up": selected=posmod(selected-1,JOURNAL_ROWS)
-			elif a in ["hz_left","hz_right"]:selected=posmod(selected+6,JOURNAL_ROWS)
+			elif a in ["hz_left","hz_right"]:selected=mini(selected+7,12) if selected<7 else selected-7
 		"shop": shop_input(a)
 		"chest":
 			if a in ["hz_a","hz_b"]:
@@ -675,7 +698,7 @@ func handle(a: String):
 			elif a=="hz_a": fish_cast()
 
 func close_overlay():
-	mode="world";selected=0;dialog={};dialog_callback=Callable();input_delay=.12;motion_grace=.18
+	mode="world";selected=0;dialog={};dialog_callback=Callable();recall_ui={};input_delay=.12;motion_grace=.18
 	if ui: ui.queue_redraw()
 
 func announce(text: String,seconds: float=2.5,detail: String=""):
@@ -1350,10 +1373,120 @@ func settle_victory():
 func guardian_memory()->String:
 	return "Emily: Lo escuchaste. Ahora viene a la fiesta." if profile.d.outcome=="peace" else "Emily: Le ganaste. ¡Andrés sigue contando la pelea!"
 
+func open_guides():
+	mode="guides";guide_tab=0;guide_confirm=false;selected=0
+
+func guide_kind()->String:return Guides.KINDS[guide_tab]
+
+func guide_available()->Array:
+	var a=["neighbors","shop"]
+	if journey.routes.any(func(r):return journey.available(r)):a.append("explore")
+	if journey.by_concept.values().any(func(q):return int(q.gate)<=int(profile.d.chapter)):a.append("practice")
+	return a
+
+func guide_activity_name(k:String)->String:
+	return {"explore":"Expediciones","neighbors":"Encargos del barrio","practice":"Respuestas en contexto","shop":"Tienda"}.get(k,"Sin sugerencia")
+
+func guide_launch(k:String):
+	match k:
+		"focus":guide_focus_launch()
+		"review":open_review()
+		"practice":journey.open_practice()
+		"explore":journey.open()
+		"neighbors":living.open_contracts()
+		"shop":open_shop()
+
+func guide_focus_launch():
+	# Put the most useful available concept first, while retaining normal review
+	# scheduling and the game's existing authored answer feedback.
+	var d=profile.d.guides
+	var best={};var best_score=0.0
+	for row in d.spanish.recent:
+		var key=str(row.key)
+		var score=Guides.focus(d,key)
+		if score<=0 or score<best_score:continue
+		var card=living.cards.filter(func(c):return profile.memory.card_id(c.id)==key)
+		if not card.is_empty():best={"type":"review","q":card[0]};best_score=score
+		elif journey.by_concept.has(key) and int(journey.by_concept[key].gate)<=int(profile.d.chapter):
+			best={"type":"practice","q":journey.by_concept[key]};best_score=score
+	if best.is_empty():open_review();return
+	if best.type=="practice":
+		guide_activity("practice")
+		journey.start_puzzle(best.q,"review",Callable());return
+	var queue=[best.q]
+	for c in living.review_queue():
+		if c.id!=best.q.id and queue.size()<5:queue.append(c)
+	mode="review";selected=0
+	review={"index":0,"clean":0,"help":profile.d.english,"wrong":false,"queue":queue}
+	review_question()
+
+func guide_rows()->Array:
+	if guide_tab==0:
+		var rows=[{"label":"Repasar frases","action":"review"},{"label":"Practicar respuestas","action":"practice"}]
+		if Guides.enabled(profile.d.guides,"spanish") and profile.d.guides.spanish.recent.any(func(r):return Guides.focus(profile.d.guides,str(r.key))>0):
+			rows.push_front({"label":"Practicar una dificultad reciente","action":"focus"})
+		return rows
+	if guide_tab==1:
+		var suggestion=Guides.suggest(profile.d.guides,guide_available())
+		var rows=[{"label":"Abrir sugerencia · "+guide_activity_name(suggestion),"action":"suggest"}]
+		for k in Guides.ACTIVITIES:
+			var vote=int(profile.d.guides.fun.votes.get(k,0))
+			rows.append({"label":guide_activity_name(k)+" · Preferencia %+d"%vote,"action":"vote_"+k})
+		return rows
+	return [{"label":"Repasar frases","action":"review"},{"label":"Practicar respuestas","action":"practice"},{"label":"Borrar datos de las guías","action":"clear"}]
+
+func guide_reason()->String:
+	var d=profile.d.guides
+	if not Guides.enabled(d,guide_kind()):return "Guía en pausa. Puedes activarla con Y."
+	if guide_tab==0:
+		var best="";var weight=0.0
+		for row in d.spanish.recent:
+			var w=Guides.focus(d,str(row.key))
+			if w>weight:weight=w;best=str(row.key)
+		var label=profile.memory.label(best) if not best.is_empty() else ""
+		return "Prácticas registradas · %d"%d.spanish.total+("  |  Repasar: "+label if not label.is_empty() else "  |  Sin dificultades recientes registradas")
+	if guide_tab==1:return "Elige una actividad y marca más con A o menos con X. La sugerencia usa tus votos y las actividades que abres."
+	var reason={"review":"Varias respuestas recientes necesitaron otro intento. Un repaso puede ayudarte.","practice":"Has usado varias pistas recientemente. Prueba recordar antes de mirar.","steady":"Tus respuestas recientes no indican una dificultad repetida.","observe":"Aún hay pocos datos para sugerir ayuda."}.get(Guides.advice(d),"Guía en pausa.")
+	return str(reason)+"  ·  Sin ayuda: %d/%d"%[d.support.recent.count(2),d.support.recent.size()]
+
+func guide_input(a:String):
+	if guide_confirm:
+		if a=="hz_a":
+			Guides.clear(profile.d.guides);guide_confirm=false;checkpoint()
+		elif a=="hz_b":guide_confirm=false
+		return
+	if a.begins_with("guide_tab_") and a.right(1) in ["0","1","2"]:
+		guide_tab=int(a.right(1));selected=0;return
+	if a in ["hz_left","hz_right"]:
+		guide_tab=posmod(guide_tab+(1 if a=="hz_right" else -1),3);selected=0;input_delay=.12;return
+	if a=="hz_b":mode="journal";selected=12;input_delay=.12;return
+	if a=="hz_y":
+		var k=guide_kind();profile.d.guides.enabled[k]=not Guides.enabled(profile.d.guides,k)
+		checkpoint();return
+	var rows=guide_rows()
+	if a in ["hz_up","hz_down"]:
+		selected=posmod(selected+(1 if a=="hz_down" else -1),rows.size());input_delay=.12;return
+	if selected<0 or selected>=rows.size():return
+	var action=str(rows[selected].action)
+	if a=="hz_x" and guide_tab==1 and action.begins_with("vote_"):
+		Guides.vote(profile.d.guides,action.substr(5),-1);checkpoint();return
+	if a!="hz_a":return
+	if action=="clear":guide_confirm=true
+	elif action=="suggest":
+		var k=Guides.suggest(profile.d.guides,guide_available())
+		if not k.is_empty():guide_launch(k)
+	elif action.begins_with("vote_"):
+		Guides.vote(profile.d.guides,action.substr(5),1);checkpoint()
+	else:guide_launch(action)
+
+func guide_activity(k:String):
+	Guides.activity(profile.d.guides,k)
+
 func open_journal():
 	mode="journal";selected=10 if family.only_call_left() else 0;input_delay=.09
 
 func open_shop(cat=0):
+	guide_activity("shop")
 	mode="shop";category=clampi(cat,0,4);shop_focus=0;shop_filter=0;shop_detail=false;shop_confirm="";input_delay=.1
 
 func shop_items() -> Array:
@@ -1453,6 +1586,57 @@ func care_answer(i: int):
 
 func open_review():
 	mode="review";selected=0;review={"index":0,"clean":0,"help":profile.d.english,"wrong":false,"queue":living.review_queue()};review_question()
+
+# A recall offer is optional. Revealing a model makes the following pick
+# assisted, even if the player rated their own attempt as ready.
+func begin_recall(key:String,kind:String,cue:String,translation:String,model:String,model_en:String)->bool:
+	if test_mode or cue.is_empty() or model.is_empty():return false
+	var m=profile.memory
+	var now=m.clock_now()
+	if not Recall.offer(profile.d.recall,key,now,recall_offered,m.local_day(now)):return false
+	recall_ui={"key":key,"kind":kind,"cue":cue,"translation":translation,"model":model,"model_en":model_en,"phase":0,"rating":0,"translated":false}
+	return true
+
+func recall_input(a:String):
+	if recall_ui.phase==0:
+		if a=="hz_y" and recall_ui.kind=="say":recall_ui.translated=true
+		elif a=="hz_lb" and recall_ui.kind=="say":speak(recall_ui.cue)
+		elif a=="hz_a":
+			recall_ui.phase=1;recall_ui.rating=0
+			speak(recall_ui.model)
+		elif a=="hz_b":finish_recall(-1)
+	else:
+		if a in ["recall_rate_0","recall_rate_1","recall_rate_2"]:
+			finish_recall(int(a.right(1)))
+		elif a in ["hz_up","hz_down"]:
+			recall_ui.rating=clampi(int(recall_ui.rating)+(1 if a=="hz_down" else -1),0,2)
+			input_delay=.12
+		elif a=="hz_a":finish_recall(int(recall_ui.rating))
+		elif a=="hz_b":finish_recall(-1)
+
+func finish_recall(rating:int):
+	if recall_ui.is_empty():return
+	var r=recall_ui
+	recall_ui={}
+	var assisted=int(r.phase)>0 or bool(r.translated)
+	if rating>=0 and int(r.phase)>0:
+		var now=profile.memory.clock_now()
+		Recall.rate(profile.d.recall,r.key,rating,now,profile.memory.local_day(now),profile.memory.bias*60)
+		checkpoint()
+	if r.kind=="say" and mode=="construct":
+		if assisted:journey.puzzle.help=true;journey.sync_route_help()
+	elif r.kind=="read" and mode=="review":
+		if assisted:review.help=true;review.listen_only=false
+		elif review.listen_only:speak(review.q.line)
+	selected=0;input_delay=.15
+
+func recall_due_count()->int:
+	var n=0
+	var now=profile.memory.clock_now()
+	for key in profile.d.recall:
+		if Recall.is_due(profile.d.recall,key,now):n+=1
+	return n
+
 func review_question():
 	if review.queue.is_empty():close_overlay();return
 	var q=review.queue[int(review.index)]
@@ -1460,7 +1644,10 @@ func review_question():
 	var row=profile.d.learn.get(q.id,{})
 	review.listen_only=profile.d.voice and not profile.d.english and maxi(int(row.get("stage",0)),int(profile.memory.row(profile.d,q.id).stage))>=2 and content.voices.has(q.line) and not test_mode
 	last_voice=""
-	if review.listen_only:speak(q.line)
+	var seen=int(profile.memory.row(profile.d,q.id).attempts)>0 or int(row.get("stage",0))>0
+	var offered=false
+	if seen:offered=begin_recall("read_"+str(q.id),"read",str(q.en),"",str(q.line),"")
+	if review.listen_only and not offered:speak(q.line)
 func review_answer(i: int):
 	if mode!="review" or i<0 or i>=review.options.size():return
 	var ok=review.options[i]==review.q.line

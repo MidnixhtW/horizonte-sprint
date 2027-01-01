@@ -4,7 +4,7 @@ A Costeño Spanish learning RPG set in Cartagena. The main game is Horizonte Dor
 
 ## Play
 
-Download `Horizonte-Guardianes-Pulido-Linux.zip` from the latest release, extract the whole folder on the Deck and run `launch.sh`. `Horizonte-Guardianes-Pulido-x86_64.AppImage` is the same game in one file.
+Download `Horizonte-Guardianes-Guias-s163-Linux.zip` from the latest release, extract the whole folder on the Deck and run `launch.sh`. `Horizonte-Guardianes-Guias-s163-x86_64.AppImage` is the same game in one file.
 
 The last web version is 6.4 Camino Vivo, in release `s157`: `Horizonte.Sprint.html` for a browser and `Horizonte_Sprint-x86_64.AppImage` for Linux.
 

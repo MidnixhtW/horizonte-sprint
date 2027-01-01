@@ -9,6 +9,7 @@ var route_index={}
 var by_concept={}
 var puzzle={}
 var finished_message=""
+var suggested_route=""
 func offer_route()->bool:
 	if active().is_empty() or g.profile.d.expedition.hint:return false
 	open()
@@ -30,11 +31,21 @@ func step()->Dictionary:
 func available(r:Dictionary)->bool:
 	return g.profile.d.chapter>=int(r.gate) and int(g.profile.d.expedition_days.get(r.id,0))<g.profile.d.day
 func open():
+	g.guide_activity("explore")
+	suggested_route=""
+	var candidates=[]
+	if active().is_empty():
+		for r in routes:
+			if available(r):candidates.append({"id":r.id,"completed":r.id in g.profile.d.expedition_badges})
+	suggested_route=preload("res://src/local_guides.gd").route_suggestion(g.profile.d.guides,candidates)
 	g.mode="expedition";g.selected=0;g.input_delay=.1
+	for i in range(routes.size()):
+		if routes[i].id==suggested_route:g.selected=i;break
 func start(id:String)->bool:
 	if not route_index.has(id) or not active().is_empty() or not g.profile.d.contract.is_empty():return false
 	var r=route_index[id]
 	if not available(r):return false
+	preload("res://src/local_guides.gd").route_started(g.profile.d.guides,id)
 	g.profile.d.expedition={"id":id,"step":0,"clue_ticket":g.profile.memory.begin(g.profile.d),"build_ticket":"","hint":false,"assisted":false,"wrong_sites":[],"found":false,"build_help":false,"build_wrong":false,"clean":0}
 	g.close_overlay();g.checkpoint();g.refresh_route()
 	g.announce("Expedición: "+r.name,3)
@@ -129,8 +140,22 @@ func choose_puzzle()->Dictionary:
 	for q in by_concept.values():
 		if int(q.gate)<=g.profile.d.chapter:eligible.append("construct_"+q.id)
 	var ranked=g.profile.memory.rank(g.profile.d,eligible)
-	return by_concept.get(str(ranked[0]).substr(10),{}) if not ranked.is_empty() else {}
+	# Revisit a previously self-rated response when its interval has elapsed.
+	var recall=preload("res://src/recall.gd")
+	var now=g.profile.memory.clock_now()
+	for key in ranked:
+		var id=str(key).substr(10)
+		if recall.is_due(g.profile.d.recall,"say_"+id,now):
+			return by_concept.get(id,{})
+	var guides=preload("res://src/local_guides.gd")
+	var best="";var score=-INF
+	for key in ranked.slice(0,8):
+		var id=str(key).substr(10)
+		var value=g.profile.memory.priority(g.profile.d,str(key))+4.0*guides.focus(g.profile.d.guides,id)
+		if value>score:score=value;best=id
+	return by_concept.get(best,{})
 func open_practice():
+	g.guide_activity("practice")
 	var q=choose_puzzle()
 	if q.is_empty():g.announce("Todavía no hay frases.");return
 	start_puzzle(q,"review",Callable())
@@ -138,6 +163,8 @@ func start_puzzle(q:Dictionary,context:String,callback:Callable,ticket:String=""
 	puzzle={"q":q,"options":Pick.deal(q.choices),"tried":[],"context":context,"callback":callback,"ticket":g.profile.memory.begin(g.profile.d) if ticket.is_empty() else ticket,"help":help or g.profile.d.english,"wrong":wrong}
 	g.mode="construct";g.selected=0;g.input_delay=.1
 	g.last_voice=""
+	if not puzzle.help and not puzzle.wrong:
+		g.begin_recall("say_"+str(q.id),"say",str(q.line),str(q.en),str(q.construct.sentence),str(q.construct.en))
 func sync_route_help():
 	if puzzle.context=="exploration" and not active().is_empty():
 		g.profile.d.expedition.build_help=puzzle.help;g.profile.d.expedition.build_wrong=puzzle.wrong
