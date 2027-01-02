@@ -887,6 +887,7 @@
     },
     {
      "kind": "trap",
+     "cafe_table": true,
      "en": "Saying «estoy hambre». And using «es rico» for the plate in front of you: «el mango es rico» is mangoes in general, «está rico» is this one right now.",
      "hook": "Hunger is a backpack: you HAVE it (tengo). Taste is a mood: the food ESTÁ rico right now."
     }
@@ -1079,8 +1080,8 @@
      "mode": "respond",
      "es": "¿Quieres más, mijo? Hay bastante.",
      "en": "Want more, dear? There's plenty.",
-     "ask": "¿Qué le contestas?",
-     "ask_en": "What do you answer?",
+     "ask": "Ya comiste y no quieres más.",
+     "ask_en": "You have finished eating and do not want more.",
      "choices": [
       {
        "es": "No, gracias. Estoy lleno, está horrible.",
@@ -1100,7 +1101,7 @@
        "es": "No, gracias. Estoy lleno, estaba delicioso.",
        "en": "No, thanks. I'm full, it was delicious.",
        "ok": true,
-       "why": "Turn it down, but praise the food. That keeps it warm.",
+       "why": "Estoy lleno means full now; estaba delicioso recalls the taste. Turn it down warmly.",
        "voiced": true
       }
      ],
@@ -1345,8 +1346,8 @@
       "mode": "respond",
       "es": "¿Te gustó el arroz con coco?",
       "en": "Did you like the coconut rice?",
-      "ask": "¿Qué le contestas?",
-      "ask_en": "What do you answer?",
+      "ask": "Recuerda el arroz que comiste.",
+      "ask_en": "Tell her how the rice you ate tasted.",
       "choices": [
        {
         "es": "Sí, ¡soy riquísimo!",
@@ -1366,7 +1367,7 @@
         "es": "Sí, ¡estaba riquísimo!",
         "en": "Yes, it was delicious!",
         "ok": true,
-        "why": "Estar for how the food tasted.",
+        "why": "Estaba riquísimo describes the taste you remember.",
         "voiced": false
        }
       ],
@@ -1381,14 +1382,14 @@
       "mode": "respond",
       "es": "Come más, mijo, que estás flaquito.",
       "en": "Eat more, dear, you're so skinny.",
-      "ask": "¿Qué le contestas?",
-      "ask_en": "What do you answer?",
+      "ask": "Ya terminaste de comer.",
+      "ask_en": "You have finished eating.",
       "choices": [
        {
         "es": "Gracias, pero ya estoy lleno. Estaba delicioso.",
         "en": "Thanks, but I'm full already. It was delicious.",
         "ok": true,
-        "why": "Say no softly and praise the food.",
+        "why": "Estoy lleno is how you feel now. Estaba delicioso recalls the finished meal.",
         "voiced": false
        },
        {

@@ -76,7 +76,7 @@ func run(t):
 	t.check(chapters.size()==14,"training reads 14 chapters")
 	decks(t);brief(t);order(t);right_path(t);wrong_path(t);tickets(t);ko(t);stars(t);boss(t);leave(t);saved_at_end(t);feel(t)
 	intents(t);counter(t);no_timer(t);serious(t);boss_art(t);finale(t)
-	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t);door_visit(t);guided_combat(t)
+	train_layer(t);listen_first(t);voice_wait(t);early_break(t);guided_intro(t);guided_reply(t);choice_feedback(t);cafe_counter(t);cafe_table(t);door_visit(t);guided_combat(t)
 
 # A correct answer opens a separate action phase. Training uses the widest
 # target and a smaller damage bonus; retries/English never change its radius.
@@ -915,6 +915,64 @@ func cafe_counter(t):
 			t.check(str(it.ask).contains("sin azúcar") and it.choices[0].es=="Con azúcar, por favor." and not it.choices[0].ok,"sugar choice is judged against Emily's explicit order")
 		if it.id=="c02_t03":
 			t.check(str(it.ask).contains("camino") and it.choices[0].es=="Aquí, por favor." and not it.choices[0].ok,"here or to go is judged against a travel goal")
+
+# The temporal contrast occurs after the shelf, before the first graded reply.
+func open_cafe_table(tr):
+	tr.open("c02","brief")
+	tr.action("hz_a");tr.action("hz_a")
+	tr.action("hz_right");tr.action("hz_a");tr.action("hz_a");tr.action("hz_a")
+	tr.action("hz_right");tr.action("hz_right");tr.action("hz_a");tr.action("hz_right");tr.action("hz_a");tr.action("hz_a")
+	var guard=0
+	while tr.phase=="brief" and not tr.cards[tr.card].get("cafe_table",false) and guard<20:
+		tr.action("hz_a");guard+=1
+
+func cafe_table(t):
+	var g=stub(t);var tr=Training.new(g);var d=g.profile.d
+	var prior=d.duplicate(true)
+	open_cafe_table(tr)
+	var v=tr.cafe_table
+	if not t.check(tr.phase=="brief" and tr.cards[tr.card].get("cafe_table",false) and v.stage=="model","meal contrast opens before training"):return
+	t.check(v.entry().es.contains("Está") and v.audio_line()==v.FULL_LINE,"model contrasts present and past, with original recorded refusal")
+	var heard=g.spoken.size()
+	tr.action("hz_lb")
+	t.check(g.spoken.size()==heard+1 and g.last_voice==v.FULL_LINE,"LB plays exact available refusal recording on model")
+	tr.action("hz_a")
+	t.check(v.stage=="act" and v.help and v.help_seen,"first attempt starts with meaning")
+	tr.action("hz_a")
+	t.check(v.error and v.stage=="act" and v.help and v.feedback.contains("Leave the plate"),"clearing active meal gives specific safe correction")
+	tr.tick(120.0)
+	t.check(v.stage=="act" and d==prior,"no timer, grade or reward from wrong action")
+	tr.action("hz_left");tr.action("hz_a")
+	t.check(v.stage=="receipt" and v.recommend_help,"correct physical response leaves plate, retains support")
+	tr.action("hz_x")
+	t.check(v.round==1 and v.stage=="act" and not v.help and not v.help_seen and g.last_voice==v.FULL_LINE,"changed family meal starts without gloss on explicit request, uses recording")
+	tr.action("hz_a")
+	t.check(v.error and v.help and v.feedback.contains("finished and declined"),"leaving plate after full/past reply gives specific correction")
+	tr.action("hz_prev");t.check(not v.help and v.help_seen,"hiding a shown correction does not erase assistance")
+	tr.action("hz_right");tr.action("hz_a")
+	t.check(v.stage=="receipt" and v.recommend_help,"clearing after refusal is safe and sticky support")
+	tr.action("hz_x")
+	t.check(v.round==2 and not v.help and v.entry().food==0,"different speaker and drink require changed recognition")
+	tr.action("hz_left");tr.action("hz_a")
+	t.check(v.stage=="receipt" and not v.recommend_help,"clean no-gloss action fades recommendation")
+	tr.action("hz_a")
+	t.check(tr.phase=="ask" and tr.pv==tr.pv_max and d==prior,"table completes to full health training, no save, money, grade or progress")
+	open_cafe_table(tr);tr.action("hz_x");tr.action("hz_b");tr.action("hz_a")
+	t.check(v.stage=="model" and v.round==0 and v.recommend_help,"B and reentry return to model")
+	tr.action("hz_a");tr.action("hz_rb")
+	t.check(tr.phase=="ask" and d==prior,"RB skips the table without awarding or harming")
+	var advanced=stub(t);advanced.profile.d.immersion=false;advanced.profile.d.english=false
+	var adv=Training.new(advanced);open_cafe_table(adv);adv.action("hz_rb")
+	t.check(adv.phase=="ask" and not adv.english and not adv.safe_rehearsal,"advanced skip retains ordinary training")
+	var mute=stub(t);mute.profile.d.voice=false
+	var tm=Training.new(mute);open_cafe_table(tm);heard=mute.spoken.size();tm.action("hz_lb");tm.action("hz_x")
+	t.check(mute.spoken.size()==heard and tm.cafe_table.stage=="act","muted model and practice remain readable without fake audio")
+	var c=chapters["c02"]
+	for it in c.train:
+		if it.id=="c02_t06":t.check(it.ask_en.contains("finished eating") and it.choices[2].why.contains("taste"),"refusal training explicitly anchors fullness and prior taste")
+	for it in c.boss.items:
+		if it.id=="c02_b03":t.check(it.ask_en.contains("rice you ate") and it.choices[2].why.contains("remember"),"boss reuses prior taste with changed food")
+		if it.id=="c02_b04":t.check(it.ask_en.contains("finished eating") and it.choices[0].why.contains("now"),"boss reuses full now and prior taste distinction")
 
 func guided_combat(t):
 	var g=stub(t);var tr=Training.new(g);tr.open("c01","brief");tr.action("hz_rb")
