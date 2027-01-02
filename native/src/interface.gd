@@ -346,7 +346,7 @@ func world_hud():
 		Badges.draw_badge(self,Vector2(573,46),17,"dash")
 		var ready=game.burst_wait<=0
 		txt("FLUJO" if game.flow_flash>0 else "IMPULSO",Vector2(597,23),15,Badges.SUN if game.flow_flash>0 else Badges.TIDE)
-		var hint="RB · Sigue la ruta" if ready and game.route_on and not game.route.is_empty() else ("RB · Listo" if ready else "Recargando")
+		var hint=("Mover + RB · Dash" if game.profile.d.english or game.profile.d.immersion else "Mover + RB") if ready else "Recargando"
 		if game.flow_flash>0:hint="Alcance extra"
 		txt(hint,Vector2(597,44),16,LIGHT if ready else MUTE)
 		if not game.profile.d.reduce_motion and not ready:

@@ -118,6 +118,7 @@ func burst(axis:Vector2):
 var route: Array=[]
 var route_target=Vector2(-999,-999)
 var route_cell=Vector2i(-99,-99)
+var route_dirty=false
 var lantern_pos=Vector2i(8,13)
 var daily_spots: Array=[]
 var job: Dictionary={}
@@ -342,7 +343,10 @@ func move_grid(delta: Vector2):
 			route_cell=cell
 			var at=route.find(cell)
 			if at>=0:route=route.slice(at+1)
-			elif route_wait<=0:refresh_route();route_wait=.35
+			elif route_on and room_id.is_empty():
+				# Never keep pointing back through a wall after a detour.
+				route=[];route_dirty=true
+				if route_wait<=0:refresh_route();route_wait=.35
 	context=nearest()
 
 func _process(delta):
@@ -376,7 +380,7 @@ func _process(delta):
 			orders.open();return
 		var day_before=profile.d.day
 		living.update(delta);update_neighbors(delta)
-		if route_on and room_id.is_empty() and target_location()!=route_target:refresh_route()
+		update_route()
 		if profile.d.day!=day_before:coast.notice=10
 		if coast.notice>0 and toast_timer<=0 and room_id=="" and job.is_empty():coast.notice-=delta
 		context=nearest()
@@ -1016,7 +1020,18 @@ func pathfind(start: Vector2i,dest: Vector2i, room: String="", exact:bool=false)
 		out.push_front(goal);goal=prev[goal]
 	return out
 
+func update_route():
+	if not route_on or not room_id.is_empty():return
+	if target_location()!=route_target:refresh_route()
+	# Neighbors can walk into the route, and a player can stop mid-detour.
+	# Replot even when the stick is released; hide stale directions until then.
+	if not route.is_empty() and blocked(route[0],""):
+		route=[];route_dirty=true
+	if route_dirty and route_wait<=0:refresh_route();route_wait=.35
+
 func refresh_route():
+	route_dirty=false
+	route_cell=Vector2i(pos.round())
 	route_target=Vector2(-999,-999)
 	if not route_on or not room_id.is_empty():route=[];return
 	var target=target_location()

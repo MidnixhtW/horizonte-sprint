@@ -247,6 +247,7 @@ func keep_clear(r:Rect2)->Vector2:
 # A small gold ribbon marks a cleared chapter.
 func chapter_plates():
 	var next=game.living.next_chapter()
+	var current_door=game.campaign_door() if game.route_on else {}
 	for b in game.builds:
 		var cid=str(game.living.chapter_at.get(b.id,""))
 		if cid.is_empty():continue
@@ -257,6 +258,10 @@ func chapter_plates():
 		var near=game.pos.distance_to(Vector2(b.dx,b.dy))<7.0
 		var row=game.living.chapter_row(cid)
 		if not is_next and not near:continue
+		# Preserve nearby optional destinations when approached, but do not let
+		# distant locked signs compete with the active door or trail.
+		if not current_door.is_empty() and b.id!=current_door.id:
+			if game.context.get("kind","")!="enter" or game.context.get("id","")!=b.id:continue
 		var pic=EXT.get(b.id,["house","townhouse","culture","workshop"][absi(hash(b.id))%4])
 		var t=data.sprite("exterior",pic)
 		var width=(w+h)*HW*.96
@@ -306,6 +311,8 @@ func draw_campaign_door(door:Dictionary):
 	draw_polyline(outline,Color("#15231dee"),7,true)
 	draw_polyline(outline,ink,3,true)
 	if game.pos.distance_to(Vector2(door.dx,door.dy))>=7.0:return
+	# Label the actionable entrance; while approaching, the trail does the guiding.
+	if not ready and game.route_on and not game.route.is_empty():return
 	var label="Entrar" if ready else "La puerta"
 	if game.profile.d.english or game.profile.d.immersion:label+=" · Enter" if ready else " · Door"
 	var size=wall_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,18)
@@ -489,16 +496,25 @@ func _draw():
 		for i in range(3):
 			var q=p+Vector2(0,8*i-18)
 			draw_line(q,q+Vector2((1-2*game.brisa.side)*(52+11*i),0),Color("#92ffe0b0"),3)
-	if game.route_on and game.room_id.is_empty():
-		for i in range(0,mini(game.route.size(),30),2):
-			var p=foot(Vector2(game.route[i]))
-			var following=foot(Vector2(game.route[mini(i+1,game.route.size()-1)]))
-			var d=p.direction_to(following)
-			if d.length_squared()<.1:continue
+	if game.route_on and game.room_id.is_empty() and not game.route.is_empty():
+		# The route is a connected walkable ribbon, including every corner.
+		# Its first segment starts at the actual player, not beyond the first turn.
+		var points=PackedVector2Array([foot(game.pos)])
+		for i in range(mini(game.route.size(),30)):
+			points.append(foot(Vector2(game.route[i])))
+		draw_polyline(points,Color("#102523e8"),10,true)
+		draw_polyline(points,Color("#42ddc0bf"),4,true)
+		for i in range(1,points.size()):
+			var d=points[i-1].direction_to(points[i])
+			var p=points[i-1].lerp(points[i],.62)
 			var side=d.orthogonal()
-			draw_polyline(PackedVector2Array([p-d*7+side*6,p+d*4,p-d*7-side*6]),Color("#36dfc5df"),3,true)
-		if game.route.size()>0 and game.route.size()<=30 and game.route.size()%2==0:
-			draw_circle(foot(Vector2(game.route.back())),4,Color("#36dfc5df"))
+			if points[i-1].distance_to(points[i])<8:continue
+			var arrow=PackedVector2Array([p-d*8+side*7,p+d*7,p-d*8-side*7])
+			draw_polyline(arrow,Color("#102523"),8,true)
+			draw_polyline(arrow,Color("#eaffd8") if i==1 else Color("#74ebce"),4,true)
+		# A small high-contrast origin ring remains legible under roof art.
+		draw_arc(points[0],11,0,TAU,24,Color("#102523"),6,true)
+		draw_arc(points[0],11,0,TAU,24,Color("#eaffd8"),2,true)
 	var target=game.target_location()
 	var door=game.campaign_door()
 	if not door.is_empty() and target==Vector2(door.dx,door.dy):

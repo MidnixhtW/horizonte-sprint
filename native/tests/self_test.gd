@@ -145,6 +145,30 @@ func run(game):
 	g.pos=old_pos
 	g.refresh_route()
 
+	# A detour during the replot cooldown must recover even after the stick stops.
+	var route_test_origin=g.pos
+	var route_test_initial_route=g.route.duplicate()
+	var route_test_detour=Vector2i(-99,-99)
+	for route_test_direction in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
+		var route_test_cell=Vector2i(route_test_origin.round())+route_test_direction
+		if not g.blocked(route_test_cell) and not route_test_initial_route.has(route_test_cell):route_test_detour=route_test_cell;break
+	if check(route_test_detour.x!=-99 and not route_test_initial_route.is_empty(),"fresh route has a legal off-route turn"):
+		g.route_wait=.35
+		g.move_grid(Vector2(route_test_detour)-g.pos)
+		check(g.route_dirty and g.route.is_empty(),"off-route turn hides stale breadcrumbs during cooldown")
+		g.route_wait=0
+		g.update_route()
+		check(not g.route_dirty and not g.route.is_empty() and Vector2(g.route[0]).distance_to(Vector2(route_test_detour))==1,"stopped detour replots from the current tile")
+		if not g.route.is_empty():
+			var route_test_obstructed=Vector2i(g.route[0])
+			var route_test_crowd=g.npcs.duplicate()
+			g.npcs.append({"id":"route_test_blocker","x":route_test_obstructed.x,"y":route_test_obstructed.y})
+			g.route_wait=.35;g.update_route()
+			check(g.route_dirty and g.route.is_empty(),"moving neighbor hides blocked first breadcrumb")
+			g.npcs=route_test_crowd;g.route_wait=0;g.update_route()
+			check(not g.route_dirty and not g.route.is_empty(),"stationary player recovers when neighbor moves")
+	g.pos=route_test_origin;g.route_wait=0;g.refresh_route();g.context=g.nearest()
+
 	# Recreate a pre-storm save without new fields to exercise both legacy shifts.
 	var legacy=g.profile.d.duplicate(true)
 	legacy.erase("storm");legacy.erase("trail_id");legacy.chapter=1
@@ -1000,6 +1024,12 @@ func chapter_shell():
 		g.route_on=true;g.refresh_route()
 		var path=g.route
 		check(not path.is_empty() and Vector2(path.back())==g.target_location(),"breadcrumb route reaches the actual door "+c.id)
+		var previous=Vector2i(g.pos.round())
+		var contiguous=true
+		for cell in path:
+			if g.blocked(cell,"") or absi(cell.x-previous.x)+absi(cell.y-previous.y)!=1:contiguous=false
+			previous=cell
+		check(contiguous,"breadcrumb corners follow adjacent walkable cells "+c.id)
 		if not path.is_empty():
 			var at=g.pos
 			g.pos=Vector2(path.back())
